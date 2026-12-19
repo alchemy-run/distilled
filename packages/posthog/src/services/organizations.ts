@@ -3340,6 +3340,58 @@ export interface GetRequest {
   /** A UUID string identifying this organization. */
   id: string;
 }
+export interface GetAiSpendBalanceRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+}
+export interface CustomerAIBalance {
+  /** The organization's AI balance now, in USD. Below zero after overage. */
+  balance_usd: string;
+  /** When the balance was read. */
+  as_of: string;
+}
+export interface GetAiSpendSpendRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  /** First UTC day to include, YYYY-MM-DD. Defaults to 29 days before date_to. */
+  date_from?: string | undefined;
+  /** Last UTC day to include, YYYY-MM-DD. Defaults to today in UTC. */
+  date_to?: string | undefined;
+}
+export interface CustomerAIProductSpend {
+  /** The AI billing product, such as posthog_ai or inbox_usage, or other for spend that maps to none. */
+  billing_product: string;
+  /** The billing product's display name. */
+  display_name: string;
+  /** Spend in the range, in USD. */
+  spend_usd: string;
+}
+/** Spend per billing product, highest first. */
+export type CustomerAISpendProductsList = Array<CustomerAIProductSpend>;
+/** Spend that day in USD, keyed by billing_product. */
+export type CustomerAISpendDaySpendUsdMap = { [key: string]: string | undefined };
+export interface CustomerAISpendDay {
+  /** The UTC day. */
+  day: string;
+  /** Spend that day in USD, keyed by billing_product. */
+  spend_usd: CustomerAISpendDaySpendUsdMap;
+}
+/** Spend per UTC day that had any, oldest first. */
+export type CustomerAISpendDaysList = Array<CustomerAISpendDay>;
+export interface CustomerAISpend {
+  /** First UTC day included. */
+  date_from: string;
+  /** Last UTC day included. */
+  date_to: string;
+  /** Everything the organization's AI balance paid for in the range, in USD. */
+  total_usd: string;
+  /** Spend per billing product, highest first. */
+  products: CustomerAISpendProductsList;
+  /** Spend per UTC day that had any, oldest first. */
+  days: CustomerAISpendDaysList;
+  /** True when only the top billing products are listed. total_usd still covers all of them. */
+  truncated: boolean;
+}
 export interface GetBillingFeatureRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
   organization_id: string;
@@ -7060,8 +7112,8 @@ export const billingSpendExportDownload: API.OperationMethod<
   BillingSpendExportDownloadError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<BillingSpendExportDownloadRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<BillingSpendExportDownloadResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<BillingSpendExportDownloadRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<BillingSpendExportDownloadResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7078,8 +7130,8 @@ export const billingUsageExportDownload: API.OperationMethod<
   BillingUsageExportDownloadError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<BillingUsageExportDownloadRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<BillingUsageExportDownloadResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<BillingUsageExportDownloadRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<BillingUsageExportDownloadResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7096,8 +7148,8 @@ export const cimdVerificationTokensDestroy: API.OperationMethod<
   CimdVerificationTokensDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<CimdVerificationTokensDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<CimdVerificationTokensDestroyResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<CimdVerificationTokensDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<CimdVerificationTokensDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7113,8 +7165,8 @@ export const create: API.OperationMethod<
   CreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<CreateRequest>,
-  output: __S(4198, __c131, 6) as any as S.Schema<OrganizationOutput>,
+  input: __S(4128, __c129, 0) as any as S.Schema<CreateRequest>,
+  output: __S(4262, __c133, 6) as any as S.Schema<OrganizationOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7131,8 +7183,8 @@ export const createBillingSelfBuildCost: API.OperationMethod<
   CreateBillingSelfBuildCostError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<CreateBillingSelfBuildCostRequest>,
-  output: __S(4813, __c150, 13) as any as S.Schema<SelfBuildCost>,
+  input: __S(4864, __c152, 0) as any as S.Schema<CreateBillingSelfBuildCostRequest>,
+  output: __S(4877, __c152, 13) as any as S.Schema<SelfBuildCost>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7149,8 +7201,8 @@ export const createCimdVerificationToken: API.OperationMethod<
   CreateCimdVerificationTokenError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<CreateCimdVerificationTokenRequest>,
-  output: __S(5217, __c163, 1) as any as S.Schema<CIMDVerificationTokenWithValue>,
+  input: __S(5280, __c165, 0) as any as S.Schema<CreateCimdVerificationTokenRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<CIMDVerificationTokenWithValue>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7167,8 +7219,8 @@ export const createCrossProjectDashboard: API.OperationMethod<
   CreateCrossProjectDashboardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<CreateCrossProjectDashboardRequest>,
-  output: __S(5664, __c177, 0) as any as S.Schema<CrossProjectDashboard>,
+  input: __S(5664, __c177, 0) as any as S.Schema<CreateCrossProjectDashboardRequest>,
+  output: __S(5728, __c179, 0) as any as S.Schema<CrossProjectDashboard>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7186,7 +7238,7 @@ export const createCrossProjectDashboardsTile: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateCrossProjectDashboardsTileRequest>,
-  output: __S(5632, __c176, 0) as any as S.Schema<CrossProjectDashboardTile>,
+  output: __S(5696, __c178, 0) as any as S.Schema<CrossProjectDashboardTile>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7202,8 +7254,8 @@ export const createDomain: API.OperationMethod<
   CreateDomainError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<CreateDomainRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<OrganizationDomain>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateDomainRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<OrganizationDomain>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7289,8 +7341,8 @@ export const createLegalDocument: API.OperationMethod<
   CreateLegalDocumentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<CreateLegalDocumentRequest>,
-  output: __S(2017, __c63, 1) as any as S.Schema<LegalDocumentDTO>,
+  input: __S(2048, __c64, 0) as any as S.Schema<CreateLegalDocumentRequest>,
+  output: __S(2081, __c65, 1) as any as S.Schema<LegalDocumentDTO>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7307,8 +7359,8 @@ export const createOauthApplicationsReviewNote: API.OperationMethod<
   CreateOauthApplicationsReviewNoteError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<CreateOauthApplicationsReviewNoteRequest>,
-  output: __S(2081, __c65, 1) as any as S.Schema<OrganizationOAuthApplicationDetail>,
+  input: __S(2112, __c66, 0) as any as S.Schema<CreateOauthApplicationsReviewNoteRequest>,
+  output: __S(2145, __c67, 1) as any as S.Schema<OrganizationOAuthApplicationDetail>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7325,8 +7377,8 @@ export const createOrganizationsProject: API.OperationMethod<
   CreateOrganizationsProjectError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<CreateOrganizationsProjectRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  input: __S(2208, __c69, 0) as any as S.Schema<CreateOrganizationsProjectRequest>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7348,11 +7400,11 @@ export const createOrganizationsProjectsChangeOrganization: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2208,
-    __c69,
+    2272,
+    __c71,
     0,
   ) as any as S.Schema<CreateOrganizationsProjectsChangeOrganizationRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7370,11 +7422,11 @@ export const createOrganizationsProjectsDefaultEvaluationContext: API.OperationM
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2240,
-    __c70,
+    2304,
+    __c72,
     0,
   ) as any as S.Schema<CreateOrganizationsProjectsDefaultEvaluationContextRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7392,11 +7444,11 @@ export const createOrganizationsProjectsEvaluationContextSuggestion: API.Operati
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2272,
-    __c71,
+    2336,
+    __c73,
     0,
   ) as any as S.Schema<CreateOrganizationsProjectsEvaluationContextSuggestionRequest>,
-  output: __S(2304, __c72, 0) as any as S.Schema<EvaluationContextSuggestionResponse>,
+  output: __S(2368, __c74, 0) as any as S.Schema<EvaluationContextSuggestionResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7413,8 +7465,8 @@ export const createRequestAiAccess: API.OperationMethod<
   CreateRequestAiAccessError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<CreateRequestAiAccessRequest>,
-  output: __S(2337, __c73, 1) as any as S.Schema<OrganizationAIAccessRequestResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<CreateRequestAiAccessRequest>,
+  output: __S(2401, __c75, 1) as any as S.Schema<OrganizationAIAccessRequestResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7431,8 +7483,8 @@ export const createRole: API.OperationMethod<
   CreateRoleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<CreateRoleRequest>,
-  output: __S(2400, __c75, 0) as any as S.Schema<Role>,
+  input: __S(2432, __c76, 0) as any as S.Schema<CreateRoleRequest>,
+  output: __S(2464, __c77, 0) as any as S.Schema<Role>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7448,8 +7500,8 @@ export const createRoleExternalReference: API.OperationMethod<
   CreateRoleExternalReferenceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<CreateRoleExternalReferenceRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<RoleExternalReference>,
+  input: __S(2496, __c78, 0) as any as S.Schema<CreateRoleExternalReferenceRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<RoleExternalReference>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7466,8 +7518,8 @@ export const createRolesRoleMembership: API.OperationMethod<
   CreateRolesRoleMembershipError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<CreateRolesRoleMembershipRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<RoleMembershipOutput>,
+  input: __S(2560, __c80, 0) as any as S.Schema<CreateRolesRoleMembershipRequest>,
+  output: __S(2624, __c82, 0) as any as S.Schema<RoleMembershipOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7483,8 +7535,8 @@ export const createServiceAccount: API.OperationMethod<
   CreateServiceAccountError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<CreateServiceAccountRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(2656, __c83, 0) as any as S.Schema<CreateServiceAccountRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<ServiceAccount>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7500,8 +7552,8 @@ export const createServiceAccountsApiKey: API.OperationMethod<
   CreateServiceAccountsApiKeyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<CreateServiceAccountsApiKeyRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<ServiceAccountAPIKeyCreated>,
+  input: __S(2720, __c85, 0) as any as S.Schema<CreateServiceAccountsApiKeyRequest>,
+  output: __S(2752, __c86, 0) as any as S.Schema<ServiceAccountAPIKeyCreated>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7518,8 +7570,8 @@ export const crossProjectDashboardsDestroy: API.OperationMethod<
   CrossProjectDashboardsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<CrossProjectDashboardsDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<CrossProjectDashboardsDestroyResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<CrossProjectDashboardsDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<CrossProjectDashboardsDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7536,8 +7588,8 @@ export const crossProjectDashboardsTilesDestroy: API.OperationMethod<
   CrossProjectDashboardsTilesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<CrossProjectDashboardsTilesDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<CrossProjectDashboardsTilesDestroyResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<CrossProjectDashboardsTilesDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<CrossProjectDashboardsTilesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7553,8 +7605,8 @@ export const destroy: API.OperationMethod<
   DestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<DestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<DestroyResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<DestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<DestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7570,8 +7622,8 @@ export const domainsDestroy: API.OperationMethod<
   DomainsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<DomainsDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<DomainsDestroyResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<DomainsDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<DomainsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7587,8 +7639,8 @@ export const domainsVerifyCreate: API.OperationMethod<
   DomainsVerifyCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<DomainsVerifyCreateRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<DomainsVerifyCreateResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<DomainsVerifyCreateRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<DomainsVerifyCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7600,8 +7652,8 @@ export const domainsVerifyCreate: API.OperationMethod<
 export type GetError = Forbidden | NotFound | PosthogOpError;
 export const get: API.OperationMethod<GetRequest, OrganizationOutput, GetError, PosthogOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(2944, __c92, 0) as any as S.Schema<GetRequest>,
-    output: __S(4198, __c131, 6) as any as S.Schema<OrganizationOutput>,
+    input: __S(3008, __c94, 0) as any as S.Schema<GetRequest>,
+    output: __S(4262, __c133, 6) as any as S.Schema<OrganizationOutput>,
     errors: [Forbidden, NotFound],
     serviceErrors: PosthogServiceErrors,
     protocol: PosthogProtocol,
@@ -7609,6 +7661,42 @@ export const get: API.OperationMethod<GetRequest, OrganizationOutput, GetError, 
     telemetry: TELEMETRY,
     span: "Get",
   }));
+
+export type GetAiSpendBalanceError = NotFound | PosthogOpError;
+/** The organization's AI balance now An organization's AI balance and what it paid for, shown in Billing. Every member sees the balance, since anyone who uses AI spends it. Spend by product and by day follows the billing usage and spend role check, and below billing access the reader must see every project. Cost, free allocation, ledger lines and product tags stay with staff. */
+export const getAiSpendBalance: API.OperationMethod<
+  GetAiSpendBalanceRequest,
+  CustomerAIBalance,
+  GetAiSpendBalanceError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3040, __c95, 0) as any as S.Schema<GetAiSpendBalanceRequest>,
+  output: __S(3041, __c95, 1) as any as S.Schema<CustomerAIBalance>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAiSpendBalance",
+}));
+
+export type GetAiSpendSpendError = NotFound | PosthogOpError;
+/** What the organization's AI balance paid for, by billing product and by day An organization's AI balance and what it paid for, shown in Billing. Every member sees the balance, since anyone who uses AI spends it. Spend by product and by day follows the billing usage and spend role check, and below billing access the reader must see every project. Cost, free allocation, ledger lines and product tags stay with staff. */
+export const getAiSpendSpend: API.OperationMethod<
+  GetAiSpendSpendRequest,
+  CustomerAISpend,
+  GetAiSpendSpendError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3072, __c96, 0) as any as S.Schema<GetAiSpendSpendRequest>,
+  output: __S(3077, __c96, 5) as any as S.Schema<CustomerAISpend>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAiSpendSpend",
+}));
 
 export type GetBillingFeatureError = PosthogOpError;
 /** Get the features the organization's plans include Read billing state for an organization: subscription, products, features and usage. The schema attributes every operation here to the billing product. Without that the route puts them under organizations, and the MCP tool scaffold, which matches by product, drops the billing tools that name them. */
@@ -7618,8 +7706,8 @@ export const getBillingFeature: API.OperationMethod<
   GetBillingFeatureError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<GetBillingFeatureRequest>,
-  output: __S(2977, __c93, 1) as any as S.Schema<BillingFeatures>,
+  input: __S(3104, __c97, 0) as any as S.Schema<GetBillingFeatureRequest>,
+  output: __S(3105, __c97, 1) as any as S.Schema<BillingFeatures>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7636,8 +7724,8 @@ export const getBillingForecast: API.OperationMethod<
   GetBillingForecastError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<GetBillingForecastRequest>,
-  output: __S(3047, __c95, 7) as any as S.Schema<BillingForecast>,
+  input: __S(3168, __c99, 0) as any as S.Schema<GetBillingForecastRequest>,
+  output: __S(3175, __c99, 7) as any as S.Schema<BillingForecast>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7654,8 +7742,8 @@ export const getBillingInvoicesContent: API.OperationMethod<
   GetBillingInvoicesContentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<GetBillingInvoicesContentRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<GetBillingInvoicesContentResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<GetBillingInvoicesContentRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<GetBillingInvoicesContentResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7672,8 +7760,8 @@ export const getBillingLimit: API.OperationMethod<
   GetBillingLimitError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<GetBillingLimitRequest>,
-  output: __S(3139, __c98, 3) as any as S.Schema<BillingLimits>,
+  input: __S(3264, __c102, 0) as any as S.Schema<GetBillingLimitRequest>,
+  output: __S(3267, __c102, 3) as any as S.Schema<BillingLimits>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7690,8 +7778,8 @@ export const getBillingProduct: API.OperationMethod<
   GetBillingProductError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<GetBillingProductRequest>,
-  output: __S(3209, __c100, 9) as any as S.Schema<BillingProduct>,
+  input: __S(3328, __c104, 0) as any as S.Schema<GetBillingProductRequest>,
+  output: __S(3369, __c105, 9) as any as S.Schema<BillingProduct>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7708,8 +7796,8 @@ export const getBillingProductsSummary: API.OperationMethod<
   GetBillingProductsSummaryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<GetBillingProductsSummaryRequest>,
-  output: __S(3239, __c101, 7) as any as S.Schema<BillingProductsSummary>,
+  input: __S(3392, __c106, 0) as any as S.Schema<GetBillingProductsSummaryRequest>,
+  output: __S(3399, __c106, 7) as any as S.Schema<BillingProductsSummary>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7726,8 +7814,8 @@ export const getBillingSpendSummary: API.OperationMethod<
   GetBillingSpendSummaryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<GetBillingSpendSummaryRequest>,
-  output: __S(3303, __c103, 7) as any as S.Schema<BillingSpendSummary>,
+  input: __S(3424, __c107, 0) as any as S.Schema<GetBillingSpendSummaryRequest>,
+  output: __S(3431, __c107, 7) as any as S.Schema<BillingSpendSummary>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7744,8 +7832,8 @@ export const getBillingSpendTimeseries: API.OperationMethod<
   GetBillingSpendTimeseriesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<GetBillingSpendTimeseriesRequest>,
-  output: __S(3329, __c104, 1) as any as S.Schema<PaginatedBillingSpendTimeSeriesList>,
+  input: __S(3456, __c108, 0) as any as S.Schema<GetBillingSpendTimeseriesRequest>,
+  output: __S(3457, __c108, 1) as any as S.Schema<PaginatedBillingSpendTimeSeriesList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7762,8 +7850,8 @@ export const getBillingSubscription: API.OperationMethod<
   GetBillingSubscriptionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<GetBillingSubscriptionRequest>,
-  output: __S(3396, __c106, 4) as any as S.Schema<BillingSubscription>,
+  input: __S(3520, __c110, 0) as any as S.Schema<GetBillingSubscriptionRequest>,
+  output: __S(3524, __c110, 4) as any as S.Schema<BillingSubscription>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7780,8 +7868,8 @@ export const getBillingUsageStatus: API.OperationMethod<
   GetBillingUsageStatusError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<GetBillingUsageStatusRequest>,
-  output: __S(3429, __c107, 5) as any as S.Schema<BillingUsageStatus>,
+  input: __S(3552, __c111, 0) as any as S.Schema<GetBillingUsageStatusRequest>,
+  output: __S(3557, __c111, 5) as any as S.Schema<BillingUsageStatus>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7798,8 +7886,8 @@ export const getBillingUsageSummary: API.OperationMethod<
   GetBillingUsageSummaryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<GetBillingUsageSummaryRequest>,
-  output: __S(3465, __c108, 9) as any as S.Schema<BillingUsageSummary>,
+  input: __S(3584, __c112, 0) as any as S.Schema<GetBillingUsageSummaryRequest>,
+  output: __S(3593, __c112, 9) as any as S.Schema<BillingUsageSummary>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7816,8 +7904,8 @@ export const getBillingUsageTimeseries: API.OperationMethod<
   GetBillingUsageTimeseriesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<GetBillingUsageTimeseriesRequest>,
-  output: __S(3489, __c109, 1) as any as S.Schema<PaginatedBillingTimeSeriesPointList>,
+  input: __S(3616, __c113, 0) as any as S.Schema<GetBillingUsageTimeseriesRequest>,
+  output: __S(3617, __c113, 1) as any as S.Schema<PaginatedBillingTimeSeriesPointList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7834,8 +7922,8 @@ export const getCimdVerificationToken: API.OperationMethod<
   GetCimdVerificationTokenError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<GetCimdVerificationTokenRequest>,
-  output: __S(3552, __c111, 0) as any as S.Schema<CIMDVerificationToken>,
+  input: __S(3648, __c114, 0) as any as S.Schema<GetCimdVerificationTokenRequest>,
+  output: __S(3680, __c115, 0) as any as S.Schema<CIMDVerificationToken>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7852,8 +7940,8 @@ export const getCrossProjectDashboard: API.OperationMethod<
   GetCrossProjectDashboardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<GetCrossProjectDashboardRequest>,
-  output: __S(5664, __c177, 0) as any as S.Schema<CrossProjectDashboard>,
+  input: __S(3712, __c116, 0) as any as S.Schema<GetCrossProjectDashboardRequest>,
+  output: __S(5728, __c179, 0) as any as S.Schema<CrossProjectDashboard>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7870,8 +7958,8 @@ export const getCrossProjectDashboardsTile: API.OperationMethod<
   GetCrossProjectDashboardsTileError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<GetCrossProjectDashboardsTileRequest>,
-  output: __S(5632, __c176, 0) as any as S.Schema<CrossProjectDashboardTile>,
+  input: __S(3776, __c118, 0) as any as S.Schema<GetCrossProjectDashboardsTileRequest>,
+  output: __S(5696, __c178, 0) as any as S.Schema<CrossProjectDashboardTile>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7887,8 +7975,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<GetDomainRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<OrganizationDomain>,
+  input: __S(3808, __c119, 0) as any as S.Schema<GetDomainRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<OrganizationDomain>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7904,8 +7992,8 @@ export const getDomainsScimLog: API.OperationMethod<
   GetDomainsScimLogError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<GetDomainsScimLogRequest>,
-  output: __S(3746, __c117, 2) as any as S.Schema<PaginatedSCIMRequestLog>,
+  input: __S(3840, __c120, 0) as any as S.Schema<GetDomainsScimLogRequest>,
+  output: __S(3874, __c121, 2) as any as S.Schema<PaginatedSCIMRequestLog>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7921,7 +8009,7 @@ export const getIdentityProviderConfig: API.OperationMethod<
   GetIdentityProviderConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<GetIdentityProviderConfigRequest>,
+  input: __S(3904, __c122, 0) as any as S.Schema<GetIdentityProviderConfigRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<IdentityProviderConfigOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -7938,8 +8026,8 @@ export const getIdentityProviderConfigsScimLog: API.OperationMethod<
   GetIdentityProviderConfigsScimLogError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<GetIdentityProviderConfigsScimLogRequest>,
-  output: __S(3746, __c117, 2) as any as S.Schema<PaginatedSCIMRequestLog>,
+  input: __S(3936, __c123, 0) as any as S.Schema<GetIdentityProviderConfigsScimLogRequest>,
+  output: __S(3874, __c121, 2) as any as S.Schema<PaginatedSCIMRequestLog>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7955,8 +8043,8 @@ export const getLegalDocument: API.OperationMethod<
   GetLegalDocumentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<GetLegalDocumentRequest>,
-  output: __S(2017, __c63, 1) as any as S.Schema<LegalDocumentDTO>,
+  input: __S(3968, __c124, 0) as any as S.Schema<GetLegalDocumentRequest>,
+  output: __S(2081, __c65, 1) as any as S.Schema<LegalDocumentDTO>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7972,8 +8060,8 @@ export const getMembersGithubLogin: API.OperationMethod<
   GetMembersGithubLoginError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<GetMembersGithubLoginRequest>,
-  output: __S(3873, __c121, 1) as any as S.Schema<OrganizationMemberGithubLogin>,
+  input: __S(4000, __c125, 0) as any as S.Schema<GetMembersGithubLoginRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<OrganizationMemberGithubLogin>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -7989,8 +8077,8 @@ export const getMembersOffboardingPreview: API.OperationMethod<
   GetMembersOffboardingPreviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<GetMembersOffboardingPreviewRequest>,
-  output: __S(3907, __c122, 3) as any as S.Schema<GetMembersOffboardingPreviewResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<GetMembersOffboardingPreviewRequest>,
+  output: __S(4035, __c126, 3) as any as S.Schema<GetMembersOffboardingPreviewResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8007,8 +8095,8 @@ export const getMembersProjectAccess: API.OperationMethod<
   GetMembersProjectAccessError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<GetMembersProjectAccessRequest>,
-  output: __S(3942, __c123, 6) as any as S.Schema<MemberProjectAccessResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<GetMembersProjectAccessRequest>,
+  output: __S(4070, __c127, 6) as any as S.Schema<MemberProjectAccessResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8024,8 +8112,8 @@ export const getMembersScopedApiKey: API.OperationMethod<
   GetMembersScopedApiKeyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<GetMembersScopedApiKeyRequest>,
-  output: __S(3971, __c124, 3) as any as S.Schema<MemberScopedApiKeys>,
+  input: __S(4096, __c128, 0) as any as S.Schema<GetMembersScopedApiKeyRequest>,
+  output: __S(4099, __c128, 3) as any as S.Schema<MemberScopedApiKeys>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8042,8 +8130,8 @@ export const getOauthApplication: API.OperationMethod<
   GetOauthApplicationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<GetOauthApplicationRequest>,
-  output: __S(2081, __c65, 1) as any as S.Schema<OrganizationOAuthApplicationDetail>,
+  input: __S(4416, __c138, 0) as any as S.Schema<GetOauthApplicationRequest>,
+  output: __S(2145, __c67, 1) as any as S.Schema<OrganizationOAuthApplicationDetail>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8060,8 +8148,8 @@ export const getOrganizationsProject: API.OperationMethod<
   GetOrganizationsProjectError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<GetOrganizationsProjectRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  input: __S(4448, __c139, 0) as any as S.Schema<GetOrganizationsProjectRequest>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8079,11 +8167,11 @@ export const getOrganizationsProjectsAccessControlDefault: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4352,
-    __c136,
+    4480,
+    __c140,
     0,
   ) as any as S.Schema<GetOrganizationsProjectsAccessControlDefaultRequest>,
-  output: __S(4357, __c136, 5) as any as S.Schema<AccessControlDefaultsResponse>,
+  output: __S(4485, __c140, 5) as any as S.Schema<AccessControlDefaultsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8101,11 +8189,11 @@ export const getOrganizationsProjectsAccessControlDefaultObject: API.OperationMe
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4384,
-    __c137,
+    4512,
+    __c141,
     0,
   ) as any as S.Schema<GetOrganizationsProjectsAccessControlDefaultObjectRequest>,
-  output: __S(4418, __c138, 2) as any as S.Schema<AccessControlObjectRulesResponse>,
+  output: __S(4546, __c142, 2) as any as S.Schema<AccessControlObjectRulesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8123,11 +8211,11 @@ export const getOrganizationsProjectsAccessControlDefaultProperty: API.Operation
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4448,
-    __c139,
+    4576,
+    __c143,
     0,
   ) as any as S.Schema<GetOrganizationsProjectsAccessControlDefaultPropertyRequest>,
-  output: __S(4482, __c140, 2) as any as S.Schema<AccessControlPropertyRulesResponse>,
+  output: __S(4610, __c144, 2) as any as S.Schema<AccessControlPropertyRulesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8145,11 +8233,11 @@ export const getOrganizationsProjectsAccessControlManagement: API.OperationMetho
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4512,
-    __c141,
+    4640,
+    __c145,
     0,
   ) as any as S.Schema<GetOrganizationsProjectsAccessControlManagementRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AccessControlManagement>,
+  output: __S(4672, __c146, 0) as any as S.Schema<AccessControlManagement>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8167,11 +8255,11 @@ export const getOrganizationsProjectsAccessControlMember: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4576,
-    __c143,
+    4704,
+    __c147,
     0,
   ) as any as S.Schema<GetOrganizationsProjectsAccessControlMemberRequest>,
-  output: __S(4580, __c143, 4) as any as S.Schema<AccessControlMembersResponse>,
+  output: __S(4708, __c147, 4) as any as S.Schema<AccessControlMembersResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8189,11 +8277,11 @@ export const getOrganizationsProjectsAccessControlMemberObject: API.OperationMet
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4640,
-    __c145,
+    4768,
+    __c149,
     0,
   ) as any as S.Schema<GetOrganizationsProjectsAccessControlMemberObjectRequest>,
-  output: __S(4418, __c138, 2) as any as S.Schema<AccessControlObjectRulesResponse>,
+  output: __S(4546, __c142, 2) as any as S.Schema<AccessControlObjectRulesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8211,11 +8299,11 @@ export const getOrganizationsProjectsAccessControlMemberProperty: API.OperationM
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4672,
-    __c146,
+    4800,
+    __c150,
     0,
   ) as any as S.Schema<GetOrganizationsProjectsAccessControlMemberPropertyRequest>,
-  output: __S(4482, __c140, 2) as any as S.Schema<AccessControlPropertyRulesResponse>,
+  output: __S(4610, __c144, 2) as any as S.Schema<AccessControlPropertyRulesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8232,8 +8320,8 @@ export const getOrganizationsProjectsAccessControlRole: API.OperationMethod<
   GetOrganizationsProjectsAccessControlRoleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<GetOrganizationsProjectsAccessControlRoleRequest>,
-  output: __S(4707, __c147, 3) as any as S.Schema<AccessControlRolesResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<GetOrganizationsProjectsAccessControlRoleRequest>,
+  output: __S(4835, __c151, 3) as any as S.Schema<AccessControlRolesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8251,11 +8339,11 @@ export const getOrganizationsProjectsAccessControlRoleObject: API.OperationMetho
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4736,
-    __c148,
+    4896,
+    __c153,
     0,
   ) as any as S.Schema<GetOrganizationsProjectsAccessControlRoleObjectRequest>,
-  output: __S(4418, __c138, 2) as any as S.Schema<AccessControlObjectRulesResponse>,
+  output: __S(4546, __c142, 2) as any as S.Schema<AccessControlObjectRulesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8273,11 +8361,11 @@ export const getOrganizationsProjectsAccessControlRoleProperty: API.OperationMet
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4768,
-    __c149,
+    4928,
+    __c154,
     0,
   ) as any as S.Schema<GetOrganizationsProjectsAccessControlRolePropertyRequest>,
-  output: __S(4482, __c140, 2) as any as S.Schema<AccessControlPropertyRulesResponse>,
+  output: __S(4610, __c144, 2) as any as S.Schema<AccessControlPropertyRulesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8294,8 +8382,8 @@ export const getOrganizationsProjectsActivity: API.OperationMethod<
   GetOrganizationsProjectsActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<GetOrganizationsProjectsActivityRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  input: __S(4960, __c155, 0) as any as S.Schema<GetOrganizationsProjectsActivityRequest>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8313,11 +8401,11 @@ export const getOrganizationsProjectsDefaultEvaluationContext: API.OperationMeth
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4864,
-    __c152,
+    4992,
+    __c156,
     0,
   ) as any as S.Schema<GetOrganizationsProjectsDefaultEvaluationContextRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8335,11 +8423,11 @@ export const getOrganizationsProjectsDefaultReleaseCondition: API.OperationMetho
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4896,
-    __c153,
+    5024,
+    __c157,
     0,
   ) as any as S.Schema<GetOrganizationsProjectsDefaultReleaseConditionRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8356,8 +8444,8 @@ export const getOrganizationsProjectsExperimentsConfig: API.OperationMethod<
   GetOrganizationsProjectsExperimentsConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<GetOrganizationsProjectsExperimentsConfigRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  input: __S(5056, __c158, 0) as any as S.Schema<GetOrganizationsProjectsExperimentsConfigRequest>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8378,11 +8466,11 @@ export const getOrganizationsProjectsIsGeneratingDemoData: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4960,
-    __c155,
+    5088,
+    __c159,
     0,
   ) as any as S.Schema<GetOrganizationsProjectsIsGeneratingDemoDataRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8399,8 +8487,8 @@ export const getOrganizationsProjectsLogsConfig: API.OperationMethod<
   GetOrganizationsProjectsLogsConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<GetOrganizationsProjectsLogsConfigRequest>,
-  output: __S(5024, __c157, 0) as any as S.Schema<TeamLogsConfig>,
+  input: __S(5120, __c160, 0) as any as S.Schema<GetOrganizationsProjectsLogsConfigRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<TeamLogsConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8417,8 +8505,8 @@ export const getOrganizationsProjectsSettingsAsOf: API.OperationMethod<
   GetOrganizationsProjectsSettingsAsOfError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<GetOrganizationsProjectsSettingsAsOfRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  input: __S(5184, __c162, 0) as any as S.Schema<GetOrganizationsProjectsSettingsAsOfRequest>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8435,8 +8523,8 @@ export const getOrganizationsProjectsTracingConfig: API.OperationMethod<
   GetOrganizationsProjectsTracingConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<GetOrganizationsProjectsTracingConfigRequest>,
-  output: __S(5120, __c160, 0) as any as S.Schema<TeamTracingConfig>,
+  input: __S(5216, __c163, 0) as any as S.Schema<GetOrganizationsProjectsTracingConfigRequest>,
+  output: __S(5248, __c164, 0) as any as S.Schema<TeamTracingConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8449,8 +8537,8 @@ export type GetRoleError = Forbidden | NotFound | PosthogOpError;
 /** Role endpoints disclose member records, so they scope them the same way the members list does when the org restricts member list visibility. */
 export const getRole: API.OperationMethod<GetRoleRequest, Role, GetRoleError, PosthogOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(5152, __c161, 0) as any as S.Schema<GetRoleRequest>,
-    output: __S(2400, __c75, 0) as any as S.Schema<Role>,
+    input: __S(5344, __c167, 0) as any as S.Schema<GetRoleRequest>,
+    output: __S(2464, __c77, 0) as any as S.Schema<Role>,
     errors: [Forbidden, NotFound],
     serviceErrors: PosthogServiceErrors,
     protocol: PosthogProtocol,
@@ -8470,8 +8558,8 @@ export const getRoleExternalReferencesLookup: API.OperationMethod<
   GetRoleExternalReferencesLookupError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<GetRoleExternalReferencesLookupRequest>,
-  output: __S(5185, __c162, 1) as any as S.Schema<RoleLookupResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<GetRoleExternalReferencesLookupRequest>,
+  output: __S(5377, __c168, 1) as any as S.Schema<RoleLookupResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8488,8 +8576,8 @@ export const getRolesRoleMembership: API.OperationMethod<
   GetRolesRoleMembershipError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<GetRolesRoleMembershipRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<RoleMembershipOutput>,
+  input: __S(5408, __c169, 0) as any as S.Schema<GetRolesRoleMembershipRequest>,
+  output: __S(2624, __c82, 0) as any as S.Schema<RoleMembershipOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8505,8 +8593,8 @@ export const getServiceAccount: API.OperationMethod<
   GetServiceAccountError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<GetServiceAccountRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(5440, __c170, 0) as any as S.Schema<GetServiceAccountRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<ServiceAccount>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8523,8 +8611,8 @@ export const getTeamsDataFreshness: API.OperationMethod<
   GetTeamsDataFreshnessError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<GetTeamsDataFreshnessRequest>,
-  output: __S(5349, __c167, 5) as any as S.Schema<OrganizationDataFreshness>,
+  input: __S(5472, __c171, 0) as any as S.Schema<GetTeamsDataFreshnessRequest>,
+  output: __S(5477, __c171, 5) as any as S.Schema<OrganizationDataFreshness>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8541,8 +8629,8 @@ export const getWelcomeCurrent: API.OperationMethod<
   GetWelcomeCurrentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<GetWelcomeCurrentRequest>,
-  output: __S(5386, __c168, 10) as any as S.Schema<WelcomeResponse>,
+  input: __S(5504, __c172, 0) as any as S.Schema<GetWelcomeCurrentRequest>,
+  output: __S(5514, __c172, 10) as any as S.Schema<WelcomeResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8558,8 +8646,8 @@ export const identityProviderConfigsDestroy: API.OperationMethod<
   IdentityProviderConfigsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<IdentityProviderConfigsDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<IdentityProviderConfigsDestroyResponse>,
+  input: __S(5536, __c173, 0) as any as S.Schema<IdentityProviderConfigsDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<IdentityProviderConfigsDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8575,8 +8663,8 @@ export const invitesBulkCreate: API.OperationMethod<
   InvitesBulkCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<InvitesBulkCreateRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<InvitesBulkCreateResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<InvitesBulkCreateRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<InvitesBulkCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8592,8 +8680,8 @@ export const invitesDestroy: API.OperationMethod<
   InvitesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<InvitesDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<InvitesDestroyResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<InvitesDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<InvitesDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8610,8 +8698,8 @@ export const legalDocumentsDestroy: API.OperationMethod<
   LegalDocumentsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<LegalDocumentsDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<LegalDocumentsDestroyResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<LegalDocumentsDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<LegalDocumentsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8628,8 +8716,8 @@ export const legalDocumentsDownloadRetrieve: API.OperationMethod<
   LegalDocumentsDownloadRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<LegalDocumentsDownloadRetrieveRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<LegalDocumentsDownloadRetrieveResponse>,
+  input: __S(5824, __c182, 0) as any as S.Schema<LegalDocumentsDownloadRetrieveRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<LegalDocumentsDownloadRetrieveResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8645,8 +8733,8 @@ export const list: API.OperationMethod<
   ListError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<ListRequest>,
-  output: __S(5570, __c174, 2) as any as S.Schema<PaginatedOrganizationListOutput>,
+  input: __S(5856, __c183, 0) as any as S.Schema<ListRequest>,
+  output: __S(5858, __c183, 2) as any as S.Schema<PaginatedOrganizationListOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8663,8 +8751,8 @@ export const listBillingInvoices: API.OperationMethod<
   ListBillingInvoicesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<ListBillingInvoicesRequest>,
-  output: __S(5763, __c180, 3) as any as S.Schema<BillingInvoices>,
+  input: __S(5888, __c184, 0) as any as S.Schema<ListBillingInvoicesRequest>,
+  output: __S(5891, __c184, 3) as any as S.Schema<BillingInvoices>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8681,8 +8769,8 @@ export const listBillingProducts: API.OperationMethod<
   ListBillingProductsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<ListBillingProductsRequest>,
-  output: __S(5794, __c181, 2) as any as S.Schema<BillingProducts>,
+  input: __S(5920, __c185, 0) as any as S.Schema<ListBillingProductsRequest>,
+  output: __S(5922, __c185, 2) as any as S.Schema<BillingProducts>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8699,8 +8787,8 @@ export const listBillingProject: API.OperationMethod<
   ListBillingProjectError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<ListBillingProjectRequest>,
-  output: __S(5827, __c182, 3) as any as S.Schema<BillingProjects>,
+  input: __S(5952, __c186, 0) as any as S.Schema<ListBillingProjectRequest>,
+  output: __S(5955, __c186, 3) as any as S.Schema<BillingProjects>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8717,8 +8805,8 @@ export const listCimdVerificationTokens: API.OperationMethod<
   ListCimdVerificationTokensError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<ListCimdVerificationTokensRequest>,
-  output: __S(5858, __c183, 2) as any as S.Schema<PaginatedCIMDVerificationTokenList>,
+  input: __S(5984, __c187, 0) as any as S.Schema<ListCimdVerificationTokensRequest>,
+  output: __S(5986, __c187, 2) as any as S.Schema<PaginatedCIMDVerificationTokenList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8735,8 +8823,8 @@ export const listCrossProjectDashboards: API.OperationMethod<
   ListCrossProjectDashboardsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<ListCrossProjectDashboardsRequest>,
-  output: __S(5891, __c184, 3) as any as S.Schema<PaginatedCrossProjectDashboardListItemList>,
+  input: __S(6016, __c188, 0) as any as S.Schema<ListCrossProjectDashboardsRequest>,
+  output: __S(6019, __c188, 3) as any as S.Schema<PaginatedCrossProjectDashboardListItemList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8753,8 +8841,8 @@ export const listCrossProjectDashboardsTiles: API.OperationMethod<
   ListCrossProjectDashboardsTilesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<ListCrossProjectDashboardsTilesRequest>,
-  output: __S(5921, __c185, 1) as any as S.Schema<PaginatedCrossProjectDashboardTileList>,
+  input: __S(6048, __c189, 0) as any as S.Schema<ListCrossProjectDashboardsTilesRequest>,
+  output: __S(6049, __c189, 1) as any as S.Schema<PaginatedCrossProjectDashboardTileList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8770,8 +8858,8 @@ export const listDomains: API.OperationMethod<
   ListDomainsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<ListDomainsRequest>,
-  output: __S(5954, __c186, 2) as any as S.Schema<PaginatedOrganizationDomainList>,
+  input: __S(6080, __c190, 0) as any as S.Schema<ListDomainsRequest>,
+  output: __S(6082, __c190, 2) as any as S.Schema<PaginatedOrganizationDomainList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8787,8 +8875,8 @@ export const listIdentityProviderConfigs: API.OperationMethod<
   ListIdentityProviderConfigsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<ListIdentityProviderConfigsRequest>,
-  output: __S(5986, __c187, 2) as any as S.Schema<PaginatedIdentityProviderConfigListOutput>,
+  input: __S(6112, __c191, 0) as any as S.Schema<ListIdentityProviderConfigsRequest>,
+  output: __S(6114, __c191, 2) as any as S.Schema<PaginatedIdentityProviderConfigListOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8804,8 +8892,8 @@ export const listInvites: API.OperationMethod<
   ListInvitesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<ListInvitesRequest>,
-  output: __S(6018, __c188, 2) as any as S.Schema<PaginatedOrganizationInviteListOutput>,
+  input: __S(32, __c1, 0) as any as S.Schema<ListInvitesRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<PaginatedOrganizationInviteListOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8821,8 +8909,8 @@ export const listLegalDocuments: API.OperationMethod<
   ListLegalDocumentsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<ListLegalDocumentsRequest>,
-  output: __S(6050, __c189, 2) as any as S.Schema<PaginatedLegalDocumentDTOList>,
+  input: __S(64, __c2, 0) as any as S.Schema<ListLegalDocumentsRequest>,
+  output: __S(66, __c2, 2) as any as S.Schema<PaginatedLegalDocumentDTOList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8838,8 +8926,8 @@ export const listMembers: API.OperationMethod<
   ListMembersError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<ListMembersRequest>,
-  output: __S(34, __c1, 2) as any as S.Schema<PaginatedOrganizationMemberList>,
+  input: __S(96, __c3, 0) as any as S.Schema<ListMembersRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<PaginatedOrganizationMemberList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8856,8 +8944,8 @@ export const listMembersInOther: API.OperationMethod<
   ListMembersInOtherError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<ListMembersInOtherRequest>,
-  output: __S(66, __c2, 2) as any as S.Schema<PaginatedUserBasicList>,
+  input: __S(128, __c4, 0) as any as S.Schema<ListMembersInOtherRequest>,
+  output: __S(130, __c4, 2) as any as S.Schema<PaginatedUserBasicList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8874,8 +8962,8 @@ export const listOauthApplications: API.OperationMethod<
   ListOauthApplicationsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<ListOauthApplicationsRequest>,
-  output: __S(99, __c3, 3) as any as S.Schema<PaginatedOrganizationOAuthApplicationList>,
+  input: __S(160, __c5, 0) as any as S.Schema<ListOauthApplicationsRequest>,
+  output: __S(163, __c5, 3) as any as S.Schema<PaginatedOrganizationOAuthApplicationList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8892,8 +8980,8 @@ export const listOrganizationsProjects: API.OperationMethod<
   ListOrganizationsProjectsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<ListOrganizationsProjectsRequest>,
-  output: __S(131, __c4, 3) as any as S.Schema<PaginatedProjectBackwardCompatBasicList>,
+  input: __S(192, __c6, 0) as any as S.Schema<ListOrganizationsProjectsRequest>,
+  output: __S(195, __c6, 3) as any as S.Schema<PaginatedProjectBackwardCompatBasicList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8911,13 +8999,13 @@ export const listOrganizationsProjectsEventIngestionRestrictions: API.OperationM
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    160,
-    __c5,
+    224,
+    __c7,
     0,
   ) as any as S.Schema<ListOrganizationsProjectsEventIngestionRestrictionsRequest>,
   output: __S(
-    163,
-    __c5,
+    227,
+    __c7,
     3,
   ) as any as S.Schema<ListOrganizationsProjectsEventIngestionRestrictionsResponse>,
   errors: [],
@@ -8935,8 +9023,8 @@ export const listRoleExternalReferences: API.OperationMethod<
   ListRoleExternalReferencesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<ListRoleExternalReferencesRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<PaginatedRoleExternalReferenceList>,
+  input: __S(256, __c8, 0) as any as S.Schema<ListRoleExternalReferencesRequest>,
+  output: __S(258, __c8, 2) as any as S.Schema<PaginatedRoleExternalReferenceList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8953,8 +9041,8 @@ export const listRoles: API.OperationMethod<
   ListRolesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<ListRolesRequest>,
-  output: __S(226, __c7, 2) as any as S.Schema<PaginatedRoleList>,
+  input: __S(288, __c9, 0) as any as S.Schema<ListRolesRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<PaginatedRoleList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8971,8 +9059,8 @@ export const listRolesRoleMemberships: API.OperationMethod<
   ListRolesRoleMembershipsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<ListRolesRoleMembershipsRequest>,
-  output: __S(258, __c8, 2) as any as S.Schema<PaginatedRoleMembershipListOutput>,
+  input: __S(320, __c10, 0) as any as S.Schema<ListRolesRoleMembershipsRequest>,
+  output: __S(322, __c10, 2) as any as S.Schema<PaginatedRoleMembershipListOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -8988,8 +9076,8 @@ export const listServiceAccounts: API.OperationMethod<
   ListServiceAccountsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<ListServiceAccountsRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<PaginatedServiceAccountList>,
+  input: __S(416, __c13, 0) as any as S.Schema<ListServiceAccountsRequest>,
+  output: __S(418, __c13, 2) as any as S.Schema<PaginatedServiceAccountList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9005,8 +9093,8 @@ export const listServiceAccountsApiKeys: API.OperationMethod<
   ListServiceAccountsApiKeysError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ListServiceAccountsApiKeysRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<ListServiceAccountsApiKeysResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<ListServiceAccountsApiKeysRequest>,
+  output: __S(450, __c14, 2) as any as S.Schema<ListServiceAccountsApiKeysResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9022,8 +9110,8 @@ export const membersDestroy: API.OperationMethod<
   MembersDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<MembersDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<MembersDestroyResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<MembersDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<MembersDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9039,8 +9127,8 @@ export const moveServiceAccountApiKey: API.OperationMethod<
   MoveServiceAccountApiKeyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<MoveServiceAccountApiKeyRequest>,
-  output: __S(482, __c15, 2) as any as S.Schema<ServiceAccountAPIKeyMoveResult>,
+  input: __S(544, __c17, 0) as any as S.Schema<MoveServiceAccountApiKeyRequest>,
+  output: __S(546, __c17, 2) as any as S.Schema<ServiceAccountAPIKeyMoveResult>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9062,11 +9150,11 @@ export const organizationsProjectsAddProductIntentPartialUpdate: API.OperationMe
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    512,
-    __c16,
+    576,
+    __c18,
     0,
   ) as any as S.Schema<OrganizationsProjectsAddProductIntentPartialUpdateRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9083,8 +9171,8 @@ export const organizationsProjectsCancelDeletionCreate: API.OperationMethod<
   OrganizationsProjectsCancelDeletionCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<OrganizationsProjectsCancelDeletionCreateRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<Project>,
+  input: __S(608, __c19, 0) as any as S.Schema<OrganizationsProjectsCancelDeletionCreateRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<Project>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9102,13 +9190,13 @@ export const organizationsProjectsDefaultEvaluationContextsDestroy: API.Operatio
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    576,
-    __c18,
+    640,
+    __c20,
     0,
   ) as any as S.Schema<OrganizationsProjectsDefaultEvaluationContextsDestroyRequest>,
   output: __S(
-    2816,
-    __c88,
+    2880,
+    __c90,
     0,
   ) as any as S.Schema<OrganizationsProjectsDefaultEvaluationContextsDestroyResponse>,
   errors: [],
@@ -9127,8 +9215,8 @@ export const organizationsProjectsDestroy: API.OperationMethod<
   OrganizationsProjectsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<OrganizationsProjectsDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<OrganizationsProjectsDestroyResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<OrganizationsProjectsDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<OrganizationsProjectsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9146,11 +9234,11 @@ export const organizationsProjectsEvaluationContextSuggestionsDestroy: API.Opera
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    640,
-    __c20,
+    704,
+    __c22,
     0,
   ) as any as S.Schema<OrganizationsProjectsEvaluationContextSuggestionsDestroyRequest>,
-  output: __S(2304, __c72, 0) as any as S.Schema<EvaluationContextSuggestionResponse>,
+  output: __S(2368, __c74, 0) as any as S.Schema<EvaluationContextSuggestionResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9172,11 +9260,11 @@ export const organizationsProjectsGenerateConversationsPublicTokenCreate: API.Op
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    672,
-    __c21,
+    736,
+    __c23,
     0,
   ) as any as S.Schema<OrganizationsProjectsGenerateConversationsPublicTokenCreateRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9197,8 +9285,8 @@ export const organizationsProjectsResetTokenPartialUpdate: API.OperationMethod<
   OrganizationsProjectsResetTokenPartialUpdateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<OrganizationsProjectsResetTokenPartialUpdateRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  input: __S(832, __c26, 0) as any as S.Schema<OrganizationsProjectsResetTokenPartialUpdateRequest>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9216,11 +9304,11 @@ export const organizationsProjectsRotateHeatmapsScreenshotSecretPartialUpdate: A
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    736,
-    __c23,
+    864,
+    __c27,
     0,
   ) as any as S.Schema<OrganizationsProjectsRotateHeatmapsScreenshotSecretPartialUpdateRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9238,11 +9326,11 @@ export const removeBlockedMembersAndEnforceVerifiedDomainsCreate: API.OperationM
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    832,
-    __c26,
+    896,
+    __c28,
     0,
   ) as any as S.Schema<RemoveBlockedMembersAndEnforceVerifiedDomainsCreateRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<OrganizationRemoveBlockedMembersResponse>,
+  output: __S(897, __c28, 1) as any as S.Schema<OrganizationRemoveBlockedMembersResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9258,8 +9346,8 @@ export const roleExternalReferencesDestroy: API.OperationMethod<
   RoleExternalReferencesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<RoleExternalReferencesDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<RoleExternalReferencesDestroyResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<RoleExternalReferencesDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<RoleExternalReferencesDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9276,8 +9364,8 @@ export const rolesDestroy: API.OperationMethod<
   RolesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<RolesDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<RolesDestroyResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<RolesDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<RolesDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9294,8 +9382,8 @@ export const rolesRoleMembershipsDestroy: API.OperationMethod<
   RolesRoleMembershipsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<RolesRoleMembershipsDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<RolesRoleMembershipsDestroyResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<RolesRoleMembershipsDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<RolesRoleMembershipsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9311,8 +9399,8 @@ export const serviceAccountsApiKeysDestroy: API.OperationMethod<
   ServiceAccountsApiKeysDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<ServiceAccountsApiKeysDestroyRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<ServiceAccountsApiKeysDestroyResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<ServiceAccountsApiKeysDestroyRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<ServiceAccountsApiKeysDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9328,8 +9416,8 @@ export const serviceAccountsApiKeysRoll: API.OperationMethod<
   ServiceAccountsApiKeysRollError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<ServiceAccountsApiKeysRollRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<ServiceAccountAPIKeyCreated>,
+  input: __S(1056, __c33, 0) as any as S.Schema<ServiceAccountsApiKeysRollRequest>,
+  output: __S(2752, __c86, 0) as any as S.Schema<ServiceAccountAPIKeyCreated>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9345,8 +9433,8 @@ export const serviceAccountsDisableCreate: API.OperationMethod<
   ServiceAccountsDisableCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<ServiceAccountsDisableCreateRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(1088, __c34, 0) as any as S.Schema<ServiceAccountsDisableCreateRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<ServiceAccount>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9362,8 +9450,8 @@ export const serviceAccountsEnableCreate: API.OperationMethod<
   ServiceAccountsEnableCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<ServiceAccountsEnableCreateRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(1120, __c35, 0) as any as S.Schema<ServiceAccountsEnableCreateRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<ServiceAccount>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9379,8 +9467,8 @@ export const update: API.OperationMethod<
   UpdateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<UpdateRequest>,
-  output: __S(4198, __c131, 6) as any as S.Schema<OrganizationOutput>,
+  input: __S(1184, __c37, 0) as any as S.Schema<UpdateRequest>,
+  output: __S(4262, __c133, 6) as any as S.Schema<OrganizationOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9397,8 +9485,8 @@ export const updateCimdVerificationTokensPartial: API.OperationMethod<
   UpdateCimdVerificationTokensPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<UpdateCimdVerificationTokensPartialRequest>,
-  output: __S(3552, __c111, 0) as any as S.Schema<CIMDVerificationToken>,
+  input: __S(1216, __c38, 0) as any as S.Schema<UpdateCimdVerificationTokensPartialRequest>,
+  output: __S(3680, __c115, 0) as any as S.Schema<CIMDVerificationToken>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9415,8 +9503,8 @@ export const updateCrossProjectDashboardsPartial: API.OperationMethod<
   UpdateCrossProjectDashboardsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<UpdateCrossProjectDashboardsPartialRequest>,
-  output: __S(5664, __c177, 0) as any as S.Schema<CrossProjectDashboard>,
+  input: __S(1248, __c39, 0) as any as S.Schema<UpdateCrossProjectDashboardsPartialRequest>,
+  output: __S(5728, __c179, 0) as any as S.Schema<CrossProjectDashboard>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9433,8 +9521,8 @@ export const updateCrossProjectDashboardsTilesPartial: API.OperationMethod<
   UpdateCrossProjectDashboardsTilesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<UpdateCrossProjectDashboardsTilesPartialRequest>,
-  output: __S(5632, __c176, 0) as any as S.Schema<CrossProjectDashboardTile>,
+  input: __S(1280, __c40, 0) as any as S.Schema<UpdateCrossProjectDashboardsTilesPartialRequest>,
+  output: __S(5696, __c178, 0) as any as S.Schema<CrossProjectDashboardTile>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9450,8 +9538,8 @@ export const updateDomain: API.OperationMethod<
   UpdateDomainError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<UpdateDomainRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<OrganizationDomain>,
+  input: __S(1312, __c41, 0) as any as S.Schema<UpdateDomainRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<OrganizationDomain>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9467,8 +9555,8 @@ export const updateDomainsPartial: API.OperationMethod<
   UpdateDomainsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<UpdateDomainsPartialRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<OrganizationDomain>,
+  input: __S(1344, __c42, 0) as any as S.Schema<UpdateDomainsPartialRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<OrganizationDomain>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9484,7 +9572,7 @@ export const updateIdentityProviderConfig: API.OperationMethod<
   UpdateIdentityProviderConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<UpdateIdentityProviderConfigRequest>,
+  input: __S(1376, __c43, 0) as any as S.Schema<UpdateIdentityProviderConfigRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<IdentityProviderConfigOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -9501,7 +9589,7 @@ export const updateIdentityProviderConfigsPartial: API.OperationMethod<
   UpdateIdentityProviderConfigsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<UpdateIdentityProviderConfigsPartialRequest>,
+  input: __S(1408, __c44, 0) as any as S.Schema<UpdateIdentityProviderConfigsPartialRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<IdentityProviderConfigOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -9523,8 +9611,8 @@ export const updateIntegrationsEnvironmentMappingPartial: API.OperationMethod<
   UpdateIntegrationsEnvironmentMappingPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<UpdateIntegrationsEnvironmentMappingPartialRequest>,
-  output: __S(1377, __c43, 1) as any as S.Schema<OrganizationIntegration>,
+  input: __S(1440, __c45, 0) as any as S.Schema<UpdateIntegrationsEnvironmentMappingPartialRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<OrganizationIntegration>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9540,8 +9628,8 @@ export const updateMember: API.OperationMethod<
   UpdateMemberError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<UpdateMemberRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<OrganizationMember>,
+  input: __S(1472, __c46, 0) as any as S.Schema<UpdateMemberRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<OrganizationMember>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9557,8 +9645,8 @@ export const updateMembersPartial: API.OperationMethod<
   UpdateMembersPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<UpdateMembersPartialRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<OrganizationMember>,
+  input: __S(1568, __c49, 0) as any as S.Schema<UpdateMembersPartialRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<OrganizationMember>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9575,8 +9663,8 @@ export const updateOrganizationsProject: API.OperationMethod<
   UpdateOrganizationsProjectError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<UpdateOrganizationsProjectRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  input: __S(1600, __c50, 0) as any as S.Schema<UpdateOrganizationsProjectRequest>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9594,11 +9682,11 @@ export const updateOrganizationsProjectsAccessControlManagement: API.OperationMe
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1568,
-    __c49,
+    1632,
+    __c51,
     0,
   ) as any as S.Schema<UpdateOrganizationsProjectsAccessControlManagementRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AccessControlManagement>,
+  output: __S(4672, __c146, 0) as any as S.Schema<AccessControlManagement>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9620,11 +9708,11 @@ export const updateOrganizationsProjectsCompleteProductOnboardingPartial: API.Op
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1600,
-    __c50,
+    1664,
+    __c52,
     0,
   ) as any as S.Schema<UpdateOrganizationsProjectsCompleteProductOnboardingPartialRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9642,11 +9730,11 @@ export const updateOrganizationsProjectsDefaultReleaseCondition: API.OperationMe
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1632,
-    __c51,
+    1696,
+    __c53,
     0,
   ) as any as S.Schema<UpdateOrganizationsProjectsDefaultReleaseConditionRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9664,11 +9752,11 @@ export const updateOrganizationsProjectsExperimentsConfigPartial: API.OperationM
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1664,
-    __c52,
+    1728,
+    __c54,
     0,
   ) as any as S.Schema<UpdateOrganizationsProjectsExperimentsConfigPartialRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9686,11 +9774,11 @@ export const updateOrganizationsProjectsLogsConfigPartial: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1696,
-    __c53,
+    1760,
+    __c55,
     0,
   ) as any as S.Schema<UpdateOrganizationsProjectsLogsConfigPartialRequest>,
-  output: __S(5024, __c157, 0) as any as S.Schema<TeamLogsConfig>,
+  output: __S(5152, __c161, 0) as any as S.Schema<TeamLogsConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9711,8 +9799,8 @@ export const updateOrganizationsProjectsPartial: API.OperationMethod<
   UpdateOrganizationsProjectsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<UpdateOrganizationsProjectsPartialRequest>,
-  output: __S(2198, __c68, 22) as any as S.Schema<ProjectBackwardCompat>,
+  input: __S(1792, __c56, 0) as any as S.Schema<UpdateOrganizationsProjectsPartialRequest>,
+  output: __S(2262, __c70, 22) as any as S.Schema<ProjectBackwardCompat>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9730,11 +9818,11 @@ export const updateOrganizationsProjectsTracingConfigPartial: API.OperationMetho
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1760,
-    __c55,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<UpdateOrganizationsProjectsTracingConfigPartialRequest>,
-  output: __S(5120, __c160, 0) as any as S.Schema<TeamTracingConfig>,
+  output: __S(5248, __c164, 0) as any as S.Schema<TeamTracingConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9750,8 +9838,8 @@ export const updatePartial: API.OperationMethod<
   UpdatePartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<UpdatePartialRequest>,
-  output: __S(4198, __c131, 6) as any as S.Schema<OrganizationOutput>,
+  input: __S(1856, __c58, 0) as any as S.Schema<UpdatePartialRequest>,
+  output: __S(4262, __c133, 6) as any as S.Schema<OrganizationOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9768,8 +9856,8 @@ export const updateRole: API.OperationMethod<
   UpdateRoleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<UpdateRoleRequest>,
-  output: __S(2400, __c75, 0) as any as S.Schema<Role>,
+  input: __S(1920, __c60, 0) as any as S.Schema<UpdateRoleRequest>,
+  output: __S(2464, __c77, 0) as any as S.Schema<Role>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9786,8 +9874,8 @@ export const updateRolesPartial: API.OperationMethod<
   UpdateRolesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<UpdateRolesPartialRequest>,
-  output: __S(2400, __c75, 0) as any as S.Schema<Role>,
+  input: __S(1952, __c61, 0) as any as S.Schema<UpdateRolesPartialRequest>,
+  output: __S(2464, __c77, 0) as any as S.Schema<Role>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9803,8 +9891,8 @@ export const updateServiceAccountsApiKeysPartial: API.OperationMethod<
   UpdateServiceAccountsApiKeysPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<UpdateServiceAccountsApiKeysPartialRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<ServiceAccountAPIKey>,
+  input: __S(1984, __c62, 0) as any as S.Schema<UpdateServiceAccountsApiKeysPartialRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<ServiceAccountAPIKey>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9820,8 +9908,8 @@ export const updateServiceAccountsPartial: API.OperationMethod<
   UpdateServiceAccountsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<UpdateServiceAccountsPartialRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(2016, __c63, 0) as any as S.Schema<UpdateServiceAccountsPartialRequest>,
+  output: __S(2688, __c84, 0) as any as S.Schema<ServiceAccount>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -9859,6 +9947,64 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/invites/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListInvitesRequest" });
+    case 1:
+      return S.Array(__S(1536, __c48, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          next: S.optional(S.NullOr(S.String)),
+          previous: S.optional(S.NullOr(S.String)),
+          results: S.optional(__S(33, __c1, 1)),
+        }),
+      ).annotate({ identifier: "PaginatedOrganizationInviteListOutput" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/legal_documents/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListLegalDocumentsRequest" });
+    case 1:
+      return S.Array(__S(2081, __c65, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          next: S.optional(S.NullOr(S.String)),
+          previous: S.optional(S.NullOr(S.String)),
+          results: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "PaginatedLegalDocumentDTOList" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
           email_domain: S.optional(S.String.pipe(T.Query())),
           levels: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -9877,19 +10023,19 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "ListMembersRequest" });
     case 1:
-      return S.Array(__S(2528, __c79, 0));
+      return S.Array(__S(2592, __c81, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(33, __c1, 1)),
+          results: S.optional(__S(97, __c3, 1)),
         }),
       ).annotate({ identifier: "PaginatedOrganizationMemberList" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9906,19 +10052,19 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "ListMembersInOtherRequest" });
     case 1:
-      return S.Array(__S(5248, __c164, 0));
+      return S.Array(__S(5312, __c166, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(65, __c2, 1),
+          results: __S(129, __c4, 1),
         }),
       ).annotate({ identifier: "PaginatedUserBasicList" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9940,29 +10086,29 @@ function __c3(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           client_id: S.optional(S.String),
-          redirect_uris_list: S.optional(__S(4224, __c132, 0)),
+          redirect_uris_list: S.optional(__S(4288, __c134, 0)),
           is_verified: S.optional(S.Boolean),
           is_cimd_client: S.Boolean,
           provisioning_status: S.String,
-          provisioning_review: S.NullOr(__S(2114, __c66, 2)),
+          provisioning_review: S.NullOr(__S(2178, __c68, 2)),
           created: S.optional(S.String),
           updated: S.optional(S.String),
         }),
       ).annotate({ identifier: "OrganizationOAuthApplication" });
     case 2:
-      return S.Array(__S(97, __c3, 1));
+      return S.Array(__S(161, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(98, __c3, 2)),
+          results: S.optional(__S(162, __c5, 2)),
         }),
       ).annotate({ identifier: "PaginatedOrganizationOAuthApplicationList" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9996,23 +10142,23 @@ function __c4(j: number): any {
           is_demo: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           access_control: S.optional(S.Boolean),
-          tags: S.optional(__S(4224, __c132, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "ProjectBackwardCompatBasic" });
     case 2:
-      return S.Array(__S(129, __c4, 1));
+      return S.Array(__S(193, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(130, __c4, 2)),
+          results: S.optional(__S(194, __c6, 2)),
         }),
       ).annotate({ identifier: "PaginatedProjectBackwardCompatBasicList" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10032,22 +10178,22 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           restriction_type: S.String,
-          distinct_ids: __S(4224, __c132, 0),
-          session_ids: __S(4224, __c132, 0),
-          event_names: __S(4224, __c132, 0),
-          event_uuids: __S(4224, __c132, 0),
-          pipelines: __S(4256, __c133, 0),
+          distinct_ids: __S(4288, __c134, 0),
+          session_ids: __S(4288, __c134, 0),
+          event_names: __S(4288, __c134, 0),
+          event_uuids: __S(4288, __c134, 0),
+          pipelines: __S(4320, __c135, 0),
         }),
       ).annotate({ identifier: "EventIngestionRestriction" });
     case 2:
-      return S.Array(__S(161, __c5, 1));
+      return S.Array(__S(225, __c7, 1));
     case 3:
-      return S.suspend(() => __S(162, __c5, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(226, __c7, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListOrganizationsProjectsEventIngestionRestrictionsResponse",
       });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10064,19 +10210,19 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "ListRoleExternalReferencesRequest" });
     case 1:
-      return S.Array(__S(2464, __c77, 0));
+      return S.Array(__S(2528, __c79, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(193, __c6, 1)),
+          results: S.optional(__S(257, __c8, 1)),
         }),
       ).annotate({ identifier: "PaginatedRoleExternalReferenceList" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10089,19 +10235,19 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "ListRolesRequest" });
     case 1:
-      return S.Array(__S(2400, __c75, 0));
+      return S.Array(__S(2464, __c77, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(225, __c7, 1)),
+          results: S.optional(__S(289, __c9, 1)),
         }),
       ).annotate({ identifier: "PaginatedRoleList" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10119,91 +10265,19 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "ListRolesRoleMembershipsRequest" });
     case 1:
-      return S.Array(__S(2560, __c80, 0));
+      return S.Array(__S(2624, __c82, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(257, __c8, 1)),
+          results: S.optional(__S(321, __c10, 1)),
         }),
       ).annotate({ identifier: "PaginatedRoleMembershipListOutput" });
   }
 }
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/service_accounts/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListServiceAccountsRequest" });
-    case 1:
-      return S.Array(__S(2624, __c82, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          next: S.optional(S.NullOr(S.String)),
-          previous: S.optional(S.NullOr(S.String)),
-          results: __S(289, __c9, 1),
-        }),
-      ).annotate({ identifier: "PaginatedServiceAccountList" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/service_accounts/{id}/api_keys/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListServiceAccountsApiKeysRequest" });
-    case 1:
-      return S.Array(__S(352, __c11, 0));
-    case 2:
-      return S.suspend(() => __S(321, __c10, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListServiceAccountsApiKeysResponse",
-      });
-  }
-}
 function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          label: S.String,
-          mask_value: S.NullOr(S.String),
-          description: S.NullOr(S.String),
-          last_rolled_at: S.NullOr(S.String),
-          scopes: __S(4224, __c132, 0),
-          scoped_teams: S.NullOr(__S(4160, __c130, 0)),
-          scoped_organizations: S.NullOr(__S(4224, __c132, 0)),
-          created_at: S.String,
-          last_used_at: S.NullOr(S.String),
-          expires_at: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ServiceAccountAPIKey" });
-  }
-}
-function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10222,7 +10296,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateDomainRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10239,7 +10313,79 @@ function __c13(j: number): any {
       ).annotate({ identifier: "OrganizationDomain" });
   }
 }
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/service_accounts/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListServiceAccountsRequest" });
+    case 1:
+      return S.Array(__S(2688, __c84, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.optional(S.NullOr(S.String)),
+          previous: S.optional(S.NullOr(S.String)),
+          results: __S(417, __c13, 1),
+        }),
+      ).annotate({ identifier: "PaginatedServiceAccountList" });
+  }
+}
 function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/service_accounts/{id}/api_keys/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListServiceAccountsApiKeysRequest" });
+    case 1:
+      return S.Array(__S(480, __c15, 0));
+    case 2:
+      return S.suspend(() => __S(449, __c14, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListServiceAccountsApiKeysResponse",
+      });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          label: S.String,
+          mask_value: S.NullOr(S.String),
+          description: S.NullOr(S.String),
+          last_rolled_at: S.NullOr(S.String),
+          scopes: __S(4288, __c134, 0),
+          scoped_teams: S.NullOr(__S(4224, __c132, 0)),
+          scoped_organizations: S.NullOr(__S(4288, __c134, 0)),
+          created_at: S.String,
+          last_used_at: S.NullOr(S.String),
+          expires_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ServiceAccountAPIKey" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10256,7 +10402,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "MembersDestroyRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10282,9 +10428,9 @@ function __c15(j: number): any {
           mask_value: S.NullOr(S.String),
           description: S.NullOr(S.String),
           last_rolled_at: S.NullOr(S.String),
-          scopes: __S(4224, __c132, 0),
-          scoped_teams: S.NullOr(__S(4160, __c130, 0)),
-          scoped_organizations: S.NullOr(__S(4224, __c132, 0)),
+          scopes: __S(4288, __c134, 0),
+          scoped_teams: S.NullOr(__S(4224, __c132, 0)),
+          scoped_organizations: S.NullOr(__S(4288, __c134, 0)),
           created_at: S.String,
           last_used_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
@@ -10294,13 +10440,13 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          service_account: __S(2624, __c82, 0),
-          key: __S(481, __c15, 1),
+          service_account: __S(2688, __c84, 0),
+          key: __S(545, __c17, 1),
         }),
       ).annotate({ identifier: "ServiceAccountAPIKeyMoveResult" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10310,8 +10456,8 @@ function __c16(j: number): any {
           name: S.optional(S.String),
           logo_media_id: S.optional(S.NullOr(S.String)),
           product_description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4224, __c132, 0)),
-          app_urls: S.optional(__S(2176, __c68, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
+          app_urls: S.optional(__S(2240, __c70, 0)),
           anonymize_ips: S.optional(S.Boolean),
           completed_snippet_onboarding: S.optional(S.Boolean),
           test_account_filters: S.optional(S.Unknown),
@@ -10320,7 +10466,7 @@ function __c16(j: number): any {
           is_demo: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           data_attributes: S.optional(S.Unknown),
-          person_display_name_properties: S.optional(S.NullOr(__S(4224, __c132, 0))),
+          person_display_name_properties: S.optional(S.NullOr(__S(4288, __c134, 0))),
           autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
           autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
           autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
@@ -10334,9 +10480,9 @@ function __c16(j: number): any {
           session_recording_linked_flag: S.optional(S.Unknown),
           session_recording_network_payload_capture_config: S.optional(S.Unknown),
           session_recording_masking_config: S.optional(S.Unknown),
-          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2240, __c70, 0))),
           session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
           session_recording_trigger_groups: S.optional(S.Unknown),
           session_recording_retention_period: S.optional(S.String),
@@ -10346,8 +10492,8 @@ function __c16(j: number): any {
           week_start_day: S.optional(S.NullOr(S.Number)),
           primary_dashboard: S.optional(S.NullOr(S.Number)),
           home_tab_dashboard: S.optional(S.NullOr(S.Number)),
-          live_events_columns: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          recording_domains: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          live_events_columns: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recording_domains: S.optional(S.NullOr(__S(2240, __c70, 0))),
           inject_web_apps: S.optional(S.NullOr(S.Boolean)),
           extra_settings: S.optional(S.Unknown),
           modifiers: S.optional(S.Unknown),
@@ -10358,14 +10504,14 @@ function __c16(j: number): any {
           receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
           business_model: S.optional(S.NullOr(S.Unknown)),
           conversations_enabled: S.optional(S.NullOr(S.Boolean)),
-          conversations_settings: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          conversations_settings: S.optional(S.NullOr(__S(4384, __c137, 0))),
           logs_settings: S.optional(S.Unknown),
           proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
-          revenue_analytics_config: S.optional(__S(2177, __c68, 1)),
-          marketing_analytics_config: S.optional(__S(2185, __c68, 9)),
-          customer_analytics_config: S.optional(__S(2190, __c68, 14)),
-          workflows_config: S.optional(__S(2192, __c68, 16)),
-          feature_flag_policy_config: S.optional(__S(2193, __c68, 17)),
+          revenue_analytics_config: S.optional(__S(2241, __c70, 1)),
+          marketing_analytics_config: S.optional(__S(2249, __c70, 9)),
+          customer_analytics_config: S.optional(__S(2254, __c70, 14)),
+          workflows_config: S.optional(__S(2256, __c70, 16)),
+          feature_flag_policy_config: S.optional(__S(2257, __c70, 17)),
           base_currency: S.optional(S.String),
           capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
           cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
@@ -10387,7 +10533,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "OrganizationsProjectsAddProductIntentPartialUpdateRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10413,12 +10559,12 @@ function __c17(j: number): any {
           created_at: S.String,
           is_pending_deletion: S.NullOr(S.Boolean),
           deletion_scheduled_at: S.NullOr(S.String),
-          tags: S.optional(__S(4224, __c132, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "Project" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10435,7 +10581,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "OrganizationsProjectsDefaultEvaluationContextsDestroyRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10452,7 +10598,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "OrganizationsProjectsDestroyRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10470,7 +10616,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "OrganizationsProjectsEvaluationContextSuggestionsDestroyRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10480,8 +10626,8 @@ function __c21(j: number): any {
           name: S.optional(S.String),
           logo_media_id: S.optional(S.NullOr(S.String)),
           product_description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4224, __c132, 0)),
-          app_urls: S.optional(__S(2176, __c68, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
+          app_urls: S.optional(__S(2240, __c70, 0)),
           anonymize_ips: S.optional(S.Boolean),
           completed_snippet_onboarding: S.optional(S.Boolean),
           test_account_filters: S.optional(S.Unknown),
@@ -10490,7 +10636,7 @@ function __c21(j: number): any {
           is_demo: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           data_attributes: S.optional(S.Unknown),
-          person_display_name_properties: S.optional(S.NullOr(__S(4224, __c132, 0))),
+          person_display_name_properties: S.optional(S.NullOr(__S(4288, __c134, 0))),
           autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
           autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
           autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
@@ -10504,9 +10650,9 @@ function __c21(j: number): any {
           session_recording_linked_flag: S.optional(S.Unknown),
           session_recording_network_payload_capture_config: S.optional(S.Unknown),
           session_recording_masking_config: S.optional(S.Unknown),
-          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2240, __c70, 0))),
           session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
           session_recording_trigger_groups: S.optional(S.Unknown),
           session_recording_retention_period: S.optional(S.String),
@@ -10516,8 +10662,8 @@ function __c21(j: number): any {
           week_start_day: S.optional(S.NullOr(S.Number)),
           primary_dashboard: S.optional(S.NullOr(S.Number)),
           home_tab_dashboard: S.optional(S.NullOr(S.Number)),
-          live_events_columns: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          recording_domains: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          live_events_columns: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recording_domains: S.optional(S.NullOr(__S(2240, __c70, 0))),
           inject_web_apps: S.optional(S.NullOr(S.Boolean)),
           extra_settings: S.optional(S.Unknown),
           modifiers: S.optional(S.Unknown),
@@ -10528,14 +10674,14 @@ function __c21(j: number): any {
           receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
           business_model: S.optional(S.NullOr(S.Unknown)),
           conversations_enabled: S.optional(S.NullOr(S.Boolean)),
-          conversations_settings: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          conversations_settings: S.optional(S.NullOr(__S(4384, __c137, 0))),
           logs_settings: S.optional(S.Unknown),
           proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
-          revenue_analytics_config: S.optional(__S(2177, __c68, 1)),
-          marketing_analytics_config: S.optional(__S(2185, __c68, 9)),
-          customer_analytics_config: S.optional(__S(2190, __c68, 14)),
-          workflows_config: S.optional(__S(2192, __c68, 16)),
-          feature_flag_policy_config: S.optional(__S(2193, __c68, 17)),
+          revenue_analytics_config: S.optional(__S(2241, __c70, 1)),
+          marketing_analytics_config: S.optional(__S(2249, __c70, 9)),
+          customer_analytics_config: S.optional(__S(2254, __c70, 14)),
+          workflows_config: S.optional(__S(2256, __c70, 16)),
+          feature_flag_policy_config: S.optional(__S(2257, __c70, 17)),
           base_currency: S.optional(S.String),
           capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
           cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
@@ -10559,7 +10705,71 @@ function __c21(j: number): any {
       });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          domain_scope: S.optional(S.NullOr(S.Unknown)),
+          config_scope: S.optional(S.NullOr(S.Unknown)),
+          organization_domain_ids: S.optional(__S(4288, __c134, 0)),
+          oidc_issuer_url: S.optional(S.String),
+          oidc_client_id: S.optional(S.String),
+          oidc_client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          saml_entity_id: S.optional(S.NullOr(S.String)),
+          saml_acs_url: S.optional(S.NullOr(S.String)),
+          saml_x509_cert: S.optional(S.NullOr(S.String)),
+          scim_enabled: S.optional(S.Boolean),
+          id_jag_issuer_url: S.optional(S.NullOr(S.String)),
+          id_jag_jwks_url: S.optional(S.NullOr(S.String)),
+          id_jag_allowed_clients: S.optional(__S(4288, __c134, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/identity_provider_configs/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateIdentityProviderConfigRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.String),
+          domain_scope: S.optional(S.NullOr(S.Unknown)),
+          config_scope: S.optional(S.NullOr(S.Unknown)),
+          organization_domain_ids: S.optional(__S(4288, __c134, 0)),
+          created_at: S.String,
+          updated_at: S.String,
+          has_saml: S.Boolean,
+          has_oidc: S.Boolean,
+          has_oidc_client_secret: S.Boolean,
+          oidc_issuer_url: S.optional(S.String),
+          oidc_client_id: S.optional(S.String),
+          saml_relay_state: S.String,
+          saml_entity_id: S.optional(S.NullOr(S.String)),
+          saml_acs_url: S.optional(S.NullOr(S.String)),
+          saml_x509_cert: S.optional(S.NullOr(S.String)),
+          has_scim: S.Boolean,
+          scim_enabled: S.optional(S.Boolean),
+          scim_base_url: S.String,
+          scim_bearer_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
+          has_id_jag: S.Boolean,
+          id_jag_issuer_url: S.optional(S.NullOr(S.String)),
+          id_jag_jwks_url: S.optional(S.NullOr(S.String)),
+          id_jag_allowed_clients: S.optional(__S(4288, __c134, 0)),
+          id_jag_registered_by_application_name: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "IdentityProviderConfigOutput" });
+  }
+}
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10569,8 +10779,8 @@ function __c22(j: number): any {
           name: S.optional(S.String),
           logo_media_id: S.optional(S.NullOr(S.String)),
           product_description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4224, __c132, 0)),
-          app_urls: S.optional(__S(2176, __c68, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
+          app_urls: S.optional(__S(2240, __c70, 0)),
           anonymize_ips: S.optional(S.Boolean),
           completed_snippet_onboarding: S.optional(S.Boolean),
           test_account_filters: S.optional(S.Unknown),
@@ -10579,7 +10789,7 @@ function __c22(j: number): any {
           is_demo: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           data_attributes: S.optional(S.Unknown),
-          person_display_name_properties: S.optional(S.NullOr(__S(4224, __c132, 0))),
+          person_display_name_properties: S.optional(S.NullOr(__S(4288, __c134, 0))),
           autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
           autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
           autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
@@ -10593,9 +10803,9 @@ function __c22(j: number): any {
           session_recording_linked_flag: S.optional(S.Unknown),
           session_recording_network_payload_capture_config: S.optional(S.Unknown),
           session_recording_masking_config: S.optional(S.Unknown),
-          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2240, __c70, 0))),
           session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
           session_recording_trigger_groups: S.optional(S.Unknown),
           session_recording_retention_period: S.optional(S.String),
@@ -10605,8 +10815,8 @@ function __c22(j: number): any {
           week_start_day: S.optional(S.NullOr(S.Number)),
           primary_dashboard: S.optional(S.NullOr(S.Number)),
           home_tab_dashboard: S.optional(S.NullOr(S.Number)),
-          live_events_columns: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          recording_domains: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          live_events_columns: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recording_domains: S.optional(S.NullOr(__S(2240, __c70, 0))),
           inject_web_apps: S.optional(S.NullOr(S.Boolean)),
           extra_settings: S.optional(S.Unknown),
           modifiers: S.optional(S.Unknown),
@@ -10617,14 +10827,14 @@ function __c22(j: number): any {
           receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
           business_model: S.optional(S.NullOr(S.Unknown)),
           conversations_enabled: S.optional(S.NullOr(S.Boolean)),
-          conversations_settings: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          conversations_settings: S.optional(S.NullOr(__S(4384, __c137, 0))),
           logs_settings: S.optional(S.Unknown),
           proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
-          revenue_analytics_config: S.optional(__S(2177, __c68, 1)),
-          marketing_analytics_config: S.optional(__S(2185, __c68, 9)),
-          customer_analytics_config: S.optional(__S(2190, __c68, 14)),
-          workflows_config: S.optional(__S(2192, __c68, 16)),
-          feature_flag_policy_config: S.optional(__S(2193, __c68, 17)),
+          revenue_analytics_config: S.optional(__S(2241, __c70, 1)),
+          marketing_analytics_config: S.optional(__S(2249, __c70, 9)),
+          customer_analytics_config: S.optional(__S(2254, __c70, 14)),
+          workflows_config: S.optional(__S(2256, __c70, 16)),
+          feature_flag_policy_config: S.optional(__S(2257, __c70, 17)),
           base_currency: S.optional(S.String),
           capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
           cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
@@ -10646,7 +10856,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "OrganizationsProjectsResetTokenPartialUpdateRequest" });
   }
 }
-function __c23(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10665,71 +10875,7 @@ function __c23(j: number): any {
       });
   }
 }
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          domain_scope: S.optional(S.NullOr(S.Unknown)),
-          config_scope: S.optional(S.NullOr(S.Unknown)),
-          organization_domain_ids: S.optional(__S(4224, __c132, 0)),
-          oidc_issuer_url: S.optional(S.String),
-          oidc_client_id: S.optional(S.String),
-          oidc_client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          saml_entity_id: S.optional(S.NullOr(S.String)),
-          saml_acs_url: S.optional(S.NullOr(S.String)),
-          saml_x509_cert: S.optional(S.NullOr(S.String)),
-          scim_enabled: S.optional(S.Boolean),
-          id_jag_issuer_url: S.optional(S.NullOr(S.String)),
-          id_jag_jwks_url: S.optional(S.NullOr(S.String)),
-          id_jag_allowed_clients: S.optional(__S(4224, __c132, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/organizations/{organization_id}/identity_provider_configs/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateIdentityProviderConfigRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.optional(S.String),
-          domain_scope: S.optional(S.NullOr(S.Unknown)),
-          config_scope: S.optional(S.NullOr(S.Unknown)),
-          organization_domain_ids: S.optional(__S(4224, __c132, 0)),
-          created_at: S.String,
-          updated_at: S.String,
-          has_saml: S.Boolean,
-          has_oidc: S.Boolean,
-          has_oidc_client_secret: S.Boolean,
-          oidc_issuer_url: S.optional(S.String),
-          oidc_client_id: S.optional(S.String),
-          saml_relay_state: S.String,
-          saml_entity_id: S.optional(S.NullOr(S.String)),
-          saml_acs_url: S.optional(S.NullOr(S.String)),
-          saml_x509_cert: S.optional(S.NullOr(S.String)),
-          has_scim: S.Boolean,
-          scim_enabled: S.optional(S.Boolean),
-          scim_base_url: S.String,
-          scim_bearer_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          has_id_jag: S.Boolean,
-          id_jag_issuer_url: S.optional(S.NullOr(S.String)),
-          id_jag_jwks_url: S.optional(S.NullOr(S.String)),
-          id_jag_allowed_clients: S.optional(__S(4224, __c132, 0)),
-          id_jag_registered_by_application_name: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "IdentityProviderConfigOutput" });
-  }
-}
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10752,7 +10898,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "OrganizationRemoveBlockedMembersResponse" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10769,7 +10915,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "RoleExternalReferencesDestroyRequest" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10786,7 +10932,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "RolesDestroyRequest" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10804,7 +10950,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "RolesRoleMembershipsDestroyRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10822,7 +10968,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ServiceAccountsApiKeysDestroyRequest" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10841,7 +10987,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ServiceAccountsApiKeysRollRequest" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10858,7 +11004,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ServiceAccountsDisableCreateRequest" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10873,55 +11019,6 @@ function __c33(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ServiceAccountsEnableCreateRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          logo_media_id: S.optional(S.NullOr(S.String)),
-          enforce_2fa: S.optional(S.NullOr(S.Boolean)),
-          enforce_verified_domains: S.optional(S.NullOr(S.Boolean)),
-          enforce_exclusive_membership: S.optional(S.Boolean),
-          members_can_invite: S.optional(S.NullOr(S.Boolean)),
-          members_can_create_projects: S.optional(S.NullOr(S.Boolean)),
-          members_can_use_personal_api_keys: S.optional(S.Boolean),
-          members_can_see_org_members: S.optional(S.Boolean),
-          allow_publicly_shared_resources: S.optional(S.Boolean),
-          read_only_mcp_access: S.optional(S.NullOr(S.Boolean)),
-          member_notice: S.optional(S.NullOr(__S(4193, __c131, 1))),
-          is_ai_data_processing_approved: S.optional(S.NullOr(S.Boolean)),
-          is_ai_training_opted_in: S.optional(S.NullOr(S.Boolean)),
-          default_anonymize_ips: S.optional(S.Boolean),
-          default_role_id: S.optional(S.NullOr(S.String)),
-          ip_restrictions: S.optional(__S(4224, __c132, 0)),
-          ip_restrictions_enabled: S.optional(S.Boolean),
-          ip_restrictions_excluded_feature_areas: S.optional(__S(4256, __c133, 0)),
-          ip_restrictions_excluded_user_ids: S.optional(__S(4160, __c130, 0)),
-          ip_restrictions_expected_excluded_user_ids: S.optional(__S(4160, __c130, 0)),
-        }).pipe(T.Http({ method: "PUT", uri: "/api/organizations/{id}/", code: 200 })),
-      ).annotate({ identifier: "UpdateRequest" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          cimd_url: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/organizations/{organization_id}/cimd_verification_tokens/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateCimdVerificationTokensPartialRequest" });
   }
 }
 function __c36(j: number): any {
@@ -10953,6 +11050,55 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          logo_media_id: S.optional(S.NullOr(S.String)),
+          enforce_2fa: S.optional(S.NullOr(S.Boolean)),
+          enforce_verified_domains: S.optional(S.NullOr(S.Boolean)),
+          enforce_exclusive_membership: S.optional(S.Boolean),
+          members_can_invite: S.optional(S.NullOr(S.Boolean)),
+          members_can_create_projects: S.optional(S.NullOr(S.Boolean)),
+          members_can_use_personal_api_keys: S.optional(S.Boolean),
+          members_can_see_org_members: S.optional(S.Boolean),
+          allow_publicly_shared_resources: S.optional(S.Boolean),
+          read_only_mcp_access: S.optional(S.NullOr(S.Boolean)),
+          member_notice: S.optional(S.NullOr(__S(4257, __c133, 1))),
+          is_ai_data_processing_approved: S.optional(S.NullOr(S.Boolean)),
+          is_ai_training_opted_in: S.optional(S.NullOr(S.Boolean)),
+          default_anonymize_ips: S.optional(S.Boolean),
+          default_role_id: S.optional(S.NullOr(S.String)),
+          ip_restrictions: S.optional(__S(4288, __c134, 0)),
+          ip_restrictions_enabled: S.optional(S.Boolean),
+          ip_restrictions_excluded_feature_areas: S.optional(__S(4320, __c135, 0)),
+          ip_restrictions_excluded_user_ids: S.optional(__S(4224, __c132, 0)),
+          ip_restrictions_expected_excluded_user_ids: S.optional(__S(4224, __c132, 0)),
+        }).pipe(T.Http({ method: "PUT", uri: "/api/organizations/{id}/", code: 200 })),
+      ).annotate({ identifier: "UpdateRequest" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          cimd_url: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/organizations/{organization_id}/cimd_verification_tokens/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateCimdVerificationTokensPartialRequest" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           organization_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
@@ -10968,7 +11114,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "UpdateCrossProjectDashboardsPartialRequest" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10989,7 +11135,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "UpdateCrossProjectDashboardsTilesPartialRequest" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11009,7 +11155,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "UpdateDomainRequest" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11029,7 +11175,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "UpdateDomainsPartialRequest" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11039,7 +11185,7 @@ function __c41(j: number): any {
           name: S.optional(S.String),
           domain_scope: S.optional(S.NullOr(S.Unknown)),
           config_scope: S.optional(S.NullOr(S.Unknown)),
-          organization_domain_ids: S.optional(__S(4224, __c132, 0)),
+          organization_domain_ids: S.optional(__S(4288, __c134, 0)),
           oidc_issuer_url: S.optional(S.String),
           oidc_client_id: S.optional(S.String),
           oidc_client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -11049,7 +11195,7 @@ function __c41(j: number): any {
           scim_enabled: S.optional(S.Boolean),
           id_jag_issuer_url: S.optional(S.NullOr(S.String)),
           id_jag_jwks_url: S.optional(S.NullOr(S.String)),
-          id_jag_allowed_clients: S.optional(__S(4224, __c132, 0)),
+          id_jag_allowed_clients: S.optional(__S(4288, __c134, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -11060,7 +11206,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "UpdateIdentityProviderConfigRequest" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11070,7 +11216,7 @@ function __c42(j: number): any {
           name: S.optional(S.String),
           domain_scope: S.optional(S.NullOr(S.Unknown)),
           config_scope: S.optional(S.NullOr(S.Unknown)),
-          organization_domain_ids: S.optional(__S(4224, __c132, 0)),
+          organization_domain_ids: S.optional(__S(4288, __c134, 0)),
           oidc_issuer_url: S.optional(S.String),
           oidc_client_id: S.optional(S.String),
           oidc_client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -11080,7 +11226,7 @@ function __c42(j: number): any {
           scim_enabled: S.optional(S.Boolean),
           id_jag_issuer_url: S.optional(S.NullOr(S.String)),
           id_jag_jwks_url: S.optional(S.NullOr(S.String)),
-          id_jag_allowed_clients: S.optional(__S(4224, __c132, 0)),
+          id_jag_allowed_clients: S.optional(__S(4288, __c134, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -11091,7 +11237,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "UpdateIdentityProviderConfigsPartialRequest" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11118,12 +11264,12 @@ function __c43(j: number): any {
           config: S.optional(S.Unknown),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          created_by: S.optional(S.NullOr(__S(5312, __c166, 0))),
         }),
       ).annotate({ identifier: "OrganizationIntegration" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11139,111 +11285,6 @@ function __c44(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateMemberRequest" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          user__uuid: S.String.pipe(T.Label()),
-          level: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/organizations/{organization_id}/members/{user__uuid}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateMembersPartialRequest" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          id: S.Number.pipe(T.Label()),
-          name: S.optional(S.String),
-          logo_media_id: S.optional(S.NullOr(S.String)),
-          product_description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4224, __c132, 0)),
-          app_urls: S.optional(__S(2176, __c68, 0)),
-          anonymize_ips: S.optional(S.Boolean),
-          completed_snippet_onboarding: S.optional(S.Boolean),
-          test_account_filters: S.optional(S.Unknown),
-          test_account_filters_default_checked: S.optional(S.NullOr(S.Boolean)),
-          path_cleaning_filters: S.optional(S.Unknown),
-          is_demo: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
-          data_attributes: S.optional(S.Unknown),
-          person_display_name_properties: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
-          autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
-          autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
-          autocapture_web_vitals_allowed_metrics: S.optional(S.Unknown),
-          autocapture_exceptions_errors_to_ignore: S.optional(S.Unknown),
-          capture_console_log_opt_in: S.optional(S.NullOr(S.Boolean)),
-          capture_performance_opt_in: S.optional(S.NullOr(S.Boolean)),
-          session_recording_opt_in: S.optional(S.Boolean),
-          session_recording_sample_rate: S.optional(S.NullOr(S.String)),
-          session_recording_minimum_duration_milliseconds: S.optional(S.NullOr(S.Number)),
-          session_recording_linked_flag: S.optional(S.Unknown),
-          session_recording_network_payload_capture_config: S.optional(S.Unknown),
-          session_recording_masking_config: S.optional(S.Unknown),
-          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2176, __c68, 0))),
-          session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
-          session_recording_trigger_groups: S.optional(S.Unknown),
-          session_recording_retention_period: S.optional(S.String),
-          session_replay_config: S.optional(S.Unknown),
-          survey_config: S.optional(S.Unknown),
-          access_control: S.optional(S.Boolean),
-          week_start_day: S.optional(S.NullOr(S.Number)),
-          primary_dashboard: S.optional(S.NullOr(S.Number)),
-          home_tab_dashboard: S.optional(S.NullOr(S.Number)),
-          live_events_columns: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          recording_domains: S.optional(S.NullOr(__S(2176, __c68, 0))),
-          inject_web_apps: S.optional(S.NullOr(S.Boolean)),
-          extra_settings: S.optional(S.Unknown),
-          modifiers: S.optional(S.Unknown),
-          has_completed_onboarding_for: S.optional(S.Unknown),
-          surveys_opt_in: S.optional(S.NullOr(S.Boolean)),
-          heatmaps_opt_in: S.optional(S.NullOr(S.Boolean)),
-          flags_persistence_default: S.optional(S.NullOr(S.Boolean)),
-          receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
-          business_model: S.optional(S.NullOr(S.Unknown)),
-          conversations_enabled: S.optional(S.NullOr(S.Boolean)),
-          conversations_settings: S.optional(S.NullOr(__S(4320, __c135, 0))),
-          logs_settings: S.optional(S.Unknown),
-          proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
-          revenue_analytics_config: S.optional(__S(2177, __c68, 1)),
-          marketing_analytics_config: S.optional(__S(2185, __c68, 9)),
-          customer_analytics_config: S.optional(__S(2190, __c68, 14)),
-          workflows_config: S.optional(__S(2192, __c68, 16)),
-          feature_flag_policy_config: S.optional(__S(2193, __c68, 17)),
-          base_currency: S.optional(S.String),
-          capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
-          cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
-          human_friendly_comparison_periods: S.optional(S.NullOr(S.Boolean)),
-          feature_flag_confirmation_enabled: S.optional(S.NullOr(S.Boolean)),
-          feature_flag_confirmation_message: S.optional(S.NullOr(S.String)),
-          default_evaluation_contexts_enabled: S.optional(S.NullOr(S.Boolean)),
-          require_evaluation_contexts: S.optional(S.NullOr(S.Boolean)),
-          default_data_theme: S.optional(S.NullOr(S.Number)),
-          onboarding_tasks: S.optional(S.Unknown),
-          web_analytics_pre_aggregated_tables_enabled: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/organizations/{organization_id}/projects/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateOrganizationsProjectRequest" });
   }
 }
 function __c47(j: number): any {
@@ -11281,7 +11322,7 @@ function __c48(j: number): any {
           email_suppressed: S.Boolean,
           level: S.optional(S.Number),
           is_expired: S.optional(S.Boolean),
-          created_by: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          created_by: S.optional(S.NullOr(__S(5312, __c166, 0))),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
           message: S.optional(S.NullOr(S.String)),
@@ -11291,6 +11332,111 @@ function __c48(j: number): any {
   }
 }
 function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          user__uuid: S.String.pipe(T.Label()),
+          level: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/organizations/{organization_id}/members/{user__uuid}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateMembersPartialRequest" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          id: S.Number.pipe(T.Label()),
+          name: S.optional(S.String),
+          logo_media_id: S.optional(S.NullOr(S.String)),
+          product_description: S.optional(S.NullOr(S.String)),
+          tags: S.optional(__S(4288, __c134, 0)),
+          app_urls: S.optional(__S(2240, __c70, 0)),
+          anonymize_ips: S.optional(S.Boolean),
+          completed_snippet_onboarding: S.optional(S.Boolean),
+          test_account_filters: S.optional(S.Unknown),
+          test_account_filters_default_checked: S.optional(S.NullOr(S.Boolean)),
+          path_cleaning_filters: S.optional(S.Unknown),
+          is_demo: S.optional(S.Boolean),
+          timezone: S.optional(S.String),
+          data_attributes: S.optional(S.Unknown),
+          person_display_name_properties: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
+          autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
+          autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
+          autocapture_web_vitals_allowed_metrics: S.optional(S.Unknown),
+          autocapture_exceptions_errors_to_ignore: S.optional(S.Unknown),
+          capture_console_log_opt_in: S.optional(S.NullOr(S.Boolean)),
+          capture_performance_opt_in: S.optional(S.NullOr(S.Boolean)),
+          session_recording_opt_in: S.optional(S.Boolean),
+          session_recording_sample_rate: S.optional(S.NullOr(S.String)),
+          session_recording_minimum_duration_milliseconds: S.optional(S.NullOr(S.Number)),
+          session_recording_linked_flag: S.optional(S.Unknown),
+          session_recording_network_payload_capture_config: S.optional(S.Unknown),
+          session_recording_masking_config: S.optional(S.Unknown),
+          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2240, __c70, 0))),
+          session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
+          session_recording_trigger_groups: S.optional(S.Unknown),
+          session_recording_retention_period: S.optional(S.String),
+          session_replay_config: S.optional(S.Unknown),
+          survey_config: S.optional(S.Unknown),
+          access_control: S.optional(S.Boolean),
+          week_start_day: S.optional(S.NullOr(S.Number)),
+          primary_dashboard: S.optional(S.NullOr(S.Number)),
+          home_tab_dashboard: S.optional(S.NullOr(S.Number)),
+          live_events_columns: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recording_domains: S.optional(S.NullOr(__S(2240, __c70, 0))),
+          inject_web_apps: S.optional(S.NullOr(S.Boolean)),
+          extra_settings: S.optional(S.Unknown),
+          modifiers: S.optional(S.Unknown),
+          has_completed_onboarding_for: S.optional(S.Unknown),
+          surveys_opt_in: S.optional(S.NullOr(S.Boolean)),
+          heatmaps_opt_in: S.optional(S.NullOr(S.Boolean)),
+          flags_persistence_default: S.optional(S.NullOr(S.Boolean)),
+          receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
+          business_model: S.optional(S.NullOr(S.Unknown)),
+          conversations_enabled: S.optional(S.NullOr(S.Boolean)),
+          conversations_settings: S.optional(S.NullOr(__S(4384, __c137, 0))),
+          logs_settings: S.optional(S.Unknown),
+          proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
+          revenue_analytics_config: S.optional(__S(2241, __c70, 1)),
+          marketing_analytics_config: S.optional(__S(2249, __c70, 9)),
+          customer_analytics_config: S.optional(__S(2254, __c70, 14)),
+          workflows_config: S.optional(__S(2256, __c70, 16)),
+          feature_flag_policy_config: S.optional(__S(2257, __c70, 17)),
+          base_currency: S.optional(S.String),
+          capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
+          cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
+          human_friendly_comparison_periods: S.optional(S.NullOr(S.Boolean)),
+          feature_flag_confirmation_enabled: S.optional(S.NullOr(S.Boolean)),
+          feature_flag_confirmation_message: S.optional(S.NullOr(S.String)),
+          default_evaluation_contexts_enabled: S.optional(S.NullOr(S.Boolean)),
+          require_evaluation_contexts: S.optional(S.NullOr(S.Boolean)),
+          default_data_theme: S.optional(S.NullOr(S.Number)),
+          onboarding_tasks: S.optional(S.Unknown),
+          web_analytics_pre_aggregated_tables_enabled: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/organizations/{organization_id}/projects/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateOrganizationsProjectRequest" });
+  }
+}
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11308,7 +11454,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationsProjectsAccessControlManagementRequest" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11318,8 +11464,8 @@ function __c50(j: number): any {
           name: S.optional(S.String),
           logo_media_id: S.optional(S.NullOr(S.String)),
           product_description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4224, __c132, 0)),
-          app_urls: S.optional(__S(2176, __c68, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
+          app_urls: S.optional(__S(2240, __c70, 0)),
           anonymize_ips: S.optional(S.Boolean),
           completed_snippet_onboarding: S.optional(S.Boolean),
           test_account_filters: S.optional(S.Unknown),
@@ -11328,7 +11474,7 @@ function __c50(j: number): any {
           is_demo: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           data_attributes: S.optional(S.Unknown),
-          person_display_name_properties: S.optional(S.NullOr(__S(4224, __c132, 0))),
+          person_display_name_properties: S.optional(S.NullOr(__S(4288, __c134, 0))),
           autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
           autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
           autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
@@ -11342,9 +11488,9 @@ function __c50(j: number): any {
           session_recording_linked_flag: S.optional(S.Unknown),
           session_recording_network_payload_capture_config: S.optional(S.Unknown),
           session_recording_masking_config: S.optional(S.Unknown),
-          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2240, __c70, 0))),
           session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
           session_recording_trigger_groups: S.optional(S.Unknown),
           session_recording_retention_period: S.optional(S.String),
@@ -11354,8 +11500,8 @@ function __c50(j: number): any {
           week_start_day: S.optional(S.NullOr(S.Number)),
           primary_dashboard: S.optional(S.NullOr(S.Number)),
           home_tab_dashboard: S.optional(S.NullOr(S.Number)),
-          live_events_columns: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          recording_domains: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          live_events_columns: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recording_domains: S.optional(S.NullOr(__S(2240, __c70, 0))),
           inject_web_apps: S.optional(S.NullOr(S.Boolean)),
           extra_settings: S.optional(S.Unknown),
           modifiers: S.optional(S.Unknown),
@@ -11366,14 +11512,14 @@ function __c50(j: number): any {
           receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
           business_model: S.optional(S.NullOr(S.Unknown)),
           conversations_enabled: S.optional(S.NullOr(S.Boolean)),
-          conversations_settings: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          conversations_settings: S.optional(S.NullOr(__S(4384, __c137, 0))),
           logs_settings: S.optional(S.Unknown),
           proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
-          revenue_analytics_config: S.optional(__S(2177, __c68, 1)),
-          marketing_analytics_config: S.optional(__S(2185, __c68, 9)),
-          customer_analytics_config: S.optional(__S(2190, __c68, 14)),
-          workflows_config: S.optional(__S(2192, __c68, 16)),
-          feature_flag_policy_config: S.optional(__S(2193, __c68, 17)),
+          revenue_analytics_config: S.optional(__S(2241, __c70, 1)),
+          marketing_analytics_config: S.optional(__S(2249, __c70, 9)),
+          customer_analytics_config: S.optional(__S(2254, __c70, 14)),
+          workflows_config: S.optional(__S(2256, __c70, 16)),
+          feature_flag_policy_config: S.optional(__S(2257, __c70, 17)),
           base_currency: S.optional(S.String),
           capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
           cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
@@ -11397,7 +11543,7 @@ function __c50(j: number): any {
       });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11407,8 +11553,8 @@ function __c51(j: number): any {
           name: S.optional(S.String),
           logo_media_id: S.optional(S.NullOr(S.String)),
           product_description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4224, __c132, 0)),
-          app_urls: S.optional(__S(2176, __c68, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
+          app_urls: S.optional(__S(2240, __c70, 0)),
           anonymize_ips: S.optional(S.Boolean),
           completed_snippet_onboarding: S.optional(S.Boolean),
           test_account_filters: S.optional(S.Unknown),
@@ -11417,7 +11563,7 @@ function __c51(j: number): any {
           is_demo: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           data_attributes: S.optional(S.Unknown),
-          person_display_name_properties: S.optional(S.NullOr(__S(4224, __c132, 0))),
+          person_display_name_properties: S.optional(S.NullOr(__S(4288, __c134, 0))),
           autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
           autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
           autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
@@ -11431,9 +11577,9 @@ function __c51(j: number): any {
           session_recording_linked_flag: S.optional(S.Unknown),
           session_recording_network_payload_capture_config: S.optional(S.Unknown),
           session_recording_masking_config: S.optional(S.Unknown),
-          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2240, __c70, 0))),
           session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
           session_recording_trigger_groups: S.optional(S.Unknown),
           session_recording_retention_period: S.optional(S.String),
@@ -11443,8 +11589,8 @@ function __c51(j: number): any {
           week_start_day: S.optional(S.NullOr(S.Number)),
           primary_dashboard: S.optional(S.NullOr(S.Number)),
           home_tab_dashboard: S.optional(S.NullOr(S.Number)),
-          live_events_columns: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          recording_domains: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          live_events_columns: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recording_domains: S.optional(S.NullOr(__S(2240, __c70, 0))),
           inject_web_apps: S.optional(S.NullOr(S.Boolean)),
           extra_settings: S.optional(S.Unknown),
           modifiers: S.optional(S.Unknown),
@@ -11455,14 +11601,14 @@ function __c51(j: number): any {
           receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
           business_model: S.optional(S.NullOr(S.Unknown)),
           conversations_enabled: S.optional(S.NullOr(S.Boolean)),
-          conversations_settings: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          conversations_settings: S.optional(S.NullOr(__S(4384, __c137, 0))),
           logs_settings: S.optional(S.Unknown),
           proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
-          revenue_analytics_config: S.optional(__S(2177, __c68, 1)),
-          marketing_analytics_config: S.optional(__S(2185, __c68, 9)),
-          customer_analytics_config: S.optional(__S(2190, __c68, 14)),
-          workflows_config: S.optional(__S(2192, __c68, 16)),
-          feature_flag_policy_config: S.optional(__S(2193, __c68, 17)),
+          revenue_analytics_config: S.optional(__S(2241, __c70, 1)),
+          marketing_analytics_config: S.optional(__S(2249, __c70, 9)),
+          customer_analytics_config: S.optional(__S(2254, __c70, 14)),
+          workflows_config: S.optional(__S(2256, __c70, 16)),
+          feature_flag_policy_config: S.optional(__S(2257, __c70, 17)),
           base_currency: S.optional(S.String),
           capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
           cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
@@ -11484,7 +11630,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationsProjectsDefaultReleaseConditionRequest" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11494,8 +11640,8 @@ function __c52(j: number): any {
           name: S.optional(S.String),
           logo_media_id: S.optional(S.NullOr(S.String)),
           product_description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4224, __c132, 0)),
-          app_urls: S.optional(__S(2176, __c68, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
+          app_urls: S.optional(__S(2240, __c70, 0)),
           anonymize_ips: S.optional(S.Boolean),
           completed_snippet_onboarding: S.optional(S.Boolean),
           test_account_filters: S.optional(S.Unknown),
@@ -11504,7 +11650,7 @@ function __c52(j: number): any {
           is_demo: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           data_attributes: S.optional(S.Unknown),
-          person_display_name_properties: S.optional(S.NullOr(__S(4224, __c132, 0))),
+          person_display_name_properties: S.optional(S.NullOr(__S(4288, __c134, 0))),
           autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
           autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
           autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
@@ -11518,9 +11664,9 @@ function __c52(j: number): any {
           session_recording_linked_flag: S.optional(S.Unknown),
           session_recording_network_payload_capture_config: S.optional(S.Unknown),
           session_recording_masking_config: S.optional(S.Unknown),
-          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2240, __c70, 0))),
           session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
           session_recording_trigger_groups: S.optional(S.Unknown),
           session_recording_retention_period: S.optional(S.String),
@@ -11530,8 +11676,8 @@ function __c52(j: number): any {
           week_start_day: S.optional(S.NullOr(S.Number)),
           primary_dashboard: S.optional(S.NullOr(S.Number)),
           home_tab_dashboard: S.optional(S.NullOr(S.Number)),
-          live_events_columns: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          recording_domains: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          live_events_columns: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recording_domains: S.optional(S.NullOr(__S(2240, __c70, 0))),
           inject_web_apps: S.optional(S.NullOr(S.Boolean)),
           extra_settings: S.optional(S.Unknown),
           modifiers: S.optional(S.Unknown),
@@ -11542,14 +11688,14 @@ function __c52(j: number): any {
           receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
           business_model: S.optional(S.NullOr(S.Unknown)),
           conversations_enabled: S.optional(S.NullOr(S.Boolean)),
-          conversations_settings: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          conversations_settings: S.optional(S.NullOr(__S(4384, __c137, 0))),
           logs_settings: S.optional(S.Unknown),
           proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
-          revenue_analytics_config: S.optional(__S(2177, __c68, 1)),
-          marketing_analytics_config: S.optional(__S(2185, __c68, 9)),
-          customer_analytics_config: S.optional(__S(2190, __c68, 14)),
-          workflows_config: S.optional(__S(2192, __c68, 16)),
-          feature_flag_policy_config: S.optional(__S(2193, __c68, 17)),
+          revenue_analytics_config: S.optional(__S(2241, __c70, 1)),
+          marketing_analytics_config: S.optional(__S(2249, __c70, 9)),
+          customer_analytics_config: S.optional(__S(2254, __c70, 14)),
+          workflows_config: S.optional(__S(2256, __c70, 16)),
+          feature_flag_policy_config: S.optional(__S(2257, __c70, 17)),
           base_currency: S.optional(S.String),
           capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
           cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
@@ -11571,16 +11717,16 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationsProjectsExperimentsConfigPartialRequest" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
           id: S.Number.pipe(T.Label()),
-          logs_distinct_id_attribute_keys: S.optional(__S(4224, __c132, 0)),
-          logs_session_id_attribute_keys: S.optional(__S(4224, __c132, 0)),
-          logs_pattern_message_keys: S.optional(__S(4224, __c132, 0)),
+          logs_distinct_id_attribute_keys: S.optional(__S(4288, __c134, 0)),
+          logs_session_id_attribute_keys: S.optional(__S(4288, __c134, 0)),
+          logs_pattern_message_keys: S.optional(__S(4288, __c134, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -11591,7 +11737,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationsProjectsLogsConfigPartialRequest" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11601,8 +11747,8 @@ function __c54(j: number): any {
           name: S.optional(S.String),
           logo_media_id: S.optional(S.NullOr(S.String)),
           product_description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4224, __c132, 0)),
-          app_urls: S.optional(__S(2176, __c68, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
+          app_urls: S.optional(__S(2240, __c70, 0)),
           anonymize_ips: S.optional(S.Boolean),
           completed_snippet_onboarding: S.optional(S.Boolean),
           test_account_filters: S.optional(S.Unknown),
@@ -11611,7 +11757,7 @@ function __c54(j: number): any {
           is_demo: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           data_attributes: S.optional(S.Unknown),
-          person_display_name_properties: S.optional(S.NullOr(__S(4224, __c132, 0))),
+          person_display_name_properties: S.optional(S.NullOr(__S(4288, __c134, 0))),
           autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
           autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
           autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
@@ -11625,9 +11771,9 @@ function __c54(j: number): any {
           session_recording_linked_flag: S.optional(S.Unknown),
           session_recording_network_payload_capture_config: S.optional(S.Unknown),
           session_recording_masking_config: S.optional(S.Unknown),
-          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2240, __c70, 0))),
           session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
           session_recording_trigger_groups: S.optional(S.Unknown),
           session_recording_retention_period: S.optional(S.String),
@@ -11637,8 +11783,8 @@ function __c54(j: number): any {
           week_start_day: S.optional(S.NullOr(S.Number)),
           primary_dashboard: S.optional(S.NullOr(S.Number)),
           home_tab_dashboard: S.optional(S.NullOr(S.Number)),
-          live_events_columns: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          recording_domains: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          live_events_columns: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recording_domains: S.optional(S.NullOr(__S(2240, __c70, 0))),
           inject_web_apps: S.optional(S.NullOr(S.Boolean)),
           extra_settings: S.optional(S.Unknown),
           modifiers: S.optional(S.Unknown),
@@ -11649,14 +11795,14 @@ function __c54(j: number): any {
           receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
           business_model: S.optional(S.NullOr(S.Unknown)),
           conversations_enabled: S.optional(S.NullOr(S.Boolean)),
-          conversations_settings: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          conversations_settings: S.optional(S.NullOr(__S(4384, __c137, 0))),
           logs_settings: S.optional(S.Unknown),
           proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
-          revenue_analytics_config: S.optional(__S(2177, __c68, 1)),
-          marketing_analytics_config: S.optional(__S(2185, __c68, 9)),
-          customer_analytics_config: S.optional(__S(2190, __c68, 14)),
-          workflows_config: S.optional(__S(2192, __c68, 16)),
-          feature_flag_policy_config: S.optional(__S(2193, __c68, 17)),
+          revenue_analytics_config: S.optional(__S(2241, __c70, 1)),
+          marketing_analytics_config: S.optional(__S(2249, __c70, 9)),
+          customer_analytics_config: S.optional(__S(2254, __c70, 14)),
+          workflows_config: S.optional(__S(2256, __c70, 16)),
+          feature_flag_policy_config: S.optional(__S(2257, __c70, 17)),
           base_currency: S.optional(S.String),
           capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
           cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
@@ -11678,15 +11824,15 @@ function __c54(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationsProjectsPartialRequest" });
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
           id: S.Number.pipe(T.Label()),
-          tracing_distinct_id_attribute_keys: S.optional(__S(4224, __c132, 0)),
-          tracing_session_id_attribute_keys: S.optional(__S(4224, __c132, 0)),
+          tracing_distinct_id_attribute_keys: S.optional(__S(4288, __c134, 0)),
+          tracing_session_id_attribute_keys: S.optional(__S(4288, __c134, 0)),
           retention_days: S.optional(S.Number),
         }).pipe(
           T.Http({
@@ -11698,7 +11844,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationsProjectsTracingConfigPartialRequest" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11715,54 +11861,18 @@ function __c56(j: number): any {
           members_can_see_org_members: S.optional(S.Boolean),
           allow_publicly_shared_resources: S.optional(S.Boolean),
           read_only_mcp_access: S.optional(S.NullOr(S.Boolean)),
-          member_notice: S.optional(S.NullOr(__S(4193, __c131, 1))),
+          member_notice: S.optional(S.NullOr(__S(4257, __c133, 1))),
           is_ai_data_processing_approved: S.optional(S.NullOr(S.Boolean)),
           is_ai_training_opted_in: S.optional(S.NullOr(S.Boolean)),
           default_anonymize_ips: S.optional(S.Boolean),
           default_role_id: S.optional(S.NullOr(S.String)),
-          ip_restrictions: S.optional(__S(4224, __c132, 0)),
+          ip_restrictions: S.optional(__S(4288, __c134, 0)),
           ip_restrictions_enabled: S.optional(S.Boolean),
-          ip_restrictions_excluded_feature_areas: S.optional(__S(4256, __c133, 0)),
-          ip_restrictions_excluded_user_ids: S.optional(__S(4160, __c130, 0)),
-          ip_restrictions_expected_excluded_user_ids: S.optional(__S(4160, __c130, 0)),
+          ip_restrictions_excluded_feature_areas: S.optional(__S(4320, __c135, 0)),
+          ip_restrictions_excluded_user_ids: S.optional(__S(4224, __c132, 0)),
+          ip_restrictions_expected_excluded_user_ids: S.optional(__S(4224, __c132, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/organizations/{id}/", code: 200 })),
       ).annotate({ identifier: "UpdatePartialRequest" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/organizations/{organization_id}/roles/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateRoleRequest" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/organizations/{organization_id}/roles/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateRolesPartialRequest" });
   }
 }
 function __c59(j: number): any {
@@ -11791,11 +11901,47 @@ function __c60(j: number): any {
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/organizations/{organization_id}/roles/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateRoleRequest" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/organizations/{organization_id}/roles/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateRolesPartialRequest" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
           key_id: S.String.pipe(T.Label()),
           label: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          scopes: S.optional(__S(4224, __c132, 0)),
-          scoped_teams: S.optional(__S(4160, __c130, 0)),
+          scopes: S.optional(__S(4288, __c134, 0)),
+          scoped_teams: S.optional(__S(4224, __c132, 0)),
           expires_at: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -11807,7 +11953,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "UpdateServiceAccountsApiKeysPartialRequest" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11825,7 +11971,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UpdateServiceAccountsPartialRequest" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11845,7 +11991,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "CreateLegalDocumentRequest" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11863,13 +12009,13 @@ function __c63(j: number): any {
           representative_email: S.optional(S.String),
           status: S.optional(S.String),
           signed_pdf_stored: S.optional(S.Boolean),
-          created_by: S.optional(S.NullOr(__S(2016, __c63, 0))),
+          created_by: S.optional(S.NullOr(__S(2080, __c65, 0))),
           created_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "LegalDocumentDTO" });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11887,7 +12033,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "CreateOauthApplicationsReviewNoteRequest" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11897,11 +12043,11 @@ function __c65(j: number): any {
           logo_uri: S.String,
           tos_uri: S.String,
           policy_uri: S.String,
-          contacts: __S(4224, __c132, 0),
-          redirect_uris: __S(4224, __c132, 0),
+          contacts: __S(4288, __c134, 0),
+          redirect_uris: __S(4288, __c134, 0),
           jwks_uri: S.String,
           authentication: S.String,
-          scopes: __S(4224, __c132, 0),
+          scopes: __S(4288, __c134, 0),
           uses_default_scopes: S.Boolean,
           needs_signing_key: S.Boolean,
           can_create_accounts: S.Boolean,
@@ -11916,19 +12062,19 @@ function __c65(j: number): any {
           id: S.String,
           name: S.optional(S.String),
           client_id: S.optional(S.String),
-          redirect_uris_list: __S(4224, __c132, 0),
+          redirect_uris_list: __S(4288, __c134, 0),
           is_verified: S.optional(S.Boolean),
           is_cimd_client: S.Boolean,
           provisioning_status: S.String,
-          provisioning_review: S.NullOr(__S(2114, __c66, 2)),
+          provisioning_review: S.NullOr(__S(2178, __c68, 2)),
           created: S.String,
           updated: S.String,
-          registration: __S(2080, __c65, 0),
+          registration: __S(2144, __c67, 0),
         }),
       ).annotate({ identifier: "OrganizationOAuthApplicationDetail" });
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11941,7 +12087,7 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "PartnerReviewEvent" });
     case 1:
-      return S.Array(__S(2112, __c66, 0));
+      return S.Array(__S(2176, __c68, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11949,12 +12095,12 @@ function __c66(j: number): any {
           opened_at: S.String,
           decided_at: S.NullOr(S.String),
           partner_message: S.String,
-          timeline: __S(2113, __c66, 1),
+          timeline: __S(2177, __c68, 1),
         }),
       ).annotate({ identifier: "PartnerReview" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11962,8 +12108,8 @@ function __c67(j: number): any {
           organization_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           product_description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4224, __c132, 0)),
-          app_urls: S.optional(__S(2176, __c68, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
+          app_urls: S.optional(__S(2240, __c70, 0)),
           anonymize_ips: S.optional(S.Boolean),
           completed_snippet_onboarding: S.optional(S.Boolean),
           test_account_filters: S.optional(S.Unknown),
@@ -11972,7 +12118,7 @@ function __c67(j: number): any {
           is_demo: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           data_attributes: S.optional(S.Unknown),
-          person_display_name_properties: S.optional(S.NullOr(__S(4224, __c132, 0))),
+          person_display_name_properties: S.optional(S.NullOr(__S(4288, __c134, 0))),
           autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
           autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
           autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
@@ -11986,9 +12132,9 @@ function __c67(j: number): any {
           session_recording_linked_flag: S.optional(S.Unknown),
           session_recording_network_payload_capture_config: S.optional(S.Unknown),
           session_recording_masking_config: S.optional(S.Unknown),
-          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2240, __c70, 0))),
           session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
           session_recording_trigger_groups: S.optional(S.Unknown),
           session_recording_retention_period: S.optional(S.String),
@@ -11997,8 +12143,8 @@ function __c67(j: number): any {
           access_control: S.optional(S.Boolean),
           week_start_day: S.optional(S.NullOr(S.Number)),
           primary_dashboard: S.optional(S.NullOr(S.Number)),
-          live_events_columns: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          recording_domains: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          live_events_columns: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recording_domains: S.optional(S.NullOr(__S(2240, __c70, 0))),
           inject_web_apps: S.optional(S.NullOr(S.Boolean)),
           extra_settings: S.optional(S.Unknown),
           modifiers: S.optional(S.Unknown),
@@ -12009,14 +12155,14 @@ function __c67(j: number): any {
           receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
           business_model: S.optional(S.NullOr(S.Unknown)),
           conversations_enabled: S.optional(S.NullOr(S.Boolean)),
-          conversations_settings: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          conversations_settings: S.optional(S.NullOr(__S(4384, __c137, 0))),
           logs_settings: S.optional(S.Unknown),
           proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
-          revenue_analytics_config: S.optional(__S(2177, __c68, 1)),
-          marketing_analytics_config: S.optional(__S(2185, __c68, 9)),
-          customer_analytics_config: S.optional(__S(2190, __c68, 14)),
-          workflows_config: S.optional(__S(2192, __c68, 16)),
-          feature_flag_policy_config: S.optional(__S(2193, __c68, 17)),
+          revenue_analytics_config: S.optional(__S(2241, __c70, 1)),
+          marketing_analytics_config: S.optional(__S(2249, __c70, 9)),
+          customer_analytics_config: S.optional(__S(2254, __c70, 14)),
+          workflows_config: S.optional(__S(2256, __c70, 16)),
+          feature_flag_policy_config: S.optional(__S(2257, __c70, 17)),
           base_currency: S.optional(S.String),
           capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
           cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
@@ -12038,7 +12184,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsProjectRequest" });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
@@ -12070,13 +12216,13 @@ function __c68(j: number): any {
         }),
       ).annotate({ identifier: "SourceMap" });
     case 3:
-      return S.Record(S.String, __S(2178, __c68, 2));
+      return S.Record(S.String, __S(2242, __c70, 2));
     case 4:
       return S.Array(S.Unknown);
     case 5:
-      return S.Record(S.String, __S(4224, __c132, 0));
+      return S.Record(S.String, __S(4288, __c134, 0));
     case 6:
-      return S.Record(S.String, __S(2181, __c68, 5));
+      return S.Record(S.String, __S(2245, __c70, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -12084,18 +12230,18 @@ function __c68(j: number): any {
         }),
       ).annotate({ identifier: "CampaignFieldPreference" });
     case 8:
-      return S.Record(S.String, __S(2183, __c68, 7));
+      return S.Record(S.String, __S(2247, __c70, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          sources_map: S.optional(__S(2179, __c68, 3)),
-          conversion_goals: S.optional(__S(2180, __c68, 4)),
+          sources_map: S.optional(__S(2243, __c70, 3)),
+          conversion_goals: S.optional(__S(2244, __c70, 4)),
           attribution_window_days: S.optional(S.Number),
           attribution_mode: S.optional(S.String),
           filter_test_accounts: S.optional(S.Boolean),
-          campaign_name_mappings: S.optional(__S(2182, __c68, 6)),
-          custom_source_mappings: S.optional(__S(2181, __c68, 5)),
-          campaign_field_preferences: S.optional(__S(2184, __c68, 8)),
+          campaign_name_mappings: S.optional(__S(2246, __c70, 6)),
+          custom_source_mappings: S.optional(__S(2245, __c70, 5)),
+          campaign_field_preferences: S.optional(__S(2248, __c70, 8)),
         }),
       ).annotate({ identifier: "TeamMarketingAnalyticsConfig" });
     case 10:
@@ -12106,16 +12252,16 @@ function __c68(j: number): any {
         }),
       ).annotate({ identifier: "TeamCustomerAnalyticsPinnedAccountProperty" });
     case 11:
-      return S.Array(__S(2186, __c68, 10));
+      return S.Array(__S(2250, __c70, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           role_id: S.String,
-          pinned_properties: __S(2187, __c68, 11),
+          pinned_properties: __S(2251, __c70, 11),
         }),
       ).annotate({ identifier: "TeamCustomerAnalyticsRoleDefaultPinnedProperties" });
     case 13:
-      return S.Array(__S(2188, __c68, 12));
+      return S.Array(__S(2252, __c70, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -12125,8 +12271,8 @@ function __c68(j: number): any {
           subscription_event: S.optional(S.Unknown),
           payment_event: S.optional(S.Unknown),
           account_group_type_index: S.optional(S.NullOr(S.Number)),
-          default_pinned_properties: S.optional(__S(2187, __c68, 11)),
-          role_default_pinned_properties: S.optional(__S(2189, __c68, 13)),
+          default_pinned_properties: S.optional(__S(2251, __c70, 11)),
+          role_default_pinned_properties: S.optional(__S(2253, __c70, 13)),
         }),
       ).annotate({ identifier: "TeamCustomerAnalyticsConfig" });
     case 15:
@@ -12144,7 +12290,7 @@ function __c68(j: number): any {
           capture_workflows_engagement_events: S.optional(S.Boolean),
           email_tracking_consent_mode: S.optional(S.String),
           email_utm_tags_enabled: S.optional(S.Boolean),
-          email_utm_params: S.optional(__S(2191, __c68, 15)),
+          email_utm_params: S.optional(__S(2255, __c70, 15)),
           email_workflow_run_link_tag_enabled: S.optional(S.Boolean),
           workflow_task_rate_limit_per_day: S.optional(S.NullOr(S.Number)),
           workflow_task_team_rate_limit_per_day: S.optional(S.NullOr(S.Number)),
@@ -12160,10 +12306,10 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           require_tags: S.optional(S.Boolean),
-          blocked_hosts: S.optional(__S(4224, __c132, 0)),
-          blocked_ips: S.optional(__S(4224, __c132, 0)),
-          allowed_hosts: S.optional(__S(4224, __c132, 0)),
-          allowed_ips: S.optional(__S(4224, __c132, 0)),
+          blocked_hosts: S.optional(__S(4288, __c134, 0)),
+          blocked_ips: S.optional(__S(4288, __c134, 0)),
+          allowed_hosts: S.optional(__S(4288, __c134, 0)),
+          allowed_ips: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "TeamFeatureFlagPolicyConfig" });
     case 18:
@@ -12176,7 +12322,7 @@ function __c68(j: number): any {
         }),
       ).annotate({ identifier: "ProjectBackwardCompatProductIntentsItem" });
     case 19:
-      return S.Array(__S(2194, __c68, 18));
+      return S.Array(__S(2258, __c70, 18));
     case 20:
       return S.Record(S.String, S.Boolean);
     case 21:
@@ -12196,16 +12342,16 @@ function __c68(j: number): any {
           name: S.optional(S.String),
           logo_media_id: S.optional(S.NullOr(S.String)),
           product_description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4224, __c132, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
           created_at: S.optional(S.String),
           effective_membership_level: S.optional(S.Number),
           has_group_types: S.optional(S.Boolean),
-          group_types: S.optional(__S(4096, __c128, 0)),
+          group_types: S.optional(__S(4160, __c130, 0)),
           live_events_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           updated_at: S.optional(S.NullOr(S.String)),
           uuid: S.optional(S.String),
           api_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          app_urls: S.optional(__S(2176, __c68, 0)),
+          app_urls: S.optional(__S(2240, __c70, 0)),
           anonymize_ips: S.optional(S.Boolean),
           completed_snippet_onboarding: S.optional(S.Boolean),
           ingested_event: S.optional(S.Boolean),
@@ -12215,7 +12361,7 @@ function __c68(j: number): any {
           is_demo: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           data_attributes: S.optional(S.Unknown),
-          person_display_name_properties: S.optional(S.NullOr(__S(4224, __c132, 0))),
+          person_display_name_properties: S.optional(S.NullOr(__S(4288, __c134, 0))),
           autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
           autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
           autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
@@ -12229,9 +12375,9 @@ function __c68(j: number): any {
           session_recording_linked_flag: S.optional(S.Unknown),
           session_recording_network_payload_capture_config: S.optional(S.Unknown),
           session_recording_masking_config: S.optional(S.Unknown),
-          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2240, __c70, 0))),
           session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
           session_recording_trigger_groups: S.optional(S.Unknown),
           session_recording_retention_period: S.optional(S.String),
@@ -12241,41 +12387,41 @@ function __c68(j: number): any {
           week_start_day: S.optional(S.NullOr(S.Number)),
           primary_dashboard: S.optional(S.NullOr(S.Number)),
           home_tab_dashboard: S.optional(S.NullOr(S.Number)),
-          live_events_columns: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          recording_domains: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          live_events_columns: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recording_domains: S.optional(S.NullOr(__S(2240, __c70, 0))),
           person_on_events_querying_enabled: S.optional(S.Boolean),
           inject_web_apps: S.optional(S.NullOr(S.Boolean)),
           extra_settings: S.optional(S.Unknown),
           modifiers: S.optional(S.Unknown),
-          default_modifiers: S.optional(__S(4320, __c135, 0)),
+          default_modifiers: S.optional(__S(4384, __c137, 0)),
           has_completed_onboarding_for: S.optional(S.Unknown),
           surveys_opt_in: S.optional(S.NullOr(S.Boolean)),
           heatmaps_opt_in: S.optional(S.NullOr(S.Boolean)),
-          product_intents: S.optional(__S(2195, __c68, 19)),
+          product_intents: S.optional(__S(2259, __c70, 19)),
           flags_persistence_default: S.optional(S.NullOr(S.Boolean)),
           heatmaps_screenshot_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
           business_model: S.optional(S.NullOr(S.Unknown)),
           conversations_enabled: S.optional(S.NullOr(S.Boolean)),
-          conversations_settings: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          conversations_settings: S.optional(S.NullOr(__S(4384, __c137, 0))),
           logs_settings: S.optional(S.Unknown),
           proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
-          available_setup_task_ids: S.optional(__S(4256, __c133, 0)),
+          available_setup_task_ids: S.optional(__S(4320, __c135, 0)),
           is_pending_deletion: S.optional(S.NullOr(S.Boolean)),
           deletion_scheduled_at: S.optional(S.NullOr(S.String)),
           project_id: S.optional(S.Number),
           user_access_level: S.optional(S.NullOr(S.String)),
-          managed_viewsets: S.optional(__S(2196, __c68, 20)),
-          realtime_cohorts: __S(2197, __c68, 21),
-          available_error_tracking_ai_features: __S(4256, __c133, 0),
+          managed_viewsets: S.optional(__S(2260, __c70, 20)),
+          realtime_cohorts: __S(2261, __c70, 21),
+          available_error_tracking_ai_features: __S(4320, __c135, 0),
           flag_evaluations_mode: S.optional(S.Number),
           flag_calls_only_in_flag_evaluations: S.Boolean,
           api_host: S.String,
-          revenue_analytics_config: S.optional(__S(2177, __c68, 1)),
-          marketing_analytics_config: S.optional(__S(2185, __c68, 9)),
-          customer_analytics_config: S.optional(__S(2190, __c68, 14)),
-          workflows_config: S.optional(__S(2192, __c68, 16)),
-          feature_flag_policy_config: S.optional(__S(2193, __c68, 17)),
+          revenue_analytics_config: S.optional(__S(2241, __c70, 1)),
+          marketing_analytics_config: S.optional(__S(2249, __c70, 9)),
+          customer_analytics_config: S.optional(__S(2254, __c70, 14)),
+          workflows_config: S.optional(__S(2256, __c70, 16)),
+          feature_flag_policy_config: S.optional(__S(2257, __c70, 17)),
           base_currency: S.optional(S.String),
           capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
           cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
@@ -12291,7 +12437,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ProjectBackwardCompat" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12301,8 +12447,8 @@ function __c69(j: number): any {
           name: S.optional(S.String),
           logo_media_id: S.optional(S.NullOr(S.String)),
           product_description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4224, __c132, 0)),
-          app_urls: S.optional(__S(2176, __c68, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
+          app_urls: S.optional(__S(2240, __c70, 0)),
           anonymize_ips: S.optional(S.Boolean),
           completed_snippet_onboarding: S.optional(S.Boolean),
           test_account_filters: S.optional(S.Unknown),
@@ -12311,7 +12457,7 @@ function __c69(j: number): any {
           is_demo: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           data_attributes: S.optional(S.Unknown),
-          person_display_name_properties: S.optional(S.NullOr(__S(4224, __c132, 0))),
+          person_display_name_properties: S.optional(S.NullOr(__S(4288, __c134, 0))),
           autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
           autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
           autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
@@ -12325,9 +12471,9 @@ function __c69(j: number): any {
           session_recording_linked_flag: S.optional(S.Unknown),
           session_recording_network_payload_capture_config: S.optional(S.Unknown),
           session_recording_masking_config: S.optional(S.Unknown),
-          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2240, __c70, 0))),
           session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
           session_recording_trigger_groups: S.optional(S.Unknown),
           session_recording_retention_period: S.optional(S.String),
@@ -12337,8 +12483,8 @@ function __c69(j: number): any {
           week_start_day: S.optional(S.NullOr(S.Number)),
           primary_dashboard: S.optional(S.NullOr(S.Number)),
           home_tab_dashboard: S.optional(S.NullOr(S.Number)),
-          live_events_columns: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          recording_domains: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          live_events_columns: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recording_domains: S.optional(S.NullOr(__S(2240, __c70, 0))),
           inject_web_apps: S.optional(S.NullOr(S.Boolean)),
           extra_settings: S.optional(S.Unknown),
           modifiers: S.optional(S.Unknown),
@@ -12349,14 +12495,14 @@ function __c69(j: number): any {
           receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
           business_model: S.optional(S.NullOr(S.Unknown)),
           conversations_enabled: S.optional(S.NullOr(S.Boolean)),
-          conversations_settings: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          conversations_settings: S.optional(S.NullOr(__S(4384, __c137, 0))),
           logs_settings: S.optional(S.Unknown),
           proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
-          revenue_analytics_config: S.optional(__S(2177, __c68, 1)),
-          marketing_analytics_config: S.optional(__S(2185, __c68, 9)),
-          customer_analytics_config: S.optional(__S(2190, __c68, 14)),
-          workflows_config: S.optional(__S(2192, __c68, 16)),
-          feature_flag_policy_config: S.optional(__S(2193, __c68, 17)),
+          revenue_analytics_config: S.optional(__S(2241, __c70, 1)),
+          marketing_analytics_config: S.optional(__S(2249, __c70, 9)),
+          customer_analytics_config: S.optional(__S(2254, __c70, 14)),
+          workflows_config: S.optional(__S(2256, __c70, 16)),
+          feature_flag_policy_config: S.optional(__S(2257, __c70, 17)),
           base_currency: S.optional(S.String),
           capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
           cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
@@ -12378,7 +12524,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsProjectsChangeOrganizationRequest" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12388,8 +12534,8 @@ function __c70(j: number): any {
           name: S.optional(S.String),
           logo_media_id: S.optional(S.NullOr(S.String)),
           product_description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4224, __c132, 0)),
-          app_urls: S.optional(__S(2176, __c68, 0)),
+          tags: S.optional(__S(4288, __c134, 0)),
+          app_urls: S.optional(__S(2240, __c70, 0)),
           anonymize_ips: S.optional(S.Boolean),
           completed_snippet_onboarding: S.optional(S.Boolean),
           test_account_filters: S.optional(S.Unknown),
@@ -12398,7 +12544,7 @@ function __c70(j: number): any {
           is_demo: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           data_attributes: S.optional(S.Unknown),
-          person_display_name_properties: S.optional(S.NullOr(__S(4224, __c132, 0))),
+          person_display_name_properties: S.optional(S.NullOr(__S(4288, __c134, 0))),
           autocapture_opt_out: S.optional(S.NullOr(S.Boolean)),
           autocapture_exceptions_opt_in: S.optional(S.NullOr(S.Boolean)),
           autocapture_web_vitals_opt_in: S.optional(S.NullOr(S.Boolean)),
@@ -12412,9 +12558,9 @@ function __c70(j: number): any {
           session_recording_linked_flag: S.optional(S.Unknown),
           session_recording_network_payload_capture_config: S.optional(S.Unknown),
           session_recording_masking_config: S.optional(S.Unknown),
-          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4128, __c129, 0))),
-          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          session_recording_url_trigger_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_url_blocklist_config: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          session_recording_event_trigger_config: S.optional(S.NullOr(__S(2240, __c70, 0))),
           session_recording_trigger_match_type_config: S.optional(S.NullOr(S.String)),
           session_recording_trigger_groups: S.optional(S.Unknown),
           session_recording_retention_period: S.optional(S.String),
@@ -12424,8 +12570,8 @@ function __c70(j: number): any {
           week_start_day: S.optional(S.NullOr(S.Number)),
           primary_dashboard: S.optional(S.NullOr(S.Number)),
           home_tab_dashboard: S.optional(S.NullOr(S.Number)),
-          live_events_columns: S.optional(S.NullOr(__S(4224, __c132, 0))),
-          recording_domains: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          live_events_columns: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recording_domains: S.optional(S.NullOr(__S(2240, __c70, 0))),
           inject_web_apps: S.optional(S.NullOr(S.Boolean)),
           extra_settings: S.optional(S.Unknown),
           modifiers: S.optional(S.Unknown),
@@ -12436,14 +12582,14 @@ function __c70(j: number): any {
           receive_org_level_activity_logs: S.optional(S.NullOr(S.Boolean)),
           business_model: S.optional(S.NullOr(S.Unknown)),
           conversations_enabled: S.optional(S.NullOr(S.Boolean)),
-          conversations_settings: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          conversations_settings: S.optional(S.NullOr(__S(4384, __c137, 0))),
           logs_settings: S.optional(S.Unknown),
           proactive_tasks_enabled: S.optional(S.NullOr(S.Boolean)),
-          revenue_analytics_config: S.optional(__S(2177, __c68, 1)),
-          marketing_analytics_config: S.optional(__S(2185, __c68, 9)),
-          customer_analytics_config: S.optional(__S(2190, __c68, 14)),
-          workflows_config: S.optional(__S(2192, __c68, 16)),
-          feature_flag_policy_config: S.optional(__S(2193, __c68, 17)),
+          revenue_analytics_config: S.optional(__S(2241, __c70, 1)),
+          marketing_analytics_config: S.optional(__S(2249, __c70, 9)),
+          customer_analytics_config: S.optional(__S(2254, __c70, 14)),
+          workflows_config: S.optional(__S(2256, __c70, 16)),
+          feature_flag_policy_config: S.optional(__S(2257, __c70, 17)),
           base_currency: S.optional(S.String),
           capture_dead_clicks: S.optional(S.NullOr(S.Boolean)),
           cookieless_server_hash_mode: S.optional(S.NullOr(S.Number)),
@@ -12465,7 +12611,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsProjectsDefaultEvaluationContextRequest" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12483,7 +12629,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsProjectsEvaluationContextSuggestionRequest" });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12495,7 +12641,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "EvaluationContextSuggestionResponse" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12513,7 +12659,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "OrganizationAIAccessRequestResponse" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12526,7 +12672,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "CreateRoleRequest" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12534,14 +12680,14 @@ function __c75(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           created_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(5248, __c164, 0))),
-          members: S.optional(__S(4096, __c128, 0)),
+          created_by: S.optional(S.NullOr(__S(5312, __c166, 0))),
+          members: S.optional(__S(4160, __c130, 0)),
           is_default: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Role" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12563,7 +12709,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "CreateRoleExternalReferenceRequest" });
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12576,12 +12722,12 @@ function __c77(j: number): any {
           provider_role_name: S.optional(S.String),
           role: S.optional(S.String),
           created_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          created_by: S.optional(S.NullOr(__S(5312, __c166, 0))),
         }),
       ).annotate({ identifier: "RoleExternalReference" });
   }
 }
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12599,13 +12745,13 @@ function __c78(j: number): any {
       ).annotate({ identifier: "CreateRolesRoleMembershipRequest" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          user: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          user: S.optional(S.NullOr(__S(5312, __c166, 0))),
           level: S.optional(S.Number),
           joined_at: S.optional(S.String),
           updated_at: S.optional(S.String),
@@ -12617,22 +12763,22 @@ function __c79(j: number): any {
       ).annotate({ identifier: "OrganizationMember" });
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           role_id: S.optional(S.String),
-          organization_member: S.optional(__S(2528, __c79, 0)),
-          user: S.optional(S.NullOr(__S(5248, __c164, 0))),
+          organization_member: S.optional(__S(2592, __c81, 0)),
+          user: S.optional(S.NullOr(__S(5312, __c166, 0))),
           joined_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "RoleMembershipOutput" });
   }
 }
-function __c81(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12649,21 +12795,21 @@ function __c81(j: number): any {
       ).annotate({ identifier: "CreateServiceAccountRequest" });
   }
 }
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
-          user: __S(5248, __c164, 0),
+          user: __S(5312, __c166, 0),
           is_active: S.Boolean,
           created_at: S.String,
         }),
       ).annotate({ identifier: "ServiceAccount" });
   }
 }
-function __c83(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12672,8 +12818,8 @@ function __c83(j: number): any {
           id: S.String.pipe(T.Label()),
           label: S.String,
           description: S.optional(S.NullOr(S.String)),
-          scopes: __S(4224, __c132, 0),
-          scoped_teams: S.optional(__S(4160, __c130, 0)),
+          scopes: __S(4288, __c134, 0),
+          scoped_teams: S.optional(__S(4224, __c132, 0)),
           expires_at: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -12685,7 +12831,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CreateServiceAccountsApiKeyRequest" });
   }
 }
-function __c84(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12695,9 +12841,9 @@ function __c84(j: number): any {
           mask_value: S.NullOr(S.String),
           description: S.NullOr(S.String),
           last_rolled_at: S.NullOr(S.String),
-          scopes: __S(4224, __c132, 0),
-          scoped_teams: S.NullOr(__S(4160, __c130, 0)),
-          scoped_organizations: S.NullOr(__S(4224, __c132, 0)),
+          scopes: __S(4288, __c134, 0),
+          scoped_teams: S.NullOr(__S(4224, __c132, 0)),
+          scoped_organizations: S.NullOr(__S(4288, __c134, 0)),
           created_at: S.String,
           last_used_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
@@ -12706,7 +12852,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ServiceAccountAPIKeyCreated" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12723,7 +12869,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CrossProjectDashboardsDestroyRequest" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12741,7 +12887,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "CrossProjectDashboardsTilesDestroyRequest" });
   }
 }
-function __c87(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12764,7 +12910,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "BillingSpendExportDownloadRequest" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -12772,7 +12918,7 @@ function __c88(j: number): any {
       });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12782,7 +12928,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "DestroyRequest" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12799,7 +12945,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "DomainsDestroyRequest" });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12819,7 +12965,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "DomainsVerifyCreateRequest" });
   }
 }
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12829,7 +12975,78 @@ function __c92(j: number): any {
       ).annotate({ identifier: "GetRequest" });
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/ai_spend/balance/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAiSpendBalanceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          balance_usd: S.String,
+          as_of: S.String,
+        }),
+      ).annotate({ identifier: "CustomerAIBalance" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/ai_spend/spend/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAiSpendSpendRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          billing_product: S.String,
+          display_name: S.String,
+          spend_usd: S.String,
+        }),
+      ).annotate({ identifier: "CustomerAIProductSpend" });
+    case 2:
+      return S.Array(__S(3073, __c96, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          day: S.String,
+          spend_usd: __S(4352, __c136, 0),
+        }),
+      ).annotate({ identifier: "CustomerAISpendDay" });
+    case 4:
+      return S.Array(__S(3075, __c96, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          date_from: S.String,
+          date_to: S.String,
+          total_usd: S.String,
+          products: __S(3074, __c96, 2),
+          days: __S(3076, __c96, 4),
+          truncated: S.Boolean,
+        }),
+      ).annotate({ identifier: "CustomerAISpend" });
+  }
+}
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12846,12 +13063,12 @@ function __c93(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          available_product_features: __S(3009, __c94, 1),
+          available_product_features: __S(3137, __c98, 1),
         }),
       ).annotate({ identifier: "BillingFeatures" });
   }
 }
-function __c94(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12868,10 +13085,10 @@ function __c94(j: number): any {
         }),
       ).annotate({ identifier: "ProductFeature" });
     case 1:
-      return S.Array(__S(3008, __c94, 0));
+      return S.Array(__S(3136, __c98, 0));
   }
 }
-function __c95(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12894,7 +13111,7 @@ function __c95(j: number): any {
         }),
       ).annotate({ identifier: "TierForecast" });
     case 2:
-      return S.Array(__S(3041, __c95, 1));
+      return S.Array(__S(3169, __c99, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -12904,11 +13121,11 @@ function __c95(j: number): any {
           projected_usage: S.NullOr(S.Number),
           projected_amount_usd: S.NullOr(S.String),
           projected_amount_usd_with_limit: S.optional(S.NullOr(S.String)),
-          tier_forecast: S.NullOr(__S(3042, __c95, 2)),
+          tier_forecast: S.NullOr(__S(3170, __c99, 2)),
         }),
       ).annotate({ identifier: "ForecastItem" });
     case 4:
-      return S.Array(__S(3043, __c95, 3));
+      return S.Array(__S(3171, __c99, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -12918,27 +13135,27 @@ function __c95(j: number): any {
           projected_usage: S.NullOr(S.Number),
           projected_amount_usd: S.NullOr(S.String),
           projected_amount_usd_with_limit: S.optional(S.NullOr(S.String)),
-          tier_forecast: S.NullOr(__S(3042, __c95, 2)),
-          addons: __S(3044, __c95, 4),
+          tier_forecast: S.NullOr(__S(3170, __c99, 2)),
+          addons: __S(3172, __c99, 4),
         }),
       ).annotate({ identifier: "ProductForecast" });
     case 6:
-      return S.Array(__S(3045, __c95, 5));
+      return S.Array(__S(3173, __c99, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          billing_period: S.NullOr(__S(3072, __c96, 0)),
+          billing_period: S.NullOr(__S(3200, __c100, 0)),
           projected_total_amount_usd: S.NullOr(S.String),
           projected_total_amount_usd_with_limit: S.NullOr(S.String),
           projected_total_amount_usd_after_discount: S.NullOr(S.String),
           projected_total_amount_usd_with_limit_after_discount: S.NullOr(S.String),
-          products: __S(3046, __c95, 6),
+          products: __S(3174, __c99, 6),
           computed_at: S.String,
         }),
       ).annotate({ identifier: "BillingForecast" });
   }
 }
-function __c96(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12950,7 +13167,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "BillingPeriod" });
   }
 }
-function __c97(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12967,7 +13184,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "GetBillingInvoicesContentRequest" });
   }
 }
-function __c98(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12992,16 +13209,39 @@ function __c98(j: number): any {
         }),
       ).annotate({ identifier: "ProductLimit" });
     case 2:
-      return S.Array(__S(3137, __c98, 1));
+      return S.Array(__S(3265, __c102, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(3138, __c98, 2),
+          results: __S(3266, __c102, 2),
         }),
       ).annotate({ identifier: "BillingLimits" });
   }
 }
-function __c99(j: number): any {
+function __c103(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          breakdowns: S.optional(S.String.pipe(T.Query())),
+          end_date: S.optional(S.String.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
+          start_date: S.optional(S.String.pipe(T.Query())),
+          team_ids: S.optional(S.String.pipe(T.Query())),
+          top_projects: S.optional(S.Number.pipe(T.Query())),
+          usage_types: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/billing/usage/export/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BillingUsageExportDownloadRequest" });
+  }
+}
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13019,7 +13259,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "GetBillingProductRequest" });
   }
 }
-function __c100(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13030,7 +13270,7 @@ function __c100(j: number): any {
         }),
       ).annotate({ identifier: "PriceTier" });
     case 1:
-      return S.Array(__S(3200, __c100, 0));
+      return S.Array(__S(3360, __c105, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13043,9 +13283,9 @@ function __c100(j: number): any {
           note: S.NullOr(S.String),
           unit: S.NullOr(S.String),
           flat_rate: S.Boolean,
-          tiers: S.NullOr(__S(3201, __c100, 1)),
+          tiers: S.NullOr(__S(3361, __c105, 1)),
           free_allocation: S.NullOr(S.Number),
-          features: __S(3009, __c94, 1),
+          features: __S(3137, __c98, 1),
           included_if: S.NullOr(S.String),
           contact_support: S.NullOr(S.Boolean),
           unit_amount_usd: S.NullOr(S.String),
@@ -13054,7 +13294,7 @@ function __c100(j: number): any {
         }),
       ).annotate({ identifier: "ProductPlan" });
     case 3:
-      return S.Array(__S(3202, __c100, 2));
+      return S.Array(__S(3362, __c105, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -13068,7 +13308,7 @@ function __c100(j: number): any {
         }),
       ).annotate({ identifier: "ProductBaseFeature" });
     case 5:
-      return S.Array(__S(3204, __c100, 4));
+      return S.Array(__S(3364, __c105, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -13099,17 +13339,17 @@ function __c100(j: number): any {
           display_divisor: S.NullOr(S.Number),
           tiered: S.Boolean,
           unit_amount_usd: S.NullOr(S.String),
-          tiers: S.NullOr(__S(3201, __c100, 1)),
-          plans: S.optional(__S(3203, __c100, 3)),
-          features: __S(3205, __c100, 5),
-          trial: S.NullOr(__S(3206, __c100, 6)),
+          tiers: S.NullOr(__S(3361, __c105, 1)),
+          plans: S.optional(__S(3363, __c105, 3)),
+          features: __S(3365, __c105, 5),
+          trial: S.NullOr(__S(3366, __c105, 6)),
           included_with_main_product: S.Boolean,
           included_if: S.NullOr(S.String),
           default_unit_amount_usd: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BillingAddon" });
     case 8:
-      return S.Array(__S(3207, __c100, 7));
+      return S.Array(__S(3367, __c105, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -13134,18 +13374,18 @@ function __c100(j: number): any {
           display_divisor: S.NullOr(S.Number),
           tiered: S.Boolean,
           unit_amount_usd: S.NullOr(S.String),
-          tiers: S.NullOr(__S(3201, __c100, 1)),
-          plans: S.optional(__S(3203, __c100, 3)),
-          features: __S(3205, __c100, 5),
-          trial: S.NullOr(__S(3206, __c100, 6)),
+          tiers: S.NullOr(__S(3361, __c105, 1)),
+          plans: S.optional(__S(3363, __c105, 3)),
+          features: __S(3365, __c105, 5),
+          trial: S.NullOr(__S(3366, __c105, 6)),
           headline: S.NullOr(S.String),
           screenshot_url: S.NullOr(S.String),
-          addons: __S(3208, __c100, 8),
+          addons: __S(3368, __c105, 8),
         }),
       ).annotate({ identifier: "BillingProduct" });
   }
 }
-function __c101(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13169,18 +13409,18 @@ function __c101(j: number): any {
         }),
       ).annotate({ identifier: "BillingProductsSummaryAddon" });
     case 2:
-      return S.Array(__S(3233, __c101, 1));
+      return S.Array(__S(3393, __c106, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           name: S.String,
           included: S.Boolean,
-          addon_keys: __S(4224, __c132, 0),
+          addon_keys: __S(4288, __c134, 0),
         }),
       ).annotate({ identifier: "BillingProductsSummaryFeature" });
     case 4:
-      return S.Array(__S(3235, __c101, 3));
+      return S.Array(__S(3395, __c106, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -13188,44 +13428,21 @@ function __c101(j: number): any {
           name: S.String,
           description: S.String,
           subscribed: S.NullOr(S.Boolean),
-          addons: __S(3234, __c101, 2),
-          features: __S(3236, __c101, 4),
+          addons: __S(3394, __c106, 2),
+          features: __S(3396, __c106, 4),
         }),
       ).annotate({ identifier: "BillingProductsSummaryProduct" });
     case 6:
-      return S.Array(__S(3237, __c101, 5));
+      return S.Array(__S(3397, __c106, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          results: __S(3238, __c101, 6),
+          results: __S(3398, __c106, 6),
         }),
       ).annotate({ identifier: "BillingProductsSummary" });
   }
 }
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          breakdowns: S.optional(S.String.pipe(T.Query())),
-          end_date: S.optional(S.String.pipe(T.Query())),
-          interval: S.optional(S.String.pipe(T.Query())),
-          start_date: S.optional(S.String.pipe(T.Query())),
-          team_ids: S.optional(S.String.pipe(T.Query())),
-          top_projects: S.optional(S.Number.pipe(T.Query())),
-          usage_types: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/billing/usage/export/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "BillingUsageExportDownloadRequest" });
-  }
-}
-function __c103(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13247,7 +13464,7 @@ function __c103(j: number): any {
         }),
       ).annotate({ identifier: "TierSpend" });
     case 2:
-      return S.Array(__S(3297, __c103, 1));
+      return S.Array(__S(3425, __c107, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -13256,11 +13473,11 @@ function __c103(j: number): any {
           usage_key: S.NullOr(S.String),
           current_amount_usd: S.NullOr(S.String),
           current_amount_usd_before_addons: S.optional(S.NullOr(S.String)),
-          tier_spend: S.NullOr(__S(3298, __c103, 2)),
+          tier_spend: S.NullOr(__S(3426, __c107, 2)),
         }),
       ).annotate({ identifier: "SpendItem" });
     case 4:
-      return S.Array(__S(3299, __c103, 3));
+      return S.Array(__S(3427, __c107, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -13269,25 +13486,25 @@ function __c103(j: number): any {
           usage_key: S.NullOr(S.String),
           current_amount_usd: S.NullOr(S.String),
           current_amount_usd_before_addons: S.optional(S.NullOr(S.String)),
-          tier_spend: S.NullOr(__S(3298, __c103, 2)),
-          addons: __S(3300, __c103, 4),
+          tier_spend: S.NullOr(__S(3426, __c107, 2)),
+          addons: __S(3428, __c107, 4),
         }),
       ).annotate({ identifier: "ProductSpend" });
     case 6:
-      return S.Array(__S(3301, __c103, 5));
+      return S.Array(__S(3429, __c107, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          billing_period: S.NullOr(__S(3072, __c96, 0)),
+          billing_period: S.NullOr(__S(3200, __c100, 0)),
           usage_reported_through: S.NullOr(S.String),
           current_total_amount_usd: S.NullOr(S.String),
           current_total_amount_usd_after_discount: S.NullOr(S.String),
-          products: __S(3302, __c103, 6),
+          products: __S(3430, __c107, 6),
         }),
       ).annotate({ identifier: "BillingSpendSummary" });
   }
 }
-function __c104(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13316,30 +13533,30 @@ function __c104(j: number): any {
           count: S.Number,
           next: S.NullOr(S.String),
           previous: S.NullOr(S.String),
-          results: __S(3361, __c105, 1),
-          pricing_reset_dates: S.optional(__S(4224, __c132, 0)),
+          results: __S(3489, __c109, 1),
+          pricing_reset_dates: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "PaginatedBillingSpendTimeSeriesList" });
   }
 }
-function __c105(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           label: S.optional(S.String),
-          data: S.optional(__S(4160, __c130, 0)),
-          dates: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(4224, __c132, 0)),
+          dates: S.optional(__S(4288, __c134, 0)),
           breakdown_type: S.optional(S.NullOr(S.String)),
           breakdown_value: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BillingTimeSeriesPoint" });
     case 1:
-      return S.Array(__S(3360, __c105, 0));
+      return S.Array(__S(3488, __c109, 0));
   }
 }
-function __c106(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13383,8 +13600,8 @@ function __c106(j: number): any {
           billing_plan: S.NullOr(S.String),
           billing_provider: S.NullOr(S.String),
           is_annual_plan_customer: S.Boolean,
-          billing_period: S.NullOr(__S(3072, __c96, 0)),
-          trial: S.NullOr(__S(3393, __c106, 1)),
+          billing_period: S.NullOr(__S(3200, __c100, 0)),
+          trial: S.NullOr(__S(3521, __c110, 1)),
           free_trial_until: S.NullOr(S.String),
           discount_percent: S.NullOr(S.Number),
           discount_amount_usd: S.NullOr(S.String),
@@ -13393,13 +13610,13 @@ function __c106(j: number): any {
           startup_program_label_previous: S.NullOr(S.String),
           billing_portal_url: S.String,
           invoices_url: S.optional(S.String),
-          license: __S(3394, __c106, 2),
-          billing_managed_by_partner: S.NullOr(__S(3395, __c106, 3)),
+          license: __S(3522, __c110, 2),
+          billing_managed_by_partner: S.NullOr(__S(3523, __c110, 3)),
         }),
       ).annotate({ identifier: "BillingSubscription" });
   }
 }
-function __c107(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13427,7 +13644,7 @@ function __c107(j: number): any {
         }),
       ).annotate({ identifier: "UsageStatusItem" });
     case 2:
-      return S.Array(__S(3425, __c107, 1));
+      return S.Array(__S(3553, __c111, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -13439,22 +13656,22 @@ function __c107(j: number): any {
           quota_limited_until: S.NullOr(S.String),
           quota_limiting_suspended_until: S.NullOr(S.String),
           usage_limit: S.NullOr(S.Number),
-          addons: __S(3426, __c107, 2),
+          addons: __S(3554, __c111, 2),
         }),
       ).annotate({ identifier: "ProductUsageStatus" });
     case 4:
-      return S.Array(__S(3427, __c107, 3));
+      return S.Array(__S(3555, __c111, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          billing_period: S.NullOr(__S(3072, __c96, 0)),
+          billing_period: S.NullOr(__S(3200, __c100, 0)),
           usage_reported_through: S.NullOr(S.String),
-          products: __S(3428, __c107, 4),
+          products: __S(3556, __c111, 4),
         }),
       ).annotate({ identifier: "BillingUsageStatus" });
   }
 }
-function __c108(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13480,7 +13697,7 @@ function __c108(j: number): any {
         }),
       ).annotate({ identifier: "UsageKeySummary" });
     case 2:
-      return S.Array(__S(3457, __c108, 1));
+      return S.Array(__S(3585, __c112, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -13489,7 +13706,7 @@ function __c108(j: number): any {
         }),
       ).annotate({ identifier: "TierUsage" });
     case 4:
-      return S.Array(__S(3459, __c108, 3));
+      return S.Array(__S(3587, __c112, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -13500,11 +13717,11 @@ function __c108(j: number): any {
           usage_limit: S.NullOr(S.Number),
           has_exceeded_limit: S.Boolean,
           usage_ratio: S.Number,
-          tier_usage: S.NullOr(__S(3460, __c108, 4)),
+          tier_usage: S.NullOr(__S(3588, __c112, 4)),
         }),
       ).annotate({ identifier: "UsageItem" });
     case 6:
-      return S.Array(__S(3461, __c108, 5));
+      return S.Array(__S(3589, __c112, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -13515,24 +13732,24 @@ function __c108(j: number): any {
           usage_limit: S.NullOr(S.Number),
           has_exceeded_limit: S.Boolean,
           usage_ratio: S.Number,
-          tier_usage: S.NullOr(__S(3460, __c108, 4)),
-          addons: __S(3462, __c108, 6),
+          tier_usage: S.NullOr(__S(3588, __c112, 4)),
+          addons: __S(3590, __c112, 6),
         }),
       ).annotate({ identifier: "ProductUsage" });
     case 8:
-      return S.Array(__S(3463, __c108, 7));
+      return S.Array(__S(3591, __c112, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          billing_period: S.NullOr(__S(3072, __c96, 0)),
+          billing_period: S.NullOr(__S(3200, __c100, 0)),
           usage_reported_through: S.NullOr(S.String),
-          usage_summary: __S(3458, __c108, 2),
-          products: __S(3464, __c108, 8),
+          usage_summary: __S(3586, __c112, 2),
+          products: __S(3592, __c112, 8),
         }),
       ).annotate({ identifier: "BillingUsageSummary" });
   }
 }
-function __c109(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13561,12 +13778,12 @@ function __c109(j: number): any {
           count: S.Number,
           next: S.NullOr(S.String),
           previous: S.NullOr(S.String),
-          results: __S(3361, __c105, 1),
+          results: __S(3489, __c109, 1),
         }),
       ).annotate({ identifier: "PaginatedBillingTimeSeriesPointList" });
   }
 }
-function __c110(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13583,7 +13800,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetCimdVerificationTokenRequest" });
   }
 }
-function __c111(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13592,14 +13809,14 @@ function __c111(j: number): any {
           label: S.String,
           cimd_url: S.NullOr(S.String),
           mask_value: S.NullOr(S.String),
-          created_by: __S(5248, __c164, 0),
+          created_by: __S(5312, __c166, 0),
           created_at: S.String,
           last_used_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CIMDVerificationToken" });
   }
 }
-function __c112(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13616,7 +13833,24 @@ function __c112(j: number): any {
       ).annotate({ identifier: "GetCrossProjectDashboardRequest" });
   }
 }
-function __c113(j: number): any {
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/organizations/{organization_id}/cimd_verification_tokens/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CimdVerificationTokensDestroyRequest" });
+  }
+}
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13634,7 +13868,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "GetCrossProjectDashboardsTileRequest" });
   }
 }
-function __c114(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13651,24 +13885,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "GetDomainRequest" });
   }
 }
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/organizations/{organization_id}/cimd_verification_tokens/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CimdVerificationTokensDestroyRequest" });
-  }
-}
-function __c116(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13692,7 +13909,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "GetDomainsScimLogRequest" });
   }
 }
-function __c117(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13710,19 +13927,19 @@ function __c117(j: number): any {
         }),
       ).annotate({ identifier: "SCIMRequestLog" });
     case 1:
-      return S.Array(__S(3744, __c117, 0));
+      return S.Array(__S(3872, __c121, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.NullOr(S.String),
           previous: S.NullOr(S.String),
-          results: __S(3745, __c117, 1),
+          results: __S(3873, __c121, 1),
         }),
       ).annotate({ identifier: "PaginatedSCIMRequestLog" });
   }
 }
-function __c118(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13739,7 +13956,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "GetIdentityProviderConfigRequest" });
   }
 }
-function __c119(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13763,7 +13980,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "GetIdentityProviderConfigsScimLogRequest" });
   }
 }
-function __c120(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13780,7 +13997,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetLegalDocumentRequest" });
   }
 }
-function __c121(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13803,7 +14020,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "OrganizationMemberGithubLogin" });
   }
 }
-function __c122(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13838,14 +14055,14 @@ function __c122(j: number): any {
         }),
       ).annotate({ identifier: "MemberOffboardingResource" });
     case 2:
-      return S.Array(__S(3905, __c122, 1));
+      return S.Array(__S(4033, __c126, 1));
     case 3:
-      return S.suspend(() => __S(3906, __c122, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4034, __c126, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetMembersOffboardingPreviewResponse",
       });
   }
 }
-function __c123(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13878,30 +14095,30 @@ function __c123(j: number): any {
           team_id: S.Number,
           team_name: S.String,
           access_level: S.String,
-          resolved: S.NullOr(__S(3937, __c123, 1)),
+          resolved: S.NullOr(__S(4065, __c127, 1)),
           subject_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MemberProjectAccessEntry" });
     case 3:
-      return S.Array(__S(3938, __c123, 2));
+      return S.Array(__S(4066, __c127, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           organization_membership_id: S.String,
-          projects: __S(3939, __c123, 3),
+          projects: __S(4067, __c127, 3),
         }),
       ).annotate({ identifier: "MemberProjectAccess" });
     case 5:
-      return S.Array(__S(3940, __c123, 4));
+      return S.Array(__S(4068, __c127, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          results: __S(3941, __c123, 5),
+          results: __S(4069, __c127, 5),
         }),
       ).annotate({ identifier: "MemberProjectAccessResponse" });
   }
 }
-function __c124(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13924,52 +14141,18 @@ function __c124(j: number): any {
         }),
       ).annotate({ identifier: "MemberScopedApiKey" });
     case 2:
-      return S.Array(__S(3969, __c124, 1));
+      return S.Array(__S(4097, __c128, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           has_keys: S.Boolean,
           has_keys_active_last_week: S.Boolean,
-          keys: __S(3970, __c124, 2),
+          keys: __S(4098, __c128, 2),
         }),
       ).annotate({ identifier: "MemberScopedApiKeys" });
   }
 }
-function __c125(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/oauth_applications/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetOauthApplicationRequest" });
-  }
-}
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/projects/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetOrganizationsProjectRequest" });
-  }
-}
-function __c127(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13985,39 +14168,39 @@ function __c127(j: number): any {
           members_can_see_org_members: S.optional(S.Boolean),
           allow_publicly_shared_resources: S.optional(S.Boolean),
           read_only_mcp_access: S.optional(S.NullOr(S.Boolean)),
-          member_notice: S.optional(S.NullOr(__S(4193, __c131, 1))),
+          member_notice: S.optional(S.NullOr(__S(4257, __c133, 1))),
           is_ai_data_processing_approved: S.optional(S.NullOr(S.Boolean)),
           is_ai_training_opted_in: S.optional(S.NullOr(S.Boolean)),
           default_anonymize_ips: S.optional(S.Boolean),
           default_role_id: S.optional(S.NullOr(S.String)),
-          ip_restrictions: S.optional(__S(4224, __c132, 0)),
+          ip_restrictions: S.optional(__S(4288, __c134, 0)),
           ip_restrictions_enabled: S.optional(S.Boolean),
-          ip_restrictions_excluded_feature_areas: S.optional(__S(4256, __c133, 0)),
-          ip_restrictions_excluded_user_ids: S.optional(__S(4160, __c130, 0)),
-          ip_restrictions_expected_excluded_user_ids: S.optional(__S(4160, __c130, 0)),
+          ip_restrictions_excluded_feature_areas: S.optional(__S(4320, __c135, 0)),
+          ip_restrictions_excluded_user_ids: S.optional(__S(4224, __c132, 0)),
+          ip_restrictions_expected_excluded_user_ids: S.optional(__S(4224, __c132, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/organizations/", code: 200 })),
       ).annotate({ identifier: "CreateRequest" });
-  }
-}
-function __c128(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(4320, __c135, 0));
-  }
-}
-function __c129(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
   }
 }
 function __c130(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
+      return S.Array(__S(4384, __c137, 0));
   }
 }
 function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c132(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14030,7 +14213,7 @@ function __c131(j: number): any {
       return S.suspend(() =>
         S.Struct({
           message: S.String,
-          action: S.optional(S.NullOr(__S(4192, __c131, 0))),
+          action: S.optional(S.NullOr(__S(4256, __c133, 0))),
         }),
       ).annotate({ identifier: "OrganizationMemberNotice" });
     case 2:
@@ -14052,7 +14235,7 @@ function __c131(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationTeamBasic" });
     case 3:
-      return S.Array(__S(4194, __c131, 2));
+      return S.Array(__S(4258, __c133, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -14062,7 +14245,7 @@ function __c131(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationExternalProjectLink" });
     case 5:
-      return S.Array(__S(4196, __c131, 4));
+      return S.Array(__S(4260, __c133, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -14075,11 +14258,11 @@ function __c131(j: number): any {
           membership_level: S.optional(S.Number),
           membership_joined_at: S.NullOr(S.String),
           plugins_access_level: S.optional(S.Number),
-          teams: S.optional(__S(4195, __c131, 3)),
-          projects: S.optional(__S(4096, __c128, 0)),
-          available_product_features: S.optional(S.NullOr(__S(4128, __c129, 0))),
+          teams: S.optional(__S(4259, __c133, 3)),
+          projects: S.optional(__S(4160, __c130, 0)),
+          available_product_features: S.optional(S.NullOr(__S(4192, __c131, 0))),
           is_member_join_email_enabled: S.optional(S.Boolean),
-          metadata: S.optional(__S(4288, __c134, 0)),
+          metadata: S.optional(__S(4352, __c136, 0)),
           customer_id: S.optional(S.NullOr(S.String)),
           enforce_2fa: S.optional(S.NullOr(S.Boolean)),
           enforce_verified_domains: S.optional(S.NullOr(S.Boolean)),
@@ -14090,7 +14273,7 @@ function __c131(j: number): any {
           members_can_see_org_members: S.optional(S.Boolean),
           allow_publicly_shared_resources: S.optional(S.Boolean),
           read_only_mcp_access: S.optional(S.NullOr(S.Boolean)),
-          member_notice: S.optional(S.NullOr(__S(4193, __c131, 1))),
+          member_notice: S.optional(S.NullOr(__S(4257, __c133, 1))),
           member_count: S.optional(S.Number),
           is_ai_data_processing_approved: S.optional(S.NullOr(S.Boolean)),
           is_ai_data_processing_locked: S.NullOr(S.Boolean),
@@ -14104,41 +14287,75 @@ function __c131(j: number): any {
           is_not_active_reason: S.optional(S.NullOr(S.String)),
           is_pending_deletion: S.optional(S.NullOr(S.Boolean)),
           uses_most_specific_access_resolution: S.optional(S.NullOr(S.Boolean)),
-          ip_restrictions: S.optional(__S(4224, __c132, 0)),
+          ip_restrictions: S.optional(__S(4288, __c134, 0)),
           ip_restrictions_enabled: S.optional(S.Boolean),
-          ip_restrictions_excluded_feature_areas: S.optional(__S(4256, __c133, 0)),
-          ip_restrictions_excluded_user_ids: S.optional(__S(4160, __c130, 0)),
+          ip_restrictions_excluded_feature_areas: S.optional(__S(4320, __c135, 0)),
+          ip_restrictions_excluded_user_ids: S.optional(__S(4224, __c132, 0)),
           ip_restrictions_warning: S.NullOr(S.String),
-          external_project_links: __S(4197, __c131, 5),
+          external_project_links: __S(4261, __c133, 5),
         }),
       ).annotate({ identifier: "OrganizationOutput" });
-  }
-}
-function __c132(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c133(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c134(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Array(S.String);
   }
 }
 function __c135(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c136(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c137(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c138(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/oauth_applications/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetOauthApplicationRequest" });
+  }
+}
+function __c139(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/projects/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetOrganizationsProjectRequest" });
+  }
+}
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14162,32 +14379,32 @@ function __c136(j: number): any {
         }),
       ).annotate({ identifier: "AccessControlResourceDefault" });
     case 2:
-      return S.Record(S.String, __S(4353, __c136, 1));
+      return S.Record(S.String, __S(4481, __c140, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           resource: S.String,
-          available_access_levels: __S(4224, __c132, 0),
+          available_access_levels: __S(4288, __c134, 0),
           minimum_access_level: S.String,
         }),
       ).annotate({ identifier: "AccessControlObjectRuleResource" });
     case 4:
-      return S.Array(__S(4355, __c136, 3));
+      return S.Array(__S(4483, __c140, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          available_project_levels: __S(4224, __c132, 0),
-          available_resource_levels: __S(4224, __c132, 0),
+          available_project_levels: __S(4288, __c134, 0),
+          available_resource_levels: __S(4288, __c134, 0),
           can_edit: S.Boolean,
           is_managed_by_terraform: S.Boolean,
           project_access_level: S.String,
-          resource_access_levels: __S(4354, __c136, 2),
-          object_rule_resources: __S(4356, __c136, 4),
+          resource_access_levels: __S(4482, __c140, 2),
+          object_rule_resources: __S(4484, __c140, 4),
         }),
       ).annotate({ identifier: "AccessControlDefaultsResponse" });
   }
 }
-function __c137(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14204,7 +14421,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsAccessControlDefaultObjectRequest" });
   }
 }
-function __c138(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14217,16 +14434,16 @@ function __c138(j: number): any {
         }),
       ).annotate({ identifier: "AccessControlObjectRule" });
     case 1:
-      return S.Array(__S(4416, __c138, 0));
+      return S.Array(__S(4544, __c142, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(4417, __c138, 1),
+          results: __S(4545, __c142, 1),
         }),
       ).annotate({ identifier: "AccessControlObjectRulesResponse" });
   }
 }
-function __c139(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14243,7 +14460,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsAccessControlDefaultPropertyRequest" });
   }
 }
-function __c140(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14255,16 +14472,16 @@ function __c140(j: number): any {
         }),
       ).annotate({ identifier: "AccessControlPropertyRule" });
     case 1:
-      return S.Array(__S(4480, __c140, 0));
+      return S.Array(__S(4608, __c144, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(4481, __c140, 1),
+          results: __S(4609, __c144, 1),
         }),
       ).annotate({ identifier: "AccessControlPropertyRulesResponse" });
   }
 }
-function __c141(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14281,7 +14498,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsAccessControlManagementRequest" });
   }
 }
-function __c142(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14293,7 +14510,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "AccessControlManagement" });
   }
 }
-function __c143(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14324,27 +14541,27 @@ function __c143(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organization_membership_id: S.String,
-          user: __S(4577, __c143, 1),
+          user: __S(4705, __c147, 1),
           organization_level: S.Number,
-          role_ids: __S(4224, __c132, 0),
-          project: __S(4609, __c144, 1),
-          resources: __S(4610, __c144, 2),
+          role_ids: __S(4288, __c134, 0),
+          project: __S(4737, __c148, 1),
+          resources: __S(4738, __c148, 2),
         }),
       ).annotate({ identifier: "AccessControlMemberAccess" });
     case 3:
-      return S.Array(__S(4578, __c143, 2));
+      return S.Array(__S(4706, __c147, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          available_project_levels: __S(4224, __c132, 0),
-          available_resource_levels: __S(4224, __c132, 0),
+          available_project_levels: __S(4288, __c134, 0),
+          available_resource_levels: __S(4288, __c134, 0),
           can_edit: S.Boolean,
-          results: __S(4579, __c143, 3),
+          results: __S(4707, __c147, 3),
         }),
       ).annotate({ identifier: "AccessControlMembersResponse" });
   }
 }
-function __c144(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14361,16 +14578,16 @@ function __c144(j: number): any {
         S.Struct({
           access_level: S.NullOr(S.String),
           effective_access_level: S.NullOr(S.String),
-          inherited_access: S.NullOr(__S(4608, __c144, 0)),
+          inherited_access: S.NullOr(__S(4736, __c148, 0)),
           minimum: S.String,
           maximum: S.String,
         }),
       ).annotate({ identifier: "SubjectAccessEntry" });
     case 2:
-      return S.Record(S.String, __S(4609, __c144, 1));
+      return S.Record(S.String, __S(4737, __c148, 1));
   }
 }
-function __c145(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14388,7 +14605,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsAccessControlMemberObjectRequest" });
   }
 }
-function __c146(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14406,7 +14623,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsAccessControlMemberPropertyRequest" });
   }
 }
-function __c147(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14427,66 +14644,30 @@ function __c147(j: number): any {
         S.Struct({
           role_id: S.String,
           role_name: S.String,
-          project: __S(4609, __c144, 1),
-          resources: __S(4610, __c144, 2),
+          project: __S(4737, __c148, 1),
+          resources: __S(4738, __c148, 2),
         }),
       ).annotate({ identifier: "AccessControlRoleAccess" });
     case 2:
-      return S.Array(__S(4705, __c147, 1));
+      return S.Array(__S(4833, __c151, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          available_project_levels: __S(4224, __c132, 0),
-          available_resource_levels: __S(4224, __c132, 0),
+          available_project_levels: __S(4288, __c134, 0),
+          available_resource_levels: __S(4288, __c134, 0),
           can_edit: S.Boolean,
-          results: __S(4706, __c147, 2),
+          results: __S(4834, __c151, 2),
         }),
       ).annotate({ identifier: "AccessControlRolesResponse" });
   }
 }
-function __c148(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
-          id: S.Number.pipe(T.Label()),
-          role_id: S.String.pipe(T.Query()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/projects/{id}/access_control_role_objects/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetOrganizationsProjectsAccessControlRoleObjectRequest" });
-  }
-}
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          id: S.Number.pipe(T.Label()),
-          role_id: S.String.pipe(T.Query()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/projects/{id}/access_control_role_properties/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetOrganizationsProjectsAccessControlRolePropertyRequest" });
-  }
-}
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          products_replaced: S.optional(__S(4256, __c133, 0)),
+          products_replaced: S.optional(__S(4320, __c135, 0)),
           option: S.optional(S.String),
           events_per_month: S.optional(S.Number),
           recordings_per_month: S.optional(S.Number),
@@ -14501,7 +14682,7 @@ function __c150(j: number): any {
           storage_monthly_usd: S.optional(S.Number),
           replay_search: S.optional(S.String),
           mobile_platforms: S.optional(S.Number),
-          flag_needs: S.optional(__S(4256, __c133, 0)),
+          flag_needs: S.optional(__S(4320, __c135, 0)),
           sampling_rate: S.optional(S.Number),
           drop_events_share: S.optional(S.Number),
           events_share_replaced: S.optional(S.Number),
@@ -14531,27 +14712,27 @@ function __c150(j: number): any {
           key: S.String,
           label: S.String,
           per: S.String,
-          cost_usd: __S(4801, __c150, 1),
+          cost_usd: __S(4865, __c152, 1),
           basis: S.String,
-          monthly_usd: __S(4801, __c150, 1),
+          monthly_usd: __S(4865, __c152, 1),
         }),
       ).annotate({ identifier: "SelfBuildCostLineItem" });
     case 3:
-      return S.Array(__S(4802, __c150, 2));
+      return S.Array(__S(4866, __c152, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           engineer_location: S.NullOr(S.String),
           engineer_cost_basis: S.String,
-          engineer_cost_per_year_usd: __S(4801, __c150, 1),
+          engineer_cost_per_year_usd: __S(4865, __c152, 1),
           build_engineer_months: S.Number,
           maintenance_fte: S.Number,
           maintenance_hours_per_week: S.Number,
-          one_time_usd: __S(4801, __c150, 1),
-          yearly_usd: __S(4801, __c150, 1),
-          monthly_usd: __S(4801, __c150, 1),
-          total_over_horizon_usd: __S(4801, __c150, 1),
-          line_items: __S(4803, __c150, 3),
+          one_time_usd: __S(4865, __c152, 1),
+          yearly_usd: __S(4865, __c152, 1),
+          monthly_usd: __S(4865, __c152, 1),
+          total_over_horizon_usd: __S(4865, __c152, 1),
+          line_items: __S(4867, __c152, 3),
         }),
       ).annotate({ identifier: "SelfBuildCostBuild" });
     case 5:
@@ -14563,7 +14744,7 @@ function __c150(j: number): any {
           monthly_usd_before_discount: S.Number,
           yearly_usd: S.Number,
           total_over_horizon_usd: S.Number,
-          lines: __S(4805, __c150, 5),
+          lines: __S(4869, __c152, 5),
           kept_on_posthog_monthly_usd: S.Number,
         }),
       ).annotate({ identifier: "SelfBuildCostPostHog" });
@@ -14578,15 +14759,15 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "SelfBuildCostReduction" });
     case 8:
-      return S.Array(__S(4807, __c150, 7));
+      return S.Array(__S(4871, __c152, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          monthly_left_for_engineers_usd: __S(4801, __c150, 1),
-          monthly_left_for_engineers_after_reductions_usd: __S(4801, __c150, 1),
-          headcount_to_beat_current_bill: __S(4801, __c150, 1),
-          headcount_to_beat_reduced_bill: __S(4801, __c150, 1),
-          headcount_to_beat_current_bill_if_build_is_free: __S(4801, __c150, 1),
+          monthly_left_for_engineers_usd: __S(4865, __c152, 1),
+          monthly_left_for_engineers_after_reductions_usd: __S(4865, __c152, 1),
+          headcount_to_beat_current_bill: __S(4865, __c152, 1),
+          headcount_to_beat_reduced_bill: __S(4865, __c152, 1),
+          headcount_to_beat_current_bill_if_build_is_free: __S(4865, __c152, 1),
           typical_headcount_for_volume: S.Number,
           typical_hours_per_week: S.Number,
           minimum_headcount_to_own_it: S.Number,
@@ -14595,7 +14776,7 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "SelfBuildCostHeadcount" });
     case 10:
-      return S.Record(S.String, __S(4801, __c150, 1));
+      return S.Record(S.String, __S(4865, __c152, 1));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -14606,29 +14787,65 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "SelfBuildCostInput" });
     case 12:
-      return S.Array(__S(4811, __c150, 11));
+      return S.Array(__S(4875, __c152, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           model_version: S.String,
           option: S.String,
-          products_replaced: __S(4256, __c133, 0),
+          products_replaced: __S(4320, __c135, 0),
           horizon_months: S.Number,
-          self_build: __S(4804, __c150, 4),
-          posthog_current: __S(4806, __c150, 6),
-          posthog_after_reductions: __S(4806, __c150, 6),
-          reductions: __S(4808, __c150, 8),
-          headcount: __S(4809, __c150, 9),
-          engineer_cost_by_location: __S(4810, __c150, 10),
-          inputs: __S(4812, __c150, 12),
-          caveats: __S(4224, __c132, 0),
+          self_build: __S(4868, __c152, 4),
+          posthog_current: __S(4870, __c152, 6),
+          posthog_after_reductions: __S(4870, __c152, 6),
+          reductions: __S(4872, __c152, 8),
+          headcount: __S(4873, __c152, 9),
+          engineer_cost_by_location: __S(4874, __c152, 10),
+          inputs: __S(4876, __c152, 12),
+          caveats: __S(4288, __c134, 0),
           summary: S.String,
-          definitions: __S(4288, __c134, 0),
+          definitions: __S(4352, __c136, 0),
         }),
       ).annotate({ identifier: "SelfBuildCost" });
   }
 }
-function __c151(j: number): any {
+function __c153(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          id: S.Number.pipe(T.Label()),
+          role_id: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/projects/{id}/access_control_role_objects/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetOrganizationsProjectsAccessControlRoleObjectRequest" });
+  }
+}
+function __c154(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          id: S.Number.pipe(T.Label()),
+          role_id: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/projects/{id}/access_control_role_properties/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetOrganizationsProjectsAccessControlRolePropertyRequest" });
+  }
+}
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14645,7 +14862,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsActivityRequest" });
   }
 }
-function __c152(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14662,7 +14879,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsDefaultEvaluationContextRequest" });
   }
 }
-function __c153(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14679,7 +14896,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsDefaultReleaseConditionRequest" });
   }
 }
-function __c154(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14696,7 +14913,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsExperimentsConfigRequest" });
   }
 }
-function __c155(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14713,7 +14930,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsIsGeneratingDemoDataRequest" });
   }
 }
-function __c156(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14730,20 +14947,20 @@ function __c156(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsLogsConfigRequest" });
   }
 }
-function __c157(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           logs_distinct_id_attribute_key: S.String,
-          logs_distinct_id_attribute_keys: __S(4224, __c132, 0),
-          logs_session_id_attribute_keys: __S(4224, __c132, 0),
-          logs_pattern_message_keys: __S(4224, __c132, 0),
+          logs_distinct_id_attribute_keys: __S(4288, __c134, 0),
+          logs_session_id_attribute_keys: __S(4288, __c134, 0),
+          logs_pattern_message_keys: __S(4288, __c134, 0),
         }),
       ).annotate({ identifier: "TeamLogsConfig" });
   }
 }
-function __c158(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14760,7 +14977,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsSettingsAsOfRequest" });
   }
 }
-function __c159(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14777,63 +14994,20 @@ function __c159(j: number): any {
       ).annotate({ identifier: "GetOrganizationsProjectsTracingConfigRequest" });
   }
 }
-function __c160(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tracing_distinct_id_attribute_keys: __S(4224, __c132, 0),
-          tracing_session_id_attribute_keys: __S(4224, __c132, 0),
+          tracing_distinct_id_attribute_keys: __S(4288, __c134, 0),
+          tracing_session_id_attribute_keys: __S(4288, __c134, 0),
           retention_days: S.optional(S.Number),
           retention_last_updated: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "TeamTracingConfig" });
   }
 }
-function __c161(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/roles/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetRoleRequest" });
-  }
-}
-function __c162(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          provider: S.String.pipe(T.Query()),
-          provider_organization_id: S.String.pipe(T.Query()),
-          provider_role_id: S.optional(S.String.pipe(T.Query())),
-          provider_role_slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/role_external_references/lookup/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetRoleExternalReferencesLookupRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          reference: S.optional(S.NullOr(__S(2464, __c77, 0))),
-        }),
-      ).annotate({ identifier: "RoleLookupResponse" });
-  }
-}
-function __c163(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14856,7 +15030,7 @@ function __c163(j: number): any {
           label: S.String,
           cimd_url: S.NullOr(S.String),
           mask_value: S.NullOr(S.String),
-          created_by: __S(5248, __c164, 0),
+          created_by: __S(5312, __c166, 0),
           created_at: S.String,
           last_used_at: S.NullOr(S.String),
           value: S.String,
@@ -14864,7 +15038,7 @@ function __c163(j: number): any {
       ).annotate({ identifier: "CIMDVerificationTokenWithValue" });
   }
 }
-function __c164(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14877,13 +15051,56 @@ function __c164(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(4384, __c137, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
   }
 }
-function __c165(j: number): any {
+function __c167(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/roles/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetRoleRequest" });
+  }
+}
+function __c168(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          provider: S.String.pipe(T.Query()),
+          provider_organization_id: S.String.pipe(T.Query()),
+          provider_role_id: S.optional(S.String.pipe(T.Query())),
+          provider_role_slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/role_external_references/lookup/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetRoleExternalReferencesLookupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          reference: S.optional(S.NullOr(__S(2528, __c79, 0))),
+        }),
+      ).annotate({ identifier: "RoleLookupResponse" });
+  }
+}
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14901,7 +15118,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "GetRolesRoleMembershipRequest" });
   }
 }
-function __c166(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14918,7 +15135,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "GetServiceAccountRequest" });
   }
 }
-function __c167(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14940,29 +15157,29 @@ function __c167(j: number): any {
         }),
       ).annotate({ identifier: "DataFreshnessSource" });
     case 2:
-      return S.Array(__S(5345, __c167, 1));
+      return S.Array(__S(5473, __c171, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           team_id: S.Number,
           freshness: S.String,
           last_data_at: S.NullOr(S.String),
-          sources: __S(5346, __c167, 2),
+          sources: __S(5474, __c171, 2),
         }),
       ).annotate({ identifier: "DataFreshnessProject" });
     case 4:
-      return S.Array(__S(5347, __c167, 3));
+      return S.Array(__S(5475, __c171, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          results: __S(5348, __c167, 4),
+          results: __S(5476, __c171, 4),
           lookback_days: S.Number,
           quiet_after_days: S.Number,
         }),
       ).annotate({ identifier: "OrganizationDataFreshness" });
   }
 }
-function __c168(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14994,7 +15211,7 @@ function __c168(j: number): any {
         }),
       ).annotate({ identifier: "WelcomeTeamMember" });
     case 3:
-      return S.Array(__S(5378, __c168, 2));
+      return S.Array(__S(5506, __c172, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -15006,7 +15223,7 @@ function __c168(j: number): any {
         }),
       ).annotate({ identifier: "WelcomeRecentActivity" });
     case 5:
-      return S.Array(__S(5380, __c168, 4));
+      return S.Array(__S(5508, __c172, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -15018,7 +15235,7 @@ function __c168(j: number): any {
         }),
       ).annotate({ identifier: "WelcomePopularDashboard" });
     case 7:
-      return S.Array(__S(5382, __c168, 6));
+      return S.Array(__S(5510, __c172, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -15030,23 +15247,23 @@ function __c168(j: number): any {
         }),
       ).annotate({ identifier: "WelcomeSuggestedStep" });
     case 9:
-      return S.Array(__S(5384, __c168, 8));
+      return S.Array(__S(5512, __c172, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           organization_name: S.optional(S.String),
-          inviter: S.optional(S.NullOr(__S(5377, __c168, 1))),
-          team_members: S.optional(__S(5379, __c168, 3)),
-          recent_activity: S.optional(__S(5381, __c168, 5)),
-          popular_dashboards: S.optional(__S(5383, __c168, 7)),
-          products_in_use: S.optional(__S(4224, __c132, 0)),
-          suggested_next_steps: S.optional(__S(5385, __c168, 9)),
+          inviter: S.optional(S.NullOr(__S(5505, __c172, 1))),
+          team_members: S.optional(__S(5507, __c172, 3)),
+          recent_activity: S.optional(__S(5509, __c172, 5)),
+          popular_dashboards: S.optional(__S(5511, __c172, 7)),
+          products_in_use: S.optional(__S(4288, __c134, 0)),
+          suggested_next_steps: S.optional(__S(5513, __c172, 9)),
           is_organization_first_user: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "WelcomeResponse" });
   }
 }
-function __c169(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15063,7 +15280,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "IdentityProviderConfigsDestroyRequest" });
   }
 }
-function __c170(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15086,7 +15303,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "InvitesBulkCreateRequest" });
   }
 }
-function __c171(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15103,7 +15320,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "InvitesDestroyRequest" });
   }
 }
-function __c172(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15120,46 +15337,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "LegalDocumentsDestroyRequest" });
   }
 }
-function __c173(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/legal_documents/{id}/download/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "LegalDocumentsDownloadRetrieveRequest" });
-  }
-}
-function __c174(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/organizations/", code: 200 })),
-      ).annotate({ identifier: "ListRequest" });
-    case 1:
-      return S.Array(__S(4198, __c131, 6));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-          next: S.optional(S.NullOr(S.String)),
-          previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(5569, __c174, 1)),
-        }),
-      ).annotate({ identifier: "PaginatedOrganizationListOutput" });
-  }
-}
-function __c175(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15178,7 +15356,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "CreateCrossProjectDashboardRequest" });
   }
 }
-function __c176(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15193,7 +15371,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "CrossProjectDashboardTile" });
   }
 }
-function __c177(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15202,15 +15380,15 @@ function __c177(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           filters: S.optional(S.Unknown),
-          tiles: __S(5728, __c179, 0),
-          created_by: S.NullOr(__S(5696, __c178, 0)),
+          tiles: __S(5792, __c181, 0),
+          created_by: S.NullOr(__S(5760, __c180, 0)),
           created_at: S.String,
           updated_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CrossProjectDashboard" });
   }
 }
-function __c178(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15222,13 +15400,52 @@ function __c178(j: number): any {
       ).annotate({ identifier: "CrossProjectDashboardCreator" });
   }
 }
-function __c179(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5632, __c176, 0));
+      return S.Array(__S(5696, __c178, 0));
   }
 }
-function __c180(j: number): any {
+function __c182(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/legal_documents/{id}/download/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "LegalDocumentsDownloadRetrieveRequest" });
+  }
+}
+function __c183(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/organizations/", code: 200 })),
+      ).annotate({ identifier: "ListRequest" });
+    case 1:
+      return S.Array(__S(4262, __c133, 6));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          next: S.optional(S.NullOr(S.String)),
+          previous: S.optional(S.NullOr(S.String)),
+          results: S.optional(__S(5857, __c183, 1)),
+        }),
+      ).annotate({ identifier: "PaginatedOrganizationListOutput" });
+  }
+}
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15263,18 +15480,18 @@ function __c180(j: number): any {
         }),
       ).annotate({ identifier: "BillingInvoice" });
     case 2:
-      return S.Array(__S(5761, __c180, 1));
+      return S.Array(__S(5889, __c184, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           next: S.NullOr(S.String),
           previous: S.NullOr(S.String),
-          results: __S(5762, __c180, 2),
+          results: __S(5890, __c184, 2),
         }),
       ).annotate({ identifier: "BillingInvoices" });
   }
 }
-function __c181(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15290,16 +15507,16 @@ function __c181(j: number): any {
         ),
       ).annotate({ identifier: "ListBillingProductsRequest" });
     case 1:
-      return S.Array(__S(3209, __c100, 9));
+      return S.Array(__S(3369, __c105, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(5793, __c181, 1),
+          results: __S(5921, __c185, 1),
         }),
       ).annotate({ identifier: "BillingProducts" });
   }
 }
-function __c182(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15322,19 +15539,19 @@ function __c182(j: number): any {
         }),
       ).annotate({ identifier: "BillingProject" });
     case 2:
-      return S.Array(__S(5825, __c182, 1));
+      return S.Array(__S(5953, __c186, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.NullOr(S.String),
           previous: S.NullOr(S.String),
-          results: __S(5826, __c182, 2),
+          results: __S(5954, __c186, 2),
         }),
       ).annotate({ identifier: "BillingProjects" });
   }
 }
-function __c183(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15351,19 +15568,19 @@ function __c183(j: number): any {
         ),
       ).annotate({ identifier: "ListCimdVerificationTokensRequest" });
     case 1:
-      return S.Array(__S(3552, __c111, 0));
+      return S.Array(__S(3680, __c115, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(5857, __c183, 1),
+          results: __S(5985, __c187, 1),
         }),
       ).annotate({ identifier: "PaginatedCIMDVerificationTokenList" });
   }
 }
-function __c184(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15388,25 +15605,25 @@ function __c184(j: number): any {
           filters: S.Unknown,
           tile_count: S.Number,
           project_count: S.Number,
-          created_by: S.NullOr(__S(5696, __c178, 0)),
+          created_by: S.NullOr(__S(5760, __c180, 0)),
           created_at: S.String,
           updated_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CrossProjectDashboardListItem" });
     case 2:
-      return S.Array(__S(5889, __c184, 1));
+      return S.Array(__S(6017, __c188, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(5890, __c184, 2),
+          results: __S(6018, __c188, 2),
         }),
       ).annotate({ identifier: "PaginatedCrossProjectDashboardListItemList" });
   }
 }
-function __c185(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15429,12 +15646,12 @@ function __c185(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(5728, __c179, 0),
+          results: __S(5792, __c181, 0),
         }),
       ).annotate({ identifier: "PaginatedCrossProjectDashboardTileList" });
   }
 }
-function __c186(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15451,19 +15668,19 @@ function __c186(j: number): any {
         ),
       ).annotate({ identifier: "ListDomainsRequest" });
     case 1:
-      return S.Array(__S(416, __c13, 0));
+      return S.Array(__S(384, __c12, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(5953, __c186, 1)),
+          results: S.optional(__S(6081, __c190, 1)),
         }),
       ).annotate({ identifier: "PaginatedOrganizationDomainList" });
   }
 }
-function __c187(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15487,67 +15704,9 @@ function __c187(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(5985, __c187, 1),
+          results: __S(6113, __c191, 1),
         }),
       ).annotate({ identifier: "PaginatedIdentityProviderConfigListOutput" });
-  }
-}
-function __c188(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/invites/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListInvitesRequest" });
-    case 1:
-      return S.Array(__S(1536, __c48, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-          next: S.optional(S.NullOr(S.String)),
-          previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(6017, __c188, 1)),
-        }),
-      ).annotate({ identifier: "PaginatedOrganizationInviteListOutput" });
-  }
-}
-function __c189(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/legal_documents/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListLegalDocumentsRequest" });
-    case 1:
-      return S.Array(__S(2017, __c63, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-          next: S.optional(S.NullOr(S.String)),
-          previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(6049, __c189, 1)),
-        }),
-      ).annotate({ identifier: "PaginatedLegalDocumentDTOList" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

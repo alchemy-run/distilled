@@ -3730,10 +3730,40 @@ export interface Surcharge {
   /** The [surcharge](https://docs.adyen.com/online-payments/surcharge/) amount to apply to the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes). When you apply surcharge, include the surcharge in the `amount.value` field. Review our [Surcharge compliance guide](https://docs.adyen.com/development-resources/surcharge-compliance/) to learn about how to comply with regulatory requirements when applying surcharge. */
   value: number;
 }
+export interface FiscalDocument {
+  /** The identifier of the fiscal document, 1 to 50 letters and digits. For an NF-e, this is the access key. */
+  id: string;
+}
+/** The type of tax. Each type can appear only once in `taxAmounts`. Possible values: * **brCbs**: Brazil, Contribuição sobre Bens e Serviços (CBS). * **brIbs**: Brazil, Imposto sobre Bens e Serviços (IBS). */
+export type TaxAmountEntryType = "brCbs" | "brIbs";
+export interface TaxAmountEntry {
+  /** The tax amount in minor units, included in `amount.value`. `currency` must equal `amount.currency`, and `value` must be 0 or more. */
+  taxAmount: TaxAmount;
+  /** The type of tax. Each type can appear only once in `taxAmounts`. Possible values: * **brCbs**: Brazil, Contribuição sobre Bens e Serviços (CBS). * **brIbs**: Brazil, Imposto sobre Bens e Serviços (IBS). */
+  type: TaxAmountEntryType | (string & {});
+}
+/** The tax amounts that are included in `amount.value`. Send exactly one entry of type **brCbs** and exactly one of type **brIbs**. Together the entries must not exceed `amount.value`. The request must also contain `socialSecurityNumber` with the CNPJ of the customer. */
+export type BrTaxCalculationTaxAmountsList = Array<TaxAmountEntry>;
+/** The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code whose tax rules apply. */
+export type BrTaxCalculationTaxCountryCode = "BR";
+export interface BrTaxCalculation {
+  /** The fiscal document the tax relates to. Optional: Adyen still splits the tax without it, for example for prepaid orders. Adyen checks the format only, not whether the document exists. */
+  fiscalDocument?: FiscalDocument | undefined;
+  /** The tax amounts that are included in `amount.value`. Send exactly one entry of type **brCbs** and exactly one of type **brIbs**. Together the entries must not exceed `amount.value`. The request must also contain `socialSecurityNumber` with the CNPJ of the customer. */
+  taxAmounts: BrTaxCalculationTaxAmountsList;
+  /** The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code whose tax rules apply. */
+  taxCountryCode: BrTaxCalculationTaxCountryCode;
+}
+/** The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code whose tax rules apply. */
+export type TokenizedTaxCalculationTaxCountryCode = "IN";
 export interface TokenizedTaxCalculation {
   /** The `taxCalculationToken` returned by `/calculateTax`. Treat the token as opaque: do not parse or modify it. */
-  taxCalculationToken: Redacted.Redacted<string>;
+  taxCalculationToken: string;
+  /** The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code whose tax rules apply. */
+  taxCountryCode: TokenizedTaxCalculationTaxCountryCode;
 }
+/** The tax data for this payment. The fields depend on `taxCountryCode`: * **IN**: the `taxCalculationToken` returned by `/calculateTax`. * **BR**: the CBS and IBS amounts included in `amount.value`, for Pix payments. `taxCountryCode` is required. */
+export type CreatePaymentRequestTaxCalculation = BrTaxCalculation | TokenizedTaxCalculation;
 /** Request-specific parameter values to populate the template placeholders. Each key must match a placeholder defined in the template referenced by `requestTemplateCode`. */
 export type ThirdPartyTokenRedundancyInfoRequestParametersMap = {
   [key: string]: string | undefined;
@@ -3892,8 +3922,8 @@ export interface CreatePaymentRequest {
   subMerchants?: CreatePaymentRequestSubMerchantsList | undefined;
   /** The [surcharge](https://docs.adyen.com/online-payments/surcharge/) amount to apply to the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes). When you apply surcharge, include the surcharge in the `amount.value` field. Review our [Surcharge compliance guide](https://docs.adyen.com/development-resources/surcharge-compliance/) to learn about how to comply with regulatory requirements when applying surcharge. */
   surcharge?: Surcharge | undefined;
-  /** The tax calculated by Adyen for this payment. Contains the token returned by `/calculateTax`. */
-  taxCalculation?: TokenizedTaxCalculation | undefined;
+  /** The tax data for this payment. The fields depend on `taxCountryCode`: * **IN**: the `taxCalculationToken` returned by `/calculateTax`. * **BR**: the CBS and IBS amounts included in `amount.value`, for Pix payments. `taxCountryCode` is required. */
+  taxCalculation?: CreatePaymentRequestTaxCalculation | undefined;
   /** The shopper's telephone number. The phone number must include a plus sign (+) and a country code (1-3 digits), followed by the number (4-15 digits). If the value you provide does not follow the guidelines, we do not submit it for authentication. > Required for Visa and JCB transactions that require 3D Secure 2 authentication, if you did not include the `shopperEmail`. */
   telephoneNumber?: string | undefined;
   /** Configuration for creating redundant payment tokens with third-party token vaults using the Adyen Forward API. This feature requires Forward API webhook integration and pre-configured templates in your Adyen account. Contact your Adyen account manager for setup and availability. */
@@ -5148,7 +5178,7 @@ export type CreateSessionRequestAdditionalDataMap = { [key: string]: string | un
 export type CreateSessionRequestAllowedPaymentMethodsList = Array<string>;
 /** List of payment methods to be hidden from the shopper. To refer to payment methods, use their [payment method type](https://docs.adyen.com/payment-methods/payment-method-types). Example: `"blockedPaymentMethods":["ideal","applepay"]` */
 export type CreateSessionRequestBlockedPaymentMethodsList = Array<string>;
-/** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** */
+/** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** Not supported when `mode` is **hosted**. */
 export type CreateSessionRequestChannel = "iOS" | "Android" | "Web";
 export type CheckoutSessionInstallmentOptionPlansItem =
   | "bonus"
@@ -5183,7 +5213,7 @@ export type CreateSessionRequestInstallmentOptionsMap = {
 export type CreateSessionRequestLineItemsList = Array<LineItem>;
 /** Metadata consists of entries, each of which includes a key and a value. Limits: * Maximum 20 key-value pairs per request. * Maximum 20 characters per key. * Maximum 80 characters per value. */
 export type CreateSessionRequestMetadataMap = { [key: string]: string | undefined };
-/** Indicates the type of front end integration. Possible values: * **embedded** (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration */
+/** Indicates the type of front end integration. Possible values: * **embedded** (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration The following fields are not supported when `mode` is **hosted**: `authenticationData`, `channel`, `fundOrigin`, `fundRecipient`, `platformChargebackLogic`, `redirectFromIssuerMethod`, `redirectToIssuerMethod`, `shopperIP`, `threeDSAuthenticationOnly`. */
 export type CreateSessionRequestMode = "embedded" | "hosted";
 /** Defines a recurring payment type. Required when creating a token to store payment details. Allowed values: * `Subscription` - A transaction for a fixed or variable amount, which follows a fixed schedule. * `CardOnFile` - With a card-on-file (CoF) transaction, card details are stored to enable one-click or omnichannel journeys, or simply to streamline the checkout process. Any subscription not following a fixed schedule is also considered a card-on-file transaction. * `UnscheduledCardOnFile` - An unscheduled card-on-file (UCoF) transaction is a transaction that occurs on a non-fixed schedule and/or have variable amounts. For example, automatic top-ups when a cardholder's balance drops below a certain amount. */
 export type CreateSessionRequestRecurringProcessingModel =
@@ -5213,7 +5243,7 @@ export interface CreateSessionRequest {
   amount: TaxAmount;
   /** Information about your application. For more details, see [Building Adyen solutions](https://docs.adyen.com/development-resources/building-adyen-solutions). */
   applicationInfo?: ApplicationInfo | undefined;
-  /** Configuration data for 3DS payments. */
+  /** Configuration data for 3DS payments. Not supported when `mode` is **hosted**. */
   authenticationData?: AuthenticationData | undefined;
   /** The address where to send the invoice. */
   billingAddress?: BillingAddress | undefined;
@@ -5221,7 +5251,7 @@ export interface CreateSessionRequest {
   blockedPaymentMethods?: CreateSessionRequestBlockedPaymentMethodsList | undefined;
   /** The delay between the authorisation and scheduled auto-capture, specified in hours. */
   captureDelayHours?: number | undefined;
-  /** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** */
+  /** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** Not supported when `mode` is **hosted**. */
   channel?: CreateSessionRequestChannel | (string & {}) | undefined;
   /** Information regarding the company. */
   company?: Company | undefined;
@@ -5243,9 +5273,9 @@ export interface CreateSessionRequest {
   enhancedSchemeData?: EnhancedSchemeData | undefined;
   /** The date the session expires in [ISO8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. When not specified, the expiry date is set to 1 hour after session creation. You cannot set the session expiry to more than 24 hours after session creation. */
   expiresAt?: string | undefined;
-  /** The person or entity funding the money. */
+  /** The person or entity funding the money. Not supported when `mode` is **hosted**. */
   fundOrigin?: FundOrigin | undefined;
-  /** the person or entity receiving the money */
+  /** the person or entity receiving the money Not supported when `mode` is **hosted**. */
   fundRecipient?: FundRecipient | undefined;
   /** A set of key-value pairs that specifies the installment options available per payment method. The key must be a payment method name in lowercase. For example, **card** to specify installment options for all cards, or **visa** or **mc**. The value must be an object containing the installment options. */
   installmentOptions?: CreateSessionRequestInstallmentOptionsMap | undefined;
@@ -5261,13 +5291,13 @@ export interface CreateSessionRequest {
   merchantOrderReference?: string | undefined;
   /** Metadata consists of entries, each of which includes a key and a value. Limits: * Maximum 20 key-value pairs per request. * Maximum 20 characters per key. * Maximum 80 characters per value. */
   metadata?: CreateSessionRequestMetadataMap | undefined;
-  /** Indicates the type of front end integration. Possible values: * **embedded** (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration */
+  /** Indicates the type of front end integration. Possible values: * **embedded** (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration The following fields are not supported when `mode` is **hosted**: `authenticationData`, `channel`, `fundOrigin`, `fundRecipient`, `platformChargebackLogic`, `redirectFromIssuerMethod`, `redirectToIssuerMethod`, `shopperIP`, `threeDSAuthenticationOnly`. */
   mode?: CreateSessionRequestMode | (string & {}) | undefined;
   /** Authentication data produced by an MPI (Mastercard SecureCode, Visa Secure, or Cartes Bancaires). */
   mpiData?: ThreeDSecureData | undefined;
   /** Indicates if the session is payable. If the payment amount is final, set this to **true** to indicate that the session is payable, so that the shopper can proceed to submit the payment. When you set this to **true**, you can no longer update the session. If you set this to **false**, you must make another request to update the session and set this to **true** before the shopper can submit the payment. If not specified, this defaults to **true**. */
   payable?: boolean | undefined;
-  /** Defines how to book chargebacks when using [Adyen for Platforms](https://docs.adyen.com/adyen-for-platforms-model). */
+  /** Defines how to book chargebacks when using [Adyen for Platforms](https://docs.adyen.com/adyen-for-platforms-model). Not supported when `mode` is **hosted**. */
   platformChargebackLogic?: PlatformChargebackLogic | undefined;
   /** Date after which no further authorisations shall be performed. Only for 3D Secure 2. */
   recurringExpiry?: string | undefined;
@@ -5278,9 +5308,9 @@ export interface CreateSessionRequest {
     | CreateSessionRequestRecurringProcessingModel
     | (string & {})
     | undefined;
-  /** Specifies the redirect method (GET or POST) when redirecting back from the issuer. */
+  /** Specifies the redirect method (GET or POST) when redirecting back from the issuer. Not supported when `mode` is **hosted**. */
   redirectFromIssuerMethod?: string | undefined;
-  /** Specifies the redirect method (GET or POST) when redirecting to the issuer. */
+  /** Specifies the redirect method (GET or POST) when redirecting to the issuer. Not supported when `mode` is **hosted**. */
   redirectToIssuerMethod?: string | undefined;
   /** The reference to uniquely identify a payment. */
   reference: string;
@@ -5292,7 +5322,7 @@ export interface CreateSessionRequest {
   shopperConversionId?: string | undefined;
   /** The shopper's email address. */
   shopperEmail?: string | undefined;
-  /** The shopper's IP address. We recommend that you provide this data, as it is used in a number of risk checks (for instance, number of payment attempts or location-based checks). > Required for Visa and JCB transactions that require 3D Secure 2 authentication for all web and mobile integrations, if you did not include the `shopperEmail`. For native mobile integrations, the field is required to support cases where authentication is routed to the redirect flow. This field is also mandatory for some merchants depending on your business model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new). */
+  /** The shopper's IP address. We recommend that you provide this data, as it is used in a number of risk checks (for instance, number of payment attempts or location-based checks). > Required for Visa and JCB transactions that require 3D Secure 2 authentication for all web and mobile integrations, if you did not include the `shopperEmail`. For native mobile integrations, the field is required to support cases where authentication is routed to the redirect flow. This field is also mandatory for some merchants depending on your business model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new). Not supported when `mode` is **hosted**. */
   shopperIP?: string | undefined;
   /** Specifies the sales channel, through which the shopper gives their card details, and whether the shopper is a returning customer. For the web service API, Adyen assumes Ecommerce shopper interaction by default. This field has the following possible values: * `Ecommerce` - Online transactions where the cardholder is present (online). For better authorisation rates, we recommend sending the card security code (CSC) along with the request. * `ContAuth` - Card on file and/or subscription transactions, where the cardholder is known to the merchant (returning customer). If the shopper is present (online), you can supply also the CSC to improve authorisation (one-click payment). * `Moto` - Mail-order and telephone-order transactions where the shopper is in contact with the merchant via email or telephone. * `POS` - Point-of-sale transactions where the shopper is physically present to make a payment using a secure payment terminal. */
   shopperInteraction?: CreateSessionRequestShopperInteraction | (string & {}) | undefined;
@@ -5322,6 +5352,8 @@ export interface CreateSessionRequest {
   storePaymentMethod?: boolean | undefined;
   /** Indicates if the details of the payment method will be stored for the shopper. Possible values: * **disabled** - No details will be stored (default). * **askForConsent** - If the `shopperReference` is provided, the Drop-in/Component shows a checkbox where the shopper can select to store their payment details for card payments. * **enabled** - If the `shopperReference` is provided, the details will be stored without asking the shopper for consent. */
   storePaymentMethodMode?: CreateSessionRequestStorePaymentMethodMode | (string & {}) | undefined;
+  /** The tax amounts for Brazil (CBS and IBS) included in `amount.value`. Set `taxCountryCode` to **BR**. Adyen splits the tax only when the shopper pays with Pix; other payment methods are processed without a tax split. The customer CNPJ must be in `socialSecurityNumber`, in the session or in the payment request. Sessions do not support `taxCalculationToken`. */
+  taxCalculation?: BrTaxCalculation | undefined;
   /** The shopper's telephone number. The phone number must include a plus sign (+) and a country code (1-3 digits), followed by the number (4-15 digits). If the value you provide does not follow the guidelines, we do not submit it for authentication. > Required for Visa and JCB transactions that require 3D Secure 2 authentication, if you did not include the `shopperEmail`. */
   telephoneNumber?: string | undefined;
   /** Sets a custom theme for [Hosted Checkout](https://docs.adyen.com/online-payments/build-your-integration/?platform=Web&integration=Hosted+Checkout). The value can be any of the **Theme ID** values from your Customer Area. */
@@ -5330,7 +5362,7 @@ export interface CreateSessionRequest {
   thirdPartyTokenRedundancyInfo?: ThirdPartyTokenRedundancyInfo | undefined;
   /** Request fields for 3D Secure 2. To check if any of the following fields are required for your integration, refer to [Online payments](https://docs.adyen.com/online-payments). */
   threeDS2RequestData?: CheckoutSessionThreeDS2RequestData | undefined;
-  /** Required to trigger the [authentication-only flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the payment authorization. Default: **false**. */
+  /** Required to trigger the [authentication-only flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the payment authorization. Default: **false**. Not supported when `mode` is **hosted**. */
   threeDSAuthenticationOnly?: boolean | undefined;
   /** Set to true if the payment should be routed to a trusted MID. */
   trustedShopper?: boolean | undefined;
@@ -5341,7 +5373,7 @@ export type CreateCheckoutSessionResponseAdditionalDataMap = { [key: string]: st
 export type CreateCheckoutSessionResponseAllowedPaymentMethodsList = Array<string>;
 /** List of payment methods to be hidden from the shopper. To refer to payment methods, use their [payment method type](https://docs.adyen.com/payment-methods/payment-method-types). Example: `"blockedPaymentMethods":["ideal","applepay"]` */
 export type CreateCheckoutSessionResponseBlockedPaymentMethodsList = Array<string>;
-/** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** */
+/** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** Not supported when `mode` is **hosted**. */
 export type CreateCheckoutSessionResponseChannel = "iOS" | "Android" | "Web";
 /** A set of key-value pairs that specifies the installment options available per payment method. The key must be a payment method name in lowercase. For example, **card** to specify installment options for all cards, or **visa** or **mc**. The value must be an object containing the installment options. */
 export type CreateCheckoutSessionResponseInstallmentOptionsMap = {
@@ -5389,7 +5421,7 @@ export interface CreateCheckoutSessionResponse {
   amount: TaxAmount;
   /** Information about your application. For more details, see [Building Adyen solutions](https://docs.adyen.com/development-resources/building-adyen-solutions). */
   applicationInfo?: ApplicationInfo | undefined;
-  /** Configuration data for 3DS payments. */
+  /** Configuration data for 3DS payments. Not supported when `mode` is **hosted**. */
   authenticationData?: AuthenticationData | undefined;
   /** The address where to send the invoice. */
   billingAddress?: BillingAddress | undefined;
@@ -5397,7 +5429,7 @@ export interface CreateCheckoutSessionResponse {
   blockedPaymentMethods?: CreateCheckoutSessionResponseBlockedPaymentMethodsList | undefined;
   /** The delay between the authorisation and scheduled auto-capture, specified in hours. */
   captureDelayHours?: number | undefined;
-  /** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** */
+  /** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** Not supported when `mode` is **hosted**. */
   channel?: CreateCheckoutSessionResponseChannel | undefined;
   /** Information regarding the company. */
   company?: Company | undefined;
@@ -5419,9 +5451,9 @@ export interface CreateCheckoutSessionResponse {
   enhancedSchemeData?: EnhancedSchemeData | undefined;
   /** The date the session expires in [ISO8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. When not specified, the expiry date is set to 1 hour after session creation. You cannot set the session expiry to more than 24 hours after session creation. */
   expiresAt: string;
-  /** The person or entity funding the money. */
+  /** The person or entity funding the money. Not supported when `mode` is **hosted**. */
   fundOrigin?: FundOrigin | undefined;
-  /** the person or entity receiving the money */
+  /** the person or entity receiving the money Not supported when `mode` is **hosted**. */
   fundRecipient?: FundRecipient | undefined;
   /** A unique identifier of the session. */
   id: string;
@@ -5445,7 +5477,7 @@ export interface CreateCheckoutSessionResponse {
   mpiData?: ThreeDSecureData | undefined;
   /** Indicates if the session is payable. If the payment amount is final, set this to **true** to indicate that the session is payable, so that the shopper can proceed to submit the payment. When you set this to **true**, you can no longer update the session. If you set this to **false**, you must make another request to update the session and set this to **true** before the shopper can submit the payment. If not specified, this defaults to **true**. */
   payable?: boolean | undefined;
-  /** Defines how to book chargebacks when using [Adyen for Platforms](https://docs.adyen.com/adyen-for-platforms-model). */
+  /** Defines how to book chargebacks when using [Adyen for Platforms](https://docs.adyen.com/adyen-for-platforms-model). Not supported when `mode` is **hosted**. */
   platformChargebackLogic?: PlatformChargebackLogic | undefined;
   /** Date after which no further authorisations shall be performed. Only for 3D Secure 2. */
   recurringExpiry?: string | undefined;
@@ -5453,9 +5485,9 @@ export interface CreateCheckoutSessionResponse {
   recurringFrequency?: string | undefined;
   /** Defines a recurring payment type. Required when creating a token to store payment details. Allowed values: * `Subscription` - A transaction for a fixed or variable amount, which follows a fixed schedule. * `CardOnFile` - With a card-on-file (CoF) transaction, card details are stored to enable one-click or omnichannel journeys, or simply to streamline the checkout process. Any subscription not following a fixed schedule is also considered a card-on-file transaction. * `UnscheduledCardOnFile` - An unscheduled card-on-file (UCoF) transaction is a transaction that occurs on a non-fixed schedule and/or have variable amounts. For example, automatic top-ups when a cardholder's balance drops below a certain amount. */
   recurringProcessingModel?: CreateCheckoutSessionResponseRecurringProcessingModel | undefined;
-  /** Specifies the redirect method (GET or POST) when redirecting back from the issuer. */
+  /** Specifies the redirect method (GET or POST) when redirecting back from the issuer. Not supported when `mode` is **hosted**. */
   redirectFromIssuerMethod?: string | undefined;
-  /** Specifies the redirect method (GET or POST) when redirecting to the issuer. */
+  /** Specifies the redirect method (GET or POST) when redirecting to the issuer. Not supported when `mode` is **hosted**. */
   redirectToIssuerMethod?: string | undefined;
   /** The reference to uniquely identify a payment. */
   reference: string;
@@ -5467,7 +5499,7 @@ export interface CreateCheckoutSessionResponse {
   sessionData?: string | undefined;
   /** The shopper's email address. */
   shopperEmail?: string | undefined;
-  /** The shopper's IP address. We recommend that you provide this data, as it is used in a number of risk checks (for instance, number of payment attempts or location-based checks). > Required for Visa and JCB transactions that require 3D Secure 2 authentication for all web and mobile integrations, if you did not include the `shopperEmail`. For native mobile integrations, the field is required to support cases where authentication is routed to the redirect flow. This field is also mandatory for some merchants depending on your business model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new). */
+  /** The shopper's IP address. We recommend that you provide this data, as it is used in a number of risk checks (for instance, number of payment attempts or location-based checks). > Required for Visa and JCB transactions that require 3D Secure 2 authentication for all web and mobile integrations, if you did not include the `shopperEmail`. For native mobile integrations, the field is required to support cases where authentication is routed to the redirect flow. This field is also mandatory for some merchants depending on your business model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new). Not supported when `mode` is **hosted**. */
   shopperIP?: string | undefined;
   /** Specifies the sales channel, through which the shopper gives their card details, and whether the shopper is a returning customer. For the web service API, Adyen assumes Ecommerce shopper interaction by default. This field has the following possible values: * `Ecommerce` - Online transactions where the cardholder is present (online). For better authorisation rates, we recommend sending the card security code (CSC) along with the request. * `ContAuth` - Card on file and/or subscription transactions, where the cardholder is known to the merchant (returning customer). If the shopper is present (online), you can supply also the CSC to improve authorisation (one-click payment). * `Moto` - Mail-order and telephone-order transactions where the shopper is in contact with the merchant via email or telephone. * `POS` - Point-of-sale transactions where the shopper is physically present to make a payment using a secure payment terminal. */
   shopperInteraction?: CreateCheckoutSessionResponseShopperInteraction | undefined;
@@ -5497,6 +5529,8 @@ export interface CreateCheckoutSessionResponse {
   storePaymentMethod?: boolean | undefined;
   /** Indicates if the details of the payment method will be stored for the shopper. Possible values: * **disabled** - No details will be stored (default). * **askForConsent** - If the `shopperReference` is provided, the Drop-in/Component shows a checkbox where the shopper can select to store their payment details for card payments. * **enabled** - If the `shopperReference` is provided, the details will be stored without asking the shopper for consent. */
   storePaymentMethodMode?: CreateCheckoutSessionResponseStorePaymentMethodMode | undefined;
+  /** The tax amounts for Brazil (CBS and IBS) included in `amount.value`. Set `taxCountryCode` to **BR**. Adyen splits the tax only when the shopper pays with Pix; other payment methods are processed without a tax split. The customer CNPJ must be in `socialSecurityNumber`, in the session or in the payment request. Sessions do not support `taxCalculationToken`. */
+  taxCalculation?: BrTaxCalculation | undefined;
   /** The shopper's telephone number. The phone number must include a plus sign (+) and a country code (1-3 digits), followed by the number (4-15 digits). If the value you provide does not follow the guidelines, we do not submit it for authentication. > Required for Visa and JCB transactions that require 3D Secure 2 authentication, if you did not include the `shopperEmail`. */
   telephoneNumber?: string | undefined;
   /** Sets a custom theme for [Hosted Checkout](https://docs.adyen.com/online-payments/build-your-integration/?platform=Web&integration=Hosted+Checkout). The value can be any of the **Theme ID** values from your Customer Area. */
@@ -5505,7 +5539,7 @@ export interface CreateCheckoutSessionResponse {
   thirdPartyTokenRedundancyInfo?: ThirdPartyTokenRedundancyInfo | undefined;
   /** Request fields for 3D Secure 2. To check if any of the following fields are required for your integration, refer to [Online payments](https://docs.adyen.com/online-payments). */
   threeDS2RequestData?: CheckoutSessionThreeDS2RequestData | undefined;
-  /** Required to trigger the [authentication-only flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the payment authorization. Default: **false**. */
+  /** Required to trigger the [authentication-only flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the payment authorization. Default: **false**. Not supported when `mode` is **hosted**. */
   threeDSAuthenticationOnly?: boolean | undefined;
   /** Set to true if the payment should be routed to a trusted MID. */
   trustedShopper?: boolean | undefined;
@@ -5946,6 +5980,7 @@ export interface UpdateSessionRequest {
   splits?: UpdateSessionRequestSplitsList | undefined;
 }
 export interface CheckoutSessionPatchSessionResponse {
+  /** The encoded payment session data after the update. Use this value for subsequent updates and pass it to [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Components#update-the-session-amount). */
   sessionData?: string | undefined;
 }
 export interface CheckoutErrorResponseEntity {
@@ -6145,7 +6180,7 @@ export const createPayment: API.OperationMethod<
   CreatePaymentError,
   AdyenOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(167, __c5, 7) as any as S.Schema<CreatePaymentRequest>,
+  input: __S(166, __c5, 6) as any as S.Schema<CreatePaymentRequest>,
   output: __S(1505, __c47, 1) as any as S.Schema<PaymentResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: AdyenServiceErrors,
@@ -6351,7 +6386,7 @@ export const createPaypalUpdateOrder: API.OperationMethod<
   span: "CreatePaypalUpdateOrder",
 }));
 
-export type CreateSessionError = AdyenOpError;
+export type CreateSessionError = UnprocessableEntity | AdyenOpError;
 /** Create a payment session Creates a payment session for [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow/?platform=Web&integration=Drop-in), [Components](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow/?platform=Web&integration=Components), and [Hosted Checkout](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow/?platform=Web&integration=Hosted+Checkout) integrations. The response contains encrypted payment session data. The front end then uses the session data to make any required server-side calls for the payment flow. You get the payment outcome asynchronously, in an [AUTHORISATION](https://docs.adyen.com/api-explorer/#/Webhooks/latest/post/AUTHORISATION) webhook. */
 export const createSession: API.OperationMethod<
   CreateSessionRequest,
@@ -6359,9 +6394,9 @@ export const createSession: API.OperationMethod<
   CreateSessionError,
   AdyenOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(866, __c27, 2) as any as S.Schema<CreateSessionRequest>,
-  output: __S(867, __c27, 3) as any as S.Schema<CreateCheckoutSessionResponse>,
-  errors: [],
+  input: __S(870, __c27, 6) as any as S.Schema<CreateSessionRequest>,
+  output: __S(871, __c27, 7) as any as S.Schema<CreateCheckoutSessionResponse>,
+  errors: [UnprocessableEntity],
   serviceErrors: AdyenServiceErrors,
   protocol: AdyenProtocol,
   retry: Retry.Retry,
@@ -6685,12 +6720,6 @@ function __c5(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          taxCalculationToken: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "TokenizedTaxCalculation" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
@@ -6765,7 +6794,7 @@ function __c5(j: number): any {
           storePaymentMethod: S.optional(S.Boolean),
           subMerchants: S.optional(__S(225, __c7, 1)),
           surcharge: S.optional(__S(165, __c5, 5)),
-          taxCalculation: S.optional(__S(166, __c5, 6)),
+          taxCalculation: S.optional(S.Unknown),
           telephoneNumber: S.optional(S.String),
           thirdPartyTokenRedundancyInfo: S.optional(__S(386, __c12, 2)),
           threeDS2RequestData: S.optional(__S(1504, __c47, 0)),
@@ -7928,14 +7957,37 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "FiscalDocument" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          taxAmount: __S(1280, __c40, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TaxAmountEntry" });
+    case 2:
+      return S.Array(__S(865, __c27, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          fiscalDocument: S.optional(__S(864, __c27, 0)),
+          taxAmounts: __S(866, __c27, 2),
+          taxCountryCode: S.String,
+        }),
+      ).annotate({ identifier: "BrTaxCalculation" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           plans: S.optional(__S(1633, __c51, 1)),
           preselectedValue: S.optional(S.Number),
           values: S.optional(__S(1952, __c61, 0)),
         }),
       ).annotate({ identifier: "CheckoutSessionInstallmentOption" });
-    case 1:
-      return S.Record(S.String, __S(864, __c27, 0));
-    case 2:
+    case 5:
+      return S.Record(S.String, __S(868, __c27, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           idempotencyKey: S.optional(
@@ -7964,7 +8016,7 @@ function __c27(j: number): any {
           expiresAt: S.optional(S.String),
           fundOrigin: S.optional(__S(321, __c10, 1)),
           fundRecipient: S.optional(__S(323, __c10, 3)),
-          installmentOptions: S.optional(__S(865, __c27, 1)),
+          installmentOptions: S.optional(__S(869, __c27, 5)),
           lineItems: S.optional(__S(1537, __c48, 1)),
           mandate: S.optional(__S(385, __c12, 1)),
           mcc: S.optional(S.String),
@@ -8000,6 +8052,7 @@ function __c27(j: number): any {
           storeFiltrationMode: S.optional(S.String),
           storePaymentMethod: S.optional(S.Boolean),
           storePaymentMethodMode: S.optional(S.String),
+          taxCalculation: S.optional(__S(867, __c27, 3)),
           telephoneNumber: S.optional(S.String),
           themeId: S.optional(S.String),
           thirdPartyTokenRedundancyInfo: S.optional(__S(386, __c12, 2)),
@@ -8008,7 +8061,7 @@ function __c27(j: number): any {
           trustedShopper: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/sessions", code: 200 })),
       ).annotate({ identifier: "CreateSessionRequest" });
-    case 3:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           accountInfo: S.optional(__S(1728, __c54, 0)),
@@ -8035,7 +8088,7 @@ function __c27(j: number): any {
           fundOrigin: S.optional(__S(321, __c10, 1)),
           fundRecipient: S.optional(__S(323, __c10, 3)),
           id: S.String,
-          installmentOptions: S.optional(__S(865, __c27, 1)),
+          installmentOptions: S.optional(__S(869, __c27, 5)),
           lineItems: S.optional(__S(1537, __c48, 1)),
           mandate: S.optional(__S(385, __c12, 1)),
           mcc: S.optional(S.String),
@@ -8071,6 +8124,7 @@ function __c27(j: number): any {
           storeFiltrationMode: S.optional(S.String),
           storePaymentMethod: S.optional(S.Boolean),
           storePaymentMethodMode: S.optional(S.String),
+          taxCalculation: S.optional(__S(867, __c27, 3)),
           telephoneNumber: S.optional(S.String),
           themeId: S.optional(S.String),
           thirdPartyTokenRedundancyInfo: S.optional(__S(386, __c12, 2)),

@@ -38,8 +38,8 @@
 	url = https://github.com/distilled-mirror/spec-mirror-fly-io.git
 	shallow = true
 	ignore = dirty
-[submodule "packages/gcp/specs/spec-mirror-gcp"]
-	path = packages/gcp/specs/spec-mirror-gcp
+[submodule "packages/google/specs/spec-mirror-gcp"]
+	path = packages/google/specs/spec-mirror-gcp
 	url = https://github.com/distilled-mirror/spec-mirror-gcp.git
 	shallow = true
 	ignore = dirty
@@ -821,5 +821,15 @@ shallow = true
 [submodule "packages/ticketco/specs/spec-mirror-ticketco"]
 	path = packages/ticketco/specs/spec-mirror-ticketco
 	url = https://github.com/distilled-mirror/spec-mirror-ticketco.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/verified-inc/specs/spec-mirror-verified-inc"]
+	path = packages/verified-inc/specs/spec-mirror-verified-inc
+	url = https://github.com/distilled-mirror/spec-mirror-verified-inc.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/bunny/specs/spec-mirror-bunny"]
+	path = packages/bunny/specs/spec-mirror-bunny
+	url = https://github.com/distilled-mirror/spec-mirror-bunny.git
 	ignore = dirty
 	shallow = true

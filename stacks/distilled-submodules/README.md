@@ -91,7 +91,7 @@ Shared files live in [`scaffold/`](./scaffold); per-repository files live in
 [`spec-repos/<package>/`](./spec-repos). **There is no generic fetch script** —
 no two upstreams publish their specs the same way. The existing ones are a
 plain URL fetch (`planetscale`, `neon`, `supabase`, …), a GraphQL
-introspection (`railway`), a discovery-directory crawl (`gcp`), a raw file
+introspection (`railway`), a discovery-directory crawl (`google`), a raw file
 download (`github`, `kubernetes`, `stripe`, `turso`, …), and a sparse partial
 clone (`aws`, `azure`).
 

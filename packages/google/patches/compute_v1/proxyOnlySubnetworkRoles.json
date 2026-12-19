@@ -1,0 +1,55 @@
+{
+  "description": "Type the two ordering errors of proxy-only subnetworks' ACTIVE/BACKUP roles. subnetworks.insert of a BACKUP subnet before its region's ACTIVE one exists answers HTTP 412 conditionNotMet ('BACKUP subnet can be created only if an ACTIVE subnet exists in the same scope.'), which surfaced as UnknownGCPError. subnetworks.delete of the ACTIVE subnet while a BACKUP one exists answers HTTP 400 ('Invalid resource usage: 'Cannot delete ACTIVE subnetwork because a BACKUP subnetwork exists.''), which surfaced as a bare BadRequest. Both clear once the other subnet's create or delete finishes, so a caller creating or deleting the pair concurrently retries on them. Observed live 2026-12-18 by alchemy's GCP.Compute.Subnetwork suite (REGIONAL_MANAGED_PROXY in us-central1).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.compute_v1#BackupSubnetworkRequiresActive",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "A BACKUP proxy-only subnetwork can be created only once an ACTIVE one exists in the same region and network (HTTP 412 conditionNotMet). Retry after the ACTIVE subnetwork is created.",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 412,
+              "message": {
+                "includes": "BACKUP subnet can be created only if an ACTIVE subnet exists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.compute_v1#InsertSubnetworks/errors/-",
+      "value": { "target": "com.gcp.compute_v1#BackupSubnetworkRequiresActive" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.compute_v1#ActiveSubnetworkHasBackup",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The ACTIVE proxy-only subnetwork cannot be deleted while a BACKUP one exists in the same region and network (HTTP 400). Retry after the BACKUP subnetwork is deleted.",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "Cannot delete ACTIVE subnetwork because a BACKUP subnetwork exists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.compute_v1#DeleteSubnetworks/errors/-",
+      "value": { "target": "com.gcp.compute_v1#ActiveSubnetworkHasBackup" }
+    }
+  ]
+}

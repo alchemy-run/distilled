@@ -74,7 +74,6 @@ export const IntercomProtocol = /*@__PURE__*/ restProtocol({
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
-    Accept: "application/json",
     "Intercom-Version": creds.apiVersion,
   }),
   errorEnvelope,

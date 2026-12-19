@@ -22,13 +22,18 @@ export const readPackages = async (packagesDir: string): Promise<Pkg[]> => {
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
     const pkgPath = join(packagesDir, entry.name, "package.json");
-    let pkg: { name?: unknown; version?: unknown; private?: unknown };
+    let pkg: {
+      name?: unknown;
+      version?: unknown;
+      private?: unknown;
+      distilled?: { renamedTo?: unknown };
+    };
     try {
       pkg = JSON.parse(await readFile(pkgPath, "utf8"));
     } catch {
       continue;
     }
-    if (pkg.private === true) continue;
+    if (pkg.private === true || pkg.distilled?.renamedTo !== undefined) continue;
     if (typeof pkg.name !== "string" || !pkg.name.startsWith("@distilled.cloud/")) {
       continue;
     }
@@ -53,8 +58,9 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
     [
       "aws",
       "azure",
-      "gcp",
+      "google",
       "cloudflare",
+      "bunny",
       "digitalocean",
       "hetzner",
       "ovh",
@@ -132,7 +138,10 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "archil",
     ],
   ],
-  ["Identity", ["auth0", "better-auth", "clerk", "workos", "okta", "microsoft-graph"]],
+  [
+    "Identity",
+    ["auth0", "better-auth", "clerk", "workos", "okta", "microsoft-graph", "verified-inc"],
+  ],
   ["Secrets & certificates", ["onepassword", "doppler", "infisical", "unkey", "acme", "zerossl"]],
   [
     "Payments",
@@ -222,6 +231,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "anthropic",
       "typesafe-ai",
       "exa",
+      "nanocode",
       "opencode",
       "executor",
       "radar",
@@ -263,6 +273,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   snapchat:
     "snap ads marketing api campaigns ad squads creatives audiences public profile stories spotlight conversions capi pixel",
   verified: "e-signature esign envelopes signing aml kyc compliance bankid",
+  "verified-inc":
+    "verified.inc identity verification kyc 1-click signup verify phone otp sms health insurance eligibility",
   whatsapp: "meta messaging cloud api business templates chat",
   line: "messaging api bot chat official account rich menu liff audiences insight",
   wechat: "weixin mp official accounts platform drafts publishing media comments messages china",
@@ -301,10 +313,12 @@ export const SEARCH_HINTS: Record<string, string> = {
   aws: "s3 lambda dynamodb sqs iam ec2 smithy",
   stackit: "schwarz german cloud iaas",
   scaleway: "french cloud iaas instances kubernetes serverless scw",
-  gcp: "google compute storage discovery workspace gmail drive calendar",
+  google: "gcp cloud compute storage discovery workspace gmail drive calendar youtube ads",
   azure: "microsoft arm",
   tencentcloud: "tencent qcloud cvm vpc tke lighthouse dnspod",
   cloudflare: "workers r2 kv d1",
+  bunny:
+    "bunny.net bunnycdn cdn pull zones edge storage dns stream video edge scripting magic containers database shield waf",
   github: "git repos actions",
   gitlab: "git repos merge requests pipelines ci cd runners issues",
   bitbucket: "git repos pull requests pipelines atlassian",
@@ -361,6 +375,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   inngest: "workflows queues",
   "trigger-dev": "jobs workflows",
   huggingface: "ai models",
+  nanocode: "coding agent runner sessions turns events subagents",
   anthropic: "claude ai llm messages managed agents sessions environments",
   "typesafe-ai": "ai llm inference",
   exa: "ai web search crawl contents answer websets agents",

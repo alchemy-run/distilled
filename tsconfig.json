@@ -115,9 +115,12 @@
     {
       "path": "./packages/gcp/tsconfig.json"
     },
-    { "path": "./packages/gcp/tsconfig.test.json" },
     {
-      "path": "./packages/gcp/tsconfig.scripts.json"
+      "path": "./packages/google/tsconfig.json"
+    },
+    { "path": "./packages/google/tsconfig.test.json" },
+    {
+      "path": "./packages/google/tsconfig.scripts.json"
     },
     {
       "path": "./packages/github/tsconfig.json"
@@ -278,6 +281,8 @@
     },
     { "path": "./packages/verified/tsconfig.json" },
     { "path": "./packages/verified/tsconfig.scripts.json" },
+    { "path": "./packages/verified-inc/tsconfig.json" },
+    { "path": "./packages/verified-inc/tsconfig.scripts.json" },
     { "path": "./packages/wechat/tsconfig.json" },
     { "path": "./packages/wechat/tsconfig.scripts.json" },
     {
@@ -495,6 +500,12 @@
     },
     {
       "path": "./packages/executor/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/nanocode/tsconfig.json"
+    },
+    {
+      "path": "./packages/nanocode/tsconfig.scripts.json"
     },
     {
       "path": "./packages/gusto/tsconfig.json"
@@ -944,6 +955,9 @@
     { "path": "./packages/mcp-registry/tsconfig.json" },
     { "path": "./packages/mcp-registry/tsconfig.scripts.json" },
     { "path": "./packages/clowder/tsconfig.json" },
-    { "path": "./packages/clowder/tsconfig.scripts.json" }
+    { "path": "./packages/clowder/tsconfig.scripts.json" },
+    { "path": "./packages/bunny/tsconfig.json" },
+    { "path": "./packages/bunny/tsconfig.test.json" },
+    { "path": "./packages/bunny/tsconfig.scripts.json" }
   ]
 }

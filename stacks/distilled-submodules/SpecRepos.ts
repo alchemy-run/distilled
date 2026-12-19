@@ -63,6 +63,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "boxd" },
   { package: "braintrust" },
   { package: "browserbase" },
+  { package: "bunny" },
   // celld publishes no API description: its models are hand-written in
   // spec-repos/celld/models/ and shipped by the mirror.
   { package: "celld" },
@@ -95,10 +96,10 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "expo", mirror: "expo-eas" },
   { package: "fly-io" },
   { package: "forgejo" },
-  { package: "gcp" },
   { package: "github" },
   // GitLab's OpenAPI 3 description, from the gitlab-org/gitlab repository.
   { package: "gitlab" },
+  { package: "google", mirror: "gcp" },
   { package: "grafana" },
   { package: "grafana-cloud" },
   { package: "growthbook" },
@@ -221,6 +222,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "vanta" },
   { package: "vercel" },
   { package: "verified" },
+  // Markdown twins of the docs.verified.inc/reference/api pages (Verified Inc).
+  { package: "verified-inc" },
   // Viber publishes no API description: the mirror transcribes the REST Bot
   // API and Channels Post API reference pages.
   { package: "viber" },
