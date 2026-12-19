@@ -25,6 +25,7 @@ import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -163,12 +164,6 @@ const makePasswordCredentials = (
     const basic = Redacted.make(
       `Basic ${toBase64(`${config.email}:${Redacted.value(config.password)}`)}`,
     );
-    let status: number | undefined;
-    const tapped = HttpClient.tap(client, (response) =>
-      Effect.sync(() => {
-        status = response.status;
-      }),
-    );
     const login = loadModule(() => import("./login-operation.ts")).pipe(
       Effect.flatMap(({ createAuth }) =>
         createAuth({
@@ -177,15 +172,15 @@ const makePasswordCredentials = (
         }).pipe(
           Effect.provide(lenient),
           Effect.provideService(LoginBaseUrl, checked.baseUrl),
-          Effect.provideService(HttpClient.HttpClient, tapped),
+          Effect.provideService(HttpClient.HttpClient, client),
         ),
       ),
-      Effect.mapError((cause) => loginFailed(cause.message || cause._tag, status)),
+      Effect.mapError((cause) => loginFailed(cause.message || cause._tag, responseStatusOf(cause))),
       Effect.flatMap((response) => {
         const token: unknown = reveal(response?.token);
         return typeof token === "string"
           ? Effect.succeed(Redacted.make(token))
-          : Effect.fail(loginFailed("the response has no token", status));
+          : Effect.fail(loginFailed("the response has no token", undefined));
       }),
     );
     const mint = Effect.map(login, (token): CachedConfig => ({
