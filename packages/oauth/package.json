@@ -1,0 +1,41 @@
+{
+  "name": "@distilled.cloud/oauth",
+  "version": "1.0.0-rc.23",
+  "description": "Effect-native OAuth 2.0 / 2.1 client (RFC 6749, 7009, 7523, 7591, 7636, 7662, 8414, 8628, 8693, 9126, 9449, 9728) shared by distilled SDKs.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alchemy-run/distilled",
+    "directory": "packages/oauth"
+  },
+  "files": [
+    "lib",
+    "src"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "module": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "bun": "./src/index.ts",
+      "worker": "./src/index.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsrs -b",
+    "typecheck": "tsrs -p tsconfig.json"
+  },
+  "dependencies": {
+    "@distilled.cloud/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "effect": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "effect": "catalog:"
+  }
+}
