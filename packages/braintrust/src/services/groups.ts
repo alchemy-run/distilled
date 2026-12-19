@@ -64,6 +64,25 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
+export class NotFoundOrForbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [
+      { status: 403, message: { includes: "does not exist" } },
+      { status: 400, message: { includes: "does not exist" } },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** Ids of users which belong to this group */
 export type CreateGroupRequestMemberUsersList = Array<string>;
 /** Ids of the groups this group inherits from An inheriting group has all the users contained in its member groups, as well as all of their inherited users */
@@ -194,7 +213,7 @@ export const createGroup: API.OperationMethod<
   span: "CreateGroup",
 }));
 
-export type DeleteGroupError = BadRequest | Forbidden | BraintrustOpError;
+export type DeleteGroupError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
 /** Delete group Delete a group object by its id */
 export const deleteGroup: API.OperationMethod<
   DeleteGroupRequest,
@@ -204,7 +223,7 @@ export const deleteGroup: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<DeleteGroupRequest>,
   output: __S(5, __c1, 1) as any as S.Schema<Group>,
-  errors: [BadRequest, Forbidden],
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -222,8 +241,8 @@ export const getGroup: API.PaginatedOperationMethod<
   Group
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c3, 0) as any as S.Schema<GetGroupRequest>,
-    output: __S(14, __c3, 2) as any as S.Schema<GetGroupResponse>,
+    input: __S(13, __c3, 1) as any as S.Schema<GetGroupRequest>,
+    output: __S(15, __c3, 3) as any as S.Schema<GetGroupResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -241,7 +260,11 @@ export const getGroup: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetGroupByGroupIdError = BadRequest | Forbidden | BraintrustOpError;
+export type GetGroupByGroupIdError =
+  | BadRequest
+  | Forbidden
+  | NotFoundOrForbidden
+  | BraintrustOpError;
 /** Get group Get a group object by its id */
 export const getGroupByGroupId: API.OperationMethod<
   GetGroupByGroupIdRequest,
@@ -251,7 +274,7 @@ export const getGroupByGroupId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<GetGroupByGroupIdRequest>,
   output: __S(5, __c1, 1) as any as S.Schema<Group>,
-  errors: [BadRequest, Forbidden],
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -277,7 +300,7 @@ export const putGroup: API.OperationMethod<
   span: "PutGroup",
 }));
 
-export type UpdateGroupError = BadRequest | Forbidden | BraintrustOpError;
+export type UpdateGroupError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
 /** Partially update group Partially update a group object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateGroup: API.OperationMethod<
   UpdateGroupRequest,
@@ -287,7 +310,7 @@ export const updateGroup: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<UpdateGroupRequest>,
   output: __S(5, __c1, 1) as any as S.Schema<Group>,
-  errors: [BadRequest, Forbidden],
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -343,22 +366,24 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, __S(4, __c1, 0)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(12, __c3, 0).pipe(T.Query())),
           group_name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/group", code: 200 })),
       ).annotate({ identifier: "GetGroupRequest" });
-    case 1:
-      return S.Array(__S(5, __c1, 1));
     case 2:
+      return S.Array(__S(5, __c1, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(13, __c3, 1),
+          objects: __S(14, __c3, 2),
         }),
       ).annotate({ identifier: "GetGroupResponse" });
   }

@@ -1,5 +1,5 @@
 {
-  "description": "Mark newly minted service token key sensitive so it decodes as Redacted<string>.",
+  "description": "Mark newly minted service token key sensitive so it decodes as Redacted<string>. The spec calls it \"The raw service token. It will only be exposed this one time\".",
   "patches": [
     {
       "op": "add",

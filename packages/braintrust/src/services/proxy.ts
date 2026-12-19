@@ -50,21 +50,21 @@ export class BadRequest
 export interface ProxyAutoRequest {
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
-  /** Name of the configured AI provider endpoint to use. */
+  /** Use only the AI secret with this name (`x-bt-endpoint-name`). Without it the proxy may try every secret configured for the model's provider. */
   endpoint_name?: string | undefined;
 }
 export type ProxyAutoResponse = unknown;
 export interface ProxyChatCompletionsRequest {
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
-  /** Name of the configured AI provider endpoint to use. */
+  /** Use only the AI secret with this name (`x-bt-endpoint-name`). Without it the proxy may try every secret configured for the model's provider. */
   endpoint_name?: string | undefined;
 }
 export type ProxyChatCompletionsResponse = unknown;
 export interface ProxyCompletionsRequest {
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
-  /** Name of the configured AI provider endpoint to use. */
+  /** Name of the configured AI provider endpoint to use (`x-bt-endpoint-name`). The hosted API ignores it on this route (observed 2026-12-19). */
   endpoint_name?: string | undefined;
 }
 export type ProxyCompletionsResponse = unknown;
@@ -87,7 +87,7 @@ export interface ProxyCredentialsResponse {
 export interface ProxyEmbeddingsRequest {
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
-  /** Name of the configured AI provider endpoint to use. */
+  /** Name of the configured AI provider endpoint to use (`x-bt-endpoint-name`). The hosted API ignores it on this route (observed 2026-12-19). */
   endpoint_name?: string | undefined;
 }
 export type ProxyEmbeddingsResponse = unknown;
@@ -96,6 +96,8 @@ export interface ProxyPathRequest {
   path_: string;
   /** JSON request payload forwarded to the Braintrust AI Proxy */
   body?: unknown | undefined;
+  /** Use only the AI secret with this name (`x-bt-endpoint-name`). Without it the proxy may try every secret configured for the model's provider. */
+  endpoint_name?: string | undefined;
 }
 export type ProxyPathResponse = unknown;
 export type ProxyAutoError = BraintrustOpError;
@@ -291,6 +293,7 @@ function __c6(j: number): any {
         S.Struct({
           path_: S.String.pipe(T.Label()),
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
+          endpoint_name: S.optional(S.String.pipe(T.Header("x-bt-endpoint-name"))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/proxy/{path_+}", code: 200 })),
       ).annotate({ identifier: "ProxyPathRequest" });
   }

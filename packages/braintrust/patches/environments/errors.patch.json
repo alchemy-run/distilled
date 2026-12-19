@@ -1,0 +1,75 @@
+{
+  "description": "Type a missing object. Braintrust answers almost every id it cannot find with a 400 or 403, not a 404, with a message that names both causes (\"…, or the <type> does not exist\"), under a status and content type that vary by resource and method. Observed live 2026-11-12 against api.braintrust.dev with a full-access service key, re-checked 2026-12-18: GET mostly answers 403 JSON `{\"Code\":\"ForbiddenError\",\"Message\":\"Missing read access to project id <id>, or the project does not exist [...]\"}`; PATCH and DELETE mostly answer 400 text/plain `Missing update access to project id <id>, or the project does not exist [...]`. An anonymous GET of a project that exists returns the same 403 message, so the class covers a permission denial too and is named for both. The spec declares only status-wide 400 and 403 responses with no schema. Environments keep the 403 JSON form on PATCH and DELETE. The environment assignment operations (environment-object.patch.json, observed 2026-12-19) answer a missing assignment with 400 JSON `{\"Code\":\"BadRequestError\",\"Message\":\"No association found for object <id> in environment <slug> [...]\"}` on `GET` and `DELETE` (also a second `DELETE` of the same assignment), a missing environment with 400 `Environment(s) not found: <slug>` on `PUT` and 400 `Environment with slug '<slug>' not found` on `DELETE`, and a missing prompt with the 403 JSON form (`Missing read access to prompt id <id>, or the prompt does not exist`).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#NotFoundOrForbidden",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The object does not exist, or the caller may not access it: Braintrust answers both with the same message (\"…, or the <type> does not exist\").",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "message": {
+                "includes": "does not exist"
+              }
+            },
+            {
+              "status": 400,
+              "message": {
+                "includes": "does not exist"
+              }
+            },
+            {
+              "status": 400,
+              "message": {
+                "includes": "No association found for object"
+              }
+            },
+            {
+              "status": 400,
+              "message": {
+                "includes": "Environment(s) not found"
+              }
+            },
+            {
+              "status": 400,
+              "message": {
+                "matches": "Environment with slug '[^']*' not found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#DeleteEnvironment/errors/-",
+      "value": {
+        "target": "dev.braintrust.environments#NotFoundOrForbidden"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#GetEnvironment/errors/-",
+      "value": {
+        "target": "dev.braintrust.environments#NotFoundOrForbidden"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#UpdateEnvironment/errors/-",
+      "value": {
+        "target": "dev.braintrust.environments#NotFoundOrForbidden"
+      }
+    }
+  ]
+}

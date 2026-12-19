@@ -64,6 +64,25 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
+export class NotFoundOrForbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [
+      { status: 403, message: { includes: "does not exist" } },
+      { status: 400, message: { includes: "does not exist" } },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export interface CreateSpanIframeRequest {
   /** Unique identifier for the project that the span iframe belongs under */
   project_id: string;
@@ -114,6 +133,8 @@ export interface GetSpanIframeRequest {
   ids?: Ids | undefined;
   /** Name of the span_iframe to search for */
   span_iframe_name?: string | undefined;
+  /** Project id */
+  project_id?: string | undefined;
   /** Filter search results to within a particular organization */
   org_name?: string | undefined;
 }
@@ -160,7 +181,7 @@ export const createSpanIframe: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateSpanIframeRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<SpanIFrame>,
+  output: __S(8, __c1, 0) as any as S.Schema<SpanIFrame>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -169,7 +190,11 @@ export const createSpanIframe: API.OperationMethod<
   span: "CreateSpanIframe",
 }));
 
-export type DeleteSpanIframeError = BadRequest | Forbidden | BraintrustOpError;
+export type DeleteSpanIframeError =
+  | BadRequest
+  | Forbidden
+  | NotFoundOrForbidden
+  | BraintrustOpError;
 /** Delete span iframe Delete a span iframe object by its id */
 export const deleteSpanIframe: API.OperationMethod<
   DeleteSpanIframeRequest,
@@ -177,9 +202,9 @@ export const deleteSpanIframe: API.OperationMethod<
   DeleteSpanIframeError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteSpanIframeRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<SpanIFrame>,
-  errors: [BadRequest, Forbidden],
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteSpanIframeRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<SpanIFrame>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -197,8 +222,8 @@ export const getSpanIframe: API.PaginatedOperationMethod<
   SpanIFrame
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c3, 0) as any as S.Schema<GetSpanIframeRequest>,
-    output: __S(14, __c3, 2) as any as S.Schema<GetSpanIframeResponse>,
+    input: __S(26, __c3, 2) as any as S.Schema<GetSpanIframeRequest>,
+    output: __S(28, __c3, 4) as any as S.Schema<GetSpanIframeResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -216,7 +241,11 @@ export const getSpanIframe: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetSpanIframeBySpanIframeIdError = BadRequest | Forbidden | BraintrustOpError;
+export type GetSpanIframeBySpanIframeIdError =
+  | BadRequest
+  | Forbidden
+  | NotFoundOrForbidden
+  | BraintrustOpError;
 /** Get span iframe Get a span iframe object by its id */
 export const getSpanIframeBySpanIframeId: API.OperationMethod<
   GetSpanIframeBySpanIframeIdRequest,
@@ -224,9 +253,9 @@ export const getSpanIframeBySpanIframeId: API.OperationMethod<
   GetSpanIframeBySpanIframeIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetSpanIframeBySpanIframeIdRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<SpanIFrame>,
-  errors: [BadRequest, Forbidden],
+  input: __S(32, __c4, 0) as any as S.Schema<GetSpanIframeBySpanIframeIdRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<SpanIFrame>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -242,8 +271,8 @@ export const putSpanIframe: API.OperationMethod<
   PutSpanIframeError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<PutSpanIframeRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<SpanIFrame>,
+  input: __S(40, __c5, 0) as any as S.Schema<PutSpanIframeRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<SpanIFrame>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -252,7 +281,11 @@ export const putSpanIframe: API.OperationMethod<
   span: "PutSpanIframe",
 }));
 
-export type UpdateSpanIframeError = BadRequest | Forbidden | BraintrustOpError;
+export type UpdateSpanIframeError =
+  | BadRequest
+  | Forbidden
+  | NotFoundOrForbidden
+  | BraintrustOpError;
 /** Partially update span iframe Partially update a span iframe object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateSpanIframe: API.OperationMethod<
   UpdateSpanIframeRequest,
@@ -260,9 +293,9 @@ export const updateSpanIframe: API.OperationMethod<
   UpdateSpanIframeError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateSpanIframeRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<SpanIFrame>,
-  errors: [BadRequest, Forbidden],
+  input: __S(48, __c6, 0) as any as S.Schema<UpdateSpanIframeRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<SpanIFrame>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -316,22 +349,27 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(24, __c3, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(25, __c3, 1).pipe(T.Query())),
           span_iframe_name: S.optional(S.String.pipe(T.Query())),
+          project_id: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/span_iframe", code: 200 })),
       ).annotate({ identifier: "GetSpanIframeRequest" });
-    case 1:
-      return S.Array(__S(4, __c1, 0));
-    case 2:
+    case 3:
+      return S.Array(__S(8, __c1, 0));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(13, __c3, 1),
+          objects: __S(27, __c3, 3),
         }),
       ).annotate({ identifier: "GetSpanIframeResponse" });
   }

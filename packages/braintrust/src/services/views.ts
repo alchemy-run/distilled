@@ -64,6 +64,25 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
+export class NotFoundOrForbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [
+      { status: 403, message: { includes: "does not exist" } },
+      { status: 400, message: { includes: "does not exist" } },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** The object type that the ACL applies to */
 export type AclObjectType =
   | "organization"
@@ -131,6 +150,7 @@ export type ViewOptionsCase0OptionsSpanType = "range" | "frame";
 export type ViewOptionsCase0OptionsTargetIntervalCase0 = "day" | "week";
 export type ViewOptionsCase0OptionsTargetInterval =
   | ViewOptionsCase0OptionsTargetIntervalCase0
+  | (string & {})
   | number;
 export type ViewOptionsCase0OptionsChartVisibilityMap = { [key: string]: boolean | undefined };
 export type ViewOptionsCase0OptionsType = "project" | "experiment";
@@ -426,7 +446,7 @@ export const createView: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateViewRequest>,
-  output: __S(13, __c1, 5) as any as S.Schema<View>,
+  output: __S(51, __c1, 19) as any as S.Schema<View>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -435,7 +455,7 @@ export const createView: API.OperationMethod<
   span: "CreateView",
 }));
 
-export type DeleteViewError = BadRequest | Forbidden | BraintrustOpError;
+export type DeleteViewError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
 /** Delete view Delete a view object by its id */
 export const deleteView: API.OperationMethod<
   DeleteViewRequest,
@@ -443,9 +463,9 @@ export const deleteView: API.OperationMethod<
   DeleteViewError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DeleteViewRequest>,
-  output: __S(13, __c1, 5) as any as S.Schema<View>,
-  errors: [BadRequest, Forbidden],
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteViewRequest>,
+  output: __S(51, __c1, 19) as any as S.Schema<View>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -463,8 +483,8 @@ export const getView: API.PaginatedOperationMethod<
   View
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c3, 0) as any as S.Schema<GetViewRequest>,
-    output: __S(26, __c3, 2) as any as S.Schema<GetViewResponse>,
+    input: __S(97, __c3, 1) as any as S.Schema<GetViewRequest>,
+    output: __S(99, __c3, 3) as any as S.Schema<GetViewResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -482,7 +502,7 @@ export const getView: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetViewByViewIdError = BadRequest | Forbidden | BraintrustOpError;
+export type GetViewByViewIdError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
 /** Get view Get a view object by its id */
 export const getViewByViewId: API.OperationMethod<
   GetViewByViewIdRequest,
@@ -490,9 +510,9 @@ export const getViewByViewId: API.OperationMethod<
   GetViewByViewIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetViewByViewIdRequest>,
-  output: __S(13, __c1, 5) as any as S.Schema<View>,
-  errors: [BadRequest, Forbidden],
+  input: __S(128, __c4, 0) as any as S.Schema<GetViewByViewIdRequest>,
+  output: __S(51, __c1, 19) as any as S.Schema<View>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -504,8 +524,8 @@ export type PutViewError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace view Create or replace view. If there is an existing view with the same name as the one specified in the request, will replace the existing view with the provided fields */
 export const putView: API.OperationMethod<PutViewRequest, View, PutViewError, BraintrustOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(40, __c5, 0) as any as S.Schema<PutViewRequest>,
-    output: __S(13, __c1, 5) as any as S.Schema<View>,
+    input: __S(160, __c5, 0) as any as S.Schema<PutViewRequest>,
+    output: __S(51, __c1, 19) as any as S.Schema<View>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -514,7 +534,7 @@ export const putView: API.OperationMethod<PutViewRequest, View, PutViewError, Br
     span: "PutView",
   }));
 
-export type UpdateViewError = BadRequest | Forbidden | BraintrustOpError;
+export type UpdateViewError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
 /** Partially update view Partially update a view object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateView: API.OperationMethod<
   UpdateViewRequest,
@@ -522,9 +542,9 @@ export const updateView: API.OperationMethod<
   UpdateViewError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<UpdateViewRequest>,
-  output: __S(13, __c1, 5) as any as S.Schema<View>,
-  errors: [BadRequest, Forbidden],
+  input: __S(192, __c6, 0) as any as S.Schema<UpdateViewRequest>,
+  output: __S(51, __c1, 19) as any as S.Schema<View>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -543,8 +563,8 @@ function __c0(j: number): any {
           view_type: S.String,
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          view_data: S.optional(S.NullOr(__S(12, __c1, 4))),
-          options: S.optional(S.NullOr(S.Unknown)),
+          view_data: S.optional(S.NullOr(__S(36, __c1, 4))),
+          options: S.optional(S.NullOr(__S(50, __c1, 18))),
           user_id: S.optional(S.NullOr(S.String)),
           deleted_at: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/view", code: 200 })),
@@ -558,10 +578,10 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.NullOr(__S(8, __c1, 0))),
-          tag: S.optional(S.NullOr(__S(8, __c1, 0))),
-          match: S.optional(S.NullOr(__S(8, __c1, 0))),
-          sort: S.optional(S.NullOr(__S(8, __c1, 0))),
+          filter: S.optional(S.NullOr(__S(32, __c1, 0))),
+          tag: S.optional(S.NullOr(__S(32, __c1, 0))),
+          match: S.optional(S.NullOr(__S(32, __c1, 0))),
+          sort: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "ViewDataSearch" });
     case 2:
@@ -572,16 +592,102 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "QuickFilterRef" });
     case 3:
-      return S.Array(__S(10, __c1, 2));
+      return S.Array(__S(34, __c1, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          search: S.optional(S.NullOr(__S(9, __c1, 1))),
+          search: S.optional(S.NullOr(__S(33, __c1, 1))),
           custom_charts: S.optional(S.Unknown),
-          controls: S.optional(S.NullOr(__S(11, __c1, 3))),
+          controls: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "ViewData" });
     case 5:
+      return S.Union([S.String, S.Number]);
+    case 6:
+      return S.Record(S.String, S.Boolean);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          filterScope: S.optional(S.String),
+          spanType: S.optional(S.NullOr(S.String)),
+          rangeValue: S.optional(S.NullOr(S.String)),
+          frameStart: S.optional(S.NullOr(S.String)),
+          frameEnd: S.optional(S.NullOr(S.String)),
+          targetInterval: S.optional(S.NullOr(__S(37, __c1, 5))),
+          tzUTC: S.optional(S.NullOr(S.Boolean)),
+          chartVisibility: S.optional(S.NullOr(__S(38, __c1, 6))),
+          projectId: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+          groupBy: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ViewOptionsCase0Options" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          viewType: S.String,
+          options: __S(39, __c1, 7),
+          freezeColumns: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "ViewOptionsCase0" });
+    case 9:
+      return S.Array(S.String);
+    case 10:
+      return S.Record(S.String, S.Number);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "ViewOptionsCase1ExcludedMeasuresItem" });
+    case 12:
+      return S.Array(__S(43, __c1, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          text: S.String,
+        }),
+      ).annotate({ identifier: "ViewOptionsCase1ChartAnnotationsItem" });
+    case 14:
+      return S.Array(__S(45, __c1, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.String,
+          to: S.String,
+        }),
+      ).annotate({ identifier: "ViewOptionsCase1TimeRangeFilterCase1" });
+    case 16:
+      return S.Union([S.String, __S(47, __c1, 15)]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          columnVisibility: S.optional(S.NullOr(__S(38, __c1, 6))),
+          columnOrder: S.optional(S.NullOr(__S(41, __c1, 9))),
+          columnSizing: S.optional(S.NullOr(__S(42, __c1, 10))),
+          grouping: S.optional(S.NullOr(S.String)),
+          rowHeight: S.optional(S.NullOr(S.String)),
+          tallGroupRows: S.optional(S.NullOr(S.Boolean)),
+          layout: S.optional(S.NullOr(S.String)),
+          topicMapReportKey: S.optional(S.NullOr(S.String)),
+          chartHeight: S.optional(S.NullOr(S.Number)),
+          excludedMeasures: S.optional(S.NullOr(__S(44, __c1, 12))),
+          yMetric: S.optional(S.NullOr(__S(43, __c1, 11))),
+          xAxis: S.optional(S.NullOr(__S(43, __c1, 11))),
+          symbolGrouping: S.optional(S.NullOr(__S(43, __c1, 11))),
+          pointSizeMetric: S.optional(S.NullOr(__S(43, __c1, 11))),
+          xAxisAggregation: S.optional(S.NullOr(S.String)),
+          chartAnnotations: S.optional(S.NullOr(__S(46, __c1, 14))),
+          timeRangeFilter: S.optional(S.NullOr(__S(48, __c1, 16))),
+          queryShape: S.optional(S.NullOr(S.String)),
+          cluster: S.optional(S.NullOr(S.String)),
+          freezeColumns: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "ViewOptionsCase1" });
+    case 18:
+      return S.Union([__S(40, __c1, 8), __S(49, __c1, 17)]);
+    case 19:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -593,8 +699,8 @@ function __c1(j: number): any {
           starred: S.optional(S.Boolean),
           created: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
-          view_data: S.optional(S.NullOr(__S(12, __c1, 4))),
-          options: S.optional(S.NullOr(S.Unknown)),
+          view_data: S.optional(S.NullOr(__S(36, __c1, 4))),
+          options: S.optional(S.NullOr(__S(50, __c1, 18))),
           user_id: S.optional(S.NullOr(S.String)),
           deleted_at: S.optional(S.NullOr(S.String)),
         }),
@@ -616,24 +722,26 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, __S(41, __c1, 9)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           view_name: S.optional(S.String.pipe(T.Query())),
           view_type: S.optional(S.String.pipe(T.Query())),
           object_type: S.String.pipe(T.Query()),
           object_id: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/view", code: 200 })),
       ).annotate({ identifier: "GetViewRequest" });
-    case 1:
-      return S.Array(__S(13, __c1, 5));
     case 2:
+      return S.Array(__S(51, __c1, 19));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(25, __c3, 1),
+          objects: __S(98, __c3, 2),
         }),
       ).annotate({ identifier: "GetViewResponse" });
   }
@@ -660,8 +768,8 @@ function __c5(j: number): any {
           view_type: S.String,
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          view_data: S.optional(S.NullOr(__S(12, __c1, 4))),
-          options: S.optional(S.NullOr(S.Unknown)),
+          view_data: S.optional(S.NullOr(__S(36, __c1, 4))),
+          options: S.optional(S.NullOr(__S(50, __c1, 18))),
           user_id: S.optional(S.NullOr(S.String)),
           deleted_at: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/view", code: 200 })),
@@ -680,8 +788,8 @@ function __c6(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           starred: S.optional(S.Boolean),
-          view_data: S.optional(S.NullOr(__S(12, __c1, 4))),
-          options: S.optional(S.NullOr(S.Unknown)),
+          view_data: S.optional(S.NullOr(__S(36, __c1, 4))),
+          options: S.optional(S.NullOr(__S(50, __c1, 18))),
           user_id: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/view/{view_id}", code: 200 })),
       ).annotate({ identifier: "UpdateViewRequest" });

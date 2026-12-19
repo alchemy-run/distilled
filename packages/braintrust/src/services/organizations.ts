@@ -65,6 +65,25 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
+export class NotFoundOrForbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [
+      { status: 403, message: { includes: "does not exist" } },
+      { status: 400, message: { includes: "does not exist" } },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
@@ -301,8 +320,8 @@ export const getOrganizationApiKeys: API.PaginatedOperationMethod<
   ApiKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c2, 0) as any as S.Schema<GetOrganizationApiKeysRequest>,
-    output: __S(35, __c2, 3) as any as S.Schema<GetOrganizationApiKeysResponse>,
+    input: __S(32, __c4, 0) as any as S.Schema<GetOrganizationApiKeysRequest>,
+    output: __S(35, __c4, 3) as any as S.Schema<GetOrganizationApiKeysResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -320,7 +339,11 @@ export const getOrganizationApiKeys: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetOrganizationByOrganizationIdError = BadRequest | Forbidden | BraintrustOpError;
+export type GetOrganizationByOrganizationIdError =
+  | BadRequest
+  | Forbidden
+  | NotFoundOrForbidden
+  | BraintrustOpError;
 /** Get organization Get an organization object by its id */
 export const getOrganizationByOrganizationId: API.OperationMethod<
   GetOrganizationByOrganizationIdRequest,
@@ -328,9 +351,9 @@ export const getOrganizationByOrganizationId: API.OperationMethod<
   GetOrganizationByOrganizationIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetOrganizationByOrganizationIdRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<Organization>,
-  errors: [BadRequest, Forbidden],
+  input: __S(40, __c5, 0) as any as S.Schema<GetOrganizationByOrganizationIdRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<Organization>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -338,7 +361,11 @@ export const getOrganizationByOrganizationId: API.OperationMethod<
   span: "GetOrganizationByOrganizationId",
 }));
 
-export type UpdateOrganizationError = BadRequest | Forbidden | BraintrustOpError;
+export type UpdateOrganizationError =
+  | BadRequest
+  | Forbidden
+  | NotFoundOrForbidden
+  | BraintrustOpError;
 /** Partially update organization Partially update an organization object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateOrganization: API.OperationMethod<
   UpdateOrganizationRequest,
@@ -346,9 +373,9 @@ export const updateOrganization: API.OperationMethod<
   UpdateOrganizationError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<UpdateOrganizationRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<Organization>,
-  errors: [BadRequest, Forbidden],
+  input: __S(48, __c6, 0) as any as S.Schema<UpdateOrganizationRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<Organization>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -364,8 +391,8 @@ export const updateOrganizationMembers: API.OperationMethod<
   UpdateOrganizationMembersError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(85, __c5, 5) as any as S.Schema<UpdateOrganizationMembersRequest>,
-  output: __S(88, __c5, 8) as any as S.Schema<PatchOrganizationMembersOutput>,
+  input: __S(60, __c7, 4) as any as S.Schema<UpdateOrganizationMembersRequest>,
+  output: __S(63, __c7, 7) as any as S.Schema<PatchOrganizationMembersOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -383,12 +410,12 @@ function __c0(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(8, __c1, 0).pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/organization", code: 200 })),
       ).annotate({ identifier: "GetOrganizationRequest" });
     case 1:
-      return S.Array(__S(16, __c1, 0));
+      return S.Array(__S(24, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -398,6 +425,18 @@ function __c0(j: number): any {
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, __S(16, __c2, 0)]);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -417,7 +456,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "Organization" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -425,7 +464,7 @@ function __c2(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(8, __c1, 0).pipe(T.Query())),
           api_key_name: S.optional(S.String.pipe(T.Query())),
           org_id: S.optional(S.String.pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
@@ -449,16 +488,16 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "ApiKey" });
     case 2:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(33, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(34, __c2, 2),
+          objects: __S(34, __c4, 2),
         }),
       ).annotate({ identifier: "GetOrganizationApiKeysResponse" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -468,7 +507,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetOrganizationByOrganizationIdRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -485,11 +524,9 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -497,39 +534,39 @@ function __c5(j: number): any {
           token_expires_in_seconds: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "UpdateOrganizationMembersRequestInviteUsersServiceAccountsItem" });
+    case 1:
+      return S.Array(__S(56, __c7, 0));
     case 2:
-      return S.Array(__S(81, __c5, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(S.NullOr(__S(80, __c5, 0))),
-          emails: S.optional(S.NullOr(__S(80, __c5, 0))),
-          service_accounts: S.optional(S.NullOr(__S(82, __c5, 2))),
+          ids: S.optional(S.NullOr(__S(16, __c2, 0))),
+          emails: S.optional(S.NullOr(__S(16, __c2, 0))),
+          service_accounts: S.optional(S.NullOr(__S(57, __c7, 1))),
           send_invite_emails: S.optional(S.NullOr(S.Boolean)),
-          group_ids: S.optional(S.NullOr(__S(80, __c5, 0))),
-          group_names: S.optional(S.NullOr(__S(80, __c5, 0))),
+          group_ids: S.optional(S.NullOr(__S(16, __c2, 0))),
+          group_names: S.optional(S.NullOr(__S(16, __c2, 0))),
           group_id: S.optional(S.NullOr(S.String)),
           group_name: S.optional(S.NullOr(S.String)),
           project_group_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "UpdateOrganizationMembersRequestInviteUsers" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ids: S.optional(S.NullOr(__S(16, __c2, 0))),
+          emails: S.optional(S.NullOr(__S(16, __c2, 0))),
+        }),
+      ).annotate({ identifier: "UpdateOrganizationMembersRequestRemoveUsers" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(S.NullOr(__S(80, __c5, 0))),
-          emails: S.optional(S.NullOr(__S(80, __c5, 0))),
-        }),
-      ).annotate({ identifier: "UpdateOrganizationMembersRequestRemoveUsers" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          invite_users: S.optional(S.NullOr(__S(83, __c5, 3))),
-          remove_users: S.optional(S.NullOr(__S(84, __c5, 4))),
+          invite_users: S.optional(S.NullOr(__S(58, __c7, 2))),
+          remove_users: S.optional(S.NullOr(__S(59, __c7, 3))),
           org_name: S.optional(S.NullOr(S.String)),
           org_id: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/organization/members", code: 200 })),
       ).annotate({ identifier: "UpdateOrganizationMembersRequest" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -538,15 +575,15 @@ function __c5(j: number): any {
           token_name: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PatchOrganizationMembersOutputAddedUsersItem" });
+    case 6:
+      return S.Array(__S(61, __c7, 5));
     case 7:
-      return S.Array(__S(86, __c5, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           org_id: S.String,
           send_email_error: S.optional(S.NullOr(S.String)),
-          added_users: S.optional(S.NullOr(__S(87, __c5, 7))),
+          added_users: S.optional(S.NullOr(__S(62, __c7, 6))),
         }),
       ).annotate({ identifier: "PatchOrganizationMembersOutput" });
   }

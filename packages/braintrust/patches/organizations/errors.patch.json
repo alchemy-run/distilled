@@ -1,0 +1,50 @@
+{
+  "description": "Type a missing object. Braintrust answers almost every id it cannot find with a 400 or 403, not a 404, with a message that names both causes (\"…, or the <type> does not exist\"), under a status and content type that vary by resource and method. Observed live 2026-11-12 against api.braintrust.dev with a full-access service key, re-checked 2026-12-18: GET mostly answers 403 JSON `{\"Code\":\"ForbiddenError\",\"Message\":\"Missing read access to project id <id>, or the project does not exist [...]\"}`; PATCH and DELETE mostly answer 400 text/plain `Missing update access to project id <id>, or the project does not exist [...]`. An anonymous GET of a project that exists returns the same 403 message, so the class covers a permission denial too and is named for both. The spec declares only status-wide 400 and 403 responses with no schema.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.organizations#NotFoundOrForbidden",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The object does not exist, or the caller may not access it: Braintrust answers both with the same message (\"…, or the <type> does not exist\").",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "message": {
+                "includes": "does not exist"
+              }
+            },
+            {
+              "status": 400,
+              "message": {
+                "includes": "does not exist"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.organizations#GetOrganizationId/errors/-",
+      "value": {
+        "target": "dev.braintrust.organizations#NotFoundOrForbidden"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.organizations#PatchOrganizationId/errors/-",
+      "value": {
+        "target": "dev.braintrust.organizations#NotFoundOrForbidden"
+      }
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "description": "Add the environment assignment operations the spec leaves out: `/environment-object/{object_type}/{object_id}[/{environment_slug}]`, which pins a version of a prompt or dataset in an environment. Source: the official Rust client braintrustdata/braintrust-sdk-rust `crates/braintrust-api-client/src/backend/extensions.rs` (33d53d9) L338-347 `EnvironmentObject`, L349-352 `EnvironmentAssignment { object_version, org_name }`, L710-738 `assign_prompt` (`PUT /environment-object/prompt/{prompt_id}/{environment}`) and `unassign_prompt` (`DELETE …?org_name=`), used by `bt prompts assign` / `bt prompts unassign` in braintrustdata/bt `src/prompts/assign.rs`. Observed live 2026-12-19 against api.braintrust.dev with prompt and dataset objects in a throwaway project and environment `distilled-p3-eo-1797658715-env`: `PUT …/prompt/{id}/{slug}` `{\"object_version\":\"<_xact_id>\"}` → 200 `{\"id\",\"object_type\":\"prompt\",\"object_id\",\"object_version\",\"environment_slug\",\"created\"}` (a second PUT keeps the `id` and moves `created`; `org_name` in the body is accepted, any other key is 400 `Extraneous key`, and no `object_version` is 400 `Required`); `GET …/{slug}` → 200 the same object; `GET /environment-object/prompt/{id}` → 200 `{\"objects\":[…]}` with every assignment (`limit` is 400 `Extraneous key`, so it is one page; `org_name` is accepted); `DELETE …/{slug}` (with or without `?org_name=`) → 200 the removed object. The same four calls on a dataset (`object_type` `dataset`, version a row `_xact_id`) behave the same. Any other type answers 400 `Environments are only supported for prompt and dataset objects, but got \"function\"`, so `object_type` is a path member with those two values. `environment_id` is never returned live; it is optional because the Rust client declares it. Errors: a missing prompt answers 403 `Missing read access to prompt id <id>, or the prompt does not exist`, and a missing assignment or environment the 400s added to `NotFoundOrForbidden` in errors.patch.json. Names: the spec names a create-or-replace `PUT` `put<Object>` (`putPrompt`, `putAiSecret`) and this tag's own operations `listEnvironments`, `getEnvironment`, `deleteEnvironment`, so these are `putEnvironmentObject`, `getEnvironmentObject`, `listEnvironmentObjects` and `deleteEnvironmentObject`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#EnvironmentObjectType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "PROMPT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "prompt"
+            }
+          },
+          "DATASET": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "dataset"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The object types an environment can pin a version of"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#EnvironmentObject",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for the assignment",
+              "smithy.api#required": {}
+            }
+          },
+          "object_type": {
+            "target": "dev.braintrust.environments#EnvironmentObjectType",
+            "traits": {
+              "smithy.api#documentation": "The type of the object",
+              "smithy.api#required": {}
+            }
+          },
+          "object_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Id of the prompt or dataset",
+              "smithy.api#required": {}
+            }
+          },
+          "object_version": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The object version (`_xact_id`) the environment pins",
+              "smithy.api#required": {}
+            }
+          },
+          "environment_slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Slug of the environment",
+              "smithy.api#required": {}
+            }
+          },
+          "environment_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Id of the environment",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "created": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "When the assignment was last written"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A version of a prompt or dataset assigned to an environment"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#ListEnvironmentObjectsResponseObjectsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "dev.braintrust.environments#EnvironmentObject"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#ListEnvironmentObjectsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "objects": {
+            "target": "dev.braintrust.environments#ListEnvironmentObjectsResponseObjectsList",
+            "traits": {
+              "smithy.api#documentation": "Every environment the object is assigned to",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#PutEnvironmentObjectRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "object_type": {
+            "target": "dev.braintrust.environments#EnvironmentObjectType",
+            "traits": {
+              "smithy.api#documentation": "The type of the object: `prompt` or `dataset`",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "object_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Id of the prompt or dataset",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "environment_slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Slug of the environment",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "object_version": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The version (`_xact_id`) to pin in the environment",
+              "smithy.api#required": {}
+            }
+          },
+          "org_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Name of the organization, for an API key that belongs to several"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#GetEnvironmentObjectRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "object_type": {
+            "target": "dev.braintrust.environments#EnvironmentObjectType",
+            "traits": {
+              "smithy.api#documentation": "The type of the object: `prompt` or `dataset`",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "object_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Id of the prompt or dataset",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "environment_slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Slug of the environment",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "org_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Name of the organization, for an API key that belongs to several",
+              "smithy.api#httpQuery": "org_name"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#DeleteEnvironmentObjectRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "object_type": {
+            "target": "dev.braintrust.environments#EnvironmentObjectType",
+            "traits": {
+              "smithy.api#documentation": "The type of the object: `prompt` or `dataset`",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "object_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Id of the prompt or dataset",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "environment_slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Slug of the environment",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "org_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Name of the organization, for an API key that belongs to several",
+              "smithy.api#httpQuery": "org_name"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#ListEnvironmentObjectsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "object_type": {
+            "target": "dev.braintrust.environments#EnvironmentObjectType",
+            "traits": {
+              "smithy.api#documentation": "The type of the object: `prompt` or `dataset`",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "object_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Id of the prompt or dataset",
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "org_name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Name of the organization, for an API key that belongs to several",
+              "smithy.api#httpQuery": "org_name"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#PutEnvironmentObject",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "dev.braintrust.environments#PutEnvironmentObjectRequest"
+        },
+        "output": {
+          "target": "dev.braintrust.environments#EnvironmentObject"
+        },
+        "errors": [
+          {
+            "target": "dev.braintrust.environments#BadRequest"
+          },
+          {
+            "target": "dev.braintrust.environments#Forbidden"
+          },
+          {
+            "target": "dev.braintrust.environments#NotFoundOrForbidden"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "PUT",
+            "uri": "/environment-object/{object_type}/{object_id}/{environment_slug}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Assign an object version to an environment\n\nPin a version of a prompt or dataset in an environment, replacing the version pinned there before."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#GetEnvironmentObject",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "dev.braintrust.environments#GetEnvironmentObjectRequest"
+        },
+        "output": {
+          "target": "dev.braintrust.environments#EnvironmentObject"
+        },
+        "errors": [
+          {
+            "target": "dev.braintrust.environments#BadRequest"
+          },
+          {
+            "target": "dev.braintrust.environments#Forbidden"
+          },
+          {
+            "target": "dev.braintrust.environments#NotFoundOrForbidden"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/environment-object/{object_type}/{object_id}/{environment_slug}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Get an environment assignment\n\nGet the version of a prompt or dataset pinned in one environment."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#ListEnvironmentObjects",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "dev.braintrust.environments#ListEnvironmentObjectsRequest"
+        },
+        "output": {
+          "target": "dev.braintrust.environments#ListEnvironmentObjectsResponse"
+        },
+        "errors": [
+          {
+            "target": "dev.braintrust.environments#BadRequest"
+          },
+          {
+            "target": "dev.braintrust.environments#Forbidden"
+          },
+          {
+            "target": "dev.braintrust.environments#NotFoundOrForbidden"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/environment-object/{object_type}/{object_id}",
+            "code": 200
+          },
+          "smithy.api#documentation": "List environment assignments\n\nList every environment a prompt or dataset is assigned to. Returns all of them in one response."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#DeleteEnvironmentObject",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "dev.braintrust.environments#DeleteEnvironmentObjectRequest"
+        },
+        "output": {
+          "target": "dev.braintrust.environments#EnvironmentObject"
+        },
+        "errors": [
+          {
+            "target": "dev.braintrust.environments#BadRequest"
+          },
+          {
+            "target": "dev.braintrust.environments#Forbidden"
+          },
+          {
+            "target": "dev.braintrust.environments#NotFoundOrForbidden"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "DELETE",
+            "uri": "/environment-object/{object_type}/{object_id}/{environment_slug}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Unassign an object from an environment\n\nRemove the version of a prompt or dataset pinned in an environment. Returns the removed assignment."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#Environments/operations/-",
+      "value": {
+        "target": "dev.braintrust.environments#ListEnvironmentObjects"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#Environments/operations/-",
+      "value": {
+        "target": "dev.braintrust.environments#PutEnvironmentObject"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#Environments/operations/-",
+      "value": {
+        "target": "dev.braintrust.environments#GetEnvironmentObject"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.environments#Environments/operations/-",
+      "value": {
+        "target": "dev.braintrust.environments#DeleteEnvironmentObject"
+      }
+    }
+  ]
+}

@@ -64,6 +64,25 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
+export class NotFoundOrForbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [
+      { status: 403, message: { includes: "does not exist" } },
+      { status: 400, message: { includes: "does not exist" } },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** Each permission permits a certain type of operation on an object in the system Permissions can be assigned to objects on an individual basis, or grouped into roles */
 export type Permission =
   | "create"
@@ -236,7 +255,7 @@ export const createRole: API.OperationMethod<
   span: "CreateRole",
 }));
 
-export type DeleteRoleError = BadRequest | Forbidden | BraintrustOpError;
+export type DeleteRoleError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
 /** Delete role Delete a role object by its id */
 export const deleteRole: API.OperationMethod<
   DeleteRoleRequest,
@@ -246,7 +265,7 @@ export const deleteRole: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<DeleteRoleRequest>,
   output: __S(7, __c1, 3) as any as S.Schema<Role>,
-  errors: [BadRequest, Forbidden],
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -264,8 +283,8 @@ export const getRole: API.PaginatedOperationMethod<
   Role
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c3, 0) as any as S.Schema<GetRoleRequest>,
-    output: __S(14, __c3, 2) as any as S.Schema<GetRoleResponse>,
+    input: __S(13, __c3, 1) as any as S.Schema<GetRoleRequest>,
+    output: __S(15, __c3, 3) as any as S.Schema<GetRoleResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -283,7 +302,7 @@ export const getRole: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetRoleByRoleIdError = BadRequest | Forbidden | BraintrustOpError;
+export type GetRoleByRoleIdError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
 /** Get role Get a role object by its id */
 export const getRoleByRoleId: API.OperationMethod<
   GetRoleByRoleIdRequest,
@@ -293,7 +312,7 @@ export const getRoleByRoleId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<GetRoleByRoleIdRequest>,
   output: __S(7, __c1, 3) as any as S.Schema<Role>,
-  errors: [BadRequest, Forbidden],
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -315,7 +334,7 @@ export const putRole: API.OperationMethod<PutRoleRequest, Role, PutRoleError, Br
     span: "PutRole",
   }));
 
-export type UpdateRoleError = BadRequest | Forbidden | BraintrustOpError;
+export type UpdateRoleError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
 /** Partially update role Partially update a role object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateRole: API.OperationMethod<
   UpdateRoleRequest,
@@ -325,7 +344,7 @@ export const updateRole: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<UpdateRoleRequest>,
   output: __S(7, __c1, 3) as any as S.Schema<Role>,
-  errors: [BadRequest, Forbidden],
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -390,22 +409,24 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, __S(6, __c1, 2)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(12, __c3, 0).pipe(T.Query())),
           role_name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/role", code: 200 })),
       ).annotate({ identifier: "GetRoleRequest" });
-    case 1:
-      return S.Array(__S(7, __c1, 3));
     case 2:
+      return S.Array(__S(7, __c1, 3));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(13, __c3, 1),
+          objects: __S(14, __c3, 2),
         }),
       ).annotate({ identifier: "GetRoleResponse" });
   }

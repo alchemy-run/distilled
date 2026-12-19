@@ -64,6 +64,25 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
+export class NotFoundOrForbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [
+      { status: 403, message: { includes: "does not exist" } },
+      { status: 400, message: { includes: "does not exist" } },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export interface CreateProjectRequest {
   /** Name of the project */
   name: string;
@@ -315,7 +334,9 @@ export type UpdateProjectRequestSettingsSpanFieldOrderItemLayoutCase0 = "full";
 export type UpdateProjectRequestSettingsSpanFieldOrderItemLayoutCase1 = "two_column";
 export type UpdateProjectRequestSettingsSpanFieldOrderItemLayout =
   | UpdateProjectRequestSettingsSpanFieldOrderItemLayoutCase0
-  | UpdateProjectRequestSettingsSpanFieldOrderItemLayoutCase1;
+  | (string & {})
+  | UpdateProjectRequestSettingsSpanFieldOrderItemLayoutCase1
+  | (string & {});
 export interface UpdateProjectRequestSettingsSpanFieldOrderItem {
   object_type: string;
   column_id: string;
@@ -489,7 +510,7 @@ export const createProject: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<Project>,
+  output: __S(55, __c1, 23) as any as S.Schema<Project>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -498,7 +519,7 @@ export const createProject: API.OperationMethod<
   span: "CreateProject",
 }));
 
-export type DeleteProjectError = BadRequest | Forbidden | BraintrustOpError;
+export type DeleteProjectError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
 /** Delete project Delete a project object by its id */
 export const deleteProject: API.OperationMethod<
   DeleteProjectRequest,
@@ -506,9 +527,9 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<DeleteProjectRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<Project>,
-  errors: [BadRequest, Forbidden],
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteProjectRequest>,
+  output: __S(55, __c1, 23) as any as S.Schema<Project>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -526,8 +547,8 @@ export const getProject: API.PaginatedOperationMethod<
   Project
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c3, 0) as any as S.Schema<GetProjectRequest>,
-    output: __S(50, __c3, 2) as any as S.Schema<GetProjectResponse>,
+    input: __S(96, __c3, 0) as any as S.Schema<GetProjectRequest>,
+    output: __S(98, __c3, 2) as any as S.Schema<GetProjectResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -545,7 +566,11 @@ export const getProject: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetProjectByProjectIdError = BadRequest | Forbidden | BraintrustOpError;
+export type GetProjectByProjectIdError =
+  | BadRequest
+  | Forbidden
+  | NotFoundOrForbidden
+  | BraintrustOpError;
 /** Get project Get a project object by its id */
 export const getProjectByProjectId: API.OperationMethod<
   GetProjectByProjectIdRequest,
@@ -553,9 +578,9 @@ export const getProjectByProjectId: API.OperationMethod<
   GetProjectByProjectIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetProjectByProjectIdRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<Project>,
-  errors: [BadRequest, Forbidden],
+  input: __S(160, __c5, 0) as any as S.Schema<GetProjectByProjectIdRequest>,
+  output: __S(55, __c1, 23) as any as S.Schema<Project>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -563,7 +588,7 @@ export const getProjectByProjectId: API.OperationMethod<
   span: "GetProjectByProjectId",
 }));
 
-export type UpdateProjectError = BadRequest | Forbidden | BraintrustOpError;
+export type UpdateProjectError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
 /** Partially update project Partially update a project object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateProject: API.OperationMethod<
   UpdateProjectRequest,
@@ -571,9 +596,9 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(86, __c5, 6) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<Project>,
-  errors: [BadRequest, Forbidden],
+  input: __S(194, __c6, 2) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(55, __c1, 23) as any as S.Schema<Project>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -598,17 +623,19 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, S.String]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           object_type: S.String,
           column_id: S.String,
           position: S.String,
-          layout: S.optional(S.NullOr(S.Unknown)),
+          layout: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "ProjectSettingsSpanFieldOrderItem" });
-    case 1:
-      return S.Array(__S(16, __c1, 0));
     case 2:
+      return S.Array(__S(33, __c1, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           url: S.String,
@@ -616,13 +643,13 @@ function __c1(j: number): any {
           description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ProjectSettingsRemoteEvalSourcesItem" });
-    case 3:
-      return S.Array(__S(18, __c1, 2));
     case 4:
-      return S.Array(S.String);
+      return S.Array(__S(35, __c1, 3));
     case 5:
-      return S.Array(__S(20, __c1, 4));
+      return S.Array(S.String);
     case 6:
+      return S.Array(__S(37, __c1, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           workspace_id: S.String,
@@ -631,9 +658,61 @@ function __c1(j: number): any {
           mention_prompt: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectSettingsPatternAlertMention" });
-    case 7:
-      return S.Array(S.Unknown);
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.String,
+        }),
+      ).annotate({
+        identifier: "ProjectSettingsPatternAlertDestinationsItemCase0HeadersItemCase0",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          secret_name: S.String,
+        }),
+      ).annotate({
+        identifier: "ProjectSettingsPatternAlertDestinationsItemCase0HeadersItemCase1",
+      });
+    case 10:
+      return S.Union([__S(40, __c1, 8), __S(41, __c1, 9)]);
+    case 11:
+      return S.Array(__S(42, __c1, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+          headers: S.optional(__S(43, __c1, 11)),
+          formatting_prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProjectSettingsPatternAlertDestinationsItemCase0" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          workspace_id: S.String,
+          channel: S.String,
+          message_template: S.optional(S.String),
+          formatting_prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProjectSettingsPatternAlertDestinationsItemCase1" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          routing_key_secret_name: S.String,
+          severity: S.String,
+          formatting_prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProjectSettingsPatternAlertDestinationsItemCase2" });
+    case 15:
+      return S.Union([__S(44, __c1, 12), __S(45, __c1, 13), __S(46, __c1, 14)]);
+    case 16:
+      return S.Array(__S(47, __c1, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -642,33 +721,51 @@ function __c1(j: number): any {
           instructions: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ProjectSettingsPatternSourcesItem" });
-    case 9:
-      return S.Array(__S(24, __c1, 8));
-    case 10:
+    case 18:
+      return S.Array(__S(49, __c1, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NullableSavedFunctionIdCase0" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          function_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NullableSavedFunctionIdCase1" });
+    case 21:
+      return S.Union([__S(51, __c1, 19), __S(52, __c1, 20)]);
+    case 22:
       return S.suspend(() =>
         S.Struct({
           comparison_key: S.optional(S.NullOr(S.String)),
           baseline_experiment_id: S.optional(S.NullOr(S.String)),
-          spanFieldOrder: S.optional(S.NullOr(__S(17, __c1, 1))),
-          remote_eval_sources: S.optional(S.NullOr(__S(19, __c1, 3))),
+          spanFieldOrder: S.optional(S.NullOr(__S(34, __c1, 2))),
+          remote_eval_sources: S.optional(S.NullOr(__S(36, __c1, 4))),
           disable_realtime_queries: S.optional(S.NullOr(S.Boolean)),
           monitor_charts_use_metrics_start: S.optional(S.NullOr(S.Boolean)),
           coding_agent_insights_dashboard: S.optional(S.NullOr(S.Boolean)),
           blind_reviews: S.optional(S.NullOr(S.Boolean)),
           require_all_human_review_scores: S.optional(S.NullOr(S.Boolean)),
-          user_id_fields: S.optional(S.NullOr(__S(21, __c1, 5))),
-          pattern_alert_mention: S.optional(S.NullOr(__S(22, __c1, 6))),
-          pattern_alert_destinations: S.optional(S.NullOr(__S(23, __c1, 7))),
+          user_id_fields: S.optional(S.NullOr(__S(38, __c1, 6))),
+          pattern_alert_mention: S.optional(S.NullOr(__S(39, __c1, 7))),
+          pattern_alert_destinations: S.optional(S.NullOr(__S(48, __c1, 16))),
           pattern_alert_min_severity: S.optional(S.NullOr(S.String)),
           pattern_alert_informational: S.optional(S.NullOr(S.Boolean)),
           pattern_auto_investigate_min_severity: S.optional(S.NullOr(S.String)),
-          pattern_sources: S.optional(S.NullOr(__S(25, __c1, 9))),
-          pattern_excluded_categories: S.optional(S.NullOr(__S(20, __c1, 4))),
-          session_id_fields: S.optional(S.NullOr(__S(21, __c1, 5))),
-          default_preprocessor: S.optional(S.NullOr(S.Unknown)),
+          pattern_sources: S.optional(S.NullOr(__S(50, __c1, 18))),
+          pattern_excluded_categories: S.optional(S.NullOr(__S(37, __c1, 5))),
+          session_id_fields: S.optional(S.NullOr(__S(38, __c1, 6))),
+          default_preprocessor: S.optional(S.NullOr(__S(53, __c1, 21))),
         }),
       ).annotate({ identifier: "ProjectSettings" });
-    case 11:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -678,7 +775,7 @@ function __c1(j: number): any {
           created: S.optional(S.NullOr(S.String)),
           deleted_at: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
-          settings: S.optional(S.NullOr(__S(26, __c1, 10))),
+          settings: S.optional(S.NullOr(__S(54, __c1, 22))),
         }),
       ).annotate({ identifier: "Project" });
   }
@@ -701,22 +798,28 @@ function __c3(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           project_name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/project", code: 200 })),
       ).annotate({ identifier: "GetProjectRequest" });
     case 1:
-      return S.Array(__S(27, __c1, 11));
+      return S.Array(__S(55, __c1, 23));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(49, __c3, 1),
+          objects: __S(97, __c3, 1),
         }),
       ).annotate({ identifier: "GetProjectResponse" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, __S(37, __c1, 5)]);
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -726,56 +829,41 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetProjectByProjectIdRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          object_type: S.String,
-          column_id: S.String,
-          position: S.String,
-          layout: S.optional(S.NullOr(S.Unknown)),
-        }),
-      ).annotate({ identifier: "UpdateProjectRequestSettingsSpanFieldOrderItem" });
+      return S.Array(__S(128, __c4, 0));
     case 1:
-      return S.Array(__S(80, __c5, 0));
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.Array(S.Unknown);
-    case 4:
-      return S.Array(S.Unknown);
-    case 5:
       return S.suspend(() =>
         S.Struct({
           comparison_key: S.optional(S.NullOr(S.String)),
           baseline_experiment_id: S.optional(S.NullOr(S.String)),
-          spanFieldOrder: S.optional(S.NullOr(__S(81, __c5, 1))),
-          remote_eval_sources: S.optional(S.NullOr(__S(19, __c1, 3))),
+          spanFieldOrder: S.optional(S.NullOr(__S(34, __c1, 2))),
+          remote_eval_sources: S.optional(S.NullOr(__S(36, __c1, 4))),
           disable_realtime_queries: S.optional(S.NullOr(S.Boolean)),
           monitor_charts_use_metrics_start: S.optional(S.NullOr(S.Boolean)),
           coding_agent_insights_dashboard: S.optional(S.NullOr(S.Boolean)),
           blind_reviews: S.optional(S.NullOr(S.Boolean)),
           require_all_human_review_scores: S.optional(S.NullOr(S.Boolean)),
-          user_id_fields: S.optional(S.NullOr(__S(82, __c5, 2))),
-          pattern_alert_mention: S.optional(S.NullOr(__S(22, __c1, 6))),
-          pattern_alert_destinations: S.optional(S.NullOr(__S(83, __c5, 3))),
+          user_id_fields: S.optional(S.NullOr(__S(192, __c6, 0))),
+          pattern_alert_mention: S.optional(S.NullOr(__S(39, __c1, 7))),
+          pattern_alert_destinations: S.optional(S.NullOr(__S(48, __c1, 16))),
           pattern_alert_min_severity: S.optional(S.NullOr(S.String)),
           pattern_alert_informational: S.optional(S.NullOr(S.Boolean)),
-          pattern_sources: S.optional(S.NullOr(__S(25, __c1, 9))),
-          pattern_excluded_categories: S.optional(S.NullOr(__S(20, __c1, 4))),
-          session_id_fields: S.optional(S.NullOr(__S(84, __c5, 4))),
-          default_preprocessor: S.optional(S.NullOr(S.Unknown)),
+          pattern_sources: S.optional(S.NullOr(__S(50, __c1, 18))),
+          pattern_excluded_categories: S.optional(S.NullOr(__S(37, __c1, 5))),
+          session_id_fields: S.optional(S.NullOr(__S(192, __c6, 0))),
+          default_preprocessor: S.optional(S.NullOr(__S(53, __c1, 21))),
         }),
       ).annotate({ identifier: "UpdateProjectRequestSettings" });
-    case 6:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
-          settings: S.optional(S.NullOr(__S(85, __c5, 5))),
+          settings: S.optional(S.NullOr(__S(193, __c6, 1))),
           pattern_auto_investigate_min_severity: S.optional(S.NullOr(S.String)),
           only_if_unset: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/project/{project_id}", code: 200 })),

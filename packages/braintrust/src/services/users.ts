@@ -64,6 +64,25 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
+export class NotFoundOrForbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [
+      { status: 403, message: { includes: "does not exist" } },
+      { status: 400, message: { includes: "does not exist" } },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
@@ -128,8 +147,8 @@ export const getUser: API.PaginatedOperationMethod<
   User
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(0, __c0, 0) as any as S.Schema<GetUserRequest>,
-    output: __S(2, __c0, 2) as any as S.Schema<GetUserResponse>,
+    input: __S(2, __c0, 2) as any as S.Schema<GetUserRequest>,
+    output: __S(4, __c0, 4) as any as S.Schema<GetUserResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -147,7 +166,7 @@ export const getUser: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetUserByUserIdError = BadRequest | Forbidden | BraintrustOpError;
+export type GetUserByUserIdError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
 /** Get user Get a user object by its id */
 export const getUserByUserId: API.OperationMethod<
   GetUserByUserIdRequest,
@@ -155,9 +174,9 @@ export const getUserByUserId: API.OperationMethod<
   GetUserByUserIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetUserByUserIdRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<User>,
-  errors: [BadRequest, Forbidden],
+  input: __S(16, __c2, 0) as any as S.Schema<GetUserByUserIdRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<User>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -169,24 +188,28 @@ export const getUserByUserId: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(0, __c0, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
-          given_name: S.optional(S.Unknown.pipe(T.Query())),
-          family_name: S.optional(S.Unknown.pipe(T.Query())),
-          email: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(1, __c0, 1).pipe(T.Query())),
+          given_name: S.optional(__S(1, __c0, 1).pipe(T.Query())),
+          family_name: S.optional(__S(1, __c0, 1).pipe(T.Query())),
+          email: S.optional(__S(1, __c0, 1).pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/user", code: 200 })),
       ).annotate({ identifier: "GetUserRequest" });
-    case 1:
-      return S.Array(__S(4, __c1, 0));
-    case 2:
+    case 3:
+      return S.Array(__S(8, __c1, 0));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(1, __c0, 1),
+          objects: __S(3, __c0, 3),
         }),
       ).annotate({ identifier: "GetUserResponse" });
   }

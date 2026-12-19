@@ -4,7 +4,6 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { BraintrustServiceErrors } from "../errors.ts";
-import { paginateKeyset } from "../pagination.ts";
 import {
   BraintrustProtocol,
   type BraintrustOpError,
@@ -59,6 +58,25 @@ export class Forbidden
   )
 {
   declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
+export class NotFoundOrForbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [
+      { status: 403, message: { includes: "does not exist" } },
+      { status: 400, message: { includes: "does not exist" } },
+    ],
+  )
+{
   declare readonly message: string;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
@@ -119,7 +137,7 @@ export interface GetApiKeyByApiKeyIdRequest {
   /** ApiKey id */
   api_key_id: string;
 }
-export type DeleteApiKeyError = BadRequest | Forbidden | BraintrustOpError;
+export type DeleteApiKeyError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
 /** Delete API key Delete an API key object by its id */
 export const deleteApiKey: API.OperationMethod<
   DeleteApiKeyRequest,
@@ -128,8 +146,8 @@ export const deleteApiKey: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteApiKeyRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ApiKey>,
-  errors: [BadRequest, Forbidden],
+  output: __S(8, __c1, 0) as any as S.Schema<ApiKey>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -145,28 +163,23 @@ export const getApiKey: API.PaginatedOperationMethod<
   GetApiKeyError,
   BraintrustOpContext,
   ApiKey
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(8, __c2, 0) as any as S.Schema<GetApiKeyRequest>,
-    output: __S(10, __c2, 2) as any as S.Schema<GetApiKeyResponse>,
-    errors: [BadRequest, Forbidden],
-    serviceErrors: BraintrustServiceErrors,
-    protocol: BraintrustProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetApiKey",
-    pagination: {
-      mode: "keyset",
-      inputToken: "starting_after",
-      outputToken: "id",
-      items: "objects",
-      pageSize: "limit",
-    } as const,
-  }),
-  paginateKeyset,
-) as any;
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(18, __c2, 2) as any as S.Schema<GetApiKeyRequest>,
+  output: __S(20, __c2, 4) as any as S.Schema<GetApiKeyResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetApiKey",
+  pagination: { mode: "single", items: "objects" } as const,
+})) as any;
 
-export type GetApiKeyByApiKeyIdError = BadRequest | Forbidden | BraintrustOpError;
+export type GetApiKeyByApiKeyIdError =
+  | BadRequest
+  | Forbidden
+  | NotFoundOrForbidden
+  | BraintrustOpError;
 /** Get API key Get an API key object by its id */
 export const getApiKeyByApiKeyId: API.OperationMethod<
   GetApiKeyByApiKeyIdRequest,
@@ -174,9 +187,9 @@ export const getApiKeyByApiKeyId: API.OperationMethod<
   GetApiKeyByApiKeyIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetApiKeyByApiKeyIdRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ApiKey>,
-  errors: [BadRequest, Forbidden],
+  input: __S(24, __c3, 0) as any as S.Schema<GetApiKeyByApiKeyIdRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<ApiKey>,
+  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -218,22 +231,26 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(16, __c2, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(17, __c2, 1).pipe(T.Query())),
           api_key_name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/api_key", code: 200 })),
       ).annotate({ identifier: "GetApiKeyRequest" });
-    case 1:
-      return S.Array(__S(4, __c1, 0));
-    case 2:
+    case 3:
+      return S.Array(__S(8, __c1, 0));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(9, __c2, 1),
+          objects: __S(19, __c2, 3),
         }),
       ).annotate({ identifier: "GetApiKeyResponse" });
   }

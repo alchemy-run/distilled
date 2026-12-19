@@ -1,5 +1,5 @@
 {
-  "description": "Mark environment variable secret values sensitive on create, update, and put requests so callers pass Redacted<string> and values are not leaked in parse errors.",
+  "description": "Mark environment variable secret values sensitive on create, update, and put requests so callers pass Redacted<string> and values are not leaked in parse errors. The spec calls `value` \"The value of the environment variable. Will be encrypted at rest\", and reads only return a masked `preview_secret` (observed live 2026-12-18).",
   "patches": [
     {
       "op": "add",

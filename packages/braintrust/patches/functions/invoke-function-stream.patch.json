@@ -1,0 +1,88 @@
+{
+  "description": "Stream `createFunctionInvoke`. `POST /v1/function/{function_id}/invoke` with `stream: true` answers 200 `text/event-stream` instead of JSON, and the converter reads only JSON bodies, so the operation generated with only its JSON output. It is marked as streaming when its input asks, with `CreateFunctionInvokeStreamEvent` as its frame, so it generates as `API.makeStreaming` over core's SSE framing (`T.sse` in src/traits.ts), as packages/agent37 does: the plain call keeps its JSON output, and `createFunctionInvoke.stream(input)` sends `stream: true` and emits each event as `{ event, data }`. Observed live 2026-12-19 against api.braintrust.dev with inline node code functions in a throwaway project (no model involved): a scorer returning `1` streamed `event: json_delta` / `data: 1`; a tool that logs and returns an object streamed `event: console` / `data: {\"stream\":\"stdout\",\"message\":\"hello from distilled\"}` then `event: json_delta` / `data: {\"greeting\":\"hi x\",\"n\":2}`; a tool that throws streamed `event: error` / `data: \"Error: distilled-p3 boom\"` (200; without `stream` the same call answers 500 text/plain `Error: distilled-p3 boom`). Each event also carries a `type: event` line, which SSE ignores. The server closes the stream after the last event. The event names and payloads are the official client's: braintrustdata/braintrust-sdk-javascript `js/src/functions/stream.ts` (e502e45) lists `text_delta`, `reasoning_delta`, `json_delta`, `error`, `console`, `progress`, `start` and `done`, and `parseRawEvent` JSON-parses every `data` except those of `start` and `done`, which it reads as empty. So the framing skips `start` and `done`, and fails the stream with the SDK's unknown error on `error`, as the non-streamed call fails. `json_delta` data is a fragment of the result's JSON text (a code function sends the whole result in one event, as observed; a model's structured output may arrive as `{\"answer\":` and so on), so the official client keeps it as text, and the framing (src/traits.ts) does the same: each `json_delta` event's data is re-sent to core's SSE framing as a JSON string of its raw text, so `data` is `\"1\"` or `\"{\\\"answer\\\":\"`, never a parse failure. A plain call with `stream: true` reads the whole stream and returns `{ items }` (observed live 2026-12-19: `{\"items\":[{\"event\":\"console\",…},{\"event\":\"json_delta\",\"data\":\"{\\\"greeting\\\":…}\"}]}`).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.functions#CreateFunctionInvokeStreamEventName",
+      "value": {
+        "type": "enum",
+        "members": {
+          "TEXT_DELTA": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "text_delta"
+            }
+          },
+          "REASONING_DELTA": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "reasoning_delta"
+            }
+          },
+          "JSON_DELTA": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "json_delta"
+            }
+          },
+          "CONSOLE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "console"
+            }
+          },
+          "PROGRESS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "progress"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The event names an invoke stream carries (`start`, `done` and `error` are handled by the framing)"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.functions#CreateFunctionInvokeStreamEvent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "event": {
+            "target": "dev.braintrust.functions#CreateFunctionInvokeStreamEventName",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The event's name"
+            }
+          },
+          "data": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The event's data: a string for `text_delta` and `reasoning_delta` (a chunk of text), a string for `json_delta` (the raw text of a fragment of the function's JSON result; concatenate them and parse the whole), `{ stream, message }` for `console`, a progress record for `progress`"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "One Server-Sent Event of a streamed invoke"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.functions#PostFunctionIdInvoke/traits/com.distilled.openapi#streamWhen",
+      "value": {
+        "input": {
+          "stream": true
+        },
+        "items": "dev.braintrust.functions#CreateFunctionInvokeStreamEvent"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/dev.braintrust.functions#PostFunctionIdInvokeRequest/members/stream/traits/smithy.api#documentation",
+      "value": "Stream the result as Server-Sent Events instead of one JSON body. `createFunctionInvoke.stream(input)` sends it for you and emits each `CreateFunctionInvokeStreamEvent` as it arrives; a plain call with it set reads the whole stream and returns `{ items }`, the same events in one array."
+    }
+  ]
+}
