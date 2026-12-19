@@ -115,7 +115,17 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type StringList = Array<string>;
+/** Information about the claim author. */
+export interface GoogleFactcheckingFactchecktoolsV1alpha1ClaimAuthor {
+  /** Corresponds to `ClaimReview.itemReviewed.author.sameAs`. */
+  sameAs?: string | undefined;
+  /** Corresponds to `ClaimReview.itemReviewed.author.jobTitle`. */
+  jobTitle?: string | undefined;
+  /** A person or organization stating the claim. For instance, "John Doe". Corresponds to `ClaimReview.itemReviewed.author.name`. */
+  name?: string | undefined;
+  /** Corresponds to `ClaimReview.itemReviewed.author.image`. */
+  imageUrl?: string | undefined;
+}
 /** Information about the claim rating. */
 export interface GoogleFactcheckingFactchecktoolsV1alpha1ClaimRating {
   /** A numeric rating of this claim, in the range worstRating -- bestRating inclusive. Corresponds to `ClaimReview.reviewRating.ratingValue`. */
@@ -131,59 +141,49 @@ export interface GoogleFactcheckingFactchecktoolsV1alpha1ClaimRating {
   /** For numeric ratings, the best value possible in the scale from worst to best. Corresponds to `ClaimReview.reviewRating.bestRating`. */
   bestRating?: number | undefined;
 }
-/** Information about the claim author. */
-export interface GoogleFactcheckingFactchecktoolsV1alpha1ClaimAuthor {
-  /** A person or organization stating the claim. For instance, "John Doe". Corresponds to `ClaimReview.itemReviewed.author.name`. */
-  name?: string | undefined;
-  /** Corresponds to `ClaimReview.itemReviewed.author.image`. */
-  imageUrl?: string | undefined;
-  /** Corresponds to `ClaimReview.itemReviewed.author.jobTitle`. */
-  jobTitle?: string | undefined;
-  /** Corresponds to `ClaimReview.itemReviewed.author.sameAs`. */
-  sameAs?: string | undefined;
-}
+export type StringList = Array<string>;
 /** Fields for an individual `ClaimReview` element. Except for sub-messages that group fields together, each of these fields correspond those in https://schema.org/ClaimReview. We list the precise mapping for each field. */
 export interface GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkup {
-  /** A list of links to works in which this claim appears, aside from the one specified in `claim_first_appearance`. Corresponds to `ClaimReview.itemReviewed[@type=Claim].appearance.url`. */
-  claimAppearances?: StringList | undefined;
-  /** The location where this claim was made. Corresponds to `ClaimReview.itemReviewed.name`. */
-  claimLocation?: string | undefined;
   /** The date when the claim was made or entered public discourse. Corresponds to `ClaimReview.itemReviewed.datePublished`. */
   claimDate?: string | undefined;
-  /** Info about the rating of this claim review. */
-  rating?: GoogleFactcheckingFactchecktoolsV1alpha1ClaimRating | undefined;
-  /** A short summary of the claim being evaluated. Corresponds to `ClaimReview.claimReviewed`. */
-  claimReviewed?: string | undefined;
+  /** The location where this claim was made. Corresponds to `ClaimReview.itemReviewed.name`. */
+  claimLocation?: string | undefined;
   /** Info about the author of this claim. */
   claimAuthor?: GoogleFactcheckingFactchecktoolsV1alpha1ClaimAuthor | undefined;
+  /** Info about the rating of this claim review. */
+  rating?: GoogleFactcheckingFactchecktoolsV1alpha1ClaimRating | undefined;
   /** A link to a work in which this claim first appears. Corresponds to `ClaimReview.itemReviewed[@type=Claim].firstAppearance.url`. */
   claimFirstAppearance?: string | undefined;
   /** This field is optional, and will default to the page URL. We provide this field to allow you the override the default value, but the only permitted override is the page URL plus an optional anchor link ("page jump"). Corresponds to `ClaimReview.url` */
   url?: string | undefined;
+  /** A list of links to works in which this claim appears, aside from the one specified in `claim_first_appearance`. Corresponds to `ClaimReview.itemReviewed[@type=Claim].appearance.url`. */
+  claimAppearances?: StringList | undefined;
+  /** A short summary of the claim being evaluated. Corresponds to `ClaimReview.claimReviewed`. */
+  claimReviewed?: string | undefined;
 }
 export type GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkupList =
   Array<GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkup>;
 /** Information about the claim review author. */
 export interface GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewAuthor {
-  /** Corresponds to `ClaimReview.author.image`. */
-  imageUrl?: string | undefined;
   /** Name of the organization that is publishing the fact check. Corresponds to `ClaimReview.author.name`. */
   name?: string | undefined;
+  /** Corresponds to `ClaimReview.author.image`. */
+  imageUrl?: string | undefined;
 }
 /** Holds one or more instances of `ClaimReview` markup for a webpage. */
 export interface GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkupPage {
   /** The version ID for this markup. Except for update requests, this field is output-only and should not be set by the user. */
   versionId?: string | undefined;
-  /** A list of individual claim reviews for this page. Each item in the list corresponds to one `ClaimReview` element. */
-  claimReviewMarkups?: GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkupList | undefined;
-  /** Info about the author of this claim review. Similar to the above, semantically these are page-level fields, and each `ClaimReview` on this page will contain the same values. */
-  claimReviewAuthor?: GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewAuthor | undefined;
-  /** The URL of the page associated with this `ClaimReview` markup. While every individual `ClaimReview` has its own URL field, semantically this is a page-level field, and each `ClaimReview` on this page will use this value unless individually overridden. Corresponds to `ClaimReview.url` */
-  pageUrl?: string | undefined;
   /** The date when the fact check was published. Similar to the URL, semantically this is a page-level field, and each `ClaimReview` on this page will contain the same value. Corresponds to `ClaimReview.datePublished` */
   publishDate?: string | undefined;
+  /** A list of individual claim reviews for this page. Each item in the list corresponds to one `ClaimReview` element. */
+  claimReviewMarkups?: GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkupList | undefined;
   /** The name of this `ClaimReview` markup page resource, in the form of `pages/{page_id}`. Except for update requests, this field is output-only and should not be set by the user. */
   name?: string | undefined;
+  /** The URL of the page associated with this `ClaimReview` markup. While every individual `ClaimReview` has its own URL field, semantically this is a page-level field, and each `ClaimReview` on this page will use this value unless individually overridden. Corresponds to `ClaimReview.url` */
+  pageUrl?: string | undefined;
+  /** Info about the author of this claim review. Similar to the above, semantically these are page-level fields, and each `ClaimReview` on this page will contain the same values. */
+  claimReviewAuthor?: GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewAuthor | undefined;
 }
 export interface CreatePagesRequest extends GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkupPage {
   /** Selector specifying which fields to include in a partial response. */
@@ -206,38 +206,38 @@ export interface GetPagesRequest {
 export interface ImageSearchClaimsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The URI of the source image. This must be a publicly-accessible image HTTP/HTTPS URL. When fetching images from HTTP/HTTPS URLs, Google cannot guarantee that the request will be completed. Your request may fail if the specified host denies the request (e.g. due to request throttling or DOS prevention), or if Google throttles requests to the site for abuse prevention. You should not depend on externally-hosted images for production applications. */
-  imageUri?: string | undefined;
-  /** Optional. The pagination token. You may provide the `next_page_token` returned from a previous List request, if any, in order to get the next page. All other fields must have the same values as in the previous request. */
-  pageToken?: string | undefined;
-  /** Optional. An integer that specifies the current offset (that is, starting result location) in search results. This field is only considered if `page_token` is unset. For example, 0 means to return results starting from the first matching result, and 10 means to return from the 11th result. */
-  offset?: number | undefined;
-  /** Optional. The pagination size. We will return up to that many results. Defaults to 10 if not set. */
-  pageSize?: number | undefined;
   /** Optional. The BCP-47 language code, such as "en-US" or "sr-Latn". Can be used to restrict results by language, though we do not currently consider the region. */
   languageCode?: string | undefined;
+  /** Optional. An integer that specifies the current offset (that is, starting result location) in search results. This field is only considered if `page_token` is unset. For example, 0 means to return results starting from the first matching result, and 10 means to return from the 11th result. */
+  offset?: number | undefined;
+  /** Optional. The pagination token. You may provide the `next_page_token` returned from a previous List request, if any, in order to get the next page. All other fields must have the same values as in the previous request. */
+  pageToken?: string | undefined;
+  /** Required. The URI of the source image. This must be a publicly-accessible image HTTP/HTTPS URL. When fetching images from HTTP/HTTPS URLs, Google cannot guarantee that the request will be completed. Your request may fail if the specified host denies the request (e.g. due to request throttling or DOS prevention), or if Google throttles requests to the site for abuse prevention. You should not depend on externally-hosted images for production applications. */
+  imageUri?: string | undefined;
+  /** Optional. The pagination size. We will return up to that many results. Defaults to 10 if not set. */
+  pageSize?: number | undefined;
 }
 /** Information about the publisher. */
 export interface GoogleFactcheckingFactchecktoolsV1alpha1Publisher {
-  /** Host-level site name, without the protocol or "www" prefix. For instance, "awesomefactchecks.com". This value of this field is based purely on the claim review URL. */
-  site?: string | undefined;
   /** The name of this publisher. For instance, "Awesome Fact Checks". */
   name?: string | undefined;
+  /** Host-level site name, without the protocol or "www" prefix. For instance, "awesomefactchecks.com". This value of this field is based purely on the claim review URL. */
+  site?: string | undefined;
 }
 /** Information about a claim review. */
 export interface GoogleFactcheckingFactchecktoolsV1alpha1ClaimReview {
-  /** The URL of this claim review. */
-  url?: string | undefined;
-  /** Textual rating. For instance, "Mostly false". */
-  textualRating?: string | undefined;
-  /** The language this review was written in. For instance, "en" or "de". */
-  languageCode?: string | undefined;
   /** The title of this claim review, if it can be determined. */
   title?: string | undefined;
-  /** The date the claim was reviewed. */
-  reviewDate?: string | undefined;
+  /** The language this review was written in. For instance, "en" or "de". */
+  languageCode?: string | undefined;
   /** The publisher of this claim review. */
   publisher?: GoogleFactcheckingFactchecktoolsV1alpha1Publisher | undefined;
+  /** Textual rating. For instance, "Mostly false". */
+  textualRating?: string | undefined;
+  /** The URL of this claim review. */
+  url?: string | undefined;
+  /** The date the claim was reviewed. */
+  reviewDate?: string | undefined;
 }
 export type GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewList =
   Array<GoogleFactcheckingFactchecktoolsV1alpha1ClaimReview>;
@@ -247,10 +247,10 @@ export interface GoogleFactcheckingFactchecktoolsV1alpha1Claim {
   claimDate?: string | undefined;
   /** The claim text. For instance, "Crime has doubled in the last 2 years." */
   text?: string | undefined;
-  /** A person or organization stating the claim. For instance, "John Doe". */
-  claimant?: string | undefined;
   /** One or more reviews of this claim (namely, a fact-checking article). */
   claimReview?: GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewList | undefined;
+  /** A person or organization stating the claim. For instance, "John Doe". */
+  claimant?: string | undefined;
 }
 /** A claim and its associated information. */
 export interface GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimImageSearchResponseResult {
@@ -261,26 +261,26 @@ export type GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimImageSearchR
   Array<GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimImageSearchResponseResult>;
 /** Response from searching fact-checked claims by image. */
 export interface GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimImageSearchResponse {
-  /** The next pagination token in the Search response. It should be used as the `page_token` for the following request. An empty value means no more results. */
-  nextPageToken?: string | undefined;
   /** The list of claims and all of their associated information. */
   results?:
     | GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimImageSearchResponseResultList
     | undefined;
+  /** The next pagination token in the Search response. It should be used as the `page_token` for the following request. An empty value means no more results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListPagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The pagination size. We will return up to that many results. Defaults to 10 if not set. Has no effect if a URL is requested. */
-  pageSize?: number | undefined;
-  /** The organization for which we want to fetch markups for. For instance, "site.com". Cannot be specified along with an URL. */
-  organization?: string | undefined;
-  /** The pagination token. You may provide the `next_page_token` returned from a previous List request, if any, in order to get the next page. All other fields must have the same values as in the previous request. */
-  pageToken?: string | undefined;
   /** An integer that specifies the current offset (that is, starting result location) in search results. This field is only considered if `page_token` is unset, and if the request is not for a specific URL. For example, 0 means to return results starting from the first matching result, and 10 means to return from the 11th result. */
   offset?: number | undefined;
   /** The URL from which to get `ClaimReview` markup. There will be at most one result. If markup is associated with a more canonical version of the URL provided, we will return that URL instead. Cannot be specified along with an organization. */
   url?: string | undefined;
+  /** The pagination size. We will return up to that many results. Defaults to 10 if not set. Has no effect if a URL is requested. */
+  pageSize?: number | undefined;
+  /** The pagination token. You may provide the `next_page_token` returned from a previous List request, if any, in order to get the next page. All other fields must have the same values as in the previous request. */
+  pageToken?: string | undefined;
+  /** The organization for which we want to fetch markups for. For instance, "site.com". Cannot be specified along with an URL. */
+  organization?: string | undefined;
 }
 export type GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkupPageList =
   Array<GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkupPage>;
@@ -296,6 +296,10 @@ export interface GoogleFactcheckingFactchecktoolsV1alpha1ListClaimReviewMarkupPa
 export interface SearchClaimsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** An integer that specifies the current offset (that is, starting result location) in search results. This field is only considered if `page_token` is unset. For example, 0 means to return results starting from the first matching result, and 10 means to return from the 11th result. */
+  offset?: number | undefined;
+  /** The pagination token. You may provide the `next_page_token` returned from a previous List request, if any, in order to get the next page. All other fields must have the same values as in the previous request. */
+  pageToken?: string | undefined;
   /** Textual query string. Required unless `review_publisher_site_filter` is specified. */
   query?: string | undefined;
   /** The maximum age of the returned search results, in days. Age is determined by either claim date or review date, whichever is newer. */
@@ -304,12 +308,8 @@ export interface SearchClaimsRequest {
   reviewPublisherSiteFilter?: string | undefined;
   /** The pagination size. We will return up to that many results. Defaults to 10 if not set. */
   pageSize?: number | undefined;
-  /** An integer that specifies the current offset (that is, starting result location) in search results. This field is only considered if `page_token` is unset. For example, 0 means to return results starting from the first matching result, and 10 means to return from the 11th result. */
-  offset?: number | undefined;
   /** The BCP-47 language code, such as "en-US" or "sr-Latn". Can be used to restrict results by language, though we do not currently consider the region. */
   languageCode?: string | undefined;
-  /** The pagination token. You may provide the `next_page_token` returned from a previous List request, if any, in order to get the next page. All other fields must have the same values as in the previous request. */
-  pageToken?: string | undefined;
 }
 export type GoogleFactcheckingFactchecktoolsV1alpha1ClaimList =
   Array<GoogleFactcheckingFactchecktoolsV1alpha1Claim>;
@@ -528,7 +528,14 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          sameAs: S.optional(S.String),
+          jobTitle: S.optional(S.String),
+          name: S.optional(S.String),
+          imageUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleFactcheckingFactchecktoolsV1alpha1ClaimAuthor" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -541,25 +548,18 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "GoogleFactcheckingFactchecktoolsV1alpha1ClaimRating" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          imageUrl: S.optional(S.String),
-          jobTitle: S.optional(S.String),
-          sameAs: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleFactcheckingFactchecktoolsV1alpha1ClaimAuthor" });
+      return S.Array(S.String);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          claimAppearances: S.optional(__S(16, __c2, 0)),
-          claimLocation: S.optional(S.String),
           claimDate: S.optional(S.String),
+          claimLocation: S.optional(S.String),
+          claimAuthor: S.optional(__S(16, __c2, 0)),
           rating: S.optional(__S(17, __c2, 1)),
-          claimReviewed: S.optional(S.String),
-          claimAuthor: S.optional(__S(18, __c2, 2)),
           claimFirstAppearance: S.optional(S.String),
           url: S.optional(S.String),
+          claimAppearances: S.optional(__S(18, __c2, 2)),
+          claimReviewed: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkup" });
     case 4:
@@ -567,19 +567,19 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          imageUrl: S.optional(S.String),
           name: S.optional(S.String),
+          imageUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewAuthor" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           versionId: S.optional(S.String),
-          claimReviewMarkups: S.optional(__S(20, __c2, 4)),
-          claimReviewAuthor: S.optional(__S(21, __c2, 5)),
-          pageUrl: S.optional(S.String),
           publishDate: S.optional(S.String),
+          claimReviewMarkups: S.optional(__S(20, __c2, 4)),
           name: S.optional(S.String),
+          pageUrl: S.optional(S.String),
+          claimReviewAuthor: S.optional(__S(21, __c2, 5)),
         }),
       ).annotate({ identifier: "GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkupPage" });
   }
@@ -626,11 +626,11 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          imageUri: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          imageUri: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -653,8 +653,8 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           results: S.optional(__S(42, __c5, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimImageSearchResponse",
@@ -666,19 +666,19 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          site: S.optional(S.String),
           name: S.optional(S.String),
+          site: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFactcheckingFactchecktoolsV1alpha1Publisher" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          textualRating: S.optional(S.String),
-          languageCode: S.optional(S.String),
           title: S.optional(S.String),
-          reviewDate: S.optional(S.String),
+          languageCode: S.optional(S.String),
           publisher: S.optional(__S(48, __c6, 0)),
+          textualRating: S.optional(S.String),
+          url: S.optional(S.String),
+          reviewDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFactcheckingFactchecktoolsV1alpha1ClaimReview" });
     case 2:
@@ -688,8 +688,8 @@ function __c6(j: number): any {
         S.Struct({
           claimDate: S.optional(S.String),
           text: S.optional(S.String),
-          claimant: S.optional(S.String),
           claimReview: S.optional(__S(50, __c6, 2)),
+          claimant: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFactcheckingFactchecktoolsV1alpha1Claim" });
   }
@@ -700,11 +700,11 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          organization: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           url: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          organization: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -732,13 +732,13 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           maxAgeDays: S.optional(S.Number.pipe(T.Query())),
           reviewPublisherSiteFilter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

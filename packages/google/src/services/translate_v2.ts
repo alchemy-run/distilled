@@ -122,18 +122,18 @@ export interface DetectLanguageRequest {
   q?: StringList | undefined;
 }
 export interface DetectDetectionsRequest extends DetectLanguageRequest {
-  /** Selector specifying which fields to include in a partial response. */
-  fields?: string | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** OAuth bearer token. */
   bearer_token?: Redacted.Redacted<string> | undefined;
 }
 export interface DetectionsResourceItem {
-  /** The language we detected. */
-  language?: string | undefined;
   /** The confidence of the detection result of this language. */
   confidence?: number | undefined;
+  /** The language we detected. */
+  language?: string | undefined;
   /** A boolean to indicate is the language detection result reliable. */
   isReliable?: boolean | undefined;
 }
@@ -145,20 +145,20 @@ export interface DetectionsListResponse {
   detections?: DetectionsResourceList | undefined;
 }
 export interface ListDetectionsRequest {
-  /** Selector specifying which fields to include in a partial response. */
-  fields?: string | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** OAuth bearer token. */
   bearer_token?: Redacted.Redacted<string> | undefined;
   /** The input text upon which to perform language detection. Repeat this parameter to perform language detection on multiple text inputs. */
   q: StringList;
 }
 export interface ListLanguagesRequest {
-  /** Selector specifying which fields to include in a partial response. */
-  fields?: string | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** OAuth bearer token. */
   bearer_token?: Redacted.Redacted<string> | undefined;
   /** The model type for which supported languages should be returned. */
@@ -167,10 +167,10 @@ export interface ListLanguagesRequest {
   target?: string | undefined;
 }
 export interface LanguagesResource {
-  /** Human readable name of the language localized to the target language. */
-  name?: string | undefined;
   /** Supported language code, generally consisting of its ISO 639-1 identifier. (E.g. 'en', 'ja'). In certain cases, BCP-47 codes including language + region identifiers are returned (e.g. 'zh-TW' and 'zh-CH') */
   language?: string | undefined;
+  /** Human readable name of the language localized to the target language. */
+  name?: string | undefined;
 }
 export type LanguagesResourceList = Array<LanguagesResource>;
 export interface LanguagesListResponse {
@@ -179,32 +179,32 @@ export interface LanguagesListResponse {
 }
 export type ListTranslationsFormatEnum = "html" | "text";
 export interface ListTranslationsRequest {
-  /** Selector specifying which fields to include in a partial response. */
-  fields?: string | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** OAuth bearer token. */
   bearer_token?: Redacted.Redacted<string> | undefined;
-  /** The language of the source text, set to one of the language codes listed in Language Support. If the source language is not specified, the API will attempt to identify the source language automatically and return it within the response. */
-  source?: string | undefined;
+  /** The `model` type requested for this translation. Valid values are listed in public documentation. */
+  model?: string | undefined;
+  /** The input text to translate. Repeat this parameter to perform translation operations on multiple text inputs. */
+  q: StringList;
+  /** The format of the source text, in either HTML (default) or plain-text. A value of "html" indicates HTML and a value of "text" indicates plain-text. */
+  format?: ListTranslationsFormatEnum | (string & {}) | undefined;
   /** The language to use for translation of the input text, set to one of the language codes listed in Language Support. */
   target: string;
   /** The customization id for translate */
   cid?: StringList | undefined;
-  /** The input text to translate. Repeat this parameter to perform translation operations on multiple text inputs. */
-  q: StringList;
-  /** The `model` type requested for this translation. Valid values are listed in public documentation. */
-  model?: string | undefined;
-  /** The format of the source text, in either HTML (default) or plain-text. A value of "html" indicates HTML and a value of "text" indicates plain-text. */
-  format?: ListTranslationsFormatEnum | (string & {}) | undefined;
+  /** The language of the source text, set to one of the language codes listed in Language Support. If the source language is not specified, the API will attempt to identify the source language automatically and return it within the response. */
+  source?: string | undefined;
 }
 export interface TranslationsResource {
-  /** Text translated into the target language. */
-  translatedText?: string | undefined;
-  /** The `model` type used for this translation. Valid values are listed in public documentation. Can be different from requested `model`. Present only if specific model type was explicitly requested. */
-  model?: string | undefined;
   /** The source language of the initial request, detected automatically, if no source language was passed within the initial request. If the source language was passed, auto-detection of the language will not occur and this field will be empty. */
   detectedSourceLanguage?: string | undefined;
+  /** The `model` type used for this translation. Valid values are listed in public documentation. Can be different from requested `model`. Present only if specific model type was explicitly requested. */
+  model?: string | undefined;
+  /** Text translated into the target language. */
+  translatedText?: string | undefined;
 }
 export type TranslationsResourceList = Array<TranslationsResource>;
 /** The main language translation response message. */
@@ -214,22 +214,22 @@ export interface TranslationsListResponse {
 }
 /** The main translation request message for the Cloud Translation API. */
 export interface TranslateTextRequest {
-  /** The `model` type requested for this translation. Valid values are listed in public documentation. */
-  model?: string | undefined;
   /** The input text to translate. Repeat this parameter to perform translation operations on multiple text inputs. */
   q?: StringList | undefined;
-  /** The language of the source text, set to one of the language codes listed in Language Support. If the source language is not specified, the API will attempt to identify the source language automatically and return it within the response. */
-  source?: string | undefined;
-  /** The language to use for translation of the input text, set to one of the language codes listed in Language Support. */
-  target?: string | undefined;
   /** The format of the source text, in either HTML (default) or plain-text. A value of "html" indicates HTML and a value of "text" indicates plain-text. */
   format?: string | undefined;
+  /** The language of the source text, set to one of the language codes listed in Language Support. If the source language is not specified, the API will attempt to identify the source language automatically and return it within the response. */
+  source?: string | undefined;
+  /** The `model` type requested for this translation. Valid values are listed in public documentation. */
+  model?: string | undefined;
+  /** The language to use for translation of the input text, set to one of the language codes listed in Language Support. */
+  target?: string | undefined;
 }
 export interface TranslateTranslationsRequest extends TranslateTextRequest {
-  /** Selector specifying which fields to include in a partial response. */
-  fields?: string | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** OAuth bearer token. */
   bearer_token?: Redacted.Redacted<string> | undefined;
 }
@@ -337,8 +337,8 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
             pp: S.optional(S.Boolean.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           }),
         ).pipe(
@@ -356,8 +356,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          language: S.optional(S.String),
           confidence: S.optional(S.Number),
+          language: S.optional(S.String),
           isReliable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DetectionsResourceItem" });
@@ -384,8 +384,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
           pp: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           q: __S(8, __c2, 0).pipe(T.Query()),
         }).pipe(
@@ -403,8 +403,8 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
           pp: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           model: S.optional(S.String.pipe(T.Query())),
           target: S.optional(S.String.pipe(T.Query())),
@@ -419,8 +419,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           language: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "LanguagesResource" });
     case 2:
@@ -438,15 +438,15 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
           pp: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
-          source: S.optional(S.String.pipe(T.Query())),
+          model: S.optional(S.String.pipe(T.Query())),
+          q: __S(8, __c2, 0).pipe(T.Query()),
+          format: S.optional(S.String.pipe(T.Query())),
           target: S.String.pipe(T.Query()),
           cid: S.optional(__S(8, __c2, 0).pipe(T.Query())),
-          q: __S(8, __c2, 0).pipe(T.Query()),
-          model: S.optional(S.String.pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -462,9 +462,9 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          translatedText: S.optional(S.String),
-          model: S.optional(S.String),
           detectedSourceLanguage: S.optional(S.String),
+          model: S.optional(S.String),
+          translatedText: S.optional(S.String),
         }),
       ).annotate({ identifier: "TranslationsResource" });
     case 1:
@@ -482,11 +482,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          model: S.optional(S.String),
           q: S.optional(__S(8, __c2, 0)),
-          source: S.optional(S.String),
-          target: S.optional(S.String),
           format: S.optional(S.String),
+          source: S.optional(S.String),
+          model: S.optional(S.String),
+          target: S.optional(S.String),
         }),
       ).annotate({ identifier: "TranslateTextRequest" });
     case 1:
@@ -494,8 +494,8 @@ function __c7(j: number): any {
         S.Extend(
           __S(28, __c7, 0),
           S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
             pp: S.optional(S.Boolean.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           }),
         ).pipe(

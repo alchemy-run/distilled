@@ -148,24 +148,12 @@ export interface MetadataDestination {
   /** The Dataplex Universal Catalog configuration. */
   dataplexConfiguration?: DataplexConfiguration | undefined;
 }
-export type DocumentMap = { [key: string]: unknown | undefined };
 /** Information about a user. */
 export interface UserInfo {
   /** E-mail address of the user. */
   email?: string | undefined;
 }
-/** Represents preferences for sending email notifications for transfer run events. */
-export interface EmailPreferences {
-  /** If true, email notifications will be sent on transfer run failures. */
-  enableFailureEmail?: boolean | undefined;
-}
-export type TransferConfigStateEnum =
-  | "TRANSFER_STATE_UNSPECIFIED"
-  | "PENDING"
-  | "RUNNING"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "CANCELLED";
+export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
@@ -176,127 +164,139 @@ export interface Status {
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
 }
-/** Options customizing the time based transfer schedule. Options are migrated from the original ScheduleOptions message. */
-export interface TimeBasedSchedule {
-  /** Data transfer schedule. If the data source does not support a custom schedule, this should be empty. If it is empty, the default value for the data source will be used. The specified times are in UTC. Examples of valid format: `1st,3rd monday of month 15:30`, `every wed,fri of jan,jun 13:15`, and `first sunday of quarter 00:00`. See more explanation about the format here: https://cloud.google.com/appengine/docs/flexible/python/scheduling-jobs-with-cron-yaml#the_schedule_format NOTE: The minimum interval time between recurring transfers depends on the data source; refer to the documentation for your data source. */
-  schedule?: string | undefined;
-  /** Defines time to stop scheduling transfer runs. A transfer run cannot be scheduled at or after the end time. The end time can be changed at any moment. */
-  endTime?: string | undefined;
-  /** Specifies time to start scheduling transfer runs. The first run will be scheduled at or after the start time according to a recurrence pattern defined in the schedule string. The start time can be changed at any moment. */
-  startTime?: string | undefined;
-}
-/** Options customizing manual transfers schedule. */
-export type ManualSchedule = CheckValidCredsRequest;
-/** Options customizing EventDriven transfers schedule. */
-export interface EventDrivenSchedule {
-  /** Pub/Sub subscription name used to receive events. Only Google Cloud Storage data source support this option. Format: projects/{project}/subscriptions/{subscription} */
-  pubsubSubscription?: string | undefined;
-}
-/** V2 options customizing different types of data transfer schedule. This field supports existing time-based and manual transfer schedule. Also supports Event-Driven transfer schedule. ScheduleOptionsV2 cannot be used together with ScheduleOptions/Schedule. */
-export interface ScheduleOptionsV2 {
-  /** Time based transfer schedule options. This is the default schedule option. */
-  timeBasedSchedule?: TimeBasedSchedule | undefined;
-  /** Manual transfer schedule. If set, the transfer run will not be auto-scheduled by the system, unless the client invokes StartManualTransferRuns. This is equivalent to disable_auto_scheduling = true. */
-  manualSchedule?: CheckValidCredsRequest | undefined;
-  /** Event driven transfer schedule options. If set, the transfer will be scheduled upon events arrial. */
-  eventDrivenSchedule?: EventDrivenSchedule | undefined;
-}
-/** Options customizing the data transfer schedule. */
-export interface ScheduleOptions {
-  /** Specifies time to start scheduling transfer runs. The first run will be scheduled at or after the start time according to a recurrence pattern defined in the schedule string. The start time can be changed at any moment. The time when a data transfer can be triggered manually is not limited by this option. */
-  startTime?: string | undefined;
-  /** If true, automatic scheduling of data transfer runs for this configuration will be disabled. The runs can be started on ad-hoc basis using StartManualTransferRuns API. When automatic scheduling is disabled, the TransferConfig.schedule field will be ignored. */
-  disableAutoScheduling?: boolean | undefined;
-  /** Defines time to stop scheduling transfer runs. A transfer run cannot be scheduled at or after the end time. The end time can be changed at any moment. The time when a data transfer can be triggered manually is not limited by this option. */
-  endTime?: string | undefined;
-}
-/** Represents the encryption configuration for a transfer. */
-export interface EncryptionConfiguration {
-  /** The name of the KMS key used for encrypting BigQuery data. */
-  kmsKeyName?: string | undefined;
-}
+export type TransferConfigManagedTableTypeEnum =
+  | "MANAGED_TABLE_TYPE_UNSPECIFIED"
+  | "NATIVE"
+  | "BIGLAKE";
 export type StringList = Array<string>;
 /** Configuration for data source parameters. */
 export interface ParameterConfig {
   /** Optional. The list of parameters that are stored in Secret Manager. The value of a parameter included in this list will be interpreted as a Secret Manager key version resource name instead of a raw value. The raw value will be retrieved from Secret Manager upon execution. */
   secretManagerManagedParams?: StringList | undefined;
 }
-export type TransferConfigManagedTableTypeEnum =
-  | "MANAGED_TABLE_TYPE_UNSPECIFIED"
-  | "NATIVE"
-  | "BIGLAKE";
-/** Represents a data transfer configuration. A transfer configuration contains all metadata needed to perform a data transfer. For example, `destination_dataset_id` specifies where data should be stored. When a new transfer configuration is created, the specified `destination_dataset_id` is created when needed and shared with the appropriate data source service account. */
-export interface TransferConfig {
+/** Options customizing the time based transfer schedule. Options are migrated from the original ScheduleOptions message. */
+export interface TimeBasedSchedule {
+  /** Defines time to stop scheduling transfer runs. A transfer run cannot be scheduled at or after the end time. The end time can be changed at any moment. */
+  endTime?: string | undefined;
   /** Data transfer schedule. If the data source does not support a custom schedule, this should be empty. If it is empty, the default value for the data source will be used. The specified times are in UTC. Examples of valid format: `1st,3rd monday of month 15:30`, `every wed,fri of jan,jun 13:15`, and `first sunday of quarter 00:00`. See more explanation about the format here: https://cloud.google.com/appengine/docs/flexible/python/scheduling-jobs-with-cron-yaml#the_schedule_format NOTE: The minimum interval time between recurring transfers depends on the data source; refer to the documentation for your data source. */
   schedule?: string | undefined;
-  /** Output only. Data transfer modification time. Ignored by server on input. */
-  updateTime?: string | undefined;
+  /** Specifies time to start scheduling transfer runs. The first run will be scheduled at or after the start time according to a recurrence pattern defined in the schedule string. The start time can be changed at any moment. */
+  startTime?: string | undefined;
+}
+/** Options customizing EventDriven transfers schedule. */
+export interface EventDrivenSchedule {
+  /** Pub/Sub subscription name used to receive events. Only Google Cloud Storage data source support this option. Format: projects/{project}/subscriptions/{subscription} */
+  pubsubSubscription?: string | undefined;
+}
+/** Options customizing manual transfers schedule. */
+export type ManualSchedule = CheckValidCredsRequest;
+/** V2 options customizing different types of data transfer schedule. This field supports existing time-based and manual transfer schedule. Also supports Event-Driven transfer schedule. ScheduleOptionsV2 cannot be used together with ScheduleOptions/Schedule. */
+export interface ScheduleOptionsV2 {
+  /** Time based transfer schedule options. This is the default schedule option. */
+  timeBasedSchedule?: TimeBasedSchedule | undefined;
+  /** Event driven transfer schedule options. If set, the transfer will be scheduled upon events arrial. */
+  eventDrivenSchedule?: EventDrivenSchedule | undefined;
+  /** Manual transfer schedule. If set, the transfer run will not be auto-scheduled by the system, unless the client invokes StartManualTransferRuns. This is equivalent to disable_auto_scheduling = true. */
+  manualSchedule?: CheckValidCredsRequest | undefined;
+}
+/** Options customizing the data transfer schedule. */
+export interface ScheduleOptions {
+  /** If true, automatic scheduling of data transfer runs for this configuration will be disabled. The runs can be started on ad-hoc basis using StartManualTransferRuns API. When automatic scheduling is disabled, the TransferConfig.schedule field will be ignored. */
+  disableAutoScheduling?: boolean | undefined;
+  /** Specifies time to start scheduling transfer runs. The first run will be scheduled at or after the start time according to a recurrence pattern defined in the schedule string. The start time can be changed at any moment. The time when a data transfer can be triggered manually is not limited by this option. */
+  startTime?: string | undefined;
+  /** Defines time to stop scheduling transfer runs. A transfer run cannot be scheduled at or after the end time. The end time can be changed at any moment. The time when a data transfer can be triggered manually is not limited by this option. */
+  endTime?: string | undefined;
+}
+/** Represents preferences for sending email notifications for transfer run events. */
+export interface EmailPreferences {
+  /** If true, email notifications will be sent on transfer run failures. */
+  enableFailureEmail?: boolean | undefined;
+}
+/** Represents the encryption configuration for a transfer. */
+export interface EncryptionConfiguration {
+  /** The name of the KMS key used for encrypting BigQuery data. */
+  kmsKeyName?: string | undefined;
+}
+export type TransferConfigStateEnum =
+  | "TRANSFER_STATE_UNSPECIFIED"
+  | "PENDING"
+  | "RUNNING"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "CANCELLED";
+/** Represents a data transfer configuration. A transfer configuration contains all metadata needed to perform a data transfer. For example, `destination_dataset_id` specifies where data should be stored. When a new transfer configuration is created, the specified `destination_dataset_id` is created when needed and shared with the appropriate data source service account. */
+export interface TransferConfig {
   /** The metadata destination of the transfer config. */
   metadataDestination?: MetadataDestination | undefined;
-  /** Parameters specific to each data source. For more information see the bq tab in the 'Setting up a data transfer' section for each data source. For example the parameters for Cloud Storage transfers are listed here: https://cloud.google.com/bigquery-transfer/docs/cloud-storage-transfer#bq */
-  params?: DocumentMap | undefined;
   /** Output only. Information about the user whose credentials are used to transfer data. Populated only for `transferConfigs.get` requests. In case the user information is not available, this field will not be populated. */
   ownerInfo?: UserInfo | undefined;
-  /** Email notifications will be sent according to these preferences to the email address of the user who owns this transfer config. */
-  emailPreferences?: EmailPreferences | undefined;
-  /** Output only. State of the most recently updated transfer run. */
-  state?: TransferConfigStateEnum | (string & {}) | undefined;
-  /** Output only. Error code with detailed information about reason of the latest config failure. */
-  error?: Status | undefined;
-  /** Deprecated. Unique ID of the user on whose behalf transfer is done. */
-  userId?: string | undefined;
-  /** Output only. Region in which BigQuery dataset is located. */
-  datasetRegion?: string | undefined;
-  /** Is this config disabled. When set to true, no runs will be scheduled for this transfer config. */
-  disabled?: boolean | undefined;
-  /** Pub/Sub topic where notifications will be sent after transfer runs associated with this transfer config finish. The format for specifying a pubsub topic is: `projects/{project_id}/topics/{topic_id}` */
-  notificationPubsubTopic?: string | undefined;
-  /** Options customizing different types of data transfer schedule. This field replaces "schedule" and "schedule_options" fields. ScheduleOptionsV2 cannot be used together with ScheduleOptions/Schedule. */
-  scheduleOptionsV2?: ScheduleOptionsV2 | undefined;
-  /** Output only. Next time when data transfer will run. */
-  nextRunTime?: string | undefined;
-  /** Options customizing the data transfer schedule. */
-  scheduleOptions?: ScheduleOptions | undefined;
-  /** Data source ID. This cannot be changed once data transfer is created. The full list of available data source IDs can be returned through an API call: https://cloud.google.com/bigquery-transfer/docs/reference/datatransfer/rest/v1/projects.locations.dataSources/list */
-  dataSourceId?: string | undefined;
-  /** Identifier. The resource name of the transfer config. Transfer config names have the form either `projects/{project_id}/locations/{region}/transferConfigs/{config_id}` or `projects/{project_id}/transferConfigs/{config_id}`, where `config_id` is usually a UUID, even though it is not guaranteed or required. The name is ignored when creating a transfer config. */
-  name?: string | undefined;
-  /** The encryption configuration part. Currently, it is only used for the optional KMS key name. The BigQuery service account of your project must be granted permissions to use the key. Read methods will return the key name applied in effect. Write methods will apply the key if it is present, or otherwise try to apply project default keys if it is absent. */
-  encryptionConfiguration?: EncryptionConfiguration | undefined;
-  /** The number of days to look back to automatically refresh the data. For example, if `data_refresh_window_days = 10`, then every day BigQuery reingests data for [today-10, today-1], rather than ingesting data for just [today-1]. Only valid if the data source supports the feature. Set the value to 0 to use the default value. */
-  dataRefreshWindowDays?: number | undefined;
-  /** Optional. The config for values in `params`. */
-  paramConfig?: ParameterConfig | undefined;
-  /** The classification of the destination table. */
-  managedTableType?: TransferConfigManagedTableTypeEnum | (string & {}) | undefined;
-  /** User specified display name for the data transfer. */
-  displayName?: string | undefined;
   /** The BigQuery target dataset id. */
   destinationDatasetId?: string | undefined;
+  /** Parameters specific to each data source. For more information see the bq tab in the 'Setting up a data transfer' section for each data source. For example the parameters for Cloud Storage transfers are listed here: https://cloud.google.com/bigquery-transfer/docs/cloud-storage-transfer#bq */
+  params?: DocumentMap | undefined;
+  /** Output only. Region in which BigQuery dataset is located. */
+  datasetRegion?: string | undefined;
+  /** Output only. Error code with detailed information about reason of the latest config failure. */
+  error?: Status | undefined;
+  /** Output only. Next time when data transfer will run. */
+  nextRunTime?: string | undefined;
+  /** Output only. Data transfer modification time. Ignored by server on input. */
+  updateTime?: string | undefined;
+  /** Deprecated. Unique ID of the user on whose behalf transfer is done. */
+  userId?: string | undefined;
+  /** Data source ID. This cannot be changed once data transfer is created. The full list of available data source IDs can be returned through an API call: https://cloud.google.com/bigquery-transfer/docs/reference/datatransfer/rest/v1/projects.locations.dataSources/list */
+  dataSourceId?: string | undefined;
+  /** The classification of the destination table. */
+  managedTableType?: TransferConfigManagedTableTypeEnum | (string & {}) | undefined;
+  /** Optional. The config for values in `params`. */
+  paramConfig?: ParameterConfig | undefined;
+  /** Options customizing different types of data transfer schedule. This field replaces "schedule" and "schedule_options" fields. ScheduleOptionsV2 cannot be used together with ScheduleOptions/Schedule. */
+  scheduleOptionsV2?: ScheduleOptionsV2 | undefined;
+  /** Data transfer schedule. If the data source does not support a custom schedule, this should be empty. If it is empty, the default value for the data source will be used. The specified times are in UTC. Examples of valid format: `1st,3rd monday of month 15:30`, `every wed,fri of jan,jun 13:15`, and `first sunday of quarter 00:00`. See more explanation about the format here: https://cloud.google.com/appengine/docs/flexible/python/scheduling-jobs-with-cron-yaml#the_schedule_format NOTE: The minimum interval time between recurring transfers depends on the data source; refer to the documentation for your data source. */
+  schedule?: string | undefined;
+  /** The number of days to look back to automatically refresh the data. For example, if `data_refresh_window_days = 10`, then every day BigQuery reingests data for [today-10, today-1], rather than ingesting data for just [today-1]. Only valid if the data source supports the feature. Set the value to 0 to use the default value. */
+  dataRefreshWindowDays?: number | undefined;
+  /** Pub/Sub topic where notifications will be sent after transfer runs associated with this transfer config finish. The format for specifying a pubsub topic is: `projects/{project_id}/topics/{topic_id}` */
+  notificationPubsubTopic?: string | undefined;
+  /** Is this config disabled. When set to true, no runs will be scheduled for this transfer config. */
+  disabled?: boolean | undefined;
+  /** Options customizing the data transfer schedule. */
+  scheduleOptions?: ScheduleOptions | undefined;
+  /** Email notifications will be sent according to these preferences to the email address of the user who owns this transfer config. */
+  emailPreferences?: EmailPreferences | undefined;
+  /** The encryption configuration part. Currently, it is only used for the optional KMS key name. The BigQuery service account of your project must be granted permissions to use the key. Read methods will return the key name applied in effect. Write methods will apply the key if it is present, or otherwise try to apply project default keys if it is absent. */
+  encryptionConfiguration?: EncryptionConfiguration | undefined;
+  /** Identifier. The resource name of the transfer config. Transfer config names have the form either `projects/{project_id}/locations/{region}/transferConfigs/{config_id}` or `projects/{project_id}/transferConfigs/{config_id}`, where `config_id` is usually a UUID, even though it is not guaranteed or required. The name is ignored when creating a transfer config. */
+  name?: string | undefined;
+  /** Output only. State of the most recently updated transfer run. */
+  state?: TransferConfigStateEnum | (string & {}) | undefined;
+  /** User specified display name for the data transfer. */
+  displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsTransferConfigsRequest extends TransferConfig {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated: Authorization code was required when `transferConfig.dataSourceId` is 'youtube_channel' but it is no longer used in any data sources. Use `version_info` instead. Optional OAuth2 authorization code to use with this transfer configuration. This is required only if `transferConfig.dataSourceId` is 'youtube_channel' and new credentials are needed, as indicated by `CheckValidCreds`. In order to obtain authorization_code, make a request to the following URL: https://bigquery.cloud.google.com/datatransfer/oauthz/auth?redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=authorization_code&client_id=client_id&scope=data_source_scopes * The client_id is the OAuth client_id of the data source as returned by ListDataSources method. * data_source_scopes are the scopes returned by ListDataSources method. Note that this should not be set when `service_account_name` is used to create the transfer config. */
-  authorizationCode?: string | undefined;
+  /** Required. The BigQuery project id where the transfer configuration should be created. Must be in the format projects/{project_id}/locations/{location_id} or projects/{project_id}. If specified location and location of the destination bigquery dataset do not match - the request will fail. */
+  parent: string;
   /** Optional service account email. If this field is set, the transfer config will be created with this service account's credentials. It requires that the requesting user calling this API has permissions to act as this service account. Note that not all data sources support service account credentials when creating a transfer config. For the latest list of data sources, read about [using service accounts](https://cloud.google.com/bigquery-transfer/docs/use-service-accounts). */
   serviceAccountName?: string | undefined;
   /** Optional version info. This parameter replaces `authorization_code` which is no longer used in any data sources. This is required only if `transferConfig.dataSourceId` is 'youtube_channel' *or* new credentials are needed, as indicated by `CheckValidCreds`. In order to obtain version info, make a request to the following URL: https://bigquery.cloud.google.com/datatransfer/oauthz/auth?redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=version_info&client_id=client_id&scope=data_source_scopes * The client_id is the OAuth client_id of the data source as returned by ListDataSources method. * data_source_scopes are the scopes returned by ListDataSources method. Note that this should not be set when `service_account_name` is used to create the transfer config. */
   versionInfo?: string | undefined;
-  /** Required. The BigQuery project id where the transfer configuration should be created. Must be in the format projects/{project_id}/locations/{location_id} or projects/{project_id}. If specified location and location of the destination bigquery dataset do not match - the request will fail. */
-  parent: string;
+  /** Deprecated: Authorization code was required when `transferConfig.dataSourceId` is 'youtube_channel' but it is no longer used in any data sources. Use `version_info` instead. Optional OAuth2 authorization code to use with this transfer configuration. This is required only if `transferConfig.dataSourceId` is 'youtube_channel' and new credentials are needed, as indicated by `CheckValidCreds`. In order to obtain authorization_code, make a request to the following URL: https://bigquery.cloud.google.com/datatransfer/oauthz/auth?redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=authorization_code&client_id=client_id&scope=data_source_scopes * The client_id is the OAuth client_id of the data source as returned by ListDataSources method. * data_source_scopes are the scopes returned by ListDataSources method. Note that this should not be set when `service_account_name` is used to create the transfer config. */
+  authorizationCode?: string | undefined;
 }
 export interface CreateProjectsTransferConfigsRequest extends TransferConfig {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional version info. This parameter replaces `authorization_code` which is no longer used in any data sources. This is required only if `transferConfig.dataSourceId` is 'youtube_channel' *or* new credentials are needed, as indicated by `CheckValidCreds`. In order to obtain version info, make a request to the following URL: https://bigquery.cloud.google.com/datatransfer/oauthz/auth?redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=version_info&client_id=client_id&scope=data_source_scopes * The client_id is the OAuth client_id of the data source as returned by ListDataSources method. * data_source_scopes are the scopes returned by ListDataSources method. Note that this should not be set when `service_account_name` is used to create the transfer config. */
-  versionInfo?: string | undefined;
-  /** Optional service account email. If this field is set, the transfer config will be created with this service account's credentials. It requires that the requesting user calling this API has permissions to act as this service account. Note that not all data sources support service account credentials when creating a transfer config. For the latest list of data sources, read about [using service accounts](https://cloud.google.com/bigquery-transfer/docs/use-service-accounts). */
-  serviceAccountName?: string | undefined;
-  /** Deprecated: Authorization code was required when `transferConfig.dataSourceId` is 'youtube_channel' but it is no longer used in any data sources. Use `version_info` instead. Optional OAuth2 authorization code to use with this transfer configuration. This is required only if `transferConfig.dataSourceId` is 'youtube_channel' and new credentials are needed, as indicated by `CheckValidCreds`. In order to obtain authorization_code, make a request to the following URL: https://bigquery.cloud.google.com/datatransfer/oauthz/auth?redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=authorization_code&client_id=client_id&scope=data_source_scopes * The client_id is the OAuth client_id of the data source as returned by ListDataSources method. * data_source_scopes are the scopes returned by ListDataSources method. Note that this should not be set when `service_account_name` is used to create the transfer config. */
-  authorizationCode?: string | undefined;
   /** Required. The BigQuery project id where the transfer configuration should be created. Must be in the format projects/{project_id}/locations/{location_id} or projects/{project_id}. If specified location and location of the destination bigquery dataset do not match - the request will fail. */
   parent: string;
+  /** Optional service account email. If this field is set, the transfer config will be created with this service account's credentials. It requires that the requesting user calling this API has permissions to act as this service account. Note that not all data sources support service account credentials when creating a transfer config. For the latest list of data sources, read about [using service accounts](https://cloud.google.com/bigquery-transfer/docs/use-service-accounts). */
+  serviceAccountName?: string | undefined;
+  /** Optional version info. This parameter replaces `authorization_code` which is no longer used in any data sources. This is required only if `transferConfig.dataSourceId` is 'youtube_channel' *or* new credentials are needed, as indicated by `CheckValidCreds`. In order to obtain version info, make a request to the following URL: https://bigquery.cloud.google.com/datatransfer/oauthz/auth?redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=version_info&client_id=client_id&scope=data_source_scopes * The client_id is the OAuth client_id of the data source as returned by ListDataSources method. * data_source_scopes are the scopes returned by ListDataSources method. Note that this should not be set when `service_account_name` is used to create the transfer config. */
+  versionInfo?: string | undefined;
+  /** Deprecated: Authorization code was required when `transferConfig.dataSourceId` is 'youtube_channel' but it is no longer used in any data sources. Use `version_info` instead. Optional OAuth2 authorization code to use with this transfer configuration. This is required only if `transferConfig.dataSourceId` is 'youtube_channel' and new credentials are needed, as indicated by `CheckValidCreds`. In order to obtain authorization_code, make a request to the following URL: https://bigquery.cloud.google.com/datatransfer/oauthz/auth?redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=authorization_code&client_id=client_id&scope=data_source_scopes * The client_id is the OAuth client_id of the data source as returned by ListDataSources method. * data_source_scopes are the scopes returned by ListDataSources method. Note that this should not be set when `service_account_name` is used to create the transfer config. */
+  authorizationCode?: string | undefined;
 }
 export interface DeleteProjectsLocationsTransferConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -347,6 +347,16 @@ export interface GetProjectsDataSourcesRequest {
   /** Required. The name of the resource requested. If you are using the regionless method, the location must be `US` and the name should be in the following form: * `projects/{project_id}/dataSources/{data_source_id}` If you are using the regionalized method, the name should be in the following form: * `projects/{project_id}/locations/{location_id}/dataSources/{data_source_id}` */
   name: string;
 }
+export type DataSourceDataRefreshTypeEnum =
+  | "DATA_REFRESH_TYPE_UNSPECIFIED"
+  | "SLIDING_WINDOW"
+  | "CUSTOM_SLIDING_WINDOW";
+export type DataSourceTransferTypeEnum = "TRANSFER_TYPE_UNSPECIFIED" | "BATCH" | "STREAMING";
+export type DataSourceAuthorizationTypeEnum =
+  | "AUTHORIZATION_TYPE_UNSPECIFIED"
+  | "AUTHORIZATION_CODE"
+  | "GOOGLE_PLUS_AUTHORIZATION_CODE"
+  | "FIRST_PARTY_OAUTH";
 export type DataSourceParameterTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "STRING"
@@ -358,92 +368,82 @@ export type DataSourceParameterTypeEnum =
   | "LIST";
 /** A parameter used to define custom fields in a data source definition. */
 export interface DataSourceParameter {
-  /** Output only. If true, the parameter value can be provided through Secret Manager. */
-  secretManagerAllowed?: boolean | undefined;
-  /** Deprecated. This field has no effect. */
-  recurse?: boolean | undefined;
-  /** Deprecated. This field has no effect. */
-  fields?: DataSourceParameterList | undefined;
-  /** Is parameter required. */
-  required?: boolean | undefined;
   /** Cannot be changed after initial creation. */
   immutable?: boolean | undefined;
-  /** Parameter type. */
-  type?: DataSourceParameterTypeEnum | undefined;
   /** Parameter display name in the user interface. */
   displayName?: string | undefined;
+  /** Is parameter required. */
+  required?: boolean | undefined;
+  /** Output only. If true, the parameter value can be provided through Secret Manager. */
+  secretManagerAllowed?: boolean | undefined;
+  /** Parameter type. */
+  type?: DataSourceParameterTypeEnum | undefined;
+  /** All possible values for the parameter. */
+  allowedValues?: StringList | undefined;
+  /** For integer and double values specifies maximum allowed value. */
+  maxValue?: number | undefined;
+  /** Parameter identifier. */
+  paramId?: string | undefined;
+  /** Deprecated. This field has no effect. */
+  recurse?: boolean | undefined;
   /** For integer and double values specifies minimum allowed value. */
   minValue?: number | undefined;
   /** URL to a help document to further explain the naming requirements. */
   validationHelpUrl?: string | undefined;
-  /** Description of the requirements for this field, in case the user input does not fulfill the regex pattern or min/max values. */
-  validationDescription?: string | undefined;
-  /** Parameter identifier. */
-  paramId?: string | undefined;
-  /** Parameter description. */
-  description?: string | undefined;
-  /** Deprecated. This field has no effect. */
-  repeated?: boolean | undefined;
-  /** For integer and double values specifies maximum allowed value. */
-  maxValue?: number | undefined;
-  /** If true, it should not be used in new transfers, and it should not be visible to users. */
-  deprecated?: boolean | undefined;
-  /** Regular expression which can be used for parameter validation. */
-  validationRegex?: string | undefined;
-  /** All possible values for the parameter. */
-  allowedValues?: StringList | undefined;
   /** For list parameters, the max size of the list. */
   maxListSize?: string | undefined;
+  /** Description of the requirements for this field, in case the user input does not fulfill the regex pattern or min/max values. */
+  validationDescription?: string | undefined;
+  /** Regular expression which can be used for parameter validation. */
+  validationRegex?: string | undefined;
+  /** Deprecated. This field has no effect. */
+  fields?: DataSourceParameterList | undefined;
+  /** Deprecated. This field has no effect. */
+  repeated?: boolean | undefined;
+  /** If true, it should not be used in new transfers, and it should not be visible to users. */
+  deprecated?: boolean | undefined;
+  /** Parameter description. */
+  description?: string | undefined;
 }
 export type DataSourceParameterList = Array<DataSourceParameter>;
-export type DataSourceDataRefreshTypeEnum =
-  | "DATA_REFRESH_TYPE_UNSPECIFIED"
-  | "SLIDING_WINDOW"
-  | "CUSTOM_SLIDING_WINDOW";
-export type DataSourceTransferTypeEnum = "TRANSFER_TYPE_UNSPECIFIED" | "BATCH" | "STREAMING";
-export type DataSourceAuthorizationTypeEnum =
-  | "AUTHORIZATION_TYPE_UNSPECIFIED"
-  | "AUTHORIZATION_CODE"
-  | "GOOGLE_PLUS_AUTHORIZATION_CODE"
-  | "FIRST_PARTY_OAUTH";
 /** Defines the properties and custom parameters for a data source. */
 export interface DataSource {
-  /** Disables backfilling and manual run scheduling for the data source. */
-  manualRunsDisabled?: boolean | undefined;
-  /** Output only. Data source resource name. */
-  name?: string | undefined;
-  /** The number of seconds to wait for an update from the data source before the Data Transfer Service marks the transfer as FAILED. */
-  updateDeadlineSeconds?: number | undefined;
-  /** Default data transfer schedule. Examples of valid schedules include: `1st,3rd monday of month 15:30`, `every wed,fri of jan,jun 13:15`, and `first sunday of quarter 00:00`. */
-  defaultSchedule?: string | undefined;
   /** Specifies whether the data source supports a user defined schedule, or operates on the default schedule. When set to `true`, user can override default schedule. */
   supportsCustomSchedule?: boolean | undefined;
+  /** Specifies whether the data source supports automatic data refresh for the past few days, and how it's supported. For some data sources, data might not be complete until a few days later, so it's useful to refresh data automatically. */
+  dataRefreshType?: DataSourceDataRefreshTypeEnum | undefined;
+  /** Output only. Data source resource name. */
+  name?: string | undefined;
+  /** Deprecated. This field has no effect. */
+  transferType?: DataSourceTransferTypeEnum | undefined;
+  /** The minimum interval for scheduler to schedule runs. */
+  minimumScheduleInterval?: string | undefined;
+  /** User friendly data source description string. */
+  description?: string | undefined;
+  /** Default data refresh window on days. Only meaningful when `data_refresh_type` = `SLIDING_WINDOW`. */
+  defaultDataRefreshWindowDays?: number | undefined;
+  /** Url for the help document for this data source. */
+  helpUrl?: string | undefined;
+  /** Indicates the type of authorization. */
+  authorizationType?: DataSourceAuthorizationTypeEnum | undefined;
+  /** Data source id. */
+  dataSourceId?: string | undefined;
+  /** Default data transfer schedule. Examples of valid schedules include: `1st,3rd monday of month 15:30`, `every wed,fri of jan,jun 13:15`, and `first sunday of quarter 00:00`. */
+  defaultSchedule?: string | undefined;
+  /** The number of seconds to wait for an update from the data source before the Data Transfer Service marks the transfer as FAILED. */
+  updateDeadlineSeconds?: number | undefined;
+  /** Data source parameters. */
+  parameters?: DataSourceParameterList | undefined;
   /** User friendly data source name. */
   displayName?: string | undefined;
+  /** Disables backfilling and manual run scheduling for the data source. */
+  manualRunsDisabled?: boolean | undefined;
+  /** Data source client id which should be used to receive refresh token. */
+  clientId?: string | undefined;
   /** Deprecated. This field has no effect. */
   supportsMultipleTransfers?: boolean | undefined;
   /** Api auth scopes for which refresh token needs to be obtained. These are scopes needed by a data source to prepare data and ingest them into BigQuery, e.g., https://www.googleapis.com/auth/bigquery */
   scopes?: StringList | undefined;
-  /** Data source id. */
-  dataSourceId?: string | undefined;
-  /** Url for the help document for this data source. */
-  helpUrl?: string | undefined;
-  /** The minimum interval for scheduler to schedule runs. */
-  minimumScheduleInterval?: string | undefined;
-  /** Data source client id which should be used to receive refresh token. */
-  clientId?: string | undefined;
-  /** Data source parameters. */
-  parameters?: DataSourceParameterList | undefined;
-  /** Specifies whether the data source supports automatic data refresh for the past few days, and how it's supported. For some data sources, data might not be complete until a few days later, so it's useful to refresh data automatically. */
-  dataRefreshType?: DataSourceDataRefreshTypeEnum | undefined;
-  /** Deprecated. This field has no effect. */
-  transferType?: DataSourceTransferTypeEnum | undefined;
-  /** Default data refresh window on days. Only meaningful when `data_refresh_type` = `SLIDING_WINDOW`. */
-  defaultDataRefreshWindowDays?: number | undefined;
-  /** Indicates the type of authorization. */
-  authorizationType?: DataSourceAuthorizationTypeEnum | undefined;
-  /** User friendly data source description string. */
-  description?: string | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -454,16 +454,16 @@ export interface GetProjectsLocationsRequest {
 export type StringMap = { [key: string]: string | undefined };
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsDataSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -492,38 +492,38 @@ export type TransferRunStateEnum =
   | "CANCELLED";
 /** Represents a data transfer run. */
 export interface TransferRun {
-  /** Identifier. The resource name of the transfer run. Transfer run names have the form `projects/{project_id}/locations/{location}/transferConfigs/{config_id}/runs/{run_id}`. The name is ignored when creating a transfer run. */
-  name?: string | undefined;
-  /** Minimum time after which a transfer run can be started. */
-  scheduleTime?: string | undefined;
-  /** Output only. Email notifications will be sent according to these preferences to the email address of the user who owns the transfer config this run was derived from. */
-  emailPreferences?: EmailPreferences | undefined;
-  /** Data transfer run state. Ignored for input requests. */
-  state?: TransferRunStateEnum | undefined;
-  /** Output only. Time when transfer run ended. Parameter ignored by server for input requests. */
-  endTime?: string | undefined;
-  /** Output only. Parameters specific to each data source. For more information see the bq tab in the 'Setting up a data transfer' section for each data source. For example the parameters for Cloud Storage transfers are listed here: https://cloud.google.com/bigquery-transfer/docs/cloud-storage-transfer#bq */
-  params?: DocumentMap | undefined;
-  /** For batch transfer runs, specifies the date and time of the data should be ingested. */
-  runTime?: string | undefined;
   /** Output only. Time when transfer run was started. Parameter ignored by server for input requests. */
   startTime?: string | undefined;
-  /** Output only. Last time the data transfer run state was updated. */
-  updateTime?: string | undefined;
+  /** For batch transfer runs, specifies the date and time of the data should be ingested. */
+  runTime?: string | undefined;
+  /** Output only. Time when transfer run ended. Parameter ignored by server for input requests. */
+  endTime?: string | undefined;
+  /** Output only. Email notifications will be sent according to these preferences to the email address of the user who owns the transfer config this run was derived from. */
+  emailPreferences?: EmailPreferences | undefined;
   /** Output only. Pub/Sub topic where a notification will be sent after this transfer run finishes. The format for specifying a pubsub topic is: `projects/{project_id}/topics/{topic_id}` */
   notificationPubsubTopic?: string | undefined;
-  /** Output only. The parameter config of the transfer run. */
-  parameterConfig?: ParameterConfig | undefined;
-  /** Status of the transfer run. */
-  errorStatus?: Status | undefined;
+  /** Minimum time after which a transfer run can be started. */
+  scheduleTime?: string | undefined;
   /** Output only. The BigQuery target dataset id. */
   destinationDatasetId?: string | undefined;
-  /** Output only. Describes the schedule of this transfer run if it was created as part of a regular schedule. For batch transfer runs that are scheduled manually, this is empty. NOTE: the system might choose to delay the schedule depending on the current load, so `schedule_time` doesn't always match this. */
-  schedule?: string | undefined;
+  /** Output only. Last time the data transfer run state was updated. */
+  updateTime?: string | undefined;
   /** Deprecated. Unique ID of the user on whose behalf transfer is done. */
   userId?: string | undefined;
+  /** Identifier. The resource name of the transfer run. Transfer run names have the form `projects/{project_id}/locations/{location}/transferConfigs/{config_id}/runs/{run_id}`. The name is ignored when creating a transfer run. */
+  name?: string | undefined;
+  /** Data transfer run state. Ignored for input requests. */
+  state?: TransferRunStateEnum | undefined;
   /** Output only. Data source id. */
   dataSourceId?: string | undefined;
+  /** Output only. The parameter config of the transfer run. */
+  parameterConfig?: ParameterConfig | undefined;
+  /** Output only. Describes the schedule of this transfer run if it was created as part of a regular schedule. For batch transfer runs that are scheduled manually, this is empty. NOTE: the system might choose to delay the schedule depending on the current load, so `schedule_time` doesn't always match this. */
+  schedule?: string | undefined;
+  /** Output only. Parameters specific to each data source. For more information see the bq tab in the 'Setting up a data transfer' section for each data source. For example the parameters for Cloud Storage transfers are listed here: https://cloud.google.com/bigquery-transfer/docs/cloud-storage-transfer#bq */
+  params?: DocumentMap | undefined;
+  /** Status of the transfer run. */
+  errorStatus?: Status | undefined;
 }
 export interface GetProjectsLocationsTransferConfigsTransferResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -538,26 +538,22 @@ export interface TransferRunBrief {
   /** Optional. Start time of the transfer run. */
   startTime?: string | undefined;
 }
-export type TransferResourceTypeEnum =
-  | "RESOURCE_TYPE_UNSPECIFIED"
-  | "RESOURCE_TYPE_TABLE"
-  | "RESOURCE_TYPE_PARTITION";
-/** Table details related to hierarchy. */
-export interface TableDetail {
-  /** Optional. Total number of partitions being tracked within the table. */
-  partitionCount?: string | undefined;
-}
 /** Partition details related to hierarchy. */
 export interface PartitionDetail {
   /** Optional. Name of the table which has the partitions. */
   table?: string | undefined;
 }
+/** Table details related to hierarchy. */
+export interface TableDetail {
+  /** Optional. Total number of partitions being tracked within the table. */
+  partitionCount?: string | undefined;
+}
 /** Details about the hierarchy. */
 export interface HierarchyDetail {
-  /** Optional. Table details related to hierarchy. */
-  tableDetail?: TableDetail | undefined;
   /** Optional. Partition details related to hierarchy. */
   partitionDetail?: PartitionDetail | undefined;
+  /** Optional. Table details related to hierarchy. */
+  tableDetail?: TableDetail | undefined;
 }
 export type TransferResourceStatusDetailStateEnum =
   | "RESOURCE_TRANSFER_STATE_UNSPECIFIED"
@@ -576,16 +572,16 @@ export type TransferStatusMetricUnitEnum =
   | "TRANSFER_STATUS_UNIT_OBJECTS";
 /** Metrics for tracking the transfer status. */
 export interface TransferStatusMetric {
-  /** Optional. Total number of units for the transfer. */
-  total?: string | undefined;
   /** Optional. Number of units that failed to transfer. */
   failed?: string | undefined;
-  /** Optional. Number of units pending transfer. */
-  pending?: string | undefined;
-  /** Optional. Number of units transferred successfully. */
-  completed?: string | undefined;
   /** Optional. Unit for measuring progress (e.g., BYTES). */
   unit?: TransferStatusMetricUnitEnum | undefined;
+  /** Optional. Number of units pending transfer. */
+  pending?: string | undefined;
+  /** Optional. Total number of units for the transfer. */
+  total?: string | undefined;
+  /** Optional. Number of units transferred successfully. */
+  completed?: string | undefined;
 }
 export type TransferStatusMetricList = Array<TransferStatusMetric>;
 /** Status summary of the resource being transferred. */
@@ -597,15 +593,19 @@ export interface TransferStatusSummary {
 }
 /** Status details of the resource being transferred. */
 export interface TransferResourceStatusDetail {
-  /** Optional. Transfer state of the resource. */
-  state?: TransferResourceStatusDetailStateEnum | undefined;
   /** Output only. Percentage of the transfer completed. Valid values: 0-100. */
   completedPercentage?: number | undefined;
-  /** Optional. Transfer status summary of the resource. */
-  summary?: TransferStatusSummary | undefined;
   /** Optional. Transfer error details for the resource. */
   error?: Status | undefined;
+  /** Optional. Transfer state of the resource. */
+  state?: TransferResourceStatusDetailStateEnum | undefined;
+  /** Optional. Transfer status summary of the resource. */
+  summary?: TransferStatusSummary | undefined;
 }
+export type TransferResourceTypeEnum =
+  | "RESOURCE_TYPE_UNSPECIFIED"
+  | "RESOURCE_TYPE_TABLE"
+  | "RESOURCE_TYPE_PARTITION";
 export type TransferResourceDestinationEnum =
   | "RESOURCE_DESTINATION_UNSPECIFIED"
   | "RESOURCE_DESTINATION_BIGQUERY"
@@ -615,22 +615,22 @@ export type TransferResourceDestinationEnum =
   | "RESOURCE_DESTINATION_BIGLAKE_HIVE_CATALOG";
 /** Resource (table/partition) that is being transferred. */
 export interface TransferResource {
-  /** Output only. Run details for the last successful run. */
-  lastSuccessfulRun?: TransferRunBrief | undefined;
-  /** Output only. Time when the resource was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. Resource type. */
-  type?: TransferResourceTypeEnum | undefined;
-  /** Optional. Details about the hierarchy. */
-  hierarchyDetail?: HierarchyDetail | undefined;
-  /** Optional. Status details for the latest run. */
-  latestStatusDetail?: TransferResourceStatusDetail | undefined;
-  /** Optional. Resource destination. */
-  destination?: TransferResourceDestinationEnum | undefined;
-  /** Identifier. Resource name. */
-  name?: string | undefined;
   /** Optional. Run details for the latest run. */
   latestRun?: TransferRunBrief | undefined;
+  /** Optional. Details about the hierarchy. */
+  hierarchyDetail?: HierarchyDetail | undefined;
+  /** Identifier. Resource name. */
+  name?: string | undefined;
+  /** Output only. Time when the resource was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. Status details for the latest run. */
+  latestStatusDetail?: TransferResourceStatusDetail | undefined;
+  /** Optional. Resource type. */
+  type?: TransferResourceTypeEnum | undefined;
+  /** Output only. Run details for the last successful run. */
+  lastSuccessfulRun?: TransferRunBrief | undefined;
+  /** Optional. Resource destination. */
+  destination?: TransferResourceDestinationEnum | undefined;
 }
 export interface GetProjectsTransferConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -655,10 +655,10 @@ export interface ListProjectsDataSourcesRequest {
   fields?: string | undefined;
   /** Required. The BigQuery project id for which data sources should be returned. Must be in the form: `projects/{project_id}` or `projects/{project_id}/locations/{location_id}` */
   parent: string;
-  /** Pagination token, which can be used to request a specific page of `ListDataSourcesRequest` list results. For multiple-page results, `ListDataSourcesResponse` outputs a `next_page` token, which can be used as the `page_token` value to request the next page of list results. */
-  pageToken?: string | undefined;
   /** Page size. The default page size is the maximum value of 1000 results. */
   pageSize?: number | undefined;
+  /** Pagination token, which can be used to request a specific page of `ListDataSourcesRequest` list results. For multiple-page results, `ListDataSourcesResponse` outputs a `next_page` token, which can be used as the `page_token` value to request the next page of list results. */
+  pageToken?: string | undefined;
 }
 export type DataSourceList = Array<DataSource>;
 /** Returns list of supported data sources and their metadata. */
@@ -671,16 +671,16 @@ export interface ListDataSourcesResponse {
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -693,22 +693,22 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsDataSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Page size. The default page size is the maximum value of 1000 results. */
+  pageSize?: number | undefined;
   /** Required. The BigQuery project id for which data sources should be returned. Must be in the form: `projects/{project_id}` or `projects/{project_id}/locations/{location_id}` */
   parent: string;
   /** Pagination token, which can be used to request a specific page of `ListDataSourcesRequest` list results. For multiple-page results, `ListDataSourcesResponse` outputs a `next_page` token, which can be used as the `page_token` value to request the next page of list results. */
   pageToken?: string | undefined;
-  /** Page size. The default page size is the maximum value of 1000 results. */
-  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsTransferConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Pagination token, which can be used to request a specific page of `ListTransfersRequest` list results. For multiple-page results, `ListTransfersResponse` outputs a `next_page` token, which can be used as the `page_token` value to request the next page of list results. */
   pageToken?: string | undefined;
-  /** Page size. The default page size is the maximum value of 1000 results. */
-  pageSize?: number | undefined;
   /** Required. The BigQuery project id for which transfer configs should be returned. If you are using the regionless method, the location must be `US` and `parent` should be in the following form: * `projects/{project_id} If you are using the regionalized method, `parent` should be in the following form: * `projects/{project_id}/locations/{location_id}` */
   parent: string;
+  /** Page size. The default page size is the maximum value of 1000 results. */
+  pageSize?: number | undefined;
   /** When specified, only configurations of requested data sources are returned. */
   dataSourceIds?: StringList | undefined;
 }
@@ -736,12 +736,12 @@ export type ListProjectsLocationsTransferConfigsRunsStatesEnumList = Array<
 export interface ListProjectsLocationsTransferConfigsRunsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Name of transfer configuration for which transfer runs should be retrieved. If you are using the regionless method, the location must be `US` and the name should be in the following form: * `projects/{project_id}/transferConfigs/{config_id}` If you are using the regionalized method, the name should be in the following form: * `projects/{project_id}/locations/{location_id}/transferConfigs/{config_id}` */
+  parent: string;
   /** Indicates how run attempts are to be pulled. */
   runAttempt?: ListProjectsLocationsTransferConfigsRunsRunAttemptEnum | (string & {}) | undefined;
   /** Pagination token, which can be used to request a specific page of `ListTransferRunsRequest` list results. For multiple-page results, `ListTransferRunsResponse` outputs a `next_page` token, which can be used as the `page_token` value to request the next page of list results. */
   pageToken?: string | undefined;
-  /** Required. Name of transfer configuration for which transfer runs should be retrieved. If you are using the regionless method, the location must be `US` and the name should be in the following form: * `projects/{project_id}/transferConfigs/{config_id}` If you are using the regionalized method, the name should be in the following form: * `projects/{project_id}/locations/{location_id}/transferConfigs/{config_id}` */
-  parent: string;
   /** Page size. The default page size is the maximum value of 1000 results. */
   pageSize?: number | undefined;
   /** When specified, only transfer runs with requested states are returned. */
@@ -766,16 +766,16 @@ export type ListProjectsLocationsTransferConfigsRunsTransferLogsMessageTypesEnum
 export interface ListProjectsLocationsTransferConfigsRunsTransferLogsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Page size. The default page size is the maximum value of 1000 results. */
+  pageSize?: number | undefined;
+  /** Required. Transfer run name. If you are using the regionless method, the location must be `US` and the name should be in the following form: * `projects/{project_id}/transferConfigs/{config_id}/runs/{run_id}` If you are using the regionalized method, the name should be in the following form: * `projects/{project_id}/locations/{location_id}/transferConfigs/{config_id}/runs/{run_id}` */
+  parent: string;
   /** Pagination token, which can be used to request a specific page of `ListTransferLogsRequest` list results. For multiple-page results, `ListTransferLogsResponse` outputs a `next_page` token, which can be used as the `page_token` value to request the next page of list results. */
   pageToken?: string | undefined;
   /** Message types to return. If not populated - INFO, WARNING and ERROR messages are returned. */
   messageTypes?:
     | ListProjectsLocationsTransferConfigsRunsTransferLogsMessageTypesEnumList
     | undefined;
-  /** Page size. The default page size is the maximum value of 1000 results. */
-  pageSize?: number | undefined;
-  /** Required. Transfer run name. If you are using the regionless method, the location must be `US` and the name should be in the following form: * `projects/{project_id}/transferConfigs/{config_id}/runs/{run_id}` If you are using the regionalized method, the name should be in the following form: * `projects/{project_id}/locations/{location_id}/transferConfigs/{config_id}/runs/{run_id}` */
-  parent: string;
 }
 export type TransferMessageSeverityEnum =
   | "MESSAGE_SEVERITY_UNSPECIFIED"
@@ -784,52 +784,52 @@ export type TransferMessageSeverityEnum =
   | "ERROR";
 /** Represents a user facing message for a particular data transfer run. */
 export interface TransferMessage {
-  /** Message text. */
-  messageText?: string | undefined;
   /** Message severity. */
   severity?: TransferMessageSeverityEnum | undefined;
   /** Time when message was logged. */
   messageTime?: string | undefined;
+  /** Message text. */
+  messageText?: string | undefined;
 }
 export type TransferMessageList = Array<TransferMessage>;
 /** The returned list transfer run messages. */
 export interface ListTransferLogsResponse {
-  /** Output only. The stored pipeline transfer messages. */
-  transferMessages?: TransferMessageList | undefined;
   /** Output only. The next-pagination token. For multiple-page list results, this token can be used as the `GetTransferRunLogRequest.page_token` to request the next page of list results. */
   nextPageToken?: string | undefined;
+  /** Output only. The stored pipeline transfer messages. */
+  transferMessages?: TransferMessageList | undefined;
 }
 export interface ListProjectsLocationsTransferConfigsTransferResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListTransferResources` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTransferResources` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of transfer resources to return. The maximum value is 1000; values above 1000 will be coerced to 1000. The default page size is the maximum value of 1000 results. */
-  pageSize?: number | undefined;
   /** Optional. Filter for the transfer resources. Currently supported filters include: * Resource name: `name` - Wildcard supported * Resource type: `type` * Resource destination: `destination` * Latest resource state: `latest_status_detail.state` * Last update time: `update_time` - RFC-3339 format * Parent table name: `hierarchy_detail.partition_detail.table` Multiple filters can be applied using the `AND/OR` operator. Examples: * `name="*123" AND (type="TABLE" OR latest_status_detail.state="SUCCEEDED")` * `update_time >= "2012-04-21T11:30:00-04:00"` * `hierarchy_detail.partition_detail.table = "table1"` */
   filter?: string | undefined;
+  /** Optional. The maximum number of transfer resources to return. The maximum value is 1000; values above 1000 will be coerced to 1000. The default page size is the maximum value of 1000 results. */
+  pageSize?: number | undefined;
   /** Required. Name of transfer configuration for which transfer resources should be retrieved. The name should be in one of the following forms: * `projects/{project}/transferConfigs/{transfer_config}` * `projects/{project}/locations/{location_id}/transferConfigs/{transfer_config}` */
   parent: string;
+  /** Optional. A page token, received from a previous `ListTransferResources` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTransferResources` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type TransferResourceList = Array<TransferResource>;
 /** Response for the `ListTransferResources` RPC. */
 export interface ListTransferResourcesResponse {
-  /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Output only. The transfer resources. */
   transferResources?: TransferResourceList | undefined;
+  /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsTransferConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The BigQuery project id for which transfer configs should be returned. If you are using the regionless method, the location must be `US` and `parent` should be in the following form: * `projects/{project_id} If you are using the regionalized method, `parent` should be in the following form: * `projects/{project_id}/locations/{location_id}` */
+  parent: string;
+  /** Page size. The default page size is the maximum value of 1000 results. */
+  pageSize?: number | undefined;
   /** When specified, only configurations of requested data sources are returned. */
   dataSourceIds?: StringList | undefined;
   /** Pagination token, which can be used to request a specific page of `ListTransfersRequest` list results. For multiple-page results, `ListTransfersResponse` outputs a `next_page` token, which can be used as the `page_token` value to request the next page of list results. */
   pageToken?: string | undefined;
-  /** Page size. The default page size is the maximum value of 1000 results. */
-  pageSize?: number | undefined;
-  /** Required. The BigQuery project id for which transfer configs should be returned. If you are using the regionless method, the location must be `US` and `parent` should be in the following form: * `projects/{project_id} If you are using the regionalized method, `parent` should be in the following form: * `projects/{project_id}/locations/{location_id}` */
-  parent: string;
 }
 export type ListProjectsTransferConfigsRunsRunAttemptEnum = "RUN_ATTEMPT_UNSPECIFIED" | "LATEST";
 export type ListProjectsTransferConfigsRunsStatesEnum =
@@ -847,14 +847,14 @@ export interface ListProjectsTransferConfigsRunsRequest {
   fields?: string | undefined;
   /** Indicates how run attempts are to be pulled. */
   runAttempt?: ListProjectsTransferConfigsRunsRunAttemptEnum | (string & {}) | undefined;
-  /** When specified, only transfer runs with requested states are returned. */
-  states?: ListProjectsTransferConfigsRunsStatesEnumList | undefined;
   /** Required. Name of transfer configuration for which transfer runs should be retrieved. If you are using the regionless method, the location must be `US` and the name should be in the following form: * `projects/{project_id}/transferConfigs/{config_id}` If you are using the regionalized method, the name should be in the following form: * `projects/{project_id}/locations/{location_id}/transferConfigs/{config_id}` */
   parent: string;
-  /** Page size. The default page size is the maximum value of 1000 results. */
-  pageSize?: number | undefined;
   /** Pagination token, which can be used to request a specific page of `ListTransferRunsRequest` list results. For multiple-page results, `ListTransferRunsResponse` outputs a `next_page` token, which can be used as the `page_token` value to request the next page of list results. */
   pageToken?: string | undefined;
+  /** Page size. The default page size is the maximum value of 1000 results. */
+  pageSize?: number | undefined;
+  /** When specified, only transfer runs with requested states are returned. */
+  states?: ListProjectsTransferConfigsRunsStatesEnumList | undefined;
 }
 export type ListProjectsTransferConfigsRunsTransferLogsMessageTypesEnum =
   | "MESSAGE_SEVERITY_UNSPECIFIED"
@@ -867,61 +867,61 @@ export type ListProjectsTransferConfigsRunsTransferLogsMessageTypesEnumList = Ar
 export interface ListProjectsTransferConfigsRunsTransferLogsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Pagination token, which can be used to request a specific page of `ListTransferLogsRequest` list results. For multiple-page results, `ListTransferLogsResponse` outputs a `next_page` token, which can be used as the `page_token` value to request the next page of list results. */
+  pageToken?: string | undefined;
   /** Required. Transfer run name. If you are using the regionless method, the location must be `US` and the name should be in the following form: * `projects/{project_id}/transferConfigs/{config_id}/runs/{run_id}` If you are using the regionalized method, the name should be in the following form: * `projects/{project_id}/locations/{location_id}/transferConfigs/{config_id}/runs/{run_id}` */
   parent: string;
   /** Page size. The default page size is the maximum value of 1000 results. */
   pageSize?: number | undefined;
-  /** Pagination token, which can be used to request a specific page of `ListTransferLogsRequest` list results. For multiple-page results, `ListTransferLogsResponse` outputs a `next_page` token, which can be used as the `page_token` value to request the next page of list results. */
-  pageToken?: string | undefined;
   /** Message types to return. If not populated - INFO, WARNING and ERROR messages are returned. */
   messageTypes?: ListProjectsTransferConfigsRunsTransferLogsMessageTypesEnumList | undefined;
 }
 export interface ListProjectsTransferConfigsTransferResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListTransferResources` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTransferResources` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Required. Name of transfer configuration for which transfer resources should be retrieved. The name should be in one of the following forms: * `projects/{project}/transferConfigs/{transfer_config}` * `projects/{project}/locations/{location_id}/transferConfigs/{transfer_config}` */
-  parent: string;
   /** Optional. The maximum number of transfer resources to return. The maximum value is 1000; values above 1000 will be coerced to 1000. The default page size is the maximum value of 1000 results. */
   pageSize?: number | undefined;
+  /** Required. Name of transfer configuration for which transfer resources should be retrieved. The name should be in one of the following forms: * `projects/{project}/transferConfigs/{transfer_config}` * `projects/{project}/locations/{location_id}/transferConfigs/{transfer_config}` */
+  parent: string;
+  /** Optional. A page token, received from a previous `ListTransferResources` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTransferResources` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. Filter for the transfer resources. Currently supported filters include: * Resource name: `name` - Wildcard supported * Resource type: `type` * Resource destination: `destination` * Latest resource state: `latest_status_detail.state` * Last update time: `update_time` - RFC-3339 format * Parent table name: `hierarchy_detail.partition_detail.table` Multiple filters can be applied using the `AND/OR` operator. Examples: * `name="*123" AND (type="TABLE" OR latest_status_detail.state="SUCCEEDED")` * `update_time >= "2012-04-21T11:30:00-04:00"` * `hierarchy_detail.partition_detail.table = "table1"` */
   filter?: string | undefined;
 }
 export interface PatchProjectsLocationsTransferConfigsRequest extends Omit<TransferConfig, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Required list of fields to be updated in this request. */
-  updateMask?: string | undefined;
-  /** Optional service account email. If this field is set, the transfer config will be created with this service account's credentials. It requires that the requesting user calling this API has permissions to act as this service account. Note that not all data sources support service account credentials when creating a transfer config. For the latest list of data sources, read about [using service accounts](https://cloud.google.com/bigquery-transfer/docs/use-service-accounts). */
-  serviceAccountName?: string | undefined;
   /** Deprecated: Authorization code was required when `transferConfig.dataSourceId` is 'youtube_channel' but it is no longer used in any data sources. Use `version_info` instead. Optional OAuth2 authorization code to use with this transfer configuration. This is required only if `transferConfig.dataSourceId` is 'youtube_channel' and new credentials are needed, as indicated by `CheckValidCreds`. In order to obtain authorization_code, make a request to the following URL: https://bigquery.cloud.google.com/datatransfer/oauthz/auth?redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=authorization_code&client_id=client_id&scope=data_source_scopes * The client_id is the OAuth client_id of the data source as returned by ListDataSources method. * data_source_scopes are the scopes returned by ListDataSources method. Note that this should not be set when `service_account_name` is used to update the transfer config. */
   authorizationCode?: string | undefined;
+  /** Required. Required list of fields to be updated in this request. */
+  updateMask?: string | undefined;
   /** Identifier. The resource name of the transfer config. Transfer config names have the form either `projects/{project_id}/locations/{region}/transferConfigs/{config_id}` or `projects/{project_id}/transferConfigs/{config_id}`, where `config_id` is usually a UUID, even though it is not guaranteed or required. The name is ignored when creating a transfer config. */
   name: string;
   /** Optional version info. This parameter replaces `authorization_code` which is no longer used in any data sources. This is required only if `transferConfig.dataSourceId` is 'youtube_channel' *or* new credentials are needed, as indicated by `CheckValidCreds`. In order to obtain version info, make a request to the following URL: https://bigquery.cloud.google.com/datatransfer/oauthz/auth?redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=version_info&client_id=client_id&scope=data_source_scopes * The client_id is the OAuth client_id of the data source as returned by ListDataSources method. * data_source_scopes are the scopes returned by ListDataSources method. Note that this should not be set when `service_account_name` is used to update the transfer config. */
   versionInfo?: string | undefined;
+  /** Optional service account email. If this field is set, the transfer config will be created with this service account's credentials. It requires that the requesting user calling this API has permissions to act as this service account. Note that not all data sources support service account credentials when creating a transfer config. For the latest list of data sources, read about [using service accounts](https://cloud.google.com/bigquery-transfer/docs/use-service-accounts). */
+  serviceAccountName?: string | undefined;
 }
 export interface PatchProjectsTransferConfigsRequest extends Omit<TransferConfig, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated: Authorization code was required when `transferConfig.dataSourceId` is 'youtube_channel' but it is no longer used in any data sources. Use `version_info` instead. Optional OAuth2 authorization code to use with this transfer configuration. This is required only if `transferConfig.dataSourceId` is 'youtube_channel' and new credentials are needed, as indicated by `CheckValidCreds`. In order to obtain authorization_code, make a request to the following URL: https://bigquery.cloud.google.com/datatransfer/oauthz/auth?redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=authorization_code&client_id=client_id&scope=data_source_scopes * The client_id is the OAuth client_id of the data source as returned by ListDataSources method. * data_source_scopes are the scopes returned by ListDataSources method. Note that this should not be set when `service_account_name` is used to update the transfer config. */
-  authorizationCode?: string | undefined;
-  /** Required. Required list of fields to be updated in this request. */
-  updateMask?: string | undefined;
-  /** Optional service account email. If this field is set, the transfer config will be created with this service account's credentials. It requires that the requesting user calling this API has permissions to act as this service account. Note that not all data sources support service account credentials when creating a transfer config. For the latest list of data sources, read about [using service accounts](https://cloud.google.com/bigquery-transfer/docs/use-service-accounts). */
-  serviceAccountName?: string | undefined;
   /** Identifier. The resource name of the transfer config. Transfer config names have the form either `projects/{project_id}/locations/{region}/transferConfigs/{config_id}` or `projects/{project_id}/transferConfigs/{config_id}`, where `config_id` is usually a UUID, even though it is not guaranteed or required. The name is ignored when creating a transfer config. */
   name: string;
+  /** Deprecated: Authorization code was required when `transferConfig.dataSourceId` is 'youtube_channel' but it is no longer used in any data sources. Use `version_info` instead. Optional OAuth2 authorization code to use with this transfer configuration. This is required only if `transferConfig.dataSourceId` is 'youtube_channel' and new credentials are needed, as indicated by `CheckValidCreds`. In order to obtain authorization_code, make a request to the following URL: https://bigquery.cloud.google.com/datatransfer/oauthz/auth?redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=authorization_code&client_id=client_id&scope=data_source_scopes * The client_id is the OAuth client_id of the data source as returned by ListDataSources method. * data_source_scopes are the scopes returned by ListDataSources method. Note that this should not be set when `service_account_name` is used to update the transfer config. */
+  authorizationCode?: string | undefined;
+  /** Optional service account email. If this field is set, the transfer config will be created with this service account's credentials. It requires that the requesting user calling this API has permissions to act as this service account. Note that not all data sources support service account credentials when creating a transfer config. For the latest list of data sources, read about [using service accounts](https://cloud.google.com/bigquery-transfer/docs/use-service-accounts). */
+  serviceAccountName?: string | undefined;
+  /** Required. Required list of fields to be updated in this request. */
+  updateMask?: string | undefined;
   /** Optional version info. This parameter replaces `authorization_code` which is no longer used in any data sources. This is required only if `transferConfig.dataSourceId` is 'youtube_channel' *or* new credentials are needed, as indicated by `CheckValidCreds`. In order to obtain version info, make a request to the following URL: https://bigquery.cloud.google.com/datatransfer/oauthz/auth?redirect_uri=urn:ietf:wg:oauth:2.0:oob&response_type=version_info&client_id=client_id&scope=data_source_scopes * The client_id is the OAuth client_id of the data source as returned by ListDataSources method. * data_source_scopes are the scopes returned by ListDataSources method. Note that this should not be set when `service_account_name` is used to update the transfer config. */
   versionInfo?: string | undefined;
 }
 /** A request to schedule transfer runs for a time range. */
 export interface ScheduleTransferRunsRequest {
-  /** Required. End time of the range of transfer runs. For example, `"2017-05-30T00:00:00+00:00"`. */
-  endTime?: string | undefined;
   /** Required. Start time of the range of transfer runs. For example, `"2017-05-25T00:00:00+00:00"`. */
   startTime?: string | undefined;
+  /** Required. End time of the range of transfer runs. For example, `"2017-05-30T00:00:00+00:00"`. */
+  endTime?: string | undefined;
 }
 export interface ScheduleRunsProjectsLocationsTransferConfigsRequest extends ScheduleTransferRunsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -949,10 +949,10 @@ export interface TimeRange {
 }
 /** A request to start manual transfer runs. */
 export interface StartManualTransferRunsRequest {
-  /** A time_range start and end timestamp for historical data files or reports that are scheduled to be transferred by the scheduled transfer run. requested_time_range must be a past time and cannot include future time values. */
-  requestedTimeRange?: TimeRange | undefined;
   /** A run_time timestamp for historical data files or reports that are scheduled to be transferred by the scheduled transfer run. requested_run_time must be a past time and cannot include future time values. */
   requestedRunTime?: string | undefined;
+  /** A time_range start and end timestamp for historical data files or reports that are scheduled to be transferred by the scheduled transfer run. requested_time_range must be a past time and cannot include future time values. */
+  requestedTimeRange?: TimeRange | undefined;
 }
 export interface StartManualRunsProjectsLocationsTransferConfigsRequest extends StartManualTransferRunsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -995,8 +995,8 @@ export const checkValidCredsProjectsDataSources: API.OperationMethod<
   CheckValidCredsProjectsDataSourcesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<CheckValidCredsProjectsDataSourcesRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<CheckValidCredsResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<CheckValidCredsProjectsDataSourcesRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<CheckValidCredsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1018,8 +1018,8 @@ export const checkValidCredsProjectsLocationsDataSources: API.OperationMethod<
   CheckValidCredsProjectsLocationsDataSourcesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<CheckValidCredsProjectsLocationsDataSourcesRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<CheckValidCredsResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<CheckValidCredsProjectsLocationsDataSourcesRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<CheckValidCredsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1041,8 +1041,8 @@ export const createProjectsLocationsTransferConfigs: API.OperationMethod<
   CreateProjectsLocationsTransferConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<CreateProjectsLocationsTransferConfigsRequest>,
-  output: __S(872, __c54, 8) as any as S.Schema<TransferConfig>,
+  input: __S(800, __c50, 0) as any as S.Schema<CreateProjectsLocationsTransferConfigsRequest>,
+  output: __S(888, __c55, 8) as any as S.Schema<TransferConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1065,8 +1065,8 @@ export const createProjectsTransferConfigs: API.OperationMethod<
   CreateProjectsTransferConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<CreateProjectsTransferConfigsRequest>,
-  output: __S(872, __c54, 8) as any as S.Schema<TransferConfig>,
+  input: __S(896, __c56, 0) as any as S.Schema<CreateProjectsTransferConfigsRequest>,
+  output: __S(888, __c55, 8) as any as S.Schema<TransferConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1089,8 +1089,8 @@ export const deleteProjectsLocationsTransferConfigs: API.OperationMethod<
   DeleteProjectsLocationsTransferConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<DeleteProjectsLocationsTransferConfigsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  input: __S(912, __c57, 0) as any as S.Schema<DeleteProjectsLocationsTransferConfigsRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1112,8 +1112,8 @@ export const deleteProjectsLocationsTransferConfigsRuns: API.OperationMethod<
   DeleteProjectsLocationsTransferConfigsRunsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<DeleteProjectsLocationsTransferConfigsRunsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  input: __S(928, __c58, 0) as any as S.Schema<DeleteProjectsLocationsTransferConfigsRunsRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1136,7 +1136,7 @@ export const deleteProjectsTransferConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteProjectsTransferConfigsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  output: __S(752, __c47, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1159,7 +1159,7 @@ export const deleteProjectsTransferConfigsRuns: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<DeleteProjectsTransferConfigsRunsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  output: __S(752, __c47, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1182,7 +1182,7 @@ export const enrollDataSourcesProjects: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<EnrollDataSourcesProjectsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  output: __S(752, __c47, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1205,7 +1205,7 @@ export const enrollDataSourcesProjectsLocations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<EnrollDataSourcesProjectsLocationsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  output: __S(752, __c47, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1277,7 +1277,7 @@ export const getProjectsLocationsTransferConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<GetProjectsLocationsTransferConfigsRequest>,
-  output: __S(872, __c54, 8) as any as S.Schema<TransferConfig>,
+  output: __S(888, __c55, 8) as any as S.Schema<TransferConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1338,7 +1338,7 @@ export const getProjectsTransferConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<GetProjectsTransferConfigsRequest>,
-  output: __S(872, __c54, 8) as any as S.Schema<TransferConfig>,
+  output: __S(888, __c55, 8) as any as S.Schema<TransferConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1631,7 +1631,7 @@ export const patchProjectsLocationsTransferConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c36, 0) as any as S.Schema<PatchProjectsLocationsTransferConfigsRequest>,
-  output: __S(872, __c54, 8) as any as S.Schema<TransferConfig>,
+  output: __S(888, __c55, 8) as any as S.Schema<TransferConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1655,7 +1655,7 @@ export const patchProjectsTransferConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(592, __c37, 0) as any as S.Schema<PatchProjectsTransferConfigsRequest>,
-  output: __S(872, __c54, 8) as any as S.Schema<TransferConfig>,
+  output: __S(888, __c55, 8) as any as S.Schema<TransferConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1679,7 +1679,7 @@ export const scheduleRunsProjectsLocationsTransferConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c38, 0) as any as S.Schema<ScheduleRunsProjectsLocationsTransferConfigsRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<ScheduleTransferRunsResponse>,
+  output: __S(640, __c40, 0) as any as S.Schema<ScheduleTransferRunsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1702,8 +1702,8 @@ export const scheduleRunsProjectsTransferConfigs: API.OperationMethod<
   ScheduleRunsProjectsTransferConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<ScheduleRunsProjectsTransferConfigsRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<ScheduleTransferRunsResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<ScheduleRunsProjectsTransferConfigsRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<ScheduleTransferRunsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1727,11 +1727,11 @@ export const startManualRunsProjectsLocationsTransferConfigs: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    656,
-    __c41,
+    672,
+    __c42,
     0,
   ) as any as S.Schema<StartManualRunsProjectsLocationsTransferConfigsRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<StartManualTransferRunsResponse>,
+  output: __S(640, __c40, 0) as any as S.Schema<StartManualTransferRunsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1753,8 +1753,8 @@ export const startManualRunsProjectsTransferConfigs: API.OperationMethod<
   StartManualRunsProjectsTransferConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<StartManualRunsProjectsTransferConfigsRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<StartManualTransferRunsResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<StartManualRunsProjectsTransferConfigsRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<StartManualTransferRunsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1776,8 +1776,8 @@ export const unenrollDataSourcesProjectsLocations: API.OperationMethod<
   UnenrollDataSourcesProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<UnenrollDataSourcesProjectsLocationsRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Empty>,
+  input: __S(768, __c48, 0) as any as S.Schema<UnenrollDataSourcesProjectsLocationsRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1846,7 +1846,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataSourceIds: S.optional(__S(800, __c50, 0)),
+          dataSourceIds: S.optional(__S(816, __c51, 0)),
         }),
       ).annotate({ identifier: "EnrollDataSourcesRequest" });
   }
@@ -1893,24 +1893,24 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          secretManagerAllowed: S.optional(S.Boolean),
-          recurse: S.optional(S.Boolean),
-          fields: S.optional(S.suspend(() => __S(97, __c6, 1))),
-          required: S.optional(S.Boolean),
           immutable: S.optional(S.Boolean),
-          type: S.optional(S.String),
           displayName: S.optional(S.String),
+          required: S.optional(S.Boolean),
+          secretManagerAllowed: S.optional(S.Boolean),
+          type: S.optional(S.String),
+          allowedValues: S.optional(__S(816, __c51, 0)),
+          maxValue: S.optional(S.Number),
+          paramId: S.optional(S.String),
+          recurse: S.optional(S.Boolean),
           minValue: S.optional(S.Number),
           validationHelpUrl: S.optional(S.String),
-          validationDescription: S.optional(S.String),
-          paramId: S.optional(S.String),
-          description: S.optional(S.String),
-          repeated: S.optional(S.Boolean),
-          maxValue: S.optional(S.Number),
-          deprecated: S.optional(S.Boolean),
-          validationRegex: S.optional(S.String),
-          allowedValues: S.optional(__S(800, __c50, 0)),
           maxListSize: S.optional(S.String),
+          validationDescription: S.optional(S.String),
+          validationRegex: S.optional(S.String),
+          fields: S.optional(S.suspend(() => __S(97, __c6, 1))),
+          repeated: S.optional(S.Boolean),
+          deprecated: S.optional(S.Boolean),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataSourceParameter" });
     case 1:
@@ -1918,24 +1918,24 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          manualRunsDisabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          updateDeadlineSeconds: S.optional(S.Number),
-          defaultSchedule: S.optional(S.String),
           supportsCustomSchedule: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
-          supportsMultipleTransfers: S.optional(S.Boolean),
-          scopes: S.optional(__S(800, __c50, 0)),
-          dataSourceId: S.optional(S.String),
-          helpUrl: S.optional(S.String),
-          minimumScheduleInterval: S.optional(S.String),
-          clientId: S.optional(S.String),
-          parameters: S.optional(__S(97, __c6, 1)),
           dataRefreshType: S.optional(S.String),
+          name: S.optional(S.String),
           transferType: S.optional(S.String),
-          defaultDataRefreshWindowDays: S.optional(S.Number),
-          authorizationType: S.optional(S.String),
+          minimumScheduleInterval: S.optional(S.String),
           description: S.optional(S.String),
+          defaultDataRefreshWindowDays: S.optional(S.Number),
+          helpUrl: S.optional(S.String),
+          authorizationType: S.optional(S.String),
+          dataSourceId: S.optional(S.String),
+          defaultSchedule: S.optional(S.String),
+          updateDeadlineSeconds: S.optional(S.Number),
+          parameters: S.optional(__S(97, __c6, 1)),
+          displayName: S.optional(S.String),
+          manualRunsDisabled: S.optional(S.Boolean),
+          clientId: S.optional(S.String),
+          supportsMultipleTransfers: S.optional(S.Boolean),
+          scopes: S.optional(__S(816, __c51, 0)),
         }),
       ).annotate({ identifier: "DataSource" });
   }
@@ -1964,11 +1964,11 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(816, __c51, 0)),
-          locationId: S.optional(S.String),
           name: S.optional(S.String),
-          labels: S.optional(__S(128, __c8, 0)),
+          locationId: S.optional(S.String),
+          metadata: S.optional(__S(832, __c52, 0)),
           displayName: S.optional(S.String),
+          labels: S.optional(__S(128, __c8, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -2029,22 +2029,22 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          scheduleTime: S.optional(S.String),
-          emailPreferences: S.optional(__S(848, __c53, 0)),
-          state: S.optional(S.String),
-          endTime: S.optional(S.String),
-          params: S.optional(__S(816, __c51, 0)),
-          runTime: S.optional(S.String),
           startTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          runTime: S.optional(S.String),
+          endTime: S.optional(S.String),
+          emailPreferences: S.optional(__S(865, __c54, 1)),
           notificationPubsubTopic: S.optional(S.String),
-          parameterConfig: S.optional(__S(849, __c53, 1)),
-          errorStatus: S.optional(__S(833, __c52, 1)),
+          scheduleTime: S.optional(S.String),
           destinationDatasetId: S.optional(S.String),
-          schedule: S.optional(S.String),
+          updateTime: S.optional(S.String),
           userId: S.optional(S.String),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
           dataSourceId: S.optional(S.String),
+          parameterConfig: S.optional(__S(864, __c54, 0)),
+          schedule: S.optional(S.String),
+          params: S.optional(__S(832, __c52, 0)),
+          errorStatus: S.optional(__S(849, __c53, 1)),
         }),
       ).annotate({ identifier: "TransferRun" });
   }
@@ -2078,30 +2078,30 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          partitionCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TableDetail" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           table: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartitionDetail" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          partitionCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TableDetail" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tableDetail: S.optional(__S(225, __c14, 1)),
-          partitionDetail: S.optional(__S(226, __c14, 2)),
+          partitionDetail: S.optional(__S(225, __c14, 1)),
+          tableDetail: S.optional(__S(226, __c14, 2)),
         }),
       ).annotate({ identifier: "HierarchyDetail" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.String),
           failed: S.optional(S.String),
-          pending: S.optional(S.String),
-          completed: S.optional(S.String),
           unit: S.optional(S.String),
+          pending: S.optional(S.String),
+          total: S.optional(S.String),
+          completed: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransferStatusMetric" });
     case 5:
@@ -2116,23 +2116,23 @@ function __c14(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           completedPercentage: S.optional(S.Number),
+          error: S.optional(__S(849, __c53, 1)),
+          state: S.optional(S.String),
           summary: S.optional(__S(230, __c14, 6)),
-          error: S.optional(__S(833, __c52, 1)),
         }),
       ).annotate({ identifier: "TransferResourceStatusDetail" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          lastSuccessfulRun: S.optional(__S(224, __c14, 0)),
-          updateTime: S.optional(S.String),
-          type: S.optional(S.String),
-          hierarchyDetail: S.optional(__S(227, __c14, 3)),
-          latestStatusDetail: S.optional(__S(231, __c14, 7)),
-          destination: S.optional(S.String),
-          name: S.optional(S.String),
           latestRun: S.optional(__S(224, __c14, 0)),
+          hierarchyDetail: S.optional(__S(227, __c14, 3)),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          latestStatusDetail: S.optional(__S(231, __c14, 7)),
+          type: S.optional(S.String),
+          lastSuccessfulRun: S.optional(__S(224, __c14, 0)),
+          destination: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransferResource" });
   }
@@ -2195,8 +2195,8 @@ function __c18(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2226,11 +2226,11 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          extraLocationTypes: S.optional(__S(800, __c50, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(816, __c51, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2256,9 +2256,9 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2276,9 +2276,9 @@ function __c22(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          dataSourceIds: S.optional(__S(800, __c50, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          dataSourceIds: S.optional(__S(816, __c51, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2292,7 +2292,7 @@ function __c22(j: number): any {
 function __c23(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(872, __c54, 8));
+      return S.Array(__S(888, __c55, 8));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2308,9 +2308,9 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           runAttempt: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           states: S.optional(__S(400, __c25, 0).pipe(T.Query())),
         }).pipe(
@@ -2352,10 +2352,10 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          messageTypes: S.optional(__S(400, __c25, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          messageTypes: S.optional(__S(400, __c25, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2371,9 +2371,9 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          messageText: S.optional(S.String),
           severity: S.optional(S.String),
           messageTime: S.optional(S.String),
+          messageText: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransferMessage" });
     case 1:
@@ -2381,8 +2381,8 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          transferMessages: S.optional(__S(465, __c29, 1)),
           nextPageToken: S.optional(S.String),
+          transferMessages: S.optional(__S(465, __c29, 1)),
         }),
       ).annotate({ identifier: "ListTransferLogsResponse" });
   }
@@ -2393,10 +2393,10 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2414,8 +2414,8 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           transferResources: S.optional(__S(496, __c31, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTransferResourcesResponse" });
   }
@@ -2426,10 +2426,10 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          dataSourceIds: S.optional(__S(800, __c50, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          dataSourceIds: S.optional(__S(816, __c51, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2447,10 +2447,10 @@ function __c33(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           runAttempt: S.optional(S.String.pipe(T.Query())),
-          states: S.optional(__S(400, __c25, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          states: S.optional(__S(400, __c25, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2467,9 +2467,9 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           messageTypes: S.optional(__S(400, __c25, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2487,9 +2487,9 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2506,14 +2506,14 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(872, __c54, 8),
+          __S(888, __c55, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            serviceAccountName: S.optional(S.String.pipe(T.Query())),
             authorizationCode: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             versionInfo: S.optional(S.String.pipe(T.Query())),
+            serviceAccountName: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2530,13 +2530,13 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(872, __c54, 8),
+          __S(888, __c55, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            authorizationCode: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            serviceAccountName: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            authorizationCode: S.optional(S.String.pipe(T.Query())),
+            serviceAccountName: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             versionInfo: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -2574,11 +2574,15 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
           startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScheduleTransferRunsRequest" });
-    case 1:
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           runs: S.optional(__S(432, __c27, 0)),
@@ -2586,7 +2590,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "ScheduleTransferRunsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2606,12 +2610,12 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ScheduleRunsProjectsTransferConfigsRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(672, __c42, 0),
+          __S(689, __c43, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2626,23 +2630,30 @@ function __c41(j: number): any {
       ).annotate({ identifier: "StartManualRunsProjectsLocationsTransferConfigsRequest" });
   }
 }
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          requestedTimeRange: S.optional(__S(624, __c39, 0)),
-          requestedRunTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StartManualTransferRunsRequest" });
-  }
-}
 function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TimeRange" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          requestedRunTime: S.optional(S.String),
+          requestedTimeRange: S.optional(__S(688, __c43, 0)),
+        }),
+      ).annotate({ identifier: "StartManualTransferRunsRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(672, __c42, 0),
+          __S(689, __c43, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2657,14 +2668,14 @@ function __c43(j: number): any {
       ).annotate({ identifier: "StartManualRunsProjectsTransferConfigsRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(736, __c46, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(752, __c47, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2675,7 +2686,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "CheckValidCredsProjectsDataSourcesRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2685,13 +2696,13 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CheckValidCredsResponse" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CheckValidCredsRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2711,14 +2722,14 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UnenrollDataSourcesProjectsLocationsRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(736, __c46, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(752, __c47, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2729,18 +2740,18 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CheckValidCredsProjectsLocationsDataSourcesRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(872, __c54, 8),
+          __S(888, __c55, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            authorizationCode: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             serviceAccountName: S.optional(S.String.pipe(T.Query())),
             versionInfo: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
+            authorizationCode: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2752,49 +2763,49 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsTransferConfigsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(816, __c51, 0));
+      return S.Array(__S(832, __c52, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
           message: S.optional(S.String),
-          details: S.optional(__S(832, __c52, 0)),
+          details: S.optional(__S(848, __c53, 0)),
         }),
       ).annotate({ identifier: "Status" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          secretManagerManagedParams: S.optional(__S(816, __c51, 0)),
+        }),
+      ).annotate({ identifier: "ParameterConfig" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           enableFailureEmail: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EmailPreferences" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          secretManagerManagedParams: S.optional(__S(800, __c50, 0)),
-        }),
-      ).annotate({ identifier: "ParameterConfig" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2805,7 +2816,7 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dataplexConfiguration: S.optional(__S(864, __c54, 0)),
+          dataplexConfiguration: S.optional(__S(880, __c55, 0)),
         }),
       ).annotate({ identifier: "MetadataDestination" });
     case 2:
@@ -2817,8 +2828,8 @@ function __c54(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          schedule: S.optional(S.String),
           endTime: S.optional(S.String),
+          schedule: S.optional(S.String),
           startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimeBasedSchedule" });
@@ -2831,16 +2842,16 @@ function __c54(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          timeBasedSchedule: S.optional(__S(867, __c54, 3)),
-          manualSchedule: S.optional(__S(736, __c46, 0)),
-          eventDrivenSchedule: S.optional(__S(868, __c54, 4)),
+          timeBasedSchedule: S.optional(__S(883, __c55, 3)),
+          eventDrivenSchedule: S.optional(__S(884, __c55, 4)),
+          manualSchedule: S.optional(__S(752, __c47, 0)),
         }),
       ).annotate({ identifier: "ScheduleOptionsV2" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
           disableAutoScheduling: S.optional(S.Boolean),
+          startTime: S.optional(S.String),
           endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScheduleOptions" });
@@ -2853,45 +2864,45 @@ function __c54(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          schedule: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          metadataDestination: S.optional(__S(865, __c54, 1)),
-          params: S.optional(__S(816, __c51, 0)),
-          ownerInfo: S.optional(__S(866, __c54, 2)),
-          emailPreferences: S.optional(__S(848, __c53, 0)),
-          state: S.optional(S.String),
-          error: S.optional(__S(833, __c52, 1)),
-          userId: S.optional(S.String),
-          datasetRegion: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
-          notificationPubsubTopic: S.optional(S.String),
-          scheduleOptionsV2: S.optional(__S(869, __c54, 5)),
-          nextRunTime: S.optional(S.String),
-          scheduleOptions: S.optional(__S(870, __c54, 6)),
-          dataSourceId: S.optional(S.String),
-          name: S.optional(S.String),
-          encryptionConfiguration: S.optional(__S(871, __c54, 7)),
-          dataRefreshWindowDays: S.optional(S.Number),
-          paramConfig: S.optional(__S(849, __c53, 1)),
-          managedTableType: S.optional(S.String),
-          displayName: S.optional(S.String),
+          metadataDestination: S.optional(__S(881, __c55, 1)),
+          ownerInfo: S.optional(__S(882, __c55, 2)),
           destinationDatasetId: S.optional(S.String),
+          params: S.optional(__S(832, __c52, 0)),
+          datasetRegion: S.optional(S.String),
+          error: S.optional(__S(849, __c53, 1)),
+          nextRunTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          userId: S.optional(S.String),
+          dataSourceId: S.optional(S.String),
+          managedTableType: S.optional(S.String),
+          paramConfig: S.optional(__S(864, __c54, 0)),
+          scheduleOptionsV2: S.optional(__S(885, __c55, 5)),
+          schedule: S.optional(S.String),
+          dataRefreshWindowDays: S.optional(S.Number),
+          notificationPubsubTopic: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          scheduleOptions: S.optional(__S(886, __c55, 6)),
+          emailPreferences: S.optional(__S(865, __c54, 1)),
+          encryptionConfiguration: S.optional(__S(887, __c55, 7)),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransferConfig" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(872, __c54, 8),
+          __S(888, __c55, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            versionInfo: S.optional(S.String.pipe(T.Query())),
-            serviceAccountName: S.optional(S.String.pipe(T.Query())),
-            authorizationCode: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            serviceAccountName: S.optional(S.String.pipe(T.Query())),
+            versionInfo: S.optional(S.String.pipe(T.Query())),
+            authorizationCode: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2903,7 +2914,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "CreateProjectsTransferConfigsRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2920,7 +2931,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsTransferConfigsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
