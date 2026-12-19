@@ -10,6 +10,7 @@
     "noEmit": true,
     "paths": {
       "@distilled.cloud/core/*": ["../core/src/*"],
+      "@distilled.cloud/oauth": ["../oauth/src/index.ts"],
       "@distilled.cloud/upload": ["../upload/src/index.ts"]
     }
   }
