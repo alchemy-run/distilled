@@ -3252,7 +3252,7 @@ export const updateOpenAPISpecification: API.OperationMethod<
   span: "UpdateOpenAPISpecification",
 }));
 
-export type UpdateRateLimitError = RateLimitNotFound | BunnyOpError;
+export type UpdateRateLimitError = RateLimitNotFound | RateLimitPlanRestriction | BunnyOpError;
 /** Update a Rate Limit configuration on your Shield Zone */
 export const updateRateLimit: API.OperationMethod<
   UpdateRateLimitRequest,
@@ -3262,7 +3262,7 @@ export const updateRateLimit: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1456, __c91, 0) as any as S.Schema<UpdateRateLimitRequest>,
   output: __S(113, __c7, 1) as any as S.Schema<RateLimitRule>,
-  errors: [RateLimitNotFound],
+  errors: [RateLimitNotFound, RateLimitPlanRestriction],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
   retry: Retry.Retry,
