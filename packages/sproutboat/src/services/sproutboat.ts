@@ -546,7 +546,7 @@ export interface DeleteR2ObjectRequest {
   project: string;
   /** The R2 binding name from the app's config, for example `FILES`. */
   bucket: string;
-  /** The object key, the rest of the path after `/objects/`. It spans path segments: each `/` in the key is a literal `/` in the URL (`assets/logo.png` is `/objects/assets/logo.png`), and every segment is percent-encoded on its own. A key is 1 to 1024 bytes of UTF-8 with no control character, backslash, empty segment or `.` or `..` segment; a percent-encoded dot, slash or backslash in the path is refused (400 `invalid`, `path: key`). OpenAPI has no way to mark a path parameter as spanning segments (`allowReserved` is formally for query parameters); a generator that does not read it as such needs a rest-of-path label (`{key+}`) for this one parameter. */
+  /** The object key, URL-encoded as one query value (standard form encoding: for example `assets/logo.png` is `assets%2Flogo.png`, a space is `%20` or `+`, and a literal `+` is `%2B`). The key is opaque, not a path: 1 to 1024 bytes of UTF-8 with no control character, backslash, empty segment or `.` or `..` segment. A refused key is 400 `invalid`, `path: key`. */
   key: string;
 }
 export interface DeleteR2ObjectResponse {
@@ -1016,7 +1016,7 @@ export interface GetR2ObjectRequest {
   project: string;
   /** The R2 binding name from the app's config, for example `FILES`. */
   bucket: string;
-  /** The object key, the rest of the path after `/objects/`. It spans path segments: each `/` in the key is a literal `/` in the URL (`assets/logo.png` is `/objects/assets/logo.png`), and every segment is percent-encoded on its own. A key is 1 to 1024 bytes of UTF-8 with no control character, backslash, empty segment or `.` or `..` segment; a percent-encoded dot, slash or backslash in the path is refused (400 `invalid`, `path: key`). OpenAPI has no way to mark a path parameter as spanning segments (`allowReserved` is formally for query parameters); a generator that does not read it as such needs a rest-of-path label (`{key+}`) for this one parameter. */
+  /** The object key, URL-encoded as one query value (standard form encoding: for example `assets/logo.png` is `assets%2Flogo.png`, a space is `%20` or `+`, and a literal `+` is `%2B`). The key is opaque, not a path: 1 to 1024 bytes of UTF-8 with no control character, backslash, empty segment or `.` or `..` segment. A refused key is 400 `invalid`, `path: key`. */
   key: string;
 }
 export interface GetR2ObjectResponse {
@@ -1385,7 +1385,7 @@ export interface PutR2ObjectRequest {
   project: string;
   /** The R2 binding name from the app's config, for example `FILES`. */
   bucket: string;
-  /** The object key, the rest of the path after `/objects/`. It spans path segments: each `/` in the key is a literal `/` in the URL (`assets/logo.png` is `/objects/assets/logo.png`), and every segment is percent-encoded on its own. A key is 1 to 1024 bytes of UTF-8 with no control character, backslash, empty segment or `.` or `..` segment; a percent-encoded dot, slash or backslash in the path is refused (400 `invalid`, `path: key`). OpenAPI has no way to mark a path parameter as spanning segments (`allowReserved` is formally for query parameters); a generator that does not read it as such needs a rest-of-path label (`{key+}`) for this one parameter. */
+  /** The object key, URL-encoded as one query value (standard form encoding: for example `assets/logo.png` is `assets%2Flogo.png`, a space is `%20` or `+`, and a literal `+` is `%2B`). The key is opaque, not a path: 1 to 1024 bytes of UTF-8 with no control character, backslash, empty segment or `.` or `..` segment. A refused key is 400 `invalid`, `path: key`. */
   key: string;
   /** The whole request body is the object's bytes: at most 64 MiB. Send it with `Content-Type: application/octet-stream` and declare the length (`Content-Length`, or `X-Declared-Length` for a chunked body). */
   body: RawBody;
@@ -3056,13 +3056,9 @@ function __c12(j: number): any {
         S.Struct({
           project: S.String.pipe(T.Label()),
           bucket: S.String.pipe(T.Label()),
-          key: S.String.pipe(T.Label()),
+          key: S.String.pipe(T.Query()),
         }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1/apps/{project}/r2/{bucket}/objects/{key+}",
-            code: 200,
-          }),
+          T.Http({ method: "DELETE", uri: "/v1/apps/{project}/r2/{bucket}/objects", code: 200 }),
         ),
       ).annotate({ identifier: "DeleteR2ObjectRequest" });
     case 1:
@@ -3613,13 +3609,9 @@ function __c34(j: number): any {
         S.Struct({
           project: S.String.pipe(T.Label()),
           bucket: S.String.pipe(T.Label()),
-          key: S.String.pipe(T.Label()),
+          key: S.String.pipe(T.Query()),
         }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/apps/{project}/r2/{bucket}/objects/{key+}",
-            code: 200,
-          }),
+          T.Http({ method: "GET", uri: "/v1/apps/{project}/r2/{bucket}/objects", code: 200 }),
         ),
       ).annotate({ identifier: "GetR2ObjectRequest" });
     case 1:
@@ -4037,12 +4029,12 @@ function __c50(j: number): any {
         S.Struct({
           project: S.String.pipe(T.Label()),
           bucket: S.String.pipe(T.Label()),
-          key: S.String.pipe(T.Label()),
+          key: S.String.pipe(T.Query()),
           body: RawBody.pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PUT",
-            uri: "/v1/apps/{project}/r2/{bucket}/objects/{key+}",
+            uri: "/v1/apps/{project}/r2/{bucket}/objects",
             code: 200,
             bodyMediaType: "application/octet-stream",
           }),
