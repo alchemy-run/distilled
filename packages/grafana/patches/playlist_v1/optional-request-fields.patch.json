@@ -1,0 +1,29 @@
+{
+  "description": "The spec requires `apiVersion` and `kind` in a playlist body, but the route already names both. `POST …/playlists` with `{ metadata, spec }` answers 201, and that body with `metadata.resourceVersion` on `PUT …/playlists/{name}` and `…/status` answers 200 (Grafana 13.4.0, 2026-12-16).",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#CreatePlaylistRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#CreatePlaylistRequest/members/kind/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#ReplacePlaylistRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#ReplacePlaylistRequest/members/kind/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#ReplacePlaylistStatusRequest/members/apiVersion/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#ReplacePlaylistStatusRequest/members/kind/traits/smithy.api#required"
+    }
+  ]
+}
