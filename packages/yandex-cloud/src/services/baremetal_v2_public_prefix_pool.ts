@@ -6,6 +6,7 @@ import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -76,17 +77,17 @@ export interface ListPublicPrefixPoolsRequest {
 }
 export interface PublicPrefixPool {
   /** ID of the public prefix pool. */
-  publicPrefixPoolId: string;
+  publicPrefixPoolId?: string | undefined;
   /** ID of the cloud that the public prefix pool belongs to. */
-  cloudId: string;
+  cloudId?: string | undefined;
   /** ID of the folder that the public prefix pool belongs to. */
-  folderId: string;
+  folderId?: string | undefined;
   /** Name of the public prefix pool. */
-  name: string;
+  name?: string | undefined;
   /** Description of the public prefix pool. */
-  description: string;
+  description?: string | undefined;
   /** CIDR block of the public prefix pool. */
-  cidr: string;
+  cidr?: string | undefined;
   /** Minimal prefix that could be used for subnet creation */
   minAvailablePrefix?: string | undefined;
   /** Creation timestamp. */
@@ -94,7 +95,7 @@ export interface PublicPrefixPool {
   /** Update timestamp. */
   updateTime?: string | undefined;
   /** Resource annotations as `key:value` pairs. */
-  annotations: StringMap;
+  annotations?: StringMap | undefined;
 }
 export type PublicPrefixPoolList = Array<PublicPrefixPool>;
 export interface ListPublicPrefixPoolsResponse {
@@ -102,6 +103,42 @@ export interface ListPublicPrefixPoolsResponse {
   publicPrefixPools: PublicPrefixPoolList;
   /** Token for getting the next page of the list. If the number of results is greater than [ListPublicPrefixPoolsRequest.page_size], use `next_page_token` as the value for the [ListPublicPrefixPoolsRequest.page_token] parameter in the next list request. Each subsequent page will have its own `next_page_token` to continue paging through the results. */
   nextPageToken: string;
+}
+export interface UpdatePublicPrefixPoolRequest {
+  /** The PublicPrefixPool object to be updated. */
+  publicPrefixPool?: PublicPrefixPool | undefined;
+  /** Field mask that specifies which fields of the PublicPrefixPool resource are going to be updated. */
+  updateMask?: string | undefined;
+}
+export type DocumentList = Array<unknown>;
+/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
+export interface Status {
+  /** The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code]. */
+  code: number;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client. */
+  message: string;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details: DocumentList;
+}
+export interface UpdatePublicPrefixPoolResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
 }
 export type GetPublicPrefixPoolError = YandexCloudOpError;
 /** Returns the specified public prefix pool. (-- api-linter: yc::1702::method-no-resource=disabled --) */
@@ -112,7 +149,7 @@ export const getPublicPrefixPool: API.OperationMethod<
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetPublicPrefixPoolRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<GetPublicPrefixPoolResponse>,
+  output: __S(1, __c0, 1) as any as S.Schema<GetPublicPrefixPoolResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -149,6 +186,24 @@ export const listPublicPrefixPools: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type UpdatePublicPrefixPoolError = YandexCloudOpError;
+/** Updates the specified public prefix pool. (-- api-linter: yc::1702::method-no-resource=disabled --) */
+export const updatePublicPrefixPool: API.OperationMethod<
+  UpdatePublicPrefixPoolRequest,
+  UpdatePublicPrefixPoolResponse,
+  UpdatePublicPrefixPoolError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<UpdatePublicPrefixPoolRequest>,
+  output: __S(19, __c4, 3) as any as S.Schema<UpdatePublicPrefixPoolResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdatePublicPrefixPool",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
@@ -167,12 +222,6 @@ function __c0(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetPublicPrefixPoolRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -188,6 +237,12 @@ function __c1(j: number): any {
           annotations: __S(4, __c1, 0),
         }),
       ).annotate({ identifier: "GetPublicPrefixPoolResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
   }
 }
 function __c2(j: number): any {
@@ -211,7 +266,7 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "ListPublicPrefixPoolsRequest" });
     case 1:
-      return S.Array(__S(5, __c1, 1));
+      return S.Array(__S(12, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -219,6 +274,67 @@ function __c2(j: number): any {
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListPublicPrefixPoolsResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          publicPrefixPoolId: S.optional(S.String),
+          cloudId: S.optional(S.String),
+          folderId: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          cidr: S.optional(S.String),
+          minAvailablePrefix: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          annotations: S.optional(__S(4, __c1, 0)),
+        }),
+      ).annotate({ identifier: "PublicPrefixPool" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          publicPrefixPool: S.optional(__S(12, __c3, 0)),
+          updateMask: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.baremetal.v2.PublicPrefixPoolService/UpdatePublicPrefixPool",
+            code: 200,
+            server: "baremetal.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdatePublicPrefixPoolRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          message: S.String,
+          details: __S(17, __c4, 1),
+        }),
+      ).annotate({ identifier: "Status" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          description: S.String,
+          createdAt: S.optional(S.String),
+          createdBy: S.String,
+          modifiedAt: S.optional(S.String),
+          done: S.Boolean,
+          metadata: S.optional(S.Unknown),
+          error: S.optional(__S(18, __c4, 2)),
+          response: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "UpdatePublicPrefixPoolResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -6,8 +6,12 @@
  * Every RPC is routed by its `google.api.http` rule: the REST route
  * (gRPC-JSON transcoding) the service's host serves, such as
  * `GET /compute/v1/instances/{instanceId}` on compute.api.cloud.yandex.net.
- * RPCs without a rule (gRPC only), streaming RPCs and rules Smithy can't bind
- * (a nested path variable) are skipped.
+ * An RPC without a rule (gRPC only, such as YDB's access bindings), or with
+ * one Smithy can't bind (a nested path variable), gets a `POST` rule at its
+ * gRPC method path (`/yandex.cloud.ydb.v1.DatabaseService/ListAccessBindings`)
+ * instead, and `src/descriptors.ts` gets its messages so the gRPC protocol
+ * (src/protocol.ts) can send it as protobuf on the same host. Streaming RPCs
+ * are skipped.
  *
  * The host comes from the mirror's `endpoints.json`: the official Go SDK's
  * proto-prefix → endpoint-ID table, and the public endpoint list's
@@ -25,7 +29,10 @@ import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
 import {
   convertProtoToSmithy,
   parseProto,
+  protoDescriptors,
+  type ProtoDescriptorTable,
   type ProtoFile,
+  type ProtoHttpRule,
   type ProtoRpc,
   type ProtoService,
 } from "@distilled.cloud/dev/codegen/proto";
@@ -99,6 +106,65 @@ const endpointIdFor = (endpoints: Endpoints, fullName: string): string | undefin
   return undefined;
 };
 
+const PATH_VARIABLE = /\{([^}]*)\}/g;
+const FIELD = /^[A-Za-z_][A-Za-z0-9_]*$/;
+
+/** A rule Smithy can bind: top-level path variables, and a `*` or top-level body. */
+const isBindable = (rule: ProtoHttpRule): boolean =>
+  [...rule.path.matchAll(PATH_VARIABLE)].every((m) => FIELD.test(m[1]!)) &&
+  (rule.body === undefined || rule.body === "*" || FIELD.test(rule.body));
+
+/**
+ * `file` with a `POST <gRPC method path>` rule, whole request as the body, on
+ * every unary RPC that has no rule Smithy can bind. Adds those paths to
+ * `grpcPaths`.
+ */
+const routeAtGrpcPath = (file: ProtoFile, grpcPaths: Set<string>): ProtoFile => ({
+  ...file,
+  services: file.services.map((service) => ({
+    ...service,
+    rpcs: service.rpcs.map((rpc): ProtoRpc => {
+      if (rpc.requestStream || rpc.responseStream) return rpc;
+      if (rpc.http !== undefined && isBindable(rpc.http)) return rpc;
+      const grpcPath = `/${service.fullName}/${rpc.name}`;
+      grpcPaths.add(grpcPath);
+      return { ...rpc, http: { method: "POST", path: grpcPath, body: "*" } };
+    }),
+  })),
+});
+
+/** `table` with only the `methods` given, and the messages and enums they reach. */
+const reachable = (
+  table: ProtoDescriptorTable,
+  methods: ReadonlySet<string>,
+): ProtoDescriptorTable => {
+  const kept: ProtoDescriptorTable = { messages: {}, enums: {}, methods: {} };
+  const visit = (name: string) => {
+    if (name in kept.messages || name in kept.enums) return;
+    const values = table.enums[name];
+    if (values !== undefined) {
+      kept.enums[name] = values;
+      return;
+    }
+    const fields = table.messages[name];
+    if (fields === undefined) return;
+    kept.messages[name] = fields;
+    for (const field of fields) {
+      const ref = field[3];
+      if (typeof ref === "string") visit(ref);
+      else if (Array.isArray(ref) && ref[2] !== undefined) visit(ref[2]);
+    }
+  };
+  for (const method of methods) {
+    const entry = table.methods[method];
+    if (entry === undefined) continue;
+    kept.methods[method] = entry;
+    visit(entry[0]);
+    visit(entry[1]);
+  }
+  return kept;
+};
+
 /**
  * A list RPC pages when its request has `pageToken` and its response has
  * `nextPageToken` and exactly one list member. `pageSize` is an int64, a
@@ -146,10 +212,16 @@ const endpoints = JSON.parse(
   fs.readFileSync(path.join(specDir, "endpoints.json"), "utf-8"),
 ) as Endpoints;
 
+const grpcPaths = new Set<string>();
 const files: ProtoFile[] = [
   ...walk(path.join(specDir, "yandex")),
   ...walk(path.join(specDir, "third_party")),
-].map((file) => parseProto(fs.readFileSync(file, "utf-8"), path.relative(specDir, file)));
+].map((file) =>
+  routeAtGrpcPath(
+    parseProto(fs.readFileSync(file, "utf-8"), path.relative(specDir, file)),
+    grpcPaths,
+  ),
+);
 
 clearModels(OUT_DIR);
 
@@ -157,6 +229,7 @@ let written = 0;
 let totalOps = 0;
 let totalSkipped = 0;
 let totalPaginated = 0;
+const grpcMethods = new Set<string>();
 const unserved: string[] = [];
 const slugs = new Map<string, string>();
 
@@ -199,10 +272,13 @@ for (const file of files) {
       skipStreaming: true,
       skipDeprecated: true,
     });
-    totalSkipped += result.skippedStreaming + result.skippedNoHttpRule;
+    totalSkipped += result.skippedStreaming;
     if (result.converted === 0) continue;
     for (const shape of Object.values(result.model.shapes)) {
-      if (shape.type === "operation") shape.traits["smithy.api#http"].server = host;
+      if (shape.type !== "operation") continue;
+      const http = shape.traits["smithy.api#http"];
+      http.server = host;
+      if (grpcPaths.has(http.uri)) grpcMethods.add(http.uri);
     }
     const paginated = stampPagination(result.model.shapes);
     totalPaginated += paginated;
@@ -220,7 +296,36 @@ if (unserved.length > 0) {
 }
 console.log(
   `✅ ${written} Smithy models (${totalOps} operations, ${totalPaginated} paginated, ` +
-    `${totalSkipped} RPCs skipped: streaming, gRPC only or unbindable) → ${OUT_DIR}`,
+    `${totalSkipped} streaming RPCs skipped) → ${OUT_DIR}`,
+);
+
+/** A string literal the formatter leaves alone (single quotes unless escaping). */
+const quoteForSource = (text: string): string =>
+  /['\\\n]/.test(text) ? JSON.stringify(text) : `'${text}'`;
+
+// Binary wire descriptors for the gRPC-routed operations only: the REST ones
+// never need them. YandexCloudGrpcProtocol (src/protocol.ts) holds the table.
+const descriptors = reachable(protoDescriptors(files, { skipDeprecated: true }), grpcMethods);
+const undescribed = [...grpcMethods].filter((method) => !(method in descriptors.methods));
+if (undescribed.length > 0) {
+  throw new Error(`no gRPC descriptor method for: ${undescribed.join(", ")}`);
+}
+fs.writeFileSync(
+  path.join(ROOT, "src", "descriptors.ts"),
+  [
+    "// AUTO-GENERATED by scripts/convert.ts from yandex-cloud/cloudapi. Do not edit.",
+    'import type { ProtoDescriptors } from "@distilled.cloud/core/protobuf";',
+    "",
+    "/** Field numbers, kinds, enums and gRPC methods of the gRPC-routed operations. */",
+    "export const descriptors: ProtoDescriptors = /*@__PURE__*/ JSON.parse(",
+    `  ${quoteForSource(JSON.stringify(descriptors))},`,
+    ");",
+    "",
+  ].join("\n"),
+);
+console.log(
+  `   gRPC-routed: ${grpcMethods.size} operations; descriptors: ` +
+    `${Object.keys(descriptors.messages).length} messages, ${Object.keys(descriptors.enums).length} enums`,
 );
 
 await finalizeConvert({ root: ROOT });
