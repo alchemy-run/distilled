@@ -37,6 +37,7 @@ import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { checkLabel } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -326,13 +327,7 @@ export const makeJwtCredentials = (
     }
     const url = `${base.apiBaseUrl}/auth/token`;
     const mint = Effect.suspend(() => {
-      let status: number | undefined;
-      const tapped = HttpClient.tap(client, (response) =>
-        Effect.sync(() => {
-          status = response.status;
-        }),
-      );
-      const failed = (reason: string) =>
+      const failed = (reason: string, status?: number) =>
         new TokenRequestFailed({
           message: `Daytona token exchange at ${url} failed: ${reason}`,
           ...(status !== undefined ? { status } : {}),
@@ -349,14 +344,14 @@ export const makeJwtCredentials = (
           }).pipe(
             Effect.provide(lenient),
             Effect.provideService(Credentials, Effect.succeed(base)),
-            Effect.provideService(HttpClient.HttpClient, tapped),
+            Effect.provideService(HttpClient.HttpClient, client),
           ),
         ),
-        Effect.mapError((cause) => failed(cause.message || cause._tag)),
+        Effect.mapError((cause) => failed(cause.message || cause._tag, responseStatusOf(cause))),
         Effect.flatMap((issued) => {
           const token = reveal(issued?.access_token);
           if (typeof token !== "string" || typeof issued.expires_in !== "number") {
-            return Effect.fail(failed(`HTTP ${status}, no access_token and expires_in`));
+            return Effect.fail(failed("the response has no access_token and expires_in"));
           }
           return Effect.succeed({
             // The exchanged token replaces the sign-in token; the rest was checked.

@@ -5,6 +5,7 @@
  */
 
 import { checkLabel } from "@distilled.cloud/core/protocol-http";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
@@ -154,12 +155,7 @@ export const iamCredentials = <A>(
     yield* checkLabel("serviceAccountEmail", serviceAccountEmail).pipe(
       Effect.mapError(() => notASegment),
     );
-    let status: number | undefined;
-    const client = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
-      Effect.sync(() => {
-        status = response.status;
-      }),
-    );
+    const client = yield* HttpClient.HttpClient;
     const body = yield* loadModule(() => import("./iam-credentials-operations.ts")).pipe(
       Effect.flatMap((operations) =>
         call(operations, `projects/-/serviceAccounts/${serviceAccountEmail}`),
@@ -168,16 +164,17 @@ export const iamCredentials = <A>(
       Effect.provideService(Endpoint, Option.none()),
       Effect.provideService(Credentials, Effect.succeed({ accessToken: source.accessToken })),
       Effect.provideService(HttpClient.HttpClient, client),
-      Effect.mapError((cause) =>
-        cause._tag === "GCPParseError"
+      Effect.mapError((cause) => {
+        const status = responseStatusOf(cause);
+        return cause._tag === "GCPParseError"
           ? new GCPCredentialsError({ message: `${step} returned a body that is not JSON.` })
           : status === undefined || (status >= 200 && status < 300)
             ? new GCPCredentialsError({ message: `${step} failed: ${cause.message}`, cause })
             : new GCPCredentialsError({
                 message: `${step} failed with status ${status}: ${cause.message}`,
                 status,
-              }),
-      ),
+              });
+      }),
     );
     return typeof body === "object" && body !== null
       ? body
