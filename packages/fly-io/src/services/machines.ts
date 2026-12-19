@@ -106,7 +106,7 @@ export class NetworkNotFound
     /*@__PURE__*/ S.TaggedError<NetworkNotFound>()("NetworkNotFound", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1984, __c62, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2016, __c63, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -141,6 +141,21 @@ export class VolumeAttached
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ message: { includes: "failed_precondition: volume is currently bound to machine:" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class VolumeBeingForked
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<VolumeBeingForked>()("VolumeBeingForked", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 412, message: { includes: "failed_precondition: volume is being used for fork" } }],
   )
 {
   declare readonly message: string;
@@ -3148,8 +3163,8 @@ export const authenticateToken: API.OperationMethod<
   AuthenticateTokenError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<AuthenticateTokenRequest>,
-  output: __S(3170, __c99, 2) as any as S.Schema<AuthenticateTokenResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<AuthenticateTokenRequest>,
+  output: __S(3554, __c111, 2) as any as S.Schema<AuthenticateTokenResponse>,
   errors: [BadRequest],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3166,8 +3181,8 @@ export const authorizeToken: API.OperationMethod<
   AuthorizeTokenError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3617, __c113, 1) as any as S.Schema<AuthorizeTokenRequest>,
-  output: __S(3619, __c113, 3) as any as S.Schema<AuthorizeResponse>,
+  input: __S(4033, __c126, 1) as any as S.Schema<AuthorizeTokenRequest>,
+  output: __S(4035, __c126, 3) as any as S.Schema<AuthorizeResponse>,
   errors: [BadRequest],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3184,8 +3199,8 @@ export const checkAppCertificate: API.OperationMethod<
   CheckAppCertificateError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<CheckAppCertificateRequest>,
-  output: __S(4034, __c126, 2) as any as S.Schema<CertificateCheckResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CheckAppCertificateRequest>,
+  output: __S(2, __c0, 2) as any as S.Schema<CertificateCheckResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3202,8 +3217,8 @@ export const cordonMachine: API.OperationMethod<
   CordonMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CordonMachineRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<OkResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<CordonMachineRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<OkResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3226,8 +3241,8 @@ export const createApp: API.OperationMethod<
   CreateAppError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<CreateAppRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<CreateAppResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<CreateAppRequest>,
+  output: __S(545, __c17, 1) as any as S.Schema<CreateAppResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3250,8 +3265,8 @@ export const createAppAcmeCertificate: API.OperationMethod<
   CreateAppAcmeCertificateError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<CreateAppAcmeCertificateRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<CertificateDetail>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateAppAcmeCertificateRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<CertificateDetail>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3274,8 +3289,8 @@ export const createAppCustomCertificate: API.OperationMethod<
   CreateAppCustomCertificateError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<CreateAppCustomCertificateRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<CertificateDetail>,
+  input: __S(672, __c21, 0) as any as S.Schema<CreateAppCustomCertificateRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<CertificateDetail>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3292,8 +3307,8 @@ export const createAppDeployToken: API.OperationMethod<
   CreateAppDeployTokenError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<CreateAppDeployTokenRequest>,
-  output: __S(609, __c19, 1) as any as S.Schema<CreateAppDeployTokenResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<CreateAppDeployTokenRequest>,
+  output: __S(705, __c22, 1) as any as S.Schema<CreateAppDeployTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3316,8 +3331,8 @@ export const createAppIPAssignment: API.OperationMethod<
   CreateAppIPAssignmentError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<CreateAppIPAssignmentRequest>,
-  output: __S(642, __c20, 2) as any as S.Schema<AssignIPResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<CreateAppIPAssignmentRequest>,
+  output: __S(738, __c23, 2) as any as S.Schema<AssignIPResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, NetworkNotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3341,8 +3356,8 @@ export const createMachine: API.OperationMethod<
   CreateMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<CreateMachineRequest>,
-  output: __S(836, __c26, 4) as any as S.Schema<Machine>,
+  input: __S(800, __c25, 0) as any as S.Schema<CreateMachineRequest>,
+  output: __S(932, __c29, 4) as any as S.Schema<Machine>,
   errors: [
     BadRequest,
     Forbidden,
@@ -3366,8 +3381,8 @@ export const createMachineLease: API.OperationMethod<
   CreateMachineLeaseError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<CreateMachineLeaseRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<MachineLease>,
+  input: __S(1024, __c32, 0) as any as S.Schema<CreateMachineLeaseRequest>,
+  output: __S(1057, __c33, 1) as any as S.Schema<MachineLease>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3384,8 +3399,8 @@ export const createPostgres: API.OperationMethod<
   CreatePostgresError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<CreatePostgresRequest>,
-  output: __S(1093, __c34, 5) as any as S.Schema<ShowPostgresClusterResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<CreatePostgresRequest>,
+  output: __S(1189, __c37, 5) as any as S.Schema<ShowPostgresClusterResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3402,8 +3417,8 @@ export const createPostgresAttachment: API.OperationMethod<
   CreatePostgresAttachmentError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<CreatePostgresAttachmentRequest>,
-  output: __S(1122, __c35, 2) as any as S.Schema<CreatePostgresAttachmentResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<CreatePostgresAttachmentRequest>,
+  output: __S(1218, __c38, 2) as any as S.Schema<CreatePostgresAttachmentResponse>,
   errors: [NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3420,8 +3435,8 @@ export const createPostgresBackup: API.OperationMethod<
   CreatePostgresBackupError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<CreatePostgresBackupRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<CreatePostgresBackupResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<CreatePostgresBackupRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<CreatePostgresBackupResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3442,8 +3457,8 @@ export const createPostgresDatabase: API.OperationMethod<
   CreatePostgresDatabaseError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<CreatePostgresDatabaseRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<PostgresDatabaseResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<CreatePostgresDatabaseRequest>,
+  output: __S(1344, __c42, 0) as any as S.Schema<PostgresDatabaseResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3465,8 +3480,8 @@ export const createPostgresUser: API.OperationMethod<
   CreatePostgresUserError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<CreatePostgresUserRequest>,
-  output: __S(1281, __c40, 1) as any as S.Schema<CreatePostgresUserResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<CreatePostgresUserRequest>,
+  output: __S(1377, __c43, 1) as any as S.Schema<CreatePostgresUserResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3483,8 +3498,8 @@ export const createSecret: API.OperationMethod<
   CreateSecretError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<CreateSecretRequest>,
-  output: __S(1376, __c43, 0) as any as S.Schema<SetAppSecretResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<CreateSecretRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<SetAppSecretResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3501,8 +3516,8 @@ export const createSecretOnly: API.OperationMethod<
   CreateSecretOnlyError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<CreateSecretOnlyRequest>,
-  output: __S(1376, __c43, 0) as any as S.Schema<SetAppSecretResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<CreateSecretOnlyRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<SetAppSecretResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3525,8 +3540,8 @@ export const createVolume: API.OperationMethod<
   CreateVolumeError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<CreateVolumeRequest>,
-  output: __S(1472, __c46, 0) as any as S.Schema<Volume>,
+  input: __S(1536, __c48, 0) as any as S.Schema<CreateVolumeRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<Volume>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, StorageHostCapacity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3543,8 +3558,8 @@ export const createVolumeSnapshot: API.OperationMethod<
   CreateVolumeSnapshotError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<CreateVolumeSnapshotRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<CreateVolumeSnapshotResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<CreateVolumeSnapshotRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<CreateVolumeSnapshotResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3561,8 +3576,8 @@ export const decryptSecretKey: API.OperationMethod<
   DecryptSecretKeyError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<DecryptSecretKeyRequest>,
-  output: __S(1537, __c48, 1) as any as S.Schema<DecryptSecretkeyResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<DecryptSecretKeyRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<DecryptSecretkeyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Forbidden],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3579,8 +3594,8 @@ export const deleteApp: API.OperationMethod<
   DeleteAppError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<DeleteAppRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteAppResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<DeleteAppResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3597,8 +3612,8 @@ export const deleteAppAcmeCertificate: API.OperationMethod<
   DeleteAppAcmeCertificateError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<DeleteAppAcmeCertificateRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<CertificateDetail>,
+  input: __S(1696, __c53, 0) as any as S.Schema<DeleteAppAcmeCertificateRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<CertificateDetail>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3615,8 +3630,8 @@ export const deleteAppCertificate: API.OperationMethod<
   DeleteAppCertificateError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<DeleteAppCertificateRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteAppCertificateResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<DeleteAppCertificateRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<DeleteAppCertificateResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3633,8 +3648,8 @@ export const deleteAppCustomCertificate: API.OperationMethod<
   DeleteAppCustomCertificateError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<DeleteAppCustomCertificateRequest>,
-  output: __S(1665, __c52, 1) as any as S.Schema<DestroyCustomCertificateResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<DeleteAppCustomCertificateRequest>,
+  output: __S(1761, __c55, 1) as any as S.Schema<DestroyCustomCertificateResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3651,8 +3666,8 @@ export const deleteAppIPAssignment: API.OperationMethod<
   DeleteAppIPAssignmentError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<DeleteAppIPAssignmentRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteAppIPAssignmentResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<DeleteAppIPAssignmentRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<DeleteAppIPAssignmentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3669,8 +3684,8 @@ export const deleteMachine: API.OperationMethod<
   DeleteMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<DeleteMachineRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<OkResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<DeleteMachineRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<OkResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3687,8 +3702,8 @@ export const deleteMachineMetadata: API.OperationMethod<
   DeleteMachineMetadataError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<DeleteMachineMetadataRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeleteMachineMetadataResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<DeleteMachineMetadataRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<DeleteMachineMetadataResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3705,8 +3720,8 @@ export const deletePostgres: API.OperationMethod<
   DeletePostgresError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<DeletePostgresRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeletePostgresResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<DeletePostgresRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<DeletePostgresResponse>,
   errors: [NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3723,8 +3738,8 @@ export const deletePostgresAttachment: API.OperationMethod<
   DeletePostgresAttachmentError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<DeletePostgresAttachmentRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeletePostgresAttachmentResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<DeletePostgresAttachmentRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<DeletePostgresAttachmentResponse>,
   errors: [NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3741,8 +3756,8 @@ export const deletePostgresDatabase: API.OperationMethod<
   DeletePostgresDatabaseError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<DeletePostgresDatabaseRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<PostgresDatabaseResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<DeletePostgresDatabaseRequest>,
+  output: __S(1344, __c42, 0) as any as S.Schema<PostgresDatabaseResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3759,8 +3774,8 @@ export const deletePostgresUser: API.OperationMethod<
   DeletePostgresUserError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<DeletePostgresUserRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DeletePostgresUserResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<DeletePostgresUserRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<DeletePostgresUserResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3777,8 +3792,8 @@ export const deleteSecret: API.OperationMethod<
   DeleteSecretError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<DeleteSecretRequest>,
-  output: __S(1952, __c61, 0) as any as S.Schema<DeleteAppSecretResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<DeleteSecretRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<DeleteAppSecretResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3795,8 +3810,8 @@ export const deleteSecretKey: API.OperationMethod<
   DeleteSecretKeyError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<DeleteSecretKeyRequest>,
-  output: __S(1952, __c61, 0) as any as S.Schema<DeleteSecretkeyResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<DeleteSecretKeyRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<DeleteSecretkeyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3805,7 +3820,13 @@ export const deleteSecretKey: API.OperationMethod<
   span: "DeleteSecretKey",
 }));
 
-export type DeleteVolumeError = Forbidden | NotFound | Conflict | VolumeAttached | FlyIoOpError;
+export type DeleteVolumeError =
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VolumeAttached
+  | VolumeBeingForked
+  | FlyIoOpError;
 /** Destroy Volume Delete a specific volume within an app by volume ID. */
 export const deleteVolume: API.OperationMethod<
   DeleteVolumeRequest,
@@ -3813,9 +3834,9 @@ export const deleteVolume: API.OperationMethod<
   DeleteVolumeError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<DeleteVolumeRequest>,
-  output: __S(1472, __c46, 0) as any as S.Schema<Volume>,
-  errors: [Forbidden, NotFound, Conflict, VolumeAttached],
+  input: __S(2144, __c67, 0) as any as S.Schema<DeleteVolumeRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<Volume>,
+  errors: [Forbidden, NotFound, Conflict, VolumeAttached, VolumeBeingForked],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
   retry: Retry.Retry,
@@ -3835,8 +3856,8 @@ export const disablePostgresExtension: API.OperationMethod<
   DisablePostgresExtensionError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<DisablePostgresExtensionRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<DisablePostgresExtensionResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<DisablePostgresExtensionRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<DisablePostgresExtensionResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3858,8 +3879,8 @@ export const enablePostgresExtension: API.OperationMethod<
   EnablePostgresExtensionError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<EnablePostgresExtensionRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<EnablePostgresExtensionResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<EnablePostgresExtensionRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<EnablePostgresExtensionResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3876,8 +3897,8 @@ export const encryptSecretKey: API.OperationMethod<
   EncryptSecretKeyError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<EncryptSecretKeyRequest>,
-  output: __S(2145, __c67, 1) as any as S.Schema<EncryptSecretkeyResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<EncryptSecretKeyRequest>,
+  output: __S(2241, __c70, 1) as any as S.Schema<EncryptSecretkeyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Forbidden],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3894,8 +3915,8 @@ export const execMachine: API.OperationMethod<
   ExecMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<ExecMachineRequest>,
-  output: __S(2177, __c68, 1) as any as S.Schema<ExecResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<ExecMachineRequest>,
+  output: __S(2273, __c71, 1) as any as S.Schema<ExecResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3912,8 +3933,8 @@ export const extendVolume: API.OperationMethod<
   ExtendVolumeError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<ExtendVolumeRequest>,
-  output: __S(2209, __c69, 1) as any as S.Schema<ExtendVolumeResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<ExtendVolumeRequest>,
+  output: __S(2305, __c72, 1) as any as S.Schema<ExtendVolumeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3935,8 +3956,8 @@ export const forkPostgres: API.OperationMethod<
   ForkPostgresError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<ForkPostgresRequest>,
-  output: __S(1093, __c34, 5) as any as S.Schema<ShowPostgresClusterResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<ForkPostgresRequest>,
+  output: __S(1189, __c37, 5) as any as S.Schema<ShowPostgresClusterResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3953,8 +3974,8 @@ export const generateSecretKey: API.OperationMethod<
   GenerateSecretKeyError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<GenerateSecretKeyRequest>,
-  output: __S(2304, __c72, 0) as any as S.Schema<SetSecretkeyResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<GenerateSecretKeyRequest>,
+  output: __S(2400, __c75, 0) as any as S.Schema<SetSecretkeyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -3967,8 +3988,8 @@ export type GetAppError = Forbidden | NotFound | FlyIoOpError;
 /** Get App Retrieve details about a specific app by its name. */
 export const getApp: API.OperationMethod<GetAppRequest, App, GetAppError, FlyIoOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(2336, __c73, 0) as any as S.Schema<GetAppRequest>,
-    output: __S(2369, __c74, 1) as any as S.Schema<App>,
+    input: __S(2432, __c76, 0) as any as S.Schema<GetAppRequest>,
+    output: __S(2465, __c77, 1) as any as S.Schema<App>,
     errors: [Forbidden, NotFound],
     serviceErrors: FlyIoServiceErrors,
     protocol: FlyIoProtocol,
@@ -3985,8 +4006,8 @@ export const getAppCertificate: API.OperationMethod<
   GetAppCertificateError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<GetAppCertificateRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<CertificateDetail>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetAppCertificateRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<CertificateDetail>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4003,8 +4024,8 @@ export const getCurrentToken: API.OperationMethod<
   GetCurrentTokenError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<GetCurrentTokenRequest>,
-  output: __S(2435, __c76, 3) as any as S.Schema<CurrentTokenResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<GetCurrentTokenRequest>,
+  output: __S(2531, __c79, 3) as any as S.Schema<CurrentTokenResponse>,
   errors: [Forbidden],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4021,8 +4042,8 @@ export const getMachine: API.OperationMethod<
   GetMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<GetMachineRequest>,
-  output: __S(836, __c26, 4) as any as S.Schema<Machine>,
+  input: __S(2560, __c80, 0) as any as S.Schema<GetMachineRequest>,
+  output: __S(932, __c29, 4) as any as S.Schema<Machine>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4039,8 +4060,8 @@ export const getMachineLease: API.OperationMethod<
   GetMachineLeaseError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<GetMachineLeaseRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<MachineLease>,
+  input: __S(2592, __c81, 0) as any as S.Schema<GetMachineLeaseRequest>,
+  output: __S(1057, __c33, 1) as any as S.Schema<MachineLease>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4057,8 +4078,8 @@ export const getMachineMemory: API.OperationMethod<
   GetMachineMemoryError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<GetMachineMemoryRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<MainMemoryResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<GetMachineMemoryRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<MainMemoryResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4075,8 +4096,8 @@ export const getMachineMetadata: API.OperationMethod<
   GetMachineMetadataError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<GetMachineMetadataRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<GetMachineMetadataResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<GetMachineMetadataRequest>,
+  output: __S(2689, __c84, 1) as any as S.Schema<GetMachineMetadataResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4093,8 +4114,8 @@ export const getMachineMetadataKey: API.OperationMethod<
   GetMachineMetadataKeyError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<GetMachineMetadataKeyRequest>,
-  output: __S(2625, __c82, 1) as any as S.Schema<MetadataValueResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<GetMachineMetadataKeyRequest>,
+  output: __S(2721, __c85, 1) as any as S.Schema<MetadataValueResponse>,
   errors: [NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4111,8 +4132,8 @@ export const getPlacements: API.OperationMethod<
   GetPlacementsError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2657, __c83, 1) as any as S.Schema<GetPlacementsRequest>,
-  output: __S(2660, __c83, 4) as any as S.Schema<MainGetPlacementsResponse>,
+  input: __S(2753, __c86, 1) as any as S.Schema<GetPlacementsRequest>,
+  output: __S(2756, __c86, 4) as any as S.Schema<MainGetPlacementsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4129,8 +4150,8 @@ export const getPostgres: API.OperationMethod<
   GetPostgresError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<GetPostgresRequest>,
-  output: __S(1093, __c34, 5) as any as S.Schema<ShowPostgresClusterResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<GetPostgresRequest>,
+  output: __S(1189, __c37, 5) as any as S.Schema<ShowPostgresClusterResponse>,
   errors: [NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4147,8 +4168,8 @@ export const getPostgresMaintenanceWindow: API.OperationMethod<
   GetPostgresMaintenanceWindowError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<GetPostgresMaintenanceWindowRequest>,
-  output: __S(2753, __c86, 1) as any as S.Schema<ShowPostgresMaintenanceWindowResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<GetPostgresMaintenanceWindowRequest>,
+  output: __S(2849, __c89, 1) as any as S.Schema<ShowPostgresMaintenanceWindowResponse>,
   errors: [NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4165,8 +4186,8 @@ export const getRegions: API.OperationMethod<
   GetRegionsError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<GetRegionsRequest>,
-  output: __S(2787, __c87, 3) as any as S.Schema<MainRegionResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<GetRegionsRequest>,
+  output: __S(2883, __c90, 3) as any as S.Schema<MainRegionResponse>,
   errors: [Forbidden],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4183,8 +4204,8 @@ export const getSecret: API.OperationMethod<
   GetSecretError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<GetSecretRequest>,
-  output: __S(2848, __c89, 0) as any as S.Schema<AppSecret>,
+  input: __S(2912, __c91, 0) as any as S.Schema<GetSecretRequest>,
+  output: __S(2944, __c92, 0) as any as S.Schema<AppSecret>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4201,8 +4222,8 @@ export const getSecretKey: API.OperationMethod<
   GetSecretKeyError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<GetSecretKeyRequest>,
-  output: __S(2912, __c91, 0) as any as S.Schema<SecretKey>,
+  input: __S(2976, __c93, 0) as any as S.Schema<GetSecretKeyRequest>,
+  output: __S(3008, __c94, 0) as any as S.Schema<SecretKey>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4219,8 +4240,8 @@ export const getVolumeById: API.OperationMethod<
   GetVolumeByIdError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<GetVolumeByIdRequest>,
-  output: __S(1472, __c46, 0) as any as S.Schema<Volume>,
+  input: __S(3040, __c95, 0) as any as S.Schema<GetVolumeByIdRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<Volume>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4237,8 +4258,8 @@ export const listAppCertificates: API.OperationMethod<
   ListAppCertificatesError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<ListAppCertificatesRequest>,
-  output: __S(2979, __c93, 3) as any as S.Schema<ListCertificatesResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<ListAppCertificatesRequest>,
+  output: __S(3075, __c96, 3) as any as S.Schema<ListCertificatesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4255,8 +4276,8 @@ export const listAppIPAssignments: API.OperationMethod<
   ListAppIPAssignmentsError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<ListAppIPAssignmentsRequest>,
-  output: __S(3011, __c94, 3) as any as S.Schema<ListIPAssignmentsResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<ListAppIPAssignmentsRequest>,
+  output: __S(3107, __c97, 3) as any as S.Schema<ListIPAssignmentsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4273,8 +4294,8 @@ export const listApps: API.OperationMethod<
   ListAppsError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<ListAppsRequest>,
-  output: __S(3042, __c95, 2) as any as S.Schema<ListAppsResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<ListAppsRequest>,
+  output: __S(3138, __c98, 2) as any as S.Schema<ListAppsResponse>,
   errors: [Forbidden],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4291,8 +4312,8 @@ export const listMachineEvents: API.OperationMethod<
   ListMachineEventsError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<ListMachineEventsRequest>,
-  output: __S(3073, __c96, 1) as any as S.Schema<ListMachineEventsResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<ListMachineEventsRequest>,
+  output: __S(3169, __c99, 1) as any as S.Schema<ListMachineEventsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4309,8 +4330,8 @@ export const listMachineProcesses: API.OperationMethod<
   ListMachineProcessesError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<ListMachineProcessesRequest>,
-  output: __S(3109, __c97, 5) as any as S.Schema<ListMachineProcessesResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<ListMachineProcessesRequest>,
+  output: __S(3205, __c100, 5) as any as S.Schema<ListMachineProcessesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4327,8 +4348,8 @@ export const listMachines: API.OperationMethod<
   ListMachinesError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<ListMachinesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<ListMachinesResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<ListMachinesRequest>,
+  output: __S(3234, __c101, 2) as any as S.Schema<ListMachinesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4507,8 +4528,8 @@ export const listSecrets: API.OperationMethod<
   ListSecretsError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<ListSecretsRequest>,
-  output: __S(3553, __c111, 1) as any as S.Schema<AppSecrets>,
+  input: __S(3648, __c114, 0) as any as S.Schema<ListSecretsRequest>,
+  output: __S(3649, __c114, 1) as any as S.Schema<AppSecrets>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4525,8 +4546,8 @@ export const listVolumes: API.OperationMethod<
   ListVolumesError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<ListVolumesRequest>,
-  output: __S(3682, __c115, 2) as any as S.Schema<ListVolumesResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<ListVolumesRequest>,
+  output: __S(3714, __c116, 2) as any as S.Schema<ListVolumesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4543,8 +4564,8 @@ export const listVolumeSnapshots: API.OperationMethod<
   ListVolumeSnapshotsError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<ListVolumeSnapshotsRequest>,
-  output: __S(3715, __c116, 3) as any as S.Schema<ListVolumeSnapshotsResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<ListVolumeSnapshotsRequest>,
+  output: __S(3747, __c117, 3) as any as S.Schema<ListVolumeSnapshotsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4561,8 +4582,8 @@ export const listVolumesOrg: API.OperationMethod<
   ListVolumesOrgError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<ListVolumesOrgRequest>,
-  output: __S(3747, __c117, 3) as any as S.Schema<OrgVolumesResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<ListVolumesOrgRequest>,
+  output: __S(3779, __c118, 3) as any as S.Schema<OrgVolumesResponse>,
   errors: [],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4579,8 +4600,8 @@ export const machinesReleaseLease: API.OperationMethod<
   MachinesReleaseLeaseError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<MachinesReleaseLeaseRequest>,
-  output: __S(3777, __c118, 1) as any as S.Schema<LeaseOkResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<MachinesReleaseLeaseRequest>,
+  output: __S(3809, __c119, 1) as any as S.Schema<LeaseOkResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4597,8 +4618,8 @@ export const patchMachineMetadata: API.OperationMethod<
   PatchMachineMetadataError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<PatchMachineMetadataRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<PatchMachineMetadataResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<PatchMachineMetadataRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<PatchMachineMetadataResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4619,8 +4640,8 @@ export const postgresDatabasesQuery: API.OperationMethod<
   PostgresDatabasesQueryError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<PostgresDatabasesQueryRequest>,
-  output: __S(3844, __c120, 4) as any as S.Schema<PostgresQueryResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<PostgresDatabasesQueryRequest>,
+  output: __S(3876, __c121, 4) as any as S.Schema<PostgresQueryResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4637,8 +4658,8 @@ export const postgresQueriesActive: API.OperationMethod<
   PostgresQueriesActiveError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<PostgresQueriesActiveRequest>,
-  output: __S(3875, __c121, 3) as any as S.Schema<ListPostgresActiveQueriesResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<PostgresQueriesActiveRequest>,
+  output: __S(3907, __c122, 3) as any as S.Schema<ListPostgresActiveQueriesResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4655,8 +4676,8 @@ export const postgresQueriesSlow: API.OperationMethod<
   PostgresQueriesSlowError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<PostgresQueriesSlowRequest>,
-  output: __S(3907, __c122, 3) as any as S.Schema<ListPostgresSlowQueriesResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<PostgresQueriesSlowRequest>,
+  output: __S(3939, __c123, 3) as any as S.Schema<ListPostgresSlowQueriesResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4673,8 +4694,8 @@ export const postgresUsersCredentials: API.OperationMethod<
   PostgresUsersCredentialsError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<PostgresUsersCredentialsRequest>,
-  output: __S(3969, __c124, 1) as any as S.Schema<GetPostgresUserCredentialsResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<PostgresUsersCredentialsRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<GetPostgresUserCredentialsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4691,8 +4712,8 @@ export const reclaimMachineMemory: API.OperationMethod<
   ReclaimMachineMemoryError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<ReclaimMachineMemoryRequest>,
-  output: __S(4001, __c125, 1) as any as S.Schema<MainReclaimMemoryResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<ReclaimMachineMemoryRequest>,
+  output: __S(4097, __c128, 1) as any as S.Schema<MainReclaimMemoryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4709,8 +4730,8 @@ export const requestKmsToken: API.OperationMethod<
   RequestKmsTokenError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<RequestKmsTokenRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<RequestKmsTokenResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<RequestKmsTokenRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<RequestKmsTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4727,8 +4748,8 @@ export const requestOidcToken: API.OperationMethod<
   RequestOidcTokenError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<RequestOidcTokenRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<RequestOidcTokenResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<RequestOidcTokenRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<RequestOidcTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4745,8 +4766,8 @@ export const restartMachine: API.OperationMethod<
   RestartMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<RestartMachineRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<OkResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<RestartMachineRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<OkResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4763,8 +4784,8 @@ export const restorePostgres: API.OperationMethod<
   RestorePostgresError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<RestorePostgresRequest>,
-  output: __S(1093, __c34, 5) as any as S.Schema<ShowPostgresClusterResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<RestorePostgresRequest>,
+  output: __S(1189, __c37, 5) as any as S.Schema<ShowPostgresClusterResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4785,8 +4806,8 @@ export const rotatePostgresUserPassword: API.OperationMethod<
   RotatePostgresUserPasswordError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<RotatePostgresUserPasswordRequest>,
-  output: __S(3969, __c124, 1) as any as S.Schema<RotatePostgresPasswordResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<RotatePostgresUserPasswordRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<RotatePostgresPasswordResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4803,8 +4824,8 @@ export const setMachineMemoryLimit: API.OperationMethod<
   SetMachineMemoryLimitError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<SetMachineMemoryLimitRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<MainMemoryResponse>,
+  input: __S(4288, __c134, 0) as any as S.Schema<SetMachineMemoryLimitRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<MainMemoryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4821,8 +4842,8 @@ export const setSecretKey: API.OperationMethod<
   SetSecretKeyError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<SetSecretKeyRequest>,
-  output: __S(2304, __c72, 0) as any as S.Schema<SetSecretkeyResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<SetSecretKeyRequest>,
+  output: __S(2400, __c75, 0) as any as S.Schema<SetSecretkeyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4839,8 +4860,8 @@ export const signalMachine: API.OperationMethod<
   SignalMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<SignalMachineRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<OkResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<SignalMachineRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<OkResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4857,8 +4878,8 @@ export const signSecretKey: API.OperationMethod<
   SignSecretKeyError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<SignSecretKeyRequest>,
-  output: __S(4353, __c136, 1) as any as S.Schema<SignSecretkeyResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<SignSecretKeyRequest>,
+  output: __S(4385, __c137, 1) as any as S.Schema<SignSecretkeyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Forbidden],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4882,8 +4903,8 @@ export const startMachine: API.OperationMethod<
   StartMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<StartMachineRequest>,
-  output: __S(4385, __c137, 1) as any as S.Schema<StartMachineResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<StartMachineRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<StartMachineResponse>,
   errors: [
     BadRequest,
     Forbidden,
@@ -4907,8 +4928,8 @@ export const stopMachine: API.OperationMethod<
   StopMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<StopMachineRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<OkResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<StopMachineRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<OkResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4925,8 +4946,8 @@ export const suspendMachine: API.OperationMethod<
   SuspendMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<SuspendMachineRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<OkResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<SuspendMachineRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<OkResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4943,8 +4964,8 @@ export const uncordonMachine: API.OperationMethod<
   UncordonMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<UncordonMachineRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<OkResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<UncordonMachineRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<OkResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4961,8 +4982,8 @@ export const updateAppCertificate: API.OperationMethod<
   UpdateAppCertificateError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<UpdateAppCertificateRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<CertificateDetail>,
+  input: __S(192, __c6, 0) as any as S.Schema<UpdateAppCertificateRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<CertificateDetail>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -4979,8 +5000,8 @@ export const updateMachine: API.OperationMethod<
   UpdateMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<UpdateMachineRequest>,
-  output: __S(836, __c26, 4) as any as S.Schema<Machine>,
+  input: __S(224, __c7, 0) as any as S.Schema<UpdateMachineRequest>,
+  output: __S(932, __c29, 4) as any as S.Schema<Machine>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -5001,8 +5022,8 @@ export const updatePostgresMaintenanceWindow: API.OperationMethod<
   UpdatePostgresMaintenanceWindowError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<UpdatePostgresMaintenanceWindowRequest>,
-  output: __S(2753, __c86, 1) as any as S.Schema<ShowPostgresMaintenanceWindowResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<UpdatePostgresMaintenanceWindowRequest>,
+  output: __S(2849, __c89, 1) as any as S.Schema<ShowPostgresMaintenanceWindowResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -5023,8 +5044,8 @@ export const updatePostgresUserRole: API.OperationMethod<
   UpdatePostgresUserRoleError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<UpdatePostgresUserRoleRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<UpdatePostgresUserRoleResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<UpdatePostgresUserRoleRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<UpdatePostgresUserRoleResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -5041,8 +5062,8 @@ export const updateSecrets: API.OperationMethod<
   UpdateSecretsError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(289, __c9, 1) as any as S.Schema<UpdateSecretsRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<AppSecretsUpdateResp>,
+  input: __S(321, __c10, 1) as any as S.Schema<UpdateSecretsRequest>,
+  output: __S(322, __c10, 2) as any as S.Schema<AppSecretsUpdateResp>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -5059,8 +5080,8 @@ export const updateVolume: API.OperationMethod<
   UpdateVolumeError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<UpdateVolumeRequest>,
-  output: __S(1472, __c46, 0) as any as S.Schema<Volume>,
+  input: __S(352, __c11, 0) as any as S.Schema<UpdateVolumeRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<Volume>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -5077,8 +5098,8 @@ export const upsertMachineMetadata: API.OperationMethod<
   UpsertMachineMetadataError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<UpsertMachineMetadataRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<UpsertMachineMetadataResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<UpsertMachineMetadataRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<UpsertMachineMetadataResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -5095,8 +5116,8 @@ export const verifySecretKey: API.OperationMethod<
   VerifySecretKeyError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<VerifySecretKeyRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<VerifySecretKeyResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<VerifySecretKeyRequest>,
+  output: __S(1280, __c40, 0) as any as S.Schema<VerifySecretKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Forbidden],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -5119,8 +5140,8 @@ export const waitMachine: API.OperationMethod<
   WaitMachineError,
   FlyIoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<WaitMachineRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<WaitMachineResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<WaitMachineRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<WaitMachineResponse>,
   errors: [BadRequest, Forbidden, NotFound, GatewayTimeout, MachineWaitTimeout],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
@@ -5136,16 +5157,44 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app_name: S.String.pipe(T.Label()),
-          machine_id: S.String.pipe(T.Label()),
-          lease_nonce: S.optional(S.String.pipe(T.Header("fly-machine-lease-nonce"))),
+          hostname: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/v1/apps/{app_name}/machines/{machine_id}/cordon",
+            uri: "/v1/apps/{app_name}/certificates/{hostname}/check",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CordonMachineRequest" });
+      ).annotate({ identifier: "CheckAppCertificateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          a: S.optional(__S(4064, __c127, 0)),
+          aaaa: S.optional(__S(4064, __c127, 0)),
+          acme_challenge_cname: S.optional(S.String),
+          cname: S.optional(__S(4064, __c127, 0)),
+          ownership_txt: S.optional(S.String),
+          resolved_addresses: S.optional(__S(4064, __c127, 0)),
+          soa: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DNSRecords" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          acme_requested: S.optional(S.Boolean),
+          certificates: S.optional(__S(35, __c1, 3)),
+          configured: S.optional(S.Boolean),
+          dns_provider: S.optional(S.String),
+          dns_records: S.optional(__S(1, __c0, 1)),
+          dns_requirements: S.optional(__S(38, __c1, 6)),
+          hostname: S.optional(S.String),
+          key_types: S.optional(__S(4064, __c127, 0)),
+          rate_limited_until: S.optional(S.String),
+          status: S.optional(S.String),
+          validation: S.optional(__S(39, __c1, 7)),
+          validation_errors: S.optional(__S(41, __c1, 9)),
+        }),
+      ).annotate({ identifier: "CertificateCheckResponse" });
   }
 }
 function __c1(j: number): any {
@@ -5153,12 +5202,101 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ok: S.optional(S.Boolean),
+          certificate_authority: S.optional(S.String),
+          expires_at: S.optional(S.String),
+          key_type: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OkResponse" });
+      ).annotate({ identifier: "IssuedCertificate" });
+    case 1:
+      return S.Array(__S(32, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          created_at: S.optional(S.String),
+          expires_at: S.optional(S.String),
+          issued: S.optional(__S(33, __c1, 1)),
+          issuer: S.optional(S.String),
+          source: S.optional(S.String),
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CertificateEntry" });
+    case 3:
+      return S.Array(__S(34, __c1, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          target: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AcmeChallenge" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          app_value: S.optional(S.String),
+          name: S.optional(S.String),
+          org_value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OwnershipVerification" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          a: S.optional(__S(4064, __c127, 0)),
+          aaaa: S.optional(__S(4064, __c127, 0)),
+          acme_challenge: S.optional(__S(36, __c1, 4)),
+          cname: S.optional(S.String),
+          ownership: S.optional(__S(37, __c1, 5)),
+        }),
+      ).annotate({ identifier: "DNSRequirements" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          alpn_configured: S.optional(S.Boolean),
+          dns_configured: S.optional(S.Boolean),
+          http_configured: S.optional(S.Boolean),
+          ownership_txt_configured: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CertificateValidation" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          message: S.optional(S.String),
+          remediation: S.optional(S.String),
+          timestamp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CertificateValidationError" });
+    case 9:
+      return S.Array(__S(40, __c1, 8));
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_name: S.String.pipe(T.Label()),
+          machine_id: S.String.pipe(T.Label()),
+          lease_nonce: S.optional(S.String.pipe(T.Header("fly-machine-lease-nonce"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/apps/{app_name}/machines/{machine_id}/start",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StartMachineRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          migrated: S.optional(S.Boolean),
+          new_host: S.optional(S.String),
+          previous_state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StartMachineResponse" });
+  }
+}
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5178,7 +5316,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "StopMachineRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5196,7 +5334,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "SuspendMachineRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5214,14 +5352,14 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UncordonMachineRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           app_name: S.String.pipe(T.Label()),
           hostname: S.String.pipe(T.Label()),
-          key_types: S.optional(__S(512, __c16, 0)),
+          key_types: S.optional(__S(608, __c19, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5232,14 +5370,14 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UpdateAppCertificateRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           app_name: S.String.pipe(T.Label()),
           machine_id: S.String.pipe(T.Label()),
-          config: S.optional(__S(916, __c28, 20)),
+          config: S.optional(__S(1012, __c31, 20)),
           current_version: S.optional(S.String),
           lease_ttl: S.optional(S.Number),
           min_secrets_version: S.optional(S.Number),
@@ -5255,7 +5393,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "UpdateMachineRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5274,7 +5412,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "UpdatePostgresMaintenanceWindowRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5292,7 +5430,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "UpdatePostgresUserRoleRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
@@ -5300,20 +5438,20 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app_name: S.String.pipe(T.Label()),
-          values: S.optional(__S(288, __c9, 0)),
+          values: S.optional(__S(320, __c10, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/apps/{app_name}/secrets", code: 200 })),
       ).annotate({ identifier: "UpdateSecretsRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           Version: S.optional(S.Number),
-          secrets: S.optional(__S(3584, __c112, 0)),
+          secrets: S.optional(__S(3680, __c115, 0)),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AppSecretsUpdateResp" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5328,7 +5466,35 @@ function __c10(j: number): any {
       ).annotate({ identifier: "UpdateVolumeRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_name: S.String.pipe(T.Label()),
+          machine_id: S.String.pipe(T.Label()),
+          lease_nonce: S.optional(S.String.pipe(T.Header("fly-machine-lease-nonce"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/apps/{app_name}/machines/{machine_id}/cordon",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CordonMachineRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "OkResponse" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5348,28 +5514,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "UpsertMachineMetadataRequest" });
   }
 }
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enable_subdomains: S.optional(S.Boolean),
-          idempotency_key: S.optional(S.String),
-          name: S.optional(S.String),
-          network: S.optional(S.String),
-          org_slug: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/apps", code: 200 })),
-      ).annotate({ identifier: "CreateAppRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          created_at: S.optional(S.Number),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAppResponse" });
-  }
-}
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5389,7 +5534,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "VerifySecretKeyRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5420,47 +5565,68 @@ function __c14(j: number): any {
       ).annotate({ identifier: "WaitMachineResponse" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enable_subdomains: S.optional(S.Boolean),
+          idempotency_key: S.optional(S.String),
+          name: S.optional(S.String),
+          network: S.optional(S.String),
+          org_slug: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/apps", code: 200 })),
+      ).annotate({ identifier: "CreateAppRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          created_at: S.optional(S.Number),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAppResponse" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           app_name: S.String.pipe(T.Label()),
           hostname: S.optional(S.String),
-          key_types: S.optional(__S(512, __c16, 0)),
+          key_types: S.optional(__S(608, __c19, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/apps/{app_name}/certificates/acme", code: 200 }),
         ),
       ).annotate({ identifier: "CreateAppAcmeCertificateRequest" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           acme_requested: S.optional(S.Boolean),
-          certificates: S.optional(__S(4067, __c127, 3)),
+          certificates: S.optional(__S(35, __c1, 3)),
           configured: S.optional(S.Boolean),
           dns_provider: S.optional(S.String),
-          dns_requirements: S.optional(__S(4070, __c127, 6)),
+          dns_requirements: S.optional(__S(38, __c1, 6)),
           hostname: S.optional(S.String),
-          key_types: S.optional(__S(3648, __c114, 0)),
+          key_types: S.optional(__S(4064, __c127, 0)),
           rate_limited_until: S.optional(S.String),
           status: S.optional(S.String),
-          validation: S.optional(__S(4071, __c127, 7)),
-          validation_errors: S.optional(__S(4073, __c127, 9)),
+          validation: S.optional(__S(39, __c1, 7)),
+          validation_errors: S.optional(__S(41, __c1, 9)),
         }),
       ).annotate({ identifier: "CertificateDetail" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5475,7 +5641,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateAppCustomCertificateRequest" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5492,7 +5658,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateAppDeployTokenResponse" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5518,8 +5684,8 @@ function __c20(j: number): any {
           created_at: S.optional(S.String),
           egress: S.optional(S.Boolean),
           ip: S.optional(S.String),
-          ip_pair: S.optional(__S(641, __c20, 1)),
-          network: S.optional(S.NullOr(__S(672, __c21, 0))),
+          ip_pair: S.optional(__S(737, __c23, 1)),
+          network: S.optional(S.NullOr(__S(768, __c24, 0))),
           region: S.optional(S.String),
           service_name: S.optional(S.String),
           shared: S.optional(S.Boolean),
@@ -5527,7 +5693,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "AssignIPResponse" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5538,13 +5704,13 @@ function __c21(j: number): any {
       ).annotate({ identifier: "IPAssignmentNetwork" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           app_name: S.String.pipe(T.Label()),
-          config: S.optional(__S(916, __c28, 20)),
+          config: S.optional(__S(1012, __c31, 20)),
           lease_ttl: S.optional(S.Number),
           min_secrets_version: S.optional(S.Number),
           name: S.optional(S.String),
@@ -5556,7 +5722,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateMachineRequest" });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5566,22 +5732,22 @@ function __c23(j: number): any {
           gpu_kind: S.optional(S.String),
           gpus: S.optional(S.Number),
           host_dedication_id: S.optional(S.String),
-          kernel_args: S.optional(__S(3648, __c114, 0)),
+          kernel_args: S.optional(__S(4064, __c127, 0)),
           max_memory_mb: S.optional(S.Number),
           memory_mb: S.optional(S.Number),
           persist_rootfs: S.optional(S.String),
-          required_host_features: S.optional(__S(3648, __c114, 0)),
+          required_host_features: S.optional(__S(4064, __c127, 0)),
         }),
       ).annotate({ identifier: "FlyMachineGuest" });
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5595,10 +5761,10 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "MachineEvent" });
     case 1:
-      return S.Array(__S(800, __c25, 0));
+      return S.Array(__S(896, __c28, 0));
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5610,12 +5776,12 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "CheckStatus" });
     case 1:
-      return S.Array(__S(832, __c26, 0));
+      return S.Array(__S(928, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           digest: S.optional(S.String),
-          labels: S.optional(__S(768, __c24, 0)),
+          labels: S.optional(__S(864, __c27, 0)),
           registry: S.optional(S.String),
           repository: S.optional(S.String),
           tag: S.optional(S.String),
@@ -5632,18 +5798,18 @@ function __c26(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          checks: S.optional(__S(833, __c26, 1)),
-          config: S.optional(__S(916, __c28, 20)),
+          checks: S.optional(__S(929, __c29, 1)),
+          config: S.optional(__S(1012, __c31, 20)),
           cordoned: S.optional(S.Boolean),
           created_at: S.optional(S.String),
-          events: S.optional(__S(801, __c25, 1)),
-          host_features: S.optional(__S(3648, __c114, 0)),
+          events: S.optional(__S(897, __c28, 1)),
+          host_features: S.optional(__S(4064, __c127, 0)),
           host_status: S.optional(S.String),
           id: S.optional(S.String),
-          image_ref: S.optional(__S(834, __c26, 2)),
-          incomplete_config: S.optional(__S(916, __c28, 20)),
+          image_ref: S.optional(__S(930, __c29, 2)),
+          incomplete_config: S.optional(__S(1012, __c31, 20)),
           instance_id: S.optional(S.String),
-          lease: S.optional(__S(835, __c26, 3)),
+          lease: S.optional(__S(931, __c29, 3)),
           name: S.optional(S.String),
           nonce: S.optional(S.String),
           private_ip: S.optional(S.String),
@@ -5655,7 +5821,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "Machine" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5668,16 +5834,16 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          values: S.optional(__S(3648, __c114, 0)),
+          values: S.optional(__S(4064, __c127, 0)),
         }),
       ).annotate({ identifier: "FlyMachineHTTPHeader" });
     case 2:
-      return S.Array(__S(865, __c27, 1));
+      return S.Array(__S(961, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           grace_period: S.optional(S.String),
-          headers: S.optional(__S(866, __c27, 2)),
+          headers: S.optional(__S(962, __c30, 2)),
           interval: S.optional(S.String),
           kind: S.optional(S.String),
           method: S.optional(S.String),
@@ -5691,7 +5857,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "FlyMachineCheck" });
     case 4:
-      return S.Record(S.String, __S(867, __c27, 3));
+      return S.Record(S.String, __S(963, __c30, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5700,7 +5866,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "FlyContainerDependency" });
     case 6:
-      return S.Array(__S(869, __c27, 5));
+      return S.Array(__S(965, __c30, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -5709,7 +5875,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "FlyEnvFrom" });
     case 8:
-      return S.Array(__S(871, __c27, 7));
+      return S.Array(__S(967, __c30, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -5721,17 +5887,17 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "FlyFile" });
     case 10:
-      return S.Array(__S(873, __c27, 9));
+      return S.Array(__S(969, __c30, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          command: S.optional(__S(3648, __c114, 0)),
+          command: S.optional(__S(4064, __c127, 0)),
         }),
       ).annotate({ identifier: "FlyExecHealthcheck" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(866, __c27, 2)),
+          headers: S.optional(__S(962, __c30, 2)),
           method: S.optional(S.String),
           path: S.optional(S.String),
           port: S.optional(S.Number),
@@ -5749,21 +5915,21 @@ function __c27(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          exec: S.optional(__S(875, __c27, 11)),
+          exec: S.optional(__S(971, __c30, 11)),
           failure_threshold: S.optional(S.Number),
           grace_period: S.optional(S.Number),
-          http: S.optional(__S(876, __c27, 12)),
+          http: S.optional(__S(972, __c30, 12)),
           interval: S.optional(S.Number),
           kind: S.optional(S.String),
           name: S.optional(S.String),
           success_threshold: S.optional(S.Number),
-          tcp: S.optional(__S(877, __c27, 13)),
+          tcp: S.optional(__S(973, __c30, 13)),
           timeout: S.optional(S.Number),
           unhealthy: S.optional(S.String),
         }),
       ).annotate({ identifier: "FlyContainerHealthcheck" });
     case 15:
-      return S.Array(__S(878, __c27, 14));
+      return S.Array(__S(974, __c30, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -5779,7 +5945,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "FlyMachineSecret" });
     case 18:
-      return S.Array(__S(881, __c27, 17));
+      return S.Array(__S(977, __c30, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -5790,24 +5956,24 @@ function __c27(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          cmd: S.optional(__S(3648, __c114, 0)),
-          depends_on: S.optional(__S(870, __c27, 6)),
-          entrypoint: S.optional(__S(3648, __c114, 0)),
-          env: S.optional(__S(768, __c24, 0)),
-          env_from: S.optional(__S(872, __c27, 8)),
-          exec: S.optional(__S(3648, __c114, 0)),
-          files: S.optional(__S(874, __c27, 10)),
-          healthchecks: S.optional(__S(879, __c27, 15)),
+          cmd: S.optional(__S(4064, __c127, 0)),
+          depends_on: S.optional(__S(966, __c30, 6)),
+          entrypoint: S.optional(__S(4064, __c127, 0)),
+          env: S.optional(__S(864, __c27, 0)),
+          env_from: S.optional(__S(968, __c30, 8)),
+          exec: S.optional(__S(4064, __c127, 0)),
+          files: S.optional(__S(970, __c30, 10)),
+          healthchecks: S.optional(__S(975, __c30, 15)),
           image: S.optional(S.String),
           name: S.optional(S.String),
-          restart: S.optional(__S(880, __c27, 16)),
-          secrets: S.optional(__S(882, __c27, 18)),
-          stop: S.optional(__S(883, __c27, 19)),
+          restart: S.optional(__S(976, __c30, 16)),
+          secrets: S.optional(__S(978, __c30, 18)),
+          stop: S.optional(__S(979, __c30, 19)),
           user: S.optional(S.String),
         }),
       ).annotate({ identifier: "FlyContainerConfig" });
     case 21:
-      return S.Array(__S(884, __c27, 20));
+      return S.Array(__S(980, __c30, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
@@ -5816,7 +5982,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "FlyDnsForwardRule" });
     case 23:
-      return S.Array(__S(886, __c27, 22));
+      return S.Array(__S(982, __c30, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
@@ -5825,26 +5991,26 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "FlyDnsOption" });
     case 25:
-      return S.Array(__S(888, __c27, 24));
+      return S.Array(__S(984, __c30, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
-          dns_forward_rules: S.optional(__S(887, __c27, 23)),
+          dns_forward_rules: S.optional(__S(983, __c30, 23)),
           hostname: S.optional(S.String),
           hostname_fqdn: S.optional(S.String),
-          nameservers: S.optional(__S(3648, __c114, 0)),
-          options: S.optional(__S(889, __c27, 25)),
-          searches: S.optional(__S(3648, __c114, 0)),
+          nameservers: S.optional(__S(4064, __c127, 0)),
+          options: S.optional(__S(985, __c30, 25)),
+          searches: S.optional(__S(4064, __c127, 0)),
           skip_registration: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "FlyDNSConfig" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          cmd: S.optional(__S(3648, __c114, 0)),
-          entrypoint: S.optional(__S(3648, __c114, 0)),
-          exec: S.optional(__S(3648, __c114, 0)),
-          kernel_args: S.optional(__S(3648, __c114, 0)),
+          cmd: S.optional(__S(4064, __c127, 0)),
+          entrypoint: S.optional(__S(4064, __c127, 0)),
+          exec: S.optional(__S(4064, __c127, 0)),
+          kernel_args: S.optional(__S(4064, __c127, 0)),
           swap_size_mb: S.optional(S.Number),
           tty: S.optional(S.Boolean),
         }),
@@ -5873,26 +6039,26 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "FlyMachineMount" });
     case 30:
-      return S.Array(__S(893, __c27, 29));
+      return S.Array(__S(989, __c30, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          cmd: S.optional(__S(3648, __c114, 0)),
-          entrypoint: S.optional(__S(3648, __c114, 0)),
-          env: S.optional(__S(768, __c24, 0)),
-          env_from: S.optional(__S(872, __c27, 8)),
-          exec: S.optional(__S(3648, __c114, 0)),
+          cmd: S.optional(__S(4064, __c127, 0)),
+          entrypoint: S.optional(__S(4064, __c127, 0)),
+          env: S.optional(__S(864, __c27, 0)),
+          env_from: S.optional(__S(968, __c30, 8)),
+          exec: S.optional(__S(4064, __c127, 0)),
           ignore_app_secrets: S.optional(S.Boolean),
-          secrets: S.optional(__S(882, __c27, 18)),
+          secrets: S.optional(__S(978, __c30, 18)),
           user: S.optional(S.String),
         }),
       ).annotate({ identifier: "FlyMachineProcess" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(895, __c27, 31));
+      return S.Array(__S(991, __c30, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -5906,7 +6072,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           grace_period: S.optional(S.String),
-          headers: S.optional(__S(866, __c27, 2)),
+          headers: S.optional(__S(962, __c30, 2)),
           interval: S.optional(S.String),
           method: S.optional(S.String),
           path: S.optional(S.String),
@@ -5919,7 +6085,7 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "FlyMachineServiceCheck" });
     case 4:
-      return S.Array(__S(899, __c28, 3));
+      return S.Array(__S(995, __c31, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5939,13 +6105,13 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "FlyReplayCache" });
     case 7:
-      return S.Array(__S(902, __c28, 6));
+      return S.Array(__S(998, __c31, 6));
     case 8:
       return S.Record(S.String, S.Unknown);
     case 9:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(904, __c28, 8)),
+          headers: S.optional(__S(1000, __c31, 8)),
           pristine: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "FlyHTTPResponseOptions" });
@@ -5956,8 +6122,8 @@ function __c28(j: number): any {
           h2_backend: S.optional(S.Boolean),
           headers_read_timeout: S.optional(S.Number),
           idle_timeout: S.optional(S.Number),
-          replay_cache: S.optional(__S(903, __c28, 7)),
-          response: S.optional(__S(905, __c28, 9)),
+          replay_cache: S.optional(__S(999, __c31, 7)),
+          response: S.optional(__S(1001, __c31, 9)),
         }),
       ).annotate({ identifier: "FlyHTTPOptions" });
     case 11:
@@ -5970,9 +6136,9 @@ function __c28(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          alpn: S.optional(__S(3648, __c114, 0)),
+          alpn: S.optional(__S(4064, __c127, 0)),
           default_self_signed: S.optional(S.Boolean),
-          versions: S.optional(__S(3648, __c114, 0)),
+          versions: S.optional(__S(4064, __c127, 0)),
         }),
       ).annotate({ identifier: "FlyTLSOptions" });
     case 13:
@@ -5980,33 +6146,33 @@ function __c28(j: number): any {
         S.Struct({
           end_port: S.optional(S.Number),
           force_https: S.optional(S.Boolean),
-          handlers: S.optional(__S(3648, __c114, 0)),
-          http_options: S.optional(__S(906, __c28, 10)),
+          handlers: S.optional(__S(4064, __c127, 0)),
+          http_options: S.optional(__S(1002, __c31, 10)),
           port: S.optional(S.Number),
-          proxy_proto_options: S.optional(__S(907, __c28, 11)),
+          proxy_proto_options: S.optional(__S(1003, __c31, 11)),
           start_port: S.optional(S.Number),
-          tls_options: S.optional(__S(908, __c28, 12)),
+          tls_options: S.optional(__S(1004, __c31, 12)),
         }),
       ).annotate({ identifier: "FlyMachinePort" });
     case 14:
-      return S.Array(__S(909, __c28, 13));
+      return S.Array(__S(1005, __c31, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           autostart: S.optional(S.Boolean),
-          autostop: S.optional(__S(898, __c28, 2)),
-          checks: S.optional(__S(900, __c28, 4)),
-          concurrency: S.optional(__S(901, __c28, 5)),
+          autostop: S.optional(__S(994, __c31, 2)),
+          checks: S.optional(__S(996, __c31, 4)),
+          concurrency: S.optional(__S(997, __c31, 5)),
           force_instance_description: S.optional(S.String),
           force_instance_key: S.optional(S.String),
           internal_port: S.optional(S.Number),
           min_machines_running: S.optional(S.Number),
-          ports: S.optional(__S(910, __c28, 14)),
+          ports: S.optional(__S(1006, __c31, 14)),
           protocol: S.optional(S.String),
         }),
       ).annotate({ identifier: "FlyMachineService" });
     case 16:
-      return S.Array(__S(911, __c28, 15));
+      return S.Array(__S(1007, __c31, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -6023,39 +6189,39 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "FlyStatic" });
     case 19:
-      return S.Array(__S(914, __c28, 18));
+      return S.Array(__S(1010, __c31, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
           auto_destroy: S.optional(S.Boolean),
-          cache_disk: S.optional(__S(864, __c27, 0)),
-          checks: S.optional(__S(868, __c27, 4)),
-          containers: S.optional(__S(885, __c27, 21)),
+          cache_disk: S.optional(__S(960, __c30, 0)),
+          checks: S.optional(__S(964, __c30, 4)),
+          containers: S.optional(__S(981, __c30, 21)),
           disable_machine_autostart: S.optional(S.Boolean),
-          dns: S.optional(__S(890, __c27, 26)),
-          env: S.optional(__S(768, __c24, 0)),
-          files: S.optional(__S(874, __c27, 10)),
-          guest: S.optional(__S(736, __c23, 0)),
+          dns: S.optional(__S(986, __c30, 26)),
+          env: S.optional(__S(864, __c27, 0)),
+          files: S.optional(__S(970, __c30, 10)),
+          guest: S.optional(__S(832, __c26, 0)),
           image: S.optional(S.String),
-          init: S.optional(__S(891, __c27, 27)),
-          metadata: S.optional(__S(768, __c24, 0)),
-          metrics: S.optional(__S(892, __c27, 28)),
-          mounts: S.optional(__S(894, __c27, 30)),
-          processes: S.optional(__S(896, __c28, 0)),
-          restart: S.optional(__S(880, __c27, 16)),
-          rootfs: S.optional(__S(897, __c28, 1)),
+          init: S.optional(__S(987, __c30, 27)),
+          metadata: S.optional(__S(864, __c27, 0)),
+          metrics: S.optional(__S(988, __c30, 28)),
+          mounts: S.optional(__S(990, __c30, 30)),
+          processes: S.optional(__S(992, __c31, 0)),
+          restart: S.optional(__S(976, __c30, 16)),
+          rootfs: S.optional(__S(993, __c31, 1)),
           schedule: S.optional(S.String),
-          services: S.optional(__S(912, __c28, 16)),
+          services: S.optional(__S(1008, __c31, 16)),
           size: S.optional(S.String),
-          spot: S.optional(__S(913, __c28, 17)),
-          standbys: S.optional(__S(3648, __c114, 0)),
-          statics: S.optional(__S(915, __c28, 19)),
-          stop_config: S.optional(__S(883, __c27, 19)),
+          spot: S.optional(__S(1009, __c31, 17)),
+          standbys: S.optional(__S(4064, __c127, 0)),
+          statics: S.optional(__S(1011, __c31, 19)),
+          stop_config: S.optional(__S(979, __c30, 19)),
         }),
       ).annotate({ identifier: "FlyMachineConfig" });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6075,7 +6241,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "CreateMachineLeaseRequest" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6091,12 +6257,12 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          data: S.optional(__S(960, __c30, 0)),
+          data: S.optional(__S(1056, __c33, 0)),
         }),
       ).annotate({ identifier: "MachineLease" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6113,7 +6279,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreatePostgresRequest" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6123,13 +6289,13 @@ function __c32(j: number): any {
       ).annotate({ identifier: "PostgresAttachedApp" });
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1024, __c32, 0));
+      return S.Array(__S(1120, __c35, 0));
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6141,14 +6307,14 @@ function __c34(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          direct: S.optional(__S(1088, __c34, 0)),
-          pooler: S.optional(__S(1088, __c34, 0)),
+          direct: S.optional(__S(1184, __c37, 0)),
+          pooler: S.optional(__S(1184, __c37, 0)),
         }),
       ).annotate({ identifier: "PostgresNodeEndpoints" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          primary: S.optional(__S(1089, __c34, 1)),
+          primary: S.optional(__S(1185, __c37, 1)),
         }),
       ).annotate({ identifier: "PostgresClusterEndpoints" });
     case 3:
@@ -6161,16 +6327,16 @@ function __c34(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          attached_apps: S.optional(__S(1056, __c33, 0)),
+          attached_apps: S.optional(__S(1152, __c36, 0)),
           cpu_kind: S.optional(S.String),
           cpus: S.optional(S.Number),
           created_at: S.optional(S.String),
           disk_size_gb: S.optional(S.Number),
-          endpoints: S.optional(__S(1090, __c34, 2)),
+          endpoints: S.optional(__S(1186, __c37, 2)),
           id: S.optional(S.String),
           memory_mb: S.optional(S.Number),
           name: S.optional(S.String),
-          organization: S.optional(__S(1091, __c34, 3)),
+          organization: S.optional(__S(1187, __c37, 3)),
           pg_major_version: S.optional(S.String),
           plan: S.optional(S.String),
           postgis_enabled: S.optional(S.Boolean),
@@ -6184,12 +6350,12 @@ function __c34(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1092, __c34, 4)),
+          data: S.optional(__S(1188, __c37, 4)),
         }),
       ).annotate({ identifier: "ShowPostgresClusterResponse" });
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6215,12 +6381,12 @@ function __c35(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1121, __c35, 1)),
+          data: S.optional(__S(1217, __c38, 1)),
         }),
       ).annotate({ identifier: "CreatePostgresAttachmentResponse" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6233,13 +6399,13 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CreatePostgresBackupRequest" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CreatePostgresBackupResponse" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6256,17 +6422,17 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CreatePostgresDatabaseRequest" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1024, __c32, 0)),
+          data: S.optional(__S(1120, __c35, 0)),
         }),
       ).annotate({ identifier: "PostgresDatabaseResponse" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6281,12 +6447,12 @@ function __c40(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1312, __c41, 0)),
+          data: S.optional(__S(1408, __c44, 0)),
         }),
       ).annotate({ identifier: "CreatePostgresUserResponse" });
   }
 }
-function __c41(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6297,7 +6463,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "PostgresUser" });
   }
 }
-function __c42(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6311,7 +6477,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CreateSecretRequest" });
   }
 }
-function __c43(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6327,7 +6493,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "SetAppSecretResponse" });
   }
 }
-function __c44(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6345,19 +6511,19 @@ function __c44(j: number): any {
       ).annotate({ identifier: "CreateSecretOnlyRequest" });
   }
 }
-function __c45(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           app_name: S.String.pipe(T.Label()),
           auto_backup_enabled: S.optional(S.Boolean),
-          compute: S.optional(__S(736, __c23, 0)),
+          compute: S.optional(__S(832, __c26, 0)),
           compute_image: S.optional(S.String),
           encrypted: S.optional(S.Boolean),
           fstype: S.optional(S.String),
           name: S.optional(S.String),
-          prefer_host_features: S.optional(__S(3648, __c114, 0)),
+          prefer_host_features: S.optional(__S(4064, __c127, 0)),
           region: S.optional(S.String),
           require_unique_zone: S.optional(S.Boolean),
           size_gb: S.optional(S.Number),
@@ -6369,7 +6535,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CreateVolumeRequest" });
   }
 }
-function __c46(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6386,13 +6552,13 @@ function __c46(j: number): any {
           created_at: S.optional(S.String),
           encrypted: S.optional(S.Boolean),
           fstype: S.optional(S.String),
-          host_features: S.optional(__S(3648, __c114, 0)),
+          host_features: S.optional(__S(4064, __c127, 0)),
           host_status: S.optional(S.String),
           id: S.optional(S.String),
           name: S.optional(S.String),
           preferred_host_features_matched: S.optional(S.Boolean),
           region: S.optional(S.String),
-          required_host_features: S.optional(__S(3648, __c114, 0)),
+          required_host_features: S.optional(__S(4064, __c127, 0)),
           size_gb: S.optional(S.Number),
           snapshot_retention: S.optional(S.Number),
           state: S.optional(S.String),
@@ -6402,7 +6568,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "Volume" });
   }
 }
-function __c47(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6419,7 +6585,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "CreateVolumeSnapshotRequest" });
   }
 }
-function __c48(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6445,7 +6611,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "DecryptSecretkeyResponse" });
   }
 }
-function __c49(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6456,7 +6622,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "DeleteAppRequest" });
   }
 }
-function __c50(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6473,7 +6639,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "DeleteAppAcmeCertificateRequest" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6490,7 +6656,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "DeleteAppCertificateRequest" });
   }
 }
-function __c52(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6509,22 +6675,22 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           acme_requested: S.optional(S.Boolean),
-          certificates: S.optional(__S(4067, __c127, 3)),
+          certificates: S.optional(__S(35, __c1, 3)),
           configured: S.optional(S.Boolean),
           dns_provider: S.optional(S.String),
-          dns_requirements: S.optional(__S(4070, __c127, 6)),
+          dns_requirements: S.optional(__S(38, __c1, 6)),
           hostname: S.optional(S.String),
-          key_types: S.optional(__S(3648, __c114, 0)),
+          key_types: S.optional(__S(4064, __c127, 0)),
           rate_limited_until: S.optional(S.String),
           status: S.optional(S.String),
-          validation: S.optional(__S(4071, __c127, 7)),
-          validation_errors: S.optional(__S(4073, __c127, 9)),
+          validation: S.optional(__S(39, __c1, 7)),
+          validation_errors: S.optional(__S(41, __c1, 9)),
           warning: S.optional(S.String),
         }),
       ).annotate({ identifier: "DestroyCustomCertificateResponse" });
   }
 }
-function __c53(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6537,7 +6703,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "DeleteAppIPAssignmentRequest" });
   }
 }
-function __c54(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6552,7 +6718,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "DeleteMachineRequest" });
   }
 }
-function __c55(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6570,7 +6736,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "DeleteMachineMetadataRequest" });
   }
 }
-function __c56(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6580,7 +6746,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "DeletePostgresRequest" });
   }
 }
-function __c57(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6597,7 +6763,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "DeletePostgresAttachmentRequest" });
   }
 }
-function __c58(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6614,7 +6780,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "DeletePostgresDatabaseRequest" });
   }
 }
-function __c59(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6631,7 +6797,19 @@ function __c59(j: number): any {
       ).annotate({ identifier: "DeletePostgresUserRequest" });
   }
 }
-function __c60(j: number): any {
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          details: S.optional(S.Unknown),
+          error: S.optional(S.String),
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ErrorResponse" });
+  }
+}
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6644,7 +6822,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "DeleteSecretRequest" });
   }
 }
-function __c61(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6655,19 +6833,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "DeleteAppSecretResponse" });
   }
 }
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          details: S.optional(S.Unknown),
-          error: S.optional(S.String),
-          status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ErrorResponse" });
-  }
-}
-function __c63(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6684,7 +6850,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "DeleteSecretKeyRequest" });
   }
 }
-function __c64(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6697,7 +6863,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "DeleteVolumeRequest" });
   }
 }
-function __c65(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6716,7 +6882,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "DisablePostgresExtensionRequest" });
   }
 }
-function __c66(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6736,7 +6902,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "EnablePostgresExtensionRequest" });
   }
 }
-function __c67(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6762,7 +6928,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "EncryptSecretkeyResponse" });
   }
 }
-function __c68(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6770,7 +6936,7 @@ function __c68(j: number): any {
           app_name: S.String.pipe(T.Label()),
           machine_id: S.String.pipe(T.Label()),
           cmd: S.optional(S.String),
-          command: S.optional(__S(3648, __c114, 0)),
+          command: S.optional(__S(4064, __c127, 0)),
           container: S.optional(S.String),
           machine: S.optional(S.Boolean),
           stdin: S.optional(S.String),
@@ -6794,7 +6960,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ExecResponse" });
   }
 }
-function __c69(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6814,12 +6980,12 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           needs_restart: S.optional(S.Boolean),
-          volume: S.optional(__S(1472, __c46, 0)),
+          volume: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "ExtendVolumeResponse" });
   }
 }
-function __c70(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6833,7 +6999,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ForkPostgresRequest" });
   }
 }
-function __c71(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6852,7 +7018,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "GenerateSecretKeyRequest" });
   }
 }
-function __c72(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6868,7 +7034,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "SetSecretkeyResponse" });
   }
 }
-function __c73(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6878,7 +7044,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "GetAppRequest" });
   }
 }
-function __c74(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6897,14 +7063,14 @@ function __c74(j: number): any {
           name: S.optional(S.String),
           network: S.optional(S.String),
           network_cidr: S.optional(S.String),
-          organization: S.optional(__S(2368, __c74, 0)),
+          organization: S.optional(__S(2464, __c77, 0)),
           status: S.optional(S.String),
           volume_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "App" });
   }
 }
-function __c75(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6917,7 +7083,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "GetAppCertificateRequest" });
   }
 }
-function __c76(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6926,7 +7092,7 @@ function __c76(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          apps: S.optional(__S(3648, __c114, 0)),
+          apps: S.optional(__S(4064, __c127, 0)),
           org_slug: S.optional(S.String),
           organization: S.optional(S.String),
           restricted_to_machine: S.optional(S.String),
@@ -6936,16 +7102,16 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "MainTokenInfo" });
     case 2:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(2529, __c79, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tokens: S.optional(__S(2434, __c76, 2)),
+          tokens: S.optional(__S(2530, __c79, 2)),
         }),
       ).annotate({ identifier: "CurrentTokenResponse" });
   }
 }
-function __c77(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6960,7 +7126,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GetMachineRequest" });
   }
 }
-function __c78(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6977,7 +7143,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "GetMachineLeaseRequest" });
   }
 }
-function __c79(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6994,7 +7160,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "GetMachineMemoryRequest" });
   }
 }
-function __c80(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7005,7 +7171,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "MainMemoryResponse" });
   }
 }
-function __c81(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7021,12 +7187,12 @@ function __c81(j: number): any {
         ),
       ).annotate({ identifier: "GetMachineMetadataRequest" });
     case 1:
-      return S.suspend(() => __S(768, __c24, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(864, __c27, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetMachineMetadataResponse",
       });
   }
 }
-function __c82(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7050,20 +7216,20 @@ function __c82(j: number): any {
       ).annotate({ identifier: "MetadataValueResponse" });
   }
 }
-function __c83(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compute: S.optional(__S(736, __c23, 0)),
+          compute: S.optional(__S(832, __c26, 0)),
           count: S.optional(S.Number),
           org_slug: S.String,
           region: S.optional(S.String),
           volume_name: S.optional(S.String),
           volume_size_bytes: S.optional(S.Number),
-          weights: S.optional(__S(2656, __c83, 0)),
+          weights: S.optional(__S(2752, __c86, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/platform/placements", code: 200 })),
       ).annotate({ identifier: "GetPlacementsRequest" });
     case 2:
@@ -7075,16 +7241,16 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "PlacementRegionPlacement" });
     case 3:
-      return S.Array(__S(2658, __c83, 2));
+      return S.Array(__S(2754, __c86, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Regions: S.optional(__S(2659, __c83, 3)),
+          Regions: S.optional(__S(2755, __c86, 3)),
         }),
       ).annotate({ identifier: "MainGetPlacementsResponse" });
   }
 }
-function __c84(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7094,7 +7260,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "GetPostgresRequest" });
   }
 }
-function __c85(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7110,7 +7276,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "GetPostgresMaintenanceWindowRequest" });
   }
 }
-function __c86(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7124,12 +7290,12 @@ function __c86(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(2752, __c86, 0))),
+          data: S.optional(S.NullOr(__S(2848, __c89, 0))),
         }),
       ).annotate({ identifier: "ShowPostgresMaintenanceWindowResponse" });
   }
 }
-function __c87(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7150,17 +7316,17 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "MainRegionRow" });
     case 2:
-      return S.Array(__S(2785, __c87, 1));
+      return S.Array(__S(2881, __c90, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Regions: S.optional(__S(2786, __c87, 2)),
+          Regions: S.optional(__S(2882, __c90, 2)),
           nearest: S.optional(S.String),
         }),
       ).annotate({ identifier: "MainRegionResponse" });
   }
 }
-function __c88(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7175,7 +7341,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "GetSecretRequest" });
   }
 }
-function __c89(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7189,7 +7355,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "AppSecret" });
   }
 }
-function __c90(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7203,7 +7369,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "GetSecretKeyRequest" });
   }
 }
-function __c91(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7217,7 +7383,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "SecretKey" });
   }
 }
-function __c92(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7230,7 +7396,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "GetVolumeByIdRequest" });
   }
 }
-function __c93(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7254,25 +7420,25 @@ function __c93(j: number): any {
           has_custom_certificate: S.optional(S.Boolean),
           has_fly_certificate: S.optional(S.Boolean),
           hostname: S.optional(S.String),
-          key_types: S.optional(__S(3648, __c114, 0)),
+          key_types: S.optional(__S(4064, __c127, 0)),
           ownership_txt_configured: S.optional(S.Boolean),
           status: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "CertificateSummary" });
     case 2:
-      return S.Array(__S(2977, __c93, 1));
+      return S.Array(__S(3073, __c96, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          certificates: S.optional(__S(2978, __c93, 2)),
+          certificates: S.optional(__S(3074, __c96, 2)),
           next_cursor: S.optional(S.String),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListCertificatesResponse" });
   }
 }
-function __c94(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7286,7 +7452,7 @@ function __c94(j: number): any {
           created_at: S.optional(S.String),
           egress: S.optional(S.Boolean),
           ip: S.optional(S.String),
-          network: S.optional(S.NullOr(__S(672, __c21, 0))),
+          network: S.optional(S.NullOr(__S(768, __c24, 0))),
           region: S.optional(S.String),
           service_name: S.optional(S.String),
           shared: S.optional(S.Boolean),
@@ -7294,16 +7460,16 @@ function __c94(j: number): any {
         }),
       ).annotate({ identifier: "IPAssignment" });
     case 2:
-      return S.Array(__S(3009, __c94, 1));
+      return S.Array(__S(3105, __c97, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ips: S.optional(__S(3010, __c94, 2)),
+          ips: S.optional(__S(3106, __c97, 2)),
         }),
       ).annotate({ identifier: "ListIPAssignmentsResponse" });
   }
 }
-function __c95(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7315,18 +7481,18 @@ function __c95(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps", code: 200 })),
       ).annotate({ identifier: "ListAppsRequest" });
     case 1:
-      return S.Array(__S(2369, __c74, 1));
+      return S.Array(__S(2465, __c77, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          apps: S.optional(__S(3041, __c95, 1)),
+          apps: S.optional(__S(3137, __c98, 1)),
           next_cursor: S.optional(S.String),
           total_apps: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListAppsResponse" });
   }
 }
-function __c96(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7343,12 +7509,12 @@ function __c96(j: number): any {
         ),
       ).annotate({ identifier: "ListMachineEventsRequest" });
     case 1:
-      return S.suspend(() => __S(801, __c25, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(897, __c28, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMachineEventsResponse",
       });
   }
 }
-function __c97(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7369,14 +7535,14 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "ListenSocket" });
     case 2:
-      return S.Array(__S(3105, __c97, 1));
+      return S.Array(__S(3201, __c100, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           command: S.optional(S.String),
           cpu: S.optional(S.Number),
           directory: S.optional(S.String),
-          listen_sockets: S.optional(__S(3106, __c97, 2)),
+          listen_sockets: S.optional(__S(3202, __c100, 2)),
           pid: S.optional(S.Number),
           rss: S.optional(S.Number),
           rtime: S.optional(S.Number),
@@ -7384,14 +7550,14 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "ProcessStat" });
     case 4:
-      return S.Array(__S(3107, __c97, 3));
+      return S.Array(__S(3203, __c100, 3));
     case 5:
-      return S.suspend(() => __S(3108, __c97, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3204, __c100, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMachineProcessesResponse",
       });
   }
 }
-function __c98(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7408,62 +7574,11 @@ function __c98(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{app_name}/machines", code: 200 })),
       ).annotate({ identifier: "ListMachinesRequest" });
     case 1:
-      return S.Array(__S(836, __c26, 4));
+      return S.Array(__S(932, __c29, 4));
     case 2:
-      return S.suspend(() => __S(3137, __c98, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3233, __c101, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMachinesResponse",
       });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          header: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/tokens/authenticate", code: 200 })),
-      ).annotate({ identifier: "AuthenticateTokenRequest" });
-    case 1:
-      return S.Array(__S(3203, __c100, 3));
-    case 2:
-      return S.suspend(() => __S(3169, __c99, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "AuthenticateTokenResponse",
-      });
-  }
-}
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          caveats: S.optional(__S(3232, __c101, 0)),
-        }),
-      ).annotate({ identifier: "MacaroonCaveatSet" });
-    case 1:
-      return S.Array(S.Number);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          kid: S.optional(__S(3201, __c100, 1)),
-          proof: S.optional(S.Boolean),
-          rnd: S.optional(__S(3201, __c100, 1)),
-        }),
-      ).annotate({ identifier: "MacaroonNonce" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          caveats: S.optional(__S(3200, __c100, 0)),
-          header: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          nonce: S.optional(__S(3202, __c100, 2).pipe(T.SensitiveValue({}))),
-          permission_token: S.optional(__S(3201, __c100, 1).pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "RootVerifiedToken" });
-  }
-}
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
   }
 }
 function __c102(j: number): any {
@@ -7484,9 +7599,9 @@ function __c102(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          guest: S.optional(__S(736, __c23, 0)),
+          guest: S.optional(__S(832, __c26, 0)),
           image: S.optional(S.String),
-          metadata: S.optional(__S(768, __c24, 0)),
+          metadata: S.optional(__S(864, __c27, 0)),
         }),
       ).annotate({ identifier: "MachineOverviewConfig" });
     case 2:
@@ -7509,7 +7624,7 @@ function __c102(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          error_regions: S.optional(__S(3648, __c114, 0)),
+          error_regions: S.optional(__S(4064, __c127, 0)),
           last_machine_id: S.optional(S.String),
           last_updated_at: S.optional(S.String),
           machines: S.optional(__S(3267, __c102, 3)),
@@ -7536,7 +7651,7 @@ function __c103(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          user_config: S.optional(__S(916, __c28, 20)),
+          user_config: S.optional(__S(1012, __c31, 20)),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "MachineVersion" });
@@ -7560,7 +7675,7 @@ function __c104(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attached_apps: S.optional(__S(1056, __c33, 0)),
+          attached_apps: S.optional(__S(1152, __c36, 0)),
           created_at: S.optional(S.String),
           deleted_at: S.optional(S.String),
           id: S.optional(S.String),
@@ -7624,7 +7739,7 @@ function __c106(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1056, __c33, 0)),
+          data: S.optional(__S(1152, __c36, 0)),
         }),
       ).annotate({ identifier: "ListPostgresDatabasesResponse" });
   }
@@ -7710,7 +7825,7 @@ function __c109(j: number): any {
         ),
       ).annotate({ identifier: "ListPostgresUsersRequest" });
     case 1:
-      return S.Array(__S(1312, __c41, 0));
+      return S.Array(__S(1408, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7730,7 +7845,7 @@ function __c110(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{app_name}/secretkeys", code: 200 })),
       ).annotate({ identifier: "ListSecretKeysRequest" });
     case 1:
-      return S.Array(__S(2912, __c91, 0));
+      return S.Array(__S(3008, __c94, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7744,6 +7859,57 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          header: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/tokens/authenticate", code: 200 })),
+      ).annotate({ identifier: "AuthenticateTokenRequest" });
+    case 1:
+      return S.Array(__S(3587, __c112, 3));
+    case 2:
+      return S.suspend(() => __S(3553, __c111, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "AuthenticateTokenResponse",
+      });
+  }
+}
+function __c112(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          caveats: S.optional(__S(3616, __c113, 0)),
+        }),
+      ).annotate({ identifier: "MacaroonCaveatSet" });
+    case 1:
+      return S.Array(S.Number);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kid: S.optional(__S(3585, __c112, 1)),
+          proof: S.optional(S.Boolean),
+          rnd: S.optional(__S(3585, __c112, 1)),
+        }),
+      ).annotate({ identifier: "MacaroonNonce" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          caveats: S.optional(__S(3584, __c112, 0)),
+          header: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          nonce: S.optional(__S(3586, __c112, 2).pipe(T.SensitiveValue({}))),
+          permission_token: S.optional(__S(3585, __c112, 1).pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "RootVerifiedToken" });
+  }
+}
+function __c113(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           app_name: S.String.pipe(T.Label()),
           min_version: S.optional(S.String.pipe(T.Query())),
           show_secrets: S.optional(S.Boolean.pipe(T.Query())),
@@ -7752,80 +7918,18 @@ function __c111(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          secrets: S.optional(__S(3584, __c112, 0)),
+          secrets: S.optional(__S(3680, __c115, 0)),
         }),
       ).annotate({ identifier: "AppSecrets" });
   }
 }
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2848, __c89, 0));
-  }
-}
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.Number),
-          app_feature: S.optional(S.String),
-          app_name: S.optional(S.String),
-          command: S.optional(__S(3648, __c114, 0)),
-          machine_feature: S.optional(S.String),
-          machine_id: S.optional(S.String),
-          mutation: S.optional(S.String),
-          org_feature: S.optional(S.String),
-          org_slug: S.optional(S.String),
-          source_machine: S.optional(S.String),
-          storage_object: S.optional(S.String),
-          volume_id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MainTokenAccess" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          access: S.optional(__S(3616, __c113, 0)),
-          header: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/tokens/authorize", code: 200 })),
-      ).annotate({ identifier: "AuthorizeTokenRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.Number),
-          app_feature: S.optional(S.String),
-          appid: S.optional(S.Number),
-          cluster: S.optional(S.String),
-          command: S.optional(__S(3648, __c114, 0)),
-          feature: S.optional(S.String),
-          machine: S.optional(S.String),
-          machine_feature: S.optional(S.String),
-          mutation: S.optional(S.String),
-          network_name: S.optional(S.String),
-          orgid: S.optional(S.Number),
-          sourceApp: S.optional(S.String),
-          sourceMachine: S.optional(S.String),
-          sourceOrganization: S.optional(S.String),
-          storage_object: S.optional(S.String),
-          volume: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FlyioAccess" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          access: S.optional(__S(3618, __c113, 2)),
-          verified_token: S.optional(__S(3203, __c100, 3)),
-        }),
-      ).annotate({ identifier: "AuthorizeResponse" });
-  }
-}
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
 function __c115(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(2944, __c92, 0));
+  }
+}
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7837,14 +7941,14 @@ function __c115(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{app_name}/volumes", code: 200 })),
       ).annotate({ identifier: "ListVolumesRequest" });
     case 1:
-      return S.Array(__S(1472, __c46, 0));
+      return S.Array(__S(1568, __c49, 0));
     case 2:
-      return S.suspend(() => __S(3681, __c115, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3713, __c116, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListVolumesResponse",
       });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7872,14 +7976,14 @@ function __c116(j: number): any {
         }),
       ).annotate({ identifier: "VolumeSnapshot" });
     case 2:
-      return S.Array(__S(3713, __c116, 1));
+      return S.Array(__S(3745, __c117, 1));
     case 3:
-      return S.suspend(() => __S(3714, __c116, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3746, __c117, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListVolumeSnapshotsResponse",
       });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7910,13 +8014,13 @@ function __c117(j: number): any {
           created_at: S.optional(S.String),
           encrypted: S.optional(S.Boolean),
           fstype: S.optional(S.String),
-          host_features: S.optional(__S(3648, __c114, 0)),
+          host_features: S.optional(__S(4064, __c127, 0)),
           host_status: S.optional(S.String),
           id: S.optional(S.String),
           name: S.optional(S.String),
           preferred_host_features_matched: S.optional(S.Boolean),
           region: S.optional(S.String),
-          required_host_features: S.optional(__S(3648, __c114, 0)),
+          required_host_features: S.optional(__S(4064, __c127, 0)),
           size_gb: S.optional(S.Number),
           snapshot_retention: S.optional(S.Number),
           state: S.optional(S.String),
@@ -7926,19 +8030,19 @@ function __c117(j: number): any {
         }),
       ).annotate({ identifier: "OrgVolume" });
     case 2:
-      return S.Array(__S(3745, __c117, 1));
+      return S.Array(__S(3777, __c118, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           last_updated_at: S.optional(S.String),
           last_volume_id: S.optional(S.String),
           next_cursor: S.optional(S.String),
-          volumes: S.optional(__S(3746, __c117, 2)),
+          volumes: S.optional(__S(3778, __c118, 2)),
         }),
       ).annotate({ identifier: "OrgVolumesResponse" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7957,13 +8061,13 @@ function __c118(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c1, 0)),
+          data: S.optional(__S(416, __c13, 0)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "LeaseOkResponse" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7971,7 +8075,7 @@ function __c119(j: number): any {
           app_name: S.String.pipe(T.Label()),
           machine_id: S.String.pipe(T.Label()),
           machine_version: S.optional(S.String),
-          metadata: S.optional(__S(768, __c24, 0)),
+          metadata: S.optional(__S(864, __c27, 0)),
           updated_at: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -7983,7 +8087,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "PatchMachineMetadataRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8007,20 +8111,20 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "PostgresQueryColumn" });
     case 2:
-      return S.Array(__S(3841, __c120, 1));
+      return S.Array(__S(3873, __c121, 1));
     case 3:
-      return S.Array(__S(3232, __c101, 0));
+      return S.Array(__S(3616, __c113, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(__S(3842, __c120, 2)),
+          columns: S.optional(__S(3874, __c121, 2)),
           row_count: S.optional(S.Number),
-          rows: S.optional(__S(3843, __c120, 3)),
+          rows: S.optional(__S(3875, __c121, 3)),
         }),
       ).annotate({ identifier: "PostgresQueryResponse" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8052,16 +8156,16 @@ function __c121(j: number): any {
         }),
       ).annotate({ identifier: "PostgresActiveQuery" });
     case 2:
-      return S.Array(__S(3873, __c121, 1));
+      return S.Array(__S(3905, __c122, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3874, __c121, 2)),
+          data: S.optional(__S(3906, __c122, 2)),
         }),
       ).annotate({ identifier: "ListPostgresActiveQueriesResponse" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8090,16 +8194,16 @@ function __c122(j: number): any {
         }),
       ).annotate({ identifier: "PostgresSlowQuery" });
     case 2:
-      return S.Array(__S(3905, __c122, 1));
+      return S.Array(__S(3937, __c123, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3906, __c122, 2)),
+          data: S.optional(__S(3938, __c123, 2)),
         }),
       ).annotate({ identifier: "ListPostgresSlowQueriesResponse" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8116,7 +8220,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "PostgresUsersCredentialsRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8128,12 +8232,74 @@ function __c124(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3968, __c124, 0)),
+          data: S.optional(__S(4000, __c125, 0)),
         }),
       ).annotate({ identifier: "GetPostgresUserCredentialsResponse" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.Number),
+          app_feature: S.optional(S.String),
+          app_name: S.optional(S.String),
+          command: S.optional(__S(4064, __c127, 0)),
+          machine_feature: S.optional(S.String),
+          machine_id: S.optional(S.String),
+          mutation: S.optional(S.String),
+          org_feature: S.optional(S.String),
+          org_slug: S.optional(S.String),
+          source_machine: S.optional(S.String),
+          storage_object: S.optional(S.String),
+          volume_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MainTokenAccess" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.optional(__S(4032, __c126, 0)),
+          header: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/tokens/authorize", code: 200 })),
+      ).annotate({ identifier: "AuthorizeTokenRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.Number),
+          app_feature: S.optional(S.String),
+          appid: S.optional(S.Number),
+          cluster: S.optional(S.String),
+          command: S.optional(__S(4064, __c127, 0)),
+          feature: S.optional(S.String),
+          machine: S.optional(S.String),
+          machine_feature: S.optional(S.String),
+          mutation: S.optional(S.String),
+          network_name: S.optional(S.String),
+          orgid: S.optional(S.Number),
+          sourceApp: S.optional(S.String),
+          sourceMachine: S.optional(S.String),
+          sourceOrganization: S.optional(S.String),
+          storage_object: S.optional(S.String),
+          volume: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FlyioAccess" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.optional(__S(4034, __c126, 2)),
+          verified_token: S.optional(__S(3587, __c112, 3)),
+        }),
+      ).annotate({ identifier: "AuthorizeResponse" });
+  }
+}
+function __c127(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8157,126 +8323,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "MainReclaimMemoryResponse" });
   }
 }
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          app_name: S.String.pipe(T.Label()),
-          hostname: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/apps/{app_name}/certificates/{hostname}/check",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CheckAppCertificateRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          a: S.optional(__S(3648, __c114, 0)),
-          aaaa: S.optional(__S(3648, __c114, 0)),
-          acme_challenge_cname: S.optional(S.String),
-          cname: S.optional(__S(3648, __c114, 0)),
-          ownership_txt: S.optional(S.String),
-          resolved_addresses: S.optional(__S(3648, __c114, 0)),
-          soa: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DNSRecords" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          acme_requested: S.optional(S.Boolean),
-          certificates: S.optional(__S(4067, __c127, 3)),
-          configured: S.optional(S.Boolean),
-          dns_provider: S.optional(S.String),
-          dns_records: S.optional(__S(4033, __c126, 1)),
-          dns_requirements: S.optional(__S(4070, __c127, 6)),
-          hostname: S.optional(S.String),
-          key_types: S.optional(__S(3648, __c114, 0)),
-          rate_limited_until: S.optional(S.String),
-          status: S.optional(S.String),
-          validation: S.optional(__S(4071, __c127, 7)),
-          validation_errors: S.optional(__S(4073, __c127, 9)),
-        }),
-      ).annotate({ identifier: "CertificateCheckResponse" });
-  }
-}
-function __c127(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          certificate_authority: S.optional(S.String),
-          expires_at: S.optional(S.String),
-          key_type: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IssuedCertificate" });
-    case 1:
-      return S.Array(__S(4064, __c127, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          created_at: S.optional(S.String),
-          expires_at: S.optional(S.String),
-          issued: S.optional(__S(4065, __c127, 1)),
-          issuer: S.optional(S.String),
-          source: S.optional(S.String),
-          status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CertificateEntry" });
-    case 3:
-      return S.Array(__S(4066, __c127, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          target: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AcmeChallenge" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          app_value: S.optional(S.String),
-          name: S.optional(S.String),
-          org_value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OwnershipVerification" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          a: S.optional(__S(3648, __c114, 0)),
-          aaaa: S.optional(__S(3648, __c114, 0)),
-          acme_challenge: S.optional(__S(4068, __c127, 4)),
-          cname: S.optional(S.String),
-          ownership: S.optional(__S(4069, __c127, 5)),
-        }),
-      ).annotate({ identifier: "DNSRequirements" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          alpn_configured: S.optional(S.Boolean),
-          dns_configured: S.optional(S.Boolean),
-          http_configured: S.optional(S.Boolean),
-          ownership_txt_configured: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CertificateValidation" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.String),
-          message: S.optional(S.String),
-          remediation: S.optional(S.String),
-          timestamp: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CertificateValidationError" });
-    case 9:
-      return S.Array(__S(4072, __c127, 8));
-  }
-}
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8284,7 +8331,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "RequestKmsTokenRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8295,7 +8342,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "RequestOidcTokenRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8315,7 +8362,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "RestartMachineRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8330,7 +8377,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "RestorePostgresRequest" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8348,7 +8395,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "RotatePostgresUserPasswordRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8366,7 +8413,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "SetMachineMemoryLimitRequest" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8385,7 +8432,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "SetSecretKeyRequest" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8403,7 +8450,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "SignalMachineRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8426,32 +8473,6 @@ function __c136(j: number): any {
           signature: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignSecretkeyResponse" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          app_name: S.String.pipe(T.Label()),
-          machine_id: S.String.pipe(T.Label()),
-          lease_nonce: S.optional(S.String.pipe(T.Header("fly-machine-lease-nonce"))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/apps/{app_name}/machines/{machine_id}/start",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "StartMachineRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          migrated: S.optional(S.Boolean),
-          new_host: S.optional(S.String),
-          previous_state: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StartMachineResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

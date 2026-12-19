@@ -96,10 +96,10 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "expo", mirror: "expo-eas" },
   { package: "fly-io" },
   { package: "forgejo" },
-  { package: "gcp" },
   { package: "github" },
   // GitLab's OpenAPI 3 description, from the gitlab-org/gitlab repository.
   { package: "gitlab" },
+  { package: "google", mirror: "gcp" },
   { package: "grafana" },
   { package: "grafana-cloud" },
   { package: "growthbook" },

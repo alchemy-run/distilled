@@ -274,7 +274,7 @@ The protocol wires the parse error:
   `@distilled.cloud/core/response-validation` on every 2xx path that returns
   the operation output — after wire→TS key mapping, before `wrapSensitive`.
   `packages/core/src/protocol-rest.ts` is the reference. Its type is read
-  from its methods (copy `packages/gcp/src/protocol.ts`):
+  from its methods (copy `packages/google/src/protocol.ts`):
   `const methods = { encode, decode } satisfies Protocol<unknown, unknown>;
   export const <Pkg>Protocol: ProtocolOf<typeof methods> = methods;`
 
