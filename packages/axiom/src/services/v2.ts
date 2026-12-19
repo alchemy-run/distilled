@@ -358,6 +358,8 @@ export interface CreateCorrelationRequest {
 export interface Correlation {
   /** Time the correlation group was created, in RFC 3339 format. */
   createdAt: string;
+  /** Unique ID of the correlation group */
+  id: string;
   /** Name of the logs dataset. Omitted when the correlation group has no logs dataset. */
   logsDataset?: string | undefined;
   /** Name of the metrics dataset. Omitted when the correlation group has no metrics dataset. */
@@ -4716,6 +4718,7 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String,
+          id: S.String,
           logsDataset: S.optional(S.String),
           metricsDataset: S.optional(S.String),
           name: S.String,
