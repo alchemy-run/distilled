@@ -20,6 +20,7 @@ import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -169,44 +170,34 @@ export const makeClientCredentials = (
     const client = yield* HttpClient.HttpClient;
     const apiBaseUrl = config.apiBaseUrl ?? apiBaseUrlForDomain(config.domain);
     const tenantRoot = tenantRootForDomain(config.domain);
-    const exchange = Effect.suspend(() => {
-      let status: number | undefined;
-      const tapped = HttpClient.tap(client, (response) =>
-        Effect.sync(() => {
-          status = response.status;
-        }),
-      );
-      return loadModule(() => import("./token-operation.ts")).pipe(
-        Effect.flatMap(({ postOauthToken }) =>
-          postOauthToken({
-            grant_type: "client_credentials",
-            client_id: config.clientId,
-            client_secret: config.clientSecret,
-            audience: config.audience ?? managementAudienceForDomain(config.domain),
-          }).pipe(
-            Effect.provide(lenient),
-            Effect.provideService(TokenBaseUrl, tenantRoot),
-            Effect.provideService(HttpClient.HttpClient, tapped),
-          ),
-        ),
-        Effect.mapError((cause) => {
-          const reason = failureReason(cause);
-          return exchangeFailed(status === undefined ? reason : `${status} ${reason}`, status);
-        }),
-        Effect.flatMap((issued): Effect.Effect<CachedToken, TokenRequestFailed> => {
-          const token = reveal(issued?.access_token);
-          if (typeof token !== "string" || typeof issued.expires_in !== "number") {
-            return Effect.fail(
-              exchangeFailed("unexpected token response: no access_token or expires_in", status),
-            );
-          }
-          return Effect.succeed({
-            config: { token: Redacted.make(token), domain: config.domain, apiBaseUrl },
-            refreshAt: Date.now() + issued.expires_in * 1000 - TOKEN_REFRESH_WINDOW_MS,
-          });
-        }),
-      );
-    });
+    const exchange = loadModule(() => import("./token-operation.ts")).pipe(
+      Effect.flatMap(({ postOauthToken }) =>
+        postOauthToken({
+          grant_type: "client_credentials",
+          client_id: config.clientId,
+          client_secret: config.clientSecret,
+          audience: config.audience ?? managementAudienceForDomain(config.domain),
+        }).pipe(Effect.provide(lenient), Effect.provideService(TokenBaseUrl, tenantRoot)),
+      ),
+      Effect.provideService(HttpClient.HttpClient, client),
+      Effect.mapError((cause) => {
+        const status = responseStatusOf(cause);
+        const reason = failureReason(cause);
+        return exchangeFailed(status === undefined ? reason : `${status} ${reason}`, status);
+      }),
+      Effect.flatMap((issued): Effect.Effect<CachedToken, TokenRequestFailed> => {
+        const token = reveal(issued?.access_token);
+        if (typeof token !== "string" || typeof issued.expires_in !== "number") {
+          return Effect.fail(
+            exchangeFailed("unexpected token response: no access_token or expires_in"),
+          );
+        }
+        return Effect.succeed({
+          config: { token: Redacted.make(token), domain: config.domain, apiBaseUrl },
+          refreshAt: Date.now() + issued.expires_in * 1000 - TOKEN_REFRESH_WINDOW_MS,
+        });
+      }),
+    );
     return refreshing(exchange, (cached) => cached.refreshAt, {
       onTimeout: (timeoutMs) =>
         new TokenRequestFailed({
