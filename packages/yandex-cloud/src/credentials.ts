@@ -29,7 +29,6 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -81,15 +80,10 @@ const exchanging = (
 ): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, never, HttpClient.HttpClient> =>
   Effect.gen(function* () {
     let status: number | undefined;
-    const client = HttpClient.tap(
-      HttpClient.mapRequest(
-        yield* HttpClient.HttpClient,
-        HttpClientRequest.removeHeader("authorization"),
-      ),
-      (response) =>
-        Effect.sync(() => {
-          status = response.status;
-        }),
+    const client = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
+      Effect.sync(() => {
+        status = response.status;
+      }),
     );
     const mint = Effect.all([
       request,
@@ -98,7 +92,6 @@ const exchanging = (
       Effect.flatMap(([input, IamToken]) =>
         IamToken.createIamToken(input).pipe(
           Effect.provide(lenient),
-          Effect.provideService(Credentials, Effect.succeed({ iamToken: Redacted.make("") })),
           Effect.provideService(HttpClient.HttpClient, client),
         ),
       ),
