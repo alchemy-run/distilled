@@ -236,18 +236,24 @@ const BOTH_METHODS =
   "TAILSCALE_API_KEY and TAILSCALE_OAUTH_CLIENT_ID/TAILSCALE_OAUTH_CLIENT_SECRET cannot both be set";
 
 /** An empty variable counts as unset. */
-const nonEmpty = (value: Option.Option<Redacted.Redacted<string>>) =>
+const nonEmptyRedacted = (value: Option.Option<Redacted.Redacted<string>>) =>
   Option.filter(value, (v) => Redacted.value(v).length > 0);
+
+const nonEmptyString = (value: Option.Option<string>) => Option.filter(value, (v) => v.length > 0);
 
 const EnvConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: EffectConfig.option(EffectConfig.Redacted("TAILSCALE_API_KEY")).pipe(
-    EffectConfig.map(nonEmpty),
+    EffectConfig.map(nonEmptyRedacted),
   ),
-  clientId: EffectConfig.option(EffectConfig.String("TAILSCALE_OAUTH_CLIENT_ID")),
+  clientId: EffectConfig.option(EffectConfig.String("TAILSCALE_OAUTH_CLIENT_ID")).pipe(
+    EffectConfig.map(nonEmptyString),
+  ),
   clientSecret: EffectConfig.option(EffectConfig.Redacted("TAILSCALE_OAUTH_CLIENT_SECRET")).pipe(
-    EffectConfig.map(nonEmpty),
+    EffectConfig.map(nonEmptyRedacted),
   ),
-  origin: EffectConfig.option(EffectConfig.String("TAILSCALE_BASE_URL")),
+  origin: EffectConfig.option(EffectConfig.String("TAILSCALE_BASE_URL")).pipe(
+    EffectConfig.map(nonEmptyString),
+  ),
 });
 
 /**
