@@ -3311,7 +3311,7 @@ export interface UpdateFolderPermissionsRequest {
   folder_uid: string;
   items?: UpdateFolderPermissionsRequestItemsList | undefined;
 }
-/** Kind of library element to update. Use 1 for a library panel. */
+/** Kind of element to create, Use 1 for library panels or 2 for c. Description: - 1 - library panels */
 export type UpdateLibraryElementRequestKind = 1;
 export interface UpdateLibraryElementRequest {
   library_element_uid: string;
@@ -3319,15 +3319,15 @@ export interface UpdateLibraryElementRequest {
   folderId?: number | undefined;
   /** UID of the folder where the library element is stored. */
   folderUid?: string | undefined;
-  /** Kind of library element to update. Use 1 for a library panel. */
-  kind: UpdateLibraryElementRequestKind | (number & {});
+  /** Kind of element to create, Use 1 for library panels or 2 for c. Description: - 1 - library panels */
+  kind?: UpdateLibraryElementRequestKind | (number & {}) | undefined;
   /** The JSON model for the library element. */
   model?: unknown | undefined;
   /** Name of the library element. */
   name?: string | undefined;
   uid?: string | undefined;
-  /** Current version of the library element. Use result.version from GET /api/library-elements/{uid}. */
-  version: number;
+  /** Version of the library element you are updating. */
+  version?: number | undefined;
 }
 export interface UpdateOrgRequest {
   org_id: number;
@@ -11465,11 +11465,11 @@ function __c175(j: number): any {
           library_element_uid: S.String.pipe(T.Label()),
           folderId: S.optional(S.Number),
           folderUid: S.optional(S.String),
-          kind: S.Number,
+          kind: S.optional(S.Number),
           model: S.optional(S.Unknown),
           name: S.optional(S.String),
           uid: S.optional(S.String),
-          version: S.Number,
+          version: S.optional(S.Number),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/library-elements/{library_element_uid}", code: 200 }),
         ),
