@@ -190,7 +190,8 @@ export const fromContainer: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*
 /**
  * Credentials with no token, for the calls Modal serves before one exists:
  * the browser token flow (`createTokenFlow` / `waitTokenFlow`), which is how
- * `modal token new` gets a token pair.
+ * `modal token new` gets a token pair. Those calls send no credentials, so
+ * they need this layer only to reach another `apiBaseUrl`.
  *
  * @example
  * ```ts

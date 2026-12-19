@@ -57,6 +57,7 @@ const spec: SdkSpec = {
     commonErrorType: "ModalOpError",
     serviceErrors: "ModalServiceErrors",
     protocol: "ModalProtocol",
+    noAuth: { protocol: "ModalPublicProtocol", contextType: "ModalPublicOpContext" },
     retry: "Retry.Retry",
     // Every call takes an optional `maxMessageBytes` (core max-message-bytes.ts).
     callInput: {
