@@ -88,6 +88,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "docker" },
   { package: "dokploy" },
   { package: "doppler" },
+  { package: "dropbox" },
   { package: "e2b" },
   { package: "elasticsearch" },
   { package: "entire" },
