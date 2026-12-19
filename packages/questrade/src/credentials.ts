@@ -36,6 +36,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -130,22 +131,15 @@ export const redeemRefreshToken = (
   loginUrl: string = DEFAULT_LOGIN_URL,
 ): Effect.Effect<Tokens, TokenRequestFailed, HttpClient.HttpClient> =>
   Effect.gen(function* () {
-    const client = yield* HttpClient.HttpClient;
-    let status: number | undefined;
-    const tapped = HttpClient.tap(client, (response) =>
-      Effect.sync(() => {
-        status = response.status;
-      }),
-    );
     const answer = yield* loadModule(() => import("./token-operation.ts")).pipe(
       Effect.flatMap(({ createAccessToken }) =>
         createAccessToken({ grant_type: "refresh_token", refresh_token: refreshToken }).pipe(
           Effect.provide(lenient),
           Effect.provideService(LoginUrl, loginUrl),
-          Effect.provideService(HttpClient.HttpClient, tapped),
         ),
       ),
       Effect.mapError((cause) => {
+        const status = responseStatusOf(cause);
         if (status === undefined) {
           return tokenError(`request to ${loginUrl} failed: ${cause.message || cause._tag}`);
         }
@@ -173,16 +167,12 @@ export const redeemRefreshToken = (
       typeof refresh_token !== "string" ||
       typeof api_server !== "string"
     ) {
-      return yield* tokenError(
-        "the answer has no access_token, refresh_token or api_server",
-        status,
-      );
+      return yield* tokenError("the answer has no access_token, refresh_token or api_server");
     }
     if (!isQuestradeApiServer(api_server)) {
       return yield* tokenError(
         `the answer names api_server ${JSON.stringify(String(api_server))}, ` +
           "which is not an https: URL on a questrade.com host",
-        status,
       );
     }
     return {
