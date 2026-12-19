@@ -30,6 +30,7 @@ import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -116,12 +117,6 @@ export const makeClientCredentials = (
         status,
       });
     const exchange = Effect.gen(function* () {
-      let status: number | undefined;
-      const tapped = HttpClient.tap(client, (response) =>
-        Effect.sync(() => {
-          status = response.status;
-        }),
-      );
       const { createAccessToken } = yield* loadModule(() => import("./token-operation.ts")).pipe(
         Effect.mapError((cause) => requestFailed(cause.message, undefined)),
       );
@@ -136,12 +131,14 @@ export const makeClientCredentials = (
           Credentials,
           Effect.succeed({ accessToken: Redacted.make(""), apiBaseUrl }),
         ),
-        Effect.provideService(HttpClient.HttpClient, tapped),
-        Effect.mapError((cause) => requestFailed(cause.message || cause._tag, status)),
+        Effect.provideService(HttpClient.HttpClient, client),
+        Effect.mapError((cause) =>
+          requestFailed(cause.message || cause._tag, responseStatusOf(cause)),
+        ),
       );
       const accessToken = reveal(token?.access_token);
       if (typeof accessToken !== "string" || typeof token.expires_in !== "number") {
-        return yield* requestFailed("the response has no access_token or expires_in", status);
+        return yield* requestFailed("the response has no access_token or expires_in", undefined);
       }
       return {
         config: { accessToken: Redacted.make(accessToken), apiBaseUrl },

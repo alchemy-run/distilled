@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { isHostLabel } from "@distilled.cloud/core/protocol-http";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { additionalProperties } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Console from "effect/Console";
@@ -476,8 +477,7 @@ export const makeAuthService = () =>
             })
           : Redacted.make(ssoToken.accessToken);
 
-        let status: number | undefined;
-        const failed = (detail?: string) =>
+        const failed = (detail?: string, status?: number) =>
           new SsoPortalError({
             message: `AWS SSO portal did not return roleCredentials for profile=${profileName} (account=${sso_account_id} role=${sso_role_name}${status ? `, status=${status}` : ""}${detail ? `, ${detail}` : ""}). ${REFRESH_MESSAGE}`,
             profile: profileName,
@@ -505,19 +505,13 @@ export const makeAuthService = () =>
                   ),
                 ),
               ),
-              Effect.provideService(
-                HttpClient.HttpClient,
-                HttpClient.tap(client, (response) =>
-                  Effect.sync(() => {
-                    status = response.status;
-                  }),
-                ),
-              ),
+              Effect.provideService(HttpClient.HttpClient, client),
             ),
           ),
           Effect.mapError((cause) =>
             failed(
               `${"code" in cause ? cause.code : cause._tag}${cause.message ? `: ${cause.message}` : ""}`,
+              responseStatusOf(cause),
             ),
           ),
         );
