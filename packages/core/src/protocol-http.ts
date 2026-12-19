@@ -573,6 +573,12 @@ export interface BuildRequestOptions {
    * members keep their own spelling.
    */
   readonly queryStyle?: "dotted" | "brackets";
+  /**
+   * The `Accept` header to send when nothing else sets one: neither a
+   * modeled `Accept` member, `headers`, nor the operation's `Http({ accept })`.
+   * The REST protocol passes the media type of the operation's response.
+   */
+  readonly accept?: string;
 }
 
 /**
@@ -980,6 +986,7 @@ const requestOrThrow = (
     unknownKeyToWire,
     emptyJsonBody,
     queryStyle,
+    accept: defaultAccept,
   }: BuildRequestOptions,
   plan: RequestPlan,
   inputObj: Record<string, unknown>,
@@ -1105,6 +1112,11 @@ const requestOrThrow = (
       : value;
     bodyKeys++;
     hasBodyMembers = true;
+  }
+
+  const accept = http.accept ?? defaultAccept;
+  if (accept !== undefined && !Object.keys(headers).some((k) => k.toLowerCase() === "accept")) {
+    headers.accept = accept;
   }
 
   const qs = query === undefined ? "" : query.toString();

@@ -769,4 +769,4 @@ export const grpcProtocol = <
   | StatusError
   | GrpcProtocolError,
   CredentialsRequirements
-> => grpcMethods(restProtocolMethods(options), options);
+> => grpcMethods(restProtocolMethods(options, { defaultAccept: false }), options);
