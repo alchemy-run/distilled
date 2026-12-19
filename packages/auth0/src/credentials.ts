@@ -47,6 +47,18 @@ export const apiBaseUrlForDomain = (domain: string): string => `https://${hostOf
 export const managementAudienceForDomain = (domain: string): string =>
   `https://${hostOf(domain)}/api/v2/`;
 
+/** The tenant root, `https://{domain}`, where the Authentication API lives. */
+export const tenantRootForDomain = (domain: string): string => `https://${hostOf(domain)}`;
+
+/**
+ * The tenant root `postOauthToken` is sent to. Unset, it is the root of the
+ * provided `Credentials`' domain.
+ */
+export const TokenBaseUrl = /*@__PURE__*/ Context.Reference<string | undefined>(
+  "@distilled.cloud/auth0/TokenBaseUrl",
+  { defaultValue: () => undefined },
+);
+
 /** The tenant's OAuth token endpoint, `https://{domain}/oauth/token`. */
 export const tokenUrlForDomain = (domain: string): string =>
   `https://${hostOf(domain)}/oauth/token`;
@@ -156,7 +168,7 @@ export const makeClientCredentials = (
     yield* checkDomain(config.domain);
     const client = yield* HttpClient.HttpClient;
     const apiBaseUrl = config.apiBaseUrl ?? apiBaseUrlForDomain(config.domain);
-    const host = hostOf(config.domain);
+    const tenantRoot = tenantRootForDomain(config.domain);
     const exchange = Effect.suspend(() => {
       let status: number | undefined;
       const tapped = HttpClient.tap(client, (response) =>
@@ -173,14 +185,7 @@ export const makeClientCredentials = (
             audience: config.audience ?? managementAudienceForDomain(config.domain),
           }).pipe(
             Effect.provide(lenient),
-            Effect.provideService(
-              Credentials,
-              Effect.succeed({
-                token: Redacted.make(""),
-                domain: config.domain,
-                apiBaseUrl: `https://${host}`,
-              }),
-            ),
+            Effect.provideService(TokenBaseUrl, tenantRoot),
             Effect.provideService(HttpClient.HttpClient, tapped),
           ),
         ),

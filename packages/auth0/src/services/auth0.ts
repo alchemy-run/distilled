@@ -6,7 +6,13 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { Auth0ServiceErrors } from "../errors.ts";
 import { paginateOffset, paginateCursor } from "../pagination.ts";
-import { Auth0Protocol, type Auth0OpError, type Auth0OpContext } from "../protocol.ts";
+import {
+  Auth0Protocol,
+  Auth0PublicProtocol,
+  type Auth0PublicOpContext,
+  type Auth0OpError,
+  type Auth0OpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -25604,13 +25610,13 @@ export const postOauthToken: API.OperationMethod<
   PostOauthTokenRequest,
   PostOauthTokenResponseContent,
   PostOauthTokenError,
-  Auth0OpContext
+  Auth0PublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10688, __c334, 0) as any as S.Schema<PostOauthTokenRequest>,
   output: __S(10689, __c334, 1) as any as S.Schema<PostOauthTokenResponseContent>,
   errors: [],
   serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
+  protocol: Auth0PublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PostOauthToken",

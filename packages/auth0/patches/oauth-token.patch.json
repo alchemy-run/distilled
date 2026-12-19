@@ -1,5 +1,5 @@
 {
-  "description": "Adds `POST /oauth/token` with the client-credentials grant, which the client-credentials layer calls for a Management API token. It belongs to Auth0's Authentication API, so the Management API spec leaves it out; the spec names it only as `components.securitySchemes.oAuth2ClientCredentials.flows.clientCredentials.tokenUrl` (`/oauth/token/`, with the form parameter `audience: /api/v2/`). Request and response from Auth0's reference, https://auth0.com/docs/api/authentication/client-credential-flow/get-token: an `application/x-www-form-urlencoded` body with `grant_type=client_credentials`, `client_id`, `client_secret`, `audience` and an optional `organization`; a 200 `{ access_token, token_type, expires_in }`. The endpoint lives at the tenant root, so a caller sets the base URL to `https://{domain}`. `client_secret` and `access_token` are credentials, so they are sensitive.",
+  "description": "Adds `POST /oauth/token` with the client-credentials grant, which the client-credentials layer calls for a Management API token. It belongs to Auth0's Authentication API, so the Management API spec leaves it out; the spec names it only as `components.securitySchemes.oAuth2ClientCredentials.flows.clientCredentials.tokenUrl` (`/oauth/token/`, with the form parameter `audience: /api/v2/`). Request and response from Auth0's reference, https://auth0.com/docs/api/authentication/client-credential-flow/get-token: an `application/x-www-form-urlencoded` body with `grant_type=client_credentials`, `client_id`, `client_secret`, `audience` and an optional `organization`; a 200 `{ access_token, token_type, expires_in }`. The endpoint lives at the tenant root, so a caller sets the base URL to `https://{domain}`. `client_secret` and `access_token` are credentials, so they are sensitive. The operation takes no API credentials (`smithy.api#auth: []`): the client ID and secret in the body are the credential, and the reference's example request sends no `Authorization` header.",
   "patches": [
     {
       "op": "add",
@@ -20,6 +20,7 @@
           "target": "com.auth0.api#PostOauthTokenResponseContent"
         },
         "traits": {
+          "smithy.api#auth": [],
           "smithy.api#http": {
             "method": "POST",
             "uri": "/oauth/token",
