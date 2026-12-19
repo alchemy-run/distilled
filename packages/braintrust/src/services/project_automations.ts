@@ -1013,6 +1013,8 @@ export interface GetProjectAutomationRequest {
   ids?: Ids | undefined;
   /** Name of the project_automation to search for */
   project_automation_name?: string | undefined;
+  /** Project id */
+  project_id?: string | undefined;
   /** Filter search results to within a particular organization */
   org_name?: string | undefined;
 }
@@ -1551,7 +1553,7 @@ export const createProjectAutomation: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProjectAutomationRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ProjectAutomation>,
+  output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1568,8 +1570,8 @@ export const deleteProjectAutomation: API.OperationMethod<
   DeleteProjectAutomationError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteProjectAutomationRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ProjectAutomation>,
+  input: __S(96, __c3, 0) as any as S.Schema<DeleteProjectAutomationRequest>,
+  output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1588,8 +1590,8 @@ export const getProjectAutomation: API.PaginatedOperationMethod<
   ProjectAutomation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c3, 0) as any as S.Schema<GetProjectAutomationRequest>,
-    output: __S(14, __c3, 2) as any as S.Schema<GetProjectAutomationResponse>,
+    input: __S(129, __c4, 1) as any as S.Schema<GetProjectAutomationRequest>,
+    output: __S(131, __c4, 3) as any as S.Schema<GetProjectAutomationResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -1618,8 +1620,8 @@ export const getProjectAutomationByProjectAutomationId: API.OperationMethod<
   GetProjectAutomationByProjectAutomationIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetProjectAutomationByProjectAutomationIdRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ProjectAutomation>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetProjectAutomationByProjectAutomationIdRequest>,
+  output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1636,8 +1638,8 @@ export const putProjectAutomation: API.OperationMethod<
   PutProjectAutomationError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<PutProjectAutomationRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ProjectAutomation>,
+  input: __S(192, __c6, 0) as any as S.Schema<PutProjectAutomationRequest>,
+  output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1654,8 +1656,8 @@ export const updateProjectAutomation: API.OperationMethod<
   UpdateProjectAutomationError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateProjectAutomationRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ProjectAutomation>,
+  input: __S(224, __c7, 0) as any as S.Schema<UpdateProjectAutomationRequest>,
+  output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1673,7 +1675,7 @@ function __c0(j: number): any {
           project_id: S.String,
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          config: S.Unknown,
+          config: __S(84, __c2, 20),
         }).pipe(T.Http({ method: "POST", uri: "/v1/project_automation", code: 200 })),
       ).annotate({ identifier: "CreateProjectAutomationRequest" });
   }
@@ -1683,11 +1685,395 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+          value: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase0",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          secret_name: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateProjectAutomationRequestConfigCase0ActionCase0HeadersItemCase1",
+      });
+    case 2:
+      return S.Union([__S(32, __c1, 0), __S(33, __c1, 1)]);
+    case 3:
+      return S.Array(__S(34, __c1, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+          headers: S.optional(__S(35, __c1, 3)),
+          formatting_prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase0ActionCase0" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          workspace_id: S.String,
+          channel: S.String,
+          message_template: S.optional(S.String),
+          formatting_prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase0ActionCase1" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          routing_key_secret_name: S.String,
+          severity: S.String,
+          formatting_prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase0ActionCase2" });
+    case 7:
+      return S.Union([__S(36, __c1, 4), __S(37, __c1, 5), __S(38, __c1, 6)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          status: S.optional(S.String),
+          btql_filter: S.String,
+          interval_seconds: S.Number,
+          action: __S(39, __c1, 7),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase0" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase1ExportDefinitionCase0" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          btql_query: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase1ExportDefinitionCase2" });
+    case 11:
+      return S.Union([__S(41, __c1, 9), __S(41, __c1, 9), __S(42, __c1, 10)]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          idle_seconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TraceScope" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          group_by: S.String,
+          interval_seconds: S.optional(S.Number),
+          max_traces: S.optional(S.Number),
+          placement: S.String,
+          idle_seconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GroupScope" });
+    case 14:
+      return S.Union([__S(41, __c1, 9), __S(44, __c1, 12), __S(45, __c1, 13)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          role_arn: S.String,
+          external_id: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase1CredentialsCase0" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          service_account_email: S.String,
+          credential_name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase1CredentialsCase1" });
+    case 17:
+      return S.Union([__S(47, __c1, 15), __S(48, __c1, 16)]);
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          status: S.optional(S.String),
+          export_definition: __S(43, __c1, 11),
+          scope: S.optional(S.NullOr(__S(46, __c1, 14))),
+          export_path: S.String,
+          format: S.String,
+          interval_seconds: S.Number,
+          credentials: __S(49, __c1, 17),
+          batch_size: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase1" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          status: S.optional(S.String),
+          created_by_user_id: S.String,
+          object_type: S.String,
+          object_id: S.String,
+          query: S.String,
+          format: S.String,
+          batch_size: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase2" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          object_type: S.String,
+          retention_days: S.Number,
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase3" });
+    case 21:
+      return S.Array(S.String);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          status: S.optional(S.String),
+          environment_filter: S.optional(__S(53, __c1, 21)),
+          action: __S(39, __c1, 7),
+        }),
+      ).annotate({ identifier: "CreateProjectAutomationRequestConfigCase4" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value_column: S.String,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigThresholdCalculationOutput" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          btql_query: S.String,
+          output: __S(55, __c1, 23),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigThresholdCalculation" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          operator: S.String,
+          threshold: S.Number,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigThresholdPolicyCondition" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          condition: __S(57, __c1, 25),
+          pending_seconds: S.Number,
+          no_data_behavior: S.String,
+          renotify_interval_seconds: S.optional(S.NullOr(S.Number)),
+          notify_on_recovery: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigThresholdPolicy" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          calculation: __S(56, __c1, 24),
+          policy: __S(58, __c1, 26),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigThreshold" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          evaluation_interval_seconds: S.Number,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigWindowScheduleCase0" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          cron_expression: S.String,
+          timezone: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigWindowScheduleCase1" });
+    case 30:
+      return S.Union([__S(60, __c1, 28), __S(61, __c1, 29)]);
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          window_seconds: S.Number,
+          schedule: __S(62, __c1, 30),
+          evaluation_delay_seconds: S.Number,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigWindow" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          writing_style: S.String,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigLoopDigest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigLoopTarget" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          prompt: S.String,
+          digest: S.optional(__S(64, __c2, 0)),
+          include_trigger_input: S.optional(S.Boolean),
+          agent_slug: S.String,
+          auto_approve_tools: S.optional(__S(53, __c1, 21)),
+          harness: S.optional(S.String),
+          model: S.optional(S.String),
+          endpoint_name: S.optional(S.String),
+          reasoning_effort: S.optional(S.String),
+          target: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigLoop" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SavedPreprocessorIdCase0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          function_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SavedPreprocessorIdCase1" });
+    case 5:
+      return S.Union([__S(67, __c2, 3), __S(68, __c2, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          daily_target_usd: S.Number,
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigPatternsClassification" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          preprocessor: S.optional(__S(69, __c2, 5)),
+          classification: S.optional(__S(70, __c2, 6)),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfigPatterns" });
+    case 8:
+      return S.Array(__S(39, __c1, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          product_origin: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.String),
+          continuous: S.optional(S.Boolean),
+          threshold: S.optional(__S(59, __c1, 27)),
+          slack_threading: S.optional(S.Boolean),
+          window: __S(63, __c1, 31),
+          loop: S.optional(__S(66, __c2, 2)),
+          patterns: S.optional(__S(71, __c2, 7)),
+          actions: S.optional(__S(72, __c2, 8)),
+        }),
+      ).annotate({ identifier: "WindowedAutomationConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          id: S.optional(S.String),
+          version: S.optional(S.String),
+          name: S.optional(S.String),
+          function_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TopicAutomationConfigFacetFunctionsItem" });
+    case 11:
+      return S.Array(__S(74, __c2, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          function: __S(74, __c2, 10),
+          btql_filter: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TopicMapFunctionAutomation" });
+    case 13:
+      return S.Array(__S(76, __c2, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          experiment_id: S.String,
+        }),
+      ).annotate({ identifier: "TopicAutomationDataScopeCase2" });
+    case 15:
+      return S.Union([__S(41, __c1, 9), __S(41, __c1, 9), __S(78, __c2, 14)]);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.String,
+          to: S.String,
+        }),
+      ).annotate({ identifier: "TopicAutomationConfigBackfillTimeRangeCase1" });
+    case 17:
+      return S.Union([S.String, __S(80, __c2, 16)]);
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          status: S.optional(S.String),
+          sampling_rate: S.Number,
+          facet_model: S.optional(S.NullOr(S.String)),
+          facet_functions: __S(75, __c2, 11),
+          topic_map_functions: __S(77, __c2, 13),
+          scope: S.optional(S.NullOr(__S(46, __c1, 14))),
+          data_scope: S.optional(S.NullOr(__S(79, __c2, 15))),
+          btql_filter: S.optional(S.NullOr(S.String)),
+          rerun_seconds: S.optional(S.NullOr(S.Number)),
+          relabel_overlap_seconds: S.optional(S.NullOr(S.Number)),
+          backfill_time_range: S.optional(S.NullOr(__S(81, __c2, 17))),
+        }),
+      ).annotate({ identifier: "TopicAutomationConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.String,
+          status: S.optional(S.String),
+          window_seconds: S.optional(S.Number),
+          scheduled_time_minutes_utc: S.Number,
+          action: __S(37, __c1, 5),
+          topic_map_function_ids: S.optional(__S(53, __c1, 21)),
+        }),
+      ).annotate({ identifier: "TopicDigestAutomationConfig" });
+    case 20:
+      return S.Union([
+        __S(40, __c1, 8),
+        __S(50, __c1, 18),
+        __S(51, __c1, 19),
+        __S(52, __c1, 20),
+        __S(54, __c1, 22),
+        __S(73, __c2, 9),
+        __S(82, __c2, 18),
+        __S(83, __c2, 19),
+      ]);
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
           reason: S.String,
           model: S.String,
         }),
       ).annotate({ identifier: "ProjectAutomationRuntimeBlock" });
-    case 1:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1696,13 +2082,13 @@ function __c1(j: number): any {
           created: S.optional(S.NullOr(S.String)),
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          config: S.Unknown,
-          runtime_block: S.optional(__S(4, __c1, 0)),
+          config: __S(84, __c2, 20),
+          runtime_block: S.optional(__S(85, __c2, 21)),
         }),
       ).annotate({ identifier: "ProjectAutomation" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1718,30 +2104,33 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteProjectAutomationRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, __S(53, __c1, 21)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
-          project_automation_name: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(128, __c4, 0).pipe(T.Query())),
+          project_automation_name: S.optional(S.String.pipe(T.Query("name"))),
+          project_id: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/project_automation", code: 200 })),
       ).annotate({ identifier: "GetProjectAutomationRequest" });
-    case 1:
-      return S.Array(__S(5, __c1, 1));
     case 2:
+      return S.Array(__S(86, __c2, 22));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(13, __c3, 1),
+          objects: __S(130, __c4, 2),
         }),
       ).annotate({ identifier: "GetProjectAutomationResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1757,7 +2146,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetProjectAutomationByProjectAutomationIdRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1765,12 +2154,12 @@ function __c5(j: number): any {
           project_id: S.String,
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          config: S.Unknown,
+          config: __S(84, __c2, 20),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/project_automation", code: 200 })),
       ).annotate({ identifier: "PutProjectAutomationRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1778,7 +2167,7 @@ function __c6(j: number): any {
           project_automation_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          config: S.optional(S.NullOr(S.Unknown)),
+          config: S.optional(S.NullOr(__S(84, __c2, 20))),
         }).pipe(
           T.Http({
             method: "PATCH",

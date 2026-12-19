@@ -467,8 +467,8 @@ export const createProjectLogFetch: API.PaginatedOperationMethod<
   ProjectLogsEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c3, 0) as any as S.Schema<CreateProjectLogFetchRequest>,
-    output: __S(53, __c6, 5) as any as S.Schema<FetchProjectLogsEventsResponse>,
+    input: __S(48, __c3, 0) as any as S.Schema<CreateProjectLogFetchRequest>,
+    output: __S(104, __c6, 8) as any as S.Schema<FetchProjectLogsEventsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -494,8 +494,8 @@ export const createProjectLogInsert: API.OperationMethod<
   CreateProjectLogInsertError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(61, __c7, 5) as any as S.Schema<CreateProjectLogInsertRequest>,
-  output: __S(62, __c7, 6) as any as S.Schema<InsertEventsResponse>,
+  input: __S(117, __c7, 5) as any as S.Schema<CreateProjectLogInsertRequest>,
+  output: __S(118, __c7, 6) as any as S.Schema<InsertEventsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -512,8 +512,8 @@ export const exportOtelTraces: API.OperationMethod<
   ExportOtelTracesError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<ExportOtelTracesRequest>,
-  output: __S(66, __c8, 2) as any as S.Schema<ExportOtelTracesResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<ExportOtelTracesRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<ExportOtelTracesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -530,8 +530,8 @@ export const getProjectLogFetch: API.OperationMethod<
   GetProjectLogFetchError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetProjectLogFetchRequest>,
-  output: __S(53, __c6, 5) as any as S.Schema<FetchProjectLogsEventsResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetProjectLogFetchRequest>,
+  output: __S(104, __c6, 8) as any as S.Schema<FetchProjectLogsEventsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -547,12 +547,12 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          scores: S.optional(S.NullOr(__S(8, __c1, 0))),
+          scores: S.optional(S.NullOr(__S(16, __c1, 0))),
           expected: S.optional(S.Unknown),
           comment: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(16, __c2, 0))),
+          metadata: S.optional(S.NullOr(__S(32, __c2, 0))),
           source: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(9, __c1, 1))),
+          tags: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "FeedbackProjectLogsItem" });
     case 1:
@@ -680,18 +680,36 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SavedFunctionIdCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          function_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SavedFunctionIdCase1" });
+    case 2:
+      return S.Union([__S(96, __c6, 0), __S(97, __c6, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           label: S.optional(S.String),
           confidence: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(S.NullOr(__S(16, __c2, 0))),
-          source: S.optional(S.NullOr(S.Unknown)),
+          metadata: S.optional(S.NullOr(__S(32, __c2, 0))),
+          source: S.optional(S.NullOr(__S(98, __c6, 2))),
         }),
       ).annotate({ identifier: "ProjectLogsEventClassificationsValueItem" });
-    case 1:
-      return S.Array(__S(48, __c6, 0));
-    case 2:
-      return S.Record(S.String, __S(49, __c6, 1));
-    case 3:
+    case 4:
+      return S.Array(__S(99, __c6, 3));
+    case 5:
+      return S.Record(S.String, __S(100, __c6, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -705,30 +723,30 @@ function __c6(j: number): any {
           output: S.optional(S.Unknown),
           expected: S.optional(S.Unknown),
           error: S.optional(S.Unknown),
-          scores: S.optional(S.NullOr(__S(8, __c1, 0))),
-          metadata: S.optional(S.NullOr(__S(40, __c5, 0))),
-          tags: S.optional(S.NullOr(__S(9, __c1, 1))),
-          metrics: S.optional(S.NullOr(__S(41, __c5, 1))),
-          context: S.optional(S.NullOr(__S(42, __c5, 2))),
+          scores: S.optional(S.NullOr(__S(16, __c1, 0))),
+          metadata: S.optional(S.NullOr(__S(80, __c5, 0))),
+          tags: S.optional(S.NullOr(__S(17, __c1, 1))),
+          metrics: S.optional(S.NullOr(__S(81, __c5, 1))),
+          context: S.optional(S.NullOr(__S(82, __c5, 2))),
           span_id: S.String,
-          span_parents: S.optional(S.NullOr(__S(9, __c1, 1))),
+          span_parents: S.optional(S.NullOr(__S(17, __c1, 1))),
           root_span_id: S.String,
           is_root: S.optional(S.NullOr(S.Boolean)),
-          span_attributes: S.optional(S.NullOr(__S(43, __c5, 3))),
-          origin: S.optional(S.NullOr(__S(44, __c5, 4))),
-          comments: S.optional(S.NullOr(__S(32, __c4, 0))),
-          audit_data: S.optional(S.NullOr(__S(32, __c4, 0))),
+          span_attributes: S.optional(S.NullOr(__S(83, __c5, 3))),
+          origin: S.optional(S.NullOr(__S(84, __c5, 4))),
+          comments: S.optional(S.NullOr(__S(64, __c4, 0))),
+          audit_data: S.optional(S.NullOr(__S(64, __c4, 0))),
           _async_scoring_state: S.optional(S.Unknown),
-          facets: S.optional(S.NullOr(__S(45, __c5, 5))),
-          classifications: S.optional(S.NullOr(__S(50, __c6, 2))),
+          facets: S.optional(S.NullOr(__S(85, __c5, 5))),
+          classifications: S.optional(S.NullOr(__S(101, __c6, 5))),
         }),
       ).annotate({ identifier: "ProjectLogsEvent" });
-    case 4:
-      return S.Array(__S(51, __c6, 3));
-    case 5:
+    case 7:
+      return S.Array(__S(102, __c6, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          events: __S(52, __c6, 4),
+          events: __S(103, __c6, 7),
           cursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "FetchProjectLogsEventsResponse" });
@@ -737,16 +755,16 @@ function __c6(j: number): any {
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9, __c1, 1));
+      return S.Array(__S(17, __c1, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          path: __S(9, __c1, 1),
-          delete: __S(32, __c4, 0),
+          path: __S(17, __c1, 1),
+          delete: __S(64, __c4, 0),
         }),
       ).annotate({ identifier: "InsertProjectLogsEventArrayDeleteItem" });
     case 2:
-      return S.Array(__S(57, __c7, 1));
+      return S.Array(__S(113, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -754,39 +772,39 @@ function __c7(j: number): any {
           output: S.optional(S.Unknown),
           expected: S.optional(S.Unknown),
           error: S.optional(S.Unknown),
-          scores: S.optional(S.NullOr(__S(8, __c1, 0))),
-          metadata: S.optional(S.NullOr(__S(40, __c5, 0))),
-          tags: S.optional(S.NullOr(__S(9, __c1, 1))),
-          metrics: S.optional(S.NullOr(__S(41, __c5, 1))),
-          context: S.optional(S.NullOr(__S(42, __c5, 2))),
-          span_attributes: S.optional(S.NullOr(__S(43, __c5, 3))),
+          scores: S.optional(S.NullOr(__S(16, __c1, 0))),
+          metadata: S.optional(S.NullOr(__S(80, __c5, 0))),
+          tags: S.optional(S.NullOr(__S(17, __c1, 1))),
+          metrics: S.optional(S.NullOr(__S(81, __c5, 1))),
+          context: S.optional(S.NullOr(__S(82, __c5, 2))),
+          span_attributes: S.optional(S.NullOr(__S(83, __c5, 3))),
           id: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
-          origin: S.optional(S.NullOr(__S(44, __c5, 4))),
-          facets: S.optional(S.NullOr(__S(45, __c5, 5))),
+          origin: S.optional(S.NullOr(__S(84, __c5, 4))),
+          facets: S.optional(S.NullOr(__S(85, __c5, 5))),
           _object_delete: S.optional(S.NullOr(S.Boolean)),
           _is_merge: S.optional(S.NullOr(S.Boolean)),
-          _merge_paths: S.optional(S.NullOr(__S(56, __c7, 0))),
-          _array_delete: S.optional(S.NullOr(__S(58, __c7, 2))),
+          _merge_paths: S.optional(S.NullOr(__S(112, __c7, 0))),
+          _array_delete: S.optional(S.NullOr(__S(114, __c7, 2))),
           _parent_id: S.optional(S.NullOr(S.String)),
           span_id: S.optional(S.NullOr(S.String)),
           root_span_id: S.optional(S.NullOr(S.String)),
-          span_parents: S.optional(S.NullOr(__S(9, __c1, 1))),
+          span_parents: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "InsertProjectLogsEvent" });
     case 4:
-      return S.Array(__S(59, __c7, 3));
+      return S.Array(__S(115, __c7, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          events: __S(60, __c7, 4),
+          events: __S(116, __c7, 4),
         }).pipe(T.Http({ method: "POST", uri: "/v1/project_logs/{project_id}/insert", code: 200 })),
       ).annotate({ identifier: "CreateProjectLogInsertRequest" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          row_ids: __S(9, __c1, 1),
+          row_ids: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "InsertEventsResponse" });
   }
@@ -797,7 +815,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.String.pipe(T.Header("x-bt-parent")),
-          resourceSpans: __S(32, __c4, 0),
+          resourceSpans: __S(64, __c4, 0),
         }).pipe(T.Http({ method: "POST", uri: "/otel/v1/traces", code: 200 })),
       ).annotate({ identifier: "ExportOtelTracesRequest" });
     case 1:
@@ -810,7 +828,7 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          partialSuccess: S.optional(__S(65, __c8, 1)),
+          partialSuccess: S.optional(__S(129, __c8, 1)),
         }),
       ).annotate({ identifier: "ExportOtelTracesResponse" });
   }

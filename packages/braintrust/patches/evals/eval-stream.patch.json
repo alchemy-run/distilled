@@ -1,0 +1,82 @@
+{
+  "description": "Stream `evalLaunch`. `POST /v1/eval` with `stream: true` answers 200 with Server-Sent Events (no `content-type` header), and the converter reads only JSON bodies, so the operation generated with only its JSON summary. It is marked as streaming when its input asks, with `EvalLaunchStreamEvent` as its frame, the same way and with the same framing (`T.sse`, src/traits.ts) as `createFunctionInvoke` (functions/invoke-function-stream.patch.json): the plain call keeps its camelCase summary (launch-summary.patch.json) and its input leaves out `stream`, and `evalLaunch.stream(input)` sends `stream: true` and emits each event as `{ event, data }`. Observed live 2026-12-19 against api.braintrust.dev with a throwaway project, a two-row dataset (`a`→`a`, `b`→`c`), an inline node task `return input` and an inline code scorer (no model): the stream was `event: start` (data: the summary with empty `scores` and `metrics`), `event: progress_bar_start` `{\"name\":\"worker-thread [experimentName=…]\",\"total\":0}`, `event: progress_bar_total` (`total` 1, then 2), two `event: progress` `{\"format\":\"llm\",\"output_type\":\"completion\",\"event\":\"json_delta\",\"data\":\"\\\"b\\\"\",\"id\",\"origin\":{…},\"name\",\"object_type\":\"task\"}`, `event: summary` (the camelCase summary, scorer at 0.5, 14 metrics), then `event: done` with empty data. The framing skips `start` and `done` (an invoke's `start` is empty; this one repeats the summary's names and urls, which `summary` carries again at the end) and fails the stream on `error`. The stream has no `content-type` (re-checked live 2026-12-20: 200, no `content-type`, body `event: start\\ndata: {\\\"projectNa…`), which does not matter: core frames a streamed body without reading its `content-type`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.evals#EvalLaunchStreamEventName",
+      "value": {
+        "type": "enum",
+        "members": {
+          "PROGRESS_BAR_START": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "progress_bar_start"
+            }
+          },
+          "PROGRESS_BAR_TOTAL": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "progress_bar_total"
+            }
+          },
+          "PROGRESS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "progress"
+            }
+          },
+          "SUMMARY": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "summary"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The event names an eval stream carries (`start`, `done` and `error` are handled by the framing)"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.evals#EvalLaunchStreamEvent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "event": {
+            "target": "dev.braintrust.evals#EvalLaunchStreamEventName",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The event's name"
+            }
+          },
+          "data": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The event's data: `{ name, total }` for `progress_bar_start` and `progress_bar_total`, a task or scorer progress record for `progress`, and the camelCase eval summary for `summary`"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "One Server-Sent Event of a streamed eval"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.evals#EvalLaunch/traits/com.distilled.openapi#streamWhen",
+      "value": {
+        "input": {
+          "stream": true
+        },
+        "items": "dev.braintrust.evals#EvalLaunchStreamEvent"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/dev.braintrust.evals#EvalLaunchRequest/members/stream/traits/smithy.api#documentation",
+      "value": "Stream the eval as Server-Sent Events instead of one JSON summary. Only `evalLaunch.stream(input)` sends it, and emits each `EvalLaunchStreamEvent` as it arrives, ending with `summary`; the plain call's input leaves it out."
+    }
+  ]
+}

@@ -264,8 +264,8 @@ export const getRole: API.PaginatedOperationMethod<
   Role
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c3, 0) as any as S.Schema<GetRoleRequest>,
-    output: __S(14, __c3, 2) as any as S.Schema<GetRoleResponse>,
+    input: __S(13, __c3, 1) as any as S.Schema<GetRoleRequest>,
+    output: __S(15, __c3, 3) as any as S.Schema<GetRoleResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -390,22 +390,24 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, __S(6, __c1, 2)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(12, __c3, 0).pipe(T.Query())),
           role_name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/role", code: 200 })),
       ).annotate({ identifier: "GetRoleRequest" });
-    case 1:
-      return S.Array(__S(7, __c1, 3));
     case 2:
+      return S.Array(__S(7, __c1, 3));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(13, __c3, 1),
+          objects: __S(14, __c3, 2),
         }),
       ).annotate({ identifier: "GetRoleResponse" });
   }

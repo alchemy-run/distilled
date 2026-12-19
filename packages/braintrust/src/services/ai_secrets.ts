@@ -166,7 +166,7 @@ export const createAiSecret: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateAiSecretRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<AISecret>,
+  output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -183,8 +183,8 @@ export const deleteAiSecret: API.OperationMethod<
   DeleteAiSecretError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteAiSecretRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<AISecret>,
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteAiSecretRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -201,8 +201,8 @@ export const deleteAiSecretByAiSecretId: API.OperationMethod<
   DeleteAiSecretByAiSecretIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteAiSecretByAiSecretIdRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<AISecret>,
+  input: __S(24, __c3, 0) as any as S.Schema<DeleteAiSecretByAiSecretIdRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -221,8 +221,8 @@ export const getAiSecret: API.PaginatedOperationMethod<
   AISecret
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(16, __c4, 0) as any as S.Schema<GetAiSecretRequest>,
-    output: __S(18, __c4, 2) as any as S.Schema<GetAiSecretResponse>,
+    input: __S(34, __c4, 2) as any as S.Schema<GetAiSecretRequest>,
+    output: __S(36, __c4, 4) as any as S.Schema<GetAiSecretResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -248,8 +248,8 @@ export const getAiSecretByAiSecretId: API.OperationMethod<
   GetAiSecretByAiSecretIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetAiSecretByAiSecretIdRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<AISecret>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetAiSecretByAiSecretIdRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -266,8 +266,8 @@ export const putAiSecret: API.OperationMethod<
   PutAiSecretError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<PutAiSecretRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<AISecret>,
+  input: __S(48, __c6, 0) as any as S.Schema<PutAiSecretRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -284,8 +284,8 @@ export const updateAiSecret: API.OperationMethod<
   UpdateAiSecretError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<UpdateAiSecretRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<AISecret>,
+  input: __S(56, __c7, 0) as any as S.Schema<UpdateAiSecretRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -302,7 +302,7 @@ function __c0(j: number): any {
         S.Struct({
           name: S.String,
           type: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(4, __c1, 0))),
+          metadata: S.optional(S.NullOr(__S(8, __c1, 0))),
           secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           org_name: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/ai_secret", code: 200 })),
@@ -323,7 +323,7 @@ function __c1(j: number): any {
           org_id: S.String,
           name: S.String,
           type: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(4, __c1, 0))),
+          metadata: S.optional(S.NullOr(__S(8, __c1, 0))),
           secret_updated_by_user_id: S.optional(S.NullOr(S.String)),
           preview_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
@@ -354,23 +354,27 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(32, __c4, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(33, __c4, 1).pipe(T.Query())),
           ai_secret_name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
-          ai_secret_type: S.optional(S.Unknown.pipe(T.Query())),
+          ai_secret_type: S.optional(__S(33, __c4, 1).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/ai_secret", code: 200 })),
       ).annotate({ identifier: "GetAiSecretRequest" });
-    case 1:
-      return S.Array(__S(5, __c1, 1));
-    case 2:
+    case 3:
+      return S.Array(__S(9, __c1, 1));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(17, __c4, 1),
+          objects: __S(35, __c4, 3),
         }),
       ).annotate({ identifier: "GetAiSecretResponse" });
   }
@@ -392,7 +396,7 @@ function __c6(j: number): any {
         S.Struct({
           name: S.String,
           type: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(4, __c1, 0))),
+          metadata: S.optional(S.NullOr(__S(8, __c1, 0))),
           secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           org_name: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/ai_secret", code: 200 })),
@@ -407,7 +411,7 @@ function __c7(j: number): any {
           ai_secret_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(4, __c1, 0))),
+          metadata: S.optional(S.NullOr(__S(8, __c1, 0))),
           secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/ai_secret/{ai_secret_id}", code: 200 })),
       ).annotate({ identifier: "UpdateAiSecretRequest" });

@@ -129,14 +129,6 @@ for (const slug of [...tagBuckets.keys()].sort()) {
     namespace: `dev.braintrust.${slug}`,
     serviceName: toPascal(slug),
     skipDeprecated: true,
-    operationNames: {
-      "POST /v1/proxy/auto": "proxyAuto",
-      "POST /v1/proxy/chat/completions": "proxyChatCompletions",
-      "POST /v1/proxy/completions": "proxyCompletions",
-      "POST /v1/proxy/embeddings": "proxyEmbeddings",
-      "POST /v1/proxy/credentials": "proxyCredentials",
-      "POST /v1/proxy/{path+}": "proxyPath",
-    },
   });
 
   const operations = Object.entries<any>(model.shapes).filter(([, s]) => s.type === "operation");
