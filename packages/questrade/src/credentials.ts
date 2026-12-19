@@ -13,8 +13,9 @@
  *
  * The refresh token goes in the form body, so proxies and access logs that
  * keep URLs never see it. The getting-started page shows the same parameters
- * in a GET query; the security page documents the POST. The redemption goes
- * through the caller's `HttpClient`, like every other request the SDK makes.
+ * in a GET query; the security page documents the POST. The redemption is
+ * the `createAccessToken` operation, through the caller's `HttpClient`, like
+ * every other request the SDK makes.
  *
  * Every later call sends the access token to `api_server`, so the SDK takes
  * it only when it is `https:` on a `questrade.com` host.
@@ -34,12 +35,14 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -111,10 +114,10 @@ const tokenError = (message: string, status?: number) =>
   });
 
 /**
- * Redeem a refresh token at the login server, through the caller's
- * `HttpClient`, as a form body. Fails with {@link TokenRequestFailed}, also
- * when the answer names an `api_server` that is not `https:` on a
- * `questrade.com` host.
+ * Redeem a refresh token at the login server with the `createAccessToken`
+ * operation, through the caller's `HttpClient`. Fails with
+ * {@link TokenRequestFailed}, also when the answer names an `api_server` that
+ * is not `https:` on a `questrade.com` host.
  */
 export const redeemRefreshToken = (
   refreshToken: Redacted.Redacted<string>,
@@ -122,34 +125,49 @@ export const redeemRefreshToken = (
 ): Effect.Effect<Tokens, TokenRequestFailed, HttpClient.HttpClient> =>
   Effect.gen(function* () {
     const client = yield* HttpClient.HttpClient;
-    const response = yield* client
-      .execute(
-        HttpClientRequest.post(`${loginUrl.replace(/\/+$/, "")}/oauth2/token`).pipe(
-          HttpClientRequest.acceptJson,
-          HttpClientRequest.bodyUrlParams({
-            grant_type: "refresh_token",
-            refresh_token: refreshToken,
-          }),
+    let status: number | undefined;
+    const tapped = HttpClient.tap(client, (response) =>
+      Effect.sync(() => {
+        status = response.status;
+      }),
+    );
+    const answer = yield* loadModule(() => import("./token-operation.ts")).pipe(
+      Effect.flatMap(({ createAccessToken }) =>
+        createAccessToken({ grant_type: "refresh_token", refresh_token: refreshToken }).pipe(
+          Effect.provide(lenient),
+          Effect.provideService(
+            Credentials,
+            Effect.succeed({
+              accessToken: Redacted.make(""),
+              apiServer: loginUrl.replace(/\/+$/, ""),
+            }),
+          ),
+          Effect.provideService(HttpClient.HttpClient, tapped),
         ),
-      )
-      .pipe(
-        Effect.mapError((cause) => tokenError(`request to ${loginUrl} failed: ${cause.message}`)),
-      );
-    if (response.status < 200 || response.status >= 300) {
-      // The body of a refused redemption is an HTML page or a bare message;
-      // the status says enough.
-      return yield* tokenError(
-        `${loginUrl} answered ${response.status} ` +
-          `(a refresh token redeems once -- use the one the last redemption returned)`,
-        response.status,
-      );
-    }
-    const body = (yield* response.json.pipe(
-      Effect.mapError(() =>
-        tokenError(`${loginUrl} answered with a body that is not JSON`, response.status),
       ),
-    )) as Record<string, unknown> | null;
-    const { access_token, refresh_token, api_server, expires_in } = body ?? {};
+      Effect.mapError((cause) => {
+        if (status === undefined) {
+          return tokenError(`request to ${loginUrl} failed: ${cause.message || cause._tag}`);
+        }
+        if (status < 200 || status >= 300) {
+          // The body of a refused redemption is an HTML page or a bare message;
+          // the status says enough.
+          return tokenError(
+            `${loginUrl} answered ${status} ` +
+              `(a refresh token redeems once -- use the one the last redemption returned)`,
+            status,
+          );
+        }
+        return tokenError(
+          `${loginUrl} answered with a body the SDK cannot read: ${cause._tag}`,
+          status,
+        );
+      }),
+    );
+    const access_token = reveal(answer?.access_token);
+    const refresh_token = reveal(answer?.refresh_token);
+    const api_server = answer?.api_server;
+    const expires_in = answer?.expires_in;
     if (
       typeof access_token !== "string" ||
       typeof refresh_token !== "string" ||
@@ -157,14 +175,14 @@ export const redeemRefreshToken = (
     ) {
       return yield* tokenError(
         "the answer has no access_token, refresh_token or api_server",
-        response.status,
+        status,
       );
     }
     if (!isQuestradeApiServer(api_server)) {
       return yield* tokenError(
         `the answer names api_server ${JSON.stringify(String(api_server))}, ` +
           "which is not an https: URL on a questrade.com host",
-        response.status,
+        status,
       );
     }
     return {
