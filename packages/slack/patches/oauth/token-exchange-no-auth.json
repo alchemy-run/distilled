@@ -1,0 +1,20 @@
+{
+  "description": "oauth.access, oauth.v2.access and oauth.v2.user.access take no token: the app authenticates with client_id/client_secret. Their method pages list no `token` argument, unlike every method that needs one (https://docs.slack.dev/reference/methods/oauth.access, https://docs.slack.dev/reference/methods/oauth.v2.access, https://docs.slack.dev/reference/methods/oauth.v2.user.access), and Slack's official python-slack-sdk sends these calls with HTTP Basic client credentials instead of a bearer token (WebClient.oauth_access, oauth_v2_access and oauth_v2_user_access pass `auth={client_id, client_secret}`), from a client built with `WebClient(token=None)` for token rotation (slack_sdk/oauth/token_rotation/rotator.py). The operations send no credentials.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.slack.oauth#OauthAccess/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.slack.oauth#V2Access/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.slack.oauth#V2UserAccess/traits/smithy.api#auth",
+      "value": []
+    }
+  ]
+}

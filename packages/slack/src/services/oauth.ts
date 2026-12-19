@@ -4,7 +4,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { SlackServiceErrors } from "../errors.ts";
-import { SlackProtocol, type SlackOpError, type SlackOpContext } from "../protocol.ts";
+import {
+  SlackProtocol,
+  SlackPublicProtocol,
+  type SlackPublicOpContext,
+  type SlackOpError,
+  type SlackOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -351,13 +357,13 @@ export const oauthAccess: API.OperationMethod<
   OauthAccessRequest,
   OauthAccessResponse,
   OauthAccessError,
-  SlackOpContext
+  SlackPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<OauthAccessRequest>,
   output: __S(40, __c2, 8) as any as S.Schema<OauthAccessResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
-  protocol: SlackProtocol,
+  protocol: SlackPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "OauthAccess",
@@ -369,13 +375,13 @@ export const v2Access: API.OperationMethod<
   V2AccessRequest,
   V2AccessResponse,
   V2AccessError,
-  SlackOpContext
+  SlackPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<V2AccessRequest>,
   output: __S(51, __c3, 3) as any as S.Schema<V2AccessResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
-  protocol: SlackProtocol,
+  protocol: SlackPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "V2Access",
@@ -405,13 +411,13 @@ export const v2UserAccess: API.OperationMethod<
   V2UserAccessRequest,
   V2UserAccessResponse,
   V2UserAccessError,
-  SlackOpContext
+  SlackPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<V2UserAccessRequest>,
   output: __S(97, __c6, 1) as any as S.Schema<V2UserAccessResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
-  protocol: SlackProtocol,
+  protocol: SlackPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "V2UserAccess",

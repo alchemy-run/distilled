@@ -1,0 +1,10 @@
+{
+  "description": "tooling.tokens.rotate takes no token: the caller has only the expiring app configuration token's refresh token, sent as the `refresh_token` argument. Its method page lists `refresh_token` as the only argument and no `token` argument (https://docs.slack.dev/reference/methods/tooling.tokens.rotate). The operation sends no credentials.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.slack.tooling#TokensRotate/traits/smithy.api#auth",
+      "value": []
+    }
+  ]
+}
