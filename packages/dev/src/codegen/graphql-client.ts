@@ -1,6 +1,7 @@
 /** GraphQL-native introspection compiler. No traversal limits or RPC projection. */
 
 import { readIntrospection, type TypeRef } from "./graphql.ts";
+import { jsonSchemaToTs, type JsonSchema } from "./json-schema-ts.ts";
 import { isSensitiveMemberName } from "./openapi.ts";
 
 export interface GraphQLArgument {
@@ -33,6 +34,8 @@ export interface GraphQLType {
   readonly interfaces?: readonly string[];
   /** TypeScript scalar representation; custom JSON scalars default to unknown. */
   readonly scalar?: string;
+  /** JSON Schema of a scalar's value, emitted as `export type <Name>`. Wins over `scalar`. */
+  readonly schema?: JsonSchema;
 }
 export interface GraphQLErrorDefinition {
   readonly description?: string;
@@ -67,7 +70,11 @@ export const graphqlTypeString = (ref: TypeRef): string => {
 /** Retain every schema coordinate, wrapper, default and abstract-type relationship. */
 export const convertGraphQLClient = (
   introspection: unknown,
-  options: { readonly scalars?: Readonly<Record<string, string>> } = {},
+  options: {
+    readonly scalars?: Readonly<Record<string, string>>;
+    /** Scalar name → JSON Schema of its value, e.g. from a file the spec links to. */
+    readonly scalarSchemas?: Readonly<Record<string, JsonSchema>>;
+  } = {},
 ): GraphQLModel => {
   const schema = readIntrospection(introspection);
   const scalars = {
@@ -153,6 +160,11 @@ export const convertGraphQLClient = (
         : {}),
     };
   }
+  for (const [name, value] of Object.entries(options.scalarSchemas ?? {})) {
+    const type = types[name];
+    if (type?.kind !== "SCALAR") throw new Error(`scalarSchemas: ${name} is not a GraphQL scalar`);
+    types[name] = { ...type, schema: value };
+  }
   return {
     version: 1,
     queryType: schema.queryType.name,
@@ -196,6 +208,8 @@ export const validateGraphQLModel = (model: GraphQLModel): void => {
       checkInput(field, `${name}.${fieldName}`);
     for (const member of [...(type.possibleTypes ?? []), ...(type.interfaces ?? [])])
       checkType(member, name);
+    if (type.schema !== undefined && type.kind !== "SCALAR")
+      throw new Error(`${name}: only scalars can have a schema`);
   }
 };
 
@@ -258,9 +272,17 @@ export const generateGraphQLClient = (
    */
   const selectable = ([, field]: [string, GraphQLField]): boolean =>
     !skipRoots.has(peelRef(field.type).name);
+  const scalarSchemas = new Map(
+    Object.entries(model.types).flatMap(([name, type]) =>
+      type.kind === "SCALAR" && type.schema
+        ? [[name, jsonSchemaToTs(type.schema, name)] as const]
+        : [],
+    ),
+  );
   const tsNamed = (name: string): string => {
     const type = model.types[name];
     if (!type) return "unknown";
+    if (scalarSchemas.has(name)) return name;
     if (type.kind === "SCALAR") return type.scalar ?? "unknown";
     if (type.kind === "ENUM")
       return (type.enumValues ?? []).map((value) => JSON.stringify(value)).join(" | ") || "string";
@@ -302,7 +324,7 @@ export const generateGraphQLClient = (
     if (["String", "ID", "Int", "Float", "Boolean"].includes(name)) return undefined;
     const type = model.types[name];
     if (type?.kind === "ENUM") return "string";
-    if (type?.kind !== "SCALAR") return undefined;
+    if (type?.kind !== "SCALAR" || scalarSchemas.has(name)) return undefined;
     const kinds = new Set<string>();
     for (const atom of (type.scalar ?? "unknown").split("|").map((part) => part.trim())) {
       if (atom === "string" || /^(["']).*\1$/.test(atom)) kinds.add("string");
@@ -313,7 +335,8 @@ export const generateGraphQLClient = (
   };
   const isOpaqueScalar = (name: string): boolean => {
     const type = model.types[name];
-    return type?.kind === "SCALAR" && !isPrimitiveScalar(type.scalar ?? "unknown");
+    if (type?.kind !== "SCALAR") return false;
+    return !isPrimitiveScalar(scalarSchemas.get(name) ?? type.scalar ?? "unknown");
   };
   /** Response type: nullable GraphQL types (no `!`) include `null`. */
   const tsOutput = (ref: string, sensitive = false): string => {
@@ -572,6 +595,10 @@ export const generateGraphQLClient = (
         `export type ${name} = ${union((type.enumValues ?? []).map(literal))};`,
       "",
     );
+  }
+
+  for (const [name, ts] of [...scalarSchemas].sort(([a], [b]) => a.localeCompare(b))) {
+    lines.push(documentation(model.types[name]!.description) + `export type ${name} = ${ts};`, "");
   }
 
   for (const name of inputs) {
