@@ -20,6 +20,7 @@ export * as privilege from "./privilege.ts";
 export * as role from "./role.ts";
 export * as rowFilter from "./row_filter.ts";
 export * as schemaDiscovery from "./schema_discovery.ts";
+export * as schemaRegistry from "./schema_registry.ts";
 export * as serviceAccount from "./service_account.ts";
 export * as sqlJobs from "./sql_jobs.ts";
 export * as tag from "./tag.ts";
