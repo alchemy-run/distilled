@@ -31,6 +31,12 @@
 export * from "./credentials.ts";
 export * from "./errors.ts";
 export * as T from "./traits.ts";
-export { QuestradeProtocol, type QuestradeOpError, type QuestradeOpContext } from "./protocol.ts";
+export {
+  QuestradeProtocol,
+  QuestradePublicProtocol,
+  type QuestradeOpError,
+  type QuestradeOpContext,
+  type QuestradePublicOpContext,
+} from "./protocol.ts";
 export * as Retry from "./retry.ts";
 export * from "./services/questrade.ts";
