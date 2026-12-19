@@ -117,6 +117,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "prisma",
       "s2",
       "s3",
+      "dropbox",
       "iceberg",
       "starburst-galaxy",
       "turso",
@@ -310,6 +311,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   "mongodb-atlas": "mongo document",
   opensearch: "search elasticsearch aws amazon serverless aoss knn vector",
   archil: "disks storage s3 filesystem",
+  dropbox:
+    "file storage sync files folders upload download sharing shared links paper team business",
   aws: "s3 lambda dynamodb sqs iam ec2 smithy",
   stackit: "schwarz german cloud iaas",
   scaleway: "french cloud iaas instances kubernetes serverless scw",
