@@ -484,6 +484,13 @@
       "path": "./packages/doppler/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/dropbox/tsconfig.json"
+    },
+    {
+      "path": "./packages/dropbox/tsconfig.scripts.json"
+    },
+    { "path": "./packages/dropbox/tsconfig.test.json" },
+    {
       "path": "./packages/elasticsearch/tsconfig.json"
     },
     {
