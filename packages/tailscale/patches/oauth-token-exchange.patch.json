@@ -1,5 +1,5 @@
 {
-  "description": "Adds `POST /oauth/token-exchange`, the workload identity federation endpoint, which the spec leaves out. Tailscale documents it at https://tailscale.com/docs/features/workload-identity-federation (\"Token exchange API\"): an `application/x-www-form-urlencoded` body with the federated identity's `client_id` and the workload's signed OIDC `jwt`, answered with a short-lived API token. The response has the same fields as `/oauth/token` (`OAuthTokenResponse`, from `oauth-token.patch.json`). The `jwt` and the returned `access_token` are credentials, so they are sensitive. Live 2026-12-18: an unknown client answers 400 `text/plain` \"invalid request\", the same with and without an empty bearer header; 2026-12-15 (#3008): a federated client with an invalid JWT answers 403 `{\"message\":\"Unauthorized. Visit … for details\"}`.",
+  "description": "Adds `POST /oauth/token-exchange`, the workload identity federation endpoint, which the spec leaves out. Tailscale documents it at https://tailscale.com/docs/features/workload-identity-federation (\"Token exchange API\"): an `application/x-www-form-urlencoded` body with the federated identity's `client_id` and the workload's signed OIDC `jwt`, answered with a short-lived API token. The response has the same fields as `/oauth/token` (`OAuthTokenResponse`, from `oauth-token.patch.json`). The `jwt` and the returned `access_token` are credentials, so they are sensitive. Live 2026-12-18: an unknown client answers 400 `text/plain` \"invalid request\", the same with and without an empty bearer header; 2026-12-15 (#3008): a federated client with an invalid JWT answers 403 `{\"message\":\"Unauthorized. Visit … for details\"}`. The operation takes no API credentials (`smithy.api#auth: []`): the `client_id` and `jwt` in the body are the credential, and the docs' `curl -X POST https://api.tailscale.com/api/v2/oauth/token-exchange` example sends no `Authorization` header.",
   "patches": [
     {
       "op": "add",
@@ -20,6 +20,7 @@
           "target": "com.tailscale.api#OAuthTokenResponse"
         },
         "traits": {
+          "smithy.api#auth": [],
           "smithy.api#http": {
             "method": "POST",
             "uri": "/oauth/token-exchange",
