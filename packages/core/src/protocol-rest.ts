@@ -68,6 +68,7 @@ import type {
   DeclaredErrorClass,
   Protocol,
 } from "./protocol.ts";
+import { withResponseStatus } from "./response-status.ts";
 import { checkResponse, withholdActual } from "./response-validation.ts";
 import { parseRetryAfterForStatus } from "./retry-after.ts";
 import * as Lite from "./schema-lite-impl.ts";
@@ -812,7 +813,9 @@ export const restProtocolMethods = <
         errorClasses,
         framing,
       );
-      return decoded.ok ? Effect.succeed(decoded.value) : Effect.fail(decoded.error);
+      return decoded.ok
+        ? Effect.succeed(decoded.value)
+        : Effect.fail(withResponseStatus(decoded.error, response.status));
     });
 
   /**

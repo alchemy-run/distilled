@@ -32,6 +32,7 @@ import {
   type RestParseErrorInfo,
 } from "../src/protocol-rest.ts";
 import type { Protocol } from "../src/protocol.ts";
+import { responseStatusOf } from "../src/response-status.ts";
 import * as ResponseValidation from "../src/response-validation.ts";
 import * as L from "../src/schema-lite.ts";
 import * as S from "../src/schema.ts";
@@ -1549,5 +1550,25 @@ describe("restProtocol default Accept header", () => {
       ),
     );
     expect(accept).toBe("application/json, image/*");
+  });
+});
+
+describe("restProtocol response status", () => {
+  test("every failure decoded from a response carries its HTTP status", async () => {
+    const typed = await failOn(() => json({ message: "thing is locked" }, 409));
+    expect(typed._tag).toBe("ThingLocked");
+    expect(responseStatusOf(typed)).toBe(409);
+    const core = await failOn(() => json({ message: "nope" }, 403));
+    expect(core._tag).toBe("Forbidden");
+    expect(responseStatusOf(core)).toBe(403);
+    const unknown = await failOn(() => json({ message: "odd" }, 418), createThing);
+    expect(responseStatusOf(unknown)).toBe(418);
+    const server = await failOn(() => json({}, 599), createThing);
+    expect(responseStatusOf(server)).toBe(599);
+  });
+
+  test("a failure without a response carries none", () => {
+    expect(responseStatusOf(new SdkError({ message: "no response" }))).toBeUndefined();
+    expect(responseStatusOf("not an error")).toBeUndefined();
   });
 });
