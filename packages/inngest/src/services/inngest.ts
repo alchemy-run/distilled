@@ -199,7 +199,7 @@ export interface CreateV2WebhookRequest {
   eventFilter?: V2EventFilter | undefined;
   /** Descriptive name for the webhook (max 128 characters) */
   name?: string | undefined;
-  /** Optional inline JS function which is called to respond to GET requests */
+  /** Optional inline JS function which is called to respond to GET and POST requests */
   response?: string | undefined;
   /** The inline JS transform function for incoming events */
   transform?: string | undefined;
@@ -225,7 +225,7 @@ export interface CreateV2Webhook2Request {
   eventFilter?: V2EventFilter | undefined;
   /** Descriptive name for the webhook (max 128 characters) */
   name?: string | undefined;
-  /** Optional inline JS function which is called to respond to GET requests */
+  /** Optional inline JS function which is called to respond to GET and POST requests */
   response?: string | undefined;
   /** The inline JS transform function for incoming events */
   transform?: string | undefined;
@@ -452,6 +452,8 @@ export interface UpdateV2WebhookRequest {
   xInngestEnv: string;
   /** New name for the webhook (max 128 characters) */
   name?: string | undefined;
+  /** New inline JS response function for GET and POST requests. Pass an empty string to remove the custom response. */
+  response?: string | undefined;
   /** New inline JS transform function for incoming events */
   transform?: string | undefined;
 }
@@ -844,7 +846,7 @@ export const submitV2Feedback: API.OperationMethod<
 }));
 
 export type UpdateV2WebhookError = BadRequest | Forbidden | NotFound | InngestOpError;
-/** Update webhook Updates a webhook's name or transform. Omitted fields are left unchanged. */
+/** Update webhook Updates a webhook's name, transform, or response. Omitted fields are left unchanged. */
 export const updateV2Webhook: API.OperationMethod<
   UpdateV2WebhookRequest,
   V2UpdateWebhookResponse,
@@ -1228,6 +1230,7 @@ function __c19(j: number): any {
           id: S.String.pipe(T.Label()),
           xInngestEnv: S.String.pipe(T.Header("X-Inngest-Env")),
           name: S.optional(S.String),
+          response: S.optional(S.String),
           transform: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/webhooks/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateV2WebhookRequest" });
