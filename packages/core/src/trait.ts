@@ -83,7 +83,8 @@ export interface HttpTrait {
    * Explicit `Accept` for the operation, when the API serves more than one
    * response media type. Atlas pins an API version this way (e.g.
    * `application/vnd.atlas.2024-05-30+json` -- `application/json` alone is a
-   * 406). Protocols that don't read it fall back to their own default.
+   * 406). `buildRequest` sends it unless a modeled `Accept` member or the
+   * protocol's headers set one.
    */
   readonly accept?: string;
   /**

@@ -71,19 +71,23 @@ export interface SchemaAdvisorBenchmarkQueryTemplate {
 /** Replayed query templates. Empty until `status` is `completed`. */
 export type SchemaAdvisorBenchmarkResponseQueryTemplatesList =
   Array<SchemaAdvisorBenchmarkQueryTemplate>;
-/** Latency on the source schema. */
+/** Metrics on the source schema. */
 export interface SchemaAdvisorBenchmarkSummaryBaseline {
   /** Median latency, in milliseconds. Null when no run succeeded. */
   p50Ms: number | null;
+  /** Rows read by this query during the benchmark, as a string because counts can exceed 2^53. Null when no run succeeded on both schemas. */
+  readRows: string | null;
+  /** Bytes read by this query during the benchmark, as a string because counts can exceed 2^53. Null when no run succeeded on both schemas. */
+  readBytes: string | null;
 }
-/** Latency on the candidate schema. */
+/** Metrics on the candidate schema. */
 export type SchemaAdvisorBenchmarkSummaryCandidate = SchemaAdvisorBenchmarkSummaryBaseline;
 export interface SchemaAdvisorBenchmarkSummary {
   /** ID of the replayed query template. */
   queryTemplateId: string;
-  /** Latency on the source schema. */
+  /** Metrics on the source schema. */
   baseline: SchemaAdvisorBenchmarkSummaryBaseline;
-  /** Latency on the candidate schema. */
+  /** Metrics on the candidate schema. */
   candidate: SchemaAdvisorBenchmarkSummaryBaseline;
   /** Whether both schemas returned the same results. One of `matched`, `mismatched`, `not_checked_large_result`, `failed`. */
   correctness: string;
@@ -590,7 +594,7 @@ export const schemaAdvisorGeneratePlanFromRecommendation: API.OperationMethod<
 }));
 
 export type SchemaAdvisorGetBenchmarkError = ClickHouseCloudOpError;
-/** Get a Schema Advisor benchmark **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the benchmark run and, once the run is `completed`, its impact analysis: per-query latency, read rows and bytes, and result correctness for the source and candidate schemas. */
+/** Get a Schema Advisor benchmark **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the benchmark run and, once the run is `completed`, its impact analysis. Each entry in `summaries` compares one query on the source (`baseline`) and candidate schemas: median latency (`p50Ms`), rows and bytes read (`readRows`, `readBytes`), and whether both returned the same results (`correctness`). */
 export const schemaAdvisorGetBenchmark: API.OperationMethod<
   SchemaAdvisorGetBenchmarkRequest,
   SchemaAdvisorBenchmarkResponse,
@@ -767,7 +771,7 @@ export const schemaAdvisorListTableRecommendations: API.PaginatedOperationMethod
 ) as any;
 
 export type SchemaAdvisorStartBenchmarkError = ClickHouseCloudOpError;
-/** Benchmark a Schema Advisor plan **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Starts asynchronous impact analysis of an approved plan: compares how the most frequent queries perform on a sample of the source table with the original and the recommended schema. Poll `GET benchmark` until `status` is `completed`; the response then includes the measurements and summaries. A `failed` or `cancelled` run can be started again; a `completed` one cannot. */
+/** Benchmark a Schema Advisor plan **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Starts asynchronous impact analysis of an approved plan: compares how the most frequent queries perform on a sample of the source table with the original and the recommended schema. Poll `GET benchmark` until `status` is `completed`; the response then includes a summary per query comparing the original (`baseline`) and recommended (`candidate`) schemas. A `failed` or `cancelled` run can be started again; a `completed` one cannot. */
 export const schemaAdvisorStartBenchmark: API.OperationMethod<
   SchemaAdvisorStartBenchmarkRequest,
   SchemaAdvisorStartBenchmarkResponse,
@@ -1109,6 +1113,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           p50Ms: S.NullOr(S.Number),
+          readRows: S.NullOr(S.String),
+          readBytes: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SchemaAdvisorBenchmarkSummaryBaseline" });
     case 3:
