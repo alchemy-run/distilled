@@ -1,0 +1,16 @@
+{
+  "description": "Dropbox lists in pages: a listing returns `{ cursor, has_more, <items> }` and its `/continue` operation takes `{ cursor }` for the next page (each operation description in the spec: \"Once a cursor has been retrieved from ..., use this to paginate\"; `has_more`: \"If true, then there are more entries available. Pass the cursor to ... /continue to retrieve the rest.\"). The spec carries no pagination extension, so the `/continue` operations generated as single-page calls. Each one whose result has `cursor`, `has_more` and one list gets `smithy.api#paginated` in core relay mode: `inputToken: cursor`, `outputToken: cursor`, `hasNextPage: has_more`, and its list as `items`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.dropbox.file_requests#FileRequestsListContinue/traits/smithy.api#paginated",
+      "value": {
+        "mode": "relay",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "hasNextPage": "has_more",
+        "items": "file_requests"
+      }
+    }
+  ]
+}

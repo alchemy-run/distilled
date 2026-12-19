@@ -60,7 +60,7 @@ export class Conflict
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops * `brevo` - Brevo */
+/** * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops * `brevo` - Brevo * `klaviyo` - Klaviyo */
 export type ImportProviderKeyEnum =
   | "customerio"
   | "resend"
@@ -69,7 +69,8 @@ export type ImportProviderKeyEnum =
   | "mailgun"
   | "mailchimp"
   | "loops"
-  | "brevo";
+  | "brevo"
+  | "klaviyo";
 /** Keys of the steps to run, from the `providers` endpoint. They run in the provider's order, whatever order you send. */
 export type CreateMessagingProviderImportRequestStepsList = Array<string>;
 /** Values for the provider's `settings`, by setting key, from the `providers` endpoint. A setting with a null `default` is required, such as Mailgun's `region`. */
@@ -77,7 +78,7 @@ export type CreateMessagingProviderImportRequestSettingsMap = { [key: string]: s
 export interface CreateMessagingProviderImportRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** The provider to import from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops * `brevo` - Brevo */
+  /** The provider to import from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops * `brevo` - Brevo * `klaviyo` - Klaviyo */
   provider: ImportProviderKeyEnum | (string & {});
   /** Keys of the steps to run, from the `providers` endpoint. They run in the provider's order, whatever order you send. */
   steps: CreateMessagingProviderImportRequestStepsList;
@@ -157,7 +158,7 @@ export type ProviderImportRunSettingsMap = { [key: string]: string | undefined }
 export interface ProviderImportRun {
   /** Import run ID. */
   id: string;
-  /** The provider the run imports from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops * `brevo` - Brevo */
+  /** The provider the run imports from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops * `brevo` - Brevo * `klaviyo` - Klaviyo */
   provider: ImportProviderKeyEnum;
   /** `queued` until the first step starts, `running`, then `completed` when every step completed or `failed` when any step failed. * `queued` - Waiting to start * `running` - Importing * `completed` - Imported * `failed` - Failed */
   status: ProviderImportStatusEnum;
@@ -179,7 +180,7 @@ export type CreateMessagingProviderImportsDomainSetupCheckRequestSettingsMap = {
 export interface CreateMessagingProviderImportsDomainSetupCheckRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** The provider to import from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops * `brevo` - Brevo */
+  /** The provider to import from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops * `brevo` - Brevo * `klaviyo` - Klaviyo */
   provider: ImportProviderKeyEnum | (string & {});
   /** The provider's API key, the same one you'd start the import with. It isn't stored. Only a request from someone signed in to PostHog can send a key. */
   api_key: Redacted.Redacted<string>;
@@ -260,7 +261,7 @@ export interface ImportSettingOption {
 /** Choices to make before starting an import, such as Mailgun's region. Often empty. */
 export type ImportProviderOptionSettingsList = Array<ImportSettingOption>;
 export interface ImportProviderOption {
-  /** Provider key to send when starting an import. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops * `brevo` - Brevo */
+  /** Provider key to send when starting an import. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops * `brevo` - Brevo * `klaviyo` - Klaviyo */
   key: ImportProviderKeyEnum;
   /** Display name of the provider. */
   label: string;

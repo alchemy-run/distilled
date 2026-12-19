@@ -1,0 +1,523 @@
+{
+  "description": "The spec gives every failure of the Stream API a bare status, so a caller can't tell a missing video from a missing collection or library, and four failures a caller has to branch on hide in 400 and 403. Observed live on video.bunnycdn.com, 2026-12-18/19, against a throwaway library. (1) A library the key does not own (`libraryId` 1) answers 404 `{\"Success\":false,\"Message\":\"The requested video library was not found.\",\"StatusCode\":404}` on all 26 library operations that got it; `GET .../videos/{id}/play` and `.../play/heatmap` answer a bodyless 404 instead, so they do not get `VideoLibraryNotFound`. (2) A video id that does not exist (a random GUID, or `nope`) in an existing library answers 404 on 16 operations, with four different bodies: none (`getVideo`, `getVideoPlayData`, `getVideoHeatmapData`, `getVideoHeatmap`, `repackageVideo`), `{\"success\":false,\"message\":\"Video Not Found\",\"statusCode\":404}` (`updateVideo`, `deleteVideo`, `uploadVideo`, `setVideoThumbnail`, and with `\"data\":null` `getVideoResolutions`, `getVideoStorageSize`, `triggerVideoSmartActions`, `cleanupVideoResolutions`), `\"message\":null` (`transcribeVideo`) and an RFC 9457 `{\"title\":\"Not Found\",\"status\":404}` (`reencodeVideo`, `addVideoOutputCodec`). `VideoNotFound` therefore matches the status alone and is listed first on those operations, where the only other 404 seen is the library's, which its message matcher wins. On the two play operations it also stands for a library that is missing. The caption operations answer 500 for a missing video and are left alone. (3) A collection that does not exist answers a bodyless 404 on `getCollection`, 404 `{\"success\":false,\"message\":\"Collection Not Found\",\"statusCode\":404}` on `updateCollection` and `deleteCollection`, and 400 `{\"success\":false,\"message\":\"Collection does not exist\",\"statusCode\":400}` on `createVideo` with that `collectionId` (also for an id that is not a GUID). (4) `uploadVideo` on a video that already has a file: 400 `{\"success\":false,\"message\":\"The video has already been uploaded.\",\"statusCode\":400}`. (5) `reencodeVideo` on a video with no upload: 400 `{\"success\":false,\"message\":\"Original file is missing\",\"statusCode\":400}`. (6) `addVideoOutputCodec` in a library on the free encoding tier: 400 `text/plain` `Premium Encoding needs to be enabled to do that!`. (7) `setVideoThumbnail` with a body that is not an image: 403 `{\"success\":false,\"message\":\"Invalid file\",\"statusCode\":403}`; the class is a bad request, not an auth error.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoLibraryNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "distilled.errors#categories": ["NotFoundError"],
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": "The requested video library was not found."
+            }
+          ],
+          "smithy.api#documentation": "The video library does not exist, or the key in use has no access to it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "distilled.errors#categories": ["NotFoundError"],
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404
+            }
+          ],
+          "smithy.api#documentation": "The video does not exist in the video library."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#CollectionNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "distilled.errors#categories": ["NotFoundError"],
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404
+            },
+            {
+              "status": 400,
+              "message": "Collection does not exist"
+            }
+          ],
+          "smithy.api#documentation": "The collection does not exist in the video library."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoAlreadyUploaded",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": "The video has already been uploaded."
+            }
+          ],
+          "smithy.api#documentation": "The video already has an uploaded file; a video takes one upload."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#OriginalFileMissing",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": "Original file is missing"
+            }
+          ],
+          "smithy.api#documentation": "The video has no original file to encode from: nothing was uploaded yet, or the original was not kept."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#PremiumEncodingRequired",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "Premium Encoding needs to be enabled"
+              }
+            }
+          ],
+          "smithy.api#documentation": "The operation needs Premium Encoding, which the video library does not have enabled."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#InvalidThumbnailFile",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "distilled.errors#categories": ["BadRequestError"],
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "message": "Invalid file"
+            }
+          ],
+          "smithy.api#documentation": "The uploaded thumbnail is not an image the API accepts. Answered with status 403, though it is not a permission failure."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoGetVideo/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoUpdateVideo/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoDeleteVideo/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoUploadVideo/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoGetVideoPlayData/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoGetVideoHeatmapData/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoGetVideoHeatmap/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoGetVideoResolutions/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoGetVideoStorageSize/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoReencodeVideo/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoRepackage/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoTranscribeVideo/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoSmartGenerate/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoDeleteResolutions/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoReencodeUsingCodec/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoSetThumbnail/errors/0",
+      "value": {
+        "target": "net.bunny.stream#VideoNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#CollectionGetCollection/errors/0",
+      "value": {
+        "target": "net.bunny.stream#CollectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#CollectionUpdateCollection/errors/0",
+      "value": {
+        "target": "net.bunny.stream#CollectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#CollectionDeleteCollection/errors/0",
+      "value": {
+        "target": "net.bunny.stream#CollectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoCreateVideo/errors/-",
+      "value": {
+        "target": "net.bunny.stream#CollectionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#CollectionGetCollection/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#CollectionUpdateCollection/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#CollectionDeleteCollection/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#CollectionList/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#CollectionCreateCollection/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#EncodingStatisticsGetEncodingStatistics/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoGetVideo/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoUploadVideo/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoUpdateVideo/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoDeleteVideo/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoGetVideoHeatmap/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoGetVideoStatistics/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoReencodeVideo/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoReencodeUsingCodec/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoRepackage/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoList/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoCreateVideo/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoSetThumbnail/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoFetchNewVideo/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoAddCaption/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoDeleteCaption/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoTranscribeVideo/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoSmartGenerate/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoGetVideoResolutions/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoGetVideoStorageSize/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoDeleteResolutions/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoUploadVideo/errors/-",
+      "value": {
+        "target": "net.bunny.stream#VideoAlreadyUploaded"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoReencodeVideo/errors/-",
+      "value": {
+        "target": "net.bunny.stream#OriginalFileMissing"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoReencodeUsingCodec/errors/-",
+      "value": {
+        "target": "net.bunny.stream#PremiumEncodingRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoSetThumbnail/errors/-",
+      "value": {
+        "target": "net.bunny.stream#InvalidThumbnailFile"
+      }
+    }
+  ]
+}

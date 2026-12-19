@@ -36,16 +36,16 @@ import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { checkLabel } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 import { TokenRequestFailed } from "./errors.ts";
 
 /** Daytona Cloud's v2 API. */
@@ -291,12 +291,6 @@ const JWT_TOKEN_TYPE = "urn:ietf:params:oauth:token-type:jwt";
 /** Exchange again this long before the platform token expires. */
 const TOKEN_REFRESH_WINDOW_MS = 30_000;
 
-/** A successful exchange; `access_token` is redacted as it is decoded. */
-const TokenExchange = Schema.Struct({
-  access_token: Schema.Redacted(Schema.String),
-  expires_in: Schema.Number,
-});
-
 /**
  * How long a platform token is reused: until 30 seconds before
  * `expires_in`, but at least half its lifetime, so a short-lived token is
@@ -309,8 +303,9 @@ const reuseFor = (expiresInSeconds: number): number => {
 
 /**
  * Builds the JWT token-exchange cache. The configuration is checked here,
- * once. The returned effect posts `POST <apiBaseUrl>/auth/token` through the
- * captured `HttpClient` on first use, reuses the platform token until shortly
+ * once. The returned effect calls `Auth.exchangeToken`
+ * (`POST <apiBaseUrl>/auth/token`) through the captured `HttpClient` on first
+ * use, reuses the platform token until shortly
  * before it expires, and concurrent resolutions of a cold or stale token
  * share one exchange (core `refreshing`). A failed exchange fails the
  * returned effect with {@link TokenRequestFailed} and is not cached.
@@ -330,41 +325,47 @@ export const makeJwtCredentials = (
       return yield* new ConfigError({ message: "Daytona JWT credentials need a projectId" });
     }
     const url = `${base.apiBaseUrl}/auth/token`;
-    const requestFailed = (reason: string, status: number | undefined) =>
-      new TokenRequestFailed({
-        message: `Daytona token exchange at ${url} failed: ${reason}`,
-        status,
-      });
-    const exchange = client
-      .execute(
-        HttpClientRequest.post(url).pipe(
-          HttpClientRequest.acceptJson,
-          // `subject_token` must match the bearer token on the request.
-          HttpClientRequest.bearerToken(config.jwtToken),
-          HttpClientRequest.setHeader("X-Daytona-Source", "distilled"),
-          HttpClientRequest.bodyJsonUnsafe({
+    const mint = Effect.suspend(() => {
+      let status: number | undefined;
+      const tapped = HttpClient.tap(client, (response) =>
+        Effect.sync(() => {
+          status = response.status;
+        }),
+      );
+      const failed = (reason: string) =>
+        new TokenRequestFailed({
+          message: `Daytona token exchange at ${url} failed: ${reason}`,
+          ...(status !== undefined ? { status } : {}),
+        });
+      return loadModule(() => import("./token-operation.ts")).pipe(
+        Effect.flatMap(({ exchangeToken }) =>
+          exchangeToken({
             grant_type: TOKEN_EXCHANGE_GRANT_TYPE,
-            subject_token: Redacted.value(config.jwtToken),
+            // `subject_token` must match the bearer token on the request.
+            subject_token: config.jwtToken,
             subject_token_type: JWT_TOKEN_TYPE,
             project_id: config.projectId,
             audience: "daytona:api",
-          }),
-        ),
-      )
-      .pipe(
-        Effect.flatMap(HttpClientResponse.filterStatusOk),
-        Effect.mapError((cause) => requestFailed(cause.message, cause.response?.status)),
-        Effect.flatMap((response) =>
-          HttpClientResponse.schemaBodyJson(TokenExchange)(response).pipe(
-            Effect.mapError((cause) => requestFailed(cause.message, response.status)),
+          }).pipe(
+            Effect.provide(lenient),
+            Effect.provideService(Credentials, Effect.succeed(base)),
+            Effect.provideService(HttpClient.HttpClient, tapped),
           ),
         ),
+        Effect.mapError((cause) => failed(cause.message || cause._tag)),
+        Effect.flatMap((issued) => {
+          const token = reveal(issued?.access_token);
+          if (typeof token !== "string" || typeof issued.expires_in !== "number") {
+            return Effect.fail(failed(`HTTP ${status}, no access_token and expires_in`));
+          }
+          return Effect.succeed({
+            // The exchanged token replaces the sign-in token; the rest was checked.
+            config: { ...base, token: Redacted.make(token) },
+            refreshAt: Date.now() + reuseFor(issued.expires_in),
+          });
+        }),
       );
-    const mint = Effect.map(exchange, (token) => ({
-      // The exchanged token replaces the sign-in token; the rest was checked.
-      config: { ...base, token: token.access_token },
-      refreshAt: Date.now() + reuseFor(token.expires_in),
-    }));
+    });
     return refreshing(mint, (cached) => cached.refreshAt, {
       onTimeout: (timeoutMs) =>
         new TokenRequestFailed({

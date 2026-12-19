@@ -436,6 +436,7 @@ describe("gRPC over node:http2", () => {
     expect(call.headers["content-type"]).toBe("application/grpc");
     expect(call.headers.te).toBe("trailers");
     expect(call.headers["x-test"]).toBe("1");
+    expect(call.headers.accept).toBeUndefined();
   });
 
   test("a status in the trailers is the operation's typed error", async () => {

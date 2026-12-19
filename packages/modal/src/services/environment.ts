@@ -78,6 +78,14 @@ export class EnvironmentNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Geographic groups for an environment's compute and routing settings. */
+export type EnvironmentRegion =
+  | "ENVIRONMENT_REGION_UNSPECIFIED"
+  | "ENVIRONMENT_REGION_ALL"
+  | "ENVIRONMENT_REGION_US"
+  | "ENVIRONMENT_REGION_EU"
+  | (string & {});
+export type EnvironmentRegionList = Array<EnvironmentRegion>;
 /** Environment-scoped settings, with workspace-level defaults. Note that we use MergeFrom to combine workspace / environment settings, which will *append* any `repeated` fields! */
 export interface EnvironmentSettings {
   imageBuilderVersion?: string | undefined;
@@ -86,6 +94,10 @@ export interface EnvironmentSettings {
   maxConcurrentTasks?: number | undefined;
   /** When true, new unauthenticated web functions, Servers, tunnels, and Endpoints in this environment are rejected. Unset inherits the workspace default. */
   blockUnauthenticatedResources?: boolean | undefined;
+  /** Where workloads in this environment can run. */
+  computeRegions?: EnvironmentRegionList | undefined;
+  /** Where Modal can route requests for this environment. */
+  routingRegion?: EnvironmentRegion | undefined;
 }
 /** Creation-time environment classification. Captures whether an environment is public or administered by Modal. is_managed and machine_generated may be folded in as future values. */
 export type EnvironmentType =
@@ -272,6 +284,8 @@ export interface EnvironmentListItem {
   isIsolated?: boolean | undefined;
   /** string repr of default_member_role for use in the client */
   defaultMemberRoleStr?: string | undefined;
+  computeRegions: EnvironmentRegionList;
+  routingRegion?: EnvironmentRegion | undefined;
 }
 export type EnvironmentListItemList = Array<EnvironmentListItem>;
 export interface ListEnvironmentResponse {
@@ -336,6 +350,8 @@ export interface UpdateEnvironmentResponse {
   isIsolated?: boolean | undefined;
   /** string repr of default_member_role for use in the client */
   defaultMemberRoleStr?: string | undefined;
+  computeRegions: EnvironmentRegionList;
+  routingRegion?: EnvironmentRegion | undefined;
 }
 export type CreateEnvironmentError = EnvironmentAlreadyExists | ModalOpError;
 export const createEnvironment: API.OperationMethod<
@@ -361,7 +377,7 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  input: __S(96, __c12, 0) as any as S.Schema<DeleteEnvironmentRequest>,
   output: __S(64, __c8, 0) as any as S.Schema<DeleteEnvironmentResponse>,
   errors: [EnvironmentNotFound],
   serviceErrors: ModalServiceErrors,
@@ -379,8 +395,8 @@ export const environmentBillingSummary: API.OperationMethod<
   EnvironmentBillingSummaryError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<EnvironmentBillingSummaryRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<EnvironmentBillingSummaryResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<EnvironmentBillingSummaryRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<EnvironmentBillingSummaryResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -399,8 +415,8 @@ export const environmentGetBudget: API.OperationMethod<
   EnvironmentGetBudgetError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<EnvironmentGetBudgetRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<EnvironmentGetBudgetResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<EnvironmentGetBudgetRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<EnvironmentGetBudgetResponse>,
   errors: [EnvironmentNotFound, EnvironmentBudgetsNotEnabled],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -416,8 +432,8 @@ export const environmentGetManaged: API.OperationMethod<
   EnvironmentGetManagedError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<EnvironmentGetManagedRequest>,
-  output: __S(115, __c14, 3) as any as S.Schema<EnvironmentGetManagedResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<EnvironmentGetManagedRequest>,
+  output: __S(123, __c15, 3) as any as S.Schema<EnvironmentGetManagedResponse>,
   errors: [EnvironmentNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -433,8 +449,8 @@ export const environmentGetOrCreate: API.OperationMethod<
   EnvironmentGetOrCreateError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<EnvironmentGetOrCreateRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<EnvironmentGetOrCreateResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<EnvironmentGetOrCreateRequest>,
+  output: __S(130, __c16, 2) as any as S.Schema<EnvironmentGetOrCreateResponse>,
   errors: [EnvironmentNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -450,8 +466,8 @@ export const environmentGetRoles: API.OperationMethod<
   EnvironmentGetRolesError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<EnvironmentGetRolesRequest>,
-  output: __S(135, __c16, 7) as any as S.Schema<EnvironmentGetRolesResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<EnvironmentGetRolesRequest>,
+  output: __S(142, __c17, 6) as any as S.Schema<EnvironmentGetRolesResponse>,
   errors: [EnvironmentNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -668,6 +684,8 @@ function __c4(j: number): any {
           createdByUserId: S.optional(S.String),
           isIsolated: S.optional(S.Boolean),
           defaultMemberRoleStr: S.optional(S.String),
+          computeRegions: __S(88, __c11, 0),
+          routingRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentListItem" });
   }
@@ -753,11 +771,19 @@ function __c10(j: number): any {
           maxConcurrentGpus: S.optional(S.Number),
           maxConcurrentTasks: S.optional(S.Number),
           blockUnauthenticatedResources: S.optional(S.Boolean),
+          computeRegions: S.optional(__S(88, __c11, 0)),
+          routingRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentSettings" });
   }
 }
 function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -769,7 +795,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -795,7 +821,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "EnvironmentBillingSummaryResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -820,7 +846,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "EnvironmentGetBudgetResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -848,20 +874,20 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "EnvironmentGetManagedResponsePrincipalEnvRole" });
     case 2:
-      return S.Array(__S(113, __c14, 1));
+      return S.Array(__S(121, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           environmentId: S.String,
           name: S.String,
           createdAt: S.Number,
-          principalRoles: __S(114, __c14, 2),
-          additionalRoles: __S(114, __c14, 2),
+          principalRoles: __S(122, __c15, 2),
+          additionalRoles: __S(122, __c15, 2),
         }),
       ).annotate({ identifier: "EnvironmentGetManagedResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -888,12 +914,12 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           environmentId: S.String,
-          metadata: S.optional(__S(121, __c15, 1)),
+          metadata: S.optional(__S(129, __c16, 1)),
         }),
       ).annotate({ identifier: "EnvironmentGetOrCreateResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -915,15 +941,13 @@ function __c16(j: number): any {
           environmentRoleDefinitionId: S.String,
           name: S.String,
           description: S.String,
-          permissions: __S(129, __c16, 1),
+          permissions: __S(137, __c17, 1),
           createdAt: S.Number,
         }),
       ).annotate({ identifier: "EnvironmentRoleDefinition" });
     case 3:
-      return S.Array(S.String);
+      return S.Array(__S(138, __c17, 2));
     case 4:
-      return S.Array(__S(130, __c16, 2));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           userId: S.String,
@@ -934,22 +958,22 @@ function __c16(j: number): any {
           serviceUserName: S.String,
           roleStr: S.String,
           role: S.String,
-          roleDefinition: S.optional(__S(130, __c16, 2)),
-          choosableRoles: __S(131, __c16, 3),
-          choosableRoleDefinitions: __S(132, __c16, 4),
+          roleDefinition: S.optional(__S(138, __c17, 2)),
+          choosableRoles: __S(88, __c11, 0),
+          choosableRoleDefinitions: __S(139, __c17, 3),
           memberRole: S.String,
           inheritsDefaultMemberRole: S.optional(S.Boolean),
           hasRoleAssignment: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EnvironmentGetRolesResponsePrincipal" });
+    case 5:
+      return S.Array(__S(140, __c17, 4));
     case 6:
-      return S.Array(__S(133, __c16, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           createdAt: S.Number,
-          principalRoles: __S(134, __c16, 6),
+          principalRoles: __S(141, __c17, 5),
           defaultMemberRole: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentGetRolesResponse" });

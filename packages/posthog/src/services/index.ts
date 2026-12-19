@@ -12,6 +12,7 @@ export * as alerts from "./alerts.ts";
 export * as annotations from "./annotations.ts";
 export * as announcements from "./announcements.ts";
 export * as apm from "./apm.ts";
+export * as app_context from "./app_context.ts";
 export * as autoresearch from "./autoresearch.ts";
 export * as batch_exports from "./batch_exports.ts";
 export * as billing from "./billing.ts";

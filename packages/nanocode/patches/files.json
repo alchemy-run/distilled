@@ -1,0 +1,430 @@
+{
+  "description": "Workspace file routes. POST /sessions/{name}/files?name&replace=1 takes the raw bytes and answers { name, path, type, size }, 409 at the attachment limit, 413 over the size limit; GET /sessions/{name}/files/{path}?list answers { path, entries }; GET /sessions/{name}/files/{path} answers the bytes (nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/internal/AppRunner.ts:5885-5928, nanocodexyz/nanocode-ts@build-405c3b6 src/internal/Files.ts:84-200). GET /sessions/{name}/blobs/{digest} answers the blob's bytes, 404 \"blob not found\" (nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/App.ts:3307-3316).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#DirectoryEntry",
+      "value": {
+        "type": "structure",
+        "members": {
+          "kind": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "`file` or `directory`."
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "mtime": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "size": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#DirectoryEntryList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "xyz.nanocode.api#DirectoryEntry"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListFlag",
+      "value": {
+        "type": "enum",
+        "members": {
+          "1": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "1"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ReplaceFlag",
+      "value": {
+        "type": "enum",
+        "members": {
+          "1": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "1"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#UploadFile"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#UploadFileRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "File name; the runner picks a free name unless `replace` is set.",
+              "smithy.api#httpQuery": "name"
+            }
+          },
+          "replace": {
+            "target": "xyz.nanocode.api#ReplaceFlag",
+            "traits": {
+              "smithy.api#documentation": "Set to `1` to overwrite a file of the same name.",
+              "smithy.api#httpQuery": "replace"
+            }
+          },
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The file's bytes.",
+              "smithy.api#httpPayload": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#UploadFileResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "path": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Workspace path of the file."
+            }
+          },
+          "type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Media type the runner detected."
+            }
+          },
+          "size": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#UploadFile",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#UploadFileRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#UploadFileResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/sessions/{session}/files",
+            "code": 200,
+            "bodyMediaType": "application/octet-stream"
+          },
+          "smithy.api#documentation": "Upload a file to the session's workspace. Pass the returned `path` to `getFile`, or in a turn's `images`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#ListFiles"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListFilesRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "path": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#documentation": "Directory path, e.g. `workspace/uploads`. Omit it for the root."
+            }
+          },
+          "list": {
+            "target": "xyz.nanocode.api#ListFlag",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Must be `1`.",
+              "smithy.api#httpQuery": "list"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListFilesResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "path": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "entries": {
+            "target": "xyz.nanocode.api#DirectoryEntryList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListFiles",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#ListFilesRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#ListFilesResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/sessions/{session}/files/{path+}",
+            "code": 200
+          },
+          "smithy.api#documentation": "List a directory of the session's workspace."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#GetFile"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetFileRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "path": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "File path, e.g. the `path` that `uploadFile` returned.",
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetFileResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#rawResponse": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetFile",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#GetFileRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#GetFileResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/sessions/{session}/files/{path+}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Download a file from the session's workspace."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#GetBlob"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetBlobRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "digest": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The blob's digest.",
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetBlobResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#rawResponse": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetBlob",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#GetBlobRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#GetBlobResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/sessions/{session}/blobs/{digest}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Download a content-addressed blob, such as an image in an event, by its digest (`b3:<hex>`)."
+        }
+      }
+    }
+  ]
+}

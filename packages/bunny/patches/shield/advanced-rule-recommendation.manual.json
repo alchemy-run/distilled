@@ -1,0 +1,37 @@
+{
+  "description": "`GET /shield/waf/rules/review-triggered/ai-recommendation/{shieldZoneId}/{ruleId}` on a zone whose plan includes recommendations, for a rule that did not trigger there (or does not exist): 404 with the failure in `errorResponse`, declared nowhere. Live, 2026-12-19, Shield Zone 247779 (Advanced plan), whose only triggered rule was 942100: `GET .../ai-recommendation/247779/920100` and `.../247779/nope` -> 404 `{\"shieldZoneId\":0,\"ruleId\":null,\"success\":false,\"recommendation\":null,\"errorResponse\":{\"statusCode\":404,\"success\":false,\"message\":\"Triggered Rule not found.\",\"errorKey\":\"triggered_rule.not_found\"}}`, while `.../247779/942100` -> 200 `{\"shieldZoneId\":247779,\"ruleId\":\"942100\",\"success\":true,\"recommendation\":\"KEEP ENABLED: SQL Injection attack detected via libinjection. Confidence: 100%\",\"errorResponse\":null}`. (A `.manual.json`: the operation's `errors` list is declared by `errors.json`, which applies before it.)",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#TriggeredRuleNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The rule did not trigger on the Shield Zone, so there is nothing to recommend: HTTP 404 `triggered_rule.not_found`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/errorResponse/errorKey": "triggered_rule.not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetTriggeredRuleAIRecommendation/errors/-",
+      "value": {
+        "target": "net.bunny.shield#TriggeredRuleNotFound"
+      }
+    }
+  ]
+}

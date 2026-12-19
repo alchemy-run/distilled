@@ -431,8 +431,61 @@ export interface ListReservationsRequest {
   /** Opaque continuation token returned as `next_cursor` by a previous request */
   cursor?: string | undefined;
 }
+/** A Mac reservation with its pagination cursor. */
+export interface MacReservationListItem {
+  /** When the reservation became active. */
+  activated_at?: string | null | undefined;
+  /** The reservation automatically adds one period near `period_end` if a macOS sandbox is using the Mac or `auto_renew_when_empty` is true. */
+  auto_renew: boolean;
+  /** Whether automatic renewal also applies when no sandbox is using the Mac. Has no effect if `auto_renew` is false. */
+  auto_renew_when_empty?: boolean | undefined;
+  /** The cores, memory and disk space for sandboxes of this reservation's Mac, set at purchase. Null when unknown; such a reservation accepts no new sandbox. */
+  capacity?: MacResources | null | undefined;
+  /** When the reservation was created. */
+  created_at: string;
+  /** Why the reservation ended, or `null` while it is live. */
+  end_reason?: MacReservationEndReason | null | undefined;
+  /** When the reservation ended. */
+  ended_at?: string | null | undefined;
+  /** The reservation ID. */
+  id: string;
+  /** The reserved Mac model, fixed at purchase, including renewal and replacement. Null when model information is unavailable; such a reservation accepts no new sandbox. */
+  model?: string | null | undefined;
+  /** The organization ID. */
+  org_id: string;
+  /** How the reservation was bought: `explicit` by `POST /reservations` or a create with `reservation: "new"`, and `auto` by a macOS create or start under the organization's auto-reserve setting. */
+  origin: MacReservationOrigin;
+  /** When the reservation last began to wait for a Mac: at its first charge, or when it moved after a Mac failure. Kept after a Mac takes it. */
+  pending_mac_started_at?: string | null | undefined;
+  /** When all purchased time ends unless renewed. Absent until a Mac first takes the reservation, when the first paid period starts. */
+  period_end?: string | null | undefined;
+  /** The charge sequence. Starts at 1 for the purchase and increases by 1 for each confirmed renewal, even when a charge buys several periods. */
+  period_n: number;
+  /** The configured length of one rental period in seconds. A purchase or renewal can buy several periods at once. */
+  period_seconds: number;
+  /** When the first paid period started. Renewals do not change it. */
+  period_started_at?: string | null | undefined;
+  /** The project whose key bought the reservation. The reservation serves every project of the organization; this project's monthly budget gates its renewals, manual and automatic, which answer `PROJECT_BUDGET_EXCEEDED` while the project is held. */
+  project_id: string;
+  /** The reservation region. */
+  region_id: string;
+  /** Set when the reservation moved to another Mac after a Mac failure. */
+  reissued_at?: string | null | undefined;
+  /** Why the next renewal failed (billing refused it, or the balance was too low). The reservation ends at `period_end` unless renewed manually. Null when no renewal has failed. */
+  renewal_error?: string | null | undefined;
+  /** A renewal charge is still waiting for billing's answer. */
+  renewal_pending: boolean;
+  /** The cores, memory and disk space in use on this reservation's Mac. Paused sandboxes and sandboxes with status `deleting` count. */
+  resources_used: MacResources;
+  /** macOS sandboxes currently occupying this reservation's Mac. */
+  slots_used: number;
+  /** The reservation status. */
+  status: MacReservationStatus;
+  /** Opaque token that resumes immediately after this reservation. */
+  cursor: string;
+}
 /** The reservations in this page. */
-export type ReservationPageReservationsList = Array<MacReservation>;
+export type ReservationPageReservationsList = Array<MacReservationListItem>;
 /** GET /reservations response. */
 export interface ReservationPage {
   /** The cursor for the next page, or null on the last page. */
@@ -635,8 +688,8 @@ export const createReservation: API.OperationMethod<
   CreateReservationError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2, __c1, 0) as any as S.Schema<CreateReservationRequest>,
-  output: __S(5, __c2, 1) as any as S.Schema<MacReservation>,
+  input: __S(4, __c1, 0) as any as S.Schema<CreateReservationRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<MacReservation>,
   errors: [
     OrgSuspended,
     ProjectBudgetExceeded,
@@ -676,8 +729,8 @@ export const createReservationRenewal: API.OperationMethod<
   CreateReservationRenewalError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7, __c3, 1) as any as S.Schema<CreateReservationRenewalRequest2>,
-  output: __S(5, __c2, 1) as any as S.Schema<MacReservation>,
+  input: __S(17, __c4, 1) as any as S.Schema<CreateReservationRenewalRequest2>,
+  output: __S(12, __c3, 0) as any as S.Schema<MacReservation>,
   errors: [
     OrgSuspended,
     ProjectBudgetExceeded,
@@ -717,8 +770,8 @@ export const createReservationsBulk: API.OperationMethod<
   CreateReservationsBulkError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c4, 0) as any as S.Schema<CreateReservationsBulkRequest>,
-  output: __S(9, __c4, 1) as any as S.Schema<MacReservationBatch>,
+  input: __S(20, __c5, 0) as any as S.Schema<CreateReservationsBulkRequest>,
+  output: __S(22, __c5, 2) as any as S.Schema<MacReservationBatch>,
   errors: [
     OrgSuspended,
     ProjectBudgetExceeded,
@@ -752,8 +805,8 @@ export const getReservation: API.OperationMethod<
   GetReservationError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c6, 0) as any as S.Schema<GetReservationRequest>,
-  output: __S(5, __c2, 1) as any as S.Schema<MacReservation>,
+  input: __S(24, __c6, 0) as any as S.Schema<GetReservationRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<MacReservation>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -774,11 +827,11 @@ export const listReservations: API.PaginatedOperationMethod<
   ReservationPage,
   ListReservationsError,
   DaytonaOpContext,
-  MacReservation
+  MacReservationListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(14, __c7, 0) as any as S.Schema<ListReservationsRequest>,
-    output: __S(15, __c7, 1) as any as S.Schema<ReservationPage>,
+    input: __S(28, __c7, 0) as any as S.Schema<ListReservationsRequest>,
+    output: __S(31, __c7, 3) as any as S.Schema<ReservationPage>,
     errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
     serviceErrors: DaytonaServiceErrors,
     protocol: DaytonaProtocol,
@@ -810,8 +863,8 @@ export const updateReservation: API.OperationMethod<
   UpdateReservationError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c8, 0) as any as S.Schema<UpdateReservationRequest>,
-  output: __S(5, __c2, 1) as any as S.Schema<MacReservation>,
+  input: __S(32, __c8, 0) as any as S.Schema<UpdateReservationRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<MacReservation>,
   errors: [FeatureNotEnabled, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -870,13 +923,17 @@ function __c2(j: number): any {
           memory_mib: S.Number,
         }),
       ).annotate({ identifier: "MacResources" });
-    case 1:
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           activated_at: S.optional(S.NullOr(S.String)),
           auto_renew: S.Boolean,
           auto_renew_when_empty: S.optional(S.Boolean),
-          capacity: S.optional(S.NullOr(__S(4, __c2, 0))),
+          capacity: S.optional(S.NullOr(__S(8, __c2, 0))),
           created_at: S.String,
           end_reason: S.optional(S.NullOr(S.String)),
           ended_at: S.optional(S.NullOr(S.String)),
@@ -894,14 +951,14 @@ function __c2(j: number): any {
           reissued_at: S.optional(S.NullOr(S.String)),
           renewal_error: S.optional(S.NullOr(S.String)),
           renewal_pending: S.Boolean,
-          resources_used: __S(4, __c2, 0),
+          resources_used: __S(8, __c2, 0),
           slots_used: S.Number,
           status: S.String,
         }),
       ).annotate({ identifier: "MacReservation" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -916,12 +973,12 @@ function __c3(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          body: S.optional(S.NullOr(__S(6, __c3, 0)).pipe(T.HttpBody())),
+          body: S.optional(S.NullOr(__S(16, __c4, 0)).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/reservations/{id}/renew", code: 200 })),
       ).annotate({ identifier: "CreateReservationRenewalRequest2" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -939,19 +996,15 @@ function __c4(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/reservations/bulk", code: 200 })),
       ).annotate({ identifier: "CreateReservationsBulkRequest" });
     case 1:
+      return S.Array(__S(12, __c3, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           requested: S.Number,
-          reservations: __S(10, __c5, 0),
+          reservations: __S(21, __c5, 1),
           reserved: S.Number,
         }),
       ).annotate({ identifier: "MacReservationBatch" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(5, __c2, 1));
   }
 }
 function __c6(j: number): any {
@@ -976,8 +1029,40 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          activated_at: S.optional(S.NullOr(S.String)),
+          auto_renew: S.Boolean,
+          auto_renew_when_empty: S.optional(S.Boolean),
+          capacity: S.optional(S.NullOr(__S(8, __c2, 0))),
+          created_at: S.String,
+          end_reason: S.optional(S.NullOr(S.String)),
+          ended_at: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          model: S.optional(S.NullOr(S.String)),
+          org_id: S.String,
+          origin: S.String,
+          pending_mac_started_at: S.optional(S.NullOr(S.String)),
+          period_end: S.optional(S.NullOr(S.String)),
+          period_n: S.Number,
+          period_seconds: S.Number,
+          period_started_at: S.optional(S.NullOr(S.String)),
+          project_id: S.String,
+          region_id: S.String,
+          reissued_at: S.optional(S.NullOr(S.String)),
+          renewal_error: S.optional(S.NullOr(S.String)),
+          renewal_pending: S.Boolean,
+          resources_used: __S(8, __c2, 0),
+          slots_used: S.Number,
+          status: S.String,
+          cursor: S.String,
+        }),
+      ).annotate({ identifier: "MacReservationListItem" });
+    case 2:
+      return S.Array(__S(29, __c7, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           next_cursor: S.optional(S.NullOr(S.String)),
-          reservations: __S(10, __c5, 0),
+          reservations: __S(30, __c7, 2),
         }),
       ).annotate({ identifier: "ReservationPage" });
   }

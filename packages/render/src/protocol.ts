@@ -42,7 +42,6 @@ export const RenderProtocol = /*@__PURE__*/ restProtocol({
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
-    Accept: "application/json",
   }),
   // Render's error body is `{ message: string }` -- the factory's default
   // lenient envelope covers it.

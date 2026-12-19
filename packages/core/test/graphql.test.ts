@@ -27,6 +27,7 @@ import {
   type TypeMeta,
 } from "../src/graphql.ts";
 import { Query } from "../src/query.ts";
+import * as ResponseValidation from "../src/response-validation.ts";
 
 type UserRow = {
   email: string;
@@ -893,9 +894,17 @@ test("Query.filter works on scalar-list fields, mapped scalar arrays, and Query.
   });
 
   const row = root<ServiceRow>("query", "service", Service);
-  expect(() =>
-    (Query.filter as (source: unknown, pred: unknown) => unknown)(row, (item: unknown) => item),
-  ).toThrow("expected a list Query");
+  const notAList = await Effect.runPromise(
+    Effect.flip(
+      Query.fn(() =>
+        (Query.filter as unknown as (source: unknown, pred: unknown) => Query<unknown>)(
+          row,
+          (item: unknown) => item,
+        ),
+      )().pipe(Effect.provide(layer)),
+    ),
+  );
+  expect(notAList).toMatchObject({ _tag: "GqlError", message: "expected a list Query" });
 
   const callsBeforeLiteral = calls;
   expect(
@@ -915,4 +924,125 @@ test("Query.filter works on scalar-list fields, mapped scalar arrays, and Query.
       ),
     ),
   ).toMatchObject({ _tag: "GqlError", message: "root inside list item" });
+});
+
+describe("caller callbacks and response shape", () => {
+  type Item = { readonly name: string; readonly stars: number };
+  type Owner = {
+    readonly login: string;
+    readonly items: ReadonlyArray<Item> | null;
+    readonly settings: OpaqueScalar<Record<string, string>>;
+  };
+  const ItemType: TypeMeta = { name: "Item", fields: {} };
+  const OwnerType: TypeMeta = { name: "Owner", fields: {} };
+  Object.assign(ItemType.fields, {
+    name: scalarField("name", { type: "String!", check: "string" }),
+    stars: scalarField("stars", { type: "Int", check: "number" }),
+  });
+  Object.assign(OwnerType.fields, {
+    login: scalarField("login", { type: "String!", check: "string" }),
+    items: listField("items", ItemType, { first: "Int" }, "[Item!]"),
+    settings: scalarField("settings", { type: "JSON!" }),
+    toString: scalarField("toString", { type: "String" }),
+  });
+  const owner = () =>
+    root<Owner>("query", "owner", OwnerType, undefined, undefined, [], { type: "Owner!" });
+  const respond = (data: unknown) =>
+    Layer.succeed(GqlTransport, { execute: () => Effect.succeed({ data }) });
+  const failure = <A, E>(effect: Effect.Effect<A, E, GqlTransport>, data: unknown) =>
+    Effect.runPromise(Effect.flip(effect.pipe(Effect.provide(respond(data)))));
+  const good = { owner: { login: "ada", items: [{ name: "a", stars: 1 }] } };
+
+  test("a callback that throws fails with QueryCallbackError, never synchronously", async () => {
+    const boom = (): never => {
+      throw new Error("boom");
+    };
+    const listMap = Query.fn(() => owner().items.pipe(Query.map(boom)));
+    expect(() => listMap()).not.toThrow();
+    expect(await failure(listMap(), good)).toMatchObject({ _tag: "QueryCallbackError" });
+    const scalarMap = Query.fn(() => owner().login.pipe(Query.map(boom)));
+    expect(await failure(scalarMap(), good)).toMatchObject({ _tag: "QueryCallbackError" });
+    const flatMap = Query.fn(() => owner().login.pipe(Query.flatMap(boom)));
+    expect(await failure(flatMap(), good)).toMatchObject({ _tag: "QueryCallbackError" });
+    const filter = Query.fn(() => owner().items.pipe(Query.filter(boom)));
+    expect(await failure(filter(), good)).toMatchObject({ _tag: "QueryCallbackError" });
+    const builder = Query.fn(boom);
+    expect(await failure(builder(), good)).toMatchObject({
+      _tag: "QueryCallbackError",
+      message: "a Query callback threw: boom",
+    });
+  });
+
+  test("a null list stays null through Query.map and Query.filter", async () => {
+    const program = Query.fn(() => ({
+      mapped: owner().items.pipe(Query.map((item) => item.name)),
+      filtered: owner().items.pipe(
+        Query.filter((item) => item.stars.pipe(Query.map((stars) => stars > 0))),
+      ),
+    }));
+    const result = await Effect.runPromise(
+      program().pipe(Effect.provide(respond({ owner: { items: null } }))),
+    );
+    expect(result).toEqual({ mapped: null, filtered: null });
+  });
+
+  test("a response without the selected shape fails with GraphQLParseError", async () => {
+    const program = Query.fn(() => owner().items.pipe(Query.map((item) => item.name)));
+    expect(await failure(program(), { owner: { items: "garbage" } })).toMatchObject({
+      _tag: "GraphQLParseError",
+      path: "owner.items",
+    });
+    expect(await failure(program(), { owner: 7 })).toMatchObject({
+      _tag: "GraphQLParseError",
+      path: "owner",
+    });
+    expect(await failure(program(), { owner: {} })).toMatchObject({
+      _tag: "GraphQLParseError",
+      path: "owner.items",
+    });
+  });
+
+  test("scalar types and non-null fields are checked only when responses are validated", async () => {
+    const program = Query.fn(() => ({
+      login: owner().login,
+      items: owner().items.pipe(Query.map((item) => ({ name: item.name, stars: item.stars }))),
+    }));
+    const wrong = { owner: { login: 42, items: [{ name: null, stars: "many" }] } };
+    expect(await Effect.runPromise(program().pipe(Effect.provide(respond(wrong))))).toEqual({
+      login: 42,
+      items: [{ name: null, stars: "many" }],
+    });
+    const validated = (data: unknown) =>
+      Effect.runPromise(
+        Effect.flip(
+          program().pipe(Effect.provide(respond(data)), Effect.provide(ResponseValidation.strict)),
+        ),
+      );
+    expect(await validated(wrong)).toMatchObject({
+      _tag: "GraphQLParseError",
+      path: "owner.login",
+      message: "owner.login: expected string, got number",
+    });
+    expect(
+      await validated({ owner: { login: "ada", items: [{ name: null, stars: 1 }] } }),
+    ).toMatchObject({ _tag: "GraphQLParseError", path: "owner.items.0.name" });
+  });
+
+  test("an argument the field does not declare fails with GqlError", async () => {
+    const program = Query.fn(() =>
+      (owner().items as unknown as (args: object) => Query<ReadonlyArray<Item>>)({ frist: 5 }),
+    );
+    expect(await failure(program(), good)).toMatchObject({
+      _tag: "GqlError",
+      message: 'items takes no argument "frist"',
+    });
+  });
+
+  test("a field named like an Object method reads the field", async () => {
+    const program = Query.fn(() => (owner() as unknown as { toString: Query<string> }).toString);
+    const result = await Effect.runPromise(
+      program().pipe(Effect.provide(respond({ owner: { toString: "field" } }))),
+    );
+    expect(result).toBe("field");
+  });
 });

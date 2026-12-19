@@ -1,0 +1,36 @@
+{
+  "description": "Type Railway's refusal of a name another resource in the project holds, which decoded as the catch-all RailwayValidationError. Observed: a second environment or service with a taken name fails with BAD_USER_INPUT 'An environment with that name already exists' or 'A service named \"svc-a\" already exists in this project' (live probe, 2026-10-23), and renaming a volume to the name of a volume deleted from the same project fails with 'A volume named \"<name>\" already exists in this project' (2026-10-20; Railway keeps a deleted volume, and its name, for about 48 hours). Project names may repeat, so projectCreate does not carry it. Matchers are message-only, since Railway moves its codes without notice and the volume log did not carry one.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/errors/RailwayNameTaken",
+      "value": {
+        "description": "Another environment, service, or volume in the project (including a volume deleted within the last 48 hours) already holds this name.",
+        "category": "conflict",
+        "matchers": [
+          {
+            "messageIncludes": "An environment with that name already exists"
+          },
+          {
+            "messageIncludes": "already exists in this project"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/environmentCreate/errors/-",
+      "value": "RailwayNameTaken"
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/serviceCreate/errors/-",
+      "value": "RailwayNameTaken"
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/volumeUpdate/errors/-",
+      "value": "RailwayNameTaken"
+    }
+  ]
+}
