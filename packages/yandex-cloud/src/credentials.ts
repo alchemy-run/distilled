@@ -30,7 +30,6 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -81,10 +80,7 @@ const exchanging = (
   request: Effect.Effect<CreateIamTokenRequest, TokenRequestFailed>,
 ): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, never, HttpClient.HttpClient> =>
   Effect.gen(function* () {
-    const client = HttpClient.mapRequest(
-      yield* HttpClient.HttpClient,
-      HttpClientRequest.removeHeader("authorization"),
-    );
+    const client = yield* HttpClient.HttpClient;
     const mint = Effect.all([
       request,
       loadModule(() => import("./services/iam_iam_token.ts")),
@@ -92,7 +88,6 @@ const exchanging = (
       Effect.flatMap(([input, IamToken]) =>
         IamToken.createIamToken(input).pipe(
           Effect.provide(lenient),
-          Effect.provideService(Credentials, Effect.succeed({ iamToken: Redacted.make("") })),
           Effect.provideService(HttpClient.HttpClient, client),
         ),
       ),

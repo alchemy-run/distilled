@@ -6,6 +6,8 @@ import type * as Redacted from "effect/Redacted";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudPublicProtocol,
+  type YandexCloudPublicOpContext,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -79,13 +81,13 @@ export const createIamToken: API.OperationMethod<
   CreateIamTokenRequest,
   CreateIamTokenResponse,
   CreateIamTokenError,
-  YandexCloudOpContext
+  YandexCloudPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c2, 0) as any as S.Schema<CreateIamTokenRequest>,
   output: __S(2, __c1, 0) as any as S.Schema<CreateIamTokenResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
-  protocol: YandexCloudProtocol,
+  protocol: YandexCloudPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateIamToken",
