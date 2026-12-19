@@ -222,8 +222,8 @@ export const getGroup: API.PaginatedOperationMethod<
   Group
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c3, 0) as any as S.Schema<GetGroupRequest>,
-    output: __S(14, __c3, 2) as any as S.Schema<GetGroupResponse>,
+    input: __S(13, __c3, 1) as any as S.Schema<GetGroupRequest>,
+    output: __S(15, __c3, 3) as any as S.Schema<GetGroupResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -343,22 +343,24 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, __S(4, __c1, 0)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(12, __c3, 0).pipe(T.Query())),
           group_name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/group", code: 200 })),
       ).annotate({ identifier: "GetGroupRequest" });
-    case 1:
-      return S.Array(__S(5, __c1, 1));
     case 2:
+      return S.Array(__S(5, __c1, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(13, __c3, 1),
+          objects: __S(14, __c3, 2),
         }),
       ).annotate({ identifier: "GetGroupResponse" });
   }

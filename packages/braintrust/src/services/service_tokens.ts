@@ -5,7 +5,6 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { BraintrustServiceErrors } from "../errors.ts";
-import { paginateKeyset } from "../pagination.ts";
 import {
   BraintrustProtocol,
   type BraintrustOpError,
@@ -60,6 +59,22 @@ export class Forbidden
   )
 {
   declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The calling token expires, and the requested token would outlive it. The message ends with "Set expires_in_seconds to at most <seconds>.", the seconds left on the calling token. */
+export class ServiceTokenOutlivesCaller
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ServiceTokenOutlivesCaller>()("ServiceTokenOutlivesCaller", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 403, message: { includes: "cannot create a service token that outlives it" } }],
+  )
+{
   declare readonly message: string;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
@@ -166,7 +181,11 @@ export interface PutServiceTokenRequest {
   /** Number of seconds from now after which the service token should expire. If omitted, the token never expires. */
   expires_in_seconds?: number | null | undefined;
 }
-export type CreateServiceTokenError = BadRequest | Forbidden | BraintrustOpError;
+export type CreateServiceTokenError =
+  | BadRequest
+  | Forbidden
+  | ServiceTokenOutlivesCaller
+  | BraintrustOpError;
 /** Create service token Create a new service token. Authenticate with a service token. You can mint a service token if you are an owner of the service account's organization. If the service account is tied only to project groups, you can also mint a token if you have unrestricted ownership of every project group it is tied to. */
 export const createServiceToken: API.OperationMethod<
   CreateServiceTokenRequest,
@@ -175,8 +194,8 @@ export const createServiceToken: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateServiceTokenRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CreateServiceTokenOutput>,
-  errors: [BadRequest, Forbidden],
+  output: __S(8, __c1, 0) as any as S.Schema<CreateServiceTokenOutput>,
+  errors: [BadRequest, Forbidden, ServiceTokenOutlivesCaller],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -192,8 +211,8 @@ export const deleteServiceToken: API.OperationMethod<
   DeleteServiceTokenError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteServiceTokenRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<ServiceToken>,
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteServiceTokenRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<ServiceToken>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -210,8 +229,8 @@ export const deleteServiceTokenByServiceTokenId: API.OperationMethod<
   DeleteServiceTokenByServiceTokenIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DeleteServiceTokenByServiceTokenIdRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<ServiceToken>,
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteServiceTokenByServiceTokenIdRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<ServiceToken>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -228,26 +247,17 @@ export const getServiceToken: API.PaginatedOperationMethod<
   GetServiceTokenError,
   BraintrustOpContext,
   ServiceToken
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(20, __c5, 0) as any as S.Schema<GetServiceTokenRequest>,
-    output: __S(22, __c5, 2) as any as S.Schema<GetServiceTokenResponse>,
-    errors: [BadRequest, Forbidden],
-    serviceErrors: BraintrustServiceErrors,
-    protocol: BraintrustProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetServiceToken",
-    pagination: {
-      mode: "keyset",
-      inputToken: "starting_after",
-      outputToken: "id",
-      items: "objects",
-      pageSize: "limit",
-    } as const,
-  }),
-  paginateKeyset,
-) as any;
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(42, __c5, 2) as any as S.Schema<GetServiceTokenRequest>,
+  output: __S(44, __c5, 4) as any as S.Schema<GetServiceTokenResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetServiceToken",
+  pagination: { mode: "single", items: "objects" } as const,
+})) as any;
 
 export type GetServiceTokenByServiceTokenIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get service token Get a service token object by its id */
@@ -257,8 +267,8 @@ export const getServiceTokenByServiceTokenId: API.OperationMethod<
   GetServiceTokenByServiceTokenIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetServiceTokenByServiceTokenIdRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<ServiceToken>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetServiceTokenByServiceTokenIdRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<ServiceToken>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -275,8 +285,8 @@ export const putServiceToken: API.OperationMethod<
   PutServiceTokenError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<PutServiceTokenRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CreateServiceTokenOutput>,
+  input: __S(56, __c7, 0) as any as S.Schema<PutServiceTokenRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<CreateServiceTokenOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -363,22 +373,26 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(40, __c5, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(41, __c5, 1).pipe(T.Query())),
           service_token_name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/service_token", code: 200 })),
       ).annotate({ identifier: "GetServiceTokenRequest" });
-    case 1:
-      return S.Array(__S(12, __c3, 0));
-    case 2:
+    case 3:
+      return S.Array(__S(24, __c3, 0));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(21, __c5, 1),
+          objects: __S(43, __c5, 3),
         }),
       ).annotate({ identifier: "GetServiceTokenResponse" });
   }

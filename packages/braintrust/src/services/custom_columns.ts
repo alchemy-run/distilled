@@ -133,7 +133,11 @@ export type GetCustomColumnRequestObjectType =
   | "org_account";
 export type GetCustomColumnRequestSubtypeCase1 = "";
 /** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
-export type GetCustomColumnRequestSubtype = AclObjectType | GetCustomColumnRequestSubtypeCase1;
+export type GetCustomColumnRequestSubtype =
+  | AclObjectType
+  | (string & {})
+  | GetCustomColumnRequestSubtypeCase1
+  | (string & {});
 export interface GetCustomColumnRequest {
   /** The type of the object the custom column is scoped to, usually `project` */
   object_type: GetCustomColumnRequestObjectType | (string & {});
@@ -158,7 +162,11 @@ export interface PatchCustomColumnIdRequest {
 }
 export type PostCustomColumnRequestSubtypeCase1 = "";
 /** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
-export type PostCustomColumnRequestSubtype = AclObjectType | PostCustomColumnRequestSubtypeCase1;
+export type PostCustomColumnRequestSubtype =
+  | AclObjectType
+  | (string & {})
+  | PostCustomColumnRequestSubtypeCase1
+  | (string & {});
 export interface PostCustomColumnRequest {
   object_type: unknown;
   /** The ID of the scoping object. Use the project ID for project logs, experiment spans, and the experiments list. Use the dataset ID for dataset rows */
@@ -173,7 +181,11 @@ export interface PostCustomColumnRequest {
 }
 export type PutCustomColumnRequestSubtypeCase1 = "";
 /** The child object type the custom column applies to, such as `experiment` or `project_log`. Use an empty string when the column applies directly to the scoping object, such as a dataset */
-export type PutCustomColumnRequestSubtype = AclObjectType | PutCustomColumnRequestSubtypeCase1;
+export type PutCustomColumnRequestSubtype =
+  | AclObjectType
+  | (string & {})
+  | PutCustomColumnRequestSubtypeCase1
+  | (string & {});
 export interface PutCustomColumnRequest {
   object_type: unknown;
   /** The ID of the scoping object. Use the project ID for project logs, experiment spans, and the experiments list. Use the dataset ID for dataset rows */
@@ -195,7 +207,7 @@ export const deleteCustomColumnId: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteCustomColumnIdRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CustomColumn>,
+  output: __S(5, __c1, 1) as any as S.Schema<CustomColumn>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -231,7 +243,7 @@ export const patchCustomColumnId: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<PatchCustomColumnIdRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CustomColumn>,
+  output: __S(5, __c1, 1) as any as S.Schema<CustomColumn>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -249,7 +261,7 @@ export const postCustomColumn: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<PostCustomColumnRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CustomColumn>,
+  output: __S(5, __c1, 1) as any as S.Schema<CustomColumn>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -267,7 +279,7 @@ export const putCustomColumn: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<PutCustomColumnRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CustomColumn>,
+  output: __S(5, __c1, 1) as any as S.Schema<CustomColumn>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -290,12 +302,14 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, S.String]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           object_type: S.String,
           object_id: S.String,
-          subtype: S.Unknown,
+          subtype: __S(4, __c1, 0),
           variant: S.String,
           name: S.String,
           expr: S.String,
@@ -311,12 +325,12 @@ function __c2(j: number): any {
         S.Struct({
           object_type: S.String.pipe(T.Query()),
           object_id: S.String.pipe(T.Query()),
-          subtype: S.optional(S.Unknown.pipe(T.Query())),
+          subtype: S.optional(__S(4, __c1, 0).pipe(T.Query())),
           variant: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/column", code: 200 })),
       ).annotate({ identifier: "GetCustomColumnRequest" });
     case 1:
-      return S.Array(__S(4, __c1, 0));
+      return S.Array(__S(5, __c1, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -344,7 +358,7 @@ function __c4(j: number): any {
         S.Struct({
           object_type: S.Unknown,
           object_id: S.String,
-          subtype: S.Unknown,
+          subtype: __S(4, __c1, 0),
           variant: S.optional(S.Unknown),
           name: S.String,
           expr: S.String,
@@ -359,7 +373,7 @@ function __c5(j: number): any {
         S.Struct({
           object_type: S.Unknown,
           object_id: S.String,
-          subtype: S.Unknown,
+          subtype: __S(4, __c1, 0),
           variant: S.optional(S.Unknown),
           name: S.String,
           expr: S.String,

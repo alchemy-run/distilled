@@ -1226,7 +1226,7 @@ export const createProtectedFieldRule: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProtectedFieldRuleRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<CreateProtectedFieldRuleResponse>,
+  output: __S(20, __c2, 4) as any as S.Schema<CreateProtectedFieldRuleResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1243,8 +1243,8 @@ export const deleteProtectedFieldRule: API.OperationMethod<
   DeleteProtectedFieldRuleError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<DeleteProtectedFieldRuleRequest>,
-  output: __S(18, __c1, 2) as any as S.Schema<DeleteProtectedFieldRuleResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteProtectedFieldRuleRequest>,
+  output: __S(20, __c2, 4) as any as S.Schema<DeleteProtectedFieldRuleResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1261,8 +1261,8 @@ export const getEffectiveProtectedFieldPolicy: API.OperationMethod<
   GetEffectiveProtectedFieldPolicyError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<GetEffectiveProtectedFieldPolicyRequest>,
-  output: __S(40, __c2, 8) as any as S.Schema<GetEffectiveProtectedFieldPolicyResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetEffectiveProtectedFieldPolicyRequest>,
+  output: __S(43, __c5, 3) as any as S.Schema<GetEffectiveProtectedFieldPolicyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1279,8 +1279,8 @@ export const getProtectedFieldPolicy: API.OperationMethod<
   GetProtectedFieldPolicyError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetProtectedFieldPolicyRequest>,
-  output: __S(66, __c4, 2) as any as S.Schema<GetProtectedFieldPolicyResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetProtectedFieldPolicyRequest>,
+  output: __S(20, __c2, 4) as any as S.Schema<GetProtectedFieldPolicyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1297,8 +1297,8 @@ export const putProtectedFieldPolicy: API.OperationMethod<
   PutProtectedFieldPolicyError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(81, __c5, 1) as any as S.Schema<PutProtectedFieldPolicyRequest>,
-  output: __S(83, __c5, 3) as any as S.Schema<PutProtectedFieldPolicyResponse>,
+  input: __S(57, __c7, 1) as any as S.Schema<PutProtectedFieldPolicyRequest>,
+  output: __S(20, __c2, 4) as any as S.Schema<PutProtectedFieldPolicyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1315,8 +1315,8 @@ export const updateProtectedFieldRule: API.OperationMethod<
   UpdateProtectedFieldRuleError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(101, __c6, 5) as any as S.Schema<UpdateProtectedFieldRuleRequest>,
-  output: __S(103, __c6, 7) as any as S.Schema<UpdateProtectedFieldRuleResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<UpdateProtectedFieldRuleRequest>,
+  output: __S(20, __c2, 4) as any as S.Schema<UpdateProtectedFieldRuleResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1334,12 +1334,89 @@ function __c0(j: number): any {
           scope_object_type: S.String,
           scope_object_id: S.String,
           restrict_object_type: S.optional(S.String),
-          rule: S.Unknown,
+          rule: __S(26, __c3, 2),
         }).pipe(T.Http({ method: "POST", uri: "/v1/protected_field_rule", code: 200 })),
       ).annotate({ identifier: "CreateProtectedFieldRuleRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number]);
     case 1:
-      return S.Array(S.Unknown);
+      return S.Array(__S(8, __c1, 0));
     case 2:
+      return S.Array(__S(9, __c1, 1));
+    case 3:
+      return S.Array(S.String);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateProtectedFieldRuleRequestRuleCase0EntityOperatorsValueCase0",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          salt: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "CreateProtectedFieldRuleRequestRuleCase0EntityOperatorsValueCase1",
+      });
+    case 6:
+      return S.Union([__S(12, __c1, 4), __S(13, __c1, 5)]);
+    case 7:
+      return S.Record(S.String, __S(14, __c1, 6));
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          expression_version: S.Number,
+          field_paths: __S(10, __c1, 2),
+          excluded_field_paths: S.optional(__S(10, __c1, 2)),
+          protect_when: S.String,
+          stage: S.String,
+          action: S.String,
+          entity_types: __S(11, __c1, 3),
+          allowed_values: S.optional(__S(11, __c1, 3)),
+          threshold: S.optional(S.Number),
+          entity_operators: S.optional(__S(15, __c1, 7)),
+          enabled: S.optional(S.Boolean),
+          id: S.String,
+          policy_id: S.String,
+        }),
+      ).annotate({ identifier: "CreateProtectedFieldRuleResponseRulesItemCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          expression_version: S.Number,
+          field_paths: __S(10, __c1, 2),
+          excluded_field_paths: S.optional(__S(10, __c1, 2)),
+          protect_when: S.String,
+          stage: S.String,
+          action: S.String,
+          allow_when: S.optional(S.NullOr(S.String)),
+          entity_types: S.optional(S.NullOr(__S(11, __c1, 3))),
+          allowed_values: S.optional(__S(11, __c1, 3)),
+          threshold: S.optional(S.Number),
+          enabled: S.optional(S.Boolean),
+          id: S.String,
+          policy_id: S.String,
+        }),
+      ).annotate({ identifier: "CreateProtectedFieldRuleResponseRulesItemCase1" });
+    case 2:
+      return S.Union([__S(16, __c2, 0), __S(17, __c2, 1)]);
+    case 3:
+      return S.Array(__S(18, __c2, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           scope_object_type: S.String,
@@ -1347,12 +1424,52 @@ function __c0(j: number): any {
           restrict_object_type: S.optional(S.Unknown),
           id: S.String,
           org_id: S.String,
-          rules: __S(1, __c0, 1),
+          rules: __S(19, __c2, 3),
         }),
       ).annotate({ identifier: "CreateProtectedFieldRuleResponse" });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          expression_version: S.optional(S.Number),
+          field_paths: __S(10, __c1, 2),
+          excluded_field_paths: S.optional(__S(10, __c1, 2)),
+          protect_when: S.optional(S.String),
+          stage: S.String,
+          action: S.String,
+          entity_types: __S(11, __c1, 3),
+          allowed_values: S.optional(__S(11, __c1, 3)),
+          threshold: S.optional(S.Number),
+          entity_operators: S.optional(__S(15, __c1, 7)),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateProtectedFieldRuleRequestRuleCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          expression_version: S.optional(S.Number),
+          field_paths: __S(10, __c1, 2),
+          excluded_field_paths: S.optional(__S(10, __c1, 2)),
+          protect_when: S.String,
+          stage: S.String,
+          action: S.String,
+          allow_when: S.optional(S.NullOr(S.String)),
+          entity_types: S.optional(S.NullOr(__S(11, __c1, 3))),
+          allowed_values: S.optional(__S(11, __c1, 3)),
+          threshold: S.optional(S.Number),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateProtectedFieldRuleRequestRuleCase1" });
+    case 2:
+      return S.Union([__S(24, __c3, 0), __S(25, __c3, 1)]);
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1363,22 +1480,9 @@ function __c1(j: number): any {
           restrict_object_type: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/protected_field_rule/{rule_id}", code: 200 })),
       ).annotate({ identifier: "DeleteProtectedFieldRuleRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          scope_object_type: S.String,
-          scope_object_id: S.String,
-          restrict_object_type: S.optional(S.Unknown),
-          id: S.String,
-          org_id: S.String,
-          rules: __S(17, __c1, 1),
-        }),
-      ).annotate({ identifier: "DeleteProtectedFieldRuleResponse" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1389,16 +1493,6 @@ function __c2(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/protected_field_policy/effective", code: 200 })),
       ).annotate({ identifier: "GetEffectiveProtectedFieldPolicyRequest" });
     case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.Array(__S(33, __c2, 1));
-    case 3:
-      return S.Array(S.Unknown);
-    case 4:
-      return S.Array(__S(35, __c2, 3));
-    case 5:
-      return S.Record(S.String, S.Unknown);
-    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1408,33 +1502,27 @@ function __c2(j: number): any {
           action: S.String,
           name: S.String,
           expression_version: S.Number,
-          field_paths: __S(34, __c2, 2),
-          excluded_field_paths: S.optional(__S(36, __c2, 4)),
+          field_paths: __S(10, __c1, 2),
+          excluded_field_paths: S.optional(__S(10, __c1, 2)),
           protect_when: S.String,
           allow_when: S.optional(S.String),
-          entity_types: S.optional(S.NullOr(__S(48, __c3, 0))),
-          allowed_values: S.optional(__S(48, __c3, 0)),
+          entity_types: S.optional(S.NullOr(__S(11, __c1, 3))),
+          allowed_values: S.optional(__S(11, __c1, 3)),
           threshold: S.optional(S.Number),
-          entity_operators: S.optional(__S(37, __c2, 5)),
+          entity_operators: S.optional(__S(15, __c1, 7)),
         }),
       ).annotate({ identifier: "GetEffectiveProtectedFieldPolicyResponseRulesItem" });
-    case 7:
-      return S.Array(__S(38, __c2, 6));
-    case 8:
+    case 2:
+      return S.Array(__S(41, __c5, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(39, __c2, 7),
+          rules: __S(42, __c5, 2),
         }),
       ).annotate({ identifier: "GetEffectiveProtectedFieldPolicyResponse" });
   }
 }
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1444,62 +1532,26 @@ function __c4(j: number): any {
           restrict_object_type: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/protected_field_policy", code: 200 })),
       ).annotate({ identifier: "GetProtectedFieldPolicyRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          scope_object_type: S.String,
-          scope_object_id: S.String,
-          restrict_object_type: S.optional(S.Unknown),
-          id: S.String,
-          org_id: S.String,
-          rules: __S(65, __c4, 1),
-        }),
-      ).annotate({ identifier: "GetProtectedFieldPolicyResponse" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(__S(26, __c3, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
           scope_object_type: S.String,
           scope_object_id: S.String,
           restrict_object_type: S.optional(S.String),
-          rules: __S(80, __c5, 0),
+          rules: __S(56, __c7, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/protected_field_policy", code: 200 })),
       ).annotate({ identifier: "PutProtectedFieldPolicyRequest" });
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          scope_object_type: S.String,
-          scope_object_id: S.String,
-          restrict_object_type: S.optional(S.Unknown),
-          id: S.String,
-          org_id: S.String,
-          rules: __S(82, __c5, 2),
-        }),
-      ).annotate({ identifier: "PutProtectedFieldPolicyResponse" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.Array(__S(96, __c6, 0));
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.Array(__S(98, __c6, 2));
-    case 4:
-      return S.Record(S.String, S.Unknown);
-    case 5:
       return S.suspend(() =>
         S.Struct({
           rule_id: S.String.pipe(T.Label()),
@@ -1508,32 +1560,19 @@ function __c6(j: number): any {
           restrict_object_type: S.optional(S.String),
           name: S.optional(S.String),
           expression_version: S.optional(S.Number),
-          field_paths: S.optional(__S(97, __c6, 1)),
-          excluded_field_paths: S.optional(__S(99, __c6, 3)),
+          field_paths: S.optional(__S(10, __c1, 2)),
+          excluded_field_paths: S.optional(__S(10, __c1, 2)),
           protect_when: S.optional(S.String),
           stage: S.optional(S.String),
           action: S.optional(S.String),
           allow_when: S.optional(S.NullOr(S.String)),
-          entity_types: S.optional(S.NullOr(__S(48, __c3, 0))),
-          allowed_values: S.optional(__S(48, __c3, 0)),
+          entity_types: S.optional(S.NullOr(__S(11, __c1, 3))),
+          allowed_values: S.optional(__S(11, __c1, 3)),
           threshold: S.optional(S.NullOr(S.Number)),
-          entity_operators: S.optional(S.NullOr(__S(100, __c6, 4))),
+          entity_operators: S.optional(S.NullOr(__S(15, __c1, 7))),
           enabled: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/protected_field_rule/{rule_id}", code: 200 })),
       ).annotate({ identifier: "UpdateProtectedFieldRuleRequest" });
-    case 6:
-      return S.Array(S.Unknown);
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          scope_object_type: S.String,
-          scope_object_id: S.String,
-          restrict_object_type: S.optional(S.Unknown),
-          id: S.String,
-          org_id: S.String,
-          rules: __S(102, __c6, 6),
-        }),
-      ).annotate({ identifier: "UpdateProtectedFieldRuleResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

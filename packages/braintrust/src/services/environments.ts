@@ -46,6 +46,22 @@ export class BadRequest
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Another environment in the organization already uses this slug. */
+export class EnvironmentSlugAlreadyExists
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<EnvironmentSlugAlreadyExists>()("EnvironmentSlugAlreadyExists", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 400, message: { includes: "Environment with this slug already exists" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<Forbidden>()("Forbidden", {
@@ -93,9 +109,61 @@ export interface DeleteEnvironmentRequest {
   /** Environment id */
   environment_id: string;
 }
+/** The object types an environment can pin a version of */
+export type EnvironmentObjectType = "prompt" | "dataset";
+export interface DeleteEnvironmentObjectRequest {
+  /** The type of the object: `prompt` or `dataset` */
+  object_type: EnvironmentObjectType | (string & {});
+  /** Id of the prompt or dataset */
+  object_id: string;
+  /** Slug of the environment */
+  environment_slug: string;
+  /** Name of the organization, for an API key that belongs to several */
+  org_name?: string | undefined;
+}
+/** A version of a prompt or dataset assigned to an environment */
+export interface EnvironmentObject {
+  /** Unique identifier for the assignment */
+  id: string;
+  /** The type of the object */
+  object_type: EnvironmentObjectType;
+  /** Id of the prompt or dataset */
+  object_id: string;
+  /** The object version (`_xact_id`) the environment pins */
+  object_version: string;
+  /** Slug of the environment */
+  environment_slug: string;
+  /** Id of the environment */
+  environment_id?: string | null | undefined;
+  /** When the assignment was last written */
+  created?: string | undefined;
+}
 export interface GetEnvironmentRequest {
   /** Environment id */
   environment_id: string;
+}
+export interface GetEnvironmentObjectRequest {
+  /** The type of the object: `prompt` or `dataset` */
+  object_type: EnvironmentObjectType | (string & {});
+  /** Id of the prompt or dataset */
+  object_id: string;
+  /** Slug of the environment */
+  environment_slug: string;
+  /** Name of the organization, for an API key that belongs to several */
+  org_name?: string | undefined;
+}
+export interface ListEnvironmentObjectsRequest {
+  /** The type of the object: `prompt` or `dataset` */
+  object_type: EnvironmentObjectType | (string & {});
+  /** Id of the prompt or dataset */
+  object_id: string;
+  /** Name of the organization, for an API key that belongs to several */
+  org_name?: string | undefined;
+}
+export type ListEnvironmentObjectsResponseObjectsList = Array<EnvironmentObject>;
+export interface ListEnvironmentObjectsResponse {
+  /** Every environment the object is assigned to */
+  objects: ListEnvironmentObjectsResponseObjectsList;
 }
 export type ListEnvironmentsRequestIdsCase1List = Array<string>;
 /** Filter by environment IDs. Supports a single ID or multiple values. */
@@ -111,6 +179,18 @@ export type ListEnvironmentsResponseObjectsList = Array<Environment>;
 export interface ListEnvironmentsResponse {
   objects: ListEnvironmentsResponseObjectsList;
 }
+export interface PutEnvironmentObjectRequest {
+  /** The type of the object: `prompt` or `dataset` */
+  object_type: EnvironmentObjectType | (string & {});
+  /** Id of the prompt or dataset */
+  object_id: string;
+  /** Slug of the environment */
+  environment_slug: string;
+  /** The version (`_xact_id`) to pin in the environment */
+  object_version: string;
+  /** Name of the organization, for an API key that belongs to several */
+  org_name?: string | undefined;
+}
 export interface UpdateEnvironmentRequest {
   /** Environment id */
   environment_id: string;
@@ -121,7 +201,11 @@ export interface UpdateEnvironmentRequest {
   /** Textual description of the environment */
   description?: string | null | undefined;
 }
-export type CreateEnvironmentError = BadRequest | Forbidden | BraintrustOpError;
+export type CreateEnvironmentError =
+  | BadRequest
+  | Forbidden
+  | EnvironmentSlugAlreadyExists
+  | BraintrustOpError;
 /** Create environment Create a new environment */
 export const createEnvironment: API.OperationMethod<
   CreateEnvironmentRequest,
@@ -129,9 +213,9 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<Environment>,
-  errors: [BadRequest, Forbidden],
+  input: __S(16, __c2, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<Environment>,
+  errors: [BadRequest, Forbidden, EnvironmentSlugAlreadyExists],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -147,14 +231,32 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteEnvironmentRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<Environment>,
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<Environment>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteEnvironment",
+}));
+
+export type DeleteEnvironmentObjectError = BadRequest | Forbidden | BraintrustOpError;
+/** Unassign an object from an environment Remove the version of a prompt or dataset pinned in an environment. Returns the removed assignment. */
+export const deleteEnvironmentObject: API.OperationMethod<
+  DeleteEnvironmentObjectRequest,
+  EnvironmentObject,
+  DeleteEnvironmentObjectError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c5, 0) as any as S.Schema<DeleteEnvironmentObjectRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<EnvironmentObject>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteEnvironmentObject",
 }));
 
 export type GetEnvironmentError = BadRequest | Forbidden | BraintrustOpError;
@@ -165,14 +267,50 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetEnvironmentRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<Environment>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetEnvironmentRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<Environment>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEnvironment",
+}));
+
+export type GetEnvironmentObjectError = BadRequest | Forbidden | BraintrustOpError;
+/** Get an environment assignment Get the version of a prompt or dataset pinned in one environment. */
+export const getEnvironmentObject: API.OperationMethod<
+  GetEnvironmentObjectRequest,
+  EnvironmentObject,
+  GetEnvironmentObjectError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c8, 0) as any as S.Schema<GetEnvironmentObjectRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<EnvironmentObject>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEnvironmentObject",
+}));
+
+export type ListEnvironmentObjectsError = BadRequest | Forbidden | BraintrustOpError;
+/** List environment assignments List every environment a prompt or dataset is assigned to. Returns all of them in one response. */
+export const listEnvironmentObjects: API.OperationMethod<
+  ListEnvironmentObjectsRequest,
+  ListEnvironmentObjectsResponse,
+  ListEnvironmentObjectsError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<ListEnvironmentObjectsRequest>,
+  output: __S(74, __c9, 2) as any as S.Schema<ListEnvironmentObjectsResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListEnvironmentObjects",
 }));
 
 export type ListEnvironmentsError = BadRequest | Forbidden | BraintrustOpError;
@@ -183,8 +321,8 @@ export const listEnvironments: API.OperationMethod<
   ListEnvironmentsError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<ListEnvironmentsRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<ListEnvironmentsResponse>,
+  input: __S(82, __c10, 2) as any as S.Schema<ListEnvironmentsRequest>,
+  output: __S(84, __c10, 4) as any as S.Schema<ListEnvironmentsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -193,7 +331,29 @@ export const listEnvironments: API.OperationMethod<
   span: "ListEnvironments",
 }));
 
-export type UpdateEnvironmentError = BadRequest | Forbidden | BraintrustOpError;
+export type PutEnvironmentObjectError = BadRequest | Forbidden | BraintrustOpError;
+/** Assign an object version to an environment Pin a version of a prompt or dataset in an environment, replacing the version pinned there before. */
+export const putEnvironmentObject: API.OperationMethod<
+  PutEnvironmentObjectRequest,
+  EnvironmentObject,
+  PutEnvironmentObjectError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<PutEnvironmentObjectRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<EnvironmentObject>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PutEnvironmentObject",
+}));
+
+export type UpdateEnvironmentError =
+  | BadRequest
+  | Forbidden
+  | EnvironmentSlugAlreadyExists
+  | BraintrustOpError;
 /** Partially update environment Partially update an environment object. Specify the fields to update in the payload. */
 export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentRequest,
@@ -201,9 +361,9 @@ export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<Environment>,
-  errors: [BadRequest, Forbidden],
+  input: __S(8, __c1, 0) as any as S.Schema<UpdateEnvironmentRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<Environment>,
+  errors: [BadRequest, Forbidden, EnvironmentSlugAlreadyExists],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -217,6 +377,39 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          object_type: S.String.pipe(T.Label()),
+          object_id: S.String.pipe(T.Label()),
+          environment_slug: S.String.pipe(T.Label()),
+          object_version: S.String,
+          org_name: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/environment-object/{object_type}/{object_id}/{environment_slug}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PutEnvironmentObjectRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          environment_id: S.String.pipe(T.Label()),
+          name: S.optional(S.NullOr(S.String)),
+          slug: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/environment/{environment_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateEnvironmentRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           slug: S.String,
           description: S.optional(S.NullOr(S.String)),
@@ -225,7 +418,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -241,7 +434,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "Environment" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -251,7 +444,42 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object_type: S.String.pipe(T.Label()),
+          object_id: S.String.pipe(T.Label()),
+          environment_slug: S.String.pipe(T.Label()),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/environment-object/{object_type}/{object_id}/{environment_slug}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteEnvironmentObjectRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          object_type: S.String,
+          object_id: S.String,
+          object_version: S.String,
+          environment_slug: S.String,
+          environment_id: S.optional(S.NullOr(S.String)),
+          created: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EnvironmentObject" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -261,37 +489,73 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetEnvironmentRequest" });
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          object_type: S.String.pipe(T.Label()),
+          object_id: S.String.pipe(T.Label()),
+          environment_slug: S.String.pipe(T.Label()),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/environment-object/{object_type}/{object_id}/{environment_slug}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetEnvironmentObjectRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object_type: S.String.pipe(T.Label()),
+          object_id: S.String.pipe(T.Label()),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/environment-object/{object_type}/{object_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListEnvironmentObjectsRequest" });
+    case 1:
+      return S.Array(__S(48, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(73, __c9, 1),
+        }),
+      ).annotate({ identifier: "ListEnvironmentObjectsResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(80, __c10, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ids: S.optional(__S(81, __c10, 1).pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/environment", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
-    case 1:
-      return S.Array(__S(4, __c1, 0));
-    case 2:
+    case 3:
+      return S.Array(__S(24, __c3, 0));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(17, __c4, 1),
+          objects: __S(83, __c10, 3),
         }),
       ).annotate({ identifier: "ListEnvironmentsResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          environment_id: S.String.pipe(T.Label()),
-          name: S.optional(S.NullOr(S.String)),
-          slug: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/environment/{environment_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateEnvironmentRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
