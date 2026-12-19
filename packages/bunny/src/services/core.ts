@@ -643,7 +643,7 @@ export type DnsRecordModelEnviromentalVariablesList = Array<DnsRecordEnviromenta
 /** 0 = None 1 = Pending 2 = Processing 3 = Completed 4 = Failed */
 export type AcceleratedStatus = 0 | 1 | 2 | 3 | 4;
 export interface DnsRecordModel {
-  Id?: number | undefined;
+  Id: number;
   /** <details> <summary>Show all 16 values</summary> | Value | Name | |---|---| | `0` | A | | `1` | AAAA | | `2` | CNAME | | `3` | TXT | | `4` | MX | | `5` | Redirect | | `6` | Flatten | | `7` | Pull Zone | | `8` | SRV | | `9` | CAA | | `10` | PTR | | `11` | Script | | `12` | NS | | `13` | SVCB | | `14` | HTTPS | | `15` | TLSA | </details> */
   Type?: DnsRecordTypes | undefined;
   Ttl?: number | undefined;
@@ -716,15 +716,15 @@ export type LogAnonymizationType = 0 | 1;
 /** 0 = ECDSA 1 = RSA */
 export type PrivateKeyType = 0 | 1;
 export interface DnsZoneModel {
-  Id?: number | undefined;
-  Domain?: string | null | undefined;
+  Id: number;
+  Domain: string;
   Records?: DnsZoneModelRecordsList | null | undefined;
   DateModified?: string | undefined;
   DateCreated?: string | undefined;
   NameserversDetected?: boolean | undefined;
   CustomNameserversEnabled?: boolean | undefined;
-  Nameserver1?: string | null | undefined;
-  Nameserver2?: string | null | undefined;
+  Nameserver1: string;
+  Nameserver2: string;
   SoaEmail?: string | null | undefined;
   NameserversNextCheck?: string | undefined;
   LoggingEnabled?: boolean | undefined;
@@ -777,9 +777,9 @@ export interface AddLoadBalancerOriginRequest {
 export type HealthStatus = 0 | 1;
 export interface LoadBalancerOriginModel {
   /** The unique ID of the origin */
-  Id?: number | undefined;
+  Id: number;
   /** The name of the origin */
-  Name?: string | null | undefined;
+  Name: string;
   /** The weight of the origin used for weighted load balancing */
   Weight?: number | undefined;
   /** Whether traffic should route to this origin */
@@ -828,9 +828,9 @@ export interface AddLoadBalancerOriginGroupRequest {
 export type LoadBalancerOriginGroupModelOriginsList = Array<LoadBalancerOriginModel>;
 export interface LoadBalancerOriginGroupModel {
   /** The unique ID of the origin group */
-  Id?: number | undefined;
+  Id: number;
   /** The name of the origin group */
-  Name?: string | null | undefined;
+  Name: string;
   /** Set to true if the origin group is enabled */
   Enabled?: boolean | undefined;
   /** The latitude of the origin group location */
@@ -945,7 +945,7 @@ export type EdgeRuleV2ModelTriggersList = Array<Trigger>;
 export type EdgeRuleV2ModelExtraActionsList = Array<EdgeRuleV2ActionModel>;
 export interface EdgeRuleV2Model {
   /** The unique GUID of the edge rule */
-  Guid?: string | null | undefined;
+  Guid: string;
   /** The action type of the edge rule <details> <summary>Show all 38 values</summary> | Value | Name | |---|---| | `0` | Force SSL | | `1` | Redirect | | `2` | Origin URL | | `3` | Override Cache Time | | `4` | Block Request | | `5` | Set Response Header | | `6` | Set Request Header | | `7` | Force Download | | `8` | Disable Token Authentication | | `9` | Enable Token Authentication | | `10` | Override Cache Time Public | | `11` | Ignore Query String | | `12` | Disable Optimizer | | `13` | Force Compression | | `14` | Set Status Code | | `15` | Bypass Perma-Cache | | `16` | Override Browser Cache Time | | `17` | Origin Storage | | `18` | Set Network Rate Limit | | `19` | Set Connection Limit | | `20` | Set Requests Per Second Limit | | `21` | Run Edge Script | | `22` | Origin Magic Containers | | `23` | Disable WAF | | `24` | Retry Origin | | `25` | Override Browser Cache Response Header | | `26` | Remove Browser Cache Response Header | | `27` | Disable Shield Challenge | | `28` | Disable Shield | | `29` | Disable Shield Bot Detection | | `30` | Bypass AWS S3 Authentication | | `31` | Disable Shield Access Lists | | `32` | Disable Shield Rate Limiting | | `33` | Enable Request Coalescing | | `34` | Disable Request Coalescing | | `35` | Use Load Balancer | | `36` | Force Load Balancer Sticky Session Mode | | `37` | Strip Cookies (Client to Origin) | </details> */
   ActionType?: EdgeRuleActionType | undefined;
   /** The Action parameter 1. The value depends on other parameters of the edge rule. */
@@ -1382,9 +1382,9 @@ export type PullZoneModelBunnyAiImageBlueprintsList = Array<BunnyAiImageBlueprin
 export type PullZoneModelRoutingFiltersList = Array<string>;
 export interface PullZoneModel {
   /** The unique ID of the pull zone. */
-  Id?: number | undefined;
+  Id: number;
   /** The name of the pull zone. */
-  Name?: string | null | undefined;
+  Name: string;
   /** The origin URL of the pull zone where the files are fetched from. */
   OriginUrl?: string | null | undefined;
   /** True unless reached resource limits or account owning it ran out of funds. */
@@ -1424,7 +1424,7 @@ export interface PullZoneModel {
   /** True if the URL secure token authentication security is enabled */
   ZoneSecurityEnabled?: boolean | undefined;
   /** The security key used for secure URL token authentication */
-  ZoneSecurityKey?: Redacted.Redacted<string> | null | undefined;
+  ZoneSecurityKey: Redacted.Redacted<string>;
   /** True if the zone security hash should include the remote IP */
   ZoneSecurityIncludeHashRemoteIP?: boolean | undefined;
   /** True if the Pull Zone is ignoring query strings when serving cached objects */
@@ -1807,13 +1807,13 @@ export interface StorageZoneModel {
   /** Whether SFTP access is enabled. */
   SftpEnabled?: boolean | undefined;
   /** The ID of the storage zone */
-  Id?: number | undefined;
+  Id: number;
   /** The ID of the user that owns the storage zone */
   UserId?: string | null | undefined;
   /** The name of the storage zone */
-  Name?: string | null | undefined;
+  Name: string;
   /** The API access key or FTP password */
-  Password?: Redacted.Redacted<string> | null | undefined;
+  Password: Redacted.Redacted<string>;
   /** The date when the zone was last modified */
   DateModified?: string | undefined;
   /** Determines if the zone was deleted or not */
@@ -1823,19 +1823,19 @@ export interface StorageZoneModel {
   /** The total number of files stored by this zone */
   FilesStored?: number | undefined;
   /** The main region used by the storage zone */
-  Region?: string | null | undefined;
+  Region: string;
   /** The replication regions enabled for this storage zone */
   ReplicationRegions?: StorageZoneModelReplicationRegionsList | null | undefined;
   /** The list of pull zones connected to this storage zone */
   PullZones?: StorageZoneModelPullZonesList | null | undefined;
   /** The read-only API access key or FTP password */
-  ReadOnlyPassword?: Redacted.Redacted<string> | null | undefined;
+  ReadOnlyPassword: Redacted.Redacted<string>;
   /** Determines if the storage zone will rewrite 404 status codes to 200 status codes */
   Rewrite404To200?: boolean | undefined;
   /** The custom 404 error path that will be returned in case of a missing file. */
   Custom404FilePath?: string | null | undefined;
   /** Determines the storage hostname for this zone */
-  StorageHostname?: string | null | undefined;
+  StorageHostname: string;
   /** Determines the S3 compatible hostname for this zone */
   S3Hostname?: string | null | undefined;
   /** Determines the storage zone tier that is storing the data 0 = Standard 1 = Edge (SSD) */
@@ -1985,9 +1985,9 @@ export interface VideoLibraryLiveModel {
   RtmpOutputs?: VideoLibraryLiveRtmpOutputsList | undefined;
 }
 export interface VideoLibraryModel {
-  Id?: number | undefined;
+  Id: number;
   /** The name of the Video Library. */
-  Name?: string | null | undefined;
+  Name: string;
   /** The number of videos in the video library */
   VideoCount?: number | undefined;
   /** The total number of live streams contained by the video library */
@@ -2005,9 +2005,9 @@ export interface VideoLibraryModel {
   /** The geo-replication regions of the underlying storage zone */
   ReplicationRegions?: VideoLibraryModelReplicationRegionsList | null | undefined;
   /** The API key used for authenticating with the video library */
-  ApiKey?: Redacted.Redacted<string> | null | undefined;
+  ApiKey: Redacted.Redacted<string>;
   /** The read-only API key used for authenticating with the video library */
-  ReadOnlyApiKey?: Redacted.Redacted<string> | null | undefined;
+  ReadOnlyApiKey: Redacted.Redacted<string>;
   /** Determines if the video library has a watermark configured */
   HasWatermark?: boolean | undefined;
   /** The left offset of the watermark position (in %) */
@@ -2017,9 +2017,9 @@ export interface VideoLibraryModel {
   /** The width of the watermark (in %) */
   WatermarkWidth?: number | undefined;
   /** The ID of the connected underlying pull zone */
-  PullZoneId?: number | undefined;
+  PullZoneId: number;
   /** The ID of the connected underlying storage zone */
-  StorageZoneId?: number | undefined;
+  StorageZoneId: number;
   /** The height of the watermark (in %) */
   WatermarkHeight?: number | undefined;
   /** The comma separated list of enabled resolutions */
@@ -2147,7 +2147,7 @@ export interface VideoLibraryModel {
   /** Geo-blocking settings for the video library. */
   GeoBlocking?: VideoGeoBlocking | null | undefined;
   /** The secret that signs the library's webhook requests */
-  WebhookSigningSecret?: Redacted.Redacted<string> | null | undefined;
+  WebhookSigningSecret: Redacted.Redacted<string>;
   MonthlyChargesLiveEncoding?: number | undefined;
   ExposeMP4Fallbacks?: boolean | undefined;
   PlaybackStatisticsModes?: VideoLibraryModelPlaybackStatisticsModesList | null | undefined;
@@ -2251,9 +2251,9 @@ export interface CopyScopedApiKeyRequest {
 }
 export interface CreateScopedApiKeyResponse {
   /** The ID of the new scoped API key, used to get, copy or delete it. */
-  Id?: string | null | undefined;
+  Id: string;
   /** The scoped API key itself, starting with "bnyscpd_". Send it in the AccessKey header. It's returned only once and can't be retrieved later. */
-  Key?: Redacted.Redacted<string> | null | undefined;
+  Key: Redacted.Redacted<string>;
 }
 export interface CountPullZonesRequest {}
 export interface PullZoneCountModel {
@@ -2279,9 +2279,9 @@ export interface CreateLoadBalancerRequest {
 export type LoadBalancerProfileModelOriginGroupsList = Array<LoadBalancerOriginGroupModel>;
 export interface LoadBalancerProfileModel {
   /** The unique ID of the Load Balancer */
-  LoadBalancerId?: number | undefined;
+  LoadBalancerId: number;
   /** The name of the Load Balancer profile */
-  Name?: string | null | undefined;
+  Name: string;
   /** The load balancing method used for selecting origin groups 0 = Weighted Random 1 = Round Robin 2 = Geolocation 3 = Lowest Average Latency */
   OriginGroupLoadBalancingMethod?: OriginGroupLoadBalancingMethod | undefined;
   /** The sticky session type used for persisting client sessions 0 = Off 1 = Cookie */
@@ -8206,7 +8206,7 @@ function __c59(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Id: S.optional(S.Number),
+          Id: S.Number,
           Type: S.optional(S.Number),
           Ttl: S.optional(S.Number),
           Value: S.optional(S.NullOr(S.String)),
@@ -8286,15 +8286,15 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Id: S.optional(S.Number),
-          Domain: S.optional(S.NullOr(S.String)),
+          Id: S.Number,
+          Domain: S.String,
           Records: S.optional(S.NullOr(__S(976, __c61, 0))),
           DateModified: S.optional(S.String),
           DateCreated: S.optional(S.String),
           NameserversDetected: S.optional(S.Boolean),
           CustomNameserversEnabled: S.optional(S.Boolean),
-          Nameserver1: S.optional(S.NullOr(S.String)),
-          Nameserver2: S.optional(S.NullOr(S.String)),
+          Nameserver1: S.String,
+          Nameserver2: S.String,
           SoaEmail: S.optional(S.NullOr(S.String)),
           NameserversNextCheck: S.optional(S.String),
           LoggingEnabled: S.optional(S.Boolean),
@@ -8351,8 +8351,8 @@ function __c64(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Id: S.optional(S.Number),
-          Name: S.optional(S.NullOr(S.String)),
+          Id: S.Number,
+          Name: S.String,
           Weight: S.optional(S.Number),
           Enabled: S.optional(S.Boolean),
           HealthStatus: S.optional(S.Number),
@@ -8399,8 +8399,8 @@ function __c66(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Id: S.optional(S.Number),
-          Name: S.optional(S.NullOr(S.String)),
+          Id: S.Number,
+          Name: S.String,
           Enabled: S.optional(S.Boolean),
           Latitude: S.optional(S.Number),
           Longitude: S.optional(S.Number),
@@ -8474,7 +8474,7 @@ function __c69(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Guid: S.optional(S.NullOr(S.String)),
+          Guid: S.String,
           ActionType: S.optional(S.Number),
           ActionParameter1: S.optional(S.NullOr(S.String)),
           ActionParameter2: S.optional(S.NullOr(S.String)),
@@ -8685,8 +8685,8 @@ function __c71(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Id: S.optional(S.Number),
-          Name: S.optional(S.NullOr(S.String)),
+          Id: S.Number,
+          Name: S.String,
           OriginUrl: S.optional(S.NullOr(S.String)),
           Enabled: S.optional(S.Boolean),
           Suspended: S.optional(S.Boolean),
@@ -8707,7 +8707,7 @@ function __c71(j: number): any {
           EnableGeoZoneAF: S.optional(S.Boolean),
           IpFamilyPolicy: S.optional(S.Number),
           ZoneSecurityEnabled: S.optional(S.Boolean),
-          ZoneSecurityKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          ZoneSecurityKey: S.String.pipe(T.SensitiveValue({})),
           ZoneSecurityIncludeHashRemoteIP: S.optional(S.Boolean),
           IgnoreQueryStrings: S.optional(S.Boolean),
           MonthlyBandwidthLimit: S.optional(S.Number),
@@ -8986,21 +8986,21 @@ function __c83(j: number): any {
         S.Struct({
           FtpEnabled: S.optional(S.Boolean),
           SftpEnabled: S.optional(S.Boolean),
-          Id: S.optional(S.Number),
+          Id: S.Number,
           UserId: S.optional(S.NullOr(S.String)),
-          Name: S.optional(S.NullOr(S.String)),
-          Password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          Name: S.String,
+          Password: S.String.pipe(T.SensitiveValue({})),
           DateModified: S.optional(S.String),
           Deleted: S.optional(S.Boolean),
           StorageUsed: S.optional(S.Number),
           FilesStored: S.optional(S.Number),
-          Region: S.optional(S.NullOr(S.String)),
+          Region: S.String,
           ReplicationRegions: S.optional(S.NullOr(__S(1088, __c68, 0))),
           PullZones: S.optional(S.NullOr(__S(1312, __c82, 0))),
-          ReadOnlyPassword: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          ReadOnlyPassword: S.String.pipe(T.SensitiveValue({})),
           Rewrite404To200: S.optional(S.Boolean),
           Custom404FilePath: S.optional(S.NullOr(S.String)),
-          StorageHostname: S.optional(S.NullOr(S.String)),
+          StorageHostname: S.String,
           S3Hostname: S.optional(S.NullOr(S.String)),
           ZoneTier: S.optional(S.Number),
           ReplicationChangeInProgress: S.optional(S.Boolean),
@@ -9123,8 +9123,8 @@ function __c85(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          Id: S.optional(S.Number),
-          Name: S.optional(S.NullOr(S.String)),
+          Id: S.Number,
+          Name: S.String,
           VideoCount: S.optional(S.Number),
           LiveStreamCount: S.optional(S.NullOr(S.Number)),
           TotalCount: S.optional(S.Number),
@@ -9133,14 +9133,14 @@ function __c85(j: number): any {
           DateCreated: S.optional(S.String),
           DateModified: S.optional(S.String),
           ReplicationRegions: S.optional(S.NullOr(__S(1088, __c68, 0))),
-          ApiKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          ReadOnlyApiKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          ApiKey: S.String.pipe(T.SensitiveValue({})),
+          ReadOnlyApiKey: S.String.pipe(T.SensitiveValue({})),
           HasWatermark: S.optional(S.Boolean),
           WatermarkPositionLeft: S.optional(S.Number),
           WatermarkPositionTop: S.optional(S.Number),
           WatermarkWidth: S.optional(S.Number),
-          PullZoneId: S.optional(S.Number),
-          StorageZoneId: S.optional(S.Number),
+          PullZoneId: S.Number,
+          StorageZoneId: S.Number,
           WatermarkHeight: S.optional(S.Number),
           EnabledResolutions: S.optional(S.NullOr(S.String)),
           ViAiPublisherId: S.optional(S.NullOr(S.String)),
@@ -9207,7 +9207,7 @@ function __c85(j: number): any {
           ExposeVideoMetadata: S.optional(S.Boolean),
           EnableCompactControls: S.optional(S.Boolean),
           GeoBlocking: S.optional(S.NullOr(__S(1362, __c85, 2))),
-          WebhookSigningSecret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          WebhookSigningSecret: S.String.pipe(T.SensitiveValue({})),
           MonthlyChargesLiveEncoding: S.optional(S.Number),
           ExposeMP4Fallbacks: S.optional(S.Boolean),
           PlaybackStatisticsModes: S.optional(S.NullOr(__S(1088, __c68, 0))),
@@ -9396,8 +9396,8 @@ function __c99(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Id: S.optional(S.NullOr(S.String)),
-          Key: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          Id: S.String,
+          Key: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreateScopedApiKeyResponse" });
   }
@@ -9435,8 +9435,8 @@ function __c102(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          LoadBalancerId: S.optional(S.Number),
-          Name: S.optional(S.NullOr(S.String)),
+          LoadBalancerId: S.Number,
+          Name: S.String,
           OriginGroupLoadBalancingMethod: S.optional(S.Number),
           StickySessionType: S.optional(S.Number),
           OriginGroups: S.optional(S.NullOr(__S(1632, __c102, 0))),

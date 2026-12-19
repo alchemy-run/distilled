@@ -991,7 +991,7 @@ export interface CreateRateLimitRequest {
   ruleConfiguration?: CreateWafRateLimitRuleModel | undefined;
 }
 export interface RateLimitRule {
-  id?: number | undefined;
+  id: number;
   shieldZoneId?: number | undefined;
   userId?: string | null | undefined;
   ruleName?: string | null | undefined;
@@ -1147,7 +1147,7 @@ export type AccessListCategory =
 export interface AccessListDetails {
   listId: number;
   configurationId: number;
-  name: string | null;
+  name: string;
   description?: string | null | undefined;
   isEnabled: boolean;
   type: AccessListType;
@@ -1542,8 +1542,8 @@ export type ShieldZoneResponseWafEngineConfigList = Array<PullZoneWafConfigVaria
 /** 0 = Log 1 = Block */
 export type DDoSExecutionMode = 0 | 1;
 export interface ShieldZoneResponse {
-  shieldZoneId?: number | undefined;
-  pullZoneId?: number | null | undefined;
+  shieldZoneId: number;
+  pullZoneId: number;
   learningMode?: boolean | null | undefined;
   learningModeUntil?: string | null | undefined;
   wafEnabled?: boolean | null | undefined;
@@ -3788,7 +3788,7 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.Number),
+          id: S.Number,
           shieldZoneId: S.optional(S.Number),
           userId: S.optional(S.NullOr(S.String)),
           ruleName: S.optional(S.NullOr(S.String)),
@@ -3962,7 +3962,7 @@ function __c18(j: number): any {
         S.Struct({
           listId: S.Number,
           configurationId: S.Number,
-          name: S.NullOr(S.String),
+          name: S.String,
           description: S.optional(S.NullOr(S.String)),
           isEnabled: S.Boolean,
           type: S.Number,
@@ -4566,8 +4566,8 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          shieldZoneId: S.optional(S.Number),
-          pullZoneId: S.optional(S.NullOr(S.Number)),
+          shieldZoneId: S.Number,
+          pullZoneId: S.Number,
           learningMode: S.optional(S.NullOr(S.Boolean)),
           learningModeUntil: S.optional(S.NullOr(S.String)),
           wafEnabled: S.optional(S.NullOr(S.Boolean)),
