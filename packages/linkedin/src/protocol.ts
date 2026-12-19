@@ -192,7 +192,6 @@ const rest = /*@__PURE__*/ restProtocolMethods({
       : { Authorization: `Bearer ${Redacted.value(creds.accessToken)}` }),
     "LinkedIn-Version": creds.apiVersion,
     "X-Restli-Protocol-Version": "2.0.0",
-    Accept: "application/json",
   }),
   errorEnvelope: linkedInError,
   unknownError: (info) => new UnknownLinkedInError(unknownErrorProps(info)),

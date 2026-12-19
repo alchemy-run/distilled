@@ -104,31 +104,20 @@ const failures = {
 /**
  * A protocol on one of the account key's hosts, `path` below its origin. An
  * operation the spec serves from another host (scripts/convert.ts names it
- * `scriptingLogs`) goes to that origin. `headers` are sent with every call.
+ * `scriptingLogs`) goes to that origin.
  */
-const rest = (
-  host: keyof Config["baseUrls"],
-  path = "",
-  headers: Readonly<Record<string, string>> = {},
-) =>
+const rest = (host: keyof Config["baseUrls"], path = "") =>
   restProtocol({
     // Resolved on the calling fiber per request.
     credentials: Credentials,
     baseUrl: (creds, { server }) =>
       server === "scriptingLogs" ? creds.baseUrls.scriptingLogs : `${creds.baseUrls[host]}${path}`,
-    headers: (creds) => ({ ...headers, AccessKey: Redacted.value(creds.apiKey) }),
+    headers: (creds) => ({ AccessKey: Redacted.value(creds.apiKey) }),
     ...failures,
   });
 
 export const BunnyProtocol = /*@__PURE__*/ rest("api");
-/**
- * Magic Containers answers `GET /nodes/plain` as `text/plain` (one address a
- * line) unless JSON is asked for, and as the JSON array its document
- * declares when it is.
- */
-export const BunnyContainersProtocol = /*@__PURE__*/ rest("api", "/mc", {
-  Accept: "application/json",
-});
+export const BunnyContainersProtocol = /*@__PURE__*/ rest("api", "/mc");
 export const BunnyDatabaseProtocol = /*@__PURE__*/ rest("api", "/database");
 export const BunnyStreamProtocol = /*@__PURE__*/ rest("stream");
 export const BunnyLoggingProtocol = /*@__PURE__*/ rest("logging");
