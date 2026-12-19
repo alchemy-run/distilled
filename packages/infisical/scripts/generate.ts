@@ -66,6 +66,7 @@ const infisicalSpec: SdkSpec = {
     serviceErrors: "InfisicalServiceErrors",
     protocol: "InfisicalProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "InfisicalPublicProtocol", contextType: "InfisicalPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/distilled-spec-infisical)",
