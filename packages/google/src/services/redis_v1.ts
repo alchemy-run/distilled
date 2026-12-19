@@ -1017,7 +1017,7 @@ export interface GetAuthStringProjectsLocationsInstancesRequest {
 /** Instance AUTH string details. */
 export interface InstanceAuthString {
   /** AUTH string set on the instance. */
-  authString?: string | undefined;
+  authString?: Redacted.Redacted<string> | undefined;
 }
 export interface GetCertificateAuthorityProjectsLocationsClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2932,7 +2932,7 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          authString: S.optional(S.String),
+          authString: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "InstanceAuthString" });
   }
