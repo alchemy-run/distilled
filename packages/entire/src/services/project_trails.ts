@@ -731,6 +731,7 @@ export interface TrailAgentRefJSON {
 export type TrailAgentHistoryEntryJSONFieldsMap = { [key: string]: unknown | undefined };
 /** reading = a succeeded run that produced a signal value; canceled = a canceled run preserved on the chart. */
 export type TrailAgentHistoryEntryJSONKind = "reading" | "canceled";
+/** Value for legacy or dashboard size signals. Always null for workflow steps. */
 export type TrailAgentHistoryEntryJSONSizeValue = "small" | "medium" | "large";
 export interface TrailAgentHistoryEntryJSONVerdicts {
   /** Verdicts a person's decision overrode (already_closed, reopened_by_person); not counted above. */
@@ -749,11 +750,13 @@ export interface TrailAgentHistoryEntryJSON {
   kind?: TrailAgentHistoryEntryJSONKind | undefined;
   /** Set for value_type level: one of the signal's levels. */
   level_value: string | null;
+  /** Value for legacy or dashboard percent signals. Always null for workflow steps. */
   percent_value: number | null;
   /** Why the signal has its value; null for a workflow agent that declares no score, whose values are null too. */
   rationale: string | null;
   /** The run that produced it. */
   run_id: string;
+  /** Value for legacy or dashboard size signals. Always null for workflow steps. */
   size_value: TrailAgentHistoryEntryJSONSizeValue | null;
   /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
   summary: string | null;
@@ -763,7 +766,7 @@ export interface TrailAgentHistoryEntryJSON {
 /** At most six entries, newest first. By default, finished readings of the current value type. With agent_history=runs, includes preserved canceled runs and a kind discriminator on every entry. */
 export type TrailAgentJSONHistoryList = Array<TrailAgentHistoryEntryJSON>;
 export interface TrailAgentJSONLatestRunError {
-  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), or never started because Core's runner admission stayed unavailable (admission_unavailable); null otherwise. */
+  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), never started because Core's runner admission stayed unavailable (admission_unavailable), or failed in a hosted workflow review session (workflow_review_workspace_failed, workflow_review_workspace_expired, workflow_review_turn_failed, workflow_review_not_published or workflow_review_failed); null otherwise. */
   code: string | null;
   message: string;
 }
@@ -784,6 +787,7 @@ export interface TrailAgentJSONLatestRun {
 }
 /** A workflow agent's output fields, by name, as the run reported them, a text as {text, truncated}; absent when it declares none. */
 export type TrailAgentJSONReadingFieldsMap = { [key: string]: unknown | undefined };
+/** Value for legacy or dashboard size signals. Always null for workflow steps. */
 export type TrailAgentJSONReadingSizeValue = "small" | "medium" | "large";
 export type TrailAgentJSONReadingVerdicts = TrailAgentHistoryEntryJSONVerdicts;
 export interface TrailAgentJSONReading {
@@ -794,11 +798,13 @@ export interface TrailAgentJSONReading {
   head_sha: string | null;
   /** Set for value_type level: one of the signal's levels. */
   level_value: string | null;
+  /** Value for legacy or dashboard percent signals. Always null for workflow steps. */
   percent_value: number | null;
   /** Why the signal has its value; null for a workflow agent that declares no score, whose values are null too. */
   rationale: string | null;
   /** The run that produced it. */
   run_id: string;
+  /** Value for legacy or dashboard size signals. Always null for workflow steps. */
   size_value: TrailAgentJSONReadingSizeValue | null;
   /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
   summary: string | null;
@@ -1106,6 +1112,7 @@ export interface TrailRunnerItemJSON {
 }
 export type ChangeResponseRunnersList = Array<TrailRunnerItemJSON>;
 export type ChangeWorkflowClassifierJSONAnswer = boolean | string;
+/** Classifier type (boolean or level). Read a level classifier's ordered levels from GET /{host}/{project}/workflows/{id}. */
 export type ChangeWorkflowClassifierJSONType = "boolean" | "level";
 export interface ChangeWorkflowClassifierJSON {
   /** As an if writes it: true or false for boolean, the level's name for level. Null until asked, or when unanswered. */
@@ -1117,6 +1124,7 @@ export interface ChangeWorkflowClassifierJSON {
   probability: number | null;
   /** boolean only: the probability of yes at or above which the answer is true, as the file sets it. Null for level. */
   threshold: number | null;
+  /** Classifier type (boolean or level). Read a level classifier's ordered levels from GET /{host}/{project}/workflows/{id}. */
   type: ChangeWorkflowClassifierJSONType;
 }
 /** Each classifier with its answer at the Change's head, in file order. */
@@ -1137,24 +1145,24 @@ export interface WorkflowAfterField {
   /** A boolean field's expected value. */
   is?: boolean | undefined;
 }
-/** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set. */
+/** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set or when waiting for any settled outcome (after: all). */
 export type WorkflowAfterStepFieldsList = Array<WorkflowAfterField>;
-/** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set. */
+/** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set or when waiting for any settled outcome (after: all). */
 export type WorkflowAfterStepOutcome = "clean" | "findings";
 export interface WorkflowAfterStep {
-  /** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set. */
+  /** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set or when waiting for any settled outcome (after: all). */
   fields?: WorkflowAfterStepFieldsList | null | undefined;
-  /** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set. */
+  /** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set or when waiting for any settled outcome (after: all). */
   outcome?: WorkflowAfterStepOutcome | undefined;
   /** The other step's name in the workflow. */
   step: string;
 }
-/** In the order written. */
+/** In the order written, or in file order for after: all. */
 export type WorkflowAfterStepsList = Array<WorkflowAfterStep>;
 export interface WorkflowAfter {
   /** all: every entry must hold. any: one must. */
   match: WorkflowAfterMatch;
-  /** In the order written. */
+  /** In the order written, or in file order for after: all. */
   steps: WorkflowAfterStepsList | null;
 }
 /** At most six entries, newest first. By default, finished readings of the current value type. With agent_history=runs, includes preserved canceled runs and a kind discriminator on every entry. */
@@ -1196,6 +1204,7 @@ export interface WorkflowOutputField {
 export type ChangeWorkflowStepJSONOutputList = Array<WorkflowOutputField>;
 /** A workflow agent's output fields, by name, as the run reported them, a text as {text, truncated}; absent when it declares none. */
 export type TrailAgentReadingJSONFieldsMap = { [key: string]: unknown | undefined };
+/** Value for legacy or dashboard size signals. Always null for workflow steps. */
 export type TrailAgentReadingJSONSizeValue = "small" | "medium" | "large";
 export type TrailAgentReadingJSONVerdicts = TrailAgentHistoryEntryJSONVerdicts;
 export interface TrailAgentReadingJSON {
@@ -1206,11 +1215,13 @@ export interface TrailAgentReadingJSON {
   head_sha: string | null;
   /** Set for value_type level: one of the signal's levels. */
   level_value: string | null;
+  /** Value for legacy or dashboard percent signals. Always null for workflow steps. */
   percent_value: number | null;
   /** Why the signal has its value; null for a workflow agent that declares no score, whose values are null too. */
   rationale: string | null;
   /** The run that produced it. */
   run_id: string;
+  /** Value for legacy or dashboard size signals. Always null for workflow steps. */
   size_value: TrailAgentReadingJSONSizeValue | null;
   /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
   summary: string | null;
