@@ -846,6 +846,95 @@ describe("restProtocol success decoding", () => {
   });
 });
 
+describe("restProtocol JSON header members", () => {
+  const Arg = S.Struct({
+    path: S.String,
+    mode: S.optional(S.Struct({ tag: S.String.pipe(T.Body(".tag")) })),
+    clientModified: S.optional(S.String.pipe(T.Body("client_modified"))),
+  });
+  const Result = S.Struct({
+    name: S.String,
+    contentHash: S.optional(S.String.pipe(T.Body("content_hash"))),
+  });
+  const Input = S.Struct({
+    arg: S.optional(Arg.pipe(T.Header("Dropbox-API-Arg", { json: true }))),
+  }).pipe(T.Http({ method: "POST", uri: "/files/download" }));
+  const opWith = (output: S.Top) =>
+    API.make(() => ({
+      input: Input,
+      output,
+      protocol: DefaultProtocol,
+    })) as unknown as (input: Record<string, unknown>) => Effect.Effect<any, any, any>;
+  const jsonOp = opWith(
+    S.Struct({
+      id: S.optional(S.String),
+      result: S.optional(Result.pipe(T.Header("Dropbox-API-Result", { json: true }))),
+    }),
+  );
+
+  test("sends the member as ASCII JSON text with wire key names", async () => {
+    const recorded: Recorded = { requests: [] };
+    await succeed(
+      jsonOp({ arg: { path: "/café ✓ 😀.txt", mode: { tag: "add" } } }),
+      fakeClient(() => json({}), recorded),
+      creds(),
+    );
+    const header = recorded.requests[0]!.headers["dropbox-api-arg"]!;
+    expect(header).toBe('{"path":"/caf\\u00e9 \\u2713 \\ud83d\\ude00.txt","mode":{".tag":"add"}}');
+    expect(JSON.parse(header)).toEqual({ path: "/café ✓ 😀.txt", mode: { ".tag": "add" } });
+  });
+
+  test("decodes the response header into the member with TS key names", async () => {
+    const out = await succeed(
+      jsonOp({}),
+      fakeClient(() =>
+        json({ id: "f1" }, 200, {
+          "Dropbox-API-Result": '{"name":"caf\\u00e9.txt","content_hash":"abc"}',
+        }),
+      ),
+      creds(),
+      ResponseValidation.strict,
+    );
+    expect(out).toEqual({ id: "f1", result: { name: "café.txt", contentHash: "abc" } });
+  });
+
+  test("decodes the header next to a binary body", async () => {
+    const bytes = new Uint8Array([1, 2, 3]);
+    const out = await succeed(
+      opWith(
+        S.Struct({
+          body: S.Unknown.pipe(RawResponse(), BinaryResponse()),
+          result: S.optional(Result.pipe(T.Header("Dropbox-API-Result", { json: true }))),
+        }),
+      )({}),
+      fakeClient(
+        () =>
+          new Response(bytes, {
+            status: 200,
+            headers: { "dropbox-api-result": '{"name":"a.txt","content_hash":"h"}' },
+          }),
+      ),
+      creds(),
+    );
+    expect(out.result).toEqual({ name: "a.txt", contentHash: "h" });
+    const body = await Effect.runPromise(Stream.mkUint8Array(out.body));
+    expect(Array.from(body)).toEqual([1, 2, 3]);
+  });
+
+  test("a header that is not JSON stays text in lenient mode and fails strict mode", async () => {
+    const respond = () => json({ id: "f1" }, 200, { "dropbox-api-result": "{not json" });
+    const out = await succeed(jsonOp({}), fakeClient(respond), creds());
+    expect(out).toEqual({ id: "f1", result: "{not json" });
+    const error = await failWith(
+      jsonOp({}),
+      fakeClient(respond),
+      creds(),
+      ResponseValidation.strict,
+    );
+    expect(error).toBeInstanceOf(TestParseError);
+  });
+});
+
 describe("restProtocol body read failures", () => {
   // A body that errors mid-read, like a connection reset after the headers.
   const brokenBody = (status: number) =>

@@ -126,7 +126,19 @@ export const responseCodeSymbol = /*@__PURE__*/ Symbol.for(
 export const ResponseCode = () => makeAnnotation(responseCodeSymbol, true);
 
 export const headerSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/header");
-export const Header = (name?: string) => makeAnnotation(headerSymbol, name ?? true);
+export const headerJsonSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/header-json");
+/**
+ * Bind a member to a request or response header. With `json`, the header
+ * carries the member's value as JSON text, keys under their wire names
+ * (OpenAPI's `content: { "application/json": ... }` on a header): Dropbox's
+ * `Dropbox-API-Arg: {"path":"/a.txt","mode":{".tag":"add"}}`. Characters
+ * outside printable ASCII go out as `\uXXXX` escapes, so the header is
+ * ASCII.
+ */
+export const Header = (name?: string, options?: { readonly json?: boolean }) =>
+  options?.json === true
+    ? all(makeAnnotation(headerSymbol, name ?? true), makeAnnotation(headerJsonSymbol, true))
+    : makeAnnotation(headerSymbol, name ?? true);
 
 export const bodySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/body");
 export const Body = (name?: string) => makeAnnotation(bodySymbol, name ?? true);
