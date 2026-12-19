@@ -32,6 +32,8 @@ const SENSITIVE_TRAIT = "smithy.api#sensitive";
 const MEDIA_UPLOAD_TRAIT = "com.gcp.protocols#mediaUpload";
 const MEDIA_TRAIT = "com.gcp.protocols#media";
 const MEDIA_CONTENT_TYPE_TRAIT = "com.gcp.protocols#mediaContentType";
+// An operation's own host, for a patched-in operation outside its document's rootUrl.
+const BASE_URL_TRAIT = "com.gcp.protocols#baseUrl";
 
 /** Discovery simple shapes → TS type / schema expression. */
 const SIMPLE_SHAPES: Record<string, readonly [string, string]> = {
@@ -84,7 +86,7 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
       ? [
           `T.Http(${JSON.stringify({
             ...(httpTrait as Record<string, unknown>),
-            baseUrl: metadata.baseUrl ?? "",
+            baseUrl: (opTraits?.[BASE_URL_TRAIT] as string | undefined) ?? metadata.baseUrl ?? "",
             ...(opTraits?.[MEDIA_UPLOAD_TRAIT] !== undefined
               ? { media: opTraits[MEDIA_UPLOAD_TRAIT] }
               : {}),
@@ -130,6 +132,7 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
     commonErrorType: "GcpOpError",
     serviceErrors: "GcpServiceErrors",
     protocol: "GcpProtocol",
+    noAuth: { protocol: "GcpPublicProtocol", contextType: "GcpPublicOpContext" },
     retry: "Retry.Retry",
   },
 });

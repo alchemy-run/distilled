@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { GcpServiceErrors } from "../errors.ts";
-import { GcpProtocol, type GcpOpError, type GcpOpContext } from "../protocol.ts";
+import {
+  GcpProtocol,
+  GcpPublicProtocol,
+  type GcpPublicOpContext,
+  type GcpOpError,
+  type GcpOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -147,6 +153,33 @@ export interface GetUserinfoV2MeRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
+export interface TokenRequestBody {
+  /** `refresh_token`, or `urn:ietf:params:oauth:grant-type:jwt-bearer` for a service account's signed JWT. */
+  grant_type: string;
+  /** The OAuth client's ID, for the `refresh_token` grant. */
+  client_id?: string | undefined;
+  /** The OAuth client's secret, for the `refresh_token` grant. */
+  client_secret?: Redacted.Redacted<string> | undefined;
+  /** The refresh token, for the `refresh_token` grant. */
+  refresh_token?: Redacted.Redacted<string> | undefined;
+  /** The signed JWT, for the `jwt-bearer` grant. */
+  assertion?: Redacted.Redacted<string> | undefined;
+  /** Space-delimited scopes. For the `refresh_token` grant, leave it unset to get the scopes the user granted. */
+  scope?: string | undefined;
+}
+export interface TokenRequest extends TokenRequestBody {}
+export interface TokenResponse {
+  /** The access token. */
+  access_token?: Redacted.Redacted<string> | undefined;
+  /** Seconds until the access token expires. */
+  expires_in?: number | undefined;
+  /** Always `Bearer`. */
+  token_type?: string | undefined;
+  /** Space-delimited scopes the access token grants. */
+  scope?: string | undefined;
+  /** An OpenID Connect ID token, when the scopes ask for one. */
+  id_token?: Redacted.Redacted<string> | undefined;
+}
 export interface TokeninfoRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
@@ -176,7 +209,7 @@ export const getUserinfo: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetUserinfoRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<Userinfo>,
+  output: __S(4, __c1, 0) as any as S.Schema<Userinfo>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -192,14 +225,32 @@ export const getUserinfoV2Me: API.OperationMethod<
   GetUserinfoV2MeError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c2, 0) as any as S.Schema<GetUserinfoV2MeRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<Userinfo>,
+  input: __S(8, __c2, 0) as any as S.Schema<GetUserinfoV2MeRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<Userinfo>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetUserinfoV2Me",
+}));
+
+export type TokenError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
+/** Exchanges a refresh token or a service account's signed JWT for an access token at Google's OAuth 2.0 token endpoint. */
+export const token: API.OperationMethod<
+  TokenRequest,
+  TokenResponse,
+  TokenError,
+  GcpPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(13, __c3, 1) as any as S.Schema<TokenRequest>,
+  output: __S(14, __c3, 2) as any as S.Schema<TokenResponse>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "Token",
 }));
 
 export type Tokeninfo_Error = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
@@ -209,8 +260,8 @@ export const tokeninfo: API.OperationMethod<
   Tokeninfo_Error,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6, __c3, 0) as any as S.Schema<TokeninfoRequest>,
-  output: __S(7, __c3, 1) as any as S.Schema<Tokeninfo>,
+  input: __S(16, __c4, 0) as any as S.Schema<TokeninfoRequest>,
+  output: __S(17, __c4, 1) as any as S.Schema<Tokeninfo>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -269,6 +320,37 @@ function __c2(j: number): any {
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          grant_type: S.String,
+          client_id: S.optional(S.String),
+          client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          assertion: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TokenRequestBody" });
+    case 1:
+      return S.suspend(() =>
+        S.Extend(__S(12, __c3, 0), S.Struct({})).pipe(
+          T.Http({ method: "POST", uri: "token", baseUrl: "https://oauth2.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "TokenRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          expires_in: S.optional(S.Number),
+          token_type: S.optional(S.String),
+          scope: S.optional(S.String),
+          id_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "TokenResponse" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
