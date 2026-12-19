@@ -92,28 +92,10 @@ const events = /*@__PURE__*/ makeSse({
  * `js/src/functions/stream.ts`).
  */
 export const sse: StreamFraming = {
-  // A plain call with `stream: true` reads the whole stream. `POST /v1/eval`
-  // sends it with no `Content-Type` (observed 2026-12-19), so a body with
-  // none that opens with an SSE field is read as one. An eval's stream ends
-  // with a `summary` event whose data is the result the unstreamed call
-  // returns, so that is the call's result; any other stream is `{ items }`.
-  collect: (text, contentType) => {
-    const collected = events.collect(
-      quoteJsonDeltas(text),
-      contentType === undefined && /^(event|data|id|retry):/.test(text)
-        ? "text/event-stream"
-        : contentType,
-    );
-    const items = (collected?.json as { readonly items?: ReadonlyArray<unknown> } | undefined)
-      ?.items;
-    const summary = items?.find(
-      (item): item is { readonly event: string; readonly data: unknown } =>
-        typeof item === "object" &&
-        item !== null &&
-        (item as { event?: unknown }).event === "summary",
-    );
-    return summary === undefined ? collected : { json: summary.data, nonJson: false };
-  },
+  // A plain call with `stream: true` does not come here: BraintrustProtocol
+  // runs it through `stream` and returns {@link streamResult}, so an `error`
+  // event fails it as it fails `.stream()`.
+  collect: (text, contentType) => events.collect(quoteJsonDeltas(text), contentType),
   stream: (open) =>
     events.stream(
       Effect.map(open, (framed) => ({
@@ -135,4 +117,20 @@ export const sse: StreamFraming = {
         }),
       })),
     ),
+};
+
+/**
+ * What a plain call with `stream: true` returns, from the stream's frames.
+ * An eval's stream ends with a `summary` event whose data is the result the
+ * unstreamed call returns, so that is the call's result; any other stream is
+ * `{ items }`.
+ */
+export const streamResult = (frames: ReadonlyArray<unknown>): unknown => {
+  const summary = frames.find(
+    (frame): frame is { readonly event: string; readonly data: unknown } =>
+      typeof frame === "object" &&
+      frame !== null &&
+      (frame as { event?: unknown }).event === "summary",
+  );
+  return summary === undefined ? { items: frames } : summary.data;
 };

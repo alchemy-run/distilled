@@ -5,11 +5,14 @@
  * the whole protocol is one `restProtocol` call from `core/protocol-rest`.
  */
 
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import type { ErrorOf, Operation } from "@distilled.cloud/core/protocol";
 import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Redacted from "effect/Redacted";
+import * as Stream from "effect/Stream";
 import { Credentials } from "./credentials.ts";
 import {
   BraintrustParseError,
@@ -17,6 +20,7 @@ import {
   UnknownBraintrustError,
   type BraintrustServiceError,
 } from "./errors.ts";
+import { streamResult } from "./traits.ts";
 
 /** What every generated Braintrust operation fails with besides its own errors. */
 export type BraintrustOpError = BraintrustServiceError | ErrorOf<typeof BraintrustProtocol>;
@@ -38,7 +42,7 @@ const extractMessage = (body: unknown, fallback: string): string => {
   return typeof body === "string" && body.length > 0 ? body : fallback;
 };
 
-export const BraintrustProtocol = /*@__PURE__*/ restProtocol({
+const rest = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
@@ -61,3 +65,55 @@ export const BraintrustProtocol = /*@__PURE__*/ restProtocol({
   unknownError: (info) => new UnknownBraintrustError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new BraintrustParseError({ body, cause }),
 });
+
+/** A plain call that asks a streaming operation (`T.sse`) to stream. */
+const asksToStream = (op: Operation, input: unknown): boolean =>
+  op.config.framing !== undefined &&
+  typeof input === "object" &&
+  input !== null &&
+  (input as { readonly stream?: unknown }).stream === true;
+
+/**
+ * Decode `body` as `op`'s output, as if the API had answered it as JSON, so
+ * response validation checks it as it checks any call.
+ */
+const decodeAs = (op: Operation, body: unknown) =>
+  Effect.flatMap(
+    Effect.try({
+      try: () => JSON.stringify(body),
+      catch: (cause) => new BraintrustParseError({ body: undefined, cause }),
+    }),
+    (text) =>
+      rest.decode({
+        response: HttpClientResponse.fromWeb(
+          HttpClientRequest.post("/"),
+          new Response(text, { status: 200, headers: { "content-type": "application/json" } }),
+        ),
+        outputAst: op.outputAst,
+        errors: op.errors,
+        config: { ...op.config, framing: undefined },
+      }),
+  );
+
+const { call, stream } = rest;
+
+/**
+ * A plain call with `stream: true` to `createFunctionInvoke` or `evalLaunch`
+ * reads the whole stream through `stream`, so an `error` event fails it with
+ * the same {@link UnknownBraintrustError} as `.stream()` (a 200 stream cannot
+ * fail through the plain call's body decode). Every other call is the REST
+ * protocol's own.
+ */
+export const BraintrustProtocol = {
+  ...rest,
+  ...(call === undefined || stream === undefined
+    ? {}
+    : {
+        call: (op: Operation, input: unknown) =>
+          asksToStream(op, input)
+            ? Effect.flatMap(Stream.runCollect(stream(op, input)), (frames) =>
+                decodeAs(op, streamResult(Array.from(frames))),
+              )
+            : call(op, input),
+      }),
+};
