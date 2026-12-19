@@ -38,6 +38,7 @@ const spec: SdkSpec = {
     serviceErrors: "YandexCloudServiceErrors",
     protocol: "YandexCloudProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "YandexCloudPublicProtocol", contextType: "YandexCloudPublicOpContext" },
   },
 
   postProcess: (code) =>
