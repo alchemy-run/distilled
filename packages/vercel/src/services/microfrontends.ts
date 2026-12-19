@@ -2140,6 +2140,9 @@ export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsAiGatewayCred
 export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsAiGatewayGuardrailsList =
   Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsAiGatewayInferenceHooksList =
+  Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsAiGatewayPrivateModelsList =
   Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -2490,6 +2493,9 @@ export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsKmsIssuerList
 export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsKmsProjectGrantList =
   Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsKmsSignatureList =
+  Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsLogDrainList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsLogsList = Array<ACLAction>;
@@ -2664,6 +2670,12 @@ export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsPermissionsLi
   Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsPostgresList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsPostgresDatabaseList =
+  Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsPostgresDatabasePreviewList =
+  Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetMicrofrontendsInGroupResponseProjectsItemPermissionsPostgresStoreTokenSetList =
   Array<ACLAction>;
@@ -3043,6 +3055,10 @@ export interface GetMicrofrontendsInGroupResponseProjectsItemPermissions {
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayGuardrails?:
     | GetMicrofrontendsInGroupResponseProjectsItemPermissionsAiGatewayGuardrailsList
+    | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  aiGatewayInferenceHooks?:
+    | GetMicrofrontendsInGroupResponseProjectsItemPermissionsAiGatewayInferenceHooksList
     | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayPrivateModels?:
@@ -3471,6 +3487,10 @@ export interface GetMicrofrontendsInGroupResponseProjectsItemPermissions {
     | GetMicrofrontendsInGroupResponseProjectsItemPermissionsKmsProjectGrantList
     | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  kmsSignature?:
+    | GetMicrofrontendsInGroupResponseProjectsItemPermissionsKmsSignatureList
+    | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logDrain?: GetMicrofrontendsInGroupResponseProjectsItemPermissionsLogDrainList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logs?: GetMicrofrontendsInGroupResponseProjectsItemPermissionsLogsList | undefined;
@@ -3694,6 +3714,14 @@ export interface GetMicrofrontendsInGroupResponseProjectsItemPermissions {
   permissions?: GetMicrofrontendsInGroupResponseProjectsItemPermissionsPermissionsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgres?: GetMicrofrontendsInGroupResponseProjectsItemPermissionsPostgresList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabase?:
+    | GetMicrofrontendsInGroupResponseProjectsItemPermissionsPostgresDatabaseList
+    | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabasePreview?:
+    | GetMicrofrontendsInGroupResponseProjectsItemPermissionsPostgresDatabasePreviewList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgresStoreTokenSet?:
     | GetMicrofrontendsInGroupResponseProjectsItemPermissionsPostgresStoreTokenSetList
@@ -6033,6 +6061,7 @@ function __c6(j: number): any {
           aiGatewayByokCredentials: S.optional(__S(192, __c6, 0)),
           aiGatewayCredits: S.optional(__S(192, __c6, 0)),
           aiGatewayGuardrails: S.optional(__S(192, __c6, 0)),
+          aiGatewayInferenceHooks: S.optional(__S(192, __c6, 0)),
           aiGatewayPrivateModels: S.optional(__S(192, __c6, 0)),
           aiGatewayRules: S.optional(__S(192, __c6, 0)),
           aiGatewaySettings: S.optional(__S(192, __c6, 0)),
@@ -6155,6 +6184,7 @@ function __c6(j: number): any {
           jobGlobal: S.optional(__S(192, __c6, 0)),
           kmsIssuer: S.optional(__S(192, __c6, 0)),
           kmsProjectGrant: S.optional(__S(192, __c6, 0)),
+          kmsSignature: S.optional(__S(192, __c6, 0)),
           logDrain: S.optional(__S(192, __c6, 0)),
           logs: S.optional(__S(192, __c6, 0)),
           logsPreset: S.optional(__S(192, __c6, 0)),
@@ -6215,6 +6245,8 @@ function __c6(j: number): any {
           perimeterLink: S.optional(__S(192, __c6, 0)),
           permissions: S.optional(__S(192, __c6, 0)),
           postgres: S.optional(__S(192, __c6, 0)),
+          postgresDatabase: S.optional(__S(192, __c6, 0)),
+          postgresDatabasePreview: S.optional(__S(192, __c6, 0)),
           postgresStoreTokenSet: S.optional(__S(192, __c6, 0)),
           previewDeploymentSuffix: S.optional(__S(192, __c6, 0)),
           privateCloudAccount: S.optional(__S(192, __c6, 0)),
