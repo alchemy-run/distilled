@@ -30,9 +30,13 @@ await Effect.runPromise(
 );
 ```
 
-Credentials accept `RAILWAY_API_TOKEN`, `RAILWAY_TOKEN`, or
-`RAILWAY_PROJECT_TOKEN`. Account tokens and project tokens use their
-respective Railway headers.
+Credentials follow the Railway CLI: `RAILWAY_API_TOKEN` holds an account or
+workspace token, sent as `Authorization: Bearer`, and `RAILWAY_TOKEN` holds a
+project token, sent as `Project-Access-Token`. When both are set,
+`RAILWAY_TOKEN` wins as a project token, matching the CLI. An empty or blank
+variable counts as unset (an empty `RAILWAY_API_URL` uses the default host),
+and a leftover `RAILWAY_PROJECT_TOKEN` without `RAILWAY_TOKEN` is an error
+rather than falling back to the account token.
 
 ## How selection works
 

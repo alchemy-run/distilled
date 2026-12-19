@@ -276,7 +276,9 @@ describe("Railway Query SDK", () => {
     const live = (status: number, body: string) =>
       GraphQLLive.pipe(
         Layer.provideMerge(respond(status, body)),
-        Layer.provideMerge(CredentialsFromToken({ token: Redacted.make("t") })),
+        Layer.provideMerge(
+          CredentialsFromToken({ token: Redacted.make("t"), tokenKind: "account" }),
+        ),
       );
     const createProject = Query.fn(() => ({
       id: Railway.projectCreate({ input: { name: "example" } }).id,
