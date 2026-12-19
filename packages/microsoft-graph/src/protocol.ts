@@ -10,12 +10,16 @@
  *             `@odata.nextLink` already carries the query (`$skiptoken`,
  *             `$filter`, `$select`, ...), so the other query members are
  *             dropped. The link must be on the base URL's origin; the token
- *             is never sent anywhere else.
+ *             is never sent anywhere else. The token operation
+ *             (`T.Http({ server: "login" })`) goes to the authority host
+ *             with no `Authorization` header.
  *
  *   response: 2xx JSON is the payload (no envelope; sensitive members
  *             delivered as `Redacted`); errors carry the OData envelope
  *             `{ error: { code, message, target, details } }` and are
  *             matched in this order:
+ *               0. a 4xx OAuth `{ error, error_description }` body (the
+ *                  token endpoint) -> `TokenAcquisitionFailed`
  *               1. `GRAPH_ERROR_MESSAGE_MATCHERS` (generic code + message)
  *               2. a mapped `details[].code` (the specific cause behind a
  *                  generic `Request_BadRequest`)
@@ -28,7 +32,7 @@
  *             from the classes the operation lists.
  */
 
-import { InternalServerError, InvalidInput } from "@distilled.cloud/core/errors";
+import { InternalServerError, InvalidInput, SdkError } from "@distilled.cloud/core/errors";
 import type {
   DeclaredErrorClass,
   DecodeArgs,
@@ -37,23 +41,25 @@ import type {
   Protocol,
   ProtocolOf,
 } from "@distilled.cloud/core/protocol";
-import { buildRequest, mapKeys } from "@distilled.cloud/core/protocol-http";
+import { buildRequest, getAnn, mapKeys } from "@distilled.cloud/core/protocol-http";
 import {
   declaredStatusClass,
   unwrapRedactedDeep,
   validateSuccess,
 } from "@distilled.cloud/core/protocol-rest";
 import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
+import { type HttpTrait, httpSymbol } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { Credentials, DEFAULT_AUTHORITY_HOST } from "./credentials.ts";
 import {
   GRAPH_ERROR_CODE_MAP,
   matchGraphErrorMessage,
   MicrosoftGraphParseError,
   type MicrosoftGraphServiceError,
+  TokenAcquisitionFailed,
   UnknownMicrosoftGraphError,
 } from "./errors.ts";
 
@@ -111,6 +117,13 @@ interface GraphError {
 
 const str = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
 
+/** The OAuth `{ error, error_description }` body the token endpoint fails with. */
+const parseOAuthError = (body: unknown): { error: string; description?: string } | undefined => {
+  if (body === null || typeof body !== "object") return undefined;
+  const { error, error_description } = body as Record<string, unknown>;
+  return typeof error === "string" ? { error, description: str(error_description) } : undefined;
+};
+
 /** Extract `{ code, message, target, details }` from the OData error envelope. */
 const parseGraphError = (body: unknown): GraphError | undefined => {
   if (body === null || typeof body !== "object") return undefined;
@@ -155,6 +168,20 @@ const encode = ({ input, inputAst }: EncodeArgs) =>
   Effect.gen(function* () {
     const resolveCredentials = yield* Credentials;
     const creds = yield* resolveCredentials;
+    const server = (getAnn(inputAst, httpSymbol) as HttpTrait | undefined)?.server;
+    if (server === "login") {
+      return yield* buildRequest({
+        input: unwrapRedactedDeep(input ?? {}),
+        inputAst,
+        baseUrl: (creds.authorityHost ?? DEFAULT_AUTHORITY_HOST).replace(/\/+$/, ""),
+        headers: {},
+      });
+    }
+    if (server !== undefined) {
+      return yield* new SdkError({
+        message: `Microsoft Graph operation runs on server "${server}", which has no base URL`,
+      });
+    }
     const raw = (input ?? {}) as Record<string, unknown>;
     const nextLink = typeof raw[NEXT_LINK] === "string" ? (raw[NEXT_LINK] as string) : undefined;
     const fields: Record<string, unknown> = { ...raw };
@@ -203,6 +230,14 @@ const decode = ({ response, outputAst, errors }: DecodeArgs) =>
     const headers = response.headers as Record<string, string | undefined>;
 
     if (status >= 400) {
+      const oauth = status < 500 && !nonJson ? parseOAuthError(json) : undefined;
+      if (oauth !== undefined) {
+        return yield* new TokenAcquisitionFailed({
+          status,
+          code: oauth.error,
+          message: oauth.description ?? `token endpoint returned HTTP ${status}`,
+        });
+      }
       const body = nonJson ? text : json;
       const graph = nonJson ? undefined : parseGraphError(json);
       const make = (Cls: DeclaredErrorClass, code?: string, message?: string) =>

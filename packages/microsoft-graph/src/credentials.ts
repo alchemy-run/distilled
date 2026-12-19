@@ -11,9 +11,9 @@
  *
  * - {@link fromBearerToken}: a token the caller already holds.
  * - {@link fromClientSecret}: a service principal's client secret. The
- *   effect mints a token with the OAuth2 client-credentials grant over the
- *   calling fiber's `HttpClient`, caches it, and mints a new one 5 minutes
- *   before it expires.
+ *   effect mints a token with the OAuth2 client-credentials grant (the
+ *   `requestAccessToken` operation) over the calling fiber's `HttpClient`,
+ *   caches it, and mints a new one 5 minutes before it expires.
  *
  * {@link CredentialsFromEnv} picks one of the two from the environment.
  *
@@ -26,13 +26,14 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel } from "@distilled.cloud/core/protocol-http";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientError from "effect/http/HttpClientError";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -55,6 +56,8 @@ export interface Config {
   readonly bearerToken: Redacted.Redacted<string>;
   /** Base URL for Graph requests (defaults to https://graph.microsoft.com/v1.0). */
   readonly apiBaseUrl: string;
+  /** Entra ID authority host for `requestAccessToken` (defaults to https://login.microsoftonline.com). */
+  readonly authorityHost?: string;
 }
 
 /** Errors resolving credentials can raise: the token request's. */
@@ -92,19 +95,6 @@ export interface ClientSecretConfig {
   readonly apiBaseUrl?: string;
 }
 
-/** `text` parsed as a JSON object, or `undefined` when it is not one. */
-const parseJsonObject = (text: string): Record<string, unknown> | undefined => {
-  try {
-    const value: unknown = JSON.parse(text);
-    return value !== null && typeof value === "object"
-      ? (value as Record<string, unknown>)
-      : undefined;
-  } catch {
-    // Not JSON (a gateway error page): the status reports the failure.
-    return undefined;
-  }
-};
-
 /**
  * An effect that returns a Graph token for `config`, minted with the
  * client-credentials grant and cached (AGENTS.md rule 16) until 5 minutes
@@ -122,36 +112,47 @@ const clientSecretCredentials = (
   const tenant = encodeLabel("tenantId", config.tenantId);
 
   const mint = Effect.gen(function* () {
-    // The layer checked the tenant when it was built, so this does not fail.
-    const tokenUrl = `${authority}/${yield* tenant.pipe(
-      Effect.mapError(() => new TokenAcquisitionFailed({ message: notASegment })),
-    )}/oauth2/v2.0/token`;
-    const client = yield* HttpClient.HttpClient;
-    const request = HttpClientRequest.post(tokenUrl).pipe(
-      HttpClientRequest.bodyUrlParams({
-        grant_type: "client_credentials",
-        client_id: config.clientId,
-        client_secret: Redacted.value(config.clientSecret),
-        scope: GRAPH_SCOPE,
+    const { requestAccessToken } = yield* loadModule(() => import("./token-operation.ts")).pipe(
+      Effect.mapError((cause) => new TokenAcquisitionFailed({ message: cause.message })),
+    );
+    let status: number | undefined;
+    const tapped = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
+      Effect.sync(() => {
+        status = response.status;
       }),
     );
-    const issuedAt = yield* Clock.currentTimeMillis;
-    const response = yield* client.execute(request);
-    const body = parseJsonObject(yield* response.text);
-    const accessToken = body?.access_token;
-    if (response.status !== 200 || typeof accessToken !== "string") {
-      return yield* new TokenAcquisitionFailed({
-        status: response.status,
-        code: typeof body?.error === "string" ? body.error : undefined,
-        message:
-          typeof body?.error_description === "string"
-            ? body.error_description
-            : `token endpoint returned HTTP ${response.status}`,
+    const failed = () =>
+      new TokenAcquisitionFailed({
+        status,
+        message: `token endpoint returned HTTP ${status}`,
       });
+    const issuedAt = yield* Clock.currentTimeMillis;
+    const issued = yield* requestAccessToken({
+      tenantId: config.tenantId,
+      grant_type: "client_credentials",
+      client_id: config.clientId,
+      client_secret: config.clientSecret,
+      scope: GRAPH_SCOPE,
+    }).pipe(
+      Effect.provide(lenient),
+      Effect.provideService(
+        Credentials,
+        Effect.succeed({ bearerToken: Redacted.make(""), apiBaseUrl, authorityHost: authority }),
+      ),
+      Effect.provideService(HttpClient.HttpClient, tapped),
+      Effect.catch((cause) =>
+        cause._tag === "TokenAcquisitionFailed" || HttpClientError.isHttpClientError(cause)
+          ? Effect.fail(cause)
+          : Effect.fail(failed()),
+      ),
+    );
+    const accessToken = issued.access_token;
+    if (accessToken === undefined || Redacted.value(accessToken) === "") {
+      return yield* failed();
     }
-    const expiresIn = Number(body?.expires_in);
+    const expiresIn = Number(issued.expires_in);
     return {
-      value: Redacted.make(accessToken),
+      value: accessToken,
       expiresAt: issuedAt + (Number.isFinite(expiresIn) && expiresIn > 0 ? expiresIn : 3600) * 1000,
     };
   });
@@ -168,7 +169,13 @@ const clientSecretCredentials = (
   // surrogate) is a ConfigError: the value comes from the credentials.
   return tenant.pipe(
     Effect.mapError(() => new ConfigError({ message: notASegment })),
-    Effect.as(Effect.map(token, (minted) => ({ bearerToken: minted.value, apiBaseUrl }))),
+    Effect.as(
+      Effect.map(token, (minted) => ({
+        bearerToken: minted.value,
+        apiBaseUrl,
+        authorityHost: authority,
+      })),
+    ),
   );
 };
 
