@@ -136,7 +136,7 @@ describe("fromApplicationDefault", () => {
     expect(hosts()).toEqual(["oauth2.googleapis.com", "cloudresourcemanager.googleapis.com"]);
     expect(calls[0].url.pathname).toBe("/token");
     // No scope: the token keeps the scopes granted at login.
-    expect(form(calls[0].body)).toEqual({
+    expect(JSON.parse(calls[0].body)).toEqual({
       grant_type: "refresh_token",
       client_id: "764086051850.apps.googleusercontent.com",
       client_secret: "client-secret-value",
@@ -226,7 +226,7 @@ describe("fromApplicationDefault", () => {
     );
     expect(config.project).toBe("acme-prod");
     expect(config.quotaProject).toBeUndefined();
-    const body = form(calls[0].body);
+    const body = JSON.parse(calls[0].body);
     expect(body.grant_type).toBe("urn:ietf:params:oauth:grant-type:jwt-bearer");
     const [header, claims, signature] = body.assertion.split(".");
     const decode = (part: string) => JSON.parse(Buffer.from(part, "base64url").toString());
