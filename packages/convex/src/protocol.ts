@@ -10,7 +10,7 @@
  * | ------------ | ------------------------ | ----------------- |
  * | `management` | `apiBaseUrl`             | `Bearer <token>`  |
  * | `deployment` | `{deploymentUrl}/api/v1` | `Convex <token>`  |
- * | `functions`  | `{deploymentUrl}/api`    | none              |
+ * | `functions`  | `{deploymentUrl}/api`    | explicit per call |
  *
  * Each API refuses the other's scheme: the Management API answers 401
  * `MissingAccessToken` to `Convex`, the Deployment API answers 401
