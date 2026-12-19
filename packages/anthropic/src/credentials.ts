@@ -20,6 +20,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -203,12 +204,7 @@ export const makeFederationCredentials = (
   HttpClient.HttpClient
 > =>
   Effect.gen(function* () {
-    let status: number | undefined;
-    const client = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
-      Effect.sync(() => {
-        status = response.status;
-      }),
-    );
+    const client = yield* HttpClient.HttpClient;
     const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
     const version = config.version ?? DEFAULT_ANTHROPIC_VERSION;
     const exchange = Effect.gen(function* () {
@@ -224,7 +220,6 @@ export const makeFederationCredentials = (
       if (Redacted.value(assertion).length > MAX_ASSERTION_BYTES) {
         return yield* failed("the identity token is longer than the 16 KiB the endpoint accepts");
       }
-      status = undefined;
       const Organizations = yield* loadModule(() => import("./services/organizations.ts")).pipe(
         Effect.mapError((cause) => failed(cause.message)),
       );
@@ -251,7 +246,7 @@ export const makeFederationCredentials = (
                 message: `Anthropic refused the workload's identity token for federation rule ${config.federationRuleId}: ${reasonOf(cause)}. The rule may not exist, or the token's issuer or claims do not match it`,
                 requestId: requestIdOf(cause),
               })
-            : failed(reasonOf(cause), status, requestIdOf(cause)),
+            : failed(reasonOf(cause), responseStatusOf(cause), requestIdOf(cause)),
         ),
       );
     });

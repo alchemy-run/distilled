@@ -32,6 +32,7 @@ import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -244,12 +245,6 @@ export const makeRefreshToken = (
     const authServer = { baseUrl: yield* authBaseUrlOf(config.tokenUrl ?? TOKEN_URL) };
     let next = config.refreshToken;
     const exchange = Effect.gen(function* () {
-      let status: number | undefined;
-      const tapped = HttpClient.tap(client, (response) =>
-        Effect.sync(() => {
-          status = response.status;
-        }),
-      );
       const body = yield* loadModule(() => import("./token-operation.ts")).pipe(
         Effect.flatMap(({ exchangeOAuthToken }) =>
           exchangeOAuthToken({
@@ -260,14 +255,16 @@ export const makeRefreshToken = (
           }).pipe(
             Effect.provide(lenient),
             Effect.provideService(AuthServer, Effect.succeed(authServer)),
-            Effect.provideService(HttpClient.HttpClient, tapped),
+            Effect.provideService(HttpClient.HttpClient, client),
           ),
         ),
-        Effect.mapError((cause) => exchangeFailed(cause.message || cause._tag, status)),
+        Effect.mapError((cause) =>
+          exchangeFailed(cause.message || cause._tag, responseStatusOf(cause)),
+        ),
       );
       const accessToken = reveal(body?.access_token);
       if (typeof accessToken !== "string" || accessToken === "") {
-        return yield* exchangeFailed("the answer has no access_token", status);
+        return yield* exchangeFailed("the answer has no access_token");
       }
       const refreshToken = reveal(body.refresh_token);
       const tokens: Tokens = {

@@ -57,6 +57,7 @@ import {
   unwrapRedactedDeep,
   validateSuccess,
 } from "@distilled.cloud/core/protocol-rest";
+import { withResponseStatus } from "@distilled.cloud/core/response-status";
 import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
 import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Send from "@distilled.cloud/core/send";
@@ -524,7 +525,10 @@ const callWith =
       const context = fiber.context as Context.Context<any>;
       const client = Context.get(context, HttpClient.HttpClient);
       const finish = (response: HttpClientResponse.HttpClientResponse) =>
-        decode({ response, outputAst: op.outputAst, errors: op.errors, config: op.config });
+        Effect.mapError(
+          decode({ response, outputAst: op.outputAst, errors: op.errors, config: op.config }),
+          (error) => withResponseStatus(error, response.status),
+        );
       return Effect.flatMap(builder({ input, inputAst: op.inputAst }), (built) =>
         Effect.flatMap(Send.send(context, client, built.request, built.oneShot), (response) =>
           built.resumable === undefined || response.status < 200 || response.status >= 300

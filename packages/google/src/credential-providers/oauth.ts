@@ -6,6 +6,7 @@
 
 import { checkLabel } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
@@ -126,27 +127,21 @@ const runOperation = <M, A>(
   endpoint: Option.Option<URL>,
 ): Effect.Effect<A & object, GCPCredentialsError, HttpClient.HttpClient> =>
   Effect.gen(function* () {
-    let status: number | undefined;
-    const client = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
-      Effect.sync(() => {
-        status = response.status;
-      }),
-    );
     const body = yield* loadModule(load).pipe(
       Effect.flatMap(call),
       Effect.provide(lenient),
       Effect.provideService(Endpoint, endpoint),
-      Effect.provideService(HttpClient.HttpClient, client),
-      Effect.mapError((cause: OperationFailure) =>
-        cause._tag === "GCPParseError"
+      Effect.mapError((cause: OperationFailure) => {
+        const status = responseStatusOf(cause);
+        return cause._tag === "GCPParseError"
           ? new GCPCredentialsError({ message: `${step} returned a body that is not JSON.` })
           : status === undefined || (status >= 200 && status < 300)
             ? new GCPCredentialsError({ message: `${step} failed: ${cause.message}`, cause })
             : new GCPCredentialsError({
                 message: `${step} failed with status ${status}: ${errorText(cause.body) ?? cause.message}`,
                 status,
-              }),
-      ),
+              });
+      }),
     );
     return typeof body === "object" && body !== null
       ? body
