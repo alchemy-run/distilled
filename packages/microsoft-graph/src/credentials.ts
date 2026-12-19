@@ -26,6 +26,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel } from "@distilled.cloud/core/protocol-http";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -119,17 +120,6 @@ const clientSecretCredentials = (
     const { requestAccessToken } = yield* loadModule(() => import("./token-operation.ts")).pipe(
       Effect.mapError((cause) => new TokenAcquisitionFailed({ message: cause.message })),
     );
-    let status: number | undefined;
-    const tapped = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
-      Effect.sync(() => {
-        status = response.status;
-      }),
-    );
-    const failed = () =>
-      new TokenAcquisitionFailed({
-        status,
-        message: `token endpoint returned HTTP ${status}`,
-      });
     const issuedAt = yield* Clock.currentTimeMillis;
     const issued = yield* requestAccessToken({
       tenantId: config.tenantId,
@@ -140,16 +130,20 @@ const clientSecretCredentials = (
     }).pipe(
       Effect.provide(lenient),
       Effect.provideService(AuthorityHost, authority),
-      Effect.provideService(HttpClient.HttpClient, tapped),
       Effect.catch((cause) =>
         cause._tag === "TokenAcquisitionFailed" || HttpClientError.isHttpClientError(cause)
           ? Effect.fail(cause)
-          : Effect.fail(failed()),
+          : Effect.fail(
+              new TokenAcquisitionFailed({
+                status: responseStatusOf(cause),
+                message: cause.message || cause._tag,
+              }),
+            ),
       ),
     );
     const accessToken = issued.access_token;
     if (accessToken === undefined || Redacted.value(accessToken) === "") {
-      return yield* failed();
+      return yield* new TokenAcquisitionFailed({ message: "the response has no access_token" });
     }
     const expiresIn = Number(issued.expires_in);
     return {
