@@ -580,14 +580,14 @@ export interface Alert {
   managed_via: AlertManagedViaMap;
 }
 /** * `slack` - slack */
-export type ChannelTypeEnum = "slack";
+export type AlertCreateDestinationTypeEnum = "slack";
 export interface CreateAlertsDestinationRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** A UUID string identifying this alert configuration. */
   id: string;
   /** Destination type. Slack is the only type this endpoint creates. * `slack` - slack */
-  type?: ChannelTypeEnum | (string & {}) | undefined;
+  type?: AlertCreateDestinationTypeEnum | (string & {}) | undefined;
   /** Integration ID of the Slack workspace to post in. List them with the integrations endpoint. */
   slack_workspace_id: number;
   /** Slack channel ID to post in, for example C0123456789. */
