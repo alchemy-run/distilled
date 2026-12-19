@@ -125,12 +125,12 @@ export interface BorrowShelvesBooksRequest {
 export interface GoogleExampleLibraryagentV1Book {
   /** The resource name of the book. Book names have the form `shelves/{shelf_id}/books/{book_id}`. The name is ignored when creating a book. */
   name?: string | undefined;
+  /** Value indicating whether the book has been read. */
+  read?: boolean | undefined;
   /** The name of the book author. */
   author?: string | undefined;
   /** The title of the book. */
   title?: string | undefined;
-  /** Value indicating whether the book has been read. */
-  read?: boolean | undefined;
 }
 export interface GetShelvesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -154,10 +154,10 @@ export interface GetShelvesBooksRequest {
 export interface ListShelvesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListShelvesResponse.next_page_token returned from the previous call to `ListShelves` method. */
-  pageToken?: string | undefined;
   /** Requested page size. Server may return fewer shelves than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListShelvesResponse.next_page_token returned from the previous call to `ListShelves` method. */
+  pageToken?: string | undefined;
 }
 export type GoogleExampleLibraryagentV1ShelfList = Array<GoogleExampleLibraryagentV1Shelf>;
 /** Response message for LibraryAgent.ListShelves. */
@@ -170,12 +170,12 @@ export interface GoogleExampleLibraryagentV1ListShelvesResponse {
 export interface ListShelvesBooksRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The name of the shelf whose books we'd like to list. */
+  parent: string;
   /** Requested page size. Server may return fewer books than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListBooksResponse.next_page_token. returned from the previous call to `ListBooks` method. */
   pageToken?: string | undefined;
-  /** Required. The name of the shelf whose books we'd like to list. */
-  parent: string;
 }
 export type GoogleExampleLibraryagentV1BookList = Array<GoogleExampleLibraryagentV1Book>;
 /** Response message for LibraryAgent.ListBooks. */
@@ -327,9 +327,9 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
+          read: S.optional(S.Boolean),
           author: S.optional(S.String),
           title: S.optional(S.String),
-          read: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleExampleLibraryagentV1Book" });
   }
@@ -385,8 +385,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -412,9 +412,9 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",

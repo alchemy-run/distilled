@@ -82,24 +82,24 @@ export interface SearchEntitiesRequest {
   types?: StringList | undefined;
   /** Enables prefix match against names and aliases of entities */
   prefix?: boolean | undefined;
-  /** Limits the number of entities to be returned. */
-  limit?: number | undefined;
-  /** The list of entity id to be used for search instead of query string. To specify multiple ids in the HTTP request, repeat the parameter in the URL as in ...?ids=A&ids=B */
-  ids?: StringList | undefined;
-  /** The literal query string for search. */
-  query?: string | undefined;
   /** Enables indenting of json results. */
   indent?: boolean | undefined;
+  /** The list of entity id to be used for search instead of query string. To specify multiple ids in the HTTP request, repeat the parameter in the URL as in ...?ids=A&ids=B */
+  ids?: StringList | undefined;
+  /** Limits the number of entities to be returned. */
+  limit?: number | undefined;
+  /** The literal query string for search. */
+  query?: string | undefined;
 }
 export type DocumentList = Array<unknown>;
 /** Response message includes the context and a list of matching results which contain the detail of associated entities. */
 export interface SearchResponse {
+  /** The schema type of top-level JSON-LD object, e.g. ItemList. */
+  "@type"?: unknown | undefined;
   /** The local context applicable for the response. See more details at http://www.w3.org/TR/json-ld/#context-definitions. */
   "@context"?: unknown | undefined;
   /** The item list of search results. */
   itemListElement?: DocumentList | undefined;
-  /** The schema type of top-level JSON-LD object, e.g. ItemList. */
-  "@type"?: unknown | undefined;
 }
 export type SearchEntitiesError = NotFound | Forbidden | GcpOpError;
 /** Searches Knowledge Graph for entities that match the constraints. A list of matched entities will be returned in response, which will be in JSON-LD format and compatible with http://schema.org */
@@ -131,10 +131,10 @@ function __c0(j: number): any {
           languages: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           types: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           prefix: S.optional(S.Boolean.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(0, __c0, 0).pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
           indent: S.optional(S.Boolean.pipe(T.Query())),
+          ids: S.optional(__S(0, __c0, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -148,9 +148,9 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          "@type": S.optional(S.Unknown),
           "@context": S.optional(S.Unknown),
           itemListElement: S.optional(__S(2, __c0, 2)),
-          "@type": S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "SearchResponse" });
   }

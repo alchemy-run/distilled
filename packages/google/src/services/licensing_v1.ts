@@ -143,10 +143,10 @@ export class NotFound
 export interface DeleteLicenseAssignmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A product's unique identifier. For more information about products in this version of the API, see Products and SKUs. */
-  productId: string;
   /** The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes. */
   userId: string;
+  /** A product's unique identifier. For more information about products in this version of the API, see Products and SKUs. */
+  productId: string;
   /** A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs. */
   skuId: string;
 }
@@ -166,20 +166,20 @@ export interface GetLicenseAssignmentsRequest {
 export interface LicenseAssignment {
   /** Display Name of the product. */
   productName?: string | undefined;
-  /** Identifies the resource as a LicenseAssignment, which is `licensing#licenseAssignment`. */
-  kind?: string | undefined;
-  /** Link to this page. */
-  selfLink?: string | undefined;
   /** Display Name of the sku of the product. */
   skuName?: string | undefined;
-  /** A product's unique identifier. For more information about products in this version of the API, see Product and SKU IDs. */
-  productId?: string | undefined;
   /** The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes. */
   userId?: string | undefined;
-  /** ETag of the resource. */
-  etags?: string | undefined;
   /** A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs. */
   skuId?: string | undefined;
+  /** Identifies the resource as a LicenseAssignment, which is `licensing#licenseAssignment`. */
+  kind?: string | undefined;
+  /** A product's unique identifier. For more information about products in this version of the API, see Product and SKU IDs. */
+  productId?: string | undefined;
+  /** ETag of the resource. */
+  etags?: string | undefined;
+  /** Link to this page. */
+  selfLink?: string | undefined;
 }
 /** Representation of a license assignment. */
 export interface LicenseAssignmentInsert {
@@ -189,51 +189,51 @@ export interface LicenseAssignmentInsert {
 export interface InsertLicenseAssignmentsRequest extends LicenseAssignmentInsert {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs. */
-  skuId: string;
   /** A product's unique identifier. For more information about products in this version of the API, see Products and SKUs. */
   productId: string;
+  /** A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs. */
+  skuId: string;
 }
 export interface ListForProductAndSkuLicenseAssignmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs. */
   skuId: string;
-  /** The `maxResults` query string determines how many entries are returned on each page of a large response. This is an optional parameter. The value must be a positive number. */
-  maxResults?: number | undefined;
-  /** Token to fetch the next page of data. The `maxResults` query string is related to the `pageToken` since `maxResults` determines how many entries are returned on each page. This is an optional query string. If not specified, the server returns the first page. */
-  pageToken?: string | undefined;
-  /** The customer's unique ID as defined in the Admin console, such as `C00000000`. If the customer is suspended, the server returns an error. */
-  customerId: string;
   /** A product's unique identifier. For more information about products in this version of the API, see Products and SKUs. */
   productId: string;
+  /** The `maxResults` query string determines how many entries are returned on each page of a large response. This is an optional parameter. The value must be a positive number. */
+  maxResults?: number | undefined;
+  /** The customer's unique ID as defined in the Admin console, such as `C00000000`. If the customer is suspended, the server returns an error. */
+  customerId: string;
+  /** Token to fetch the next page of data. The `maxResults` query string is related to the `pageToken` since `maxResults` determines how many entries are returned on each page. This is an optional query string. If not specified, the server returns the first page. */
+  pageToken?: string | undefined;
 }
 export type LicenseAssignmentList_ = Array<LicenseAssignment>;
 export interface LicenseAssignmentList {
-  /** Identifies the resource as a collection of LicenseAssignments. */
-  kind?: string | undefined;
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** The LicenseAssignments in this page of results. */
-  items: LicenseAssignmentList_;
   /** The token that you must submit in a subsequent request to retrieve additional license results matching your query parameters. The `maxResults` query string is related to the `nextPageToken` since `maxResults` determines how many entries are returned on each next page. */
   nextPageToken?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
+  /** Identifies the resource as a collection of LicenseAssignments. */
+  kind?: string | undefined;
+  /** The LicenseAssignments in this page of results. */
+  items: LicenseAssignmentList_;
 }
 export interface ListForProductLicenseAssignmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The `maxResults` query string determines how many entries are returned on each page of a large response. This is an optional parameter. The value must be a positive number. */
   maxResults?: number | undefined;
+  /** A product's unique identifier. For more information about products in this version of the API, see Products and SKUs. */
+  productId: string;
   /** Token to fetch the next page of data. The `maxResults` query string is related to the `pageToken` since `maxResults` determines how many entries are returned on each page. This is an optional query string. If not specified, the server returns the first page. */
   pageToken?: string | undefined;
   /** The customer's unique ID as defined in the Admin console, such as `C00000000`. If the customer is suspended, the server returns an error. */
   customerId: string;
-  /** A product's unique identifier. For more information about products in this version of the API, see Products and SKUs. */
-  productId: string;
 }
 export interface PatchLicenseAssignmentsRequest extends Omit<
   LicenseAssignment,
-  "productId" | "userId"
+  "userId" | "productId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
@@ -246,14 +246,14 @@ export interface PatchLicenseAssignmentsRequest extends Omit<
 }
 export interface UpdateLicenseAssignmentsRequest extends Omit<
   LicenseAssignment,
-  "productId" | "userId"
+  "userId" | "productId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A product's unique identifier. For more information about products in this version of the API, see Products and SKUs. */
-  productId: string;
   /** The user's current primary email address. If the user's email address changes, use the new email address in your API requests. Since a `userId` is subject to change, do not use a `userId` value as a key for persistent data. This key could break if the current user's email address changes. If the `userId` is suspended, the license status changes. */
   userId: string;
+  /** A product's unique identifier. For more information about products in this version of the API, see Products and SKUs. */
+  productId: string;
   /** A product SKU's unique identifier. For more information about available SKUs in this version of the API, see Products and SKUs. */
   currentSkuId: string;
 }
@@ -454,8 +454,8 @@ function __c1(j: number): any {
           __S(8, __c4, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            productId: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
+            productId: S.String.pipe(T.Label()),
             currentSkuId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -474,8 +474,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          productId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
+          productId: S.String.pipe(T.Label()),
           skuId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -514,13 +514,13 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           productName: S.optional(S.String),
-          kind: S.optional(S.String),
-          selfLink: S.optional(S.String),
           skuName: S.optional(S.String),
-          productId: S.optional(S.String),
           userId: S.optional(S.String),
-          etags: S.optional(S.String),
           skuId: S.optional(S.String),
+          kind: S.optional(S.String),
+          productId: S.optional(S.String),
+          etags: S.optional(S.String),
+          selfLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "LicenseAssignment" });
   }
@@ -539,8 +539,8 @@ function __c5(j: number): any {
           __S(10, __c5, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            skuId: S.String.pipe(T.Label()),
             productId: S.String.pipe(T.Label()),
+            skuId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -559,10 +559,10 @@ function __c6(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           skuId: S.String.pipe(T.Label()),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          customerId: S.String.pipe(T.Query()),
           productId: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          customerId: S.String.pipe(T.Query()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -580,10 +580,10 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          etag: S.optional(S.String),
-          items: __S(14, __c7, 0),
           nextPageToken: S.optional(S.String),
+          etag: S.optional(S.String),
+          kind: S.optional(S.String),
+          items: __S(14, __c7, 0),
         }),
       ).annotate({ identifier: "LicenseAssignmentList" });
   }
@@ -595,9 +595,9 @@ function __c8(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          productId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           customerId: S.String.pipe(T.Query()),
-          productId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",

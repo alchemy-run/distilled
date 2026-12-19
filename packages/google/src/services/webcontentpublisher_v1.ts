@@ -119,10 +119,10 @@ export class NotFound
 export interface CheckFreeAccessPublicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The URI of the content. */
-  uri?: string | undefined;
   /** Required. The HTTP referrer. */
   httpReferrer?: string | undefined;
+  /** Required. The URI of the content. */
+  uri?: string | undefined;
   /** Required. The resource name of the publication. Format: publications/{publication} */
   name: string;
 }
@@ -136,12 +136,12 @@ export interface CheckProgramAccessPublicationsRequest {
   fields?: string | undefined;
   /** Required. The canonical `https://` URL of the article being accessed, matching the `` element on the rendered page. When calling the REST `GET` endpoint directly without a client library, callers must percent-encode the `canonicalUrl` query parameter; the service URL-decodes it automatically. */
   canonicalUrl?: string | undefined;
+  /** Required. The resource name of the publication. Format: publications/{publication} */
+  name: string;
   /** Required. The encrypted site token string received from the Chrome HTTP header. */
   swgUserToken?: Redacted.Redacted<string> | undefined;
   /** Required. The specific product ID being accessed. */
   productId?: string | undefined;
-  /** Required. The resource name of the publication. Format: publications/{publication} */
-  name: string;
 }
 export type CheckProgramAccessResponseStatusEnum =
   | "PROGRAM_ACCESS_STATUS_UNSPECIFIED"
@@ -153,6 +153,15 @@ export interface CheckProgramAccessResponse {
   /** The entitlement access status. */
   status?: CheckProgramAccessResponseStatusEnum | undefined;
 }
+export type PublicationPublicationTypeEnum =
+  | "PUBLICATION_TYPE_UNSPECIFIED"
+  | "FOR_PROFIT"
+  | "NON_PROFIT";
+export type PublicationOnboardingStateEnum =
+  | "ONBOARDING_STATE_UNSPECIFIED"
+  | "ACTION_REQUIRED"
+  | "PENDING_VERIFICATION"
+  | "COMPLETE";
 export type ContentPolicyStatusStateEnum =
   | "STATE_UNSPECIFIED"
   | "OK"
@@ -168,40 +177,35 @@ export interface ContentPolicyStatus {
   /** Output only. The current policy state. */
   state?: ContentPolicyStatusStateEnum | (string & {}) | undefined;
 }
-export type PublicationPublicationTypeEnum =
-  | "PUBLICATION_TYPE_UNSPECIFIED"
-  | "FOR_PROFIT"
-  | "NON_PROFIT";
-export type PublicationOnboardingStateEnum =
-  | "ONBOARDING_STATE_UNSPECIFIED"
-  | "ACTION_REQUIRED"
-  | "PENDING_VERIFICATION"
-  | "COMPLETE";
+/** Represents a domain property associated with a publication, typically used to verify ownership and scope access. */
+export interface DomainProperty {
+  /** Required. The URL of the domain property (e.g., "https://example.com"). */
+  url?: string | undefined;
+  /** Output only. Whether the domain ownership has been verified (e.g., via Google Search Console). */
+  ownershipVerified?: boolean | undefined;
+}
+export type DomainPropertyList = Array<DomainProperty>;
+export type PublicationPaymentOptionEnum =
+  | "PAYMENT_OPTION_UNSPECIFIED"
+  | "NONE"
+  | "SUBSCRIPTIONS"
+  | "CONTRIBUTIONS";
 /** Details about the acceptance of the Terms of Service (TOS). */
 export interface TosAcceptance {
-  /** Required. Whether the user has accepted the Terms of Service. */
-  userAccepted?: boolean | undefined;
   /** Optional. Whether the user opted in to receive product updates and email communications. */
   emailOptIn?: boolean | undefined;
+  /** Required. Whether the user has accepted the Terms of Service. */
+  userAccepted?: boolean | undefined;
 }
 /** Configuration and status of the Reader Revenue Manager (RRM) product for a publication. */
 export interface RrmProduct {
-  /** Optional. Whether the RRM product is enabled for the publication. */
-  enabled?: boolean | undefined;
   /** Output only. The URL to the product-specific Terms of Service. */
   productTosUrl?: string | undefined;
+  /** Optional. Whether the RRM product is enabled for the publication. */
+  enabled?: boolean | undefined;
   /** Optional. The details of the TOS acceptance. */
   tosAcceptance?: TosAcceptance | undefined;
 }
-export type StringList = Array<string>;
-/** Represents a domain property associated with a publication, typically used to verify ownership and scope access. */
-export interface DomainProperty {
-  /** Output only. Whether the domain ownership has been verified (e.g., via Google Search Console). */
-  ownershipVerified?: boolean | undefined;
-  /** Required. The URL of the domain property (e.g., "https://example.com"). */
-  url?: string | undefined;
-}
-export type DomainPropertyList = Array<DomainProperty>;
 /** Subscription Linking (SL) product settings and status. */
 export interface SlProduct {
   /** Optional. The Google Cloud Project number associated with the publication. */
@@ -209,47 +213,43 @@ export interface SlProduct {
   /** Optional. Whether the Subscription Linking product is enabled. */
   enabled?: boolean | undefined;
 }
-export type PublicationPaymentOptionEnum =
-  | "PAYMENT_OPTION_UNSPECIFIED"
-  | "NONE"
-  | "SUBSCRIPTIONS"
-  | "CONTRIBUTIONS";
+export type StringList = Array<string>;
 /** Represents a publisher's publication in Reader Revenue Manager. */
 export interface Publication {
-  /** Output only. The content policy compliance status of the publication. */
-  contentPolicyStatus?: ContentPolicyStatus | undefined;
   /** Optional. The publication entity type (for-profit vs non-profit). Defaults to FOR_PROFIT if omitted. */
   publicationType?: PublicationPublicationTypeEnum | (string & {}) | undefined;
   /** Output only. The current onboarding state. */
   onboardingState?: PublicationOnboardingStateEnum | (string & {}) | undefined;
-  /** Required. The user-visible display name of the publication. */
-  displayName?: string | undefined;
-  /** Optional. The URL to the publisher's Privacy Policy. */
-  publicationPrivacyPolicyUrl?: string | undefined;
-  /** Required. The primary language of the publication (BCP-47 code, e.g., "en-US"). */
-  languageCode?: string | undefined;
-  /** Identifier. The resource name of the publication. Format: organizations/{organization}/publications/{publication} */
-  name?: string | undefined;
-  /** Optional. Reader Revenue Manager product settings and status. */
-  rrmProduct?: RrmProduct | undefined;
-  /** Output only. The unique identifier of the organization that owns this publication. */
-  organizationId?: string | undefined;
-  /** Output only. The list of active products/features enabled for this publication. */
-  products?: StringList | undefined;
-  /** Required. The ISO 3166-1 alpha-2 region code where the publication is registered (e.g., "US"). */
-  regionCode?: string | undefined;
-  /** Optional. Additional domain properties verified for the publication. */
-  additionalDomains?: DomainPropertyList | undefined;
+  /** Output only. The content policy compliance status of the publication. */
+  contentPolicyStatus?: ContentPolicyStatus | undefined;
   /** Output only. The unique identifier of the publication. */
   publicationId?: string | undefined;
-  /** Optional. Subscription Linking product configurations. */
-  slProduct?: SlProduct | undefined;
-  /** Output only. The configured payment option. */
-  paymentOption?: PublicationPaymentOptionEnum | (string & {}) | undefined;
-  /** Optional. The URL to the publisher's own Terms of Service. */
-  publicationTosUrl?: string | undefined;
   /** Required. The primary domain property associated with the publication. */
   primaryDomain?: DomainProperty | undefined;
+  /** Output only. The unique identifier of the organization that owns this publication. */
+  organizationId?: string | undefined;
+  /** Required. The primary language of the publication (BCP-47 code, e.g., "en-US"). */
+  languageCode?: string | undefined;
+  /** Optional. Additional domain properties verified for the publication. */
+  additionalDomains?: DomainPropertyList | undefined;
+  /** Optional. The URL to the publisher's Privacy Policy. */
+  publicationPrivacyPolicyUrl?: string | undefined;
+  /** Optional. The URL to the publisher's own Terms of Service. */
+  publicationTosUrl?: string | undefined;
+  /** Required. The ISO 3166-1 alpha-2 region code where the publication is registered (e.g., "US"). */
+  regionCode?: string | undefined;
+  /** Output only. The configured payment option. */
+  paymentOption?: PublicationPaymentOptionEnum | (string & {}) | undefined;
+  /** Required. The user-visible display name of the publication. */
+  displayName?: string | undefined;
+  /** Optional. Reader Revenue Manager product settings and status. */
+  rrmProduct?: RrmProduct | undefined;
+  /** Optional. Subscription Linking product configurations. */
+  slProduct?: SlProduct | undefined;
+  /** Identifier. The resource name of the publication. Format: organizations/{organization}/publications/{publication} */
+  name?: string | undefined;
+  /** Output only. The list of active products/features enabled for this publication. */
+  products?: StringList | undefined;
 }
 export interface CreateOrganizationsPublicationsRequest extends Omit<Publication, "publicationId"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -259,8 +259,8 @@ export interface CreateOrganizationsPublicationsRequest extends Omit<Publication
   /** Optional. The unique identifier of the publication to create. If not specified, the server will generate a random publication ID. */
   publicationId?: string | undefined;
 }
-export type CtaStateEnum = "STATE_UNSPECIFIED" | "DRAFT" | "ACTIVE";
 export type CtaTypeEnum = "TYPE_UNSPECIFIED" | "NEWSLETTER_SIGNUP" | "SURVEY";
+export type CtaStateEnum = "STATE_UNSPECIFIED" | "DRAFT" | "ACTIVE";
 export type IntegerList = Array<number>;
 /** A preset question referencing a template in the survey question catalog. */
 export interface PresetQuestion {
@@ -279,12 +279,12 @@ export type CustomAnswerChoiceList = Array<CustomAnswerChoice>;
 export interface CustomQuestion {
   /** Required. The question prompt displayed to readers (up to 140 characters). */
   displayText?: string | undefined;
-  /** Optional. Reporting category label sent to Google Analytics (up to 100 characters). */
-  categoryLabel?: string | undefined;
-  /** Required. Ordered list of answer choices for the custom question (2-5 items). */
-  answerChoices?: CustomAnswerChoiceList | undefined;
   /** Output only. Server-assigned unique identifier for the custom question. */
   id?: string | undefined;
+  /** Required. Ordered list of answer choices for the custom question (2-5 items). */
+  answerChoices?: CustomAnswerChoiceList | undefined;
+  /** Optional. Reporting category label sent to Google Analytics (up to 100 characters). */
+  categoryLabel?: string | undefined;
 }
 /** A single question within a survey, which can be either a preset question from the catalog or a custom publisher-defined question. */
 export interface SurveyQuestion {
@@ -305,29 +305,29 @@ export interface SurveyConfig {
 }
 /** Configuration for newsletter signup calls-to-action (CTAs). */
 export interface NewsletterConfig {
+  /** Optional. Whether checking the opt-in checkbox is required. */
+  optInRequired?: boolean | undefined;
   /** Required. The title of the newsletter signup prompt. */
   title?: string | undefined;
+  /** Optional. Custom consent or disclosure text shown to the user. */
+  customConsentText?: string | undefined;
   /** Optional. Whether the user is required to provide their name to sign up. */
   nameRequired?: boolean | undefined;
   /** Optional. A custom message displayed to the user in the signup prompt. */
   customMessage?: string | undefined;
-  /** Optional. Custom consent or disclosure text shown to the user. */
-  customConsentText?: string | undefined;
-  /** Optional. Whether checking the opt-in checkbox is required. */
-  optInRequired?: boolean | undefined;
 }
 /** Represents a Call-To-Action (CTA) configuration for a publication. */
 export interface Cta {
-  /** Optional. The current state of this CTA. */
-  state?: CtaStateEnum | (string & {}) | undefined;
   /** Required. The type of this CTA. */
   type?: CtaTypeEnum | (string & {}) | undefined;
-  /** Optional. The user-visible display name of the CTA (up to 40 characters). Defaults to a server-specified name based on the CTA type when omitted on creation. */
-  displayName?: string | undefined;
+  /** Optional. The current state of this CTA. */
+  state?: CtaStateEnum | (string & {}) | undefined;
   /** Identifier. The resource name of the Cta. Format: organizations/{organization}/publications/{publication}/ctas/{cta} */
   name?: string | undefined;
   /** Optional. Configuration specific to survey CTAs. Only populated if type is `SURVEY`. */
   surveyConfig?: SurveyConfig | undefined;
+  /** Optional. The user-visible display name of the CTA (up to 40 characters). Defaults to a server-specified name based on the CTA type when omitted on creation. */
+  displayName?: string | undefined;
   /** Optional. Configuration specific to newsletter signup CTAs. Only populated if type is `NEWSLETTER_SIGNUP`. */
   newsletterConfig?: NewsletterConfig | undefined;
 }
@@ -377,15 +377,22 @@ export interface GetOrganizationsPublicationsCtasRequest {
 export interface GetSurveyQuestionCatalogOrganizationsPublicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the survey question catalog to retrieve. Format: `organizations/{organization}/publications/{publication}/surveyQuestionCatalog`. */
-  name: string;
   /** Optional. The BCP-47 language code (e.g., "en-US", "es-419") to override the publication's configured primary language. */
   languageCode?: string | undefined;
+  /** Required. The resource name of the survey question catalog to retrieve. Format: `organizations/{organization}/publications/{publication}/surveyQuestionCatalog`. */
+  name: string;
 }
-export type QuestionTemplateConfigurationTypeEnum =
-  | "QUESTION_CONFIGURATION_TYPE_UNSPECIFIED"
-  | "FIXED_CHOICES"
-  | "CONFIGURABLE_CHOICES";
+export type QuestionTemplateCategoryEnum =
+  | "QUESTION_CATEGORY_UNSPECIFIED"
+  | "INTEREST"
+  | "DEMOGRAPHIC__EDUCATION_AND_OCCUPATION__EDUCATION"
+  | "DEMOGRAPHIC__AGE_RANGE"
+  | "PURCHASE_INTENT"
+  | "DEMOGRAPHIC__HOUSEHOLD_DATA__HOUSEHOLD_INCOME_USD"
+  | "DEMOGRAPHIC__HOUSEHOLD_DATA__NUMBER_OF_ADULTS"
+  | "DEMOGRAPHIC__HOUSEHOLD_DATA__NUMBER_OF_CHILDREN"
+  | "DEMOGRAPHIC__EDUCATION_AND_OCCUPATION__EMPLOYMENT_STATUS"
+  | "DIGITAL_SUBSCRIPTION_BENEFITS";
 export type AnswerChoiceTemplateCategoryEnum =
   | "ANSWER_CATEGORY_UNSPECIFIED"
   | "INTEREST__ACADEMIC_INTERESTS"
@@ -725,41 +732,34 @@ export type AnswerChoiceTemplateCategoryEnum =
   | "DIGITAL_SUBSCRIPTION_BENEFITS__SHARED_ACCESS";
 /** A predefined answer choice template for a catalog question. */
 export interface AnswerChoiceTemplate {
-  /** Output only. Category of the answer based on the IAB Audience Taxonomy. */
-  category?: AnswerChoiceTemplateCategoryEnum | undefined;
+  /** Output only. Unique identifier of the answer choice within the question. */
+  id?: number | undefined;
   /** Output only. Localized answer choice text displayed to readers. */
   displayText?: string | undefined;
   /** Output only. Text label used for aggregating responses by category in analytics. */
   categoryLabel?: string | undefined;
-  /** Output only. Unique identifier of the answer choice within the question. */
-  id?: number | undefined;
+  /** Output only. Category of the answer based on the IAB Audience Taxonomy. */
+  category?: AnswerChoiceTemplateCategoryEnum | undefined;
 }
 export type AnswerChoiceTemplateList = Array<AnswerChoiceTemplate>;
-export type QuestionTemplateCategoryEnum =
-  | "QUESTION_CATEGORY_UNSPECIFIED"
-  | "INTEREST"
-  | "DEMOGRAPHIC__EDUCATION_AND_OCCUPATION__EDUCATION"
-  | "DEMOGRAPHIC__AGE_RANGE"
-  | "PURCHASE_INTENT"
-  | "DEMOGRAPHIC__HOUSEHOLD_DATA__HOUSEHOLD_INCOME_USD"
-  | "DEMOGRAPHIC__HOUSEHOLD_DATA__NUMBER_OF_ADULTS"
-  | "DEMOGRAPHIC__HOUSEHOLD_DATA__NUMBER_OF_CHILDREN"
-  | "DEMOGRAPHIC__EDUCATION_AND_OCCUPATION__EMPLOYMENT_STATUS"
-  | "DIGITAL_SUBSCRIPTION_BENEFITS";
+export type QuestionTemplateConfigurationTypeEnum =
+  | "QUESTION_CONFIGURATION_TYPE_UNSPECIFIED"
+  | "FIXED_CHOICES"
+  | "CONFIGURABLE_CHOICES";
 /** A predefined question template in the survey question catalog. */
 export interface QuestionTemplate {
-  /** Output only. The type of answer choice configuration for this question. */
-  configurationType?: QuestionTemplateConfigurationTypeEnum | undefined;
   /** Output only. Localized question text displayed to readers. */
   displayText?: string | undefined;
-  /** Output only. Possible answer choices for this question. */
-  answerChoices?: AnswerChoiceTemplateList | undefined;
-  /** Output only. Unique identifier of the question template. */
-  id?: number | undefined;
   /** Output only. Category of the question based on the IAB Audience Taxonomy. */
   category?: QuestionTemplateCategoryEnum | undefined;
+  /** Output only. Unique identifier of the question template. */
+  id?: number | undefined;
+  /** Output only. Possible answer choices for this question. */
+  answerChoices?: AnswerChoiceTemplateList | undefined;
   /** Output only. Text label used for aggregating responses by category in analytics. */
   categoryLabel?: string | undefined;
+  /** Output only. The type of answer choice configuration for this question. */
+  configurationType?: QuestionTemplateConfigurationTypeEnum | undefined;
 }
 export type QuestionTemplateList = Array<QuestionTemplate>;
 /** Represents the catalog of predefined survey questions and localized answer choices available for a publication. */
@@ -772,32 +772,32 @@ export interface SurveyQuestionCatalog {
 export interface ListOrganizationsPublicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListPublications` call, to retrieve the next page. */
-  pageToken?: string | undefined;
   /** Required. The parent organization whose publications to list, or "organizations/-" for all organizations a user has access to. Format: `organizations/{organization}`. */
   parent: string;
-  /** Optional. The maximum number of publications to return. The service may return fewer than this value. If unspecified, at most 50 publications will be returned. */
-  pageSize?: number | undefined;
   /** Optional. A filter expression to filter the publications returned. */
   filter?: string | undefined;
+  /** Optional. The maximum number of publications to return. The service may return fewer than this value. If unspecified, at most 50 publications will be returned. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListPublications` call, to retrieve the next page. */
+  pageToken?: string | undefined;
 }
 export type PublicationList = Array<Publication>;
 /** Response message for `ListPublications`. */
 export interface ListPublicationsResponse {
-  /** Output only. A token to retrieve the next page of results, or empty if there are no more results. */
-  nextPageToken?: string | undefined;
   /** Output only. The list of publications. */
   publications?: PublicationList | undefined;
+  /** Output only. A token to retrieve the next page of results, or empty if there are no more results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsPublicationsCtasRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. A page token, received from a previous `ListCtas` call, to retrieve the next page. */
+  pageToken?: string | undefined;
   /** Required. The parent publication resource whose CTAs to list. Format: `organizations/{organization}/publications/{publication}`. */
   parent: string;
   /** Optional. The maximum number of CTAs to return. The service may return fewer than this value. If unspecified, at most 50 CTAs will be returned. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListCtas` call, to retrieve the next page. */
-  pageToken?: string | undefined;
 }
 export type CtaList = Array<Cta>;
 /** Response message for `ListCtas`. */
@@ -810,18 +810,18 @@ export interface ListCtasResponse {
 export interface PatchOrganizationsPublicationsRequest extends Omit<Publication, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of the publication. Format: organizations/{organization}/publications/{publication} */
   name: string;
+  /** Optional. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsPublicationsCtasRequest extends Omit<Cta, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. The resource name of the Cta. Format: organizations/{organization}/publications/{publication}/ctas/{cta} */
-  name: string;
   /** Optional. The list of fields to update. */
   updateMask?: string | undefined;
+  /** Identifier. The resource name of the Cta. Format: organizations/{organization}/publications/{publication}/ctas/{cta} */
+  name: string;
 }
 export type CheckFreeAccessPublicationsError = NotFound | Forbidden | GcpOpError;
 /** Checks if a user is eligible for free article access. */
@@ -1099,8 +1099,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1112,10 +1112,10 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          category: S.optional(S.String),
+          id: S.optional(S.Number),
           displayText: S.optional(S.String),
           categoryLabel: S.optional(S.String),
-          id: S.optional(S.Number),
+          category: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnswerChoiceTemplate" });
     case 2:
@@ -1123,12 +1123,12 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          configurationType: S.optional(S.String),
           displayText: S.optional(S.String),
-          answerChoices: S.optional(__S(18, __c1, 2)),
-          id: S.optional(S.Number),
           category: S.optional(S.String),
+          id: S.optional(S.Number),
+          answerChoices: S.optional(__S(18, __c1, 2)),
           categoryLabel: S.optional(S.String),
+          configurationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuestionTemplate" });
     case 4:
@@ -1148,10 +1148,10 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1165,8 +1165,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           publications: S.optional(__S(33, __c2, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPublicationsResponse" });
   }
@@ -1177,9 +1177,9 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1207,8 +1207,8 @@ function __c4(j: number): any {
           __S(151, __c9, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1228,8 +1228,8 @@ function __c5(j: number): any {
           __S(185, __c11, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1247,8 +1247,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          uri: S.optional(S.String.pipe(T.Query())),
           httpReferrer: S.optional(S.String.pipe(T.Query())),
+          uri: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1273,9 +1273,9 @@ function __c7(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           canonicalUrl: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           swgUserToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           productId: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1325,56 +1325,56 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          userAccepted: S.optional(S.Boolean),
-          emailOptIn: S.optional(S.Boolean),
+          url: S.optional(S.String),
+          ownershipVerified: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "TosAcceptance" });
+      ).annotate({ identifier: "DomainProperty" });
     case 2:
+      return S.Array(__S(145, __c9, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          productTosUrl: S.optional(S.String),
-          tosAcceptance: S.optional(__S(145, __c9, 1)),
+          emailOptIn: S.optional(S.Boolean),
+          userAccepted: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "RrmProduct" });
-    case 3:
-      return S.Array(S.String);
+      ).annotate({ identifier: "TosAcceptance" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ownershipVerified: S.optional(S.Boolean),
-          url: S.optional(S.String),
+          productTosUrl: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          tosAcceptance: S.optional(__S(147, __c9, 3)),
         }),
-      ).annotate({ identifier: "DomainProperty" });
+      ).annotate({ identifier: "RrmProduct" });
     case 5:
-      return S.Array(__S(148, __c9, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           gcpProjectNumber: S.optional(S.String),
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SlProduct" });
+    case 6:
+      return S.Array(S.String);
     case 7:
       return S.suspend(() =>
         S.Struct({
-          contentPolicyStatus: S.optional(__S(144, __c9, 0)),
           publicationType: S.optional(S.String),
           onboardingState: S.optional(S.String),
-          displayName: S.optional(S.String),
-          publicationPrivacyPolicyUrl: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          name: S.optional(S.String),
-          rrmProduct: S.optional(__S(146, __c9, 2)),
-          organizationId: S.optional(S.String),
-          products: S.optional(__S(147, __c9, 3)),
-          regionCode: S.optional(S.String),
-          additionalDomains: S.optional(__S(149, __c9, 5)),
+          contentPolicyStatus: S.optional(__S(144, __c9, 0)),
           publicationId: S.optional(S.String),
-          slProduct: S.optional(__S(150, __c9, 6)),
-          paymentOption: S.optional(S.String),
+          primaryDomain: S.optional(__S(145, __c9, 1)),
+          organizationId: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          additionalDomains: S.optional(__S(146, __c9, 2)),
+          publicationPrivacyPolicyUrl: S.optional(S.String),
           publicationTosUrl: S.optional(S.String),
-          primaryDomain: S.optional(__S(148, __c9, 4)),
+          regionCode: S.optional(S.String),
+          paymentOption: S.optional(S.String),
+          displayName: S.optional(S.String),
+          rrmProduct: S.optional(__S(148, __c9, 4)),
+          slProduct: S.optional(__S(149, __c9, 5)),
+          name: S.optional(S.String),
+          products: S.optional(__S(150, __c9, 6)),
         }),
       ).annotate({ identifier: "Publication" });
   }
@@ -1423,9 +1423,9 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayText: S.optional(S.String),
-          categoryLabel: S.optional(S.String),
-          answerChoices: S.optional(__S(179, __c11, 3)),
           id: S.optional(S.String),
+          answerChoices: S.optional(__S(179, __c11, 3)),
+          categoryLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomQuestion" });
     case 5:
@@ -1448,21 +1448,21 @@ function __c11(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          optInRequired: S.optional(S.Boolean),
           title: S.optional(S.String),
+          customConsentText: S.optional(S.String),
           nameRequired: S.optional(S.Boolean),
           customMessage: S.optional(S.String),
-          customConsentText: S.optional(S.String),
-          optInRequired: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "NewsletterConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           type: S.optional(S.String),
-          displayName: S.optional(S.String),
+          state: S.optional(S.String),
           name: S.optional(S.String),
           surveyConfig: S.optional(__S(183, __c11, 7)),
+          displayName: S.optional(S.String),
           newsletterConfig: S.optional(__S(184, __c11, 8)),
         }),
       ).annotate({ identifier: "Cta" });
