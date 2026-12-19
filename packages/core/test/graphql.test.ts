@@ -1,11 +1,15 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as S from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { describe, expect, test } from "vitest";
+import * as TestClock from "effect/testing/TestClock";
+import * as Tracer from "effect/Tracer";
+import { describe, expect, test, vi } from "vitest";
 import {
   GqlTransport,
   GraphQLFailure,
@@ -16,6 +20,7 @@ import {
   errorSpec,
   listField,
   objectField,
+  parseRetryAfterSeconds,
   root,
   rootConnection,
   rootLeaf,
@@ -28,6 +33,7 @@ import {
 } from "../src/graphql.ts";
 import { Query } from "../src/query.ts";
 import * as ResponseValidation from "../src/response-validation.ts";
+import { serverRetryHintCapLayer } from "../src/retry.ts";
 
 type UserRow = {
   email: string;
@@ -558,6 +564,165 @@ describe("malformed responses fail with typed errors", () => {
     expect(error).toBeInstanceOf(UnknownGraphQLError);
     expect((error as UnknownGraphQLError).path).toEqual(["ping", 0]);
     expect((error as UnknownGraphQLError).locations).toEqual([{ line: 1, column: 2 }]);
+  });
+});
+
+describe("query retries honor Retry-After and core server retry hint cap", () => {
+  class RateLimited extends S.TaggedError<RateLimited>()("RateLimited", errorFields) {}
+  class Overloaded extends S.TaggedError<Overloaded>()("Overloaded", errorFields) {}
+  const retryable = { retryable: true, global: true } as const;
+  const errors = [
+    errorSpec(RateLimited, "RateLimited", [{ code: "RATE_LIMITED" }], retryable),
+    errorSpec(Overloaded, "Overloaded", [{ code: "OVERLOADED" }], retryable),
+  ];
+  const errResp = (retryAfter: string, ...codes: string[]): GraphQLResponse => ({
+    data: null,
+    errors: codes.map((code) => ({ message: code, extensions: { code } })),
+    status: 429,
+    headers: { "retry-after": retryAfter },
+  });
+  const transportErr = (retryAfter: number) =>
+    new GraphQLTransportError({ message: "HTTP 429", status: 429, retryAfter });
+  const ok: GraphQLResponse = { data: { ping: true } };
+
+  const scripted = (
+    steps: ReadonlyArray<GraphQLResponse | GraphQLTransportError>,
+    options?: { readonly kind?: "query" | "mutation"; readonly capMs?: number },
+  ) => {
+    let calls = 0;
+    const spans: Tracer.NativeSpan[] = [];
+    const layers = Layer.mergeAll(
+      Layer.succeed(GqlTransport, {
+        execute: () =>
+          Effect.suspend(() => {
+            const step = steps[Math.min(calls++, steps.length - 1)]!;
+            return step instanceof GraphQLTransportError ? Effect.fail(step) : Effect.succeed(step);
+          }),
+        telemetry: { system: "test-api", prefix: "Test" },
+      }),
+      Layer.succeed(
+        Tracer.Tracer,
+        Tracer.make({
+          span: (opts) => {
+            const span = new Tracer.NativeSpan(opts);
+            spans.push(span);
+            return span;
+          },
+        }),
+      ),
+      options?.capMs !== undefined ? serverRetryHintCapLayer(options.capMs) : Layer.empty,
+    );
+    const program = Query.fn(() =>
+      rootLeaf<boolean>(options?.kind ?? "query", "ping", false, {}, {}, errors),
+    )();
+    return {
+      calls: () => calls,
+      attrs: () => Object.fromEntries(spans[0]!.attributes),
+      fail: () => Effect.runPromise(program.pipe(Effect.flip, Effect.provide(layers))),
+      wait: (delayMs: number, expectedBefore = 1) =>
+        Effect.runPromise(
+          Effect.gen(function* () {
+            const fiber = yield* Effect.forkChild(program);
+            yield* TestClock.adjust(Duration.millis(delayMs - 1));
+            expect(calls).toBe(expectedBefore);
+            yield* TestClock.adjust(Duration.millis(1));
+            return yield* Fiber.join(fiber);
+          }).pipe(Effect.provide(Layer.mergeAll(layers, TestClock.layer()))),
+        ),
+    };
+  };
+
+  test("waits out Retry-After within the 60s cap and records delay in telemetry", async () => {
+    const classified = scripted([errResp("5", "RATE_LIMITED"), ok]);
+    expect(await classified.wait(5_000)).toBe(true);
+    expect(classified.calls()).toBe(2);
+    expect(classified.attrs()).toMatchObject({
+      "distilled.attempts": 2,
+      "distilled.retry.errors": ["RateLimited"],
+      "distilled.retry.delay_ms": 5_000,
+    });
+
+    const transport = scripted([transportErr(45), ok]);
+    expect(await transport.wait(45_000)).toBe(true);
+    expect(transport.calls()).toBe(2);
+    expect(transport.attrs()["distilled.retry.delay_ms"]).toBe(45_000);
+  });
+
+  test("keeps the 200ms exponential backoff floor when Retry-After is 0 or shorter", async () => {
+    const zero = scripted([errResp("0", "RATE_LIMITED"), ok]);
+    expect(await zero.wait(200)).toBe(true);
+    expect(zero.calls()).toBe(2);
+    expect(zero.attrs()["distilled.retry.delay_ms"]).toBe(200);
+
+    const shorter = scripted([
+      errResp("0", "RATE_LIMITED"),
+      errResp("0", "RATE_LIMITED"),
+      errResp("0", "RATE_LIMITED"),
+      errResp("1", "RATE_LIMITED"),
+      ok,
+    ]);
+    expect(await shorter.wait(200 + 400 + 800 + 1_600, 4)).toBe(true);
+    expect(shorter.calls()).toBe(5);
+    expect(shorter.attrs()["distilled.retry.delay_ms"]).toBe(3_000);
+  });
+
+  test("multi-issue GraphQLFailure honors Retry-After and fails fast past the cap", async () => {
+    const retried = scripted([errResp("4", "RATE_LIMITED", "OVERLOADED"), ok]);
+    expect(await retried.wait(4_000)).toBe(true);
+    expect(retried.calls()).toBe(2);
+
+    const capped = scripted([errResp("120", "RATE_LIMITED", "OVERLOADED")]);
+    expect(await capped.fail()).toBeInstanceOf(GraphQLFailure);
+    expect(capped.calls()).toBe(1);
+  });
+
+  test("fails fast past the cap without retry telemetry and honors ServerRetryHintCapMs", async () => {
+    const long = scripted([errResp("120", "RATE_LIMITED")]);
+    expect(await long.fail()).toMatchObject({ _tag: "RateLimited", retryAfter: 120 });
+    expect(long.calls()).toBe(1);
+    expect(Object.keys(long.attrs()).filter((k) => k.startsWith("distilled."))).toEqual([]);
+
+    const transport = scripted([transportErr(120)]);
+    expect(await transport.fail()).toBeInstanceOf(GraphQLTransportError);
+    expect(transport.calls()).toBe(1);
+
+    const spy = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-10-05T12:00:00Z"));
+    try {
+      const byDate = scripted([errResp("Mon, 05 Oct 2026 12:01:30 GMT", "RATE_LIMITED")]);
+      expect(await byDate.fail()).toMatchObject({ _tag: "RateLimited", retryAfter: 90 });
+      expect(byDate.calls()).toBe(1);
+    } finally {
+      spy.mockRestore();
+    }
+
+    const customCap = scripted([errResp("15", "RATE_LIMITED")], { capMs: 10_000 });
+    expect(await customCap.fail()).toMatchObject({ _tag: "RateLimited", retryAfter: 15 });
+    expect(customCap.calls()).toBe(1);
+  });
+
+  test("mutations remain single-shot on retryable errors with Retry-After", async () => {
+    const classified = scripted([errResp("5", "RATE_LIMITED"), ok], { kind: "mutation" });
+    expect(await classified.fail()).toMatchObject({ _tag: "RateLimited", retryAfter: 5 });
+    expect(classified.calls()).toBe(1);
+
+    const transport = scripted([transportErr(5), ok], { kind: "mutation" });
+    expect(await transport.fail()).toBeInstanceOf(GraphQLTransportError);
+    expect(transport.calls()).toBe(1);
+  });
+
+  test("parseRetryAfterSeconds parses integer seconds and pinned HTTP-dates", () => {
+    const spy = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-10-05T12:00:00.100Z"));
+    try {
+      expect(parseRetryAfterSeconds({ "retry-after": "0" })).toBe(0);
+      expect(parseRetryAfterSeconds({ "retry-after": "7" })).toBe(7);
+      expect(parseRetryAfterSeconds({ "retry-after": "1.5" })).toBeUndefined();
+      expect(parseRetryAfterSeconds({ "retry-after": "soon" })).toBeUndefined();
+      expect(parseRetryAfterSeconds(undefined)).toBeUndefined();
+      expect(parseRetryAfterSeconds({ "retry-after": "Mon, 05 Oct 2026 12:00:02 GMT" })).toBe(2);
+      expect(parseRetryAfterSeconds({ "retry-after": "Mon, 05 Oct 2026 11:59:59 GMT" })).toBe(0);
+    } finally {
+      spy.mockRestore();
+    }
   });
 });
 

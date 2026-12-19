@@ -53,14 +53,16 @@
 
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Schedule from "effect/Schedule";
 import * as S from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { unwrapRedactedDeep } from "./plain-values.ts";
 import { isValidating } from "./response-validation.ts";
+import { parseRetryAfter, type Headers as RetryAfterHeaders } from "./retry-after.ts";
+import { resolveServerRetryHintCapMs } from "./retry.ts";
 import * as Telemetry from "./telemetry.ts";
 
 export const QuerySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/graphql/Query");
@@ -1649,19 +1651,23 @@ const execute = (compiled: Compiled): Effect.Effect<unknown, ExecuteError, GqlTr
   const attempts = Effect.withFiber((fiber) => {
     if (compiled.kind !== "query") return once;
     const context = fiber.context as Context.Context<any>;
-    let retries = 0;
-    return once.pipe(
-      Effect.retry({
-        while: (error) => {
-          const retry = isRetryable(compiled, error) && retries < 5;
-          // Schedule.exponential("200 millis"): 200 ms, then doubling.
-          if (retry) Telemetry.retried(context, ++retries, error, 200 * 2 ** (retries - 1));
-          return retry;
-        },
-        times: 5,
-        schedule: Schedule.exponential("200 millis"),
-      }),
-    );
+    const retry = (
+      error: ExecuteError,
+      retries: number,
+    ): Effect.Effect<unknown, ExecuteError, GqlTransport> => {
+      if (retries >= MAX_QUERY_RETRIES || !isRetryable(compiled, error)) {
+        return Effect.fail(error);
+      }
+      return Effect.flatMap(queryRetryDelayMs(error, retries), (delayMs) => {
+        if (delayMs === undefined) return Effect.fail(error);
+        const attempt = retries + 1;
+        Telemetry.retried(context, attempt, error, delayMs);
+        return Effect.flatMap(Effect.sleep(Duration.millis(delayMs)), () =>
+          Effect.catch(once, (next) => retry(next, attempt)),
+        );
+      });
+    };
+    return Effect.catch(once, (error) => retry(error, 0));
   });
   return Effect.withFiber((fiber) => {
     const debug = fiber.getRef(Telemetry.Debug);
@@ -1714,6 +1720,50 @@ const documentInfo = (
 };
 
 type ExecuteError = GraphQLIssue | GraphQLFailure | GraphQLTransportError | GraphQLParseError;
+
+const MAX_QUERY_RETRIES = 5;
+const INITIAL_QUERY_RETRY_DELAY_MS = 200;
+
+/**
+ * Parse a `Retry-After` header (RFC 7231 delay-seconds or HTTP-date) into
+ * whole seconds for GraphQL error `retryAfter` fields.
+ */
+export const parseRetryAfterSeconds = (headers: RetryAfterHeaders): number | undefined => {
+  const wait = parseRetryAfter(headers);
+  return wait === undefined ? undefined : Math.ceil(Duration.toMillis(wait) / 1000);
+};
+
+const retryAfterMillis = (error: ExecuteError): number | undefined => {
+  if (error instanceof GraphQLParseError) return undefined;
+  if (error instanceof GraphQLFailure) {
+    let max: number | undefined;
+    for (const issue of error.errors) {
+      if (
+        issue.retryAfter !== undefined &&
+        Number.isFinite(issue.retryAfter) &&
+        (max === undefined || issue.retryAfter > max)
+      ) {
+        max = issue.retryAfter;
+      }
+    }
+    return max === undefined ? undefined : Math.ceil(max * 1000);
+  }
+  return error.retryAfter !== undefined && Number.isFinite(error.retryAfter)
+    ? Math.ceil(error.retryAfter * 1000)
+    : undefined;
+};
+
+const queryRetryDelayMs = (
+  error: ExecuteError,
+  retryIndex: number,
+): Effect.Effect<number | undefined> => {
+  const backoffMs = INITIAL_QUERY_RETRY_DELAY_MS * 2 ** retryIndex;
+  const hintMs = retryAfterMillis(error);
+  if (hintMs === undefined || hintMs <= 0) return Effect.succeed(backoffMs);
+  return Effect.map(resolveServerRetryHintCapMs(), (capMs) =>
+    hintMs > capMs ? undefined : Math.max(backoffMs, hintMs),
+  );
+};
 
 const isRetryable = (compiled: Compiled, error: ExecuteError): boolean => {
   if (error instanceof GraphQLTransportError) {
@@ -1780,7 +1830,6 @@ const classify = (compiled: Compiled, entry: unknown, response: GraphQLResponse)
         ? extensions.errorCode
         : undefined;
   const message = typeof raw.message === "string" ? raw.message : "";
-  const retryHeader = response.headers?.["retry-after"];
   const props: GraphQLIssueProps = {
     message,
     code,
@@ -1794,7 +1843,7 @@ const classify = (compiled: Compiled, entry: unknown, response: GraphQLResponse)
           ? raw.traceId
           : undefined,
     status: response.status,
-    retryAfter: retryHeader && /^\d+(\.\d+)?$/.test(retryHeader) ? Number(retryHeader) : undefined,
+    retryAfter: parseRetryAfterSeconds(response.headers),
   };
   const matches = candidates.flatMap((spec) =>
     spec.matchers

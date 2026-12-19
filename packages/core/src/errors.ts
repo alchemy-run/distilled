@@ -217,7 +217,7 @@ export const DEFAULT_ERROR_STATUSES = /*@__PURE__*/ new Set([401, 429, 500, 502,
  * classes (BadRequest/Unauthorized/etc.) would silently retain it as a
  * stale field on the instance and pollute serialized output.
  */
-export const RETRYABLE_HTTP_STATUSES = /*@__PURE__*/ new Set([408, 423, 429, 500, 502, 503, 504]);
+export { RETRYABLE_HTTP_STATUSES } from "./retry-after.ts";
 
 /**
  * All common API error classes.
