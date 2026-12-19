@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { TailscaleServiceErrors } from "../errors.ts";
-import { TailscaleProtocol, type TailscaleOpError, type TailscaleOpContext } from "../protocol.ts";
+import {
+  TailscaleProtocol,
+  TailscalePublicProtocol,
+  type TailscalePublicOpContext,
+  type TailscaleOpError,
+  type TailscaleOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -2505,13 +2511,13 @@ export const createOAuthToken: API.OperationMethod<
   CreateOAuthTokenRequest,
   OAuthTokenResponse,
   CreateOAuthTokenError,
-  TailscaleOpContext
+  TailscalePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c20, 0) as any as S.Schema<CreateOAuthTokenRequest>,
   output: __S(168, __c21, 0) as any as S.Schema<OAuthTokenResponse>,
   errors: [],
   serviceErrors: TailscaleServiceErrors,
-  protocol: TailscaleProtocol,
+  protocol: TailscalePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateOAuthToken",
@@ -2808,13 +2814,13 @@ export const exchangeOAuthToken: API.OperationMethod<
   ExchangeOAuthTokenRequest,
   OAuthTokenResponse,
   ExchangeOAuthTokenError,
-  TailscaleOpContext
+  TailscalePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(328, __c41, 0) as any as S.Schema<ExchangeOAuthTokenRequest>,
   output: __S(168, __c21, 0) as any as S.Schema<OAuthTokenResponse>,
   errors: [],
   serviceErrors: TailscaleServiceErrors,
-  protocol: TailscaleProtocol,
+  protocol: TailscalePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExchangeOAuthToken",
