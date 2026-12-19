@@ -175,6 +175,120 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Another load balancer on the account has this name. */
+export class LoadBalancerNameTaken
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<LoadBalancerNameTaken>()("LoadBalancerNameTaken", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError, C.withAlreadyExistsError),
+    [{ status: 400, body: { "/ErrorKey": "loadbalancer.duplicate_name" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ApiErrorData | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** No load balancer with this ID exists on the account. */
+export class LoadBalancerNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<LoadBalancerNotFound>()("LoadBalancerNotFound", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    [{ status: 404, body: { "/ErrorKey": "loadbalancer.not_found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ApiErrorData | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** Another origin group of the load balancer has this name. */
+export class LoadBalancerOriginGroupNameTaken
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<LoadBalancerOriginGroupNameTaken>()(
+      "LoadBalancerOriginGroupNameTaken",
+      {
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(
+          /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        ),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ).pipe(C.withBadRequestError, C.withAlreadyExistsError),
+    [{ status: 400, body: { "/ErrorKey": "origingroup.duplicate_name" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ApiErrorData | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The load balancer has no origin group with this ID. */
+export class LoadBalancerOriginGroupNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<LoadBalancerOriginGroupNotFound>()(
+      "LoadBalancerOriginGroupNotFound",
+      {
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(
+          /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        ),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ).pipe(C.withBadRequestError, C.withNotFoundError),
+    [{ status: 404, body: { "/ErrorKey": "origingroup.not_found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ApiErrorData | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** Another origin of the load balancer, in any of its groups, has this name. */
+export class LoadBalancerOriginNameTaken
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<LoadBalancerOriginNameTaken>()("LoadBalancerOriginNameTaken", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError, C.withAlreadyExistsError),
+    [{ status: 400, body: { "/ErrorKey": "origin.duplicate_name" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ApiErrorData | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The origin group has no origin with this ID. */
+export class LoadBalancerOriginNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<LoadBalancerOriginNotFound>()("LoadBalancerOriginNotFound", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    [{ status: 404, body: { "/ErrorKey": "origin.not_found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ApiErrorData | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<NotFound>()("NotFound", {
@@ -352,6 +466,24 @@ export class PullZoneNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ status: 404, body: { "/ErrorKey": "pullZone.not_found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ApiErrorData | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** Another scoped API key on the account has this name. */
+export class ScopedApiKeyNameTaken
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ScopedApiKeyNameTaken>()("ScopedApiKeyNameTaken", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError, C.withAlreadyExistsError),
+    [{ status: 400, body: { "/ErrorKey": "scopedapikey.duplicate_name" } }],
   )
 {
   declare readonly message: string;
@@ -4236,8 +4368,8 @@ export const addDnsRecord: API.OperationMethod<
   AddDnsRecordError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<AddDnsRecordRequest>,
-  output: __S(834, __c52, 2) as any as S.Schema<DnsRecordModel>,
+  input: __S(912, __c57, 0) as any as S.Schema<AddDnsRecordRequest>,
+  output: __S(946, __c59, 2) as any as S.Schema<DnsRecordModel>,
   errors: [BadRequest, NotFound, DnsZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4258,8 +4390,8 @@ export const addDnsZone: API.OperationMethod<
   AddDnsZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(850, __c53, 2) as any as S.Schema<AddDnsZoneRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<DnsZoneModel>,
+  input: __S(962, __c60, 2) as any as S.Schema<AddDnsZoneRequest>,
+  output: __S(992, __c62, 0) as any as S.Schema<DnsZoneModel>,
   errors: [BadRequest, DnsZoneNameTaken, DnsZoneDomainOwnedByAnotherAccount],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4268,7 +4400,13 @@ export const addDnsZone: API.OperationMethod<
   span: "AddDnsZone",
 }));
 
-export type AddLoadBalancerOriginError = BadRequest | NotFound | BunnyOpError;
+export type AddLoadBalancerOriginError =
+  | BadRequest
+  | NotFound
+  | LoadBalancerNotFound
+  | LoadBalancerOriginGroupNotFound
+  | LoadBalancerOriginNameTaken
+  | BunnyOpError;
 /** Add a new origin to an origin group Scoped API key permission: - `LoadBalancer.Update` */
 export const addLoadBalancerOrigin: API.OperationMethod<
   AddLoadBalancerOriginRequest,
@@ -4276,9 +4414,15 @@ export const addLoadBalancerOrigin: API.OperationMethod<
   AddLoadBalancerOriginError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<AddLoadBalancerOriginRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<LoadBalancerOriginModel>,
-  errors: [BadRequest, NotFound],
+  input: __S(1008, __c63, 0) as any as S.Schema<AddLoadBalancerOriginRequest>,
+  output: __S(1026, __c64, 2) as any as S.Schema<LoadBalancerOriginModel>,
+  errors: [
+    BadRequest,
+    NotFound,
+    LoadBalancerNotFound,
+    LoadBalancerOriginGroupNotFound,
+    LoadBalancerOriginNameTaken,
+  ],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -4286,7 +4430,12 @@ export const addLoadBalancerOrigin: API.OperationMethod<
   span: "AddLoadBalancerOrigin",
 }));
 
-export type AddLoadBalancerOriginGroupError = BadRequest | NotFound | BunnyOpError;
+export type AddLoadBalancerOriginGroupError =
+  | BadRequest
+  | NotFound
+  | LoadBalancerNotFound
+  | LoadBalancerOriginGroupNameTaken
+  | BunnyOpError;
 /** Add a new origin group to a Load Balancer profile Scoped API key permission: - `LoadBalancer.Update` */
 export const addLoadBalancerOriginGroup: API.OperationMethod<
   AddLoadBalancerOriginGroupRequest,
@@ -4294,9 +4443,9 @@ export const addLoadBalancerOriginGroup: API.OperationMethod<
   AddLoadBalancerOriginGroupError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<AddLoadBalancerOriginGroupRequest>,
-  output: __S(946, __c59, 2) as any as S.Schema<LoadBalancerOriginGroupModel>,
-  errors: [BadRequest, NotFound],
+  input: __S(1040, __c65, 0) as any as S.Schema<AddLoadBalancerOriginGroupRequest>,
+  output: __S(1058, __c66, 2) as any as S.Schema<LoadBalancerOriginGroupModel>,
+  errors: [BadRequest, NotFound, LoadBalancerNotFound, LoadBalancerOriginGroupNameTaken],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -4317,8 +4466,8 @@ export const addOrUpdatePullZoneEdgeRule: API.OperationMethod<
   AddOrUpdatePullZoneEdgeRuleError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<AddOrUpdatePullZoneEdgeRuleRequest>,
-  output: __S(996, __c62, 4) as any as S.Schema<EdgeRuleV2Model>,
+  input: __S(1072, __c67, 0) as any as S.Schema<AddOrUpdatePullZoneEdgeRuleRequest>,
+  output: __S(1108, __c69, 4) as any as S.Schema<EdgeRuleV2Model>,
   errors: [NotFound, PullZoneNotFound, PullZoneEdgeRuleNotFound, BadRequest],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4335,8 +4484,8 @@ export const addPullZone: API.OperationMethod<
   AddPullZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<AddPullZoneRequest>,
-  output: __S(1030, __c64, 6) as any as S.Schema<PullZoneModel>,
+  input: __S(1120, __c70, 0) as any as S.Schema<AddPullZoneRequest>,
+  output: __S(1142, __c71, 6) as any as S.Schema<PullZoneModel>,
   errors: [BadRequest, PullZoneNameTaken],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4357,8 +4506,8 @@ export const addPullZoneAllowedReferrer: API.OperationMethod<
   AddPullZoneAllowedReferrerError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<AddPullZoneAllowedReferrerRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<AddPullZoneAllowedReferrerResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<AddPullZoneAllowedReferrerRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<AddPullZoneAllowedReferrerResponse>,
   errors: [BadRequest, NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4375,8 +4524,8 @@ export const addPullZoneBlockedIp: API.OperationMethod<
   AddPullZoneBlockedIpError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<AddPullZoneBlockedIpRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<AddPullZoneBlockedIpResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<AddPullZoneBlockedIpRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<AddPullZoneBlockedIpResponse>,
   errors: [BadRequest, NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4397,8 +4546,8 @@ export const addPullZoneBlockedReferrer: API.OperationMethod<
   AddPullZoneBlockedReferrerError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<AddPullZoneBlockedReferrerRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<AddPullZoneBlockedReferrerResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<AddPullZoneBlockedReferrerRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<AddPullZoneBlockedReferrerResponse>,
   errors: [BadRequest, NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4420,8 +4569,8 @@ export const addPullZoneCertificate: API.OperationMethod<
   AddPullZoneCertificateError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<AddPullZoneCertificateRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<AddPullZoneCertificateResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<AddPullZoneCertificateRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<AddPullZoneCertificateResponse>,
   errors: [BadRequest, NotFound, PullZoneNotFound, PullZoneHostnameNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4444,8 +4593,8 @@ export const addPullZoneHostname: API.OperationMethod<
   AddPullZoneHostnameError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<AddPullZoneHostnameRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<AddPullZoneHostnameResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<AddPullZoneHostnameRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<AddPullZoneHostnameResponse>,
   errors: [
     NotFound,
     PullZoneNotFound,
@@ -4473,8 +4622,8 @@ export const addPullZoneTags: API.OperationMethod<
   AddPullZoneTagsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<AddPullZoneTagsRequest>,
-  output: __S(1152, __c72, 0) as any as S.Schema<AddPullZoneTagsResponse>,
+  input: __S(1248, __c78, 0) as any as S.Schema<AddPullZoneTagsRequest>,
+  output: __S(1280, __c80, 0) as any as S.Schema<AddPullZoneTagsResponse>,
   errors: [BadRequest, NotFound, Conflict, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4491,8 +4640,8 @@ export const addStorageZone: API.OperationMethod<
   AddStorageZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<AddStorageZoneRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<StorageZoneModel>,
+  input: __S(1296, __c81, 0) as any as S.Schema<AddStorageZoneRequest>,
+  output: __S(1328, __c83, 0) as any as S.Schema<StorageZoneModel>,
   errors: [BadRequest, StorageZoneNameTaken],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4509,8 +4658,8 @@ export const addVideoLibrary: API.OperationMethod<
   AddVideoLibraryError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<AddVideoLibraryRequest>,
-  output: __S(1257, __c78, 9) as any as S.Schema<VideoLibraryModel>,
+  input: __S(1344, __c84, 0) as any as S.Schema<AddVideoLibraryRequest>,
+  output: __S(1369, __c85, 9) as any as S.Schema<VideoLibraryModel>,
   errors: [BadRequest, VideoLibraryNameTaken],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4531,8 +4680,8 @@ export const addVideoLibraryAllowedReferrer: API.OperationMethod<
   AddVideoLibraryAllowedReferrerError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<AddVideoLibraryAllowedReferrerRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<AddVideoLibraryAllowedReferrerResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<AddVideoLibraryAllowedReferrerRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<AddVideoLibraryAllowedReferrerResponse>,
   errors: [BadRequest, NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4553,8 +4702,8 @@ export const addVideoLibraryBlockedReferrer: API.OperationMethod<
   AddVideoLibraryBlockedReferrerError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<AddVideoLibraryBlockedReferrerRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<AddVideoLibraryBlockedReferrerResponse>,
+  input: __S(1392, __c87, 0) as any as S.Schema<AddVideoLibraryBlockedReferrerRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<AddVideoLibraryBlockedReferrerResponse>,
   errors: [BadRequest, NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4575,8 +4724,8 @@ export const addVideoLibraryLiveThumbnail: API.OperationMethod<
   AddVideoLibraryLiveThumbnailError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<AddVideoLibraryLiveThumbnailRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<AddVideoLibraryLiveThumbnailResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<AddVideoLibraryLiveThumbnailRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<AddVideoLibraryLiveThumbnailResponse>,
   errors: [BadRequest, NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4597,8 +4746,8 @@ export const addVideoLibraryLiveWatermark: API.OperationMethod<
   AddVideoLibraryLiveWatermarkError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<AddVideoLibraryLiveWatermarkRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<AddVideoLibraryLiveWatermarkResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<AddVideoLibraryLiveWatermarkRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<AddVideoLibraryLiveWatermarkResponse>,
   errors: [BadRequest, NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4619,8 +4768,8 @@ export const addVideoLibraryWatermark: API.OperationMethod<
   AddVideoLibraryWatermarkError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<AddVideoLibraryWatermarkRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<AddVideoLibraryWatermarkResponse>,
+  input: __S(1440, __c90, 0) as any as S.Schema<AddVideoLibraryWatermarkRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<AddVideoLibraryWatermarkResponse>,
   errors: [NotFound, BadRequest, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4637,8 +4786,8 @@ export const checkDnsZoneAvailability: API.OperationMethod<
   CheckDnsZoneAvailabilityError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<CheckDnsZoneAvailabilityRequest>,
-  output: __S(1360, __c85, 0) as any as S.Schema<ZoneAvailabilityModel>,
+  input: __S(1456, __c91, 0) as any as S.Schema<CheckDnsZoneAvailabilityRequest>,
+  output: __S(1472, __c92, 0) as any as S.Schema<ZoneAvailabilityModel>,
   errors: [BadRequest],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4655,8 +4804,8 @@ export const checkPullZoneAvailability: API.OperationMethod<
   CheckPullZoneAvailabilityError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<CheckPullZoneAvailabilityRequest>,
-  output: __S(1360, __c85, 0) as any as S.Schema<ZoneAvailabilityModel>,
+  input: __S(1488, __c93, 0) as any as S.Schema<CheckPullZoneAvailabilityRequest>,
+  output: __S(1472, __c92, 0) as any as S.Schema<ZoneAvailabilityModel>,
   errors: [BadRequest],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4673,8 +4822,8 @@ export const checkStorageZoneAvailability: API.OperationMethod<
   CheckStorageZoneAvailabilityError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<CheckStorageZoneAvailabilityRequest>,
-  output: __S(1360, __c85, 0) as any as S.Schema<ZoneAvailabilityModel>,
+  input: __S(1504, __c94, 0) as any as S.Schema<CheckStorageZoneAvailabilityRequest>,
+  output: __S(1472, __c92, 0) as any as S.Schema<ZoneAvailabilityModel>,
   errors: [BadRequest],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4691,7 +4840,7 @@ export const closeAccount: API.OperationMethod<
   CloseAccountError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<CloseAccountRequest>,
+  input: __S(1520, __c95, 0) as any as S.Schema<CloseAccountRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<CloseAccountResponseModel>,
   errors: [BadRequest],
   serviceErrors: BunnyServiceErrors,
@@ -4713,8 +4862,8 @@ export const completeExternalDnsCertificate: API.OperationMethod<
   CompleteExternalDnsCertificateError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<CompleteExternalDnsCertificateRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<CompleteExternalDnsCertificateResponse>,
+  input: __S(1536, __c96, 0) as any as S.Schema<CompleteExternalDnsCertificateRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<CompleteExternalDnsCertificateResponse>,
   errors: [BadRequest, NotFound, PullZoneHostnameNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4735,8 +4884,8 @@ export const completeExternalHttpCertificate: API.OperationMethod<
   CompleteExternalHttpCertificateError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<CompleteExternalHttpCertificateRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<CompleteExternalHttpCertificateResponse>,
+  input: __S(1552, __c97, 0) as any as S.Schema<CompleteExternalHttpCertificateRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<CompleteExternalHttpCertificateResponse>,
   errors: [BadRequest, NotFound, PullZoneHostnameNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4745,7 +4894,12 @@ export const completeExternalHttpCertificate: API.OperationMethod<
   span: "CompleteExternalHttpCertificate",
 }));
 
-export type CopyScopedApiKeyError = BadRequest | Forbidden | NotFound | BunnyOpError;
+export type CopyScopedApiKeyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | ScopedApiKeyNotFound
+  | BunnyOpError;
 /** Copy Scoped API Key Creates a new scoped API key from an existing one. The new key needs its own name; every other field you leave out is taken from the source key. The source key keeps working. The response holds the key itself in `Key`. It's returned only once, so store it securely. Call this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`. Team members only see and manage the scoped API keys they created. */
 export const copyScopedApiKey: API.OperationMethod<
   CopyScopedApiKeyRequest,
@@ -4753,9 +4907,9 @@ export const copyScopedApiKey: API.OperationMethod<
   CopyScopedApiKeyError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<CopyScopedApiKeyRequest>,
-  output: __S(1473, __c92, 1) as any as S.Schema<CreateScopedApiKeyResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(1568, __c98, 0) as any as S.Schema<CopyScopedApiKeyRequest>,
+  output: __S(1585, __c99, 1) as any as S.Schema<CreateScopedApiKeyResponse>,
+  errors: [BadRequest, Forbidden, NotFound, ScopedApiKeyNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -4771,8 +4925,8 @@ export const countPullZones: API.OperationMethod<
   CountPullZonesError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<CountPullZonesRequest>,
-  output: __S(1489, __c93, 1) as any as S.Schema<PullZoneCountModel>,
+  input: __S(1600, __c100, 0) as any as S.Schema<CountPullZonesRequest>,
+  output: __S(1601, __c100, 1) as any as S.Schema<PullZoneCountModel>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4781,7 +4935,7 @@ export const countPullZones: API.OperationMethod<
   span: "CountPullZones",
 }));
 
-export type CreateLoadBalancerError = BadRequest | NotFound | BunnyOpError;
+export type CreateLoadBalancerError = BadRequest | NotFound | LoadBalancerNameTaken | BunnyOpError;
 /** Create a new Load Balancer profile Scoped API key permission: - `LoadBalancer.Create` */
 export const createLoadBalancer: API.OperationMethod<
   CreateLoadBalancerRequest,
@@ -4789,9 +4943,9 @@ export const createLoadBalancer: API.OperationMethod<
   CreateLoadBalancerError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<CreateLoadBalancerRequest>,
-  output: __S(1521, __c95, 1) as any as S.Schema<LoadBalancerProfileModel>,
-  errors: [BadRequest, NotFound],
+  input: __S(1616, __c101, 0) as any as S.Schema<CreateLoadBalancerRequest>,
+  output: __S(1633, __c102, 1) as any as S.Schema<LoadBalancerProfileModel>,
+  errors: [BadRequest, NotFound, LoadBalancerNameTaken],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -4799,7 +4953,7 @@ export const createLoadBalancer: API.OperationMethod<
   span: "CreateLoadBalancer",
 }));
 
-export type CreateScopedApiKeyError = BadRequest | Forbidden | BunnyOpError;
+export type CreateScopedApiKeyError = BadRequest | Forbidden | ScopedApiKeyNameTaken | BunnyOpError;
 /** Create Scoped API Key Creates a scoped API key limited to the permissions, resources, IP addresses and expiry you set. The valid permissions and resource types come from [Get Scoped API Key Permissions](/api-reference/core/scoped-api-keys/get-scoped-api-key-permissions). The response holds the key itself in `Key`. It's returned only once, so store it securely. Call this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`. Team members can only grant permissions their own team permissions cover, and can't set `GlobalAllow`. */
 export const createScopedApiKey: API.OperationMethod<
   CreateScopedApiKeyRequest,
@@ -4807,9 +4961,9 @@ export const createScopedApiKey: API.OperationMethod<
   CreateScopedApiKeyError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<CreateScopedApiKeyRequest>,
-  output: __S(1473, __c92, 1) as any as S.Schema<CreateScopedApiKeyResponse>,
-  errors: [BadRequest, Forbidden],
+  input: __S(1648, __c103, 0) as any as S.Schema<CreateScopedApiKeyRequest>,
+  output: __S(1585, __c99, 1) as any as S.Schema<CreateScopedApiKeyResponse>,
+  errors: [BadRequest, Forbidden, ScopedApiKeyNameTaken],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -4831,8 +4985,8 @@ export const deleteDnsRecord: API.OperationMethod<
   DeleteDnsRecordError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<DeleteDnsRecordRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeleteDnsRecordResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<DeleteDnsRecordRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeleteDnsRecordResponse>,
   errors: [BadRequest, NotFound, Conflict, DnsZoneNotFound, DnsRecordNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4849,8 +5003,8 @@ export const deleteDnsZone: API.OperationMethod<
   DeleteDnsZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<DeleteDnsZoneRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeleteDnsZoneResponse>,
+  input: __S(1680, __c105, 0) as any as S.Schema<DeleteDnsZoneRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeleteDnsZoneResponse>,
   errors: [BadRequest, NotFound, Conflict, DnsZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4859,7 +5013,7 @@ export const deleteDnsZone: API.OperationMethod<
   span: "DeleteDnsZone",
 }));
 
-export type DeleteLoadBalancerError = BadRequest | NotFound | BunnyOpError;
+export type DeleteLoadBalancerError = BadRequest | NotFound | LoadBalancerNotFound | BunnyOpError;
 /** Delete a Load Balancer profile Scoped API key permission: - `LoadBalancer.Delete` */
 export const deleteLoadBalancer: API.OperationMethod<
   DeleteLoadBalancerRequest,
@@ -4867,9 +5021,9 @@ export const deleteLoadBalancer: API.OperationMethod<
   DeleteLoadBalancerError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<DeleteLoadBalancerRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeleteLoadBalancerResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(1696, __c106, 0) as any as S.Schema<DeleteLoadBalancerRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeleteLoadBalancerResponse>,
+  errors: [BadRequest, NotFound, LoadBalancerNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -4877,7 +5031,11 @@ export const deleteLoadBalancer: API.OperationMethod<
   span: "DeleteLoadBalancer",
 }));
 
-export type DeleteLoadBalancerOriginError = NotFound | BunnyOpError;
+export type DeleteLoadBalancerOriginError =
+  | NotFound
+  | LoadBalancerNotFound
+  | LoadBalancerOriginNotFound
+  | BunnyOpError;
 /** Delete an origin from an origin group Scoped API key permission: - `LoadBalancer.Update` */
 export const deleteLoadBalancerOrigin: API.OperationMethod<
   DeleteLoadBalancerOriginRequest,
@@ -4885,9 +5043,9 @@ export const deleteLoadBalancerOrigin: API.OperationMethod<
   DeleteLoadBalancerOriginError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<DeleteLoadBalancerOriginRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeleteLoadBalancerOriginResponse>,
-  errors: [NotFound],
+  input: __S(1712, __c107, 0) as any as S.Schema<DeleteLoadBalancerOriginRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeleteLoadBalancerOriginResponse>,
+  errors: [NotFound, LoadBalancerNotFound, LoadBalancerOriginNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -4895,7 +5053,11 @@ export const deleteLoadBalancerOrigin: API.OperationMethod<
   span: "DeleteLoadBalancerOrigin",
 }));
 
-export type DeleteLoadBalancerOriginGroupError = NotFound | BunnyOpError;
+export type DeleteLoadBalancerOriginGroupError =
+  | NotFound
+  | LoadBalancerNotFound
+  | LoadBalancerOriginGroupNotFound
+  | BunnyOpError;
 /** Delete an origin group from a Load Balancer profile Scoped API key permission: - `LoadBalancer.Update` */
 export const deleteLoadBalancerOriginGroup: API.OperationMethod<
   DeleteLoadBalancerOriginGroupRequest,
@@ -4903,9 +5065,9 @@ export const deleteLoadBalancerOriginGroup: API.OperationMethod<
   DeleteLoadBalancerOriginGroupError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<DeleteLoadBalancerOriginGroupRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeleteLoadBalancerOriginGroupResponse>,
-  errors: [NotFound],
+  input: __S(1728, __c108, 0) as any as S.Schema<DeleteLoadBalancerOriginGroupRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeleteLoadBalancerOriginGroupResponse>,
+  errors: [NotFound, LoadBalancerNotFound, LoadBalancerOriginGroupNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -4921,8 +5083,8 @@ export const deletePullZone: API.OperationMethod<
   DeletePullZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<DeletePullZoneRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeletePullZoneResponse>,
+  input: __S(1744, __c109, 0) as any as S.Schema<DeletePullZoneRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeletePullZoneResponse>,
   errors: [NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4943,8 +5105,8 @@ export const deletePullZoneEdgeRule: API.OperationMethod<
   DeletePullZoneEdgeRuleError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<DeletePullZoneEdgeRuleRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeletePullZoneEdgeRuleResponse>,
+  input: __S(1760, __c110, 0) as any as S.Schema<DeletePullZoneEdgeRuleRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeletePullZoneEdgeRuleResponse>,
   errors: [NotFound, PullZoneNotFound, PullZoneEdgeRuleNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4953,7 +5115,7 @@ export const deletePullZoneEdgeRule: API.OperationMethod<
   span: "DeletePullZoneEdgeRule",
 }));
 
-export type DeleteScopedApiKeyError = Forbidden | NotFound | BunnyOpError;
+export type DeleteScopedApiKeyError = Forbidden | NotFound | ScopedApiKeyNotFound | BunnyOpError;
 /** Delete Scoped API Key Deletes a scoped API key. Requests made with the key stop working, though some services can keep accepting it for a few minutes. Call this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`. Team members only see and manage the scoped API keys they created. */
 export const deleteScopedApiKey: API.OperationMethod<
   DeleteScopedApiKeyRequest,
@@ -4961,9 +5123,9 @@ export const deleteScopedApiKey: API.OperationMethod<
   DeleteScopedApiKeyError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<DeleteScopedApiKeyRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeleteScopedApiKeyResponse>,
-  errors: [Forbidden, NotFound],
+  input: __S(1776, __c111, 0) as any as S.Schema<DeleteScopedApiKeyRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeleteScopedApiKeyResponse>,
+  errors: [Forbidden, NotFound, ScopedApiKeyNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -4979,8 +5141,8 @@ export const deleteStorageZone: API.OperationMethod<
   DeleteStorageZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<DeleteStorageZoneRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeleteStorageZoneResponse>,
+  input: __S(1792, __c112, 0) as any as S.Schema<DeleteStorageZoneRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeleteStorageZoneResponse>,
   errors: [NotFound, StorageZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -4997,8 +5159,8 @@ export const deleteVideoLibrary: API.OperationMethod<
   DeleteVideoLibraryError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<DeleteVideoLibraryRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeleteVideoLibraryResponse>,
+  input: __S(1808, __c113, 0) as any as S.Schema<DeleteVideoLibraryRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeleteVideoLibraryResponse>,
   errors: [BadRequest, NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5015,8 +5177,8 @@ export const deleteVideoLibraryLiveThumbnail: API.OperationMethod<
   DeleteVideoLibraryLiveThumbnailError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<DeleteVideoLibraryLiveThumbnailRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeleteVideoLibraryLiveThumbnailResponse>,
+  input: __S(1824, __c114, 0) as any as S.Schema<DeleteVideoLibraryLiveThumbnailRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeleteVideoLibraryLiveThumbnailResponse>,
   errors: [NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5033,8 +5195,8 @@ export const deleteVideoLibraryLiveWatermark: API.OperationMethod<
   DeleteVideoLibraryLiveWatermarkError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<DeleteVideoLibraryLiveWatermarkRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeleteVideoLibraryLiveWatermarkResponse>,
+  input: __S(1840, __c115, 0) as any as S.Schema<DeleteVideoLibraryLiveWatermarkRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeleteVideoLibraryLiveWatermarkResponse>,
   errors: [NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5051,8 +5213,8 @@ export const deleteVideoLibraryWatermark: API.OperationMethod<
   DeleteVideoLibraryWatermarkError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<DeleteVideoLibraryWatermarkRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DeleteVideoLibraryWatermarkResponse>,
+  input: __S(1856, __c116, 0) as any as S.Schema<DeleteVideoLibraryWatermarkRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DeleteVideoLibraryWatermarkResponse>,
   errors: [NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5069,8 +5231,8 @@ export const disableDnsZoneDnsSec: API.OperationMethod<
   DisableDnsZoneDnsSecError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<DisableDnsZoneDnsSecRequest>,
-  output: __S(1776, __c111, 0) as any as S.Schema<DnsSecDsRecordModel>,
+  input: __S(1872, __c117, 0) as any as S.Schema<DisableDnsZoneDnsSecRequest>,
+  output: __S(1888, __c118, 0) as any as S.Schema<DnsSecDsRecordModel>,
   errors: [NotFound, DnsZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5087,8 +5249,8 @@ export const downloadPaymentRequestInvoicePdf: API.OperationMethod<
   DownloadPaymentRequestInvoicePdfError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<DownloadPaymentRequestInvoicePdfRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<DownloadPaymentRequestInvoicePdfResponse>,
+  input: __S(1904, __c119, 0) as any as S.Schema<DownloadPaymentRequestInvoicePdfRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<DownloadPaymentRequestInvoicePdfResponse>,
   errors: [NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5105,8 +5267,8 @@ export const enableDnsZoneDnsSec: API.OperationMethod<
   EnableDnsZoneDnsSecError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<EnableDnsZoneDnsSecRequest>,
-  output: __S(1776, __c111, 0) as any as S.Schema<DnsSecDsRecordModel>,
+  input: __S(1920, __c120, 0) as any as S.Schema<EnableDnsZoneDnsSecRequest>,
+  output: __S(1888, __c118, 0) as any as S.Schema<DnsSecDsRecordModel>,
   errors: [NotFound, DnsZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5123,8 +5285,8 @@ export const exportDnsZone: API.OperationMethod<
   ExportDnsZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<ExportDnsZoneRequest>,
-  output: __S(1825, __c114, 1) as any as S.Schema<ExportDnsZoneResponse>,
+  input: __S(1936, __c121, 0) as any as S.Schema<ExportDnsZoneRequest>,
+  output: __S(1937, __c121, 1) as any as S.Schema<ExportDnsZoneResponse>,
   errors: [NotFound, DnsZoneNotFound, DnsZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5141,8 +5303,8 @@ export const getAffiliateDetails: API.OperationMethod<
   GetAffiliateDetailsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<GetAffiliateDetailsRequest>,
-  output: __S(1841, __c115, 1) as any as S.Schema<BillingAffiliateDetailsModel>,
+  input: __S(1952, __c122, 0) as any as S.Schema<GetAffiliateDetailsRequest>,
+  output: __S(1953, __c122, 1) as any as S.Schema<BillingAffiliateDetailsModel>,
   errors: [AffiliateProgramNotEnabled],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5159,8 +5321,8 @@ export const getBillingDetails: API.OperationMethod<
   GetBillingDetailsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<GetBillingDetailsRequest>,
-  output: __S(1878, __c117, 6) as any as S.Schema<BillingModel>,
+  input: __S(1984, __c124, 0) as any as S.Schema<GetBillingDetailsRequest>,
+  output: __S(1990, __c124, 6) as any as S.Schema<BillingModel>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5177,8 +5339,8 @@ export const getBillingSummary: API.OperationMethod<
   GetBillingSummaryError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<GetBillingSummaryRequest>,
-  output: __S(1891, __c118, 3) as any as S.Schema<GetBillingSummaryResponse>,
+  input: __S(2000, __c125, 0) as any as S.Schema<GetBillingSummaryRequest>,
+  output: __S(2003, __c125, 3) as any as S.Schema<GetBillingSummaryResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5195,8 +5357,8 @@ export const getBillingSummaryPdf: API.OperationMethod<
   GetBillingSummaryPdfError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<GetBillingSummaryPdfRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<GetBillingSummaryPdfResponse>,
+  input: __S(2016, __c126, 0) as any as S.Schema<GetBillingSummaryPdfRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<GetBillingSummaryPdfResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5213,8 +5375,8 @@ export const getDnsZone: API.OperationMethod<
   GetDnsZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<GetDnsZoneRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<DnsZoneModel>,
+  input: __S(2032, __c127, 0) as any as S.Schema<GetDnsZoneRequest>,
+  output: __S(992, __c62, 0) as any as S.Schema<DnsZoneModel>,
   errors: [NotFound, DnsZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5231,8 +5393,8 @@ export const getDnsZoneStatistics: API.OperationMethod<
   GetDnsZoneStatisticsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<GetDnsZoneStatisticsRequest>,
-  output: __S(1937, __c121, 1) as any as S.Schema<DnsZoneStatisticsModel>,
+  input: __S(2048, __c128, 0) as any as S.Schema<GetDnsZoneStatisticsRequest>,
+  output: __S(2049, __c128, 1) as any as S.Schema<DnsZoneStatisticsModel>,
   errors: [NotFound, DnsZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5249,8 +5411,8 @@ export const getLatestDnsRecordScan: API.OperationMethod<
   GetLatestDnsRecordScanError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<GetLatestDnsRecordScanRequest>,
-  output: __S(1955, __c122, 3) as any as S.Schema<DnsZoneRecordScanJobResponse>,
+  input: __S(2064, __c129, 0) as any as S.Schema<GetLatestDnsRecordScanRequest>,
+  output: __S(2067, __c129, 3) as any as S.Schema<DnsZoneRecordScanJobResponse>,
   errors: [NotFound, DnsZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5259,7 +5421,7 @@ export const getLatestDnsRecordScan: API.OperationMethod<
   span: "GetLatestDnsRecordScan",
 }));
 
-export type GetLoadBalancerError = NotFound | BunnyOpError;
+export type GetLoadBalancerError = NotFound | LoadBalancerNotFound | BunnyOpError;
 /** Get a Load Balancer profile Scoped API key permissions (any one of): - `LoadBalancer.Read` - `LoadBalancer.Update` */
 export const getLoadBalancer: API.OperationMethod<
   GetLoadBalancerRequest,
@@ -5267,9 +5429,9 @@ export const getLoadBalancer: API.OperationMethod<
   GetLoadBalancerError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<GetLoadBalancerRequest>,
-  output: __S(1521, __c95, 1) as any as S.Schema<LoadBalancerProfileModel>,
-  errors: [NotFound],
+  input: __S(2080, __c130, 0) as any as S.Schema<GetLoadBalancerRequest>,
+  output: __S(1633, __c102, 1) as any as S.Schema<LoadBalancerProfileModel>,
+  errors: [NotFound, LoadBalancerNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -5285,8 +5447,8 @@ export const getLoadBalancerAccountStatistics: API.OperationMethod<
   GetLoadBalancerAccountStatisticsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<GetLoadBalancerAccountStatisticsRequest>,
-  output: __S(1987, __c124, 3) as any as S.Schema<GetLoadBalancerAccountStatisticsResponse>,
+  input: __S(2096, __c131, 0) as any as S.Schema<GetLoadBalancerAccountStatisticsRequest>,
+  output: __S(2099, __c131, 3) as any as S.Schema<GetLoadBalancerAccountStatisticsResponse>,
   errors: [BadRequest],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5303,8 +5465,8 @@ export const getLoadBalancerStatistics: API.OperationMethod<
   GetLoadBalancerStatisticsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<GetLoadBalancerStatisticsRequest>,
-  output: __S(2010, __c125, 10) as any as S.Schema<LoadBalancerStatisticsModel>,
+  input: __S(2112, __c132, 0) as any as S.Schema<GetLoadBalancerStatisticsRequest>,
+  output: __S(2122, __c132, 10) as any as S.Schema<LoadBalancerStatisticsModel>,
   errors: [BadRequest, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5313,7 +5475,7 @@ export const getLoadBalancerStatistics: API.OperationMethod<
   span: "GetLoadBalancerStatistics",
 }));
 
-export type GetLoadBalancerUsageError = BadRequest | NotFound | BunnyOpError;
+export type GetLoadBalancerUsageError = BadRequest | NotFound | LoadBalancerNotFound | BunnyOpError;
 /** Get current-period request usage and pricing for a Load Balancer Scoped API key permission: - `LoadBalancer.Statistics` */
 export const getLoadBalancerUsage: API.OperationMethod<
   GetLoadBalancerUsageRequest,
@@ -5321,9 +5483,9 @@ export const getLoadBalancerUsage: API.OperationMethod<
   GetLoadBalancerUsageError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<GetLoadBalancerUsageRequest>,
-  output: __S(2019, __c126, 3) as any as S.Schema<LoadBalancerUsageModel>,
-  errors: [BadRequest, NotFound],
+  input: __S(2128, __c133, 0) as any as S.Schema<GetLoadBalancerUsageRequest>,
+  output: __S(2131, __c133, 3) as any as S.Schema<LoadBalancerUsageModel>,
+  errors: [BadRequest, NotFound, LoadBalancerNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -5339,8 +5501,8 @@ export const getPriceEstimation: API.OperationMethod<
   GetPriceEstimationError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<GetPriceEstimationRequest>,
-  output: __S(2035, __c127, 3) as any as S.Schema<PriceEstimationModel>,
+  input: __S(2144, __c134, 0) as any as S.Schema<GetPriceEstimationRequest>,
+  output: __S(2147, __c134, 3) as any as S.Schema<PriceEstimationModel>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5357,8 +5519,8 @@ export const getPullZone: API.OperationMethod<
   GetPullZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<GetPullZoneRequest>,
-  output: __S(1030, __c64, 6) as any as S.Schema<PullZoneModel>,
+  input: __S(2160, __c135, 0) as any as S.Schema<GetPullZoneRequest>,
+  output: __S(1142, __c71, 6) as any as S.Schema<PullZoneModel>,
   errors: [NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5375,8 +5537,8 @@ export const getPullZoneOptimizerStatistics: API.OperationMethod<
   GetPullZoneOptimizerStatisticsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<GetPullZoneOptimizerStatisticsRequest>,
-  output: __S(2065, __c129, 1) as any as S.Schema<OptimizerStatisticsModel>,
+  input: __S(2176, __c136, 0) as any as S.Schema<GetPullZoneOptimizerStatisticsRequest>,
+  output: __S(2177, __c136, 1) as any as S.Schema<OptimizerStatisticsModel>,
   errors: [BadRequest, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5393,8 +5555,8 @@ export const getPullZoneOriginShieldQueueStatistics: API.OperationMethod<
   GetPullZoneOriginShieldQueueStatisticsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<GetPullZoneOriginShieldQueueStatisticsRequest>,
-  output: __S(2081, __c130, 1) as any as S.Schema<OriginShieldConcurrencyStatisticsModel>,
+  input: __S(2192, __c137, 0) as any as S.Schema<GetPullZoneOriginShieldQueueStatisticsRequest>,
+  output: __S(2193, __c137, 1) as any as S.Schema<OriginShieldConcurrencyStatisticsModel>,
   errors: [PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5411,8 +5573,8 @@ export const getPullZoneSafeHopStatistics: API.OperationMethod<
   GetPullZoneSafeHopStatisticsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<GetPullZoneSafeHopStatisticsRequest>,
-  output: __S(2097, __c131, 1) as any as S.Schema<SafeHopStatisticsModel>,
+  input: __S(2208, __c138, 0) as any as S.Schema<GetPullZoneSafeHopStatisticsRequest>,
+  output: __S(2209, __c138, 1) as any as S.Schema<SafeHopStatisticsModel>,
   errors: [PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5429,8 +5591,8 @@ export const getPullZoneTags: API.OperationMethod<
   GetPullZoneTagsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<GetPullZoneTagsRequest>,
-  output: __S(1152, __c72, 0) as any as S.Schema<GetPullZoneTagsResponse>,
+  input: __S(2224, __c139, 0) as any as S.Schema<GetPullZoneTagsRequest>,
+  output: __S(1280, __c80, 0) as any as S.Schema<GetPullZoneTagsResponse>,
   errors: [NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5447,8 +5609,8 @@ export const getScopedApiKey: API.OperationMethod<
   GetScopedApiKeyError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<GetScopedApiKeyRequest>,
-  output: __S(2147, __c134, 3) as any as S.Schema<GetScopedApiKeyResponse>,
+  input: __S(2240, __c140, 0) as any as S.Schema<GetScopedApiKeyRequest>,
+  output: __S(2259, __c141, 3) as any as S.Schema<GetScopedApiKeyResponse>,
   errors: [Forbidden, NotFound, ScopedApiKeyNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5465,8 +5627,8 @@ export const getScopedApiKeyPermissions: API.OperationMethod<
   GetScopedApiKeyPermissionsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<GetScopedApiKeyPermissionsRequest>,
-  output: __S(2165, __c135, 5) as any as S.Schema<GetScopedApiKeyPermissionsResponse>,
+  input: __S(2272, __c142, 0) as any as S.Schema<GetScopedApiKeyPermissionsRequest>,
+  output: __S(2277, __c142, 5) as any as S.Schema<GetScopedApiKeyPermissionsResponse>,
   errors: [Forbidden],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5483,8 +5645,8 @@ export const getStatistics: API.OperationMethod<
   GetStatisticsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<GetStatisticsRequest>,
-  output: __S(2177, __c136, 1) as any as S.Schema<StatisticsModel>,
+  input: __S(2288, __c143, 0) as any as S.Schema<GetStatisticsRequest>,
+  output: __S(2289, __c143, 1) as any as S.Schema<StatisticsModel>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5501,8 +5663,8 @@ export const getStorageZone: API.OperationMethod<
   GetStorageZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<GetStorageZoneRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<StorageZoneModel>,
+  input: __S(2304, __c144, 0) as any as S.Schema<GetStorageZoneRequest>,
+  output: __S(1328, __c83, 0) as any as S.Schema<StorageZoneModel>,
   errors: [NotFound, StorageZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5524,8 +5686,8 @@ export const getStorageZoneEgressStatistics: API.OperationMethod<
   GetStorageZoneEgressStatisticsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<GetStorageZoneEgressStatisticsRequest>,
-  output: __S(2209, __c138, 1) as any as S.Schema<StorageZoneEgressStatisticsModel>,
+  input: __S(2320, __c145, 0) as any as S.Schema<GetStorageZoneEgressStatisticsRequest>,
+  output: __S(2321, __c145, 1) as any as S.Schema<StorageZoneEgressStatisticsModel>,
   errors: [BadRequest, Forbidden, NotFound, StorageZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5546,8 +5708,8 @@ export const getStorageZoneStatistics: API.OperationMethod<
   GetStorageZoneStatisticsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<GetStorageZoneStatisticsRequest>,
-  output: __S(2225, __c139, 1) as any as S.Schema<StorageZoneStatisticsModel>,
+  input: __S(2336, __c146, 0) as any as S.Schema<GetStorageZoneStatisticsRequest>,
+  output: __S(2337, __c146, 1) as any as S.Schema<StorageZoneStatisticsModel>,
   errors: [Forbidden, NotFound, StorageZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5564,8 +5726,8 @@ export const getUserAuditLog: API.OperationMethod<
   GetUserAuditLogError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<GetUserAuditLogRequest>,
-  output: __S(2243, __c140, 3) as any as S.Schema<GetUserAuditLogResponse>,
+  input: __S(2352, __c147, 0) as any as S.Schema<GetUserAuditLogRequest>,
+  output: __S(2355, __c147, 3) as any as S.Schema<GetUserAuditLogResponse>,
   errors: [BadRequest],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5582,8 +5744,8 @@ export const getVideoLibrary: API.OperationMethod<
   GetVideoLibraryError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<GetVideoLibraryRequest>,
-  output: __S(1257, __c78, 9) as any as S.Schema<VideoLibraryModel>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetVideoLibraryRequest>,
+  output: __S(1369, __c85, 9) as any as S.Schema<VideoLibraryModel>,
   errors: [Forbidden, NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5600,8 +5762,8 @@ export const getVideoLibraryDrmStatistics: API.OperationMethod<
   GetVideoLibraryDrmStatisticsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<GetVideoLibraryDrmStatisticsRequest>,
-  output: __S(2273, __c142, 1) as any as S.Schema<VideoLibraryDrmStatisticsModel>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetVideoLibraryDrmStatisticsRequest>,
+  output: __S(49, __c3, 1) as any as S.Schema<VideoLibraryDrmStatisticsModel>,
   errors: [NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5621,8 +5783,8 @@ export const getVideoLibraryTranscribingStatistics: API.OperationMethod<
   GetVideoLibraryTranscribingStatisticsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<GetVideoLibraryTranscribingStatisticsRequest>,
-  output: __S(2289, __c143, 1) as any as S.Schema<VideoLibraryTranscriptionStatisticsModel>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetVideoLibraryTranscribingStatisticsRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<VideoLibraryTranscriptionStatisticsModel>,
   errors: [NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5639,8 +5801,8 @@ export const globalSearch: API.OperationMethod<
   GlobalSearchError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<GlobalSearchRequest>,
-  output: __S(2307, __c144, 3) as any as S.Schema<SearchResultsModel>,
+  input: __S(80, __c5, 0) as any as S.Schema<GlobalSearchRequest>,
+  output: __S(83, __c5, 3) as any as S.Schema<SearchResultsModel>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5657,8 +5819,8 @@ export const importDnsRecords: API.OperationMethod<
   ImportDnsRecordsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<ImportDnsRecordsRequest>,
-  output: __S(2321, __c145, 1) as any as S.Schema<DnsZoneImportResultModel>,
+  input: __S(96, __c6, 0) as any as S.Schema<ImportDnsRecordsRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<DnsZoneImportResultModel>,
   errors: [BadRequest, NotFound, DnsZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5675,8 +5837,8 @@ export const issueDnsZoneWildcardCertificate: API.OperationMethod<
   IssueDnsZoneWildcardCertificateError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2337, __c146, 1) as any as S.Schema<IssueDnsZoneWildcardCertificateRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<IssueDnsZoneWildcardCertificateResponse>,
+  input: __S(113, __c7, 1) as any as S.Schema<IssueDnsZoneWildcardCertificateRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<IssueDnsZoneWildcardCertificateResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5694,8 +5856,8 @@ export const listAllPullZoneTags: API.PaginatedOperationMethod<
   BunnyOpContext,
   PullZoneTagsModel
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<ListAllPullZoneTagsRequest>,
-  output: __S(2355, __c147, 3) as any as S.Schema<PaginationListModelOfPullZoneTagsModel>,
+  input: __S(128, __c8, 0) as any as S.Schema<ListAllPullZoneTagsRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<PaginationListModelOfPullZoneTagsModel>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5720,8 +5882,8 @@ export const listApiKeys: API.PaginatedOperationMethod<
   BunnyOpContext,
   ApiKeyModel
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<ListApiKeysRequest>,
-  output: __S(35, __c2, 3) as any as S.Schema<PaginationListModelOfApiKeyModel>,
+  input: __S(144, __c9, 0) as any as S.Schema<ListApiKeysRequest>,
+  output: __S(147, __c9, 3) as any as S.Schema<PaginationListModelOfApiKeyModel>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5745,8 +5907,8 @@ export const listCountries: API.OperationMethod<
   ListCountriesError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<ListCountriesRequest>,
-  output: __S(51, __c3, 3) as any as S.Schema<ListCountriesResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<ListCountriesRequest>,
+  output: __S(163, __c10, 3) as any as S.Schema<ListCountriesResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5764,8 +5926,8 @@ export const listDnsRecords: API.PaginatedOperationMethod<
   BunnyOpContext,
   DnsRecordModel
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<ListDnsRecordsRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<PaginationListModelOfDnsRecordModel>,
+  input: __S(176, __c11, 0) as any as S.Schema<ListDnsRecordsRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<PaginationListModelOfDnsRecordModel>,
   errors: [BadRequest, NotFound, DnsZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5790,8 +5952,8 @@ export const listDnsZones: API.PaginatedOperationMethod<
   BunnyOpContext,
   DnsZoneModel
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<ListDnsZonesRequest>,
-  output: __S(82, __c5, 2) as any as S.Schema<PaginationListModelOfDnsZoneModel>,
+  input: __S(192, __c12, 0) as any as S.Schema<ListDnsZonesRequest>,
+  output: __S(194, __c12, 2) as any as S.Schema<PaginationListModelOfDnsZoneModel>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5815,8 +5977,8 @@ export const listLoadBalancerPullZones: API.OperationMethod<
   ListLoadBalancerPullZonesError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListLoadBalancerPullZonesRequest>,
-  output: __S(99, __c6, 3) as any as S.Schema<ListLoadBalancerPullZonesResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<ListLoadBalancerPullZonesRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<ListLoadBalancerPullZonesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5833,8 +5995,8 @@ export const listLoadBalancers: API.OperationMethod<
   ListLoadBalancersError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ListLoadBalancersRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<ListLoadBalancersResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<ListLoadBalancersRequest>,
+  output: __S(226, __c14, 2) as any as S.Schema<ListLoadBalancersResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5851,8 +6013,8 @@ export const listPaymentRequests: API.OperationMethod<
   ListPaymentRequestsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<ListPaymentRequestsRequest>,
-  output: __S(131, __c8, 3) as any as S.Schema<ListPaymentRequestsResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<ListPaymentRequestsRequest>,
+  output: __S(243, __c15, 3) as any as S.Schema<ListPaymentRequestsResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5870,8 +6032,8 @@ export const listPullZones: API.PaginatedOperationMethod<
   BunnyOpContext,
   PullZoneModel
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ListPullZonesRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<PaginationListModelOfPullZoneModel>,
+  input: __S(256, __c16, 0) as any as S.Schema<ListPullZonesRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<PaginationListModelOfPullZoneModel>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5895,8 +6057,8 @@ export const listRegions: API.OperationMethod<
   ListRegionsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ListRegionsRequest>,
-  output: __S(163, __c10, 3) as any as S.Schema<ListRegionsResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<ListRegionsRequest>,
+  output: __S(275, __c17, 3) as any as S.Schema<ListRegionsResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5914,8 +6076,8 @@ export const listScopedApiKeys: API.PaginatedOperationMethod<
   BunnyOpContext,
   GetScopedApiKeyResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ListScopedApiKeysRequest>,
-  output: __S(178, __c11, 2) as any as S.Schema<PaginationListModelOfGetScopedApiKeyResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<ListScopedApiKeysRequest>,
+  output: __S(290, __c18, 2) as any as S.Schema<PaginationListModelOfGetScopedApiKeyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5939,8 +6101,8 @@ export const listStorageZoneRegions: API.OperationMethod<
   ListStorageZoneRegionsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<ListStorageZoneRegionsRequest>,
-  output: __S(195, __c12, 3) as any as S.Schema<ListStorageZoneRegionsResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<ListStorageZoneRegionsRequest>,
+  output: __S(307, __c19, 3) as any as S.Schema<ListStorageZoneRegionsResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5958,8 +6120,8 @@ export const listStorageZones: API.PaginatedOperationMethod<
   BunnyOpContext,
   StorageZoneModel
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ListStorageZonesRequest>,
-  output: __S(210, __c13, 2) as any as S.Schema<PaginationListModelOfStorageZoneModel>,
+  input: __S(320, __c20, 0) as any as S.Schema<ListStorageZonesRequest>,
+  output: __S(322, __c20, 2) as any as S.Schema<PaginationListModelOfStorageZoneModel>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -5984,8 +6146,8 @@ export const listVideoLibraries: API.PaginatedOperationMethod<
   BunnyOpContext,
   VideoLibraryModel
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<ListVideoLibrariesRequest>,
-  output: __S(226, __c14, 2) as any as S.Schema<PaginationListModelOfVideoLibraryModel>,
+  input: __S(336, __c21, 0) as any as S.Schema<ListVideoLibrariesRequest>,
+  output: __S(338, __c21, 2) as any as S.Schema<PaginationListModelOfVideoLibraryModel>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6009,8 +6171,8 @@ export const listVideoLibraryLanguages: API.OperationMethod<
   ListVideoLibraryLanguagesError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<ListVideoLibraryLanguagesRequest>,
-  output: __S(243, __c15, 3) as any as S.Schema<ListVideoLibraryLanguagesResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<ListVideoLibraryLanguagesRequest>,
+  output: __S(355, __c22, 3) as any as S.Schema<ListVideoLibraryLanguagesResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6032,8 +6194,8 @@ export const loadFreeCertificate: API.OperationMethod<
   LoadFreeCertificateError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<LoadFreeCertificateRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<LoadFreeCertificateResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<LoadFreeCertificateRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<LoadFreeCertificateResponse>,
   errors: [BadRequest, NotFound, PullZoneHostnameNotFound, PullZoneCertificateRequestFailed],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6050,8 +6212,8 @@ export const purgePullZoneCache: API.OperationMethod<
   PurgePullZoneCacheError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(273, __c17, 1) as any as S.Schema<PurgePullZoneCacheRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<PurgePullZoneCacheResponse>,
+  input: __S(385, __c24, 1) as any as S.Schema<PurgePullZoneCacheRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<PurgePullZoneCacheResponse>,
   errors: [NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6068,8 +6230,8 @@ export const purgeUrl: API.OperationMethod<
   PurgeUrlError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<PurgeUrlRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<PurgeUrlResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<PurgeUrlRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<PurgeUrlResponse>,
   errors: [BadRequest],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6090,8 +6252,8 @@ export const removePullZoneAllowedReferrer: API.OperationMethod<
   RemovePullZoneAllowedReferrerError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<RemovePullZoneAllowedReferrerRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<RemovePullZoneAllowedReferrerResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<RemovePullZoneAllowedReferrerRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<RemovePullZoneAllowedReferrerResponse>,
   errors: [BadRequest, NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6108,8 +6270,8 @@ export const removePullZoneBlockedIp: API.OperationMethod<
   RemovePullZoneBlockedIpError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<RemovePullZoneBlockedIpRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<RemovePullZoneBlockedIpResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<RemovePullZoneBlockedIpRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<RemovePullZoneBlockedIpResponse>,
   errors: [BadRequest, NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6130,8 +6292,8 @@ export const removePullZoneBlockedReferrer: API.OperationMethod<
   RemovePullZoneBlockedReferrerError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<RemovePullZoneBlockedReferrerRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<RemovePullZoneBlockedReferrerResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<RemovePullZoneBlockedReferrerRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<RemovePullZoneBlockedReferrerResponse>,
   errors: [BadRequest, NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6153,8 +6315,8 @@ export const removePullZoneCertificate: API.OperationMethod<
   RemovePullZoneCertificateError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<RemovePullZoneCertificateRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<RemovePullZoneCertificateResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<RemovePullZoneCertificateRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<RemovePullZoneCertificateResponse>,
   errors: [BadRequest, NotFound, PullZoneNotFound, PullZoneHostnameNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6177,8 +6339,8 @@ export const removePullZoneHostname: API.OperationMethod<
   RemovePullZoneHostnameError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<RemovePullZoneHostnameRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<RemovePullZoneHostnameResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<RemovePullZoneHostnameRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<RemovePullZoneHostnameResponse>,
   errors: [
     BadRequest,
     NotFound,
@@ -6201,8 +6363,8 @@ export const removePullZoneTags: API.OperationMethod<
   RemovePullZoneTagsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<RemovePullZoneTagsRequest>,
-  output: __S(1152, __c72, 0) as any as S.Schema<RemovePullZoneTagsResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<RemovePullZoneTagsRequest>,
+  output: __S(1280, __c80, 0) as any as S.Schema<RemovePullZoneTagsResponse>,
   errors: [BadRequest, NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6223,8 +6385,8 @@ export const removeVideoLibraryAllowedReferrer: API.OperationMethod<
   RemoveVideoLibraryAllowedReferrerError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<RemoveVideoLibraryAllowedReferrerRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<RemoveVideoLibraryAllowedReferrerResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<RemoveVideoLibraryAllowedReferrerRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<RemoveVideoLibraryAllowedReferrerResponse>,
   errors: [BadRequest, NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6245,8 +6407,8 @@ export const removeVideoLibraryBlockedReferrer: API.OperationMethod<
   RemoveVideoLibraryBlockedReferrerError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<RemoveVideoLibraryBlockedReferrerRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<RemoveVideoLibraryBlockedReferrerResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<RemoveVideoLibraryBlockedReferrerRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<RemoveVideoLibraryBlockedReferrerResponse>,
   errors: [BadRequest, NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6267,8 +6429,8 @@ export const requestExternalDnsCertificate: API.OperationMethod<
   RequestExternalDnsCertificateError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<RequestExternalDnsCertificateRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<RequestExternalDnsCertificateResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<RequestExternalDnsCertificateRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<RequestExternalDnsCertificateResponse>,
   errors: [BadRequest, NotFound, PullZoneHostnameNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6289,8 +6451,8 @@ export const requestExternalHttpCertificate: API.OperationMethod<
   RequestExternalHttpCertificateError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<RequestExternalHttpCertificateRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<RequestExternalHttpCertificateResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<RequestExternalHttpCertificateRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<RequestExternalHttpCertificateResponse>,
   errors: [BadRequest, NotFound, PullZoneHostnameNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6307,8 +6469,8 @@ export const resetPullZoneSecurityKey: API.OperationMethod<
   ResetPullZoneSecurityKeyError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<ResetPullZoneSecurityKeyRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<ResetPullZoneSecurityKeyResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<ResetPullZoneSecurityKeyRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<ResetPullZoneSecurityKeyResponse>,
   errors: [BadRequest, NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6325,8 +6487,8 @@ export const resetStorageZonePassword: API.OperationMethod<
   ResetStorageZonePasswordError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<ResetStorageZonePasswordRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<ResetStorageZonePasswordResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<ResetStorageZonePasswordRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<ResetStorageZonePasswordResponse>,
   errors: [NotFound, StorageZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6343,8 +6505,8 @@ export const resetStorageZoneReadOnlyPassword: API.OperationMethod<
   ResetStorageZoneReadOnlyPasswordError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<ResetStorageZoneReadOnlyPasswordRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<ResetStorageZoneReadOnlyPasswordResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<ResetStorageZoneReadOnlyPasswordRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<ResetStorageZoneReadOnlyPasswordResponse>,
   errors: [NotFound, StorageZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6361,8 +6523,8 @@ export const resetVideoLibraryApiKey: API.OperationMethod<
   ResetVideoLibraryApiKeyError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<ResetVideoLibraryApiKeyRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<ResetVideoLibraryApiKeyResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<ResetVideoLibraryApiKeyRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<ResetVideoLibraryApiKeyResponse>,
   errors: [NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6383,8 +6545,8 @@ export const resetVideoLibraryLiveAutoCreateStreamKey: API.OperationMethod<
   ResetVideoLibraryLiveAutoCreateStreamKeyError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<ResetVideoLibraryLiveAutoCreateStreamKeyRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<ResetVideoLibraryLiveAutoCreateStreamKeyResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<ResetVideoLibraryLiveAutoCreateStreamKeyRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<ResetVideoLibraryLiveAutoCreateStreamKeyResponse>,
   errors: [Forbidden, NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6401,8 +6563,8 @@ export const resetVideoLibraryReadOnlyApiKey: API.OperationMethod<
   ResetVideoLibraryReadOnlyApiKeyError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<ResetVideoLibraryReadOnlyApiKeyRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<ResetVideoLibraryReadOnlyApiKeyResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<ResetVideoLibraryReadOnlyApiKeyRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<ResetVideoLibraryReadOnlyApiKeyResponse>,
   errors: [NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6423,8 +6585,8 @@ export const resetVideoLibraryWebhookSigningSecret: API.OperationMethod<
   ResetVideoLibraryWebhookSigningSecretError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<ResetVideoLibraryWebhookSigningSecretRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<ResetVideoLibraryWebhookSigningSecretResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<ResetVideoLibraryWebhookSigningSecretRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<ResetVideoLibraryWebhookSigningSecretResponse>,
   errors: [Forbidden, NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6446,8 +6608,8 @@ export const resolveDnsZone: API.OperationMethod<
   ResolveDnsZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ResolveDnsZoneRequest>,
-  output: __S(593, __c37, 1) as any as S.Schema<ResolvedDnsZoneModel>,
+  input: __S(704, __c44, 0) as any as S.Schema<ResolveDnsZoneRequest>,
+  output: __S(705, __c44, 1) as any as S.Schema<ResolvedDnsZoneModel>,
   errors: [BadRequest, Forbidden, NotFound, DnsZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6469,8 +6631,8 @@ export const setPullZoneEdgeRuleEnabled: API.OperationMethod<
   SetPullZoneEdgeRuleEnabledError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<SetPullZoneEdgeRuleEnabledRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<SetPullZoneEdgeRuleEnabledResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<SetPullZoneEdgeRuleEnabledRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<SetPullZoneEdgeRuleEnabledResponse>,
   errors: [BadRequest, NotFound, PullZoneNotFound, PullZoneEdgeRuleNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6493,8 +6655,8 @@ export const setPullZoneForceSSL: API.OperationMethod<
   SetPullZoneForceSSLError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<SetPullZoneForceSSLRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<SetPullZoneForceSSLResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<SetPullZoneForceSSLRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<SetPullZoneForceSSLResponse>,
   errors: [
     BadRequest,
     NotFound,
@@ -6522,8 +6684,8 @@ export const triggerDnsRecordScan: API.OperationMethod<
   TriggerDnsRecordScanError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<TriggerDnsRecordScanRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<DnsZoneRecordScanTriggerResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<TriggerDnsRecordScanRequest>,
+  output: __S(753, __c47, 1) as any as S.Schema<DnsZoneRecordScanTriggerResponse>,
   errors: [BadRequest, NotFound, DnsZoneNotFound, DnsZoneDomainOwnedByAnotherAccount],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6545,8 +6707,8 @@ export const updateDnsRecord: API.OperationMethod<
   UpdateDnsRecordError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<UpdateDnsRecordRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<UpdateDnsRecordResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<UpdateDnsRecordRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<UpdateDnsRecordResponse>,
   errors: [BadRequest, NotFound, DnsZoneNotFound, DnsRecordNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6563,8 +6725,8 @@ export const updateDnsZone: API.OperationMethod<
   UpdateDnsZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<UpdateDnsZoneRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<DnsZoneModel>,
+  input: __S(784, __c49, 0) as any as S.Schema<UpdateDnsZoneRequest>,
+  output: __S(992, __c62, 0) as any as S.Schema<DnsZoneModel>,
   errors: [NotFound, BadRequest, DnsZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6573,7 +6735,12 @@ export const updateDnsZone: API.OperationMethod<
   span: "UpdateDnsZone",
 }));
 
-export type UpdateLoadBalancerError = BadRequest | NotFound | BunnyOpError;
+export type UpdateLoadBalancerError =
+  | BadRequest
+  | NotFound
+  | LoadBalancerNotFound
+  | LoadBalancerNameTaken
+  | BunnyOpError;
 /** Update a Load Balancer profile Scoped API key permission: - `LoadBalancer.Update` */
 export const updateLoadBalancer: API.OperationMethod<
   UpdateLoadBalancerRequest,
@@ -6581,9 +6748,9 @@ export const updateLoadBalancer: API.OperationMethod<
   UpdateLoadBalancerError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<UpdateLoadBalancerRequest>,
-  output: __S(1521, __c95, 1) as any as S.Schema<LoadBalancerProfileModel>,
-  errors: [BadRequest, NotFound],
+  input: __S(800, __c50, 0) as any as S.Schema<UpdateLoadBalancerRequest>,
+  output: __S(1633, __c102, 1) as any as S.Schema<LoadBalancerProfileModel>,
+  errors: [BadRequest, NotFound, LoadBalancerNotFound, LoadBalancerNameTaken],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -6591,7 +6758,12 @@ export const updateLoadBalancer: API.OperationMethod<
   span: "UpdateLoadBalancer",
 }));
 
-export type UpdateLoadBalancerOriginError = BadRequest | NotFound | BunnyOpError;
+export type UpdateLoadBalancerOriginError =
+  | BadRequest
+  | NotFound
+  | LoadBalancerNotFound
+  | LoadBalancerOriginNotFound
+  | BunnyOpError;
 /** Update an existing origin Scoped API key permission: - `LoadBalancer.Update` */
 export const updateLoadBalancerOrigin: API.OperationMethod<
   UpdateLoadBalancerOriginRequest,
@@ -6599,9 +6771,9 @@ export const updateLoadBalancerOrigin: API.OperationMethod<
   UpdateLoadBalancerOriginError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<UpdateLoadBalancerOriginRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<LoadBalancerOriginModel>,
-  errors: [BadRequest, NotFound],
+  input: __S(816, __c51, 0) as any as S.Schema<UpdateLoadBalancerOriginRequest>,
+  output: __S(1026, __c64, 2) as any as S.Schema<LoadBalancerOriginModel>,
+  errors: [BadRequest, NotFound, LoadBalancerNotFound, LoadBalancerOriginNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -6609,7 +6781,13 @@ export const updateLoadBalancerOrigin: API.OperationMethod<
   span: "UpdateLoadBalancerOrigin",
 }));
 
-export type UpdateLoadBalancerOriginGroupError = BadRequest | NotFound | BunnyOpError;
+export type UpdateLoadBalancerOriginGroupError =
+  | BadRequest
+  | NotFound
+  | LoadBalancerNotFound
+  | LoadBalancerOriginGroupNotFound
+  | LoadBalancerOriginGroupNameTaken
+  | BunnyOpError;
 /** Update an origin group in a Load Balancer profile Scoped API key permission: - `LoadBalancer.Update` */
 export const updateLoadBalancerOriginGroup: API.OperationMethod<
   UpdateLoadBalancerOriginGroupRequest,
@@ -6617,9 +6795,15 @@ export const updateLoadBalancerOriginGroup: API.OperationMethod<
   UpdateLoadBalancerOriginGroupError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<UpdateLoadBalancerOriginGroupRequest>,
-  output: __S(946, __c59, 2) as any as S.Schema<LoadBalancerOriginGroupModel>,
-  errors: [BadRequest, NotFound],
+  input: __S(832, __c52, 0) as any as S.Schema<UpdateLoadBalancerOriginGroupRequest>,
+  output: __S(1058, __c66, 2) as any as S.Schema<LoadBalancerOriginGroupModel>,
+  errors: [
+    BadRequest,
+    NotFound,
+    LoadBalancerNotFound,
+    LoadBalancerOriginGroupNotFound,
+    LoadBalancerOriginGroupNameTaken,
+  ],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -6635,8 +6819,8 @@ export const updatePullZone: API.OperationMethod<
   UpdatePullZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<UpdatePullZoneRequest>,
-  output: __S(1030, __c64, 6) as any as S.Schema<PullZoneModel>,
+  input: __S(848, __c53, 0) as any as S.Schema<UpdatePullZoneRequest>,
+  output: __S(1142, __c71, 6) as any as S.Schema<PullZoneModel>,
   errors: [BadRequest, NotFound, PullZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6658,8 +6842,8 @@ export const updatePullZonePrivateKeyType: API.OperationMethod<
   UpdatePullZonePrivateKeyTypeError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<UpdatePullZonePrivateKeyTypeRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<UpdatePullZonePrivateKeyTypeResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<UpdatePullZonePrivateKeyTypeRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<UpdatePullZonePrivateKeyTypeResponse>,
   errors: [BadRequest, NotFound, PullZoneNotFound, PullZoneHostnameNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6676,8 +6860,8 @@ export const updateStorageZone: API.OperationMethod<
   UpdateStorageZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<UpdateStorageZoneRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<UpdateStorageZoneResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<UpdateStorageZoneRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<UpdateStorageZoneResponse>,
   errors: [BadRequest, NotFound, StorageZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6694,8 +6878,8 @@ export const updateVideoLibrary: API.OperationMethod<
   UpdateVideoLibraryError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(787, __c49, 3) as any as S.Schema<UpdateVideoLibraryRequest>,
-  output: __S(1257, __c78, 9) as any as S.Schema<VideoLibraryModel>,
+  input: __S(899, __c56, 3) as any as S.Schema<UpdateVideoLibraryRequest>,
+  output: __S(1369, __c85, 9) as any as S.Schema<VideoLibraryModel>,
   errors: [BadRequest, NotFound, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
@@ -6733,6 +6917,162 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.Number.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/videolibrary/{id}", code: 200 })),
+      ).annotate({ identifier: "GetVideoLibraryRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number.pipe(T.Label()),
+          dateFrom: S.optional(S.String.pipe(T.Query())),
+          dateTo: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/videolibrary/{id}/drm/statistics", code: 200 })),
+      ).annotate({ identifier: "GetVideoLibraryDrmStatisticsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TotalLicensesIssued: S.optional(S.Number),
+          LicensesIssuedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+        }),
+      ).annotate({ identifier: "VideoLibraryDrmStatisticsModel" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number.pipe(T.Label()),
+          dateFrom: S.optional(S.String.pipe(T.Query())),
+          dateTo: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/videolibrary/{id}/transcribing/statistics", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetVideoLibraryTranscribingStatisticsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TotalTranscriptionSeconds: S.optional(S.Number),
+          TranscriptionSecondsChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+        }),
+      ).annotate({ identifier: "VideoLibraryTranscriptionStatisticsModel" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          search: S.optional(S.String.pipe(T.Query())),
+          from: S.optional(S.Number.pipe(T.Query())),
+          size: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/search", code: 200 })),
+      ).annotate({ identifier: "GlobalSearchRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Type: S.optional(S.NullOr(S.String)),
+          Id: S.optional(S.Number),
+          Name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SearchResultItemModel" });
+    case 2:
+      return S.Array(__S(81, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Query: S.optional(S.NullOr(S.String)),
+          Total: S.optional(S.Number),
+          From: S.optional(S.Number),
+          Size: S.optional(S.Number),
+          SearchResults: S.optional(S.NullOr(__S(82, __c5, 2))),
+        }),
+      ).annotate({ identifier: "SearchResultsModel" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.Number.pipe(T.Label()),
+          body: RawBody.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/dnszone/{zoneId}/import",
+            code: 200,
+            bodyMediaType: "application/octet-stream",
+          }),
+        ),
+      ).annotate({ identifier: "ImportDnsRecordsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          RecordsSuccessful: S.optional(S.Number),
+          RecordsFailed: S.optional(S.Number),
+          RecordsSkipped: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DnsZoneImportResultModel" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Domain: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "IssueWildcardCertificateRequestModel" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.Number.pipe(T.Label()),
+          body: S.optional(S.NullOr(__S(112, __c7, 0)).pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "POST", uri: "/dnszone/{zoneId}/certificate/issue", code: 200 })),
+      ).annotate({ identifier: "IssueDnsZoneWildcardCertificateRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String.pipe(T.Query())),
+          value: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/pullzone/tags", code: 200 })),
+      ).annotate({ identifier: "ListAllPullZoneTagsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          PullZoneId: S.optional(S.Number),
+          Tags: S.optional(S.NullOr(__S(1265, __c79, 1))),
+        }),
+      ).annotate({ identifier: "PullZoneTagsModel" });
+    case 2:
+      return S.Array(__S(129, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Items: S.NullOr(__S(130, __c8, 2)),
+          CurrentPage: S.optional(S.Number),
+          TotalItems: S.optional(S.Number),
+          HasMoreItems: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PaginationListModelOfPullZoneTagsModel" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/apikey", code: 200 })),
@@ -6742,15 +7082,15 @@ function __c2(j: number): any {
         S.Struct({
           Id: S.optional(S.Number),
           Key: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          Roles: S.optional(S.NullOr(__S(976, __c61, 0))),
+          Roles: S.optional(S.NullOr(__S(1088, __c68, 0))),
         }),
       ).annotate({ identifier: "ApiKeyModel" });
     case 2:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(145, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Items: S.NullOr(__S(34, __c2, 2)),
+          Items: S.NullOr(__S(146, __c9, 2)),
           CurrentPage: S.optional(S.Number),
           TotalItems: S.optional(S.Number),
           HasMoreItems: S.optional(S.Boolean),
@@ -6758,7 +7098,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "PaginationListModelOfApiKeyModel" });
   }
 }
-function __c3(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6773,18 +7113,18 @@ function __c3(j: number): any {
           TaxRate: S.optional(S.Number),
           TaxPrefix: S.optional(S.NullOr(S.String)),
           FlagUrl: S.optional(S.NullOr(S.String)),
-          PopList: S.optional(S.NullOr(__S(976, __c61, 0))),
+          PopList: S.optional(S.NullOr(__S(1088, __c68, 0))),
         }),
       ).annotate({ identifier: "CountryModel" });
     case 2:
-      return S.Array(__S(49, __c3, 1));
+      return S.Array(__S(161, __c10, 1));
     case 3:
-      return S.suspend(() => __S(50, __c3, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(162, __c10, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListCountriesResponse",
       });
   }
 }
-function __c4(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6799,7 +7139,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Items: S.NullOr(__S(864, __c54, 0)),
+          Items: S.NullOr(__S(976, __c61, 0)),
           CurrentPage: S.optional(S.Number),
           TotalItems: S.optional(S.Number),
           HasMoreItems: S.optional(S.Boolean),
@@ -6807,7 +7147,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "PaginationListModelOfDnsRecordModel" });
   }
 }
-function __c5(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6819,11 +7159,11 @@ function __c5(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/dnszone", code: 200 })),
       ).annotate({ identifier: "ListDnsZonesRequest" });
     case 1:
-      return S.Array(__S(880, __c55, 0));
+      return S.Array(__S(992, __c62, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Items: S.NullOr(__S(81, __c5, 1)),
+          Items: S.NullOr(__S(193, __c12, 1)),
           CurrentPage: S.optional(S.Number),
           TotalItems: S.optional(S.Number),
           HasMoreItems: S.optional(S.Boolean),
@@ -6831,7 +7171,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "PaginationListModelOfDnsZoneModel" });
   }
 }
-function __c6(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6852,14 +7192,14 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "LoadBalancerAttachedZoneModel" });
     case 2:
-      return S.Array(__S(97, __c6, 1));
+      return S.Array(__S(209, __c13, 1));
     case 3:
-      return S.suspend(() => __S(98, __c6, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(210, __c13, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListLoadBalancerPullZonesResponse",
       });
   }
 }
-function __c7(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6869,14 +7209,14 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/loadbalancer", code: 200 })),
       ).annotate({ identifier: "ListLoadBalancersRequest" });
     case 1:
-      return S.Array(__S(1521, __c95, 1));
+      return S.Array(__S(1633, __c102, 1));
     case 2:
-      return S.suspend(() => __S(113, __c7, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(225, __c14, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListLoadBalancersResponse",
       });
   }
 }
-function __c8(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6900,14 +7240,14 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "PaymentRequestModel" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(241, __c15, 1));
     case 3:
-      return S.suspend(() => __S(130, __c8, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(242, __c15, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPaymentRequestsResponse",
       });
   }
 }
-function __c9(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6921,7 +7261,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Items: S.NullOr(__S(1200, __c75, 0)),
+          Items: S.NullOr(__S(1312, __c82, 0)),
           CurrentPage: S.optional(S.Number),
           TotalItems: S.optional(S.Number),
           HasMoreItems: S.optional(S.Boolean),
@@ -6929,7 +7269,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "PaginationListModelOfPullZoneModel" });
   }
 }
-function __c10(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6950,14 +7290,14 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "RegionModel" });
     case 2:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(273, __c17, 1));
     case 3:
-      return S.suspend(() => __S(162, __c10, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(274, __c17, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListRegionsResponse",
       });
   }
 }
-function __c11(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6967,11 +7307,11 @@ function __c11(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/apikey/scoped", code: 200 })),
       ).annotate({ identifier: "ListScopedApiKeysRequest" });
     case 1:
-      return S.Array(__S(2147, __c134, 3));
+      return S.Array(__S(2259, __c141, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Items: S.NullOr(__S(177, __c11, 1)),
+          Items: S.NullOr(__S(289, __c18, 1)),
           CurrentPage: S.optional(S.Number),
           TotalItems: S.optional(S.Number),
           HasMoreItems: S.optional(S.Boolean),
@@ -6979,7 +7319,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "PaginationListModelOfGetScopedApiKeyResponse" });
   }
 }
-function __c12(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7002,14 +7342,14 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "StorageRegionModel" });
     case 2:
-      return S.Array(__S(193, __c12, 1));
+      return S.Array(__S(305, __c19, 1));
     case 3:
-      return S.suspend(() => __S(194, __c12, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(306, __c19, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListStorageZoneRegionsResponse",
       });
   }
 }
-function __c13(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7021,11 +7361,11 @@ function __c13(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/storagezone", code: 200 })),
       ).annotate({ identifier: "ListStorageZonesRequest" });
     case 1:
-      return S.Array(__S(1216, __c76, 0));
+      return S.Array(__S(1328, __c83, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Items: S.NullOr(__S(209, __c13, 1)),
+          Items: S.NullOr(__S(321, __c20, 1)),
           CurrentPage: S.optional(S.Number),
           TotalItems: S.optional(S.Number),
           HasMoreItems: S.optional(S.Boolean),
@@ -7033,7 +7373,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "PaginationListModelOfStorageZoneModel" });
   }
 }
-function __c14(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7044,11 +7384,11 @@ function __c14(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/videolibrary", code: 200 })),
       ).annotate({ identifier: "ListVideoLibrariesRequest" });
     case 1:
-      return S.Array(__S(1257, __c78, 9));
+      return S.Array(__S(1369, __c85, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Items: S.NullOr(__S(225, __c14, 1)),
+          Items: S.NullOr(__S(337, __c21, 1)),
           CurrentPage: S.optional(S.Number),
           TotalItems: S.optional(S.Number),
           HasMoreItems: S.optional(S.Boolean),
@@ -7056,7 +7396,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "PaginationListModelOfVideoLibraryModel" });
   }
 }
-function __c15(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7073,14 +7413,14 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "VideoLibraryLanguage" });
     case 2:
-      return S.Array(__S(241, __c15, 1));
+      return S.Array(__S(353, __c22, 1));
     case 3:
-      return S.suspend(() => __S(242, __c15, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(354, __c22, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListVideoLibraryLanguagesResponse",
       });
   }
 }
-function __c16(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7091,7 +7431,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "LoadFreeCertificateRequest" });
   }
 }
-function __c17(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7103,12 +7443,12 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.Number.pipe(T.Label()),
-          body: S.optional(S.NullOr(__S(272, __c17, 0)).pipe(T.HttpBody())),
+          body: S.optional(S.NullOr(__S(384, __c24, 0)).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/pullzone/{id}/purgeCache", code: 200 })),
       ).annotate({ identifier: "PurgePullZoneCacheRequest" });
   }
 }
-function __c18(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7120,7 +7460,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "PurgeUrlRequest" });
   }
 }
-function __c19(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7131,7 +7471,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "RemovePullZoneAllowedReferrerRequest" });
   }
 }
-function __c20(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7142,7 +7482,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "RemovePullZoneBlockedIpRequest" });
   }
 }
-function __c21(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7153,7 +7493,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "RemovePullZoneBlockedReferrerRequest" });
   }
 }
-function __c22(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7164,7 +7504,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "RemovePullZoneCertificateRequest" });
   }
 }
-function __c23(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7175,18 +7515,18 @@ function __c23(j: number): any {
       ).annotate({ identifier: "RemovePullZoneHostnameRequest" });
   }
 }
-function __c24(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.Number.pipe(T.Label()),
-          keys: S.optional(__S(976, __c61, 0).pipe(T.Query())),
+          keys: S.optional(__S(1088, __c68, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/pullzone/{id}/tags", code: 200 })),
       ).annotate({ identifier: "RemovePullZoneTagsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7199,7 +7539,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "RemoveVideoLibraryAllowedReferrerRequest" });
   }
 }
-function __c26(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7212,7 +7552,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "RemoveVideoLibraryBlockedReferrerRequest" });
   }
 }
-function __c27(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7224,7 +7564,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "RequestExternalDnsCertificateRequest" });
   }
 }
-function __c28(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -7232,7 +7572,7 @@ function __c28(j: number): any {
       });
   }
 }
-function __c29(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7244,7 +7584,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "RequestExternalHttpCertificateRequest" });
   }
 }
-function __c30(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7255,7 +7595,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ResetPullZoneSecurityKeyRequest" });
   }
 }
-function __c31(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7265,7 +7605,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ResetStorageZonePasswordRequest" });
   }
 }
-function __c32(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7275,7 +7615,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ResetStorageZoneReadOnlyPasswordRequest" });
   }
 }
-function __c33(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7285,7 +7625,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "ResetVideoLibraryApiKeyRequest" });
   }
 }
-function __c34(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7301,7 +7641,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ResetVideoLibraryLiveAutoCreateStreamKeyRequest" });
   }
 }
-function __c35(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7313,7 +7653,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ResetVideoLibraryReadOnlyApiKeyRequest" });
   }
 }
-function __c36(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7329,7 +7669,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ResetVideoLibraryWebhookSigningSecretRequest" });
   }
 }
-function __c37(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7346,7 +7686,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "ResolvedDnsZoneModel" });
   }
 }
-function __c38(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7365,7 +7705,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "SetPullZoneEdgeRuleEnabledRequest" });
   }
 }
-function __c39(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7377,7 +7717,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "SetPullZoneForceSSLRequest" });
   }
 }
-function __c40(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7395,7 +7735,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DnsZoneRecordScanTriggerResponse" });
   }
 }
-function __c41(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7420,7 +7760,7 @@ function __c41(j: number): any {
           LatencyZone: S.optional(S.NullOr(S.String)),
           SmartRoutingType: S.optional(S.NullOr(S.Number)),
           Disabled: S.optional(S.NullOr(S.Boolean)),
-          EnviromentalVariables: S.optional(S.NullOr(__S(817, __c51, 1))),
+          EnviromentalVariables: S.optional(S.NullOr(__S(929, __c58, 1))),
           Comment: S.optional(S.NullOr(S.String)),
           AutoSslIssuance: S.optional(S.NullOr(S.Boolean)),
           Id: S.optional(S.Number),
@@ -7428,7 +7768,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "UpdateDnsRecordRequest" });
   }
 }
-function __c42(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7446,7 +7786,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "UpdateDnsZoneRequest" });
   }
 }
-function __c43(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7459,7 +7799,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "UpdateLoadBalancerRequest" });
   }
 }
-function __c44(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7473,8 +7813,8 @@ function __c44(j: number): any {
           OriginType: S.optional(S.NullOr(S.Number)),
           EdgeScriptId: S.optional(S.NullOr(S.Number)),
           StorageZoneId: S.optional(S.NullOr(S.Number)),
-          StandardOrigin: S.optional(S.NullOr(__S(912, __c57, 0))),
-          MagicContainersOrigin: S.optional(S.NullOr(__S(913, __c57, 1))),
+          StandardOrigin: S.optional(S.NullOr(__S(1024, __c64, 0))),
+          MagicContainersOrigin: S.optional(S.NullOr(__S(1025, __c64, 1))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7485,7 +7825,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "UpdateLoadBalancerOriginRequest" });
   }
 }
-function __c45(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7494,7 +7834,7 @@ function __c45(j: number): any {
           id: S.Number.pipe(T.Label()),
           Name: S.optional(S.NullOr(S.String)),
           Enabled: S.optional(S.NullOr(S.Boolean)),
-          HealthCheckSettings: S.optional(S.NullOr(__S(944, __c59, 0))),
+          HealthCheckSettings: S.optional(S.NullOr(__S(1056, __c66, 0))),
           OriginLoadBalancingMethod: S.optional(S.NullOr(S.Number)),
           Latitude: S.optional(S.NullOr(S.Number)),
           Longitude: S.optional(S.NullOr(S.Number)),
@@ -7510,17 +7850,17 @@ function __c45(j: number): any {
       ).annotate({ identifier: "UpdateLoadBalancerOriginGroupRequest" });
   }
 }
-function __c46(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.Number.pipe(T.Label()),
           OriginUrl: S.optional(S.NullOr(S.String)),
-          AllowedReferrers: S.optional(S.NullOr(__S(976, __c61, 0))),
-          BlockedReferrers: S.optional(S.NullOr(__S(976, __c61, 0))),
+          AllowedReferrers: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          BlockedReferrers: S.optional(S.NullOr(__S(1088, __c68, 0))),
           BlockNoneReferrer: S.optional(S.NullOr(S.Boolean)),
-          BlockedIps: S.optional(S.NullOr(__S(976, __c61, 0))),
+          BlockedIps: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableGeoZoneUS: S.optional(S.NullOr(S.Boolean)),
           EnableGeoZoneEU: S.optional(S.NullOr(S.Boolean)),
           EnableGeoZoneASIA: S.optional(S.NullOr(S.Boolean)),
@@ -7541,11 +7881,11 @@ function __c46(j: number): any {
           ZoneSecurityIncludeHashRemoteIP: S.optional(S.NullOr(S.Boolean)),
           IgnoreQueryStrings: S.optional(S.NullOr(S.Boolean)),
           MonthlyBandwidthLimit: S.optional(S.NullOr(S.Number)),
-          AccessControlOriginHeaderExtensions: S.optional(S.NullOr(__S(976, __c61, 0))),
+          AccessControlOriginHeaderExtensions: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableAccessControlOriginHeader: S.optional(S.NullOr(S.Boolean)),
           DisableCookies: S.optional(S.NullOr(S.Boolean)),
-          BudgetRedirectedCountries: S.optional(S.NullOr(__S(976, __c61, 0))),
-          BlockedCountries: S.optional(S.NullOr(__S(976, __c61, 0))),
+          BudgetRedirectedCountries: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          BlockedCountries: S.optional(S.NullOr(__S(1088, __c68, 0))),
           CacheControlMaxAgeOverride: S.optional(S.NullOr(S.Number)),
           CacheControlPublicMaxAgeOverride: S.optional(S.NullOr(S.Number)),
           CacheControlBrowserMaxAgeOverride: S.optional(S.NullOr(S.Number)),
@@ -7604,7 +7944,7 @@ function __c46(j: number): any {
           OptimizerWatermarkOffset: S.optional(S.NullOr(S.Number)),
           OptimizerWatermarkMinImageSize: S.optional(S.NullOr(S.Number)),
           OptimizerAutomaticOptimizationEnabled: S.optional(S.NullOr(S.Boolean)),
-          OptimizerClasses: S.optional(S.NullOr(__S(1026, __c64, 2))),
+          OptimizerClasses: S.optional(S.NullOr(__S(1138, __c71, 2))),
           OptimizerForceClasses: S.optional(S.NullOr(S.Boolean)),
           OptimizerStaticHtmlEnabled: S.optional(S.NullOr(S.Boolean)),
           OptimizerStaticHtmlWordPressPath: S.optional(S.NullOr(S.String)),
@@ -7621,11 +7961,11 @@ function __c46(j: number): any {
           OriginRetryDelay: S.optional(S.NullOr(S.Number)),
           DnsOriginPort: S.optional(S.NullOr(S.Number)),
           DnsOriginScheme: S.optional(S.NullOr(S.String)),
-          QueryStringVaryParameters: S.optional(S.NullOr(__S(976, __c61, 0))),
+          QueryStringVaryParameters: S.optional(S.NullOr(__S(1088, __c68, 0))),
           OriginShieldEnableConcurrencyLimit: S.optional(S.NullOr(S.Boolean)),
           OriginShieldMaxConcurrentRequests: S.optional(S.NullOr(S.Number)),
           EnableCookieVary: S.optional(S.NullOr(S.Boolean)),
-          CookieVaryParameters: S.optional(S.NullOr(__S(976, __c61, 0))),
+          CookieVaryParameters: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableSafeHop: S.optional(S.NullOr(S.Boolean)),
           OriginShieldQueueMaxWaitTime: S.optional(S.NullOr(S.Number)),
           OriginShieldMaxQueuedRequests: S.optional(S.NullOr(S.Number)),
@@ -7649,7 +7989,7 @@ function __c46(j: number): any {
           RequestCoalescingTimeout: S.optional(S.NullOr(S.Number)),
           DisableLetsEncrypt: S.optional(S.NullOr(S.Boolean)),
           EnableBunnyImageAi: S.optional(S.NullOr(S.Boolean)),
-          BunnyAiImageBlueprints: S.optional(S.NullOr(__S(1026, __c64, 2))),
+          BunnyAiImageBlueprints: S.optional(S.NullOr(__S(1138, __c71, 2))),
           PreloadingScreenEnabled: S.optional(S.NullOr(S.Boolean)),
           PreloadingScreenCode: S.optional(S.NullOr(S.String)),
           PreloadingScreenLogoUrl: S.optional(S.NullOr(S.String)),
@@ -7657,7 +7997,7 @@ function __c46(j: number): any {
           PreloadingScreenTheme: S.optional(S.NullOr(S.Number)),
           PreloadingScreenCodeEnabled: S.optional(S.NullOr(S.Boolean)),
           PreloadingScreenDelay: S.optional(S.NullOr(S.Number)),
-          RoutingFilters: S.optional(S.NullOr(__S(976, __c61, 0))),
+          RoutingFilters: S.optional(S.NullOr(__S(1088, __c68, 0))),
           StickySessionType: S.optional(S.NullOr(S.Number)),
           StickySessionCookieName: S.optional(S.NullOr(S.String)),
           StickySessionClientHeaders: S.optional(S.NullOr(S.String)),
@@ -7670,7 +8010,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "UpdatePullZoneRequest" });
   }
 }
-function __c47(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7682,7 +8022,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UpdatePullZonePrivateKeyTypeRequest" });
   }
 }
-function __c48(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7690,7 +8030,7 @@ function __c48(j: number): any {
           id: S.Number.pipe(T.Label()),
           FtpEnabled: S.optional(S.NullOr(S.Boolean)),
           SftpEnabled: S.optional(S.NullOr(S.Boolean)),
-          ReplicationZones: S.optional(S.NullOr(__S(976, __c61, 0))),
+          ReplicationZones: S.optional(S.NullOr(__S(1088, __c68, 0))),
           OriginUrl: S.optional(S.NullOr(S.String)),
           Custom404FilePath: S.optional(S.NullOr(S.String)),
           Rewrite404To200: S.optional(S.NullOr(S.Boolean)),
@@ -7698,7 +8038,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "UpdateStorageZoneRequest" });
   }
 }
-function __c49(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7718,8 +8058,8 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Enabled: S.optional(S.NullOr(S.Boolean)),
-          AllowedCountries: S.optional(S.NullOr(__S(976, __c61, 0))),
-          BlockedCountries: S.optional(S.NullOr(__S(976, __c61, 0))),
+          AllowedCountries: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          BlockedCountries: S.optional(S.NullOr(__S(1088, __c68, 0))),
         }),
       ).annotate({ identifier: "VideoGeoBlockingUpdateModel" });
     case 3:
@@ -7769,7 +8109,7 @@ function __c49(j: number): any {
           EnableTranscribingDescriptionGeneration: S.optional(S.NullOr(S.Boolean)),
           EnableTranscribingChaptersGeneration: S.optional(S.NullOr(S.Boolean)),
           EnableTranscribingMomentsGeneration: S.optional(S.NullOr(S.Boolean)),
-          TranscribingCaptionLanguages: S.optional(S.NullOr(__S(976, __c61, 0))),
+          TranscribingCaptionLanguages: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableCaptionsInPlaylist: S.optional(S.NullOr(S.Boolean)),
           RememberPlayerPosition: S.optional(S.NullOr(S.Boolean)),
           EnableMultiAudioTrackSupport: S.optional(S.NullOr(S.Boolean)),
@@ -7777,20 +8117,20 @@ function __c49(j: number): any {
           JitEncodingEnabled: S.optional(S.NullOr(S.Boolean)),
           EncodingTier: S.optional(S.NullOr(S.Number)),
           OutputCodecs: S.optional(S.NullOr(S.String)),
-          AppleFairPlayDrm: S.optional(S.NullOr(__S(784, __c49, 0))),
-          GoogleWidevineDrm: S.optional(S.NullOr(__S(785, __c49, 1))),
+          AppleFairPlayDrm: S.optional(S.NullOr(__S(896, __c56, 0))),
+          GoogleWidevineDrm: S.optional(S.NullOr(__S(897, __c56, 1))),
           PlayerVersion: S.optional(S.NullOr(S.Number)),
           RemoveMetadataFromFallbackVideos: S.optional(S.NullOr(S.Boolean)),
           ScaleVideoUsingBothDimensions: S.optional(S.NullOr(S.Boolean)),
           ExposeOriginals: S.optional(S.NullOr(S.Boolean)),
           ExposeVideoMetadata: S.optional(S.NullOr(S.Boolean)),
           EnableCompactControls: S.optional(S.NullOr(S.Boolean)),
-          GeoBlocking: S.optional(S.NullOr(__S(786, __c49, 2))),
+          GeoBlocking: S.optional(S.NullOr(__S(898, __c56, 2))),
         }).pipe(T.Http({ method: "POST", uri: "/videolibrary/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateVideoLibraryRequest" });
   }
 }
-function __c50(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7814,14 +8154,14 @@ function __c50(j: number): any {
           LatencyZone: S.optional(S.NullOr(S.String)),
           SmartRoutingType: S.optional(S.NullOr(S.Number)),
           Disabled: S.optional(S.NullOr(S.Boolean)),
-          EnviromentalVariables: S.optional(S.NullOr(__S(817, __c51, 1))),
+          EnviromentalVariables: S.optional(S.NullOr(__S(929, __c58, 1))),
           Comment: S.optional(S.NullOr(S.String)),
           AutoSslIssuance: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "PUT", uri: "/dnszone/{zoneId}/records", code: 200 })),
       ).annotate({ identifier: "AddDnsRecordRequest" });
   }
 }
-function __c51(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7831,10 +8171,10 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "DnsRecordEnviromentalVariableModel" });
     case 1:
-      return S.Array(__S(816, __c51, 0));
+      return S.Array(__S(928, __c58, 0));
   }
 }
-function __c52(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7871,13 +8211,13 @@ function __c52(j: number): any {
           Accelerated: S.optional(S.Boolean),
           AcceleratedPullZoneId: S.optional(S.Number),
           LinkName: S.optional(S.NullOr(S.String)),
-          IPGeoLocationInfo: S.optional(S.NullOr(__S(832, __c52, 0))),
-          GeolocationInfo: S.optional(S.NullOr(__S(833, __c52, 1))),
+          IPGeoLocationInfo: S.optional(S.NullOr(__S(944, __c59, 0))),
+          GeolocationInfo: S.optional(S.NullOr(__S(945, __c59, 1))),
           MonitorStatus: S.optional(S.Number),
           MonitorType: S.optional(S.Number),
           GeolocationLatitude: S.optional(S.Number),
           GeolocationLongitude: S.optional(S.Number),
-          EnviromentalVariables: S.optional(S.NullOr(__S(817, __c51, 1))),
+          EnviromentalVariables: S.optional(S.NullOr(__S(929, __c58, 1))),
           LatencyZone: S.optional(S.NullOr(S.String)),
           SmartRoutingType: S.optional(S.Number),
           Disabled: S.optional(S.Boolean),
@@ -7888,7 +8228,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "DnsRecordModel" });
   }
 }
-function __c53(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7911,36 +8251,36 @@ function __c53(j: number): any {
           LatencyZone: S.optional(S.NullOr(S.String)),
           SmartRoutingType: S.optional(S.NullOr(S.Number)),
           Disabled: S.optional(S.NullOr(S.Boolean)),
-          EnviromentalVariables: S.optional(S.NullOr(__S(817, __c51, 1))),
+          EnviromentalVariables: S.optional(S.NullOr(__S(929, __c58, 1))),
           Comment: S.optional(S.NullOr(S.String)),
           AutoSslIssuance: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "AddDnsRecordModel" });
     case 1:
-      return S.Array(__S(848, __c53, 0));
+      return S.Array(__S(960, __c60, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Domain: S.String,
-          Records: S.optional(S.NullOr(__S(849, __c53, 1))),
+          Records: S.optional(S.NullOr(__S(961, __c60, 1))),
         }).pipe(T.Http({ method: "POST", uri: "/dnszone", code: 200 })),
       ).annotate({ identifier: "AddDnsZoneRequest" });
   }
 }
-function __c54(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(834, __c52, 2));
+      return S.Array(__S(946, __c59, 2));
   }
 }
-function __c55(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Id: S.optional(S.Number),
           Domain: S.optional(S.NullOr(S.String)),
-          Records: S.optional(S.NullOr(__S(864, __c54, 0))),
+          Records: S.optional(S.NullOr(__S(976, __c61, 0))),
           DateModified: S.optional(S.String),
           DateCreated: S.optional(S.String),
           NameserversDetected: S.optional(S.Boolean),
@@ -7958,7 +8298,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "DnsZoneModel" });
   }
 }
-function __c56(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7971,8 +8311,8 @@ function __c56(j: number): any {
           OriginType: S.optional(S.NullOr(S.Number)),
           EdgeScriptId: S.optional(S.NullOr(S.Number)),
           StorageZoneId: S.optional(S.NullOr(S.Number)),
-          StandardOrigin: S.optional(S.NullOr(__S(912, __c57, 0))),
-          MagicContainersOrigin: S.optional(S.NullOr(__S(913, __c57, 1))),
+          StandardOrigin: S.optional(S.NullOr(__S(1024, __c64, 0))),
+          MagicContainersOrigin: S.optional(S.NullOr(__S(1025, __c64, 1))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7983,7 +8323,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "AddLoadBalancerOriginRequest" });
   }
 }
-function __c57(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8011,13 +8351,13 @@ function __c57(j: number): any {
           OriginType: S.optional(S.Number),
           EdgeScriptId: S.optional(S.NullOr(S.Number)),
           StorageZoneId: S.optional(S.NullOr(S.Number)),
-          StandardOrigin: S.optional(S.NullOr(__S(912, __c57, 0))),
-          MagicContainersOrigin: S.optional(S.NullOr(__S(913, __c57, 1))),
+          StandardOrigin: S.optional(S.NullOr(__S(1024, __c64, 0))),
+          MagicContainersOrigin: S.optional(S.NullOr(__S(1025, __c64, 1))),
         }),
       ).annotate({ identifier: "LoadBalancerOriginModel" });
   }
 }
-function __c58(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8025,7 +8365,7 @@ function __c58(j: number): any {
           loadBalancerId: S.Number.pipe(T.Label()),
           Name: S.optional(S.NullOr(S.String)),
           Enabled: S.optional(S.NullOr(S.Boolean)),
-          HealthCheckSettings: S.optional(S.NullOr(__S(944, __c59, 0))),
+          HealthCheckSettings: S.optional(S.NullOr(__S(1056, __c66, 0))),
           OriginLoadBalancingMethod: S.optional(S.NullOr(S.Number)),
           Latitude: S.optional(S.NullOr(S.Number)),
           Longitude: S.optional(S.NullOr(S.Number)),
@@ -8037,7 +8377,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "AddLoadBalancerOriginGroupRequest" });
   }
 }
-function __c59(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8047,7 +8387,7 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "HealthCheckSettings" });
     case 1:
-      return S.Array(__S(914, __c57, 2));
+      return S.Array(__S(1026, __c64, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8059,13 +8399,13 @@ function __c59(j: number): any {
           Weight: S.optional(S.Number),
           Priority: S.optional(S.Number),
           OriginLoadBalancingMethod: S.optional(S.Number),
-          Origins: S.optional(S.NullOr(__S(945, __c59, 1))),
-          HealthCheckSettings: S.optional(S.NullOr(__S(944, __c59, 0))),
+          Origins: S.optional(S.NullOr(__S(1057, __c66, 1))),
+          HealthCheckSettings: S.optional(S.NullOr(__S(1056, __c66, 0))),
         }),
       ).annotate({ identifier: "LoadBalancerOriginGroupModel" });
   }
 }
-function __c60(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8076,8 +8416,8 @@ function __c60(j: number): any {
           ActionParameter1: S.optional(S.NullOr(S.String)),
           ActionParameter2: S.optional(S.NullOr(S.String)),
           ActionParameter3: S.optional(S.NullOr(S.String)),
-          Triggers: S.optional(S.NullOr(__S(993, __c62, 1))),
-          ExtraActions: S.optional(S.NullOr(__S(995, __c62, 3))),
+          Triggers: S.optional(S.NullOr(__S(1105, __c69, 1))),
+          ExtraActions: S.optional(S.NullOr(__S(1107, __c69, 3))),
           TriggerMatchingType: S.optional(S.Number),
           Description: S.optional(S.NullOr(S.String)),
           Enabled: S.optional(S.Boolean),
@@ -8093,25 +8433,25 @@ function __c60(j: number): any {
       ).annotate({ identifier: "AddOrUpdatePullZoneEdgeRuleRequest" });
   }
 }
-function __c61(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c62(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Type: S.optional(S.Number),
-          PatternMatches: S.optional(S.NullOr(__S(976, __c61, 0))),
+          PatternMatches: S.optional(S.NullOr(__S(1088, __c68, 0))),
           PatternMatchingType: S.optional(S.Number),
           Parameter1: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "Trigger" });
     case 1:
-      return S.Array(__S(992, __c62, 0));
+      return S.Array(__S(1104, __c69, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8122,7 +8462,7 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "EdgeRuleV2ActionModel" });
     case 3:
-      return S.Array(__S(994, __c62, 2));
+      return S.Array(__S(1106, __c69, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -8131,8 +8471,8 @@ function __c62(j: number): any {
           ActionParameter1: S.optional(S.NullOr(S.String)),
           ActionParameter2: S.optional(S.NullOr(S.String)),
           ActionParameter3: S.optional(S.NullOr(S.String)),
-          Triggers: S.optional(S.NullOr(__S(993, __c62, 1))),
-          ExtraActions: S.optional(S.NullOr(__S(995, __c62, 3))),
+          Triggers: S.optional(S.NullOr(__S(1105, __c69, 1))),
+          ExtraActions: S.optional(S.NullOr(__S(1107, __c69, 3))),
           TriggerMatchingType: S.optional(S.Number),
           Description: S.optional(S.NullOr(S.String)),
           Enabled: S.optional(S.Boolean),
@@ -8142,16 +8482,16 @@ function __c62(j: number): any {
       ).annotate({ identifier: "EdgeRuleV2Model" });
   }
 }
-function __c63(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           OriginUrl: S.optional(S.NullOr(S.String)),
-          AllowedReferrers: S.optional(S.NullOr(__S(976, __c61, 0))),
-          BlockedReferrers: S.optional(S.NullOr(__S(976, __c61, 0))),
+          AllowedReferrers: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          BlockedReferrers: S.optional(S.NullOr(__S(1088, __c68, 0))),
           BlockNoneReferrer: S.optional(S.NullOr(S.Boolean)),
-          BlockedIps: S.optional(S.NullOr(__S(976, __c61, 0))),
+          BlockedIps: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableGeoZoneUS: S.optional(S.NullOr(S.Boolean)),
           EnableGeoZoneEU: S.optional(S.NullOr(S.Boolean)),
           EnableGeoZoneASIA: S.optional(S.NullOr(S.Boolean)),
@@ -8172,11 +8512,11 @@ function __c63(j: number): any {
           ZoneSecurityIncludeHashRemoteIP: S.optional(S.NullOr(S.Boolean)),
           IgnoreQueryStrings: S.optional(S.NullOr(S.Boolean)),
           MonthlyBandwidthLimit: S.optional(S.NullOr(S.Number)),
-          AccessControlOriginHeaderExtensions: S.optional(S.NullOr(__S(976, __c61, 0))),
+          AccessControlOriginHeaderExtensions: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableAccessControlOriginHeader: S.optional(S.NullOr(S.Boolean)),
           DisableCookies: S.optional(S.NullOr(S.Boolean)),
-          BudgetRedirectedCountries: S.optional(S.NullOr(__S(976, __c61, 0))),
-          BlockedCountries: S.optional(S.NullOr(__S(976, __c61, 0))),
+          BudgetRedirectedCountries: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          BlockedCountries: S.optional(S.NullOr(__S(1088, __c68, 0))),
           CacheControlMaxAgeOverride: S.optional(S.NullOr(S.Number)),
           CacheControlPublicMaxAgeOverride: S.optional(S.NullOr(S.Number)),
           CacheControlBrowserMaxAgeOverride: S.optional(S.NullOr(S.Number)),
@@ -8235,7 +8575,7 @@ function __c63(j: number): any {
           OptimizerWatermarkOffset: S.optional(S.NullOr(S.Number)),
           OptimizerWatermarkMinImageSize: S.optional(S.NullOr(S.Number)),
           OptimizerAutomaticOptimizationEnabled: S.optional(S.NullOr(S.Boolean)),
-          OptimizerClasses: S.optional(S.NullOr(__S(1026, __c64, 2))),
+          OptimizerClasses: S.optional(S.NullOr(__S(1138, __c71, 2))),
           OptimizerForceClasses: S.optional(S.NullOr(S.Boolean)),
           OptimizerStaticHtmlEnabled: S.optional(S.NullOr(S.Boolean)),
           OptimizerStaticHtmlWordPressPath: S.optional(S.NullOr(S.String)),
@@ -8252,11 +8592,11 @@ function __c63(j: number): any {
           OriginRetryDelay: S.optional(S.NullOr(S.Number)),
           DnsOriginPort: S.optional(S.NullOr(S.Number)),
           DnsOriginScheme: S.optional(S.NullOr(S.String)),
-          QueryStringVaryParameters: S.optional(S.NullOr(__S(976, __c61, 0))),
+          QueryStringVaryParameters: S.optional(S.NullOr(__S(1088, __c68, 0))),
           OriginShieldEnableConcurrencyLimit: S.optional(S.NullOr(S.Boolean)),
           OriginShieldMaxConcurrentRequests: S.optional(S.NullOr(S.Number)),
           EnableCookieVary: S.optional(S.NullOr(S.Boolean)),
-          CookieVaryParameters: S.optional(S.NullOr(__S(976, __c61, 0))),
+          CookieVaryParameters: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableSafeHop: S.optional(S.NullOr(S.Boolean)),
           OriginShieldQueueMaxWaitTime: S.optional(S.NullOr(S.Number)),
           OriginShieldMaxQueuedRequests: S.optional(S.NullOr(S.Number)),
@@ -8280,7 +8620,7 @@ function __c63(j: number): any {
           RequestCoalescingTimeout: S.optional(S.NullOr(S.Number)),
           DisableLetsEncrypt: S.optional(S.NullOr(S.Boolean)),
           EnableBunnyImageAi: S.optional(S.NullOr(S.Boolean)),
-          BunnyAiImageBlueprints: S.optional(S.NullOr(__S(1026, __c64, 2))),
+          BunnyAiImageBlueprints: S.optional(S.NullOr(__S(1138, __c71, 2))),
           PreloadingScreenEnabled: S.optional(S.NullOr(S.Boolean)),
           PreloadingScreenCode: S.optional(S.NullOr(S.String)),
           PreloadingScreenLogoUrl: S.optional(S.NullOr(S.String)),
@@ -8288,7 +8628,7 @@ function __c63(j: number): any {
           PreloadingScreenTheme: S.optional(S.NullOr(S.Number)),
           PreloadingScreenCodeEnabled: S.optional(S.NullOr(S.Boolean)),
           PreloadingScreenDelay: S.optional(S.NullOr(S.Number)),
-          RoutingFilters: S.optional(S.NullOr(__S(976, __c61, 0))),
+          RoutingFilters: S.optional(S.NullOr(__S(1088, __c68, 0))),
           StickySessionType: S.optional(S.NullOr(S.Number)),
           StickySessionCookieName: S.optional(S.NullOr(S.String)),
           StickySessionClientHeaders: S.optional(S.NullOr(S.String)),
@@ -8302,7 +8642,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "AddPullZoneRequest" });
   }
 }
-function __c64(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -8310,11 +8650,11 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.NullOr(S.String)),
-          Properties: S.optional(S.NullOr(__S(1024, __c64, 0))),
+          Properties: S.optional(S.NullOr(__S(1136, __c71, 0))),
         }),
       ).annotate({ identifier: "PullZoneOptimizerClassModel" });
     case 2:
-      return S.Array(__S(1025, __c64, 1));
+      return S.Array(__S(1137, __c71, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8331,9 +8671,9 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "HostnameModel" });
     case 4:
-      return S.Array(__S(1027, __c64, 3));
+      return S.Array(__S(1139, __c71, 3));
     case 5:
-      return S.Array(__S(996, __c62, 4));
+      return S.Array(__S(1108, __c69, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -8342,16 +8682,16 @@ function __c64(j: number): any {
           OriginUrl: S.optional(S.NullOr(S.String)),
           Enabled: S.optional(S.Boolean),
           Suspended: S.optional(S.Boolean),
-          Hostnames: S.optional(S.NullOr(__S(1028, __c64, 4))),
+          Hostnames: S.optional(S.NullOr(__S(1140, __c71, 4))),
           StorageZoneId: S.optional(S.Number),
           EdgeScriptId: S.optional(S.Number),
           EdgeScriptExecutionPhase: S.optional(S.Number),
           MiddlewareScriptId: S.optional(S.NullOr(S.Number)),
           MagicContainersAppId: S.optional(S.NullOr(S.String)),
           MagicContainersEndpointId: S.optional(S.NullOr(S.String)),
-          AllowedReferrers: S.optional(S.NullOr(__S(976, __c61, 0))),
-          BlockedReferrers: S.optional(S.NullOr(__S(976, __c61, 0))),
-          BlockedIps: S.optional(S.NullOr(__S(976, __c61, 0))),
+          AllowedReferrers: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          BlockedReferrers: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          BlockedIps: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableGeoZoneUS: S.optional(S.Boolean),
           EnableGeoZoneEU: S.optional(S.Boolean),
           EnableGeoZoneASIA: S.optional(S.Boolean),
@@ -8368,11 +8708,11 @@ function __c64(j: number): any {
           AddHostHeader: S.optional(S.Boolean),
           OriginHostHeader: S.optional(S.NullOr(S.String)),
           Type: S.optional(S.Number),
-          AccessControlOriginHeaderExtensions: S.optional(S.NullOr(__S(976, __c61, 0))),
+          AccessControlOriginHeaderExtensions: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableAccessControlOriginHeader: S.optional(S.Boolean),
           DisableCookies: S.optional(S.Boolean),
-          BudgetRedirectedCountries: S.optional(S.NullOr(__S(976, __c61, 0))),
-          BlockedCountries: S.optional(S.NullOr(__S(976, __c61, 0))),
+          BudgetRedirectedCountries: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          BlockedCountries: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableOriginShield: S.optional(S.Boolean),
           CacheControlMaxAgeOverride: S.optional(S.Number),
           CacheControlPublicMaxAgeOverride: S.optional(S.Number),
@@ -8389,14 +8729,14 @@ function __c64(j: number): any {
           EnableLogging: S.optional(S.Boolean),
           EnableCacheSlice: S.optional(S.Boolean),
           EnableSmartCache: S.optional(S.Boolean),
-          EdgeRules: S.optional(S.NullOr(__S(1029, __c64, 5))),
+          EdgeRules: S.optional(S.NullOr(__S(1141, __c71, 5))),
           EnableWebPVary: S.optional(S.Boolean),
           EnableAvifVary: S.optional(S.Boolean),
           EnableCountryCodeVary: S.optional(S.Boolean),
           EnableCountryStateCodeVary: S.optional(S.Boolean),
           EnableMobileVary: S.optional(S.Boolean),
           EnableCookieVary: S.optional(S.Boolean),
-          CookieVaryParameters: S.optional(S.NullOr(__S(976, __c61, 0))),
+          CookieVaryParameters: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableHostnameVary: S.optional(S.Boolean),
           CnameDomain: S.optional(S.NullOr(S.String)),
           AWSSigningEnabled: S.optional(S.Boolean),
@@ -8457,14 +8797,14 @@ function __c64(j: number): any {
           OriginRetryConnectionTimeout: S.optional(S.Boolean),
           OriginRetryResponseTimeout: S.optional(S.Boolean),
           OriginRetryDelay: S.optional(S.Number),
-          QueryStringVaryParameters: S.optional(S.NullOr(__S(976, __c61, 0))),
+          QueryStringVaryParameters: S.optional(S.NullOr(__S(1088, __c68, 0))),
           OriginShieldEnableConcurrencyLimit: S.optional(S.Boolean),
           OriginShieldMaxConcurrentRequests: S.optional(S.Number),
           EnableSafeHop: S.optional(S.Boolean),
           CacheErrorResponses: S.optional(S.Boolean),
           OriginShieldQueueMaxWaitTime: S.optional(S.Number),
           OriginShieldMaxQueuedRequests: S.optional(S.Number),
-          OptimizerClasses: S.optional(S.NullOr(__S(1026, __c64, 2))),
+          OptimizerClasses: S.optional(S.NullOr(__S(1138, __c71, 2))),
           OptimizerForceClasses: S.optional(S.Boolean),
           OptimizerStaticHtmlEnabled: S.optional(S.Boolean),
           OptimizerStaticHtmlWordPressPath: S.optional(S.NullOr(S.String)),
@@ -8483,7 +8823,7 @@ function __c64(j: number): any {
           OriginLinkValue: S.optional(S.NullOr(S.String)),
           DisableLetsEncrypt: S.optional(S.Boolean),
           EnableBunnyImageAi: S.optional(S.Boolean),
-          BunnyAiImageBlueprints: S.optional(S.NullOr(__S(1026, __c64, 2))),
+          BunnyAiImageBlueprints: S.optional(S.NullOr(__S(1138, __c71, 2))),
           PreloadingScreenEnabled: S.optional(S.Boolean),
           PreloadingScreenShowOnFirstVisit: S.optional(S.Boolean),
           PreloadingScreenCode: S.optional(S.NullOr(S.String)),
@@ -8495,7 +8835,7 @@ function __c64(j: number): any {
           SouthAmericaDiscount: S.optional(S.Number),
           AfricaDiscount: S.optional(S.Number),
           AsiaOceaniaDiscount: S.optional(S.Number),
-          RoutingFilters: S.optional(S.NullOr(__S(976, __c61, 0))),
+          RoutingFilters: S.optional(S.NullOr(__S(1088, __c68, 0))),
           BlockNoneReferrer: S.optional(S.Boolean),
           StickySessionType: S.optional(S.Number),
           StickySessionCookieName: S.optional(S.NullOr(S.String)),
@@ -8512,7 +8852,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "PullZoneModel" });
   }
 }
-function __c65(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8523,7 +8863,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "AddPullZoneAllowedReferrerRequest" });
   }
 }
-function __c66(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -8531,7 +8871,7 @@ function __c66(j: number): any {
       });
   }
 }
-function __c67(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8542,7 +8882,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "AddPullZoneBlockedIpRequest" });
   }
 }
-function __c68(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8553,7 +8893,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "AddPullZoneBlockedReferrerRequest" });
   }
 }
-function __c69(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8566,7 +8906,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "AddPullZoneCertificateRequest" });
   }
 }
-function __c70(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8577,26 +8917,18 @@ function __c70(j: number): any {
       ).annotate({ identifier: "AddPullZoneHostnameRequest" });
   }
 }
-function __c71(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.Number.pipe(T.Label()),
-          Tags: S.optional(S.NullOr(__S(1169, __c73, 1))),
+          Tags: S.optional(S.NullOr(__S(1265, __c79, 1))),
         }).pipe(T.Http({ method: "POST", uri: "/pullzone/{id}/tags", code: 200 })),
       ).annotate({ identifier: "AddPullZoneTagsRequest" });
   }
 }
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => __S(1169, __c73, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "AddPullZoneTagsResponse",
-      });
-  }
-}
-function __c73(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8606,10 +8938,18 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "PullZoneTagModel" });
     case 1:
-      return S.Array(__S(1168, __c73, 0));
+      return S.Array(__S(1264, __c79, 0));
   }
 }
-function __c74(j: number): any {
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => __S(1265, __c79, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "AddPullZoneTagsResponse",
+      });
+  }
+}
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8618,20 +8958,20 @@ function __c74(j: number): any {
           SftpEnabled: S.optional(S.NullOr(S.Boolean)),
           Name: S.String,
           Region: S.String,
-          ReplicationRegions: S.optional(S.NullOr(__S(976, __c61, 0))),
+          ReplicationRegions: S.optional(S.NullOr(__S(1088, __c68, 0))),
           ZoneTier: S.optional(S.Number),
           StorageZoneType: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/storagezone", code: 200 })),
       ).annotate({ identifier: "AddStorageZoneRequest" });
   }
 }
-function __c75(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1030, __c64, 6));
+      return S.Array(__S(1142, __c71, 6));
   }
 }
-function __c76(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8647,8 +8987,8 @@ function __c76(j: number): any {
           StorageUsed: S.optional(S.Number),
           FilesStored: S.optional(S.Number),
           Region: S.optional(S.NullOr(S.String)),
-          ReplicationRegions: S.optional(S.NullOr(__S(976, __c61, 0))),
-          PullZones: S.optional(S.NullOr(__S(1200, __c75, 0))),
+          ReplicationRegions: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          PullZones: S.optional(S.NullOr(__S(1312, __c82, 0))),
           ReadOnlyPassword: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           Rewrite404To200: S.optional(S.Boolean),
           Custom404FilePath: S.optional(S.NullOr(S.String)),
@@ -8663,13 +9003,13 @@ function __c76(j: number): any {
       ).annotate({ identifier: "StorageZoneModel" });
   }
 }
-function __c77(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
-          ReplicationRegions: S.optional(S.NullOr(__S(976, __c61, 0))),
+          ReplicationRegions: S.optional(S.NullOr(__S(1088, __c68, 0))),
           PlayerVersion: S.optional(S.NullOr(S.Number)),
           EncodingTier: S.optional(S.NullOr(S.Number)),
           JitEncodingEnabled: S.optional(S.NullOr(S.Boolean)),
@@ -8681,7 +9021,7 @@ function __c77(j: number): any {
           AllowDirectPlay: S.optional(S.NullOr(S.Boolean)),
           EnableMultiAudioTrackSupport: S.optional(S.NullOr(S.Boolean)),
           EnableTranscribing: S.optional(S.NullOr(S.Boolean)),
-          TranscribingCaptionLanguages: S.optional(S.NullOr(__S(976, __c61, 0))),
+          TranscribingCaptionLanguages: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableTranscribingTitleGeneration: S.optional(S.NullOr(S.Boolean)),
           EnableTranscribingDescriptionGeneration: S.optional(S.NullOr(S.Boolean)),
           EnableTranscribingChaptersGeneration: S.optional(S.NullOr(S.Boolean)),
@@ -8691,7 +9031,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "AddVideoLibraryRequest" });
   }
 }
-function __c78(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8717,8 +9057,8 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Enabled: S.optional(S.Boolean),
-          AllowedCountries: S.optional(S.NullOr(__S(976, __c61, 0))),
-          BlockedCountries: S.optional(S.NullOr(__S(976, __c61, 0))),
+          AllowedCountries: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          BlockedCountries: S.optional(S.NullOr(__S(1088, __c68, 0))),
         }),
       ).annotate({ identifier: "VideoGeoBlocking" });
     case 3:
@@ -8731,7 +9071,7 @@ function __c78(j: number): any {
           DvrEnabled: S.optional(S.Boolean),
           DvrWindowSeconds: S.optional(S.Number),
           PreStreamTrailerVideoId: S.optional(S.NullOr(S.Unknown)),
-          Outputs: S.optional(__S(1251, __c78, 3)),
+          Outputs: S.optional(__S(1363, __c85, 3)),
           StreamType: S.optional(S.Number),
           AutoStartOnIngestDetected: S.optional(S.Boolean),
         }),
@@ -8752,12 +9092,12 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "VideoLibraryLiveRtmpOutputModel" });
     case 7:
-      return S.Array(__S(1254, __c78, 6));
+      return S.Array(__S(1366, __c85, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          Defaults: S.optional(__S(1252, __c78, 4)),
-          AutoCreate: S.optional(__S(1253, __c78, 5)),
+          Defaults: S.optional(__S(1364, __c85, 4)),
+          AutoCreate: S.optional(__S(1365, __c85, 5)),
           HasThumbnail: S.optional(S.Boolean),
           HasWatermark: S.optional(S.Boolean),
           WatermarkPositionLeft: S.optional(S.Number),
@@ -8769,7 +9109,7 @@ function __c78(j: number): any {
           EnableDvr: S.optional(S.Boolean),
           DvrTimeframeSeconds: S.optional(S.Number),
           PreStreamTrailerVideoId: S.optional(S.NullOr(S.Unknown)),
-          RtmpOutputs: S.optional(__S(1255, __c78, 7)),
+          RtmpOutputs: S.optional(__S(1367, __c85, 7)),
         }),
       ).annotate({ identifier: "VideoLibraryLiveModel" });
     case 9:
@@ -8784,7 +9124,7 @@ function __c78(j: number): any {
           StorageUsage: S.optional(S.Number),
           DateCreated: S.optional(S.String),
           DateModified: S.optional(S.String),
-          ReplicationRegions: S.optional(S.NullOr(__S(976, __c61, 0))),
+          ReplicationRegions: S.optional(S.NullOr(__S(1088, __c68, 0))),
           ApiKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           ReadOnlyApiKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           HasWatermark: S.optional(S.Boolean),
@@ -8804,16 +9144,16 @@ function __c78(j: number): any {
           UILanguage: S.optional(S.NullOr(S.String)),
           AllowEarlyPlay: S.optional(S.NullOr(S.Boolean)),
           PlayerTokenAuthenticationEnabled: S.optional(S.Boolean),
-          AllowedReferrers: S.optional(S.NullOr(__S(976, __c61, 0))),
-          BlockedReferrers: S.optional(S.NullOr(__S(976, __c61, 0))),
+          AllowedReferrers: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          BlockedReferrers: S.optional(S.NullOr(__S(1088, __c68, 0))),
           BlockNoneReferrer: S.optional(S.Boolean),
           EnableMP4Fallback: S.optional(S.Boolean),
           KeepOriginalFiles: S.optional(S.Boolean),
           AllowDirectPlay: S.optional(S.Boolean),
           EnableDRM: S.optional(S.Boolean),
           DrmVersion: S.optional(S.Number),
-          AppleFairPlayDrm: S.optional(S.NullOr(__S(1248, __c78, 0))),
-          GoogleWidevineDrm: S.optional(S.NullOr(__S(1249, __c78, 1))),
+          AppleFairPlayDrm: S.optional(S.NullOr(__S(1360, __c85, 0))),
+          GoogleWidevineDrm: S.optional(S.NullOr(__S(1361, __c85, 1))),
           Bitrate240p: S.optional(S.Number),
           Bitrate360p: S.optional(S.Number),
           Bitrate480p: S.optional(S.Number),
@@ -8836,7 +9176,7 @@ function __c78(j: number): any {
           EnableTranscribingDescriptionGeneration: S.optional(S.Boolean),
           EnableTranscribingChaptersGeneration: S.optional(S.Boolean),
           EnableTranscribingMomentsGeneration: S.optional(S.Boolean),
-          TranscribingCaptionLanguages: S.optional(S.NullOr(__S(976, __c61, 0))),
+          TranscribingCaptionLanguages: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableCaptionsInPlaylist: S.optional(S.NullOr(S.Boolean)),
           RememberPlayerPosition: S.optional(S.Boolean),
           EnableMultiAudioTrackSupport: S.optional(S.Boolean),
@@ -8858,18 +9198,18 @@ function __c78(j: number): any {
           ExposeOriginals: S.optional(S.Boolean),
           ExposeVideoMetadata: S.optional(S.Boolean),
           EnableCompactControls: S.optional(S.Boolean),
-          GeoBlocking: S.optional(S.NullOr(__S(1250, __c78, 2))),
+          GeoBlocking: S.optional(S.NullOr(__S(1362, __c85, 2))),
           WebhookSigningSecret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           MonthlyChargesLiveEncoding: S.optional(S.Number),
           ExposeMP4Fallbacks: S.optional(S.Boolean),
-          PlaybackStatisticsModes: S.optional(S.NullOr(__S(976, __c61, 0))),
+          PlaybackStatisticsModes: S.optional(S.NullOr(__S(1088, __c68, 0))),
           EnableLive: S.optional(S.Boolean),
-          Live: S.optional(S.NullOr(__S(1256, __c78, 8))),
+          Live: S.optional(S.NullOr(__S(1368, __c85, 8))),
         }),
       ).annotate({ identifier: "VideoLibraryModel" });
   }
 }
-function __c79(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8882,7 +9222,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "AddVideoLibraryAllowedReferrerRequest" });
   }
 }
-function __c80(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8895,7 +9235,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "AddVideoLibraryBlockedReferrerRequest" });
   }
 }
-function __c81(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8913,7 +9253,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "AddVideoLibraryLiveThumbnailRequest" });
   }
 }
-function __c82(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8931,7 +9271,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "AddVideoLibraryLiveWatermarkRequest" });
   }
 }
-function __c83(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8949,7 +9289,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "AddVideoLibraryWatermarkRequest" });
   }
 }
-function __c84(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8959,7 +9299,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "CheckDnsZoneAvailabilityRequest" });
   }
 }
-function __c85(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8969,7 +9309,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ZoneAvailabilityModel" });
   }
 }
-function __c86(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8979,7 +9319,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "CheckPullZoneAvailabilityRequest" });
   }
 }
-function __c87(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8989,7 +9329,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "CheckStorageZoneAvailabilityRequest" });
   }
 }
-function __c88(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9000,7 +9340,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "CloseAccountRequest" });
   }
 }
-function __c89(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9012,7 +9352,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "CompleteExternalDnsCertificateRequest" });
   }
 }
-function __c90(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9024,7 +9364,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "CompleteExternalHttpCertificateRequest" });
   }
 }
-function __c91(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9032,19 +9372,19 @@ function __c91(j: number): any {
           id: S.String.pipe(T.Label()),
           Name: S.String,
           Description: S.optional(S.NullOr(S.String)),
-          ValidIps: S.optional(S.NullOr(__S(976, __c61, 0))),
+          ValidIps: S.optional(S.NullOr(__S(1088, __c68, 0))),
           Expiry: S.optional(S.NullOr(S.String)),
-          Permissions: S.optional(S.NullOr(__S(976, __c61, 0))),
-          Resources: S.optional(S.NullOr(__S(1472, __c92, 0))),
+          Permissions: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          Resources: S.optional(S.NullOr(__S(1584, __c99, 0))),
           GlobalAllow: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/apikey/scoped/{id}/copy", code: 200 })),
       ).annotate({ identifier: "CopyScopedApiKeyRequest" });
   }
 }
-function __c92(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(976, __c61, 0));
+      return S.Record(S.String, __S(1088, __c68, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -9054,7 +9394,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "CreateScopedApiKeyResponse" });
   }
 }
-function __c93(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9068,7 +9408,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "PullZoneCountModel" });
   }
 }
-function __c94(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9080,10 +9420,10 @@ function __c94(j: number): any {
       ).annotate({ identifier: "CreateLoadBalancerRequest" });
   }
 }
-function __c95(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(946, __c59, 2));
+      return S.Array(__S(1058, __c66, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -9091,28 +9431,28 @@ function __c95(j: number): any {
           Name: S.optional(S.NullOr(S.String)),
           OriginGroupLoadBalancingMethod: S.optional(S.Number),
           StickySessionType: S.optional(S.Number),
-          OriginGroups: S.optional(S.NullOr(__S(1520, __c95, 0))),
+          OriginGroups: S.optional(S.NullOr(__S(1632, __c102, 0))),
         }),
       ).annotate({ identifier: "LoadBalancerProfileModel" });
   }
 }
-function __c96(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
           Description: S.optional(S.NullOr(S.String)),
-          ValidIps: S.optional(S.NullOr(__S(976, __c61, 0))),
+          ValidIps: S.optional(S.NullOr(__S(1088, __c68, 0))),
           Expiry: S.optional(S.NullOr(S.String)),
-          Permissions: S.optional(S.NullOr(__S(976, __c61, 0))),
-          Resources: S.optional(S.NullOr(__S(1472, __c92, 0))),
+          Permissions: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          Resources: S.optional(S.NullOr(__S(1584, __c99, 0))),
           GlobalAllow: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/apikey/scoped", code: 200 })),
       ).annotate({ identifier: "CreateScopedApiKeyRequest" });
   }
 }
-function __c97(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9123,7 +9463,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "DeleteDnsRecordRequest" });
   }
 }
-function __c98(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9133,7 +9473,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "DeleteDnsZoneRequest" });
   }
 }
-function __c99(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9143,7 +9483,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "DeleteLoadBalancerRequest" });
   }
 }
-function __c100(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9161,7 +9501,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "DeleteLoadBalancerOriginRequest" });
   }
 }
-function __c101(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9178,7 +9518,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "DeleteLoadBalancerOriginGroupRequest" });
   }
 }
-function __c102(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9188,7 +9528,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "DeletePullZoneRequest" });
   }
 }
-function __c103(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9205,7 +9545,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "DeletePullZoneEdgeRuleRequest" });
   }
 }
-function __c104(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9215,7 +9555,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "DeleteScopedApiKeyRequest" });
   }
 }
-function __c105(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9226,7 +9566,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "DeleteStorageZoneRequest" });
   }
 }
-function __c106(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9236,7 +9576,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "DeleteVideoLibraryRequest" });
   }
 }
-function __c107(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9246,7 +9586,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "DeleteVideoLibraryLiveThumbnailRequest" });
   }
 }
-function __c108(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9256,7 +9596,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "DeleteVideoLibraryLiveWatermarkRequest" });
   }
 }
-function __c109(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9266,7 +9606,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "DeleteVideoLibraryWatermarkRequest" });
   }
 }
-function __c110(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9276,7 +9616,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "DisableDnsZoneDnsSecRequest" });
   }
 }
-function __c111(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9294,7 +9634,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "DnsSecDsRecordModel" });
   }
 }
-function __c112(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9306,7 +9646,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "DownloadPaymentRequestInvoicePdfRequest" });
   }
 }
-function __c113(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9316,7 +9656,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "EnableDnsZoneDnsSecRequest" });
   }
 }
-function __c114(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9333,7 +9673,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "ExportDnsZoneResponse" });
   }
 }
-function __c115(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9346,20 +9686,20 @@ function __c115(j: number): any {
           AffiliateUrl: S.optional(S.NullOr(S.String)),
           ClaimBonusPercentage: S.optional(S.Number),
           MinimumPayoutAmount: S.optional(S.Number),
-          AffiliateClicksChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          AffiliateSignupsChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          AffiliateConversionsChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          AffiliateClicksChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          AffiliateSignupsChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          AffiliateConversionsChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
         }),
       ).annotate({ identifier: "BillingAffiliateDetailsModel" });
   }
 }
-function __c116(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
   }
 }
-function __c117(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9380,7 +9720,7 @@ function __c117(j: number): any {
         }),
       ).annotate({ identifier: "BillingRecordModel" });
     case 2:
-      return S.Array(__S(1873, __c117, 1));
+      return S.Array(__S(1985, __c124, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9400,7 +9740,7 @@ function __c117(j: number): any {
         }),
       ).annotate({ identifier: "BillingSavedPaymentMethod" });
     case 5:
-      return S.Array(__S(1876, __c117, 4));
+      return S.Array(__S(1988, __c124, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -9410,8 +9750,8 @@ function __c117(j: number): any {
           AvailableBalance: S.optional(S.Number),
           CouponBalance: S.optional(S.Number),
           MonthlyCouponUsage: S.optional(S.Number),
-          BillingRecords: S.optional(S.NullOr(__S(1874, __c117, 2))),
-          BillingHistoryChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          BillingRecords: S.optional(S.NullOr(__S(1986, __c124, 2))),
+          BillingHistoryChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
           MonthlyChargesEUTraffic: S.optional(S.Number),
           MonthlyChargesUSTraffic: S.optional(S.Number),
           MonthlyChargesASIATraffic: S.optional(S.Number),
@@ -9431,26 +9771,26 @@ function __c117(j: number): any {
           MonthlyChargesScriptingCpu: S.optional(S.Number),
           MonthlyChargesDrm: S.optional(S.Number),
           MonthlyChargesMagicContainers: S.optional(S.Number),
-          MonthlyMcCpu: S.optional(S.NullOr(__S(1875, __c117, 3))),
-          MonthlyMcMemory: S.optional(S.NullOr(__S(1875, __c117, 3))),
-          MonthlyMcIp: S.optional(S.NullOr(__S(1875, __c117, 3))),
-          MonthlyMcIngressTraffic: S.optional(S.NullOr(__S(1875, __c117, 3))),
-          MonthlyMcEgressTraffic: S.optional(S.NullOr(__S(1875, __c117, 3))),
-          MonthlyMcVolumes: S.optional(S.NullOr(__S(1875, __c117, 3))),
+          MonthlyMcCpu: S.optional(S.NullOr(__S(1987, __c124, 3))),
+          MonthlyMcMemory: S.optional(S.NullOr(__S(1987, __c124, 3))),
+          MonthlyMcIp: S.optional(S.NullOr(__S(1987, __c124, 3))),
+          MonthlyMcIngressTraffic: S.optional(S.NullOr(__S(1987, __c124, 3))),
+          MonthlyMcEgressTraffic: S.optional(S.NullOr(__S(1987, __c124, 3))),
+          MonthlyMcVolumes: S.optional(S.NullOr(__S(1987, __c124, 3))),
           MonthlyChargesShield: S.optional(S.Number),
           MonthlyChargesTaxes: S.optional(S.Number),
           MonthlyChargesWebSockets: S.optional(S.Number),
           MonthlyChargesDB: S.optional(S.Number),
           MonthlyChargesLoadBalancer: S.optional(S.Number),
-          MonthlyDBWrites: S.optional(S.NullOr(__S(1875, __c117, 3))),
-          MonthlyDBReads: S.optional(S.NullOr(__S(1875, __c117, 3))),
-          MonthlyDBStorage: S.optional(S.NullOr(__S(1875, __c117, 3))),
-          MonthlyDBReplica: S.optional(S.NullOr(__S(1875, __c117, 3))),
+          MonthlyDBWrites: S.optional(S.NullOr(__S(1987, __c124, 3))),
+          MonthlyDBReads: S.optional(S.NullOr(__S(1987, __c124, 3))),
+          MonthlyDBStorage: S.optional(S.NullOr(__S(1987, __c124, 3))),
+          MonthlyDBReplica: S.optional(S.NullOr(__S(1987, __c124, 3))),
           MonthlyChargesAiGateway: S.optional(S.Number),
-          MonthlyAiGatewayInputTokens: S.optional(S.NullOr(__S(1875, __c117, 3))),
-          MonthlyAiGatewayOutputTokens: S.optional(S.NullOr(__S(1875, __c117, 3))),
-          MonthlyAiGatewayCachedTokens: S.optional(S.NullOr(__S(1875, __c117, 3))),
-          MonthlyAiGatewayOtherCharges: S.optional(S.NullOr(__S(1875, __c117, 3))),
+          MonthlyAiGatewayInputTokens: S.optional(S.NullOr(__S(1987, __c124, 3))),
+          MonthlyAiGatewayOutputTokens: S.optional(S.NullOr(__S(1987, __c124, 3))),
+          MonthlyAiGatewayCachedTokens: S.optional(S.NullOr(__S(1987, __c124, 3))),
+          MonthlyAiGatewayOtherCharges: S.optional(S.NullOr(__S(1987, __c124, 3))),
           MonthlyBandwidthUsed: S.optional(S.Number),
           MonthlyDnsSmartQueriesServed: S.optional(S.Number),
           MonthlyDnsNormalQueriesServed: S.optional(S.Number),
@@ -9470,7 +9810,7 @@ function __c117(j: number): any {
           AutomaticRechargeTreshold: S.optional(S.Number),
           AutomaticRechargeEnabled: S.optional(S.Boolean),
           AutomaticPaymentFailureCount: S.optional(S.Number),
-          SavedPaymentMethods: S.optional(S.NullOr(__S(1877, __c117, 5))),
+          SavedPaymentMethods: S.optional(S.NullOr(__S(1989, __c124, 5))),
           EUUSDiscount: S.optional(S.Number),
           SouthAmericaDiscount: S.optional(S.Number),
           AfricaDiscount: S.optional(S.Number),
@@ -9486,7 +9826,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "BillingModel" });
   }
 }
-function __c118(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9501,14 +9841,14 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "BillingSummaryItem" });
     case 2:
-      return S.Array(__S(1889, __c118, 1));
+      return S.Array(__S(2001, __c125, 1));
     case 3:
-      return S.suspend(() => __S(1890, __c118, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2002, __c125, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetBillingSummaryResponse",
       });
   }
 }
-function __c119(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9520,7 +9860,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "GetBillingSummaryPdfRequest" });
   }
 }
-function __c120(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9531,7 +9871,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetDnsZoneRequest" });
   }
 }
-function __c121(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9545,15 +9885,15 @@ function __c121(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TotalQueriesServed: S.optional(S.Number),
-          QueriesServedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          NormalQueriesServedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          SmartQueriesServedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          QueriesByTypeChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          QueriesServedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          NormalQueriesServedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          SmartQueriesServedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          QueriesByTypeChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
         }),
       ).annotate({ identifier: "DnsZoneStatisticsModel" });
   }
 }
-function __c122(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9575,7 +9915,7 @@ function __c122(j: number): any {
         }),
       ).annotate({ identifier: "DnsZoneDiscoveredRecordModel" });
     case 2:
-      return S.Array(__S(1953, __c122, 1));
+      return S.Array(__S(2065, __c129, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9586,13 +9926,13 @@ function __c122(j: number): any {
           Status: S.optional(S.Number),
           CreatedAt: S.optional(S.String),
           CompletedAt: S.optional(S.NullOr(S.String)),
-          Records: S.optional(S.NullOr(__S(1954, __c122, 2))),
+          Records: S.optional(S.NullOr(__S(2066, __c129, 2))),
           Error: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DnsZoneRecordScanJobResponse" });
   }
 }
-function __c123(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9602,7 +9942,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "GetLoadBalancerRequest" });
   }
 }
-function __c124(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9621,14 +9961,14 @@ function __c124(j: number): any {
         }),
       ).annotate({ identifier: "LoadBalancerAccountSummaryModel" });
     case 2:
-      return S.Array(__S(1985, __c124, 1));
+      return S.Array(__S(2097, __c131, 1));
     case 3:
-      return S.suspend(() => __S(1986, __c124, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2098, __c131, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetLoadBalancerAccountStatisticsResponse",
       });
   }
 }
-function __c125(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9654,7 +9994,7 @@ function __c125(j: number): any {
           FailoverCapped: S.optional(S.Number),
           AverageRetryDepth: S.optional(S.Number),
           StickySessionHits: S.optional(S.Number),
-          RequestsByMethod: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          RequestsByMethod: S.optional(S.NullOr(__S(1968, __c123, 0))),
         }),
       ).annotate({ identifier: "LoadBalancerStatisticsSummaryModel" });
     case 2:
@@ -9662,57 +10002,57 @@ function __c125(j: number): any {
         S.Struct({
           OriginId: S.optional(S.Number),
           OriginName: S.optional(S.NullOr(S.String)),
-          Values: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          Values: S.optional(S.NullOr(__S(1968, __c123, 0))),
         }),
       ).annotate({ identifier: "LoadBalancerOriginRequestsSeriesModel" });
     case 3:
-      return S.Array(__S(2002, __c125, 2));
+      return S.Array(__S(2114, __c132, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           OriginGroupId: S.optional(S.Number),
           OriginGroupName: S.optional(S.NullOr(S.String)),
-          Values: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          Values: S.optional(S.NullOr(__S(1968, __c123, 0))),
         }),
       ).annotate({ identifier: "LoadBalancerOriginGroupRequestsSeriesModel" });
     case 5:
-      return S.Array(__S(2004, __c125, 4));
+      return S.Array(__S(2116, __c132, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           OriginId: S.optional(S.Number),
           OriginName: S.optional(S.NullOr(S.String)),
           Percentile: S.optional(S.Number),
-          Values: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          Values: S.optional(S.NullOr(__S(1968, __c123, 0))),
         }),
       ).annotate({ identifier: "LoadBalancerOriginLatencySeriesModel" });
     case 7:
-      return S.Array(__S(2006, __c125, 6));
+      return S.Array(__S(2118, __c132, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           OriginId: S.optional(S.Number),
           OriginName: S.optional(S.NullOr(S.String)),
           StatusCode: S.optional(S.NullOr(S.String)),
-          Values: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          Values: S.optional(S.NullOr(__S(1968, __c123, 0))),
         }),
       ).annotate({ identifier: "LoadBalancerOriginFailuresSeriesModel" });
     case 9:
-      return S.Array(__S(2008, __c125, 8));
+      return S.Array(__S(2120, __c132, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          Summary: S.optional(S.NullOr(__S(2001, __c125, 1))),
-          RequestsByOrigin: S.optional(S.NullOr(__S(2003, __c125, 3))),
-          RequestsByOriginGroup: S.optional(S.NullOr(__S(2005, __c125, 5))),
-          TrafficByOrigin: S.optional(S.NullOr(__S(2003, __c125, 3))),
-          OriginLatency: S.optional(S.NullOr(__S(2007, __c125, 7))),
-          OriginFailures: S.optional(S.NullOr(__S(2009, __c125, 9))),
+          Summary: S.optional(S.NullOr(__S(2113, __c132, 1))),
+          RequestsByOrigin: S.optional(S.NullOr(__S(2115, __c132, 3))),
+          RequestsByOriginGroup: S.optional(S.NullOr(__S(2117, __c132, 5))),
+          TrafficByOrigin: S.optional(S.NullOr(__S(2115, __c132, 3))),
+          OriginLatency: S.optional(S.NullOr(__S(2119, __c132, 7))),
+          OriginFailures: S.optional(S.NullOr(__S(2121, __c132, 9))),
         }),
       ).annotate({ identifier: "LoadBalancerStatisticsModel" });
   }
 }
-function __c126(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9731,7 +10071,7 @@ function __c126(j: number): any {
         }),
       ).annotate({ identifier: "LoadBalancerPricingTierModel" });
     case 2:
-      return S.Array(__S(2017, __c126, 1));
+      return S.Array(__S(2129, __c133, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9742,12 +10082,12 @@ function __c126(j: number): any {
           CurrentRequests: S.optional(S.Number),
           IncludedRequests: S.optional(S.Number),
           MonthlyFee: S.optional(S.NullOr(S.Number)),
-          Tiers: S.optional(S.NullOr(__S(2018, __c126, 2))),
+          Tiers: S.optional(S.NullOr(__S(2130, __c133, 2))),
         }),
       ).annotate({ identifier: "LoadBalancerUsageModel" });
   }
 }
-function __c127(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9767,7 +10107,7 @@ function __c127(j: number): any {
         }),
       ).annotate({ identifier: "PriceEstimationBreakdownLine" });
     case 2:
-      return S.Array(__S(2033, __c127, 1));
+      return S.Array(__S(2145, __c134, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9775,12 +10115,12 @@ function __c127(j: number): any {
           PricePerUnit: S.optional(S.Number),
           UnitDescription: S.optional(S.NullOr(S.String)),
           EstimatedCost: S.optional(S.NullOr(S.Number)),
-          Breakdown: S.optional(S.NullOr(__S(2034, __c127, 2))),
+          Breakdown: S.optional(S.NullOr(__S(2146, __c134, 2))),
         }),
       ).annotate({ identifier: "PriceEstimationModel" });
   }
 }
-function __c128(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9791,7 +10131,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "GetPullZoneRequest" });
   }
 }
-function __c129(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9807,10 +10147,10 @@ function __c129(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          RequestsOptimizedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          AverageCompressionChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          TrafficSavedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          AverageProcessingTimeChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          RequestsOptimizedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          AverageCompressionChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          TrafficSavedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          AverageProcessingTimeChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
           TotalRequestsOptimized: S.optional(S.Number),
           TotalTrafficSaved: S.optional(S.Number),
           AverageProcessingTime: S.optional(S.Number),
@@ -9819,7 +10159,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "OptimizerStatisticsModel" });
   }
 }
-function __c130(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9839,13 +10179,13 @@ function __c130(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ConcurrentRequestsChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          QueuedRequestsChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          ConcurrentRequestsChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          QueuedRequestsChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
         }),
       ).annotate({ identifier: "OriginShieldConcurrencyStatisticsModel" });
   }
 }
-function __c131(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9861,15 +10201,15 @@ function __c131(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          RequestsRetriedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          RequestsSavedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          RequestsRetriedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          RequestsSavedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
           TotalRequestsRetried: S.optional(S.Number),
           TotalRequestsSaved: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SafeHopStatisticsModel" });
   }
 }
-function __c132(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9879,7 +10219,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "GetPullZoneTagsRequest" });
   }
 }
-function __c133(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9889,7 +10229,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "GetScopedApiKeyRequest" });
   }
 }
-function __c134(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9899,26 +10239,26 @@ function __c134(j: number): any {
         }),
       ).annotate({ identifier: "ScopedResourceNameResponse" });
     case 1:
-      return S.Array(__S(2144, __c134, 0));
+      return S.Array(__S(2256, __c141, 0));
     case 2:
-      return S.Record(S.String, __S(2145, __c134, 1));
+      return S.Record(S.String, __S(2257, __c141, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Id: S.optional(S.NullOr(S.String)),
           Name: S.optional(S.NullOr(S.String)),
           Description: S.optional(S.NullOr(S.String)),
-          ValidIps: S.optional(S.NullOr(__S(976, __c61, 0))),
+          ValidIps: S.optional(S.NullOr(__S(1088, __c68, 0))),
           Expiry: S.optional(S.NullOr(S.String)),
-          Permissions: S.optional(S.NullOr(__S(976, __c61, 0))),
-          Resources: S.optional(S.NullOr(__S(2146, __c134, 2))),
+          Permissions: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          Resources: S.optional(S.NullOr(__S(2258, __c141, 2))),
           OwnerId: S.optional(S.NullOr(S.String)),
           GlobalAllow: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetScopedApiKeyResponse" });
   }
 }
-function __c135(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9931,24 +10271,24 @@ function __c135(j: number): any {
         }),
       ).annotate({ identifier: "ScopedPermissionInfo" });
     case 2:
-      return S.Record(S.String, __S(2161, __c135, 1));
+      return S.Record(S.String, __S(2273, __c142, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           DisplayName: S.optional(S.NullOr(S.String)),
           Description: S.optional(S.NullOr(S.String)),
-          Permissions: S.optional(S.NullOr(__S(2162, __c135, 2))),
+          Permissions: S.optional(S.NullOr(__S(2274, __c142, 2))),
         }),
       ).annotate({ identifier: "ScopedResourceTypeInfo" });
     case 4:
-      return S.Record(S.String, __S(2163, __c135, 3));
+      return S.Record(S.String, __S(2275, __c142, 3));
     case 5:
-      return S.suspend(() => __S(2164, __c135, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2276, __c142, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetScopedApiKeyPermissionsResponse",
       });
   }
 }
-function __c136(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9975,27 +10315,27 @@ function __c136(j: number): any {
           TotalBandwidthUsed: S.optional(S.Number),
           TotalOriginTraffic: S.optional(S.Number),
           AverageOriginResponseTime: S.optional(S.Number),
-          OriginResponseTimeChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          OriginResponseTimeChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
           TotalRequestsServed: S.optional(S.Number),
           CacheHitRate: S.optional(S.Number),
-          BandwidthUsedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          BandwidthCachedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          CacheHitRateChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          RequestsServedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          PullRequestsPulledChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          OriginShieldBandwidthUsedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          OriginShieldInternalBandwidthUsedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          OriginTrafficChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          UserBalanceHistoryChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          GeoTrafficDistribution: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          Error3xxChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          Error4xxChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          Error5xxChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          BandwidthUsedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          BandwidthCachedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          CacheHitRateChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          RequestsServedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          PullRequestsPulledChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          OriginShieldBandwidthUsedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          OriginShieldInternalBandwidthUsedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          OriginTrafficChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          UserBalanceHistoryChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          GeoTrafficDistribution: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          Error3xxChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          Error4xxChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          Error5xxChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
         }),
       ).annotate({ identifier: "StatisticsModel" });
   }
 }
-function __c137(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10005,7 +10345,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "GetStorageZoneRequest" });
   }
 }
-function __c138(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10019,12 +10359,12 @@ function __c138(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          HttpEgressChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          S3EgressChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          S3PresignedEgressChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          FtpEgressChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          SftpEgressChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          TotalEgressChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          HttpEgressChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          S3EgressChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          S3PresignedEgressChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          FtpEgressChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          SftpEgressChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          TotalEgressChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
           HttpEgressTotal: S.optional(S.Number),
           S3EgressTotal: S.optional(S.Number),
           S3PresignedEgressTotal: S.optional(S.Number),
@@ -10035,7 +10375,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "StorageZoneEgressStatisticsModel" });
   }
 }
-function __c139(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10048,22 +10388,22 @@ function __c139(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          StorageUsedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-          FileCountChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
+          StorageUsedChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
+          FileCountChart: S.optional(S.NullOr(__S(1968, __c123, 0))),
         }),
       ).annotate({ identifier: "StorageZoneStatisticsModel" });
   }
 }
-function __c140(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           date: S.String.pipe(T.Label()),
-          Product: S.optional(__S(976, __c61, 0).pipe(T.Query())),
-          ResourceType: S.optional(__S(976, __c61, 0).pipe(T.Query())),
-          ResourceId: S.optional(__S(976, __c61, 0).pipe(T.Query())),
-          ActorId: S.optional(__S(976, __c61, 0).pipe(T.Query())),
+          Product: S.optional(__S(1088, __c68, 0).pipe(T.Query())),
+          ResourceType: S.optional(__S(1088, __c68, 0).pipe(T.Query())),
+          ResourceId: S.optional(__S(1088, __c68, 0).pipe(T.Query())),
+          ActorId: S.optional(__S(1088, __c68, 0).pipe(T.Query())),
           Order: S.optional(S.String.pipe(T.Query())),
           ContinuationToken: S.optional(S.String.pipe(T.Query())),
           Limit: S.optional(S.Number.pipe(T.Query())),
@@ -10084,172 +10424,16 @@ function __c140(j: number): any {
         }),
       ).annotate({ identifier: "UserAuditLog" });
     case 2:
-      return S.Array(__S(2241, __c140, 1));
+      return S.Array(__S(2353, __c147, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Logs: S.optional(S.NullOr(__S(2242, __c140, 2))),
+          Logs: S.optional(S.NullOr(__S(2354, __c147, 2))),
           HasMoreData: S.optional(S.Boolean),
           ContinuationToken: S.optional(S.NullOr(S.String)),
           StartToken: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetUserAuditLogResponse" });
-  }
-}
-function __c141(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/videolibrary/{id}", code: 200 })),
-      ).annotate({ identifier: "GetVideoLibraryRequest" });
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number.pipe(T.Label()),
-          dateFrom: S.optional(S.String.pipe(T.Query())),
-          dateTo: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/videolibrary/{id}/drm/statistics", code: 200 })),
-      ).annotate({ identifier: "GetVideoLibraryDrmStatisticsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          TotalLicensesIssued: S.optional(S.Number),
-          LicensesIssuedChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-        }),
-      ).annotate({ identifier: "VideoLibraryDrmStatisticsModel" });
-  }
-}
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number.pipe(T.Label()),
-          dateFrom: S.optional(S.String.pipe(T.Query())),
-          dateTo: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/videolibrary/{id}/transcribing/statistics", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetVideoLibraryTranscribingStatisticsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          TotalTranscriptionSeconds: S.optional(S.Number),
-          TranscriptionSecondsChart: S.optional(S.NullOr(__S(1856, __c116, 0))),
-        }),
-      ).annotate({ identifier: "VideoLibraryTranscriptionStatisticsModel" });
-  }
-}
-function __c144(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          search: S.optional(S.String.pipe(T.Query())),
-          from: S.optional(S.Number.pipe(T.Query())),
-          size: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/search", code: 200 })),
-      ).annotate({ identifier: "GlobalSearchRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Type: S.optional(S.NullOr(S.String)),
-          Id: S.optional(S.Number),
-          Name: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SearchResultItemModel" });
-    case 2:
-      return S.Array(__S(2305, __c144, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Query: S.optional(S.NullOr(S.String)),
-          Total: S.optional(S.Number),
-          From: S.optional(S.Number),
-          Size: S.optional(S.Number),
-          SearchResults: S.optional(S.NullOr(__S(2306, __c144, 2))),
-        }),
-      ).annotate({ identifier: "SearchResultsModel" });
-  }
-}
-function __c145(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.Number.pipe(T.Label()),
-          body: RawBody.pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/dnszone/{zoneId}/import",
-            code: 200,
-            bodyMediaType: "application/octet-stream",
-          }),
-        ),
-      ).annotate({ identifier: "ImportDnsRecordsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          RecordsSuccessful: S.optional(S.Number),
-          RecordsFailed: S.optional(S.Number),
-          RecordsSkipped: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DnsZoneImportResultModel" });
-  }
-}
-function __c146(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Domain: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "IssueWildcardCertificateRequestModel" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.Number.pipe(T.Label()),
-          body: S.optional(S.NullOr(__S(2336, __c146, 0)).pipe(T.HttpBody())),
-        }).pipe(T.Http({ method: "POST", uri: "/dnszone/{zoneId}/certificate/issue", code: 200 })),
-      ).annotate({ identifier: "IssueDnsZoneWildcardCertificateRequest" });
-  }
-}
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String.pipe(T.Query())),
-          value: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/pullzone/tags", code: 200 })),
-      ).annotate({ identifier: "ListAllPullZoneTagsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          PullZoneId: S.optional(S.Number),
-          Tags: S.optional(S.NullOr(__S(1169, __c73, 1))),
-        }),
-      ).annotate({ identifier: "PullZoneTagsModel" });
-    case 2:
-      return S.Array(__S(2353, __c147, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Items: S.NullOr(__S(2354, __c147, 2)),
-          CurrentPage: S.optional(S.Number),
-          TotalItems: S.optional(S.Number),
-          HasMoreItems: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PaginationListModelOfPullZoneTagsModel" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

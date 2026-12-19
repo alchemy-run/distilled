@@ -396,7 +396,7 @@ export interface UpdateRegionSettingsRequest {
   nodeSelectors?: UpdateRegionSettingsRequestNodeSelectorsMap | null | undefined;
 }
 /** What happens when a region fails to roll out a new version (it does not become ready within its deadline, or its instances cannot be scheduled). */
-export type RollingUpdateFailurePolicy = "rollback" | "complete" | "Rollback";
+export type RollingUpdateFailurePolicy = "rollback" | "complete" | "Complete" | "Rollback";
 export type ImagePullPolicy = "always" | "ifNotPresent" | "IfNotPresent";
 export type ContainerEntryPointCommandArrayList = Array<string>;
 export type ContainerEntryPointArgumentsArrayList = Array<string>;
@@ -474,7 +474,7 @@ export type HttpStatusCode =
   | "notExtended"
   | "networkAuthenticationRequired";
 export interface HttpGetProbeResponseDetails {
-  expectedStatusCode?: HttpStatusCode | (string & {}) | undefined;
+  expectedStatusCode?: HttpStatusCode | (string & {}) | null | undefined;
 }
 export interface HttpGetProbe {
   request?: HttpGetProbeRequestDetails | undefined;
@@ -500,9 +500,9 @@ export interface ContainerProbe {
   timeoutSeconds?: number | null | undefined;
   failureThreshold?: number | null | undefined;
   successThreshold?: number | null | undefined;
-  httpGet?: HttpGetProbe | undefined;
-  tcpSocket?: TcpSocketProbe | undefined;
-  grpc?: GrpcProbe | undefined;
+  httpGet?: HttpGetProbe | null | undefined;
+  tcpSocket?: TcpSocketProbe | null | undefined;
+  grpc?: GrpcProbe | null | undefined;
 }
 export interface ContainerProbes {
   startup?: ContainerProbe | null | undefined;
@@ -654,8 +654,8 @@ export interface ContainerEndpoint {
   displayName: string;
   publicHost: string;
   type: EndpointType;
-  isSslEnabled: boolean;
-  pullZoneId: string;
+  isSslEnabled: boolean | null;
+  pullZoneId: string | null;
   portMappings: ContainerEndpointPortMappingsList;
   stickySessions?: EndpointStickySession | null | undefined;
   internalIpAddresses?: ContainerEndpointInternalIpAddressesList | null | undefined;
@@ -1397,8 +1397,8 @@ export interface EndpointListItem {
   displayName: string;
   publicHost: string;
   type: EndpointType;
-  isSslEnabled: boolean;
-  pullZoneId: string;
+  isSslEnabled: boolean | null;
+  pullZoneId: string | null;
   portMappings: EndpointListItemPortMappingsList;
   containerName: string;
   containerId: string;
@@ -3145,7 +3145,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          expectedStatusCode: S.optional(S.String),
+          expectedStatusCode: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HttpGetProbeResponseDetails" });
     case 2:
@@ -3188,9 +3188,9 @@ function __c5(j: number): any {
           timeoutSeconds: S.optional(S.NullOr(S.Number)),
           failureThreshold: S.optional(S.NullOr(S.Number)),
           successThreshold: S.optional(S.NullOr(S.Number)),
-          httpGet: S.optional(__S(82, __c5, 2)),
-          tcpSocket: S.optional(__S(84, __c5, 4)),
-          grpc: S.optional(__S(86, __c5, 6)),
+          httpGet: S.optional(S.NullOr(__S(82, __c5, 2))),
+          tcpSocket: S.optional(S.NullOr(__S(84, __c5, 4))),
+          grpc: S.optional(S.NullOr(__S(86, __c5, 6))),
         }),
       ).annotate({ identifier: "ContainerProbe" });
     case 8:
@@ -3404,8 +3404,8 @@ function __c15(j: number): any {
           displayName: S.String,
           publicHost: S.String,
           type: S.String,
-          isSslEnabled: S.Boolean,
-          pullZoneId: S.String,
+          isSslEnabled: S.NullOr(S.Boolean),
+          pullZoneId: S.NullOr(S.String),
           portMappings: __S(225, __c14, 1),
           stickySessions: S.optional(S.NullOr(__S(226, __c14, 2))),
           internalIpAddresses: S.optional(S.NullOr(__S(228, __c14, 4))),
@@ -4431,8 +4431,8 @@ function __c62(j: number): any {
           displayName: S.String,
           publicHost: S.String,
           type: S.String,
-          isSslEnabled: S.Boolean,
-          pullZoneId: S.String,
+          isSslEnabled: S.NullOr(S.Boolean),
+          pullZoneId: S.NullOr(S.String),
           portMappings: __S(225, __c14, 1),
           containerName: S.String,
           containerId: S.String,
