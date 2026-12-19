@@ -826,11 +826,11 @@ export interface UsageSpritesResponse {
 export interface OauthConnectionCallbackRequest {
   provider: string;
   /** Authorization code returned by the provider. */
-  code?: string | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   /** The credential, for providers whose flow does not hand back a `code`. One of `code`, `credential` or `payload` is required. */
   credential?: Redacted.Redacted<string> | undefined;
   /** The provider's payload, for providers that hand back one instead of a `code` */
-  payload?: string | undefined;
+  payload?: Redacted.Redacted<string> | undefined;
   /** Redirect URI used to create the authorization URL. */
   redirect_uri?: string | undefined;
   /** State value from the authorize response. */
@@ -3108,9 +3108,9 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           provider: S.String.pipe(T.Label()),
-          code: S.optional(S.String),
+          code: S.optional(S.String.pipe(T.SensitiveValue({}))),
           credential: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          payload: S.optional(S.String),
+          payload: S.optional(S.String.pipe(T.SensitiveValue({}))),
           redirect_uri: S.optional(S.String),
           state: S.optional(S.String),
           access_policy: S.optional(__S(432, __c54, 0)),
