@@ -83,13 +83,13 @@ export class AIProviderNotConfigured
  *   exist` on GETs, also `GET /v1/column` and `GET /v1/env_var` for a missing
  *   scoping project (2026-11-12, 2026-11-13, 2026-11-18).
  * - 400 text/plain `Missing update access to project id <id>, or the project
- *   does not exist` on PATCH and DELETE, and the ACL routes' 400 `…, or the
+ *   does not exist` on PATCH and DELETE, and the ACL routes' 400 `..., or the
  *   acl does not exist` (2026-11-12).
- * - 400 `Prompt does not exist or you do not have access` (and `Function …`)
+ * - 400 `Prompt does not exist or you do not have access` (and `Function ...`)
  *   on prompt and function reads, updates and deletes (2026-11-12).
  * - 400 text/plain `Service token not found` on `DELETE /v1/service_token/{id}`
  *   (2026-11-12).
- * - 404 `Function not found (searching for {"function_id":…})` on
+ * - 404 `Function not found (searching for {"function_id":...})` on
  *   `POST /v1/function/{id}/invoke` (2026-11-12).
  * - The environment assignment routes (2026-12-19): 400 `No association found
  *   for object <id> in environment <slug>` for a missing assignment, 400
