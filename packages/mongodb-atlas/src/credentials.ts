@@ -22,6 +22,7 @@
 import { toBase64 } from "@distilled.cloud/core/base64";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -82,14 +83,8 @@ const exchangeToken = (
 ): Effect.Effect<
   { accessToken: Redacted.Redacted<string>; expiresInSeconds: number },
   TokenRequestFailed
-> => {
-  let status: number | undefined;
-  const tapped = HttpClient.tap(client, (response) =>
-    Effect.sync(() => {
-      status = response.status;
-    }),
-  );
-  return loadModule(() => import("./token-operation.ts")).pipe(
+> =>
+  loadModule(() => import("./token-operation.ts")).pipe(
     Effect.flatMap(({ createOAuthToken }) =>
       createOAuthToken({
         authorization: Redacted.make(
@@ -99,21 +94,22 @@ const exchangeToken = (
       }).pipe(
         Effect.provide(lenient),
         Effect.provideService(TokenApiBaseUrl, config.apiBaseUrl),
-        Effect.provideService(HttpClient.HttpClient, tapped),
+        Effect.provideService(HttpClient.HttpClient, client),
       ),
     ),
-    Effect.mapError((cause) =>
-      exchangeFailed(
+    Effect.mapError((cause) => {
+      const status = responseStatusOf(cause);
+      return exchangeFailed(
         status !== undefined && cause.message
           ? `${status} ${cause.message}`
           : cause.message || cause._tag,
         status,
-      ),
-    ),
+      );
+    }),
     Effect.flatMap((token) => {
       const accessToken = reveal(token?.access_token);
       if (typeof accessToken !== "string" || accessToken === "") {
-        return Effect.fail(exchangeFailed("unexpected token response: no access_token", status));
+        return Effect.fail(exchangeFailed("unexpected token response: no access_token"));
       }
       const expiresIn = token.expires_in;
       return Effect.succeed({
@@ -123,7 +119,6 @@ const exchangeToken = (
       });
     }),
   );
-};
 
 /**
  * A per-layer cached resolver: exchanges once, reuses the token until
