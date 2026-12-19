@@ -828,3 +828,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-verified-inc.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/bunny/specs/spec-mirror-bunny"]
+	path = packages/bunny/specs/spec-mirror-bunny
+	url = https://github.com/distilled-mirror/spec-mirror-bunny.git
+	ignore = dirty
+	shallow = true

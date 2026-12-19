@@ -1,0 +1,71 @@
+{
+  "description": "Fields the spec declares as a plain `$ref` or object that the API answers as `null` (live, 2026-12-18). (1) `GetCustomWafRulesResponse.page`: an empty list has no page, `GET /shield/waf/custom-rules/{id}` and `GET /shield/rate-limits/{id}` -> 200 `{\"data\":[],\"page\":null,\"error\":null}`. (2) `AccessListDetails.category` and `.requiredPlan` are `null` on a custom list: `GET /shield/shield-zone/{id}/access-lists` -> `customLists:[{\"listId\":45275,...,\"category\":null,...,\"requiredPlan\":null,...}]`. (3) The `data` of `POST /shield/shield-zone` (`CreateShieldZoneRequest`, which only that response uses; the input is its own shape) has `\"botDetectionExecutionMode\":null,\"csamScanningMode\":null,\"antivirusScanningMode\":null` when the request did not set them. (4) `GET /shield/shield-zone/defaults` answers `data.shieldZone` with `\"wafRequestBodyLimitAction\":null,\"wafResponseBodyLimitAction\":null`; `ShieldZoneRequest` is also the create and update input and their responses, where both came back set, so the defaults get their own copy (`ShieldZoneDefaultsShieldZone`) with the two members nullable.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetCustomWafRulesResponse/members/page/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#AccessListDetails/members/category/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#AccessListDetails/members/requiredPlan/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateShieldZoneRequest/members/botDetectionExecutionMode/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateShieldZoneRequest/members/csamScanningMode/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateShieldZoneRequest/members/antivirusScanningMode/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/net.bunny.shield#ShieldZoneRequest",
+      "path": "/shapes/net.bunny.shield#ShieldZoneDefaultsShieldZone"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ShieldZoneDefaultsShieldZone/members/wafRequestBodyLimitAction/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ShieldZoneDefaultsShieldZone/members/wafResponseBodyLimitAction/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.shield#ShieldZoneDefaults/members/shieldZone/target",
+      "value": "net.bunny.shield#ShieldZoneDefaultsShieldZone"
+    }
+  ]
+}

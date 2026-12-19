@@ -1,0 +1,38 @@
+{
+  "description": "The spec marks no list as paginated. The cursor lists take `nextCursor` and `limit` and answer `{ items, meta: { totalItems }, cursor }`, `cursor` being the next `nextCursor` and `null` on the last page (live, api.bunny.net/mc, 2026-12-18/19): `GET /nodes?limit=2` -> two items and a cursor; `GET /nodes?nextCursor=<cursor>&limit=2` -> the next two items and a new cursor (`meta.totalItems` went from 136 to 134: it counts the items from this page on, not the whole list); `GET /regions?limit=2` -> two items and a cursor; `GET /apps` -> `\"cursor\":null` with every item on one page. `nextCursor=nope` answers 400 `\"Cursor is invalid\"`, `limit=0` 400 `\"Value for 'limit' must be between 1 and 1000.\"`. `POST /registries/tags/paged` pages differently (`cursor` in the body both ways) and is left out: only its first page was read.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ListApplications/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "nextCursor",
+        "outputToken": "cursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ListNodes/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "nextCursor",
+        "outputToken": "cursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ListRegions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "nextCursor",
+        "outputToken": "cursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

@@ -1,0 +1,677 @@
+{
+  "description": "Failures that share a status with others, so a caller cannot tell which resource is missing or why a request was refused (live, api.bunny.net/mc, 2026-12-18/19); bodies are RFC 9457 `{title, status, detail, instance}` and the matchers read `detail`. Each class is attached only to the operations that returned it. ApplicationNotFound: 404 `\"Application not found.\"` / `\"Application not found\"` / `\"Application with id '<id>' was not found\"` (deploy, undeploy) for an unknown or deleted `appId` on 23 application-scoped operations; `DELETE /apps/<id>` answers a bare 404 `{\"title\":\"Not Found\"}` and keeps `NotFound`. ContainerTemplateNotFound: 404 `\"Container template '<cid>' not found\"` (GET/PATCH/DELETE `/apps/<id>/containers/<cid>`, `PUT .../env`) and `\"Container template <cid> not found in application <id>.\"` (`POST .../containers/<cid>/endpoints`), on an application that exists. ApplicationEndpointNotFound: `PUT /apps/<id>/endpoints/<eid>` 404 `\"Endpoint '<eid>' not found.\"` (`DELETE` of an unknown endpoint answers 200). ApplicationEndpointAlreadyExists: a second `POST .../endpoints` with the same `displayName` answers 400 `\"Endpoint with display name '<name>' already exists in application <id>.\"`. VolumeNotFound: 404 `\"Volume template not found\"` (PATCH/DELETE `/apps/<id>/volumes/<vid>`, `.../detach`, `.../instances/<iid>`) and `\"Volume not found\"` (`PUT .../mounts`). PodNotFound: `POST /apps/<id>/exec` 404 `\"Pod '<name>' not found\"`, `POST /apps/<id>/pods/<pid>/recreate` 404 `\"Pod not found.\"`. ContainerRegistryNotFound: GET/PUT `/registries/<id>` 404 `\"Container registry not found.\"`; `POST /registries/images` and `/registries/digest` 422 `\"Container registry with id '<id>' was not found\"` (`DELETE /registries/<id>` of an unknown id answers 200 `{\"status\":\"NotFound\"}`). ContainerRegistryCredentialsRejected / ContainerRegistryUnreachable: `POST /registries` 400 `\"The registry rejected these credentials. Check the username, the token and its permissions on the registry.\"` (dockerHub with a wrong password) and 400 `\"Unable to reach the registry. Please check the host name and that the registry is reachable from the internet.\"` (oci, registry.example.com). ContainerRegistryAccessDenied: `POST /registries/tags/paged` for an image that does not exist on Docker Hub answers 401 `\"Registry credentials are invalid or do not have permission to access tags for 'library/<image>'. Please check your username and password.\"`; without a class it reads as `Unauthorized`, a rejected API key. ContainerImageNotFound: `POST /registries/digest` and `/registries/config-suggestions` 404 `\"The image 'library/nginx:<tag>' was not found in the registry. ... (Registry: manifest unknown)\"`. LogForwardingConfigurationNotFound / AlreadyExists: GET and DELETE `/log/forwarding/<app>` answer 404 with an empty body when the application has no configuration (it is the only 404 of these two operations: they do not check that the application exists), and a second `POST /log/forwarding` for the same `app` answers 409 with an empty body.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ApplicationNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "Application not found"
+              }
+            },
+            {
+              "status": 404,
+              "message": {
+                "matches": "^Application with id '.*' was not found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetApplication/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetApplicationBySlug/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#PatchApplication/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#UpdateApplication/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#DeployApplication/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#UndeployApplication/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#RestartApplication/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ListApplicationEndpoints/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetApplicationAutoscaling/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#UpdateApplicationAutoscaling/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetApplicationRegionSettings/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#UpdateApplicationRegionSettings/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetApplicationOverview/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetApplicationUsageSummary/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetApplicationLogs/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetApplicationLogLabelValues/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ListApplicationLogLabels/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetApplicationStatisticsCharts/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#PostAppsAppIdExec/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#RecreatePod/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetApplicationContainerTemplate/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#AddApplicationContainerTemplate/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#DeleteApplicationEndpoint/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerTemplateNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "matches": "^Container template .* not found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetApplicationContainerTemplate/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerTemplateNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#PatchApplicationContainerTemplate/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerTemplateNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#DeleteApplicationContainerTemplate/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerTemplateNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#SetContainerEnvironmentVariables/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerTemplateNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#AddApplicationEndpoint/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerTemplateNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ApplicationEndpointNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "matches": "^Endpoint '.*' not found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#UpdateApplicationEndpoint/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationEndpointNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ApplicationEndpointAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "matches": "^Endpoint with display name '.*' already exists"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#AddApplicationEndpoint/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ApplicationEndpointAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#VolumeNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "matches": "^Volume( template)? not found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#UpdateVolume/errors/-",
+      "value": {
+        "target": "net.bunny.containers#VolumeNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#SetVolumeMounts/errors/-",
+      "value": {
+        "target": "net.bunny.containers#VolumeNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#DetachVolume/errors/-",
+      "value": {
+        "target": "net.bunny.containers#VolumeNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#DeleteAllVolumeInstances/errors/-",
+      "value": {
+        "target": "net.bunny.containers#VolumeNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#DeleteVolumeInstance/errors/-",
+      "value": {
+        "target": "net.bunny.containers#VolumeNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#PodNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "matches": "^Pod( '.*')? not found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#PostAppsAppIdExec/errors/-",
+      "value": {
+        "target": "net.bunny.containers#PodNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#RecreatePod/errors/-",
+      "value": {
+        "target": "net.bunny.containers#PodNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerRegistryNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "Container registry not found"
+              }
+            },
+            {
+              "status": 422,
+              "message": {
+                "matches": "^Container registry with id '.*' was not found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetContainerRegistry/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerRegistryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#UpdateContainerRegistry/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerRegistryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ListContainerImages/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerRegistryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetContainerImageTagDigest/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerRegistryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerRegistryCredentialsRejected",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "The registry rejected these credentials"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerRegistryUnreachable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "Unable to reach the registry"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#AddContainerRegistry/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerRegistryCredentialsRejected"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#AddContainerRegistry/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerRegistryUnreachable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerRegistryAccessDenied",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 401,
+              "message": {
+                "includes": "Registry credentials are invalid or do not have permission"
+              }
+            }
+          ],
+          "smithy.api#documentation": "The registry refused the stored registry credentials for this image, or the image does not exist there. Not a rejected bunny.net API key, although the status is 401."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ListContainerImageTagsPage/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerRegistryAccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerImageNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "matches": "^The image '.*' was not found in the registry"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetContainerImageTagDigest/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerImageNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetContainerConfigSuggestions/errors/-",
+      "value": {
+        "target": "net.bunny.containers#ContainerImageNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#LogForwardingConfigurationNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#GetLogForwardingConfiguration/errors/0",
+      "value": {
+        "target": "net.bunny.containers#LogForwardingConfigurationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#DeleteLogForwardingConfiguration/errors/0",
+      "value": {
+        "target": "net.bunny.containers#LogForwardingConfigurationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#LogForwardingConfigurationAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#CreateLogForwardingConfiguration/errors/-",
+      "value": {
+        "target": "net.bunny.containers#LogForwardingConfigurationAlreadyExists"
+      }
+    }
+  ]
+}
