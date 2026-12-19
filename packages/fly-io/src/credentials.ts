@@ -19,6 +19,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { SourceError } from "effect/ConfigProvider";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -63,36 +64,48 @@ export class Credentials
   ) {}
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
-  apiKey: /*@__PURE__*/ EffectConfig.String("FLY_API_TOKEN").pipe(
-    /*@__PURE__*/ EffectConfig.orElse(() => EffectConfig.String("FLY_IO_API_KEY")),
+  apiKey: /*@__PURE__*/ EffectConfig.Redacted("FLY_API_TOKEN").pipe(
+    /*@__PURE__*/ EffectConfig.orElse(() => EffectConfig.Redacted("FLY_IO_API_KEY")),
   ),
   apiBaseUrl: /*@__PURE__*/ EffectConfig.String("FLY_API_HOSTNAME").pipe(
     /*@__PURE__*/ EffectConfig.withDefault(""),
   ),
 });
 
+const checkFlyToken = (
+  apiKey: Redacted.Redacted<string>,
+  source: string,
+): Effect.Effect<Redacted.Redacted<string>, ConfigError> =>
+  Redacted.value(apiKey).trim().length === 0
+    ? Effect.fail(new ConfigError({ message: `${source} is empty` }))
+    : Effect.succeed(apiKey);
+
 /**
  * Its configuration is read and checked once, when the layer is built: a
- * problem there fails the layer with `ConfigError`.
+ * missing or empty token fails the layer with `ConfigError`, and a
+ * `ConfigProvider` that cannot read its source fails with `SourceError`.
  */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
-  Credentials,
-  /*@__PURE__*/ Effect.map(
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError | SourceError> =
+  /*@__PURE__*/ Layer.effect(
+    Credentials,
     /*@__PURE__*/ envConfig.pipe(
-      /*@__PURE__*/ Effect.mapError(
-        () =>
+      /*@__PURE__*/ Effect.catchTag("ConfigError", () =>
+        Effect.fail(
           new ConfigError({
             message: "FLY_API_TOKEN (or FLY_IO_API_KEY) environment variable is required",
           }),
+        ),
       ),
-      /*@__PURE__*/ Effect.map(({ apiKey, apiBaseUrl }) => ({
-        apiKey: Redacted.make(apiKey),
-        apiBaseUrl: normalizeApiBaseUrl(apiBaseUrl || undefined),
-      })),
+      /*@__PURE__*/ Effect.flatMap(({ apiKey, apiBaseUrl }) =>
+        Effect.map(checkFlyToken(apiKey, "FLY_API_TOKEN (or FLY_IO_API_KEY)"), (checked) =>
+          Effect.succeed({
+            apiKey: checked,
+            apiBaseUrl: normalizeApiBaseUrl(apiBaseUrl || undefined),
+          }),
+        ),
+      ),
     ),
-    (config) => Effect.succeed(config),
-  ),
-);
+  );
 
 /** Convenience layer from a redacted API token + optional base URL. */
 export const credentials = (config: {
@@ -132,18 +145,17 @@ const checkSpritesToken = (
 
 /**
  * Reads `SPRITES_TOKEN` once, when the layer is built: a missing or empty
- * token fails the layer with `ConfigError`.
+ * token fails the layer with `ConfigError`, and a `ConfigProvider` that
+ * cannot read its source fails with `SourceError`.
  */
-export const SpritesCredentialsFromEnv: Layer.Layer<SpritesCredentials, ConfigError> =
+export const SpritesCredentialsFromEnv: Layer.Layer<SpritesCredentials, ConfigError | SourceError> =
   /*@__PURE__*/ Layer.effect(
     SpritesCredentials,
-    /*@__PURE__*/ EffectConfig.String("SPRITES_TOKEN").pipe(
-      /*@__PURE__*/ Effect.mapError(
-        () => new ConfigError({ message: "SPRITES_TOKEN environment variable is required" }),
+    /*@__PURE__*/ EffectConfig.Redacted("SPRITES_TOKEN").pipe(
+      /*@__PURE__*/ Effect.catchTag("ConfigError", () =>
+        Effect.fail(new ConfigError({ message: "SPRITES_TOKEN environment variable is required" })),
       ),
-      /*@__PURE__*/ Effect.flatMap((token) =>
-        checkSpritesToken(Redacted.make(token), "SPRITES_TOKEN"),
-      ),
+      /*@__PURE__*/ Effect.flatMap((token) => checkSpritesToken(token, "SPRITES_TOKEN")),
       /*@__PURE__*/ Effect.map((config) => Effect.succeed(config)),
     ),
   );
