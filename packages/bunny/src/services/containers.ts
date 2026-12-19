@@ -63,6 +63,23 @@ export class ApplicationEndpointNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class ApplicationLimitReached
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ApplicationLimitReached>()("ApplicationLimitReached", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError, C.withQuotaError),
+    [{ status: 409, message: { includes: "max number of allowed applications" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorDetails | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class ApplicationNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<ApplicationNotFound>()("ApplicationNotFound", {
@@ -70,7 +87,7 @@ export class ApplicationNotFound
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(256, __c16, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(448, __c28, 0)),
           S.String,
         ]),
       ),
@@ -148,7 +165,7 @@ export class ContainerRegistryAccessDenied
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(256, __c16, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(448, __c28, 0)),
           S.String,
         ]),
       ),
@@ -249,7 +266,7 @@ export class Forbidden
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(256, __c16, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(448, __c28, 0)),
           S.String,
         ]),
       ),
@@ -308,7 +325,7 @@ export class NotFound
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(256, __c16, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(448, __c28, 0)),
           S.String,
         ]),
       ),
@@ -320,6 +337,23 @@ export class NotFound
   declare readonly code: number;
   declare readonly message: string;
   declare readonly body?: ErrorDetails | ProblemDetails | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class PodContainerNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<PodContainerNotFound>()("PodContainerNotFound", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    [{ status: 404, message: { matches: "^Container '.*' not found in pod" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorDetails | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -930,6 +964,7 @@ export type ApplicationStatus =
   | "inactive"
   | "failing"
   | "suspended"
+  | "Active"
   | "Inactive"
   | "Progressing";
 export type RegionSettingsAllowedRegionIdsList = Array<string>;
@@ -1798,6 +1833,7 @@ export type AddApplicationError =
   | Forbidden
   | Conflict
   | UnprocessableEntity
+  | ApplicationLimitReached
   | BunnyOpError;
 /** Add Application Creates a new application with the specified configuration including containers, volumes, region settings, and autoscaling. Scoped API key permission: - `MagicContainers.Create` */
 export const addApplication: API.OperationMethod<
@@ -1808,7 +1844,7 @@ export const addApplication: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<AddApplicationRequest>,
   output: __S(192, __c12, 0) as any as S.Schema<AddApplicationResponse>,
-  errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
+  errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity, ApplicationLimitReached],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
   retry: Retry.Retry,
@@ -1855,8 +1891,8 @@ export const addApplicationEndpoint: API.OperationMethod<
   AddApplicationEndpointError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<AddApplicationEndpointRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<SaveEndpointResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<AddApplicationEndpointRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<SaveEndpointResponse>,
   errors: [
     BadRequest,
     Forbidden,
@@ -1884,8 +1920,8 @@ export const addContainerRegistry: API.OperationMethod<
   AddContainerRegistryError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<AddContainerRegistryRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<SaveContainerRegistryResult>,
+  input: __S(288, __c18, 0) as any as S.Schema<AddContainerRegistryRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<SaveContainerRegistryResult>,
   errors: [BadRequest, ContainerRegistryCredentialsRejected, ContainerRegistryUnreachable],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -1905,8 +1941,8 @@ export const createLogForwardingConfiguration: API.OperationMethod<
   CreateLogForwardingConfigurationError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<CreateLogForwardingConfigurationRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<LogForwardingConfiguration>,
+  input: __S(320, __c20, 0) as any as S.Schema<CreateLogForwardingConfigurationRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<LogForwardingConfiguration>,
   errors: [BadRequest, LogForwardingConfigurationAlreadyExists],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -1923,8 +1959,8 @@ export const deleteAllVolumeInstances: API.OperationMethod<
   DeleteAllVolumeInstancesError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<DeleteAllVolumeInstancesRequest>,
-  output: __S(369, __c23, 1) as any as S.Schema<DeleteAllVolumeInstancesResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<DeleteAllVolumeInstancesRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<DeleteAllVolumeInstancesResponse>,
   errors: [BadRequest, NotFound, VolumeNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -1941,8 +1977,8 @@ export const deleteApplication: API.OperationMethod<
   DeleteApplicationError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<DeleteApplicationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteApplicationResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<DeleteApplicationRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<DeleteApplicationResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -1964,8 +2000,8 @@ export const deleteApplicationContainerTemplate: API.OperationMethod<
   DeleteApplicationContainerTemplateError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DeleteApplicationContainerTemplateRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteApplicationContainerTemplateResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<DeleteApplicationContainerTemplateRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<DeleteApplicationContainerTemplateResponse>,
   errors: [BadRequest, Forbidden, NotFound, ContainerTemplateNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -1986,8 +2022,8 @@ export const deleteApplicationEndpoint: API.OperationMethod<
   DeleteApplicationEndpointError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DeleteApplicationEndpointRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteApplicationEndpointResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<DeleteApplicationEndpointRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<DeleteApplicationEndpointResponse>,
   errors: [Forbidden, NotFound, ApplicationNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -2004,8 +2040,8 @@ export const deleteContainerRegistry: API.OperationMethod<
   DeleteContainerRegistryError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DeleteContainerRegistryRequest>,
-  output: __S(449, __c28, 1) as any as S.Schema<RemoveContainerRegistryResult>,
+  input: __S(432, __c27, 0) as any as S.Schema<DeleteContainerRegistryRequest>,
+  output: __S(433, __c27, 1) as any as S.Schema<RemoveContainerRegistryResult>,
   errors: [Conflict],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -2026,7 +2062,7 @@ export const deleteLogForwardingConfiguration: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(464, __c29, 0) as any as S.Schema<DeleteLogForwardingConfigurationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteLogForwardingConfigurationResponse>,
+  output: __S(384, __c24, 0) as any as S.Schema<DeleteLogForwardingConfigurationResponse>,
   errors: [LogForwardingConfigurationNotFound, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -2044,7 +2080,7 @@ export const deleteVolumeInstance: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c30, 0) as any as S.Schema<DeleteVolumeInstanceRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<DeleteVolumeInstanceResponse>,
+  output: __S(272, __c17, 0) as any as S.Schema<DeleteVolumeInstanceResponse>,
   errors: [BadRequest, NotFound, VolumeNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -2062,7 +2098,7 @@ export const deployApplication: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(496, __c31, 0) as any as S.Schema<DeployApplicationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeployApplicationResponse>,
+  output: __S(384, __c24, 0) as any as S.Schema<DeployApplicationResponse>,
   errors: [NotFound, Conflict, ApplicationNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -2093,6 +2129,7 @@ export type ExecAppError =
   | BadRequest
   | NotFound
   | Conflict
+  | PodContainerNotFound
   | ApplicationNotFound
   | PodNotFound
   | BunnyOpError;
@@ -2105,7 +2142,7 @@ export const execApp: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c34, 0) as any as S.Schema<ExecAppRequest>,
   output: __S(545, __c34, 1) as any as S.Schema<ExecSessionResponse>,
-  errors: [BadRequest, NotFound, Conflict, ApplicationNotFound, PodNotFound],
+  errors: [BadRequest, NotFound, Conflict, PodContainerNotFound, ApplicationNotFound, PodNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
   retry: Retry.Retry,
@@ -2432,7 +2469,7 @@ export const getLogForwardingConfiguration: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(944, __c59, 0) as any as S.Schema<GetLogForwardingConfigurationRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<LogForwardingConfiguration>,
+  output: __S(337, __c21, 1) as any as S.Schema<LogForwardingConfiguration>,
   errors: [LogForwardingConfigurationNotFound, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -2768,7 +2805,7 @@ export const recreatePod: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1264, __c79, 0) as any as S.Schema<RecreatePodRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<RecreatePodResponse>,
+  output: __S(384, __c24, 0) as any as S.Schema<RecreatePodResponse>,
   errors: [Forbidden, NotFound, Conflict, ApplicationNotFound, PodNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -2791,7 +2828,7 @@ export const restartApplication: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c80, 0) as any as S.Schema<RestartApplicationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<RestartApplicationResponse>,
+  output: __S(384, __c24, 0) as any as S.Schema<RestartApplicationResponse>,
   errors: [Forbidden, NotFound, Conflict, ApplicationNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -2868,7 +2905,7 @@ export const undeployApplication: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c84, 0) as any as S.Schema<UndeployApplicationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UndeployApplicationResponse>,
+  output: __S(384, __c24, 0) as any as S.Schema<UndeployApplicationResponse>,
   errors: [NotFound, Conflict, ApplicationNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -2916,7 +2953,7 @@ export const updateApplicationAutoscaling: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c86, 0) as any as S.Schema<UpdateApplicationAutoscalingRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateApplicationAutoscalingResponse>,
+  output: __S(384, __c24, 0) as any as S.Schema<UpdateApplicationAutoscalingResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ApplicationNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -2940,7 +2977,7 @@ export const updateApplicationEndpoint: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1392, __c87, 0) as any as S.Schema<UpdateApplicationEndpointRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<SaveEndpointResponse>,
+  output: __S(272, __c17, 0) as any as S.Schema<SaveEndpointResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ApplicationEndpointNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -2964,7 +3001,7 @@ export const updateApplicationRegionSettings: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c88, 0) as any as S.Schema<UpdateApplicationRegionSettingsRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateApplicationRegionSettingsResponse>,
+  output: __S(384, __c24, 0) as any as S.Schema<UpdateApplicationRegionSettingsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ApplicationNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -2986,7 +3023,7 @@ export const updateContainerRegistry: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1424, __c89, 0) as any as S.Schema<UpdateContainerRegistryRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<SaveContainerRegistryResult>,
+  output: __S(305, __c19, 1) as any as S.Schema<SaveContainerRegistryResult>,
   errors: [BadRequest, NotFound, ContainerRegistryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -3008,7 +3045,7 @@ export const updateLogForwardingConfiguration: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c90, 0) as any as S.Schema<UpdateLogForwardingConfigurationRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<LogForwardingConfiguration>,
+  output: __S(337, __c21, 1) as any as S.Schema<LogForwardingConfiguration>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyContainersProtocol,
@@ -3441,23 +3478,6 @@ function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            type: S.optional(S.NullOr(S.String)),
-            title: S.optional(S.NullOr(S.String)),
-            status: S.optional(S.NullOr(S.Number)),
-            detail: S.optional(S.NullOr(S.String)),
-            instance: S.optional(S.NullOr(S.String)),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ProblemDetails" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Struct({
           appId: S.String.pipe(T.Label()),
           containerId: S.String.pipe(T.Label()),
@@ -3474,7 +3494,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "AddApplicationEndpointRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3484,7 +3504,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "SaveEndpointResponse" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3492,12 +3512,12 @@ function __c19(j: number): any {
           displayName: S.String,
           type: S.String,
           hostName: S.optional(S.NullOr(S.String)),
-          passwordCredentials: __S(320, __c20, 0),
+          passwordCredentials: __S(304, __c19, 0),
         }).pipe(T.Http({ method: "POST", uri: "/registries", code: 200 })),
       ).annotate({ identifier: "AddContainerRegistryRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3516,7 +3536,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "SaveContainerRegistryResult" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3532,7 +3552,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateLogForwardingConfigurationRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -3551,13 +3571,13 @@ function __c22(j: number): any {
           enabled: S.optional(S.Boolean),
           tlsMode: S.optional(S.String),
           customCaCertificatePem: S.optional(S.NullOr(S.Unknown)),
-          customCaCertificates: S.optional(__S(352, __c22, 0)),
+          customCaCertificates: S.optional(__S(336, __c21, 0)),
           ipVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogForwardingConfiguration" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3574,7 +3594,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteAllVolumeInstancesResponse" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3584,13 +3604,13 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteApplicationRequest" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteApplicationResponse" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3603,7 +3623,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteApplicationContainerTemplateRequest" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3616,7 +3636,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteApplicationEndpointRequest" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3631,6 +3651,23 @@ function __c28(j: number): any {
           applications: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "RemoveContainerRegistryResult" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            type: S.optional(S.NullOr(S.String)),
+            title: S.optional(S.NullOr(S.String)),
+            status: S.optional(S.NullOr(S.Number)),
+            detail: S.optional(S.NullOr(S.String)),
+            instance: S.optional(S.NullOr(S.String)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProblemDetails" });
   }
 }
 function __c29(j: number): any {
@@ -4592,7 +4629,7 @@ function __c71(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/log/forwarding", code: 200 })),
       ).annotate({ identifier: "ListLogForwardingConfigurationsRequest" });
     case 1:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(337, __c21, 1));
     case 2:
       return S.suspend(() => __S(1137, __c71, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListLogForwardingResponse",
@@ -4929,7 +4966,7 @@ function __c89(j: number): any {
           displayName: S.String,
           type: S.String,
           hostName: S.optional(S.NullOr(S.String)),
-          passwordCredentials: __S(320, __c20, 0),
+          passwordCredentials: __S(304, __c19, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/registries/{registryId}", code: 200 })),
       ).annotate({ identifier: "UpdateContainerRegistryRequest" });
   }

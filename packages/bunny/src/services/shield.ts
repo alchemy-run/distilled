@@ -2379,7 +2379,7 @@ export const getAPIGuardian: API.OperationMethod<
   span: "GetAPIGuardian",
 }));
 
-export type GetAPIGuardianEndpointMetricsError = BunnyOpError;
+export type GetAPIGuardianEndpointMetricsError = ShieldZoneNotFound | BunnyOpError;
 /** Get metrics for a specific API Guardian endpoint within the specified Shield Zone */
 export const getAPIGuardianEndpointMetrics: API.OperationMethod<
   GetAPIGuardianEndpointMetricsRequest,
@@ -2389,7 +2389,7 @@ export const getAPIGuardianEndpointMetrics: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<GetAPIGuardianEndpointMetricsRequest>,
   output: __S(337, __c21, 1) as any as S.Schema<GetApiGuardianEndpointMetricsResponse>,
-  errors: [],
+  errors: [ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
   retry: Retry.Retry,

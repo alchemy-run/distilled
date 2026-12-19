@@ -5457,7 +5457,11 @@ export const getLoadBalancerAccountStatistics: API.OperationMethod<
   span: "GetLoadBalancerAccountStatistics",
 }));
 
-export type GetLoadBalancerStatisticsError = BadRequest | NotFound | BunnyOpError;
+export type GetLoadBalancerStatisticsError =
+  | BadRequest
+  | NotFound
+  | LoadBalancerNotFound
+  | BunnyOpError;
 /** Get Load Balancer statistics Scoped API key permission: - `LoadBalancer.Statistics` */
 export const getLoadBalancerStatistics: API.OperationMethod<
   GetLoadBalancerStatisticsRequest,
@@ -5467,7 +5471,7 @@ export const getLoadBalancerStatistics: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2112, __c132, 0) as any as S.Schema<GetLoadBalancerStatisticsRequest>,
   output: __S(2122, __c132, 10) as any as S.Schema<LoadBalancerStatisticsModel>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, NotFound, LoadBalancerNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
@@ -5969,7 +5973,11 @@ export const listDnsZones: API.PaginatedOperationMethod<
   } as const,
 })) as any;
 
-export type ListLoadBalancerPullZonesError = BadRequest | NotFound | BunnyOpError;
+export type ListLoadBalancerPullZonesError =
+  | BadRequest
+  | NotFound
+  | LoadBalancerNotFound
+  | BunnyOpError;
 /** Get the pull zones attached to a Load Balancer Scoped API key permission: - `LoadBalancer.Statistics` */
 export const listLoadBalancerPullZones: API.OperationMethod<
   ListLoadBalancerPullZonesRequest,
@@ -5979,7 +5987,7 @@ export const listLoadBalancerPullZones: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<ListLoadBalancerPullZonesRequest>,
   output: __S(211, __c13, 3) as any as S.Schema<ListLoadBalancerPullZonesResponse>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, NotFound, LoadBalancerNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyProtocol,
   retry: Retry.Retry,
