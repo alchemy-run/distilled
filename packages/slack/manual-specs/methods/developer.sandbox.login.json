@@ -1,0 +1,64 @@
+{
+  "desc": "Logs the token's user in to one of their sandboxes and returns a token for it, with no ticket to approve.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/sandbox.go",
+  "operation_id": "loginSandbox",
+  "args": {
+    "type": "object",
+    "required": ["sandbox_team_id"],
+    "properties": {
+      "sandbox_team_id": {
+        "type": "string",
+        "desc": "The sandbox to log in to."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "sandbox_team_id": {
+        "type": "string",
+        "desc": "The sandbox's team ID."
+      },
+      "sandbox_name": {
+        "type": "string",
+        "desc": "Its name."
+      },
+      "sandbox_domain": {
+        "type": "string",
+        "desc": "Its domain."
+      },
+      "sandbox_user_id": {
+        "type": "string",
+        "desc": "The user's ID in the sandbox."
+      },
+      "access_token": {
+        "type": "string",
+        "desc": "User token for the developer APIs in the sandbox. It expires at `exp`."
+      },
+      "refresh_token": {
+        "type": "string",
+        "desc": "Refresh token for `tooling.tokens.rotate`."
+      },
+      "exp": {
+        "type": "integer",
+        "desc": "When `access_token` expires, in Unix seconds."
+      },
+      "type": {
+        "type": "string",
+        "desc": "The kind of sandbox."
+      }
+    }
+  },
+  "errors": {
+    "sandbox_not_found": {
+      "desc": "No such sandbox."
+    },
+    "invalid_sandbox_team_id": {
+      "desc": "The ID is not a sandbox's."
+    },
+    "team_is_restricted": {
+      "desc": "The token's team may not manage sandboxes."
+    }
+  }
+}

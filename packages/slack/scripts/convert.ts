@@ -34,8 +34,9 @@
  *   • Every response rides Slack's envelope: `{ "ok": true, …payload }` at
  *     the SAME level as the payload, so the response schema is the documented
  *     output plus a required `ok: boolean`, and failures (`ok: false`) are
- *     the protocol's job (src/protocol.ts), not typed per-op errors — the
- *     documented error slugs land in the operation's doc comment instead.
+ *     the protocol's job (src/protocol.ts). Each documented error slug
+ *     becomes a typed error class on the operations that list it, matched
+ *     on the envelope's `/error` member.
  *   • `admin.analytics.getFile` answers with a gzipped NDJSON FILE, not
  *     JSON — its output converts as a bare Document and the protocol hands
  *     back the raw bytes.
@@ -44,13 +45,17 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";
-import { convertOpenApiToSmithy } from "@distilled.cloud/dev/codegen/openapi";
+import { convertOpenApiToSmithy, ERROR_MATCHERS_TRAIT } from "@distilled.cloud/dev/codegen/openapi";
 import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
 import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
 const specsDir = resolveSpecPath(rootDir, "specs/spec-mirror-slack/specs");
 const methodsDir = path.join(specsDir, "methods");
+// Methods Slack serves but does not document, hand-authored in the docs'
+// own page format (see "Undocumented methods" below).
+const manualDir = path.join(rootDir, "manual-specs");
+const manualMethodsDir = path.join(manualDir, "methods");
 const outDir = path.join(rootDir, ".generated-specs");
 
 // ============================================================================
@@ -179,6 +184,9 @@ const toOpenApiSchema = (node: DocsSchema | undefined): Record<string, any> => {
   for (const k of KEPT_KEYWORDS) {
     if (node[k] !== undefined) out[k] = node[k];
   }
+  // Manual pages mark the tokens a method returns, which no name pattern
+  // catches (`api_access_tokens.bot`).
+  if (node.sensitive === true) out["x-sensitive"] = true;
   return out;
 };
 
@@ -247,6 +255,21 @@ interface MethodPage {
     readonly properties?: Record<string, DocsSchema>;
   } | null;
   readonly errors?: Record<string, { readonly desc?: string }>;
+  /**
+   * Manual pages only: where the method's shape was read from, in place of
+   * the docs.slack.dev reference link.
+   */
+  readonly source?: string;
+  /**
+   * Manual pages only: the operation's name, where the one derived from the
+   * method name reads badly (`apps.developerInstall` → `installDeveloper`).
+   */
+  readonly operation_id?: string;
+  /** Manual pages only: request headers the method reads, as inputs. */
+  readonly headers?: {
+    readonly required?: readonly string[];
+    readonly properties?: Record<string, DocsSchema>;
+  };
 }
 
 /** `lists` → `Lists` — model/service naming. */
@@ -278,11 +301,15 @@ const buildDescription = (name: string, page: MethodPage): string => {
   const errors = Object.entries(page.errors ?? {});
   if (errors.length > 0) {
     parts.push(
-      `Method-specific errors (the \`error\` slug on the SlackError):\n` +
+      `Method-specific errors (each a typed error named after its slug):\n` +
         errors.map(([slug, e]) => `  - \`${slug}\`${e?.desc ? ` — ${e.desc}` : ""}`).join("\n"),
     );
   }
-  parts.push(`See https://docs.slack.dev/reference/methods/${name}`);
+  parts.push(
+    page.source
+      ? `Undocumented by Slack: this is the method the Slack CLI calls. See ${page.source}`
+      : `See https://docs.slack.dev/reference/methods/${name}`,
+  );
   return parts.filter((p) => p.length > 0).join("\n\n");
 };
 
@@ -300,7 +327,8 @@ const buildOperation = (
   const segments = name.split(".");
   const action = segments.at(-1)!;
   const object = segments.length > 2 ? segments.slice(1, -1) : [segments[0]!];
-  const operationId = /[A-Z]/.test(action) ? action : [...object, action].join("_");
+  const operationId =
+    page.operation_id ?? (/[A-Z]/.test(action) ? action : [...object, action].join("_"));
 
   const argEntries = Object.entries(page.args?.properties ?? {})
     .filter(
@@ -344,20 +372,39 @@ const buildOperation = (
     },
   };
 
+  const headerParameters = Object.entries(page.headers?.properties ?? {}).map(
+    ([headerName, schema]) => {
+      const converted = toOpenApiSchema(schema);
+      const description = converted.description;
+      delete converted.description;
+      return {
+        name: headerName,
+        in: "header",
+        required: (page.headers?.required ?? []).includes(headerName),
+        ...(description ? { description } : {}),
+        schema: converted,
+      };
+    },
+  );
+  if (headerParameters.length > 0) operation.parameters = headerParameters;
+
   if (httpMethod === "get") {
     if (argEntries.length > 0) {
-      operation.parameters = argEntries.map(([argName, schema]) => {
-        const converted = toOpenApiSchema(schema);
-        const description = converted.description;
-        delete converted.description;
-        return {
-          name: argName,
-          in: "query",
-          required: requiredArgs.includes(argName),
-          ...(description ? { description } : {}),
-          schema: converted,
-        };
-      });
+      operation.parameters = [
+        ...headerParameters,
+        ...argEntries.map(([argName, schema]) => {
+          const converted = toOpenApiSchema(schema);
+          const description = converted.description;
+          delete converted.description;
+          return {
+            name: argName,
+            in: "query",
+            required: requiredArgs.includes(argName),
+            ...(description ? { description } : {}),
+            schema: converted,
+          };
+        }),
+      ];
     }
   } else if (argEntries.length > 0) {
     // Form-encoding is Slack's universal input encoding; JSON is the opt-in
@@ -436,6 +483,118 @@ const buildOutputSchema = (name: string, page: MethodPage): Record<string, any> 
 };
 
 // ============================================================================
+// Documented error slugs → typed error classes
+// ============================================================================
+
+/**
+ * Slugs the protocol already maps onto shared classes (src/protocol.ts):
+ * credential failures become `Unauthorized`, Slack-side hiccups the
+ * retryable server errors, and throttling `SlackRateLimited`. A per-operation
+ * class for one of these would win the match and lose that mapping, so they
+ * stay untyped here.
+ */
+const PROTOCOL_SLUGS = new Set([
+  "not_authed",
+  "invalid_auth",
+  "account_inactive",
+  "token_revoked",
+  "token_expired",
+  "internal_error",
+  "fatal_error",
+  "service_unavailable",
+  "request_timeout",
+  "rate_limited",
+  "ratelimited",
+]);
+
+/** `channel_not_found` → `ChannelNotFound`; a leading digit gets a `Slack` prefix. */
+const errorClassName = (slug: string): string => {
+  const name = toPascal(slug);
+  return /^[0-9]/.test(name) ? `Slack${name}` : name;
+};
+
+/**
+ * Categories a slug's wording states: `*_not_found` is a missing resource,
+ * `already_*` / `*_taken` a conflict with one that exists.
+ */
+const slugCategories = (slug: string): string[] =>
+  /(^|_)not_found$/.test(slug)
+    ? ["NotFoundError"]
+    : /^already_|_taken$|_exists$/.test(slug)
+      ? ["AlreadyExistsError"]
+      : [];
+
+/**
+ * Every method page documents the `error` slugs it can answer with
+ * (`{ "ok": false, "error": "channel_not_found" }`, usually at HTTP 200).
+ * Each slug becomes one error structure per family — shared by every
+ * operation that lists it — matched on the envelope's `/error` member, so
+ * callers branch with `Effect.catchTag("ChannelNotFound", ...)` instead of
+ * reading a string off `SlackError`. Slugs a page doesn't list still arrive
+ * as `SlackError`; live findings add them with a patch.
+ */
+const addDocumentedErrors = (
+  model: { shapes: Record<string, any> },
+  family: string,
+  errorsByUri: ReadonlyMap<string, Record<string, { readonly desc?: string }>>,
+): number => {
+  const namespace = `com.slack.${family.toLowerCase()}`;
+  const shapeId = (name: string) => `${namespace}#${name}`;
+  const slugByClass = new Map<string, string>();
+  let added = 0;
+  for (const shape of Object.values<any>(model.shapes)) {
+    if (shape?.type !== "operation") continue;
+    const uri = shape.traits?.["smithy.api#http"]?.uri as string | undefined;
+    const errors = uri === undefined ? undefined : errorsByUri.get(uri);
+    if (errors === undefined) continue;
+    const targets: Array<{ target: string }> = [];
+    for (const [slug, entry] of Object.entries(errors).sort(([a], [b]) => a.localeCompare(b))) {
+      if (PROTOCOL_SLUGS.has(slug)) continue;
+      let name = errorClassName(slug);
+      const owner = slugByClass.get(name);
+      if (owner !== undefined && owner !== slug) {
+        throw new Error(`family "${family}": slugs "${owner}" and "${slug}" both name ${name}`);
+      }
+      if (owner === undefined && model.shapes[shapeId(name)] !== undefined) {
+        // The name is taken by a payload shape; keep the error distinct.
+        name = `${name}Error`;
+        if (model.shapes[shapeId(name)] !== undefined) {
+          throw new Error(`family "${family}": no free shape name for error slug "${slug}"`);
+        }
+      }
+      if (owner === undefined) {
+        slugByClass.set(name, slug);
+        const categories = slugCategories(slug);
+        model.shapes[shapeId(name)] = {
+          type: "structure",
+          members: {
+            message: { target: "smithy.api#String" },
+            needed: { target: "smithy.api#String" },
+            provided: { target: "smithy.api#String" },
+          },
+          traits: {
+            "smithy.api#error": "client",
+            "smithy.api#documentation": `\`${slug}\`${entry?.desc ? ` — ${entry.desc}` : ""}`,
+            [ERROR_MATCHERS_TRAIT]: [{ body: { "/error": slug } }],
+            ...(categories.length > 0 ? { "distilled.errors#categories": categories } : {}),
+          },
+        };
+        added++;
+      }
+      targets.push({ target: shapeId(name) });
+    }
+    if (targets.length > 0) {
+      const existing = (shape.errors ?? []) as Array<{ target: string }>;
+      shape.errors = [
+        ...existing,
+        ...targets.filter((t) => !existing.some((e) => e.target === t.target)),
+      ];
+    }
+  }
+  return added;
+};
+
+// ============================================================================
 // 1. Read the index and bucket methods by family
 // ============================================================================
 
@@ -445,15 +604,40 @@ if (!fs.existsSync(indexPath)) {
     `${indexPath} not found — run \`pnpm --filter @distilled.cloud/slack run specs:fetch\``,
   );
 }
-const index = JSON.parse(fs.readFileSync(indexPath, "utf-8")) as ReadonlyArray<{
+interface IndexEntry {
   readonly name: string;
   readonly family?: readonly string[];
-}>;
+}
+const docsIndex = JSON.parse(fs.readFileSync(indexPath, "utf-8")) as ReadonlyArray<IndexEntry>;
+
+// Undocumented methods. Slack's own CLI installs apps, logs in and manages
+// developer sandboxes through methods the reference never lists. Their pages
+// are written by hand from the CLI's source (`source` on each page), in the
+// docs' page format, so they convert exactly like a documented method. A
+// method the docs later pick up fails the convert here, so the manual page
+// is deleted rather than silently shadowing the documented one.
+const manualIndexPath = path.join(manualDir, "methods.json");
+const manualIndex = fs.existsSync(manualIndexPath)
+  ? (JSON.parse(fs.readFileSync(manualIndexPath, "utf-8")) as ReadonlyArray<IndexEntry>)
+  : [];
+const documented = new Set(docsIndex.map((entry) => entry.name));
+for (const entry of manualIndex) {
+  if (documented.has(entry.name)) {
+    throw new Error(
+      `manual-specs/methods/${entry.name}.json: Slack now documents this method. Delete the manual page.`,
+    );
+  }
+}
+const manual = new Set(manualIndex.map((entry) => entry.name));
+const index = [...docsIndex, ...manualIndex];
 
 const families = new Map<string, Array<{ name: string; page: MethodPage }>>();
 let missingPages = 0;
 for (const entry of index) {
-  const pagePath = path.join(methodsDir, `${entry.name}.json`);
+  const pagePath = path.join(
+    manual.has(entry.name) ? manualMethodsDir : methodsDir,
+    `${entry.name}.json`,
+  );
   if (!fs.existsSync(pagePath)) {
     console.warn(`   ⚠️  no downloaded page for ${entry.name} — skipping`);
     missingPages++;
@@ -479,6 +663,7 @@ clearModels(outDir);
 let written = 0;
 let totalOps = 0;
 let totalPaginated = 0;
+let totalErrorClasses = 0;
 for (const family of [...families.keys()].sort()) {
   const methods = families.get(family)!;
 
@@ -512,6 +697,9 @@ for (const family of [...families.keys()].sort()) {
     // Slack failures are `ok: false` envelopes at HTTP 200 — there is
     // nothing per-status to type; the protocol dispatches the error slug.
     statusToErrorClass: {},
+    // Only manual pages declare header inputs (the CLI login methods read
+    // the `User-Agent`); the docs' pages declare none.
+    headerParams: true,
     // stars.list is marked deprecated upstream but still answers; its doc
     // comment carries the notice instead of the operation disappearing.
     skipDeprecated: false,
@@ -537,6 +725,13 @@ for (const family of [...families.keys()].sort()) {
   }
   totalPaginated += paginatedCount;
 
+  // One typed error class per documented `error` slug, attached to every
+  // operation whose page lists it (see `addDocumentedErrors`).
+  const errorsByUri = new Map(
+    methods.map(({ name, page }) => [`/${name}`, page.errors ?? {}] as const),
+  );
+  totalErrorClasses += addDocumentedErrors(model, family, errorsByUri);
+
   const opCount = Object.values(model.shapes).filter((s: any) => s.type === "operation").length;
   if (opCount === 0) continue;
   writeModel(path.join(outDir, `${family.toLowerCase()}.json`), model);
@@ -545,7 +740,7 @@ for (const family of [...families.keys()].sort()) {
 }
 
 console.log(
-  `✅ ${written} Smithy models (${totalOps} operations, ${totalPaginated} cursor-paginated) → ${outDir}`,
+  `✅ ${written} Smithy models (${totalOps} operations, ${totalPaginated} cursor-paginated, ${totalErrorClasses} typed errors) → ${outDir}`,
 );
 
 await finalizeConvert({ root: rootDir });

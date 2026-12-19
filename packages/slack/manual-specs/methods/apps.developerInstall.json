@@ -1,0 +1,105 @@
+{
+  "desc": "Installs an app the token's user owns to their workspace or Enterprise org, or reinstalls it after its scopes changed, and returns the app's tokens. It is what `slack install` calls: there is no consent screen. Installing again with the same scopes returns the same tokens. On an Enterprise org the app is granted to the org's workspaces, and the owner needs no approval request.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go",
+  "operation_id": "installDeveloperApp",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": ["app_id"],
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "desc": "The app to install."
+      },
+      "bot_scopes": {
+        "type": "array",
+        "desc": "Bot scopes to grant. They must be within the scopes the app's manifest declares.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "outgoing_domains": {
+        "type": "array",
+        "desc": "Domains a Slack-hosted app may call.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "team_id": {
+        "type": "string",
+        "desc": "For an app created on an Enterprise org: the workspace to grant the app to, or the org's ID for every workspace. Omit it for an app created on a workspace."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "desc": "The installed app."
+      },
+      "api_access_tokens": {
+        "type": "object",
+        "desc": "The tokens the install issued.",
+        "properties": {
+          "bot": {
+            "type": "string",
+            "desc": "Bot token (`xoxb-`).",
+            "sensitive": true
+          },
+          "app_level": {
+            "type": "string",
+            "desc": "App-level token (`xapp-`).",
+            "sensitive": true
+          },
+          "user": {
+            "type": "string",
+            "desc": "User token (`xoxp-`), when the app asks for user scopes.",
+            "sensitive": true
+          }
+        },
+        "required": []
+      },
+      "team_id": {
+        "type": "string",
+        "desc": "The team the app was installed to. On an `app_approval_request_*` error, the team whose approval is missing."
+      }
+    }
+  },
+  "errors": {
+    "app_approval_request_eligible": {
+      "desc": "Installing this app needs an admin's approval, and no request has been made yet. Create one with `apps.approvals.requests.create`."
+    },
+    "app_approval_request_pending": {
+      "desc": "A request to approve this app is waiting for an admin."
+    },
+    "app_approval_request_denied": {
+      "desc": "An admin denied the request to install this app."
+    },
+    "app_not_found": {
+      "desc": "The specified app was not found."
+    },
+    "invalid_app_id": {
+      "desc": "The app ID passed in was invalid."
+    },
+    "no_permission": {
+      "desc": "The token's user may not manage this app."
+    },
+    "scopes_exceed_app_config": {
+      "desc": "The requested scopes are not all in the app's manifest."
+    },
+    "installation_denied": {
+      "desc": "The install was denied."
+    },
+    "installation_failed": {
+      "desc": "The install failed."
+    },
+    "app_not_org_ready": {
+      "desc": "The app is not enabled for org-wide installs."
+    },
+    "team_not_on_enterprise": {
+      "desc": "The workspace in `team_id` does not belong to the app's Enterprise org."
+    }
+  }
+}

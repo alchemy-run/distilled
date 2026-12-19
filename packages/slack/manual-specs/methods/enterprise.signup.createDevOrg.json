@@ -1,0 +1,89 @@
+{
+  "desc": "Creates a developer sandbox: a separate Enterprise org for testing, owned by the token's user.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/sandbox.go",
+  "operation_id": "createSandbox",
+  "args": {
+    "type": "object",
+    "required": ["org_name"],
+    "properties": {
+      "org_name": {
+        "type": "string",
+        "desc": "Name of the sandbox."
+      },
+      "domain": {
+        "type": "string",
+        "desc": "Team domain. Slack generates one if omitted."
+      },
+      "password": {
+        "type": "string",
+        "desc": "Password the owner signs in to the sandbox with. Give this or `is_password_free`."
+      },
+      "is_password_free": {
+        "type": "boolean",
+        "desc": "Sign in through a link emailed to the owner instead of a password."
+      },
+      "locale": {
+        "type": "string",
+        "desc": "Locale, such as `en-us`."
+      },
+      "owning_org_id": {
+        "type": "string",
+        "desc": "The Enterprise org that manages the developer account, if any."
+      },
+      "template_id": {
+        "type": "integer",
+        "desc": "Sample-data template to apply."
+      },
+      "event_code": {
+        "type": "string",
+        "desc": "Event code for the sandbox."
+      },
+      "archive_date": {
+        "type": "integer",
+        "desc": "When Slack archives the sandbox, in Unix seconds."
+      },
+      "is_partner": {
+        "type": "boolean",
+        "desc": "Create a partner sandbox (Partner program members only)."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "team_id": {
+        "type": "string",
+        "desc": "The sandbox's team ID."
+      },
+      "user_id": {
+        "type": "string",
+        "desc": "The owner's user ID in the sandbox."
+      },
+      "url": {
+        "type": "string",
+        "desc": "The sandbox's URL."
+      }
+    }
+  },
+  "errors": {
+    "at_active_sandbox_limit": {
+      "desc": "The developer already has as many active sandboxes as their account allows."
+    },
+    "domain_taken": {
+      "desc": "The domain is in use."
+    },
+    "domain_long": {
+      "desc": "The domain is too long."
+    },
+    "invalid_archive_ttl": {
+      "desc": "The archive date is outside what the account allows."
+    },
+    "invalid_template_id": {
+      "desc": "No such template."
+    },
+    "team_is_restricted": {
+      "desc": "The token's team may not manage sandboxes."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "desc": "Permanently deletes a developer sandbox.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/sandbox.go",
+  "operation_id": "deleteSandbox",
+  "args": {
+    "type": "object",
+    "required": ["sandbox_team_id"],
+    "properties": {
+      "sandbox_team_id": {
+        "type": "string",
+        "desc": "The sandbox to delete."
+      }
+    }
+  },
+  "output": null,
+  "errors": {
+    "sandbox_not_found": {
+      "desc": "No such sandbox."
+    },
+    "invalid_sandbox_team_id": {
+      "desc": "The ID is not a sandbox's."
+    },
+    "team_is_restricted": {
+      "desc": "The token's team may not manage sandboxes."
+    }
+  }
+}
