@@ -5,6 +5,7 @@
  */
 
 import { checkLabel } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
@@ -15,6 +16,7 @@ import * as Redacted from "effect/Redacted";
 import { Credentials, type Token } from "../credentials-service.ts";
 import { Endpoint } from "../endpoint.ts";
 import { GCPCredentialsError } from "../errors.ts";
+import type { TokenRequest } from "../services/oauth2_v2.ts";
 
 export const CLOUD_PLATFORM_SCOPE = "https://www.googleapis.com/auth/cloud-platform";
 export const OAUTH_TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -111,6 +113,98 @@ export const jwtBearerClaims = (
   ...(options.subject && { sub: options.subject }),
 });
 
+type OperationFailure = {
+  readonly _tag: string;
+  readonly message: string;
+  readonly body?: unknown;
+};
+
+const runOperation = <M, A>(
+  step: string,
+  load: () => Promise<M>,
+  call: (operations: M) => Effect.Effect<A, OperationFailure, Credentials | HttpClient.HttpClient>,
+  options: {
+    readonly endpoint: Option.Option<URL>;
+    readonly accessToken?: Redacted.Redacted<string> | undefined;
+  },
+): Effect.Effect<A & object, GCPCredentialsError, HttpClient.HttpClient> =>
+  Effect.gen(function* () {
+    let status: number | undefined;
+    const http = yield* HttpClient.HttpClient;
+    const client = HttpClient.tap(
+      options.accessToken === undefined
+        ? HttpClient.mapRequest(http, HttpClientRequest.removeHeader("authorization"))
+        : http,
+      (response) =>
+        Effect.sync(() => {
+          status = response.status;
+        }),
+    );
+    const body = yield* loadModule(load).pipe(
+      Effect.flatMap(call),
+      Effect.provide(lenient),
+      Effect.provideService(Endpoint, options.endpoint),
+      Effect.provideService(
+        Credentials,
+        Effect.succeed({ accessToken: options.accessToken ?? Redacted.make("") }),
+      ),
+      Effect.provideService(HttpClient.HttpClient, client),
+      Effect.mapError((cause: OperationFailure) =>
+        cause._tag === "GCPParseError"
+          ? new GCPCredentialsError({ message: `${step} returned a body that is not JSON.` })
+          : status === undefined || (status >= 200 && status < 300)
+            ? new GCPCredentialsError({ message: `${step} failed: ${cause.message}`, cause })
+            : new GCPCredentialsError({
+                message: `${step} failed with status ${status}: ${errorText(cause.body) ?? cause.message}`,
+                status,
+              }),
+      ),
+    );
+    return typeof body === "object" && body !== null
+      ? body
+      : yield* new GCPCredentialsError({ message: `${step} returned a body that is not JSON.` });
+  });
+
+const tokenEndpoint = (
+  step: string,
+  tokenUrl: string,
+  path: string,
+): Effect.Effect<Option.Option<URL>, GCPCredentialsError> => {
+  const url = URL.canParse(tokenUrl) ? new URL(tokenUrl) : undefined;
+  if (
+    url === undefined ||
+    !/^https?:$/.test(url.protocol) ||
+    url.search !== "" ||
+    url.hash !== "" ||
+    !url.pathname.endsWith(`/${path}`)
+  ) {
+    return Effect.fail(
+      new GCPCredentialsError({
+        message: `${step} cannot use the token URL ${JSON.stringify(String(tokenUrl))}: it must be an http(s) URL whose path ends in /${path}.`,
+      }),
+    );
+  }
+  url.pathname = url.pathname.slice(0, -path.length);
+  return Effect.succeed(Option.some(url));
+};
+
+export const oauth2Token = (
+  step: string,
+  tokenUrl: string,
+  input: TokenRequest,
+  issuedAt = Date.now(),
+): Effect.Effect<Token, GCPCredentialsError, HttpClient.HttpClient> =>
+  Effect.gen(function* () {
+    const endpoint = yield* tokenEndpoint(step, tokenUrl, "token");
+    const body = yield* runOperation(
+      step,
+      () => import("./token-operation.ts"),
+      (operations) => operations.token(input),
+      { endpoint },
+    );
+    return yield* operationToken(step, body, issuedAt);
+  });
+
 /** Trade a signed JWT bearer assertion for an access token at `tokenUrl`. */
 export const exchangeJwtBearer = (
   step: string,
@@ -118,15 +212,15 @@ export const exchangeJwtBearer = (
   assertion: string,
   issuedAt: number,
 ): Effect.Effect<Token, GCPCredentialsError, HttpClient.HttpClient> =>
-  requestJson(
+  oauth2Token(
     step,
-    HttpClientRequest.post(tokenUrl).pipe(
-      HttpClientRequest.bodyUrlParams({
-        grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-        assertion,
-      }),
-    ),
-  ).pipe(Effect.flatMap((body) => oauthToken(step, body, issuedAt)));
+    tokenUrl,
+    {
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion: Redacted.make(assertion),
+    },
+    issuedAt,
+  );
 
 /**
  * Call an IAM Credentials operation on `serviceAccountEmail` with `source`'s
@@ -140,11 +234,7 @@ export const iamCredentials = <A>(
   call: (
     operations: typeof import("./iam-credentials-operations.ts"),
     name: string,
-  ) => Effect.Effect<
-    A,
-    { readonly _tag: string; readonly message: string },
-    Credentials | HttpClient.HttpClient
-  >,
+  ) => Effect.Effect<A, OperationFailure, Credentials | HttpClient.HttpClient>,
 ): Effect.Effect<A & object, GCPCredentialsError, HttpClient.HttpClient> =>
   Effect.gen(function* () {
     const notASegment = new GCPCredentialsError({
@@ -154,35 +244,25 @@ export const iamCredentials = <A>(
     yield* checkLabel("serviceAccountEmail", serviceAccountEmail).pipe(
       Effect.mapError(() => notASegment),
     );
-    let status: number | undefined;
-    const client = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
-      Effect.sync(() => {
-        status = response.status;
-      }),
+    return yield* runOperation(
+      step,
+      () => import("./iam-credentials-operations.ts"),
+      (operations) => call(operations, `projects/-/serviceAccounts/${serviceAccountEmail}`),
+      { endpoint: Option.none(), accessToken: source.accessToken },
     );
-    const body = yield* loadModule(() => import("./iam-credentials-operations.ts")).pipe(
-      Effect.flatMap((operations) =>
-        call(operations, `projects/-/serviceAccounts/${serviceAccountEmail}`),
-      ),
-      Effect.provide(lenient),
-      Effect.provideService(Endpoint, Option.none()),
-      Effect.provideService(Credentials, Effect.succeed({ accessToken: source.accessToken })),
-      Effect.provideService(HttpClient.HttpClient, client),
-      Effect.mapError((cause) =>
-        cause._tag === "GCPParseError"
-          ? new GCPCredentialsError({ message: `${step} returned a body that is not JSON.` })
-          : status === undefined || (status >= 200 && status < 300)
-            ? new GCPCredentialsError({ message: `${step} failed: ${cause.message}`, cause })
-            : new GCPCredentialsError({
-                message: `${step} failed with status ${status}: ${cause.message}`,
-                status,
-              }),
-      ),
-    );
-    return typeof body === "object" && body !== null
-      ? body
-      : yield* new GCPCredentialsError({ message: `${step} returned a body that is not JSON.` });
   });
+
+const operationToken = (
+  step: string,
+  body: {
+    readonly access_token?: Redacted.Redacted<string> | undefined;
+    readonly expires_in?: number | undefined;
+  },
+  issuedAt: number,
+): Effect.Effect<Token, GCPCredentialsError> => {
+  const accessToken = reveal(body.access_token);
+  return oauthToken(step, { access_token: accessToken, expires_in: body.expires_in }, issuedAt);
+};
 
 /**
  * An OAuth2 token response (`access_token`, `expires_in`). `issuedAt` is

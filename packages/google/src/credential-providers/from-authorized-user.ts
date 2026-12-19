@@ -5,7 +5,6 @@
  */
 
 import * as Effect from "effect/Effect";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import {
@@ -15,7 +14,7 @@ import {
   type TokenSource,
 } from "../credentials-service.ts";
 import { GCPCredentialsError } from "../errors.ts";
-import { OAUTH_TOKEN_URL, oauthToken, requestJson } from "./oauth.ts";
+import { OAUTH_TOKEN_URL, oauth2Token } from "./oauth.ts";
 
 export interface AuthorizedUserConfig extends ProviderOverrides {
   readonly clientId: string;
@@ -34,19 +33,13 @@ export interface AuthorizedUserConfig extends ProviderOverrides {
 export const authorizedUserSource = (config: AuthorizedUserConfig): TokenSource =>
   Effect.gen(function* () {
     const step = "Refreshing the user's access token";
-    const issuedAt = Date.now();
-    const body = yield* requestJson(
-      step,
-      HttpClientRequest.post(config.tokenUrl ?? OAUTH_TOKEN_URL).pipe(
-        HttpClientRequest.bodyUrlParams({
-          grant_type: "refresh_token",
-          client_id: config.clientId,
-          client_secret: Redacted.value(config.clientSecret),
-          refresh_token: Redacted.value(config.refreshToken),
-          ...(config.scopes?.length ? { scope: config.scopes.join(" ") } : {}),
-        }),
-      ),
-    ).pipe(
+    return yield* oauth2Token(step, config.tokenUrl ?? OAUTH_TOKEN_URL, {
+      grant_type: "refresh_token",
+      client_id: config.clientId,
+      client_secret: config.clientSecret,
+      refresh_token: config.refreshToken,
+      ...(config.scopes?.length ? { scope: config.scopes.join(" ") } : {}),
+    }).pipe(
       Effect.mapError(
         (error) =>
           new GCPCredentialsError({
@@ -56,7 +49,6 @@ export const authorizedUserSource = (config: AuthorizedUserConfig): TokenSource 
           }),
       ),
     );
-    return yield* oauthToken(step, body, issuedAt);
   });
 
 /**
