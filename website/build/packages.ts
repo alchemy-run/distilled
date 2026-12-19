@@ -22,13 +22,18 @@ export const readPackages = async (packagesDir: string): Promise<Pkg[]> => {
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
     const pkgPath = join(packagesDir, entry.name, "package.json");
-    let pkg: { name?: unknown; version?: unknown; private?: unknown };
+    let pkg: {
+      name?: unknown;
+      version?: unknown;
+      private?: unknown;
+      distilled?: { renamedTo?: unknown };
+    };
     try {
       pkg = JSON.parse(await readFile(pkgPath, "utf8"));
     } catch {
       continue;
     }
-    if (pkg.private === true) continue;
+    if (pkg.private === true || pkg.distilled?.renamedTo !== undefined) continue;
     if (typeof pkg.name !== "string" || !pkg.name.startsWith("@distilled.cloud/")) {
       continue;
     }
@@ -53,7 +58,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
     [
       "aws",
       "azure",
-      "gcp",
+      "google",
       "cloudflare",
       "bunny",
       "digitalocean",
@@ -307,7 +312,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   aws: "s3 lambda dynamodb sqs iam ec2 smithy",
   stackit: "schwarz german cloud iaas",
   scaleway: "french cloud iaas instances kubernetes serverless scw",
-  gcp: "google compute storage discovery workspace gmail drive calendar",
+  google: "gcp cloud compute storage discovery workspace gmail drive calendar youtube ads",
   azure: "microsoft arm",
   tencentcloud: "tencent qcloud cvm vpc tke lighthouse dnspod",
   cloudflare: "workers r2 kv d1",

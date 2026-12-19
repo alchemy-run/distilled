@@ -115,9 +115,12 @@
     {
       "path": "./packages/gcp/tsconfig.json"
     },
-    { "path": "./packages/gcp/tsconfig.test.json" },
     {
-      "path": "./packages/gcp/tsconfig.scripts.json"
+      "path": "./packages/google/tsconfig.json"
+    },
+    { "path": "./packages/google/tsconfig.test.json" },
+    {
+      "path": "./packages/google/tsconfig.scripts.json"
     },
     {
       "path": "./packages/github/tsconfig.json"

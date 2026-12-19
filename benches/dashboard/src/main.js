@@ -655,7 +655,7 @@ const providerCharts = () => {
         ["", "All"],
         ["aws", "AWS"],
         ["cloudflare", "Cloudflare"],
-        ["gcp", "GCP"],
+        ["google", "Google"],
       ]
         .filter(([p]) => !p || pkgs.includes(p))
         .map(
@@ -772,7 +772,7 @@ const OFFICIAL_VENDORS = [
   {
     name: "@google-cloud/storage",
     color: "#34a853",
-    pkg: "gcp",
+    pkg: "google",
     match: (id) => id.startsWith("gcp/"),
     service: (id) => (id.startsWith("gcp/storage") ? "storage_v1" : undefined),
   },
