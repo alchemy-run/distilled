@@ -31,6 +31,8 @@ import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -205,8 +207,19 @@ const exchangeFailed = (reason: string, status?: number) =>
     status,
   });
 
-const reveal = (value: unknown): unknown =>
-  Redacted.isRedacted(value) ? Redacted.value(value) : value;
+const tokenBaseUrlOf = (tokenUrl: string): Effect.Effect<string, ConfigError> => {
+  const trimmed = tokenUrl.replace(/\/+$/, "");
+  const url = URL.parse(trimmed);
+  return url !== null &&
+    (url.protocol === "https:" || url.protocol === "http:") &&
+    trimmed.endsWith(TOKEN_PATH)
+    ? Effect.succeed(trimmed.slice(0, -TOKEN_PATH.length))
+    : Effect.fail(
+        new ConfigError({
+          message: `Confluence OAuth token URL is not an http(s) URL ending in ${TOKEN_PATH}: ${tokenUrl}`,
+        }),
+      );
+};
 
 /**
  * Builds the refresh-token cache. The returned effect exchanges the refresh
@@ -229,25 +242,9 @@ export const makeRefreshToken = (
       return yield* new ConfigError({ message: "Confluence OAuth credentials need a clientId" });
     }
     const baseUrl = yield* siteBaseUrl({ cloudId: config.cloudId });
-    const tokenUrl = config.tokenUrl ?? TOKEN_URL;
-    if (!tokenUrl.endsWith(TOKEN_PATH)) {
-      return yield* new ConfigError({
-        message: `Confluence OAuth token URL does not end with ${TOKEN_PATH}: ${tokenUrl}`,
-      });
-    }
-    const tokenBaseUrl = (yield* check({
-      authorization: Redacted.make(""),
-      baseUrl: tokenUrl.slice(0, -TOKEN_PATH.length),
-    })).baseUrl;
-    let status: number | undefined;
-    const tapped = HttpClient.tap(client, (response) =>
-      Effect.sync(() => {
-        status = response.status;
-      }),
-    );
+    const tokenBaseUrl = yield* tokenBaseUrlOf(config.tokenUrl ?? TOKEN_URL);
     let next = config.refreshToken;
     const exchange = Effect.gen(function* () {
-      status = undefined;
       const { refreshOAuthToken } = yield* loadModule(() => import("./token-operation.ts")).pipe(
         Effect.mapError((cause) => exchangeFailed(cause.message)),
       );
@@ -259,12 +256,14 @@ export const makeRefreshToken = (
       }).pipe(
         Effect.provide(lenient),
         Effect.provideService(TokenBaseUrl, tokenBaseUrl),
-        Effect.provideService(HttpClient.HttpClient, tapped),
-        Effect.mapError((cause) => exchangeFailed(cause.message || cause._tag, status)),
+        Effect.provideService(HttpClient.HttpClient, client),
+        Effect.mapError((cause) =>
+          exchangeFailed(cause.message || cause._tag, responseStatusOf(cause)),
+        ),
       );
       const accessToken = reveal(body?.access_token);
       if (typeof accessToken !== "string" || accessToken === "") {
-        return yield* exchangeFailed("the answer has no access_token", status);
+        return yield* exchangeFailed("the answer has no access_token");
       }
       const refreshToken = reveal(body.refresh_token);
       const tokens: Tokens = {
