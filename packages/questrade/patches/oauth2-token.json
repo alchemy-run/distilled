@@ -1,5 +1,5 @@
 {
-  "description": "Adds `POST /oauth2/token`, which redeems a refresh token for an access token, the next refresh token and the API server to call (\"Obtaining an access token\", https://www.questrade.com/api/documentation/security). The page documents it with a request and a response table and a sample, outside the REST operation pages the docs converter reads. The call goes to the login server (`https://login.questrade.com`, or `https://practicelogin.questrade.com` for practice accounts), so the operation carries no `/v1` prefix. The sample request sends the parameters as a form body, `grant_type=refresh_token&refresh_token=...`; the revoke sample on the same page names `Content-Type: application/x-www-form-urlencoded`. The response table leaves out `refresh_token`, which the sample response carries: each refresh token redeems once, and the answer holds the next one. The refresh token and the access token are credentials, so they are sensitive.",
+  "description": "Adds `POST /oauth2/token`, which redeems a refresh token for an access token, the next refresh token and the API server to call (\"Obtaining an access token\", https://www.questrade.com/api/documentation/security). The page documents it with a request and a response table and a sample, outside the REST operation pages the docs converter reads. The call goes to the login server (`https://login.questrade.com`, or `https://practicelogin.questrade.com` for practice accounts), so the operation carries no `/v1` prefix. The sample request sends the parameters as a form body, `grant_type=refresh_token&refresh_token=...`; the revoke sample on the same page names `Content-Type: application/x-www-form-urlencoded`. The response table leaves out `refresh_token`, which the sample response carries: each refresh token redeems once, and the answer holds the next one. The refresh token and the access token are credentials, so they are sensitive. The operation takes no API credentials (`smithy.api#auth: []`): the refresh token in the body is the credential, and the sample request sends no `Authorization` header.",
   "patches": [
     {
       "op": "add",
@@ -14,6 +14,7 @@
         "input": { "target": "com.questrade.api#CreateAccessTokenRequest" },
         "output": { "target": "com.questrade.api#CreateAccessTokenResponse" },
         "traits": {
+          "smithy.api#auth": [],
           "smithy.api#http": {
             "method": "POST",
             "uri": "/oauth2/token",

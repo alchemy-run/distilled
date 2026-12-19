@@ -51,6 +51,12 @@ import { TokenRequestFailed } from "./errors.ts";
 /** The live login server; `https://practicelogin.questrade.com` serves practice accounts. */
 export const DEFAULT_LOGIN_URL = "https://login.questrade.com";
 
+/** The login server the token operation is sent to; unset means {@link DEFAULT_LOGIN_URL}. */
+export const LoginUrl = /*@__PURE__*/ Context.Reference<string | undefined>(
+  "@distilled.cloud/questrade/LoginUrl",
+  { defaultValue: () => undefined },
+);
+
 /** Redeem again this long before the access token's reported expiry. */
 const REFRESH_WINDOW_MS = 60_000;
 
@@ -135,13 +141,7 @@ export const redeemRefreshToken = (
       Effect.flatMap(({ createAccessToken }) =>
         createAccessToken({ grant_type: "refresh_token", refresh_token: refreshToken }).pipe(
           Effect.provide(lenient),
-          Effect.provideService(
-            Credentials,
-            Effect.succeed({
-              accessToken: Redacted.make(""),
-              apiServer: loginUrl.replace(/\/+$/, ""),
-            }),
-          ),
+          Effect.provideService(LoginUrl, loginUrl),
           Effect.provideService(HttpClient.HttpClient, tapped),
         ),
       ),

@@ -4,7 +4,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { QuestradeServiceErrors } from "../errors.ts";
-import { QuestradeProtocol, type QuestradeOpError, type QuestradeOpContext } from "../protocol.ts";
+import {
+  QuestradeProtocol,
+  QuestradePublicProtocol,
+  type QuestradePublicOpContext,
+  type QuestradeOpError,
+  type QuestradeOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -1329,13 +1335,13 @@ export const createAccessToken: API.OperationMethod<
   CreateAccessTokenRequest,
   CreateAccessTokenResponse,
   CreateAccessTokenError,
-  QuestradeOpContext
+  QuestradePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<CreateAccessTokenRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<CreateAccessTokenResponse>,
   errors: [],
   serviceErrors: QuestradeServiceErrors,
-  protocol: QuestradeProtocol,
+  protocol: QuestradePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAccessToken",
