@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { InfisicalServiceErrors } from "../errors.ts";
-import { InfisicalProtocol, type InfisicalOpError, type InfisicalOpContext } from "../protocol.ts";
+import {
+  InfisicalProtocol,
+  InfisicalPublicProtocol,
+  type InfisicalPublicOpContext,
+  type InfisicalOpError,
+  type InfisicalOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -290390,13 +290396,13 @@ export const loginWithAlicloudAuth: API.OperationMethod<
   LoginWithAlicloudAuthRequest,
   LoginWithAlicloudAuthResponse,
   LoginWithAlicloudAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21520, __c1345, 0) as any as S.Schema<LoginWithAlicloudAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithAlicloudAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithAlicloudAuth",
@@ -290413,13 +290419,13 @@ export const loginWithAwsAuth: API.OperationMethod<
   LoginWithAwsAuthRequest,
   LoginWithAwsAuthResponse,
   LoginWithAwsAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21552, __c1347, 0) as any as S.Schema<LoginWithAwsAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithAwsAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithAwsAuth",
@@ -290436,13 +290442,13 @@ export const loginWithAzureAuth: API.OperationMethod<
   LoginWithAzureAuthRequest,
   LoginWithAzureAuthResponse,
   LoginWithAzureAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21568, __c1348, 0) as any as S.Schema<LoginWithAzureAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithAzureAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithAzureAuth",
@@ -290459,13 +290465,13 @@ export const loginWithGcpAuth: API.OperationMethod<
   LoginWithGcpAuthRequest,
   LoginWithGcpAuthResponse,
   LoginWithGcpAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21584, __c1349, 0) as any as S.Schema<LoginWithGcpAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithGcpAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithGcpAuth",
@@ -290482,13 +290488,13 @@ export const loginWithJwtAuth: API.OperationMethod<
   LoginWithJwtAuthRequest,
   LoginWithJwtAuthResponse,
   LoginWithJwtAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21600, __c1350, 0) as any as S.Schema<LoginWithJwtAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithJwtAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithJwtAuth",
@@ -290505,13 +290511,13 @@ export const loginWithKubernetesAuth: API.OperationMethod<
   LoginWithKubernetesAuthRequest,
   LoginWithKubernetesAuthResponse,
   LoginWithKubernetesAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21616, __c1351, 0) as any as S.Schema<LoginWithKubernetesAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithKubernetesAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithKubernetesAuth",
@@ -290528,13 +290534,13 @@ export const loginWithLdapAuth: API.OperationMethod<
   LoginWithLdapAuthRequest,
   LoginWithLdapAuthResponse,
   LoginWithLdapAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21632, __c1352, 0) as any as S.Schema<LoginWithLdapAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithLdapAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithLdapAuth",
@@ -290551,13 +290557,13 @@ export const loginWithOciAuth: API.OperationMethod<
   LoginWithOciAuthRequest,
   LoginWithOciAuthResponse,
   LoginWithOciAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21649, __c1353, 1) as any as S.Schema<LoginWithOciAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithOciAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithOciAuth",
@@ -290574,13 +290580,13 @@ export const loginWithOidcAuth: API.OperationMethod<
   LoginWithOidcAuthRequest,
   LoginWithOidcAuthResponse,
   LoginWithOidcAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21664, __c1354, 0) as any as S.Schema<LoginWithOidcAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithOidcAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithOidcAuth",
@@ -290597,13 +290603,13 @@ export const loginWithSpiffeAuth: API.OperationMethod<
   LoginWithSpiffeAuthRequest,
   LoginWithSpiffeAuthResponse,
   LoginWithSpiffeAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21696, __c1356, 0) as any as S.Schema<LoginWithSpiffeAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithSpiffeAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithSpiffeAuth",
@@ -290620,13 +290626,13 @@ export const loginWithTlsCertAuth: API.OperationMethod<
   LoginWithTlsCertAuthRequest,
   LoginWithTlsCertAuthResponse,
   LoginWithTlsCertAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21712, __c1357, 0) as any as S.Schema<LoginWithTlsCertAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithTlsCertAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithTlsCertAuth",
@@ -290643,13 +290649,13 @@ export const loginWithUniversalAuth: API.OperationMethod<
   LoginWithUniversalAuthRequest,
   LoginWithUniversalAuthResponse,
   LoginWithUniversalAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21728, __c1358, 0) as any as S.Schema<LoginWithUniversalAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithUniversalAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithUniversalAuth",
@@ -294322,13 +294328,13 @@ export const renewIdentityAccessToken: API.OperationMethod<
   RenewIdentityAccessTokenRequest,
   RenewIdentityAccessTokenResponse,
   RenewIdentityAccessTokenError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24768, __c1548, 0) as any as S.Schema<RenewIdentityAccessTokenRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<RenewIdentityAccessTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RenewIdentityAccessToken",
@@ -294751,13 +294757,13 @@ export const revokeIdentityAccessToken: API.OperationMethod<
   RevokeIdentityAccessTokenRequest,
   RevokeIdentityAccessTokenResponse,
   RevokeIdentityAccessTokenError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(25200, __c1575, 0) as any as S.Schema<RevokeIdentityAccessTokenRequest>,
   output: __S(49552, __c3097, 0) as any as S.Schema<RevokeIdentityAccessTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeIdentityAccessToken",
