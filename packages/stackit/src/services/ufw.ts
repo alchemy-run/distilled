@@ -83,6 +83,13 @@ export class NotFound
 }
 
 export type CreateRuleRequestRegionId = "eu01" | "eu02";
+/** Object that represents ICMP parameters. */
+export interface ICMPParameters {
+  /** ICMP code (0-255). */
+  code: number;
+  /** ICMP type (0-255). */
+  type: number;
+}
 export interface CreateRuleRequest {
   /** The STACKIT portal project UUID */
   projectId: string;
@@ -94,6 +101,7 @@ export interface CreateRuleRequest {
   direction?: string | undefined;
   /** Specifies the bound of the rule. */
   etherType?: string | undefined;
+  icmpParameters?: ICMPParameters | undefined;
   /** The ID of the product, similar to a project ID. */
   instanceId: string;
   /** Position in the list. */
@@ -109,7 +117,7 @@ export interface CreateRuleRequest {
   /** The ID of the Group. */
   securityGroupId?: string | undefined;
   /** The IP (CIDR) to which the rule applies. */
-  sourceIP: string;
+  sourceIP?: string | undefined;
   /** Indicates whether the security group rule is stateful or stateless (used only for security groups, default value for them will be true). */
   stateful?: boolean | undefined;
   /** The type of the rule (e.g., "ACL", "SecurityRule"). */
@@ -158,6 +166,7 @@ export interface RuleResponse {
   direction?: string | undefined;
   errorMessage?: string | undefined;
   etherType?: string | undefined;
+  icmpParameters?: ICMPParameters | undefined;
   instanceId: string;
   instanceName?: string | undefined;
   ipRange?: string | undefined;
@@ -275,18 +284,23 @@ export interface UpdateRuleRequest {
   regionId: UpdateRuleRequestRegionId | (string & {});
   /** The STACKIT security rule UUID. */
   ruleId: string;
+  /** A description for the rule. */
+  description?: string | undefined;
   /** The direction of the traffic, typically "ingress" or "egress". */
   direction?: string | undefined;
   /** Specifies the bound of the rule. */
   etherType?: string | undefined;
+  icmpParameters?: ICMPParameters | undefined;
   /** The Port range to which the rule applies. */
   portRange?: string | undefined;
   /** The network protocol (e.g., "TCP", "UDP", "ICMP"). */
   protocol?: string | undefined;
+  /** The ID of the remote security group. */
+  remoteSecurityGroupId?: string | undefined;
   /** The ID of the Group. */
   securityGroupId?: string | undefined;
   /** The IP (CIDR) to which the rule applies. */
-  sourceIP: string;
+  sourceIP?: string | undefined;
 }
 export interface UpdateRuleResponse {
   /** Represents the uuid of the updated rule */
@@ -322,8 +336,8 @@ export const deleteRule: API.OperationMethod<
   DeleteRuleError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DeleteRuleRequest>,
-  output: __S(17, __c4, 1) as any as S.Schema<DeleteRuleResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<DeleteRuleRequest>,
+  output: __S(21, __c5, 1) as any as S.Schema<DeleteRuleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -340,8 +354,8 @@ export const getRule: API.OperationMethod<
   GetRuleError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetRuleRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<RuleResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<GetRuleRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<RuleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -358,8 +372,8 @@ export const listFolderContainers: API.OperationMethod<
   ListFolderContainersError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<ListFolderContainersRequest>,
-  output: __S(34, __c8, 2) as any as S.Schema<ListContainersResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<ListFolderContainersRequest>,
+  output: __S(38, __c9, 2) as any as S.Schema<ListContainersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -376,8 +390,8 @@ export const listOrganizationContainers: API.OperationMethod<
   ListOrganizationContainersError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<ListOrganizationContainersRequest>,
-  output: __S(34, __c8, 2) as any as S.Schema<ListContainersResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<ListOrganizationContainersRequest>,
+  output: __S(38, __c9, 2) as any as S.Schema<ListContainersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -394,8 +408,8 @@ export const listProviderOptions: API.OperationMethod<
   ListProviderOptionsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<ListProviderOptionsRequest>,
-  output: __S(43, __c10, 3) as any as S.Schema<ProviderOptionsResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<ListProviderOptionsRequest>,
+  output: __S(47, __c11, 3) as any as S.Schema<ProviderOptionsResponse>,
   errors: [BadRequest],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -412,8 +426,8 @@ export const listRules: API.OperationMethod<
   ListRulesError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<ListRulesRequest>,
-  output: __S(50, __c12, 2) as any as S.Schema<ListRulesResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<ListRulesRequest>,
+  output: __S(54, __c13, 2) as any as S.Schema<ListRulesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -460,12 +474,15 @@ function __c1(j: number): any {
           projectId: S.String.pipe(T.Label()),
           regionId: S.String.pipe(T.Label()),
           ruleId: S.String.pipe(T.Label()),
+          description: S.optional(S.String),
           direction: S.optional(S.String),
           etherType: S.optional(S.String),
+          icmpParameters: S.optional(__S(16, __c4, 0)),
           portRange: S.optional(S.String),
           protocol: S.optional(S.String),
+          remoteSecurityGroupId: S.optional(S.String),
           securityGroupId: S.optional(S.String),
-          sourceIP: S.String,
+          sourceIP: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -487,6 +504,7 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           direction: S.optional(S.String),
           etherType: S.optional(S.String),
+          icmpParameters: S.optional(__S(16, __c4, 0)),
           instanceId: S.String,
           offset: S.optional(S.Number),
           portRange: S.optional(S.String),
@@ -494,7 +512,7 @@ function __c2(j: number): any {
           protocol: S.optional(S.String),
           remoteSecurityGroupId: S.optional(S.String),
           securityGroupId: S.optional(S.String),
-          sourceIP: S.String,
+          sourceIP: S.optional(S.String),
           stateful: S.optional(S.Boolean),
           type: S.String,
         }).pipe(
@@ -523,6 +541,17 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          code: S.Number,
+          type: S.Number,
+        }),
+      ).annotate({ identifier: "ICMPParameters" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           projectId: S.String.pipe(T.Label()),
           regionId: S.String.pipe(T.Label()),
           ruleId: S.String.pipe(T.Label()),
@@ -543,7 +572,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteRuleResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -562,7 +591,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetRuleRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -572,6 +601,7 @@ function __c6(j: number): any {
           direction: S.optional(S.String),
           errorMessage: S.optional(S.String),
           etherType: S.optional(S.String),
+          icmpParameters: S.optional(__S(16, __c4, 0)),
           instanceId: S.String,
           instanceName: S.optional(S.String),
           ipRange: S.optional(S.String),
@@ -593,7 +623,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "RuleResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -612,7 +642,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ListFolderContainersRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -623,18 +653,18 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "ContainerResponse" });
     case 1:
-      return S.Array(__S(32, __c8, 0));
+      return S.Array(__S(36, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           cursor: S.String,
-          items: __S(33, __c8, 1),
+          items: __S(37, __c9, 1),
           limit: S.Number,
         }),
       ).annotate({ identifier: "ListContainersResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -653,7 +683,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ListOrganizationContainersRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -671,29 +701,29 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(44, __c11, 0),
-          types: __S(44, __c11, 0),
+          actions: __S(48, __c12, 0),
+          types: __S(48, __c12, 0),
         }),
       ).annotate({ identifier: "ProviderOptionsProductMeta" });
     case 2:
-      return S.Record(S.String, __S(41, __c10, 1));
+      return S.Record(S.String, __S(45, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          productMeta: __S(42, __c10, 2),
-          products: __S(44, __c11, 0),
-          types: __S(44, __c11, 0),
+          productMeta: __S(46, __c11, 2),
+          products: __S(48, __c12, 0),
+          types: __S(48, __c12, 0),
         }),
       ).annotate({ identifier: "ProviderOptionsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -723,12 +753,12 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "ListRulesRequest" });
     case 1:
-      return S.Array(__S(24, __c6, 0));
+      return S.Array(__S(28, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(44, __c11, 0)),
-          rules: __S(49, __c12, 1),
+          errors: S.optional(__S(48, __c12, 0)),
+          rules: __S(53, __c13, 1),
         }),
       ).annotate({ identifier: "ListRulesResponse" });
   }
