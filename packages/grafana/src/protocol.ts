@@ -50,7 +50,6 @@ export const GrafanaProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => {
     const headers: Record<string, string> = {
       Authorization: `Bearer ${Redacted.value(creds.token)}`,
-      Accept: "application/json",
     };
     if (creds.orgId !== undefined) {
       headers["X-Grafana-Org-Id"] = String(creds.orgId);

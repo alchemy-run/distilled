@@ -51,7 +51,6 @@ export const ChronosphereProtocol = /*@__PURE__*/ restProtocol({
     const headers: Record<string, string> = {
       "API-Token": token,
       Authorization: `Bearer ${token}`,
-      Accept: "application/json",
     };
     if (creds.actor) headers["Chronosphere-Actor"] = creds.actor;
     return headers;

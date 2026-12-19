@@ -92,6 +92,7 @@ export const make = (options: SseOptions = {}): StreamFraming => {
         : item(framed.json, event.data);
     };
   return {
+    mediaType: "text/event-stream",
     collect: (text, contentType): CollectedBody | undefined => {
       if (!isEventStream(contentType)) return undefined;
       const p = parser();

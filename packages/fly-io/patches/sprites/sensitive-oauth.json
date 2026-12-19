@@ -1,0 +1,15 @@
+{
+  "description": "POST /oauth/{provider}/callback (oauthConnectionCallback) exchanges an OAuth authorization `code`, `credential` (already marked sensitive by the converter), or provider callback `payload` for an encrypted connector. The Sprites OpenAPI spec marks neither `code` nor `payload` sensitive, so both typed as plain strings that print and log. Marked sensitive so all three callback credential fields type as Redacted<string> and redact in logs.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#CompleteOauthConnectorRequest/members/code/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#CompleteOauthConnectorRequest/members/payload/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "description": "Event log routes. GET /sessions/{name}/events?after&limit&max_bytes answers { events, has_more, next_cursor }, 400 \"invalid event cursor\" (nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/internal/AppRunner.ts:5614-5640, nanocodexyz/nanocode-ts@build-405c3b6 src/Contracts.ts:363-370); with live=1 and Accept: text/event-stream it streams \"id: <seq>\" frames and \"event: live\" deltas (nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/App.ts:3757-3770, nanocodexyz/nanocode-ts@build-405c3b6 src/EventHub.ts:440-465).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#ListEvents"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListEventsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "after": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Return events after this `seq`. Default 0.",
+              "smithy.api#httpQuery": "after"
+            }
+          },
+          "limit": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Most events to return.",
+              "smithy.api#httpQuery": "limit"
+            }
+          },
+          "max_bytes": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Most bytes of events to return.",
+              "smithy.api#httpQuery": "max_bytes"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListEventsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "events": {
+            "target": "xyz.nanocode.api#LoggedEventList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "has_more": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "next_cursor": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The `after` of the next page."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListEvents",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#ListEventsRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#ListEventsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/sessions/{session}/events",
+            "code": 200
+          },
+          "smithy.api#documentation": "Read one page of the session's event log after a cursor."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#StreamEvents"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#StreamEventsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "accept": {
+            "target": "xyz.nanocode.api#EventStreamMediaType",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Must be `text/event-stream`; the runner streams only when asked.",
+              "smithy.api#httpHeader": "Accept"
+            }
+          },
+          "live": {
+            "target": "xyz.nanocode.api#LiveFlag",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Must be `1`; the runner streams only when asked.",
+              "smithy.api#httpQuery": "live"
+            }
+          },
+          "after": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "Stream events after this `seq`. Default 0.",
+              "smithy.api#httpQuery": "after"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#StreamEventsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "xyz.nanocode.api#EventFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every event, in order."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#StreamEvents",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#StreamEventsRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#StreamEventsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/sessions/{session}/events",
+            "code": 200
+          },
+          "smithy.api#documentation": "Stream the session's events after a cursor, then live events, until the caller stops. Resume with `after` set to the last frame's `id`.",
+          "com.distilled.grpc#serverStreaming": {
+            "mediaType": "text/event-stream",
+            "envelope": true
+          }
+        }
+      }
+    }
+  ]
+}

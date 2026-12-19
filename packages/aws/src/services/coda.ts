@@ -195,8 +195,6 @@ export type DelegationStatus =
   | "REVOKED"
   | "SUSPENDED"
   | (string & {});
-export type DelegationStatusReason = redacted.Redacted<string>;
-export type Description = string;
 export type RenewalStatus =
   | "PENDING_RENEWAL"
   | "RENEWED"
@@ -225,8 +223,6 @@ export interface DelegationTransition {
   PackageArn: string;
   TargetAccountId: string;
   Status: DelegationStatus;
-  StatusReason?: redacted.Redacted<string> | undefined;
-  Description?: string | undefined;
   ExpiresAt: Date;
   AcceptedAt?: Date | undefined;
   RevokedAt?: Date | undefined;
@@ -258,8 +254,8 @@ export interface CancelDelegationInput {
   ClientToken?: string | undefined;
   DelegationArn: string;
 }
+export type Description = string;
 export type TargetName = redacted.Redacted<string>;
-export type DelegationMessage = redacted.Redacted<string>;
 export type TagKey = string;
 export type TagValue = string;
 export type TagMap = { [key: string]: string | undefined };
@@ -269,8 +265,6 @@ export interface DelegationDetail {
   PackageArn: string;
   TargetAccountId: string;
   Status: DelegationStatus;
-  StatusReason?: redacted.Redacted<string> | undefined;
-  Description?: string | undefined;
   ExpiresAt: Date;
   AcceptedAt?: Date | undefined;
   RevokedAt?: Date | undefined;
@@ -280,8 +274,8 @@ export interface DelegationDetail {
   ProposedExpiresAt?: Date | undefined;
   DefaultAccessGroupArn?: string | undefined;
   Target: DelegationTarget;
+  Description?: string | undefined;
   TargetName?: redacted.Redacted<string> | undefined;
-  Message?: redacted.Redacted<string> | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
   RoleTags?: { [key: string]: string | undefined } | undefined;
   AcceptanceAcknowledgments?: DelegationAcknowledgment[] | undefined;
@@ -358,7 +352,6 @@ export interface CreateDelegationInput {
   Target: DelegationTarget;
   TargetName?: redacted.Redacted<string> | undefined;
   ExpiresAt: Date;
-  Message?: redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   CapabilityParameters?: DelegationCapabilityParameter[] | undefined;
   RoleTags?: { [key: string]: string | undefined } | undefined;
@@ -371,7 +364,6 @@ export interface CreateDelegationRenewalInput {
   ClientToken?: string | undefined;
   DelegationArn: string;
   ProposedExpiresAt: Date;
-  Message?: redacted.Redacted<string> | undefined;
 }
 export interface CreateDelegationRenewalOutput {
   Delegation: DelegationDetail;
@@ -457,7 +449,6 @@ export interface CapabilityGrantDetail {
   LinkedAccountArn: string;
   Type: GrantType;
   Status: GrantStatus;
-  ExpiresAt: Date;
   CreatedAt: Date;
   UpdatedAt: Date;
   RoleArn?: string | undefined;
@@ -601,7 +592,6 @@ export interface CapabilityGrantSummary {
   LinkedAccountArn: string;
   Type: GrantType;
   Status: GrantStatus;
-  ExpiresAt: Date;
   CreatedAt: Date;
   UpdatedAt: Date;
 }
@@ -634,14 +624,13 @@ export interface DelegationSummary {
   PackageArn: string;
   TargetAccountId: string;
   Status: DelegationStatus;
-  StatusReason?: redacted.Redacted<string> | undefined;
-  Description?: string | undefined;
   ExpiresAt: Date;
   AcceptedAt?: Date | undefined;
   RevokedAt?: Date | undefined;
   CreatedAt: Date;
   UpdatedAt: Date;
   RenewalStatus?: RenewalStatus | undefined;
+  Description?: string | undefined;
   TargetName?: redacted.Redacted<string> | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -701,7 +690,6 @@ export interface PutAccessGroupPolicyOutput {}
 export interface RejectDelegationInput {
   ClientToken?: string | undefined;
   DelegationArn: string;
-  StatusReason?: redacted.Redacted<string> | undefined;
 }
 export interface RejectDelegationOutput {
   Delegation: DelegationTransition;
@@ -709,7 +697,6 @@ export interface RejectDelegationOutput {
 export interface RejectDelegationRenewalInput {
   ClientToken?: string | undefined;
   DelegationArn: string;
-  StatusReason?: redacted.Redacted<string> | undefined;
 }
 export interface RejectDelegationRenewalOutput {
   Delegation: DelegationTransition;
@@ -717,7 +704,6 @@ export interface RejectDelegationRenewalOutput {
 export interface RevokeDelegationInput {
   ClientToken?: string | undefined;
   DelegationArn: string;
-  StatusReason?: redacted.Redacted<string> | undefined;
 }
 export interface RevokeDelegationOutput {
   Delegation: DelegationTransition;
@@ -2109,8 +2095,6 @@ function __c3(j: number): any {
           PackageArn: S.String,
           TargetAccountId: S.String,
           Status: S.String,
-          StatusReason: S.optional(SensitiveString),
-          Description: S.optional(S.String),
           ExpiresAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           AcceptedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           RevokedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -2120,8 +2104,8 @@ function __c3(j: number): any {
           ProposedExpiresAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           DefaultAccessGroupArn: S.optional(S.String),
           Target: __S(195, __c48, 3),
+          Description: S.optional(S.String),
           TargetName: S.optional(SensitiveString),
-          Message: S.optional(SensitiveString),
           Tags: S.optional(__S(4, __c1, 0)),
           RoleTags: S.optional(__S(4, __c1, 0)),
           AcceptanceAcknowledgments: S.optional(__S(192, __c48, 0)),
@@ -2227,7 +2211,6 @@ function __c8(j: number): any {
           Target: __S(195, __c48, 3),
           TargetName: S.optional(SensitiveString),
           ExpiresAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Message: S.optional(SensitiveString),
           Description: S.optional(S.String),
           CapabilityParameters: S.optional(__S(181, __c45, 1)),
           RoleTags: S.optional(__S(4, __c1, 0)),
@@ -2244,7 +2227,6 @@ function __c9(j: number): any {
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           DelegationArn: S.String,
           ProposedExpiresAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Message: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateDelegationRenewalInput" });
   }
@@ -2380,7 +2362,6 @@ function __c19(j: number): any {
           LinkedAccountArn: S.String,
           Type: S.String,
           Status: S.String,
-          ExpiresAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           UpdatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           RoleArn: S.optional(S.String),
@@ -2602,7 +2583,6 @@ function __c30(j: number): any {
           LinkedAccountArn: S.String,
           Type: S.String,
           Status: S.String,
-          ExpiresAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           UpdatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
@@ -2635,14 +2615,13 @@ function __c31(j: number): any {
           PackageArn: S.String,
           TargetAccountId: S.String,
           Status: S.String,
-          StatusReason: S.optional(SensitiveString),
-          Description: S.optional(S.String),
           ExpiresAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           AcceptedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           RevokedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           UpdatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           RenewalStatus: S.optional(S.String),
+          Description: S.optional(S.String),
           TargetName: S.optional(SensitiveString),
           Tags: S.optional(__S(4, __c1, 0)),
         }),
@@ -2745,7 +2724,6 @@ function __c36(j: number): any {
         S.Struct({
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           DelegationArn: S.String,
-          StatusReason: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "RejectDelegationInput" });
   }
@@ -2757,7 +2735,6 @@ function __c37(j: number): any {
         S.Struct({
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           DelegationArn: S.String,
-          StatusReason: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "RejectDelegationRenewalInput" });
   }
@@ -2769,7 +2746,6 @@ function __c38(j: number): any {
         S.Struct({
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           DelegationArn: S.String,
-          StatusReason: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "RevokeDelegationInput" });
   }
@@ -2910,8 +2886,6 @@ function __c49(j: number): any {
           PackageArn: S.String,
           TargetAccountId: S.String,
           Status: S.String,
-          StatusReason: S.optional(SensitiveString),
-          Description: S.optional(S.String),
           ExpiresAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           AcceptedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           RevokedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),

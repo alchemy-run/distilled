@@ -1660,14 +1660,14 @@ export interface HogFlowPublishImpactDeletedStep {
 }
 /** Per deleted step: how many runs are parked there and where they go. Empty for content-only edits. */
 export type HogFlowPublishImpactDeletedStepsList = Array<HogFlowPublishImpactDeletedStep>;
-/** Ids of steps whose content references the variable. */
+/** Ids of steps that read the variable and that a run on any live step can reach before a step that sets it. On a draft too large to walk, every step that reads it. */
 export type HogFlowPublishImpactEmptyVariableReferencedByList = Array<string>;
 export interface HogFlowPublishImpactEmptyVariable {
   /** Variable that renders empty for runs already past its producer. */
   variable: string;
   /** Id of the new action that sets it; null when the draft newly declares it as a workflow variable. */
   set_by: string | null;
-  /** Ids of steps whose content references the variable. */
+  /** Ids of steps that read the variable and that a run on any live step can reach before a step that sets it. On a draft too large to walk, every step that reads it. */
   referenced_by: HogFlowPublishImpactEmptyVariableReferencedByList;
 }
 /** Variables that render empty for runs predating their producer. */

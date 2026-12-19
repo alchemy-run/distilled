@@ -1,5 +1,5 @@
 {
-  "description": "Imports. The spec's `ImportJobState` is a oneOf of six objects, each with a one-value `state` enum, and convert keeps only the first (`uploading`); list all six states. `POST /imports` sends `file` as a multipart `format: binary` part, so it is a blob.",
+  "description": "Imports. The spec's `ImportJobState` is a oneOf of six objects, each with a one-value `state` enum, and convert keeps only the first (`uploading`); list all six states. `PUT /imports/{id}/parts/{number}` takes the raw part bytes as an `application/octet-stream` body, which convert drops; add it as the payload.",
   "patches": [
     {
       "op": "replace",
@@ -26,9 +26,21 @@
       }
     },
     {
-      "op": "replace",
-      "path": "/shapes/com.convex.deployment#CreateImportRequest/members/file/target",
-      "value": "smithy.api#Blob"
+      "op": "add",
+      "path": "/shapes/com.convex.deployment#UploadImportPartRequest/members/body",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "Raw part bytes, up to 64 MiB"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.deployment#UploadImportPart/traits/smithy.api#http/bodyMediaType",
+      "value": "application/octet-stream"
     }
   ]
 }

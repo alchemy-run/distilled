@@ -1,0 +1,12 @@
+{
+  "description": "`PATCH /shield/rate-limit/{id}` reports a plan restriction like the create does, but only `POST /shield/rate-limit` declares it. Live, 2026-12-19, Shield Zone 247537 on the Basic plan, rate limit 81601: `PATCH /shield/rate-limit/81601` with `{\"ruleName\":\"probe3\",\"ruleConfiguration\":{\"actionType\":1,\"variableTypes\":{\"REQUEST_URI\":\"\"},\"operatorType\":0,\"value\":\"/x\",\"requestCount\":20,\"counterKeyType\":0,\"timeframe\":60,\"blockTime\":30}}` -> 202 `{\"id\":0,\"shieldZoneId\":0,\"userId\":null,\"ruleName\":null,\"ruleDescription\":null,\"ruleJson\":null,\"ruleConfiguration\":null,\"errorResponse\":{\"statusCode\":202,\"success\":false,\"message\":\"You can create Rate Limit Rules with a max Timeframe of 10 seconds, please upgrade to Advanced for increased Timeframe Windows.\",\"errorKey\":\"plan_limit_restriction.rate_limit\"}}`. Attach the existing `RateLimitPlanRestriction` to the update.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateRateLimit/errors/-",
+      "value": {
+        "target": "net.bunny.shield#RateLimitPlanRestriction"
+      }
+    }
+  ]
+}

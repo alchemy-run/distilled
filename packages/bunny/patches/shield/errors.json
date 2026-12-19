@@ -1,0 +1,1121 @@
+{
+  "description": "Name the failures the Shield API reports by `errorKey`. The spec declares at most a bare 400/403/404/409 per operation, and the API reports most failures elsewhere: a missing Shield Zone, rule or access list, and every plan limit, is answered with HTTP 202 (or 200) and the failure in the body's `error` / `errorResponse` (`{ statusCode, success: false, message, errorKey }`), a delete of a missing rule is a 401, and a missing zone is a 202, 401 or 404 depending on the endpoint. Each class matches the `errorKey` at the place the endpoint puts it (`/error/errorKey`, `/errorResponse/errorKey`, or `/errorKey` for the endpoints that answer a bare `GenericRequestResponse`), with the status where it was a 4xx; the matchers of failures seen with HTTP 202 carry no status. Each class is attached only to the operations that returned it (live, 2026-12-18, every id 999999999 for a missing resource, Shield Zone 247277 on the Basic plan): ShieldZoneNotFound: DELETE /shield/shield-zone/{shieldZoneId}/custom-page/{pageType} -> 404 `not_found_or_unauthorised_access.shieldzone`, GET /shield/event-logs/{shieldZoneId}/{date}/{continuationToken} -> 401 `unauthorised_access.event_logs`, GET /shield/metrics/overages/{shieldZoneId} -> 404 `shield_zone_not_found`, GET /shield/metrics/overview/{shieldZoneId} -> 202 `not_found_or_unauthorised_access.shieldzone`, GET /shield/metrics/overview/{shieldZoneId}/detailed -> 202 `not_found_or_unauthorised_access.shieldzone`, GET /shield/metrics/rate-limits/{shieldZoneId} -> 202 `not_found_or_unauthorised_access.shieldzone`, GET /shield/metrics/shield-zone/{shieldZoneId}/api-guardian -> 202 `not_found_or_unauthorised_access.shieldzone`, GET /shield/metrics/shield-zone/{shieldZoneId}/bot-detection -> 202 `not_found_or_unauthorised_access.shieldzone`, GET /shield/metrics/shield-zone/{shieldZoneId}/upload-scanning -> 202 `not_found_or_unauthorised_access.shieldzone`, GET /shield/metrics/shield-zone/{shieldZoneId}/waf-rule/{ruleId} -> 202 `not_found_or_unauthorised_access.shieldzone`, GET /shield/shield-zone/get-by-pullzone/{pullZoneId} -> 202 `not_found_or_unauthorised_access.shieldzone`, GET /shield/shield-zone/{shieldZoneId} -> 202 `not_found_or_unauthorised_access.shieldzone`, GET /shield/shield-zone/{shieldZoneId}/access-lists -> 404 `invalid_shield_zone_id.access_lists`, GET /shield/shield-zone/{shieldZoneId}/api-guardian -> 404 `api_guardian.get_api_guardian.shield_zone_not_found`, GET /shield/shield-zone/{shieldZoneId}/bot-categorization -> 404 `invalid_shield_zone_id.bot_categorization`, GET /shield/shield-zone/{shieldZoneId}/bot-detection -> 404 `invalid_shield_zone_id.bot_detection`, GET /shield/shield-zone/{shieldZoneId}/custom-page/{pageType} -> 404 `not_found_or_unauthorised_access.shieldzone`, GET /shield/shield-zone/{shieldZoneId}/upload-scanning -> 404 `invalid_shield_zone_id.upload_scanning`, GET /shield/waf/rules/review-triggered/ai-recommendation/{shieldZoneId}/{ruleId} -> 401 `unauthorised_access.triggered_rule_recommendation`, GET /shield/waf/rules/review-triggered/{shieldZoneId} -> 401 `unauthorised_access.review_triggered_rules`, PATCH /shield/shield-zone -> 202 `not_found_or_unauthorised_access.shieldzone`, PATCH /shield/shield-zone/{shieldZoneId}/bot-detection -> 404 `invalid_shield_zone_id.bot_detection`, PATCH /shield/shield-zone/{shieldZoneId}/upload-scanning -> 404 `invalid_shield_zone_id.upload_scanning`, POST /shield/event-logs/{shieldZoneId}/export -> 401 `unauthorised_access.event_logs`, POST /shield/event-logs/{shieldZoneId}/search -> 401 `unauthorised_access.event_logs`, POST /shield/rate-limit -> 202 `not_found_or_unauthorised_access.shieldzone`, POST /shield/shield-zone/{shieldZoneId}/access-lists -> 404 `invalid_shield_zone_id.access_lists`, POST /shield/waf/custom-rule -> 202 `not_found_or_unauthorised_access.shieldzone`, POST /shield/waf/rules/review-triggered/{shieldZoneId} -> 401 `unauthorised_access.review_triggered_rules`, PUT /shield/shield-zone/{shieldZoneId}/bot-categorization/bots/{botId} -> 404 `invalid_shield_zone_id.bot_categorization`, PUT /shield/shield-zone/{shieldZoneId}/bot-categorization/categories/{category} -> 404 `invalid_shield_zone_id.bot_categorization`; PullZoneNotFound: POST /shield/shield-zone -> 401 `unauthorised_access.shieldzone`, POST /shield/shield-zone/under-attack -> 401 `unauthorised_access.shieldzone`; ShieldZoneAlreadyExists: POST /shield/shield-zone -> 409 `exists.shieldzone`, POST /shield/shield-zone/under-attack -> 409 `exists.shieldzone`; AccessListNotFound: DELETE /shield/shield-zone/{shieldZoneId}/access-lists/{id} -> 202 `not_found.access_list`, GET /shield/shield-zone/{shieldZoneId}/access-lists/{id} -> 202 `not_found.access_list`, PATCH /shield/shield-zone/{shieldZoneId}/access-lists/{id} -> 202 `not_found.access_list`; AccessListConfigurationNotFound: PATCH /shield/shield-zone/{shieldZoneId}/access-lists/configurations/{id} -> 202 `not_found.access_list_configuration`; AccessListLimitReached: POST /shield/shield-zone/{shieldZoneId}/access-lists -> 202 `limit_reached.access_list`; AccessListNotAvailable: PATCH /shield/shield-zone/{shieldZoneId}/access-lists/configurations/{id} -> 202 `not_available.access_list`; RateLimitNotFound: DELETE /shield/rate-limit/{id} -> 401 `unauthorised_access.waf_rule`, GET /shield/metrics/rate-limit/{id} -> 202 `not_found_or_unauthorised_access.waf_rule`, GET /shield/rate-limit/{id} -> 202 `not_found_or_unauthorised_access.waf_rule`, PATCH /shield/rate-limit/{id} -> 202 `not_found.waf_rule`; CustomWafRuleNotFound: DELETE /shield/waf/custom-rule/{id} -> 401 `unauthorised_access.waf_rule`, GET /shield/waf/custom-rule/{id} -> 202 `not_found_or_unauthorised_access.waf_rule`, PATCH /shield/waf/custom-rule/{id} -> 202 `not_found.waf_rule`, PUT /shield/waf/custom-rule/{id} -> 202 `not_found.waf_rule`; RateLimitLimitReached: POST /shield/rate-limit -> 202 `limit_reached.rate_limit`; RateLimitPlanRestriction: POST /shield/rate-limit -> 202 `plan_limit_restriction.rate_limit`; CustomWafRuleLimitReached: POST /shield/waf/custom-rule -> 202 `limit_reached.waf`; BotDetectionPlanRequired: GET /shield/shield-zone/{shieldZoneId}/bot-detection -> 202 `invalid_plan_type.bot_detection`, PATCH /shield/shield-zone/{shieldZoneId}/bot-detection -> 202 `invalid_plan_type.bot_detection`; BotCategorizationNotFound: PUT /shield/shield-zone/{shieldZoneId}/bot-categorization/bots/{botId} -> 404 `not_found.bot_categorization`; ApiGuardianNotConfigured: GET /shield/shield-zone/{shieldZoneId}/api-guardian -> 404 `api_guardian.get_api_guardian.no_configuration`; ApiGuardianPlanRequired: PATCH /shield/shield-zone/{shieldZoneId}/api-guardian -> 403 `api_guardian.update_configuration.plan_restriction`, PATCH /shield/shield-zone/{shieldZoneId}/api-guardian/endpoint/{endpointId} -> 403 `api_guardian.update_api_guardian_endpoint.plan_restriction`, PATCH /shield/shield-zone/{shieldZoneId}/api-guardian/spec -> 403 `api_guardian.upsert_openapi_specification.plan_restriction`, POST /shield/shield-zone/{shieldZoneId}/api-guardian/spec -> 403 `api_guardian.upsert_openapi_specification.plan_restriction`; CustomResponsePagePlanRequired: DELETE /shield/shield-zone/{shieldZoneId}/custom-page/{pageType} -> 400 `feature_not_available_on_plan`, GET /shield/shield-zone/{shieldZoneId}/custom-page/{pageType} -> 400 `feature_not_available_on_plan`, PUT /shield/shield-zone/{shieldZoneId}/custom-page/{pageType} -> 400 `feature_not_available_on_plan`; ShieldZoneRateLimitsNotFound: GET /shield/metrics/rate-limits/{shieldZoneId} -> 202 `not_found.ratelimit_shieldzone`; AiRecommendationPlanRequired: GET /shield/waf/rules/review-triggered/ai-recommendation/{shieldZoneId}/{ruleId} -> 202 `limit_reached.ai_recommendation`; InvalidEventLogsWindow: GET /shield/event-logs/{shieldZoneId}/{date}/{continuationToken} -> 401 `invalid_datetime_window.event_logs`, POST /shield/event-logs/{shieldZoneId}/export -> 400 `invalid_datetime_window.event_logs`, POST /shield/event-logs/{shieldZoneId}/search -> 400 `invalid_datetime_window.event_logs`. Not typed, as the operation's `BadRequest` already says it: `model_validation.*`, `invalid_page_type`, `invalid_year_month`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ShieldZoneNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Shield Zone does not exist, or belongs to another account: the API does not tell the two apart (\"Shield Zone not found or Unauthorized access.\"). Depending on the endpoint it arrives as HTTP 202, 401 or 404; `errorKey` is `not_found_or_unauthorised_access.shieldzone`, `invalid_shield_zone_id.<feature>`, `shield_zone_not_found`, `api_guardian.get_api_guardian.shield_zone_not_found`, or `unauthorised_access.<feature>` on the event log and triggered rule endpoints.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/error/errorKey": "not_found_or_unauthorised_access.shieldzone"
+              }
+            },
+            {
+              "body": {
+                "/errorResponse/errorKey": "not_found_or_unauthorised_access.shieldzone"
+              }
+            },
+            {
+              "status": 404,
+              "body": {
+                "/errorKey": "not_found_or_unauthorised_access.shieldzone"
+              }
+            },
+            {
+              "status": 404,
+              "body": {
+                "/error/errorKey": {
+                  "includes": "invalid_shield_zone_id."
+                }
+              }
+            },
+            {
+              "status": 404,
+              "body": {
+                "/error/errorKey": "shield_zone_not_found"
+              }
+            },
+            {
+              "status": 404,
+              "body": {
+                "/error/errorKey": "api_guardian.get_api_guardian.shield_zone_not_found"
+              }
+            },
+            {
+              "status": 401,
+              "body": {
+                "/errorResponse/errorKey": "unauthorised_access.event_logs"
+              }
+            },
+            {
+              "status": 401,
+              "body": {
+                "/errorKey": "unauthorised_access.event_logs"
+              }
+            },
+            {
+              "status": 401,
+              "body": {
+                "/errorResponse/errorKey": "unauthorised_access.review_triggered_rules"
+              }
+            },
+            {
+              "status": 401,
+              "body": {
+                "/errorResponse/errorKey": "unauthorised_access.triggered_rule_recommendation"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#PullZoneNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Pull Zone a Shield Zone is created for does not exist, or belongs to another account: HTTP 401 `unauthorised_access.shieldzone`, \"Not authorised to associate with PullZone.\"",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 401,
+              "body": {
+                "/error/errorKey": "unauthorised_access.shieldzone"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ShieldZoneAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The Pull Zone already has a Shield Zone: HTTP 409 `exists.shieldzone`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/error/errorKey": "exists.shieldzone"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#AccessListNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The custom access list does not exist in this Shield Zone: `not_found.access_list`, answered with HTTP 202.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/error/errorKey": "not_found.access_list"
+              }
+            },
+            {
+              "body": {
+                "/errorKey": "not_found.access_list"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#AccessListConfigurationNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The access list configuration does not exist in this Shield Zone: `not_found.access_list_configuration`, answered with HTTP 202.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/error/errorKey": "not_found.access_list_configuration"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#AccessListLimitReached",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Shield plan's number of custom access lists is used up (1 on Basic): `limit_reached.access_list`, answered with HTTP 202.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/error/errorKey": "limit_reached.access_list"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["QuotaError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#AccessListNotAvailable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The curated threat list needs a higher Shield plan: `not_available.access_list`, answered with HTTP 202.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/error/errorKey": "not_available.access_list"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#RateLimitNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The rate limit does not exist, or belongs to another account. Reads answer HTTP 202 `not_found_or_unauthorised_access.waf_rule`, the update HTTP 202 `not_found.waf_rule`, and the delete HTTP 401 `unauthorised_access.waf_rule`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/errorResponse/errorKey": "not_found_or_unauthorised_access.waf_rule"
+              }
+            },
+            {
+              "body": {
+                "/error/errorKey": "not_found_or_unauthorised_access.waf_rule"
+              }
+            },
+            {
+              "body": {
+                "/errorResponse/errorKey": "not_found.waf_rule"
+              }
+            },
+            {
+              "status": 401,
+              "body": {
+                "/errorKey": "unauthorised_access.waf_rule"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CustomWafRuleNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The custom WAF rule does not exist, or belongs to another account. The read answers HTTP 202 `not_found_or_unauthorised_access.waf_rule`, the updates HTTP 202 `not_found.waf_rule`, and the delete HTTP 401 `unauthorised_access.waf_rule`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/errorResponse/errorKey": "not_found_or_unauthorised_access.waf_rule"
+              }
+            },
+            {
+              "body": {
+                "/errorResponse/errorKey": "not_found.waf_rule"
+              }
+            },
+            {
+              "status": 401,
+              "body": {
+                "/errorKey": "unauthorised_access.waf_rule"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#RateLimitLimitReached",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Shield plan's number of rate limits is used up (2 on Basic): `limit_reached.rate_limit`, answered with HTTP 202.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/errorResponse/errorKey": "limit_reached.rate_limit"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["QuotaError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#RateLimitPlanRestriction",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The rate limit uses a setting the Shield plan does not allow (Basic: a timeframe of at most 10 seconds): `plan_limit_restriction.rate_limit`, answered with HTTP 202.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/errorResponse/errorKey": "plan_limit_restriction.rate_limit"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CustomWafRuleLimitReached",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Shield plan's number of custom WAF rules is used up (0 on Basic): `limit_reached.waf`, answered with HTTP 202.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/errorResponse/errorKey": "limit_reached.waf"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["QuotaError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#BotDetectionPlanRequired",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "Bot Detection is not available on the Basic Shield plan: `invalid_plan_type.bot_detection`, answered with HTTP 202.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/error/errorKey": "invalid_plan_type.bot_detection"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#BotCategorizationNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "No bot has this id: HTTP 404 `not_found.bot_categorization`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/error/errorKey": "not_found.bot_categorization"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ApiGuardianNotConfigured",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Shield Zone exists but has no API Guardian configuration yet: HTTP 404 `api_guardian.get_api_guardian.no_configuration`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/error/errorKey": "api_guardian.get_api_guardian.no_configuration"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ApiGuardianPlanRequired",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "API Guardian needs the Advanced Shield plan or higher: HTTP 403 `api_guardian.<operation>.plan_restriction`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/error/errorKey": {
+                  "includes": ".plan_restriction"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CustomResponsePagePlanRequired",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "Custom response pages are not available on the Basic Shield plan: HTTP 400 `feature_not_available_on_plan`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/errorKey": "feature_not_available_on_plan"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ShieldZoneRateLimitsNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Shield Zone has no rate limit, so there are no rate limit metrics: `not_found.ratelimit_shieldzone`, answered with HTTP 202.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/error/errorKey": "not_found.ratelimit_shieldzone"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#AiRecommendationPlanRequired",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "Learning Mode AI recommendations are not available on the Basic Shield plan: `limit_reached.ai_recommendation`, answered with HTTP 202.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/errorResponse/errorKey": "limit_reached.ai_recommendation"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#InvalidEventLogsWindow",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The date or the `from`/`to` window of an event log request is missing or malformed: `invalid_datetime_window.event_logs`. The search and the export answer HTTP 400; the paged read answers HTTP 401 (\"Unable to parse Date. Format: MM-dd-yyyy\").",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/errorResponse/errorKey": "invalid_datetime_window.event_logs"
+              }
+            },
+            {
+              "status": 400,
+              "body": {
+                "/errorKey": "invalid_datetime_window.event_logs"
+              }
+            },
+            {
+              "status": 401,
+              "body": {
+                "/errorResponse/errorKey": "invalid_datetime_window.event_logs"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["BadRequestError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneConfiguration/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneConfigurationByPullZone/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateShieldZone/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateShieldZone/errors/0",
+      "value": {
+        "target": "net.bunny.shield#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateShieldZone/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetAccessLists/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateCustomAccessList/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateCustomAccessList/errors/0",
+      "value": {
+        "target": "net.bunny.shield#AccessListLimitReached"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateAccessListConfiguration/errors/0",
+      "value": {
+        "target": "net.bunny.shield#AccessListNotAvailable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateAccessListConfiguration/errors/0",
+      "value": {
+        "target": "net.bunny.shield#AccessListConfigurationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetCustomAccessList/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#AccessListNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateCustomAccessList/errors/0",
+      "value": {
+        "target": "net.bunny.shield#AccessListNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#DeleteCustomAccessList/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#AccessListNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateRateLimit/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#RateLimitPlanRestriction"
+        },
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        },
+        {
+          "target": "net.bunny.shield#RateLimitLimitReached"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetRateLimit/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#RateLimitNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetRateLimitMetrics/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#RateLimitNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateCustomWAFRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#CustomWafRuleLimitReached"
+        },
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetCustomWAFRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#CustomWafRuleNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateCustomWAFRule2/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#CustomWafRuleNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateCustomWAFRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#CustomWafRuleNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#DeleteCustomWAFRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#CustomWafRuleNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#DeleteRateLimit/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#RateLimitNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateRateLimit/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#RateLimitNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetCurrentBotDetection/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetCurrentBotDetection/errors/0",
+      "value": {
+        "target": "net.bunny.shield#BotDetectionPlanRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateBotDetection/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateBotDetection/errors/0",
+      "value": {
+        "target": "net.bunny.shield#BotDetectionPlanRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ListBotCategorizations/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#SetBotCategoryAction/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#SetBotCategorizationAction/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#SetBotCategorizationAction/errors/0",
+      "value": {
+        "target": "net.bunny.shield#BotCategorizationNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetUploadScanning/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateUploadScanning/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetAPIGuardian/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetAPIGuardian/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ApiGuardianNotConfigured"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateAPIGuardianConfiguration/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ApiGuardianPlanRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateAPIGuardianEndpoint/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ApiGuardianPlanRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UploadOpenAPISpecification/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ApiGuardianPlanRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateOpenAPISpecification/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ApiGuardianPlanRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetCustomResponsePage/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetCustomResponsePage/errors/0",
+      "value": {
+        "target": "net.bunny.shield#CustomResponsePagePlanRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneMetricsOverview/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneDetailedMetricsOverview/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneBotDetectionMetrics/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneRateLimitMetrics/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneRateLimitsNotFound"
+        },
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetTriggeredWAFRules/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetTriggeredRuleAIRecommendation/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#AiRecommendationPlanRequired"
+        },
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetEventLogs/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#InvalidEventLogsWindow"
+        },
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#SearchEventLogs/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#SearchEventLogs/errors/0",
+      "value": {
+        "target": "net.bunny.shield#InvalidEventLogsWindow"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateShieldZoneUnderAttack/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateShieldZoneUnderAttack/errors/0",
+      "value": {
+        "target": "net.bunny.shield#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneMonthlyOverages/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneUploadScanningMetrics/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneAPIGuardianMetrics/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetWAFRuleMetrics/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateTriggeredWAFRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.shield#ShieldZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ExportEventLogs/errors/0",
+      "value": {
+        "target": "net.bunny.shield#InvalidEventLogsWindow"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ExportEventLogs/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#DeleteCustomResponsePage/errors/0",
+      "value": {
+        "target": "net.bunny.shield#ShieldZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#DeleteCustomResponsePage/errors/0",
+      "value": {
+        "target": "net.bunny.shield#CustomResponsePagePlanRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UploadCustomResponsePage/errors/0",
+      "value": {
+        "target": "net.bunny.shield#CustomResponsePagePlanRequired"
+      }
+    }
+  ]
+}

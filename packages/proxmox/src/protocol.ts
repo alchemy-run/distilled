@@ -56,7 +56,6 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
 
 const authHeaders = (config: Config) => ({
   Authorization: `PVEAPIToken=${Redacted.value(config.tokenId)}=${Redacted.value(config.tokenSecret)}`,
-  Accept: "application/json",
 });
 
 const RestProtocol = /*@__PURE__*/ restProtocol({

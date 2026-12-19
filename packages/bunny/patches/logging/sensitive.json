@@ -1,0 +1,10 @@
+{
+  "description": "`LogEntry.authorizationHeader` is, in the spec's own words, the \"Decrypted HTTP Authorization header (extended logging only)\" of a visitor's request: a credential, returned by `GET /v2/pullzones/{pullZoneId}/logs` in plain text with no sensitive mark. Mark it sensitive so it arrives `Redacted`. Source: the description in bunny.net's logging OpenAPI document (https://logging.bunnycdn.com/docs/all/swagger.json); the throwaway zone probed live on 2026-12-18/19 had extended logging off, where the member is absent.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.logging#LogEntry/members/authorizationHeader/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

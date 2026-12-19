@@ -1,10 +1,17 @@
 # spec-mirror-grafana
 
-A git mirror of Grafana's [HTTP API OpenAPI description](https://github.com/grafana/grafana/blob/main/public/openapi3.json), reduced to exactly the files the
-[`@distilled.cloud/grafana`](https://github.com/alchemy-run/distilled) generator reads:
+A git mirror of [Grafana](https://github.com/grafana/grafana)'s HTTP API description, reduced to the files the
+[`@distilled.cloud/grafana`](https://github.com/alchemy-run/distilled) generator reads (`specs/apis/` once its `/apis` modules land).
 
-- `specs/openapi3.json` — `public/openapi3.json`
-- `specs/docs/*.md` — vendor HTTP API markdown under `docs/sources/developer-resources/api-reference/http-api/`
+Every file comes from one Grafana release: whatever `grafana/grafana:latest` serves. Each `/apis` document's `info.version` records it.
+
+- `specs/openapi3.json` — `public/openapi3.json`, as the image serves it (the file at the release's tag)
+- `specs/apis/<group>-<version>.json` — the OpenAPI document of every `/apis` group version a default Grafana serves, stable, alpha and beta alike, from `/openapi/v3/apis/<group>/<version>`
+- `specs/docs/*.md` — vendor HTTP API markdown under `docs/sources/developer-resources/api-reference/http-api/`, at the release's tag
+
+The `/apis` documents come from a running Grafana because its repository has no
+complete set of them: the committed snapshots lack `dashboard.grafana.app/v1`.
+Fetching needs Docker.
 
 Nothing else from `grafana/grafana` is mirrored, so this repository stays small
 enough to use as a git submodule — the upstream repository is never cloned.

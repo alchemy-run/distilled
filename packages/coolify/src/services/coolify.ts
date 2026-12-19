@@ -3819,6 +3819,10 @@ export type GetApplicationLogsByUuidRequestLines =
 export interface GetApplicationLogsByUuidRequest {
   /** UUID of the application. */
   uuid: string;
+  /** Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`. */
+  since?: string | undefined;
+  /** Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time. */
+  until?: string | undefined;
   /** Number of lines to show from the end of the logs. Use `all` to return all logs. `-1` remains available as a compatibility alias. */
   lines?: GetApplicationLogsByUuidRequestLines | undefined;
   /** Show timestamps in the logs. */
@@ -4278,6 +4282,10 @@ export type GetDatabaseLogsByUuidRequestLines = number | GetDatabaseLogsByUuidRe
 export interface GetDatabaseLogsByUuidRequest {
   /** UUID of the database. */
   uuid: string;
+  /** Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`. */
+  since?: string | undefined;
+  /** Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time. */
+  until?: string | undefined;
   /** Number of lines to show from the end of the logs. Use `all` to return all logs. `-1` remains available as a compatibility alias. */
   lines?: GetDatabaseLogsByUuidRequestLines | undefined;
   /** Show timestamps in the logs. */
@@ -4561,6 +4569,10 @@ export interface GetPreviewApplicationLogsByPullRequestIdRequest {
   uuid: string;
   /** Pull request ID of the preview deployment. */
   pull_request_id: number;
+  /** Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`. */
+  since?: string | undefined;
+  /** Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time. */
+  until?: string | undefined;
   /** Number of lines to show from the end of the logs. Use `all` to return all logs. `-1` remains available as a compatibility alias. */
   lines?: GetPreviewApplicationLogsByPullRequestIdRequestLines | undefined;
   /** Show timestamps in the logs. */
@@ -4880,6 +4892,10 @@ export interface GetServiceApplicationLogsByServiceAndAppUuidRequest {
   uuid: string;
   /** Service application UUID. */
   app_uuid: string;
+  /** Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`. */
+  since?: string | undefined;
+  /** Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time. */
+  until?: string | undefined;
   /** Number of lines to show from the end of the logs. Use `all` to return all logs. `-1` remains available as a compatibility alias. */
   lines?: GetServiceApplicationLogsByServiceAndAppUuidRequestLines | undefined;
 }
@@ -4908,6 +4924,10 @@ export type GetServiceDatabaseLogsByServiceAndDatabaseUuidRequestLines =
 export interface GetServiceDatabaseLogsByServiceAndDatabaseUuidRequest {
   uuid: string;
   database_uuid: string;
+  /** Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`. */
+  since?: string | undefined;
+  /** Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time. */
+  until?: string | undefined;
   /** Number of lines to show from the end of the logs. Use `all` to return all logs. `-1` remains available as a compatibility alias. */
   lines?: GetServiceDatabaseLogsByServiceAndDatabaseUuidRequestLines | undefined;
 }
@@ -4925,6 +4945,10 @@ export interface GetServiceLogsByUuidRequest {
   uuid: string;
   /** Sub-service name from `GET /services/{uuid}` under `applications[].name` or `databases[].name`. Do not use `human_name` or the Docker container name with the service UUID suffix. */
   sub_service_name: string;
+  /** Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`. */
+  since?: string | undefined;
+  /** Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time. */
+  until?: string | undefined;
   /** Number of lines to show from the end of the logs. Use `all` to return all logs. `-1` remains available as a compatibility alias. */
   lines?: GetServiceLogsByUuidRequestLines | undefined;
   /** Show timestamps in the logs. */
@@ -5786,6 +5810,10 @@ export type PostServiceApplicationLogsByServiceAndAppUuidRequestLines =
 export interface PostServiceApplicationLogsByServiceAndAppUuidRequest {
   uuid: string;
   app_uuid: string;
+  /** Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`. */
+  since?: string | undefined;
+  /** Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time. */
+  until?: string | undefined;
   /** Number of lines to show from the end of the logs. Use `all` to return all logs. `-1` remains available as a compatibility alias. */
   lines?: PostServiceApplicationLogsByServiceAndAppUuidRequestLines | undefined;
 }
@@ -14495,6 +14523,8 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
+          since: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
           lines: S.optional(S.Unknown.pipe(T.Query())),
           show_timestamps: S.optional(S.Boolean.pipe(T.Query())),
           service_name: S.optional(S.String.pipe(T.Query())),
@@ -15017,6 +15047,8 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
+          since: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
           lines: S.optional(S.Unknown.pipe(T.Query())),
           show_timestamps: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/databases/{uuid}/logs", code: 200 })),
@@ -15535,6 +15567,8 @@ function __c77(j: number): any {
         S.Struct({
           uuid: S.String.pipe(T.Label()),
           pull_request_id: S.Number.pipe(T.Label()),
+          since: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
           lines: S.optional(S.Unknown.pipe(T.Query())),
           show_timestamps: S.optional(S.Boolean.pipe(T.Query())),
           service_name: S.optional(S.String.pipe(T.Query())),
@@ -15999,6 +16033,8 @@ function __c104(j: number): any {
         S.Struct({
           uuid: S.String.pipe(T.Label()),
           app_uuid: S.String.pipe(T.Label()),
+          since: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
           lines: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -16048,6 +16084,8 @@ function __c107(j: number): any {
         S.Struct({
           uuid: S.String.pipe(T.Label()),
           database_uuid: S.String.pipe(T.Label()),
+          since: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
           lines: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -16076,6 +16114,8 @@ function __c109(j: number): any {
         S.Struct({
           uuid: S.String.pipe(T.Label()),
           sub_service_name: S.String.pipe(T.Query()),
+          since: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
           lines: S.optional(S.Unknown.pipe(T.Query())),
           show_timestamps: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/services/{uuid}/logs", code: 200 })),
@@ -17724,6 +17764,8 @@ function __c209(j: number): any {
         S.Struct({
           uuid: S.String.pipe(T.Label()),
           app_uuid: S.String.pipe(T.Label()),
+          since: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
           lines: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(
           T.Http({

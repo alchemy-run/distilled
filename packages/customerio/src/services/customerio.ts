@@ -1226,7 +1226,7 @@ export interface BroadcastStatusRequest {
 }
 /** The length of each period. */
 export type BroadcastStatusResponseTriggerRateLimitPeriod = "minute" | "hour" | "day";
-/** The rate limit you set when you triggered the API-triggered automation. We omit this field if you didn't set one. */
+/** The rate limit this trigger uses. If your request omitted `rate_limit` or set it to `null`, the value is the automation's saved send rate. We omit this field if the trigger has no rate limit. */
 export interface BroadcastStatusResponseTriggerRateLimit {
   /** The length of each period. */
   period?: BroadcastStatusResponseTriggerRateLimitPeriod | undefined;
@@ -1237,7 +1237,7 @@ export interface BroadcastStatusResponseTriggerRateLimit {
 }
 /** You can get triggers to know when you triggered an API-triggered automation and whether or not it's been processed. */
 export interface BroadcastStatusResponseTrigger {
-  /** The number of people in the trigger's audience. For a send without a `rate_limit`, we set it when the send finishes. For a rate-limited send, we set it when the first people enter. It is `0` until then. */
+  /** The number of people in the trigger's audience. For a send without a rate limit, we set it when the send finishes. For a rate-limited send, we set it when the first people enter. It is `0` until then. */
   audience_count?: number | undefined;
   /** The identifier for an API-triggered automation. */
   broadcast_id?: number | undefined;
@@ -1245,13 +1245,13 @@ export interface BroadcastStatusResponseTrigger {
   cancelled_at?: number | undefined;
   /** The date time when the referenced ID was created. */
   created_at?: number | undefined;
-  /** The send window in seconds that you set when you triggered the API-triggered automation, or `0` if the send has no expiry. */
+  /** The send window in seconds for this trigger. If the trigger has a rate limit and your request omitted `expires_after` or set it to `0`, the value is `2592000` (30 days). A send with no expiry shows `0`. */
   expires_after?: number | undefined;
   /** The identifier for an API-triggered automation trigger. */
   id?: number | undefined;
   /** The date-time when Customer.io processed the trigger. */
   processed_at?: number | undefined;
-  /** The rate limit you set when you triggered the API-triggered automation. We omit this field if you didn't set one. */
+  /** The rate limit this trigger uses. If your request omitted `rate_limit` or set it to `null`, the value is the automation's saved send rate. We omit this field if the trigger has no rate limit. */
   rate_limit?: BroadcastStatusResponseTriggerRateLimit | undefined;
   /** The date-time this trigger is scheduled to send at, or `0` if you didn't schedule it. */
   scheduled_at?: number | undefined;
@@ -1918,14 +1918,14 @@ export interface CancelBroadcastTriggerRequest {
   trigger_id: number;
 }
 export type CancelBroadcastTriggerResponseTriggerRateLimitPeriod = "minute" | "hour" | "day";
-/** The rate limit you set when you triggered the API-triggered automation. We omit this field if you didn't set one. */
+/** The rate limit this trigger uses. If your request omitted `rate_limit` or set it to `null`, the value is the automation's saved send rate. We omit this field if the trigger has no rate limit. */
 export interface CancelBroadcastTriggerResponseTriggerRateLimit {
   period?: CancelBroadcastTriggerResponseTriggerRateLimitPeriod | undefined;
   rate?: number | undefined;
   spread?: boolean | undefined;
 }
 export interface CancelBroadcastTriggerResponseTrigger {
-  /** The number of people in the trigger's audience. For a send without a `rate_limit`, we set it when the send finishes. For a rate-limited send, we set it when the first people enter. It is `0` until then. */
+  /** The number of people in the trigger's audience. For a send without a rate limit, we set it when the send finishes. For a rate-limited send, we set it when the first people enter. It is `0` until then. */
   audience_count?: number | undefined;
   /** The ID of the API-triggered automation you cancelled the trigger for. Canceling a trigger doesn't cancel the automation itself, so you can trigger it again. */
   broadcast_id?: number | undefined;
@@ -1933,13 +1933,13 @@ export interface CancelBroadcastTriggerResponseTrigger {
   cancelled_at?: number | undefined;
   /** Unix timestamp when you created this trigger. */
   created_at?: number | undefined;
-  /** The send window in seconds that you set when you triggered the API-triggered automation, or `0` if the send has no expiry. */
+  /** The send window in seconds for this trigger. If the trigger has a rate limit and your request omitted `expires_after` or set it to `0`, the value is `2592000` (30 days). A send with no expiry shows `0`. */
   expires_after?: number | undefined;
   /** The ID of the trigger you canceled. */
   id?: number | undefined;
   /** Unix timestamp when Customer.io processed the trigger, or `0` if it hasn't. A canceled trigger usually shows `0`. In rare cases the send job starts before it sees the cancel request, exits without sending anything, and stamps this value anyway. */
   processed_at?: number | undefined;
-  /** The rate limit you set when you triggered the API-triggered automation. We omit this field if you didn't set one. */
+  /** The rate limit this trigger uses. If your request omitted `rate_limit` or set it to `null`, the value is the automation's saved send rate. We omit this field if the trigger has no rate limit. */
   rate_limit?: CancelBroadcastTriggerResponseTriggerRateLimit | undefined;
   /** Unix timestamp when the trigger was scheduled to send. */
   scheduled_at?: number | undefined;
@@ -10760,7 +10760,7 @@ export interface ListBroadcastTriggersRequest {
 }
 /** The length of each period. */
 export type ListBroadcastTriggersResponseTriggersItemRateLimitPeriod = "minute" | "hour" | "day";
-/** The rate limit you set when you triggered the API-triggered automation. We omit this field if you didn't set one. */
+/** The rate limit this trigger uses. If your request omitted `rate_limit` or set it to `null`, the value is the automation's saved send rate. We omit this field if the trigger has no rate limit. */
 export interface ListBroadcastTriggersResponseTriggersItemRateLimit {
   /** The length of each period. */
   period?: ListBroadcastTriggersResponseTriggersItemRateLimitPeriod | undefined;
@@ -10771,7 +10771,7 @@ export interface ListBroadcastTriggersResponseTriggersItemRateLimit {
 }
 /** You can get triggers to know when you triggered an API-triggered automation and whether or not it's been processed. */
 export interface ListBroadcastTriggersResponseTriggersItem {
-  /** The number of people in the trigger's audience. For a send without a `rate_limit`, we set it when the send finishes. For a rate-limited send, we set it when the first people enter. It is `0` until then. */
+  /** The number of people in the trigger's audience. For a send without a rate limit, we set it when the send finishes. For a rate-limited send, we set it when the first people enter. It is `0` until then. */
   audience_count?: number | undefined;
   /** The identifier for an API-triggered automation. */
   broadcast_id?: number | undefined;
@@ -10779,13 +10779,13 @@ export interface ListBroadcastTriggersResponseTriggersItem {
   cancelled_at?: number | undefined;
   /** The date time when the referenced ID was created. */
   created_at?: number | undefined;
-  /** The send window in seconds that you set when you triggered the API-triggered automation, or `0` if the send has no expiry. */
+  /** The send window in seconds for this trigger. If the trigger has a rate limit and your request omitted `expires_after` or set it to `0`, the value is `2592000` (30 days). A send with no expiry shows `0`. */
   expires_after?: number | undefined;
   /** The identifier for an API-triggered automation trigger. */
   id?: number | undefined;
   /** The date-time when Customer.io processed the trigger. */
   processed_at?: number | undefined;
-  /** The rate limit you set when you triggered the API-triggered automation. We omit this field if you didn't set one. */
+  /** The rate limit this trigger uses. If your request omitted `rate_limit` or set it to `null`, the value is the automation's saved send rate. We omit this field if the trigger has no rate limit. */
   rate_limit?: ListBroadcastTriggersResponseTriggersItemRateLimit | undefined;
   /** The date-time this trigger is scheduled to send at, or `0` if you didn't schedule it. */
   scheduled_at?: number | undefined;
@@ -13422,7 +13422,7 @@ export interface TransactionalMetricsResponse {
 export type TriggerBroadcastRequestBodyCase0DataMap = { [key: string]: unknown | undefined };
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase0RateLimitPeriod = "minute" | "hour" | "day";
-/** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase0RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase0RateLimitPeriod | (string & {});
@@ -13435,10 +13435,10 @@ export interface TriggerBroadcastRequestBodyCase0RateLimit {
 export interface TriggerBroadcastRequestBodyCase0 {
   /** Contains information you want to use to populate your API-triggered automation. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase0DataMap | undefined;
-  /** Number of seconds after the send starts that the API-triggered automation should stop sending. Omit or set to `0` if you don't want the automation to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
+  /** The number of seconds after the send starts when Customer.io stops sending the API-triggered automation. If the send has no rate limit, omit this field or set it to `0` for no expiry. A rate-limited send always expires. If the send uses `rate_limit` or the automation's saved send rate and you omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
-  /** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
-  rate_limit?: TriggerBroadcastRequestBodyCase0RateLimit | undefined;
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  rate_limit?: TriggerBroadcastRequestBodyCase0RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
@@ -15766,7 +15766,7 @@ export type TriggerBroadcastRequestBodyCase1Filter =
   | TriggerBroadcastRequestBodyCase1FilterCase5;
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase1RateLimitPeriod = "minute" | "hour" | "day";
-/** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase1RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase1RateLimitPeriod | (string & {});
@@ -15781,12 +15781,12 @@ export interface TriggerBroadcastRequestBodyCase1 {
   recipients: TriggerBroadcastRequestBodyCase1Recipients;
   /** Contains information you want to use to populate your API-triggered automation. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase1DataMap | undefined;
-  /** Number of seconds after the send starts that the API-triggered automation should stop sending. Omit or set to `0` if you don't want the automation to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
+  /** The number of seconds after the send starts when Customer.io stops sending the API-triggered automation. If the send has no rate limit, omit this field or set it to `0` for no expiry. A rate-limited send always expires. If the send uses `rate_limit` or the automation's saved send rate and you omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase1Filter | undefined;
-  /** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
-  rate_limit?: TriggerBroadcastRequestBodyCase1RateLimit | undefined;
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  rate_limit?: TriggerBroadcastRequestBodyCase1RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
@@ -17239,7 +17239,7 @@ export type TriggerBroadcastRequestBodyCase2Filter =
   | TriggerBroadcastRequestBodyCase2FilterCase5;
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase2RateLimitPeriod = "minute" | "hour" | "day";
-/** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase2RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase2RateLimitPeriod | (string & {});
@@ -17258,12 +17258,12 @@ export interface TriggerBroadcastRequestBodyCase2 {
   email_add_duplicates?: boolean | undefined;
   /** If false, a missing email causes the API-triggered automation to error and fail. If true, the automation will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
   email_ignore_missing?: boolean | undefined;
-  /** Number of seconds after the send starts that the API-triggered automation should stop sending. Omit or set to `0` if you don't want the automation to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
+  /** The number of seconds after the send starts when Customer.io stops sending the API-triggered automation. If the send has no rate limit, omit this field or set it to `0` for no expiry. A rate-limited send always expires. If the send uses `rate_limit` or the automation's saved send rate and you omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase2Filter | undefined;
-  /** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
-  rate_limit?: TriggerBroadcastRequestBodyCase2RateLimit | undefined;
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  rate_limit?: TriggerBroadcastRequestBodyCase2RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
@@ -18716,7 +18716,7 @@ export type TriggerBroadcastRequestBodyCase3Filter =
   | TriggerBroadcastRequestBodyCase3FilterCase5;
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase3RateLimitPeriod = "minute" | "hour" | "day";
-/** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase3RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase3RateLimitPeriod | (string & {});
@@ -18731,7 +18731,7 @@ export interface TriggerBroadcastRequestBodyCase3 {
   phones: TriggerBroadcastRequestBodyCase3PhonesList;
   /** Contains information you want to use to populate your API-triggered automation. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase3DataMap | undefined;
-  /** Number of seconds after the send starts that the API-triggered automation should stop sending. Omit or set to `0` if you don't want the automation to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
+  /** The number of seconds after the send starts when Customer.io stops sending the API-triggered automation. If the send has no rate limit, omit this field or set it to `0` for no expiry. A rate-limited send always expires. If the send uses `rate_limit` or the automation's saved send rate and you omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase3Filter | undefined;
@@ -18739,8 +18739,8 @@ export interface TriggerBroadcastRequestBodyCase3 {
   phone_add_duplicates?: boolean | undefined;
   /** If false, a phone number that matches no profile causes the trigger to fail. If true, the API-triggered automation skips those numbers and sends to the rest of your audience. This doesn't cover a number that belongs to more than one profile; use `phone_add_duplicates` for that. It applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
   phone_ignore_missing?: boolean | undefined;
-  /** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
-  rate_limit?: TriggerBroadcastRequestBodyCase3RateLimit | undefined;
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  rate_limit?: TriggerBroadcastRequestBodyCase3RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
@@ -20193,7 +20193,7 @@ export type TriggerBroadcastRequestBodyCase4Filter =
   | TriggerBroadcastRequestBodyCase4FilterCase5;
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase4RateLimitPeriod = "minute" | "hour" | "day";
-/** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase4RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase4RateLimitPeriod | (string & {});
@@ -20208,14 +20208,14 @@ export interface TriggerBroadcastRequestBodyCase4 {
   ids: TriggerBroadcastRequestBodyCase4IdsList;
   /** Contains information you want to use to populate your API-triggered automation. The `data` object can be up to 50KB. If you need more personalization data, you can send it per person with `per_user_data` or `data_file_url`. */
   data?: TriggerBroadcastRequestBodyCase4DataMap | undefined;
-  /** Number of seconds after the send starts that the API-triggered automation should stop sending. Omit or set to `0` if you don't want the automation to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
+  /** The number of seconds after the send starts when Customer.io stops sending the API-triggered automation. If the send has no rate limit, omit this field or set it to `0` for no expiry. A rate-limited send always expires. If the send uses `rate_limit` or the automation's saved send rate and you omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase4Filter | undefined;
   /** If false, a missing customer ID causes the API-triggered automation to error and fail. If true, the automation will skip over any people in your audience who don't have IDs, and continue sending to the rest of your audience. */
   id_ignore_missing?: boolean | undefined;
-  /** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
-  rate_limit?: TriggerBroadcastRequestBodyCase4RateLimit | undefined;
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  rate_limit?: TriggerBroadcastRequestBodyCase4RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
@@ -21703,7 +21703,7 @@ export type TriggerBroadcastRequestBodyCase5Filter =
   | TriggerBroadcastRequestBodyCase5FilterCase5;
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase5RateLimitPeriod = "minute" | "hour" | "day";
-/** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase5RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase5RateLimitPeriod | (string & {});
@@ -21722,7 +21722,7 @@ export interface TriggerBroadcastRequestBodyCase5 {
   email_add_duplicates?: boolean | undefined;
   /** If false, a missing email causes the API-triggered automation to error and fail. If true, the automation will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
   email_ignore_missing?: boolean | undefined;
-  /** Number of seconds after the send starts that the API-triggered automation should stop sending. Omit or set to `0` if you don't want the automation to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
+  /** The number of seconds after the send starts when Customer.io stops sending the API-triggered automation. If the send has no rate limit, omit this field or set it to `0` for no expiry. A rate-limited send always expires. If the send uses `rate_limit` or the automation's saved send rate and you omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase5Filter | undefined;
@@ -21732,8 +21732,8 @@ export interface TriggerBroadcastRequestBodyCase5 {
   phone_add_duplicates?: boolean | undefined;
   /** If false, a phone number that matches no profile causes the trigger to fail. If true, the API-triggered automation skips those numbers and sends to the rest of your audience. This doesn't cover a number that belongs to more than one profile; use `phone_add_duplicates` for that. It applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
   phone_ignore_missing?: boolean | undefined;
-  /** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
-  rate_limit?: TriggerBroadcastRequestBodyCase5RateLimit | undefined;
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  rate_limit?: TriggerBroadcastRequestBodyCase5RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
@@ -23184,7 +23184,7 @@ export type TriggerBroadcastRequestBodyCase6Filter =
   | TriggerBroadcastRequestBodyCase6FilterCase5;
 /** The length of each period. */
 export type TriggerBroadcastRequestBodyCase6RateLimitPeriod = "minute" | "hour" | "day";
-/** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+/** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
 export interface TriggerBroadcastRequestBodyCase6RateLimit {
   /** The length of each period. */
   period: TriggerBroadcastRequestBodyCase6RateLimitPeriod | (string & {});
@@ -23203,7 +23203,7 @@ export interface TriggerBroadcastRequestBodyCase6 {
   email_add_duplicates?: boolean | undefined;
   /** If false, a missing email causes the API-triggered automation to error and fail. If true, the automation will skip over any people in your audience who don't have emails, and continue sending to the rest of your audience. */
   email_ignore_missing?: boolean | undefined;
-  /** Number of seconds after the send starts that the API-triggered automation should stop sending. Omit or set to `0` if you don't want the automation to expire. A rate-limited send always expires: if you set `rate_limit` and omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
+  /** The number of seconds after the send starts when Customer.io stops sending the API-triggered automation. If the send has no rate limit, omit this field or set it to `0` for no expiry. A rate-limited send always expires. If the send uses `rate_limit` or the automation's saved send rate and you omit this field or set it to `0`, we set it to 30 days. If the automation expires before it finishes sending, Customer.io discards the messages that haven't gone out yet instead of delivering them late. The window runs from `scheduled_at` when you schedule the send, and from the time we receive this request when you don't. */
   expires_after?: number | undefined;
   /** Use `and`, `or`, and `not` to combine segment, attribute, and device attribute conditions. The top-level object accepts one property; nest groups for complex filters. */
   filter?: TriggerBroadcastRequestBodyCase6Filter | undefined;
@@ -23213,8 +23213,8 @@ export interface TriggerBroadcastRequestBodyCase6 {
   phone_add_duplicates?: boolean | undefined;
   /** If false, a phone number that matches no profile causes the trigger to fail. If true, the API-triggered automation skips those numbers and sends to the rest of your audience. This doesn't cover a number that belongs to more than one profile; use `phone_add_duplicates` for that. It applies to `phones` and to the `phone` key in `per_user_data` and `data_file_url`. */
   phone_ignore_missing?: boolean | undefined;
-  /** Lets people enter the API-triggered automation at a fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run, and the trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
-  rate_limit?: TriggerBroadcastRequestBodyCase6RateLimit | undefined;
+  /** Customer.io lets people enter the API-triggered automation at this fixed rate instead of all at the same time. For an automation with one message, this is the send rate. Later messages in a longer workflow follow your workflow and can go out faster. We determine your audience once, on the first run. The trigger counts toward your queue limit until everyone enters, the send expires, or you cancel it. If you omit `rate_limit` or set it to `null`, the trigger uses the [send rate saved on the automation](/messaging/send/automations/api-triggered-automations/set-up/#default-send-rate), if there is one. A `rate_limit` in your request overrides the saved send rate. See [Limit the send rate](/messaging/send/automations/api-triggered-automations/set-up/#rate-limit). */
+  rate_limit?: TriggerBroadcastRequestBodyCase6RateLimit | null | undefined;
   /** Unix timestamp (in seconds) when the API-triggered automation will send. Omit it or set it to `0` to send right away. We reject a timestamp more than 5 minutes in the past. Scheduling also changes when we work out your audience: `ids`, `emails`, `phones`, `per_user_data`, and `data_file_url` set a fixed audience when you make this request, while a `recipients` filter runs when the send fires. */
   scheduled_at?: number | undefined;
 }
@@ -35818,7 +35818,7 @@ export const campaignMetrics: API.OperationMethod<
 }));
 
 export type CancelBroadcastTriggerError = BadRequest | NotFound | Conflict | CustomerioOpError;
-/** Cancel a scheduled API-triggered automation Cancel a trigger you [scheduled](/integrations/api/app/triggerbroadcast/) with `scheduled_at`, before it fires. The request fails if the [API-triggered automation](/messaging/send/automations/api-triggered-automations/set-up/) has started calculating its audience, is already sending, or has already sent. A trigger with a `rate_limit` is the exception: you can cancel it while it sends. Canceling stops more people from entering the automation, and people who already entered continue through your workflow. */
+/** Cancel a scheduled API-triggered automation Cancel a trigger you [scheduled](/integrations/api/app/triggerbroadcast/) with `scheduled_at`, before it fires. The request fails if the [API-triggered automation](/messaging/send/automations/api-triggered-automations/set-up/) has started calculating its audience, is already sending, or has already sent. A trigger with a rate limit, from your request or the automation's saved send rate, is the exception: you can cancel it while it sends. Canceling stops more people from entering the automation, and people who already entered continue through your workflow. */
 export const cancelBroadcastTrigger: API.OperationMethod<
   CancelBroadcastTriggerRequest,
   CancelBroadcastTriggerResponse,
