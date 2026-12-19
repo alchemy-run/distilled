@@ -64,25 +64,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 /** The type of automation. */
 export type CreateProjectAutomationRequestConfigCase0EventType = "logs";
 /** Whether the automation is active or paused. */
@@ -1581,11 +1562,7 @@ export const createProjectAutomation: API.OperationMethod<
   span: "CreateProjectAutomation",
 }));
 
-export type DeleteProjectAutomationError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type DeleteProjectAutomationError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete project automation Delete a project automation object by its id */
 export const deleteProjectAutomation: API.OperationMethod<
   DeleteProjectAutomationRequest,
@@ -1595,7 +1572,7 @@ export const deleteProjectAutomation: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<DeleteProjectAutomationRequest>,
   output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -1635,7 +1612,6 @@ export const getProjectAutomation: API.PaginatedOperationMethod<
 export type GetProjectAutomationByProjectAutomationIdError =
   | BadRequest
   | Forbidden
-  | NotFoundOrForbidden
   | BraintrustOpError;
 /** Get project automation Get a project automation object by its id */
 export const getProjectAutomationByProjectAutomationId: API.OperationMethod<
@@ -1646,7 +1622,7 @@ export const getProjectAutomationByProjectAutomationId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<GetProjectAutomationByProjectAutomationIdRequest>,
   output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -1672,11 +1648,7 @@ export const putProjectAutomation: API.OperationMethod<
   span: "PutProjectAutomation",
 }));
 
-export type UpdateProjectAutomationError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type UpdateProjectAutomationError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update project automation Partially update a project automation object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateProjectAutomation: API.OperationMethod<
   UpdateProjectAutomationRequest,
@@ -1686,7 +1658,7 @@ export const updateProjectAutomation: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<UpdateProjectAutomationRequest>,
   output: __S(86, __c2, 22) as any as S.Schema<ProjectAutomation>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

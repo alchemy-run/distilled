@@ -65,25 +65,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
@@ -339,11 +320,7 @@ export const getOrganizationApiKeys: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetOrganizationByOrganizationIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetOrganizationByOrganizationIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get organization Get an organization object by its id */
 export const getOrganizationByOrganizationId: API.OperationMethod<
   GetOrganizationByOrganizationIdRequest,
@@ -353,7 +330,7 @@ export const getOrganizationByOrganizationId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<GetOrganizationByOrganizationIdRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<Organization>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -361,11 +338,7 @@ export const getOrganizationByOrganizationId: API.OperationMethod<
   span: "GetOrganizationByOrganizationId",
 }));
 
-export type UpdateOrganizationError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type UpdateOrganizationError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update organization Partially update an organization object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateOrganization: API.OperationMethod<
   UpdateOrganizationRequest,
@@ -375,7 +348,7 @@ export const updateOrganization: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<UpdateOrganizationRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<Organization>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

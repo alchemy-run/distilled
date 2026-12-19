@@ -64,25 +64,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
@@ -166,7 +147,7 @@ export const getUser: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetUserByUserIdError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type GetUserByUserIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get user Get a user object by its id */
 export const getUserByUserId: API.OperationMethod<
   GetUserByUserIdRequest,
@@ -176,7 +157,7 @@ export const getUserByUserId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<GetUserByUserIdRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<User>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

@@ -64,25 +64,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 export interface CreateProjectTagRequest {
   /** Unique identifier for the project that the project tag belongs under */
   project_id: string;
@@ -184,11 +165,7 @@ export const createProjectTag: API.OperationMethod<
   span: "CreateProjectTag",
 }));
 
-export type DeleteProjectTagError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type DeleteProjectTagError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete project tag Delete a project tag object by its id */
 export const deleteProjectTag: API.OperationMethod<
   DeleteProjectTagRequest,
@@ -198,7 +175,7 @@ export const deleteProjectTag: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<DeleteProjectTagRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ProjectTag>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -235,11 +212,7 @@ export const getProjectTag: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetProjectTagByProjectTagIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetProjectTagByProjectTagIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get project tag Get a project tag object by its id */
 export const getProjectTagByProjectTagId: API.OperationMethod<
   GetProjectTagByProjectTagIdRequest,
@@ -249,7 +222,7 @@ export const getProjectTagByProjectTagId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<GetProjectTagByProjectTagIdRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ProjectTag>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -275,11 +248,7 @@ export const putProjectTag: API.OperationMethod<
   span: "PutProjectTag",
 }));
 
-export type UpdateProjectTagError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type UpdateProjectTagError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update project tag Partially update a project tag object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateProjectTag: API.OperationMethod<
   UpdateProjectTagRequest,
@@ -289,7 +258,7 @@ export const updateProjectTag: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<UpdateProjectTagRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ProjectTag>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

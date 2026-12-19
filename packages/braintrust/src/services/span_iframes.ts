@@ -64,25 +64,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 export interface CreateSpanIframeRequest {
   /** Unique identifier for the project that the span iframe belongs under */
   project_id: string;
@@ -190,11 +171,7 @@ export const createSpanIframe: API.OperationMethod<
   span: "CreateSpanIframe",
 }));
 
-export type DeleteSpanIframeError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type DeleteSpanIframeError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete span iframe Delete a span iframe object by its id */
 export const deleteSpanIframe: API.OperationMethod<
   DeleteSpanIframeRequest,
@@ -204,7 +181,7 @@ export const deleteSpanIframe: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<DeleteSpanIframeRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SpanIFrame>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -241,11 +218,7 @@ export const getSpanIframe: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetSpanIframeBySpanIframeIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetSpanIframeBySpanIframeIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get span iframe Get a span iframe object by its id */
 export const getSpanIframeBySpanIframeId: API.OperationMethod<
   GetSpanIframeBySpanIframeIdRequest,
@@ -255,7 +228,7 @@ export const getSpanIframeBySpanIframeId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<GetSpanIframeBySpanIframeIdRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SpanIFrame>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -281,11 +254,7 @@ export const putSpanIframe: API.OperationMethod<
   span: "PutSpanIframe",
 }));
 
-export type UpdateSpanIframeError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type UpdateSpanIframeError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update span iframe Partially update a span iframe object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateSpanIframe: API.OperationMethod<
   UpdateSpanIframeRequest,
@@ -295,7 +264,7 @@ export const updateSpanIframe: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<UpdateSpanIframeRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SpanIFrame>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

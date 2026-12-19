@@ -65,26 +65,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-      { status: 404, message: { includes: "not found" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 export type PromptBlockDataNullishCase0Type = "chat";
 export type ChatCompletionContentPartTextType = "text";
 export type ChatCompletionContentPartTextCacheControlType = "ephemeral";
@@ -1804,7 +1784,7 @@ export const createFunction: API.OperationMethod<
   span: "CreateFunction",
 }));
 
-export type CreateFunctionInvokeError = NotFoundOrForbidden | BraintrustOpError;
+export type CreateFunctionInvokeError = BraintrustOpError;
 /** Invoke function Run the specified function with the provided input and return its result. Use `version` to select a specific function version, `parent` to attach the call to a trace, and `stream` to receive results in the Braintrust SSE format. */
 export const createFunctionInvoke: API.StreamableOperationMethod<
   CreateFunctionInvokeRequest,
@@ -1815,7 +1795,7 @@ export const createFunctionInvoke: API.StreamableOperationMethod<
 > = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(197, __c6, 5) as any as S.Schema<CreateFunctionInvokeRequest>,
   output: __S(198, __c6, 6) as any as S.Schema<CreateFunctionInvokeResponse>,
-  errors: [NotFoundOrForbidden],
+  errors: [],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -1826,7 +1806,7 @@ export const createFunctionInvoke: API.StreamableOperationMethod<
   span: "CreateFunctionInvoke",
 })) as any;
 
-export type DeleteFunctionError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type DeleteFunctionError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete function Delete a function object by its id */
 export const deleteFunction: API.OperationMethod<
   DeleteFunctionRequest,
@@ -1836,7 +1816,7 @@ export const deleteFunction: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<DeleteFunctionRequest>,
   output: __S(225, __c7, 1) as any as S.Schema<DeleteFunctionResponse>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -1873,11 +1853,7 @@ export const getFunction: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetFunctionByFunctionIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetFunctionByFunctionIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get function Get a function object by its id */
 export const getFunctionByFunctionId: API.OperationMethod<
   GetFunctionByFunctionIdRequest,
@@ -1887,7 +1863,7 @@ export const getFunctionByFunctionId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<GetFunctionByFunctionIdRequest>,
   output: __S(166, __c5, 6) as any as S.Schema<Function>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -1913,7 +1889,7 @@ export const putFunction: API.OperationMethod<
   span: "PutFunction",
 }));
 
-export type UpdateFunctionError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type UpdateFunctionError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update function Partially update a function object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateFunction: API.OperationMethod<
   UpdateFunctionRequest,
@@ -1923,7 +1899,7 @@ export const updateFunction: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<UpdateFunctionRequest>,
   output: __S(166, __c5, 6) as any as S.Schema<Function>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

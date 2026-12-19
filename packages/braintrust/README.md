@@ -42,10 +42,10 @@ const program = Effect.gen(function* () {
   yield* EnvVars.deleteEnvVar({ env_var_id: envVar.id });
   yield* Projects.deleteProject({ project_id: project.id });
 
-  // A deleted (or never created) object fails with NotFoundOrForbidden.
+  // A deleted (or never created) object fails with ResourceInaccessible.
   const gone = yield* Projects.getProjectByProjectId({ project_id: project.id }).pipe(
     Effect.as(false),
-    Effect.catchTag("NotFoundOrForbidden", () => Effect.succeed(true)),
+    Effect.catchTag("ResourceInaccessible", () => Effect.succeed(true)),
   );
 
   return { project: found.name, score: score.name, gone };
@@ -104,15 +104,15 @@ self-hosted data plane, and defaults to `https://api.braintrust.dev`. To pass a 
 
 For a missing id, Braintrust almost always answers 400 or 403 instead of 404. The body is JSON
 `{ Code, Message }` or plain text, depending on the resource and method, with a message such as
-"Missing read access to project id …, or the project does not exist". The operations that answer
-this way type it as `NotFoundOrForbidden`; `createFunctionInvoke` answers 404 and gets the same
-class. Feedback operations succeed for a missing id. The same message comes back when the caller
-lacks access, so the class covers both.
+"Missing read access to project id …, or the project does not exist". Every operation types these
+answers as `ResourceInaccessible`, including `createFunctionInvoke`'s 404 for a missing function and
+the environment assignment routes' "No association found" and "Environment … not found". The same
+message comes back when the caller lacks access, so the class covers both. Feedback operations
+succeed for a missing row id.
 
-Errors any operation can return: `PaymentRequired` (402, or a 403 that names a billing or plan
+Other errors any operation can return: `PaymentRequired` (402, or a 403 that names a billing or plan
 limit), `DataPlaneRedirectError` (421, the organization is on another data plane),
-`AIProviderNotConfigured` (404, no AI provider for the model), `ResourceInaccessible` (the 403
-"Missing … access, or … does not exist" on an operation without `NotFoundOrForbidden`), and
+`AIProviderNotConfigured` (404, no AI provider for the model) and
 `ServiceTokenRequiresServiceToken`. None of them is retried. Everything else fails with the statuses
 the spec declares (`BadRequest`, `Forbidden`), then the shared HTTP status classes, then
 `UnknownBraintrustError`.

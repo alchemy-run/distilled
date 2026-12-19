@@ -64,25 +64,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 /** The object type that the ACL applies to */
 export type AclObjectType =
   | "organization"
@@ -455,7 +436,7 @@ export const createView: API.OperationMethod<
   span: "CreateView",
 }));
 
-export type DeleteViewError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type DeleteViewError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete view Delete a view object by its id */
 export const deleteView: API.OperationMethod<
   DeleteViewRequest,
@@ -465,7 +446,7 @@ export const deleteView: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<DeleteViewRequest>,
   output: __S(51, __c1, 19) as any as S.Schema<View>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -502,7 +483,7 @@ export const getView: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetViewByViewIdError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type GetViewByViewIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get view Get a view object by its id */
 export const getViewByViewId: API.OperationMethod<
   GetViewByViewIdRequest,
@@ -512,7 +493,7 @@ export const getViewByViewId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetViewByViewIdRequest>,
   output: __S(51, __c1, 19) as any as S.Schema<View>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -534,7 +515,7 @@ export const putView: API.OperationMethod<PutViewRequest, View, PutViewError, Br
     span: "PutView",
   }));
 
-export type UpdateViewError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type UpdateViewError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update view Partially update a view object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateView: API.OperationMethod<
   UpdateViewRequest,
@@ -544,7 +525,7 @@ export const updateView: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<UpdateViewRequest>,
   output: __S(51, __c1, 19) as any as S.Schema<View>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

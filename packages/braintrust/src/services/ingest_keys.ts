@@ -65,25 +65,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 export interface CreateIngestKeyRequest {
   project_id: string;
   name: string;
@@ -158,7 +139,7 @@ export const createIngestKey: API.OperationMethod<
   span: "CreateIngestKey",
 }));
 
-export type DeleteIngestKeyError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type DeleteIngestKeyError = BadRequest | Forbidden | BraintrustOpError;
 /** Revoke ingest key Revoke an ingest key. Requires project delete_acls permission. Cached authorization remains valid until the existing key caches expire. */
 export const deleteIngestKey: API.OperationMethod<
   DeleteIngestKeyRequest,
@@ -168,7 +149,7 @@ export const deleteIngestKey: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<DeleteIngestKeyRequest>,
   output: __S(5, __c1, 1) as any as S.Schema<IngestKey>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

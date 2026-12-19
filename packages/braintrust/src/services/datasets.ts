@@ -64,25 +64,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 /** A list of tags for the dataset */
 export type CreateDatasetRequestTagsList = Array<string>;
 /** User-controlled metadata about the dataset */
@@ -483,8 +464,8 @@ export const createDataset: API.OperationMethod<
   CreateDatasetError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreateDatasetRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<Dataset>,
+  input: __S(64, __c4, 0) as any as S.Schema<CreateDatasetRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<Dataset>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -501,8 +482,8 @@ export const createDatasetFeedback: API.OperationMethod<
   CreateDatasetFeedbackError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(146, __c9, 2) as any as S.Schema<CreateDatasetFeedbackRequest>,
-  output: __S(147, __c9, 3) as any as S.Schema<FeedbackResponseSchema>,
+  input: __S(130, __c8, 2) as any as S.Schema<CreateDatasetFeedbackRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<FeedbackResponseSchema>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -511,11 +492,7 @@ export const createDatasetFeedback: API.OperationMethod<
   span: "CreateDatasetFeedback",
 }));
 
-export type CreateDatasetFetchError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type CreateDatasetFetchError = BadRequest | Forbidden | BraintrustOpError;
 /** Fetch dataset (POST form) Fetch the events in a dataset. Equivalent to the GET form of the same path, but with the parameters in the request body rather than in the URL query. For more complex queries, use the `POST /btql` endpoint. */
 export const createDatasetFetch: API.PaginatedOperationMethod<
   CreateDatasetFetchRequest,
@@ -525,9 +502,9 @@ export const createDatasetFetch: API.PaginatedOperationMethod<
   DatasetEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c10, 0) as any as S.Schema<CreateDatasetFetchRequest>,
-    output: __S(184, __c11, 8) as any as S.Schema<FetchDatasetEventsResponse>,
-    errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+    input: __S(144, __c9, 0) as any as S.Schema<CreateDatasetFetchRequest>,
+    output: __S(168, __c10, 8) as any as S.Schema<FetchDatasetEventsResponse>,
+    errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
@@ -544,11 +521,7 @@ export const createDatasetFetch: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type CreateDatasetInsertError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type CreateDatasetInsertError = BadRequest | Forbidden | BraintrustOpError;
 /** Insert dataset events Insert a set of events into the dataset */
 export const createDatasetInsert: API.OperationMethod<
   CreateDatasetInsertRequest,
@@ -556,9 +529,9 @@ export const createDatasetInsert: API.OperationMethod<
   CreateDatasetInsertError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(213, __c13, 5) as any as S.Schema<CreateDatasetInsertRequest>,
-  output: __S(214, __c13, 6) as any as S.Schema<InsertEventsResponse>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  input: __S(197, __c12, 5) as any as S.Schema<CreateDatasetInsertRequest>,
+  output: __S(198, __c12, 6) as any as S.Schema<InsertEventsResponse>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -566,11 +539,7 @@ export const createDatasetInsert: API.OperationMethod<
   span: "CreateDatasetInsert",
 }));
 
-export type CreateDatasetRestoreError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type CreateDatasetRestoreError = BadRequest | Forbidden | BraintrustOpError;
 /** Restore dataset Restore a dataset to an earlier version, such as a dataset snapshot. Rows changed since that version are reverted, and rows created since then are deleted. The restore is recorded as a new transaction, so dataset history is preserved. Fails if more than 20,000 rows changed since the requested version. Requires update permission on the dataset. */
 export const createDatasetRestore: API.OperationMethod<
   CreateDatasetRestoreRequest,
@@ -578,9 +547,9 @@ export const createDatasetRestore: API.OperationMethod<
   CreateDatasetRestoreError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<CreateDatasetRestoreRequest>,
-  output: __S(225, __c14, 1) as any as S.Schema<DatasetRestoreResponse>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  input: __S(208, __c13, 0) as any as S.Schema<CreateDatasetRestoreRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<DatasetRestoreResponse>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -588,11 +557,7 @@ export const createDatasetRestore: API.OperationMethod<
   span: "CreateDatasetRestore",
 }));
 
-export type CreateDatasetRestorePreviewError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type CreateDatasetRestorePreviewError = BadRequest | Forbidden | BraintrustOpError;
 /** Preview dataset restore Preview restoring a dataset to an earlier version, such as a dataset snapshot. Returns how many rows a restore would change, without modifying the dataset. Fails if more than 20,000 rows changed since the requested version. Requires read permission on the dataset. */
 export const createDatasetRestorePreview: API.OperationMethod<
   CreateDatasetRestorePreviewRequest,
@@ -600,9 +565,9 @@ export const createDatasetRestorePreview: API.OperationMethod<
   CreateDatasetRestorePreviewError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<CreateDatasetRestorePreviewRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<DatasetRestorePreviewResponse>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  input: __S(224, __c14, 0) as any as S.Schema<CreateDatasetRestorePreviewRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<DatasetRestorePreviewResponse>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -610,7 +575,7 @@ export const createDatasetRestorePreview: API.OperationMethod<
   span: "CreateDatasetRestorePreview",
 }));
 
-export type DeleteDatasetError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type DeleteDatasetError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete dataset Delete a dataset object by its id */
 export const deleteDataset: API.OperationMethod<
   DeleteDatasetRequest,
@@ -618,9 +583,9 @@ export const deleteDataset: API.OperationMethod<
   DeleteDatasetError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteDatasetRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<Dataset>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteDatasetRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<Dataset>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -638,8 +603,8 @@ export const getDataset: API.PaginatedOperationMethod<
   Dataset
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1, __c0, 1) as any as S.Schema<GetDatasetRequest>,
-    output: __S(3, __c0, 3) as any as S.Schema<GetDatasetResponse>,
+    input: __S(257, __c16, 1) as any as S.Schema<GetDatasetRequest>,
+    output: __S(259, __c16, 3) as any as S.Schema<GetDatasetResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -657,11 +622,7 @@ export const getDataset: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetDatasetByDatasetIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetDatasetByDatasetIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get dataset Get a dataset object by its id */
 export const getDatasetByDatasetId: API.OperationMethod<
   GetDatasetByDatasetIdRequest,
@@ -669,9 +630,9 @@ export const getDatasetByDatasetId: API.OperationMethod<
   GetDatasetByDatasetIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<GetDatasetByDatasetIdRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<Dataset>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  input: __S(0, __c0, 0) as any as S.Schema<GetDatasetByDatasetIdRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<Dataset>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -679,7 +640,7 @@ export const getDatasetByDatasetId: API.OperationMethod<
   span: "GetDatasetByDatasetId",
 }));
 
-export type GetDatasetFetchError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type GetDatasetFetchError = BadRequest | Forbidden | BraintrustOpError;
 /** Fetch dataset (GET form) Fetch the events in a dataset. Equivalent to the POST form of the same path, but with the parameters in the URL query rather than in the request body. For more complex queries, use the `POST /btql` endpoint. */
 export const getDatasetFetch: API.OperationMethod<
   GetDatasetFetchRequest,
@@ -687,9 +648,9 @@ export const getDatasetFetch: API.OperationMethod<
   GetDatasetFetchError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<GetDatasetFetchRequest>,
-  output: __S(184, __c11, 8) as any as S.Schema<FetchDatasetEventsResponse>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  input: __S(16, __c1, 0) as any as S.Schema<GetDatasetFetchRequest>,
+  output: __S(168, __c10, 8) as any as S.Schema<FetchDatasetEventsResponse>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -697,11 +658,7 @@ export const getDatasetFetch: API.OperationMethod<
   span: "GetDatasetFetch",
 }));
 
-export type GetDatasetSummarizeError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetDatasetSummarizeError = BadRequest | Forbidden | BraintrustOpError;
 /** Summarize dataset Return the dataset and project names and URLs. Set `summarize_data=true` to include the total number of records in the dataset; otherwise, only metadata is returned. */
 export const getDatasetSummarize: API.OperationMethod<
   GetDatasetSummarizeRequest,
@@ -709,9 +666,9 @@ export const getDatasetSummarize: API.OperationMethod<
   GetDatasetSummarizeError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetDatasetSummarizeRequest>,
-  output: __S(50, __c3, 2) as any as S.Schema<SummarizeDatasetResponse>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  input: __S(32, __c2, 0) as any as S.Schema<GetDatasetSummarizeRequest>,
+  output: __S(34, __c2, 2) as any as S.Schema<SummarizeDatasetResponse>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -719,7 +676,7 @@ export const getDatasetSummarize: API.OperationMethod<
   span: "GetDatasetSummarize",
 }));
 
-export type UpdateDatasetError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type UpdateDatasetError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update dataset Partially update a dataset object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateDataset: API.OperationMethod<
   UpdateDatasetRequest,
@@ -727,9 +684,9 @@ export const updateDataset: API.OperationMethod<
   UpdateDatasetError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<UpdateDatasetRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<Dataset>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  input: __S(48, __c3, 0) as any as S.Schema<UpdateDatasetRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<Dataset>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -741,33 +698,6 @@ export const updateDataset: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, __S(96, __c6, 0)]);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(0, __c0, 0).pipe(T.Query())),
-          dataset_name: S.optional(S.String.pipe(T.Query())),
-          project_name: S.optional(S.String.pipe(T.Query())),
-          project_id: S.optional(S.String.pipe(T.Query())),
-          org_name: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/dataset", code: 200 })),
-      ).annotate({ identifier: "GetDatasetRequest" });
-    case 2:
-      return S.Array(__S(128, __c8, 0));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(2, __c0, 2),
-        }),
-      ).annotate({ identifier: "GetDatasetResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           dataset_id: S.String.pipe(T.Label()),
@@ -775,7 +705,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetDatasetByDatasetIdRequest" });
   }
 }
-function __c2(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -789,7 +719,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GetDatasetFetchRequest" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -811,12 +741,12 @@ function __c3(j: number): any {
           dataset_name: S.String,
           project_url: S.String,
           dataset_url: S.String,
-          data_summary: S.optional(S.NullOr(__S(49, __c3, 1))),
+          data_summary: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "SummarizeDatasetResponse" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -824,13 +754,13 @@ function __c4(j: number): any {
           dataset_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(96, __c6, 0))),
-          metadata: S.optional(S.NullOr(__S(112, __c7, 0))),
+          tags: S.optional(S.NullOr(__S(80, __c5, 0))),
+          metadata: S.optional(S.NullOr(__S(96, __c6, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/dataset/{dataset_id}", code: 200 })),
       ).annotate({ identifier: "UpdateDatasetRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -838,25 +768,25 @@ function __c5(j: number): any {
           project_id: S.String,
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(96, __c6, 0))),
-          metadata: S.optional(S.NullOr(__S(112, __c7, 0))),
+          tags: S.optional(S.NullOr(__S(80, __c5, 0))),
+          metadata: S.optional(S.NullOr(__S(96, __c6, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/dataset", code: 200 })),
       ).annotate({ identifier: "CreateDatasetRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -868,32 +798,32 @@ function __c8(j: number): any {
           created: S.optional(S.NullOr(S.String)),
           deleted_at: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(96, __c6, 0))),
-          metadata: S.optional(S.NullOr(__S(112, __c7, 0))),
+          tags: S.optional(S.NullOr(__S(80, __c5, 0))),
+          metadata: S.optional(S.NullOr(__S(96, __c6, 0))),
           url_slug: S.String,
         }),
       ).annotate({ identifier: "Dataset" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           comment: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(112, __c7, 0))),
+          metadata: S.optional(S.NullOr(__S(96, __c6, 0))),
           source: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(96, __c6, 0))),
+          tags: S.optional(S.NullOr(__S(80, __c5, 0))),
         }),
       ).annotate({ identifier: "FeedbackDatasetItem" });
     case 1:
-      return S.Array(__S(144, __c9, 0));
+      return S.Array(__S(128, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           dataset_id: S.String.pipe(T.Label()),
-          feedback: __S(145, __c9, 1),
+          feedback: __S(129, __c8, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/dataset/{dataset_id}/feedback", code: 200 })),
       ).annotate({ identifier: "CreateDatasetFeedbackRequest" });
     case 3:
@@ -904,7 +834,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "FeedbackResponseSchema" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -919,7 +849,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateDatasetFetchRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -938,21 +868,21 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "SavedFunctionIdCase1" });
     case 2:
-      return S.Union([__S(176, __c11, 0), __S(177, __c11, 1)]);
+      return S.Union([__S(160, __c10, 0), __S(161, __c10, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           label: S.optional(S.String),
           confidence: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(S.NullOr(__S(112, __c7, 0))),
-          source: S.optional(S.NullOr(__S(178, __c11, 2))),
+          metadata: S.optional(S.NullOr(__S(96, __c6, 0))),
+          source: S.optional(S.NullOr(__S(162, __c10, 2))),
         }),
       ).annotate({ identifier: "DatasetEventClassificationsValueItem" });
     case 4:
-      return S.Array(__S(179, __c11, 3));
+      return S.Array(__S(163, __c10, 3));
     case 5:
-      return S.Record(S.String, __S(180, __c11, 4));
+      return S.Record(S.String, __S(164, __c10, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -964,30 +894,30 @@ function __c11(j: number): any {
           dataset_id: S.String,
           input: S.optional(S.Unknown),
           expected: S.optional(S.Unknown),
-          metadata: S.optional(S.NullOr(__S(192, __c12, 0))),
-          tags: S.optional(S.NullOr(__S(96, __c6, 0))),
+          metadata: S.optional(S.NullOr(__S(176, __c11, 0))),
+          tags: S.optional(S.NullOr(__S(80, __c5, 0))),
           span_id: S.String,
           root_span_id: S.String,
           is_root: S.optional(S.NullOr(S.Boolean)),
-          origin: S.optional(S.NullOr(__S(193, __c12, 1))),
-          comments: S.optional(S.NullOr(__S(194, __c12, 2))),
-          audit_data: S.optional(S.NullOr(__S(194, __c12, 2))),
-          facets: S.optional(S.NullOr(__S(195, __c12, 3))),
-          classifications: S.optional(S.NullOr(__S(181, __c11, 5))),
+          origin: S.optional(S.NullOr(__S(177, __c11, 1))),
+          comments: S.optional(S.NullOr(__S(178, __c11, 2))),
+          audit_data: S.optional(S.NullOr(__S(178, __c11, 2))),
+          facets: S.optional(S.NullOr(__S(179, __c11, 3))),
+          classifications: S.optional(S.NullOr(__S(165, __c10, 5))),
         }),
       ).annotate({ identifier: "DatasetEvent" });
     case 7:
-      return S.Array(__S(182, __c11, 6));
+      return S.Array(__S(166, __c10, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          events: __S(183, __c11, 7),
+          events: __S(167, __c10, 7),
           cursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "FetchDatasetEventsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1016,58 +946,58 @@ function __c12(j: number): any {
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(96, __c6, 0));
+      return S.Array(__S(80, __c5, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          path: __S(96, __c6, 0),
-          delete: __S(194, __c12, 2),
+          path: __S(80, __c5, 0),
+          delete: __S(178, __c11, 2),
         }),
       ).annotate({ identifier: "InsertDatasetEventArrayDeleteItem" });
     case 2:
-      return S.Array(__S(209, __c13, 1));
+      return S.Array(__S(193, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           input: S.optional(S.Unknown),
           expected: S.optional(S.Unknown),
-          metadata: S.optional(S.NullOr(__S(192, __c12, 0))),
-          tags: S.optional(S.NullOr(__S(96, __c6, 0))),
+          metadata: S.optional(S.NullOr(__S(176, __c11, 0))),
+          tags: S.optional(S.NullOr(__S(80, __c5, 0))),
           id: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
-          origin: S.optional(S.NullOr(__S(193, __c12, 1))),
-          facets: S.optional(S.NullOr(__S(195, __c12, 3))),
+          origin: S.optional(S.NullOr(__S(177, __c11, 1))),
+          facets: S.optional(S.NullOr(__S(179, __c11, 3))),
           _object_delete: S.optional(S.NullOr(S.Boolean)),
           _is_merge: S.optional(S.NullOr(S.Boolean)),
-          _merge_paths: S.optional(S.NullOr(__S(208, __c13, 0))),
-          _array_delete: S.optional(S.NullOr(__S(210, __c13, 2))),
+          _merge_paths: S.optional(S.NullOr(__S(192, __c12, 0))),
+          _array_delete: S.optional(S.NullOr(__S(194, __c12, 2))),
           _parent_id: S.optional(S.NullOr(S.String)),
           span_id: S.optional(S.NullOr(S.String)),
           root_span_id: S.optional(S.NullOr(S.String)),
-          span_parents: S.optional(S.NullOr(__S(96, __c6, 0))),
+          span_parents: S.optional(S.NullOr(__S(80, __c5, 0))),
         }),
       ).annotate({ identifier: "InsertDatasetEvent" });
     case 4:
-      return S.Array(__S(211, __c13, 3));
+      return S.Array(__S(195, __c12, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           dataset_id: S.String.pipe(T.Label()),
-          events: __S(212, __c13, 4),
+          events: __S(196, __c12, 4),
         }).pipe(T.Http({ method: "POST", uri: "/v1/dataset/{dataset_id}/insert", code: 200 })),
       ).annotate({ identifier: "CreateDatasetInsertRequest" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          row_ids: __S(96, __c6, 0),
+          row_ids: __S(80, __c5, 0),
         }),
       ).annotate({ identifier: "InsertEventsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1086,7 +1016,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DatasetRestoreResponse" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1106,7 +1036,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DatasetRestorePreviewResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1114,6 +1044,33 @@ function __c16(j: number): any {
           dataset_id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/dataset/{dataset_id}", code: 200 })),
       ).annotate({ identifier: "DeleteDatasetRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, __S(80, __c5, 0)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(256, __c16, 0).pipe(T.Query())),
+          dataset_name: S.optional(S.String.pipe(T.Query())),
+          project_name: S.optional(S.String.pipe(T.Query())),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/dataset", code: 200 })),
+      ).annotate({ identifier: "GetDatasetRequest" });
+    case 2:
+      return S.Array(__S(112, __c7, 0));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(258, __c16, 2),
+        }),
+      ).annotate({ identifier: "GetDatasetResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

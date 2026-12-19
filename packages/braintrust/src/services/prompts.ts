@@ -64,25 +64,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 export type PromptBlockDataNullishCase0Type = "chat";
 export type ChatCompletionContentPartTextType = "text";
 export type ChatCompletionContentPartTextCacheControlType = "ephemeral";
@@ -759,7 +740,7 @@ export const createPrompt: API.OperationMethod<
   span: "CreatePrompt",
 }));
 
-export type DeletePromptError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type DeletePromptError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete prompt Delete a prompt object by its id */
 export const deletePrompt: API.OperationMethod<
   DeletePromptRequest,
@@ -769,7 +750,7 @@ export const deletePrompt: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeletePromptRequest>,
   output: __S(129, __c4, 1) as any as S.Schema<DeletePromptResponse>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -806,11 +787,7 @@ export const getPrompt: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetPromptByPromptIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetPromptByPromptIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get prompt Get a prompt object by its id */
 export const getPromptByPromptId: API.OperationMethod<
   GetPromptByPromptIdRequest,
@@ -820,7 +797,7 @@ export const getPromptByPromptId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<GetPromptByPromptIdRequest>,
   output: __S(106, __c3, 10) as any as S.Schema<Prompt>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -846,7 +823,7 @@ export const putPrompt: API.OperationMethod<
   span: "PutPrompt",
 }));
 
-export type UpdatePromptError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type UpdatePromptError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update prompt Partially update a prompt object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updatePrompt: API.OperationMethod<
   UpdatePromptRequest,
@@ -856,7 +833,7 @@ export const updatePrompt: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<UpdatePromptRequest>,
   output: __S(106, __c3, 10) as any as S.Schema<Prompt>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

@@ -64,25 +64,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 /** The type of the object the environment variable is scoped for */
 export type CreateEnvVarRequestObjectType = "organization" | "project" | "function" | "mcp_server";
 /** Optional metadata associated with the environment variable when managed via the function secrets API */
@@ -242,7 +223,7 @@ export const createEnvVar: API.OperationMethod<
   span: "CreateEnvVar",
 }));
 
-export type DeleteEnvVarError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type DeleteEnvVarError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete env var Delete an env var object by its id */
 export const deleteEnvVar: API.OperationMethod<
   DeleteEnvVarRequest,
@@ -252,7 +233,7 @@ export const deleteEnvVar: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<DeleteEnvVarRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<EnvVar>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -260,7 +241,7 @@ export const deleteEnvVar: API.OperationMethod<
   span: "DeleteEnvVar",
 }));
 
-export type GetEnvVarError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type GetEnvVarError = BadRequest | Forbidden | BraintrustOpError;
 /** List env vars List out all env vars. The env vars are sorted by creation date, with the most recently-created env vars coming first */
 export const getEnvVar: API.OperationMethod<
   GetEnvVarRequest,
@@ -270,7 +251,7 @@ export const getEnvVar: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(26, __c3, 2) as any as S.Schema<GetEnvVarRequest>,
   output: __S(28, __c3, 4) as any as S.Schema<GetEnvVarResponse>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -278,11 +259,7 @@ export const getEnvVar: API.OperationMethod<
   span: "GetEnvVar",
 }));
 
-export type GetEnvVarByEnvVarIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetEnvVarByEnvVarIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get env var Get an env var object by its id */
 export const getEnvVarByEnvVarId: API.OperationMethod<
   GetEnvVarByEnvVarIdRequest,
@@ -292,7 +269,7 @@ export const getEnvVarByEnvVarId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<GetEnvVarByEnvVarIdRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<EnvVar>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -318,7 +295,7 @@ export const putEnvVar: API.OperationMethod<
   span: "PutEnvVar",
 }));
 
-export type UpdateEnvVarError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type UpdateEnvVarError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update env var Partially update an env var object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateEnvVar: API.OperationMethod<
   UpdateEnvVarRequest,
@@ -328,7 +305,7 @@ export const updateEnvVar: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<UpdateEnvVarRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<EnvVar>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

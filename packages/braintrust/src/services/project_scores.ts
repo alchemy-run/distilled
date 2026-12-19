@@ -64,25 +64,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 /** The type of the configured score */
 export type ProjectScoreType =
   | "slider"
@@ -332,11 +313,7 @@ export const createProjectScore: API.OperationMethod<
   span: "CreateProjectScore",
 }));
 
-export type DeleteProjectScoreError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type DeleteProjectScoreError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete project score Delete a project score object by its id */
 export const deleteProjectScore: API.OperationMethod<
   DeleteProjectScoreRequest,
@@ -346,7 +323,7 @@ export const deleteProjectScore: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<DeleteProjectScoreRequest>,
   output: __S(49, __c1, 17) as any as S.Schema<ProjectScore>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -383,11 +360,7 @@ export const getProjectScore: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetProjectScoreByProjectScoreIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetProjectScoreByProjectScoreIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get project score Get a project score object by its id */
 export const getProjectScoreByProjectScoreId: API.OperationMethod<
   GetProjectScoreByProjectScoreIdRequest,
@@ -397,7 +370,7 @@ export const getProjectScoreByProjectScoreId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetProjectScoreByProjectScoreIdRequest>,
   output: __S(49, __c1, 17) as any as S.Schema<ProjectScore>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -423,11 +396,7 @@ export const putProjectScore: API.OperationMethod<
   span: "PutProjectScore",
 }));
 
-export type UpdateProjectScoreError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type UpdateProjectScoreError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update project score Partially update a project score object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateProjectScore: API.OperationMethod<
   UpdateProjectScoreRequest,
@@ -437,7 +406,7 @@ export const updateProjectScore: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<UpdateProjectScoreRequest>,
   output: __S(49, __c1, 17) as any as S.Schema<ProjectScore>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

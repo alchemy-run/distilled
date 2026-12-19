@@ -89,25 +89,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
@@ -346,8 +327,8 @@ export const aclListOrg: API.PaginatedOperationMethod<
   Acl
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4, __c1, 0) as any as S.Schema<AclListOrgRequest>,
-    output: __S(14, __c3, 2) as any as S.Schema<AclListOrgResponse>,
+    input: __S(0, __c0, 0) as any as S.Schema<AclListOrgRequest>,
+    output: __S(10, __c2, 2) as any as S.Schema<AclListOrgResponse>,
     errors: [BadRequest, Forbidden, CloudFrontRejected],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -373,8 +354,8 @@ export const createAcl: API.OperationMethod<
   CreateAclError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<CreateAclRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<Acl>,
+  input: __S(16, __c4, 0) as any as S.Schema<CreateAclRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<Acl>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -383,7 +364,7 @@ export const createAcl: API.OperationMethod<
   span: "CreateAcl",
 }));
 
-export type DeleteAclError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type DeleteAclError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete single ACL Delete a single ACL */
 export const deleteAcl: API.OperationMethod<
   DeleteAclRequest,
@@ -391,9 +372,9 @@ export const deleteAcl: API.OperationMethod<
   DeleteAclError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DeleteAclRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<Acl>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  input: __S(20, __c5, 0) as any as S.Schema<DeleteAclRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<Acl>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -401,11 +382,7 @@ export const deleteAcl: API.OperationMethod<
   span: "DeleteAcl",
 }));
 
-export type DeleteAclByAclIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type DeleteAclByAclIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete ACL Delete an ACL object by its id */
 export const deleteAclByAclId: API.OperationMethod<
   DeleteAclByAclIdRequest,
@@ -413,9 +390,9 @@ export const deleteAclByAclId: API.OperationMethod<
   DeleteAclByAclIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<DeleteAclByAclIdRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<Acl>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  input: __S(24, __c6, 0) as any as S.Schema<DeleteAclByAclIdRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<Acl>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -433,8 +410,8 @@ export const getAcl: API.PaginatedOperationMethod<
   Acl
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c8, 0) as any as S.Schema<GetAclRequest>,
-    output: __S(14, __c3, 2) as any as S.Schema<GetAclResponse>,
+    input: __S(28, __c7, 0) as any as S.Schema<GetAclRequest>,
+    output: __S(10, __c2, 2) as any as S.Schema<GetAclResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -452,7 +429,7 @@ export const getAcl: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetAclByAclIdError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type GetAclByAclIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get ACL Get an ACL object by its id */
 export const getAclByAclId: API.OperationMethod<
   GetAclByAclIdRequest,
@@ -460,9 +437,9 @@ export const getAclByAclId: API.OperationMethod<
   GetAclByAclIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetAclByAclIdRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<Acl>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  input: __S(32, __c8, 0) as any as S.Schema<GetAclByAclIdRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<Acl>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -478,8 +455,8 @@ export const updateAclBatch: API.OperationMethod<
   UpdateAclBatchError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2, __c0, 2) as any as S.Schema<UpdateAclBatchRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<AclBatchUpdateResponse>,
+  input: __S(38, __c9, 2) as any as S.Schema<UpdateAclBatchRequest>,
+  output: __S(39, __c9, 3) as any as S.Schema<AclBatchUpdateResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -494,40 +471,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          object_type: S.String,
-          object_id: S.String,
-          user_id: S.optional(S.NullOr(S.String)),
-          group_id: S.optional(S.NullOr(S.String)),
-          permission: S.optional(S.NullOr(S.String)),
-          restrict_object_type: S.optional(S.NullOr(S.String)),
-          role_id: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AclItem" });
-    case 1:
-      return S.Array(__S(0, __c0, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          add_acls: S.optional(S.NullOr(__S(1, __c0, 1))),
-          remove_acls: S.optional(S.NullOr(__S(1, __c0, 1))),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/acl/batch_update", code: 200 })),
-      ).annotate({ identifier: "UpdateAclBatchRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          added_acls: __S(16, __c4, 0),
-          removed_acls: __S(16, __c4, 0),
-        }),
-      ).annotate({ identifier: "AclBatchUpdateResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(13, __c3, 1).pipe(T.Query())),
+          ids: S.optional(__S(9, __c2, 1).pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
           object_type: S.optional(S.String.pipe(T.Query())),
@@ -542,7 +487,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "AclListOrgRequest" });
   }
 }
-function __c2(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -561,27 +506,27 @@ function __c2(j: number): any {
       ).annotate({ identifier: "Acl" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
-      return S.Union([S.String, __S(12, __c3, 0)]);
+      return S.Union([S.String, __S(8, __c2, 0)]);
     case 2:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(16, __c4, 0),
+          objects: __S(12, __c3, 0),
         }),
       ).annotate({ identifier: "AclListOrgResponse" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8, __c2, 0));
+      return S.Array(__S(4, __c1, 0));
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -597,7 +542,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateAclRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -613,7 +558,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteAclRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -623,7 +568,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteAclByAclIdRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -631,7 +576,7 @@ function __c8(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(13, __c3, 1).pipe(T.Query())),
+          ids: S.optional(__S(9, __c2, 1).pipe(T.Query())),
           object_type: S.String.pipe(T.Query()),
           object_id: S.String.pipe(T.Query()),
           user_id: S.optional(S.String.pipe(T.Query())),
@@ -643,7 +588,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetAclRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -651,6 +596,38 @@ function __c9(j: number): any {
           acl_id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/acl/{acl_id}", code: 200 })),
       ).annotate({ identifier: "GetAclByAclIdRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object_type: S.String,
+          object_id: S.String,
+          user_id: S.optional(S.NullOr(S.String)),
+          group_id: S.optional(S.NullOr(S.String)),
+          permission: S.optional(S.NullOr(S.String)),
+          restrict_object_type: S.optional(S.NullOr(S.String)),
+          role_id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AclItem" });
+    case 1:
+      return S.Array(__S(36, __c9, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          add_acls: S.optional(S.NullOr(__S(37, __c9, 1))),
+          remove_acls: S.optional(S.NullOr(__S(37, __c9, 1))),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/acl/batch_update", code: 200 })),
+      ).annotate({ identifier: "UpdateAclBatchRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          added_acls: __S(12, __c3, 0),
+          removed_acls: __S(12, __c3, 0),
+        }),
+      ).annotate({ identifier: "AclBatchUpdateResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

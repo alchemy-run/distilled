@@ -63,25 +63,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 export interface DeleteApiKeyRequest {
   /** ApiKey id */
   api_key_id: string;
@@ -137,7 +118,7 @@ export interface GetApiKeyByApiKeyIdRequest {
   /** ApiKey id */
   api_key_id: string;
 }
-export type DeleteApiKeyError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type DeleteApiKeyError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete API key Delete an API key object by its id */
 export const deleteApiKey: API.OperationMethod<
   DeleteApiKeyRequest,
@@ -147,7 +128,7 @@ export const deleteApiKey: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteApiKeyRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ApiKey>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -175,11 +156,7 @@ export const getApiKey: API.PaginatedOperationMethod<
   pagination: { mode: "single", items: "objects" } as const,
 })) as any;
 
-export type GetApiKeyByApiKeyIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetApiKeyByApiKeyIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get API key Get an API key object by its id */
 export const getApiKeyByApiKeyId: API.OperationMethod<
   GetApiKeyByApiKeyIdRequest,
@@ -189,7 +166,7 @@ export const getApiKeyByApiKeyId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<GetApiKeyByApiKeyIdRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ApiKey>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

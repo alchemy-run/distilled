@@ -64,26 +64,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "Service token not found" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 /** The calling token expires, and the requested token would outlive it. The message ends with "Set expires_in_seconds to at most <seconds>.", the seconds left on the calling token. */
 export class ServiceTokenOutlivesCaller
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -241,11 +221,7 @@ export const deleteServiceToken: API.OperationMethod<
   span: "DeleteServiceToken",
 }));
 
-export type DeleteServiceTokenByServiceTokenIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type DeleteServiceTokenByServiceTokenIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete service token Delete a service token object by its id */
 export const deleteServiceTokenByServiceTokenId: API.OperationMethod<
   DeleteServiceTokenByServiceTokenIdRequest,
@@ -255,7 +231,7 @@ export const deleteServiceTokenByServiceTokenId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<DeleteServiceTokenByServiceTokenIdRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<ServiceToken>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -283,11 +259,7 @@ export const getServiceToken: API.PaginatedOperationMethod<
   pagination: { mode: "single", items: "objects" } as const,
 })) as any;
 
-export type GetServiceTokenByServiceTokenIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetServiceTokenByServiceTokenIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get service token Get a service token object by its id */
 export const getServiceTokenByServiceTokenId: API.OperationMethod<
   GetServiceTokenByServiceTokenIdRequest,
@@ -297,7 +269,7 @@ export const getServiceTokenByServiceTokenId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<GetServiceTokenByServiceTokenIdRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<ServiceToken>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

@@ -63,25 +63,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 export interface DeleteCustomColumnIdRequest {
   /** CustomColumn id */
   column_id: string;
@@ -217,11 +198,7 @@ export interface PutCustomColumnRequest {
   /** The expression used to extract the value for the custom column */
   expr: string;
 }
-export type DeleteCustomColumnIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type DeleteCustomColumnIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete custom column Delete a custom column object by its id. Requires delete permission on the scoping object. */
 export const deleteCustomColumnId: API.OperationMethod<
   DeleteCustomColumnIdRequest,
@@ -231,7 +208,7 @@ export const deleteCustomColumnId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteCustomColumnIdRequest>,
   output: __S(5, __c1, 1) as any as S.Schema<CustomColumn>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -239,7 +216,7 @@ export const deleteCustomColumnId: API.OperationMethod<
   span: "DeleteCustomColumnId",
 }));
 
-export type GetCustomColumnError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type GetCustomColumnError = BadRequest | Forbidden | BraintrustOpError;
 /** List custom columns List the custom columns defined for a table. Requires read permission on the scoping object. Custom columns are scoped to a specific table by the combination of `object_type`, `object_id`, `subtype`, and `variant`. Use the same scope when creating and listing columns. Use these combinations to display columns in the corresponding UI table: Experiment span columns apply across experiments in the project. */
 export const getCustomColumn: API.OperationMethod<
   GetCustomColumnRequest,
@@ -249,7 +226,7 @@ export const getCustomColumn: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<GetCustomColumnRequest>,
   output: __S(10, __c2, 2) as any as S.Schema<GetCustomColumnResponse>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -257,11 +234,7 @@ export const getCustomColumn: API.OperationMethod<
   span: "GetCustomColumn",
 }));
 
-export type PatchCustomColumnIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type PatchCustomColumnIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update custom column Update the name or expression of a custom column. Fields that are omitted are left unchanged. Requires update permission on the scoping object. */
 export const patchCustomColumnId: API.OperationMethod<
   PatchCustomColumnIdRequest,
@@ -271,7 +244,7 @@ export const patchCustomColumnId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<PatchCustomColumnIdRequest>,
   output: __S(5, __c1, 1) as any as S.Schema<CustomColumn>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

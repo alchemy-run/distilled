@@ -64,25 +64,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 /** A dictionary of numeric values (between 0 and 1) to log. These scores will be merged into the existing scores for the project logs event */
 export type FeedbackProjectLogsItemScoresMap = { [key: string]: number | null | undefined };
 /** A dictionary with additional data about the feedback. If you have a `user_id`, you can log it here and access it in the Braintrust UI. Note, this metadata does not correspond to the main event itself, but rather the audit log attached to the event. */
@@ -476,11 +457,7 @@ export const createProjectLogFeedback: API.OperationMethod<
   span: "CreateProjectLogFeedback",
 }));
 
-export type CreateProjectLogFetchError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type CreateProjectLogFetchError = BadRequest | Forbidden | BraintrustOpError;
 /** Fetch project logs (POST form) Fetch the events in a project logs. Equivalent to the GET form of the same path, but with the parameters in the request body rather than in the URL query. For more complex queries, use the `POST /btql` endpoint. */
 export const createProjectLogFetch: API.PaginatedOperationMethod<
   CreateProjectLogFetchRequest,
@@ -492,7 +469,7 @@ export const createProjectLogFetch: API.PaginatedOperationMethod<
   () => ({
     input: __S(48, __c3, 0) as any as S.Schema<CreateProjectLogFetchRequest>,
     output: __S(104, __c6, 8) as any as S.Schema<FetchProjectLogsEventsResponse>,
-    errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+    errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
@@ -509,11 +486,7 @@ export const createProjectLogFetch: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type CreateProjectLogInsertError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type CreateProjectLogInsertError = BadRequest | Forbidden | BraintrustOpError;
 /** Insert project logs events Insert a set of events into the project logs */
 export const createProjectLogInsert: API.OperationMethod<
   CreateProjectLogInsertRequest,
@@ -523,7 +496,7 @@ export const createProjectLogInsert: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(117, __c7, 5) as any as S.Schema<CreateProjectLogInsertRequest>,
   output: __S(118, __c7, 6) as any as S.Schema<InsertEventsResponse>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -549,11 +522,7 @@ export const exportOtelTraces: API.OperationMethod<
   span: "ExportOtelTraces",
 }));
 
-export type GetProjectLogFetchError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetProjectLogFetchError = BadRequest | Forbidden | BraintrustOpError;
 /** Fetch project logs (GET form) Fetch the events in a project logs. Equivalent to the POST form of the same path, but with the parameters in the URL query rather than in the request body. For more complex queries, use the `POST /btql` endpoint. */
 export const getProjectLogFetch: API.OperationMethod<
   GetProjectLogFetchRequest,
@@ -563,7 +532,7 @@ export const getProjectLogFetch: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<GetProjectLogFetchRequest>,
   output: __S(104, __c6, 8) as any as S.Schema<FetchProjectLogsEventsResponse>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,

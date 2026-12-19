@@ -65,25 +65,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The object does not exist, or the caller may not access it: Braintrust answers both with the same message ("..., or the <type> does not exist"). */
-export class NotFoundOrForbidden
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<NotFoundOrForbidden>()("NotFoundOrForbidden", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
-    [
-      { status: 403, message: { includes: "does not exist" } },
-      { status: 400, message: { includes: "does not exist" } },
-    ],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 export type CreateAiSecretRequestMetadataMap = { [key: string]: unknown | undefined };
 export interface CreateAiSecretRequest {
   /** Name of the AI secret */
@@ -194,7 +175,7 @@ export const createAiSecret: API.OperationMethod<
   span: "CreateAiSecret",
 }));
 
-export type DeleteAiSecretError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type DeleteAiSecretError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete single AI secret Delete a single AI secret */
 export const deleteAiSecret: API.OperationMethod<
   DeleteAiSecretRequest,
@@ -204,7 +185,7 @@ export const deleteAiSecret: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<DeleteAiSecretRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -212,11 +193,7 @@ export const deleteAiSecret: API.OperationMethod<
   span: "DeleteAiSecret",
 }));
 
-export type DeleteAiSecretByAiSecretIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type DeleteAiSecretByAiSecretIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete AI secret Delete an AI secret object by its id */
 export const deleteAiSecretByAiSecretId: API.OperationMethod<
   DeleteAiSecretByAiSecretIdRequest,
@@ -226,7 +203,7 @@ export const deleteAiSecretByAiSecretId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<DeleteAiSecretByAiSecretIdRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -263,11 +240,7 @@ export const getAiSecret: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetAiSecretByAiSecretIdError =
-  | BadRequest
-  | Forbidden
-  | NotFoundOrForbidden
-  | BraintrustOpError;
+export type GetAiSecretByAiSecretIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get AI secret Get an AI secret object by its id */
 export const getAiSecretByAiSecretId: API.OperationMethod<
   GetAiSecretByAiSecretIdRequest,
@@ -277,7 +250,7 @@ export const getAiSecretByAiSecretId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<GetAiSecretByAiSecretIdRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
@@ -303,7 +276,7 @@ export const putAiSecret: API.OperationMethod<
   span: "PutAiSecret",
 }));
 
-export type UpdateAiSecretError = BadRequest | Forbidden | NotFoundOrForbidden | BraintrustOpError;
+export type UpdateAiSecretError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update AI secret Partially update an AI secret object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateAiSecret: API.OperationMethod<
   UpdateAiSecretRequest,
@@ -313,7 +286,7 @@ export const updateAiSecret: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<UpdateAiSecretRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
-  errors: [BadRequest, Forbidden, NotFoundOrForbidden],
+  errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
