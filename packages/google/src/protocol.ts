@@ -97,10 +97,13 @@ import { type GcpHttpTrait, mediaContentTypeSymbol, mediaSymbol } from "./traits
  * `API.OperationMethod<I, O, <Op>Error, GcpOpContext>` explicitly so the
  * compiler never infers these back out of the schema generics.
  */
-export type GcpOpError = GcpServiceError | ErrorOf<typeof GcpProtocol>;
+export type GcpOpError = GcpServiceError | ErrorOf<typeof GcpProtocol | typeof GcpPublicProtocol>;
 
 /** Context (requirements) shared by every generated GCP operation. */
 export type GcpOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of an operation that takes no credentials (Google's OAuth token endpoint). */
+export type GcpPublicOpContext = HttpClient.HttpClient;
 
 /** Serialize one query member: arrays as repeated `k=v`, scalars stringified. */
 const appendQuery = (query: URLSearchParams, name: string, value: unknown): void => {
@@ -265,157 +268,162 @@ export interface SessionFile {
 // calling fiber's context on every request. With `session`, the request is
 // the first of a resumable upload whose file the caller sends itself: the
 // input's `media` is not read.
-export const build = (
-  { input, inputAst }: Pick<EncodeArgs, "input" | "inputAst">,
-  session?: SessionFile,
-) =>
-  Effect.gen(function* () {
-    const headers = yield* authHeaders;
-    const http = getAnn(inputAst, httpSymbol) as GcpHttpTrait | undefined;
-    if (!http) {
-      return yield* Effect.fail(
-        new SdkError({ message: "operation input is missing the Http() trait" }),
-      );
-    }
-    // Sensitive members are `Redacted<string>`; the wire wants the string.
-    const inputObj = unwrapRedactedDeep(input ?? {}) as Record<string, unknown>;
-
-    const query = new URLSearchParams();
-    let uri = http.uri;
-    let mediaUri = http.media?.path;
-    let rawBody: unknown;
-    const bodyBag: Record<string, unknown> = {};
-    let hasBodyBag = false;
-    let media: RawBody | undefined;
-    let mediaContentType: string | undefined;
-
-    for (const prop of getProps(inputAst)) {
-      const value = inputObj[String(prop.name)];
-      if (value === undefined) continue;
-
-      if (hasPropAnn(prop, labelSymbol)) {
-        const token = nameOf(prop, labelSymbol);
-        // `{+name}` is a multi-segment resource name (`projects/p/secrets/s`):
-        // RFC 6570 reserved expansion keeps `/` and `%XX` escapes
-        // (`encodeReservedLabel`). Plain `{name}` is fully encoded.
-        const greedy = uri.includes(`{+${token}}`);
-        const label = yield* greedy
-          ? encodeReservedLabel(String(prop.name), value)
-          : encodeLabel(String(prop.name), value);
-        uri = uri.replace(greedy ? `{+${token}}` : `{${token}}`, () => label);
-        // The upload path carries the same tokens.
-        mediaUri = mediaUri?.replace(greedy ? `{+${token}}` : `{${token}}`, () => label);
-      } else if (hasPropAnn(prop, mediaSymbol)) {
-        media = value as RawBody;
-      } else if (hasPropAnn(prop, mediaContentTypeSymbol)) {
-        mediaContentType = String(value);
-      } else if (hasPropAnn(prop, querySymbol)) {
-        appendQuery(query, nameOf(prop, querySymbol), value);
-      } else if (hasPropAnn(prop, headerSymbol)) {
-        headers[nameOf(prop, headerSymbol).toLowerCase()] = String(value);
-      } else if (hasPropAnn(prop, httpBodySymbol)) {
-        // The generated `body` member IS the whole JSON request body.
-        rawBody = value;
-      } else {
-        // Plain members (patch-introduced) become JSON body fields.
-        bodyBag[nameOf(prop, bodySymbol)] = value;
-        hasBodyBag = true;
+const buildWith =
+  <E, R>(headersOf: Effect.Effect<Record<string, string>, E, R>) =>
+  ({ input, inputAst }: Pick<EncodeArgs, "input" | "inputAst">, session?: SessionFile) =>
+    Effect.gen(function* () {
+      const headers = { ...(yield* headersOf) };
+      const http = getAnn(inputAst, httpSymbol) as GcpHttpTrait | undefined;
+      if (!http) {
+        return yield* Effect.fail(
+          new SdkError({ message: "operation input is missing the Http() trait" }),
+        );
       }
-    }
-    // Ask for JSON: an API whose discovery `alt` defaults to something else
-    // (Groups Settings defaults to `atom`) answers in that format otherwise.
-    // Google's own clients send `alt=json` on every request.
-    if (!query.has("alt")) query.set("alt", "json");
+      // Sensitive members are `Redacted<string>`; the wire wants the string.
+      const inputObj = unwrapRedactedDeep(input ?? {}) as Record<string, unknown>;
 
-    // Optional overrides, read from the calling fiber like Credentials but
-    // never listed in an operation's requirements.
-    const override = Option.getOrUndefined(
-      Option.flatten(yield* Effect.serviceOption(Endpoint.Endpoint)),
-    );
-    const mode = Option.getOrElse(
-      yield* Effect.serviceOption(Region.RegionalEndpoints),
-      () => "required" as const,
-    );
-    const resolve = (base: string) =>
-      override !== undefined
-        ? Endpoint.withEndpoint(base, override)
-        : Region.endpointFor(base, uri, mode);
-    const body = rawBody !== undefined ? rawBody : hasBodyBag ? bodyBag : undefined;
-    // A request to the method's upload URL (see ./media-upload.ts).
-    const toUpload = (root: string, path: string, uploadType: string) => {
-      query.set("uploadType", uploadType);
-      return HttpClientRequest.make(http.method)(
-        `${resolve(root)}${path}?${query.toString()}`,
-      ).pipe(HttpClientRequest.setHeaders(headers));
-    };
-    // A session's first request: the metadata, and what the file will be.
-    const opening = (root: string, path: string, contentType: string, size: number | undefined) =>
-      toUpload(root, path, "resumable").pipe(
-        HttpClientRequest.setHeaders({
-          "x-upload-content-type": contentType,
-          ...(size === undefined ? {} : { "x-upload-content-length": String(size) }),
-        }),
-        body === undefined ? (r) => r : HttpClientRequest.bodyJsonUnsafe(body),
-      );
+      const query = new URLSearchParams();
+      let uri = http.uri;
+      let mediaUri = http.media?.path;
+      let rawBody: unknown;
+      const bodyBag: Record<string, unknown> = {};
+      let hasBodyBag = false;
+      let media: RawBody | undefined;
+      let mediaContentType: string | undefined;
 
-    if (session !== undefined) {
-      if (http.media === undefined || mediaUri === undefined || !http.media.resumable) {
-        return yield* Effect.fail(new SdkError({ message: "operation takes no resumable upload" }));
+      for (const prop of getProps(inputAst)) {
+        const value = inputObj[String(prop.name)];
+        if (value === undefined) continue;
+
+        if (hasPropAnn(prop, labelSymbol)) {
+          const token = nameOf(prop, labelSymbol);
+          // `{+name}` is a multi-segment resource name (`projects/p/secrets/s`):
+          // RFC 6570 reserved expansion keeps `/` and `%XX` escapes
+          // (`encodeReservedLabel`). Plain `{name}` is fully encoded.
+          const greedy = uri.includes(`{+${token}}`);
+          const label = yield* greedy
+            ? encodeReservedLabel(String(prop.name), value)
+            : encodeLabel(String(prop.name), value);
+          uri = uri.replace(greedy ? `{+${token}}` : `{${token}}`, () => label);
+          // The upload path carries the same tokens.
+          mediaUri = mediaUri?.replace(greedy ? `{+${token}}` : `{${token}}`, () => label);
+        } else if (hasPropAnn(prop, mediaSymbol)) {
+          media = value as RawBody;
+        } else if (hasPropAnn(prop, mediaContentTypeSymbol)) {
+          mediaContentType = String(value);
+        } else if (hasPropAnn(prop, querySymbol)) {
+          appendQuery(query, nameOf(prop, querySymbol), value);
+        } else if (hasPropAnn(prop, headerSymbol)) {
+          headers[nameOf(prop, headerSymbol).toLowerCase()] = String(value);
+        } else if (hasPropAnn(prop, httpBodySymbol)) {
+          // The generated `body` member IS the whole JSON request body.
+          rawBody = value;
+        } else {
+          // Plain members (patch-introduced) become JSON body fields.
+          bodyBag[nameOf(prop, bodySymbol)] = value;
+          hasBodyBag = true;
+        }
       }
-      return {
-        request: opening(http.media.root, mediaUri, session.contentType, session.size),
-        oneShot: false,
-      } satisfies Built;
-    }
+      // Ask for JSON: an API whose discovery `alt` defaults to something else
+      // (Groups Settings defaults to `atom`) answers in that format otherwise.
+      // Google's own clients send `alt=json` on every request.
+      if (!query.has("alt")) query.set("alt", "json");
 
-    if (media === undefined) {
-      const qs = query.toString();
-      const url = `${resolve(http.baseUrl)}${uri}${qs ? `?${qs}` : ""}`;
-      let request = HttpClientRequest.make(http.method)(url).pipe(
-        HttpClientRequest.setHeaders(headers),
+      // Optional overrides, read from the calling fiber like Credentials but
+      // never listed in an operation's requirements.
+      const override = Option.getOrUndefined(
+        Option.flatten(yield* Effect.serviceOption(Endpoint.Endpoint)),
       );
-      if (body !== undefined && http.method !== "GET" && http.method !== "HEAD") {
-        request = request.pipe(HttpClientRequest.bodyJsonUnsafe(body));
+      const mode = Option.getOrElse(
+        yield* Effect.serviceOption(Region.RegionalEndpoints),
+        () => "required" as const,
+      );
+      const resolve = (base: string) =>
+        override !== undefined
+          ? Endpoint.withEndpoint(base, override)
+          : Region.endpointFor(base, uri, mode);
+      const body = rawBody !== undefined ? rawBody : hasBodyBag ? bodyBag : undefined;
+      // A request to the method's upload URL (see ./media-upload.ts).
+      const toUpload = (root: string, path: string, uploadType: string) => {
+        query.set("uploadType", uploadType);
+        return HttpClientRequest.make(http.method)(
+          `${resolve(root)}${path}?${query.toString()}`,
+        ).pipe(HttpClientRequest.setHeaders(headers));
+      };
+      // A session's first request: the metadata, and what the file will be.
+      const opening = (root: string, path: string, contentType: string, size: number | undefined) =>
+        toUpload(root, path, "resumable").pipe(
+          HttpClientRequest.setHeaders({
+            "x-upload-content-type": contentType,
+            ...(size === undefined ? {} : { "x-upload-content-length": String(size) }),
+          }),
+          body === undefined ? (r) => r : HttpClientRequest.bodyJsonUnsafe(body),
+        );
+
+      if (session !== undefined) {
+        if (http.media === undefined || mediaUri === undefined || !http.media.resumable) {
+          return yield* Effect.fail(
+            new SdkError({ message: "operation takes no resumable upload" }),
+          );
+        }
+        return {
+          request: opening(http.media.root, mediaUri, session.contentType, session.size),
+          oneShot: false,
+        } satisfies Built;
       }
-      return { request, oneShot: false } satisfies Built;
-    }
 
-    // A file goes to the method's upload URL (see ./media-upload.ts).
-    if (http.media === undefined || mediaUri === undefined) {
-      return yield* Effect.fail(
-        new SdkError({ message: "operation takes no media, but its input has one" }),
-      );
-    }
-    const contentType = contentTypeOf(media, mediaContentType);
-    const size = sizeOf(media);
-    const oneShot = size === undefined;
-    const resumable =
-      http.media.resumable && (body !== undefined || size === undefined || size > CHUNK_SIZE);
-    if (!resumable) {
-      const request = toUpload(
-        http.media.root,
-        mediaUri,
-        body === undefined ? "media" : "multipart",
-      );
-      return {
-        request: request.pipe(
-          HttpClientRequest.setBody(
-            body === undefined
-              ? mediaBody(media, contentType)
-              : multipartBody(body, media, contentType),
+      if (media === undefined) {
+        const qs = query.toString();
+        const url = `${resolve(http.baseUrl)}${uri}${qs ? `?${qs}` : ""}`;
+        let request = HttpClientRequest.make(http.method)(url).pipe(
+          HttpClientRequest.setHeaders(headers),
+        );
+        if (body !== undefined && http.method !== "GET" && http.method !== "HEAD") {
+          request = request.pipe(HttpClientRequest.bodyJsonUnsafe(body));
+        }
+        return { request, oneShot: false } satisfies Built;
+      }
+
+      // A file goes to the method's upload URL (see ./media-upload.ts).
+      if (http.media === undefined || mediaUri === undefined) {
+        return yield* Effect.fail(
+          new SdkError({ message: "operation takes no media, but its input has one" }),
+        );
+      }
+      const contentType = contentTypeOf(media, mediaContentType);
+      const size = sizeOf(media);
+      const oneShot = size === undefined;
+      const resumable =
+        http.media.resumable && (body !== undefined || size === undefined || size > CHUNK_SIZE);
+      if (!resumable) {
+        const request = toUpload(
+          http.media.root,
+          mediaUri,
+          body === undefined ? "media" : "multipart",
+        );
+        return {
+          request: request.pipe(
+            HttpClientRequest.setBody(
+              body === undefined
+                ? mediaBody(media, contentType)
+                : multipartBody(body, media, contentType),
+            ),
           ),
-        ),
+          oneShot,
+        } satisfies Built;
+      }
+      return {
+        request: opening(http.media.root, mediaUri, contentType, size),
+        resumable: { media, contentType, headers, oneShot },
         oneShot,
       } satisfies Built;
-    }
-    return {
-      request: opening(http.media.root, mediaUri, contentType, size),
-      resumable: { media, contentType, headers, oneShot },
-      oneShot,
-    } satisfies Built;
-  });
+    });
+
+export const build = buildWith(authHeaders);
+const buildPublic = buildWith(Effect.succeed<Record<string, string>>({}));
 
 const encode = (args: EncodeArgs) => Effect.map(build(args), (built) => built.request);
+const encodePublic = (args: EncodeArgs) => Effect.map(buildPublic(args), (built) => built.request);
 
 export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
   Effect.gen(function* () {
@@ -509,25 +517,37 @@ export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
 
 // Core's encode -> send -> decode, with the rest of a resumable upload
 // between the session's first answer and the decode.
-const call = (op: Operation, input: unknown) =>
-  Effect.withFiber((fiber) => {
-    const context = fiber.context as Context.Context<any>;
-    const client = Context.get(context, HttpClient.HttpClient);
-    const finish = (response: HttpClientResponse.HttpClientResponse) =>
-      decode({ response, outputAst: op.outputAst, errors: op.errors, config: op.config });
-    return Effect.flatMap(build({ input, inputAst: op.inputAst }), (built) =>
-      Effect.flatMap(Send.send(context, client, built.request, built.oneShot), (response) =>
-        built.resumable === undefined || response.status < 200 || response.status >= 300
-          ? finish(response)
-          : Effect.flatMap(uploadResumable(context, client, built.resumable, response), finish),
-      ),
-    );
-  });
+const callWith =
+  <E, R>(builder: ReturnType<typeof buildWith<E, R>>) =>
+  (op: Operation, input: unknown) =>
+    Effect.withFiber((fiber) => {
+      const context = fiber.context as Context.Context<any>;
+      const client = Context.get(context, HttpClient.HttpClient);
+      const finish = (response: HttpClientResponse.HttpClientResponse) =>
+        decode({ response, outputAst: op.outputAst, errors: op.errors, config: op.config });
+      return Effect.flatMap(builder({ input, inputAst: op.inputAst }), (built) =>
+        Effect.flatMap(Send.send(context, client, built.request, built.oneShot), (response) =>
+          built.resumable === undefined || response.status < 200 || response.status >= 300
+            ? finish(response)
+            : Effect.flatMap(uploadResumable(context, client, built.resumable, response), finish),
+        ),
+      );
+    });
 
 const gcpProtocolMethods = {
   encode,
   decode,
-  call,
+  call: callWith(build),
 } satisfies Protocol<unknown, unknown>;
 
 export const GcpProtocol: ProtocolOf<typeof gcpProtocolMethods> = gcpProtocolMethods;
+
+const gcpPublicProtocolMethods = {
+  encode: encodePublic,
+  decode,
+  call: callWith(buildPublic),
+};
+
+/** The protocol of an operation that takes no credentials: no `Authorization` header. */
+export const GcpPublicProtocol: ProtocolOf<typeof gcpPublicProtocolMethods> =
+  gcpPublicProtocolMethods;

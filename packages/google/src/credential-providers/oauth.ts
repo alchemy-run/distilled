@@ -122,32 +122,20 @@ type OperationFailure = {
 const runOperation = <M, A>(
   step: string,
   load: () => Promise<M>,
-  call: (operations: M) => Effect.Effect<A, OperationFailure, Credentials | HttpClient.HttpClient>,
-  options: {
-    readonly endpoint: Option.Option<URL>;
-    readonly accessToken?: Redacted.Redacted<string> | undefined;
-  },
+  call: (operations: M) => Effect.Effect<A, OperationFailure, HttpClient.HttpClient>,
+  endpoint: Option.Option<URL>,
 ): Effect.Effect<A & object, GCPCredentialsError, HttpClient.HttpClient> =>
   Effect.gen(function* () {
     let status: number | undefined;
-    const http = yield* HttpClient.HttpClient;
-    const client = HttpClient.tap(
-      options.accessToken === undefined
-        ? HttpClient.mapRequest(http, HttpClientRequest.removeHeader("authorization"))
-        : http,
-      (response) =>
-        Effect.sync(() => {
-          status = response.status;
-        }),
+    const client = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
+      Effect.sync(() => {
+        status = response.status;
+      }),
     );
     const body = yield* loadModule(load).pipe(
       Effect.flatMap(call),
       Effect.provide(lenient),
-      Effect.provideService(Endpoint, options.endpoint),
-      Effect.provideService(
-        Credentials,
-        Effect.succeed({ accessToken: options.accessToken ?? Redacted.make("") }),
-      ),
+      Effect.provideService(Endpoint, endpoint),
       Effect.provideService(HttpClient.HttpClient, client),
       Effect.mapError((cause: OperationFailure) =>
         cause._tag === "GCPParseError"
@@ -200,7 +188,7 @@ export const oauth2Token = (
       step,
       () => import("./token-operation.ts"),
       (operations) => operations.token(input),
-      { endpoint },
+      endpoint,
     );
     return yield* operationToken(step, body, issuedAt);
   });
@@ -247,8 +235,11 @@ export const iamCredentials = <A>(
     return yield* runOperation(
       step,
       () => import("./iam-credentials-operations.ts"),
-      (operations) => call(operations, `projects/-/serviceAccounts/${serviceAccountEmail}`),
-      { endpoint: Option.none(), accessToken: source.accessToken },
+      (operations) =>
+        call(operations, `projects/-/serviceAccounts/${serviceAccountEmail}`).pipe(
+          Effect.provideService(Credentials, Effect.succeed({ accessToken: source.accessToken })),
+        ),
+      Option.none(),
     );
   });
 

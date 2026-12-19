@@ -132,6 +132,7 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
     commonErrorType: "GcpOpError",
     serviceErrors: "GcpServiceErrors",
     protocol: "GcpProtocol",
+    noAuth: { protocol: "GcpPublicProtocol", contextType: "GcpPublicOpContext" },
     retry: "Retry.Retry",
   },
 });

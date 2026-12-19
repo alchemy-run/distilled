@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { GcpServiceErrors } from "../errors.ts";
-import { GcpProtocol, type GcpOpError, type GcpOpContext } from "../protocol.ts";
+import {
+  GcpProtocol,
+  GcpPublicProtocol,
+  type GcpPublicOpContext,
+  type GcpOpError,
+  type GcpOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -230,18 +236,22 @@ export const getUserinfoV2Me: API.OperationMethod<
 }));
 
 export type TokenError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Exchanges a refresh token or a service account's signed JWT for an access token at Google's OAuth 2.0 token endpoint. Send no `Authorization` header. */
-export const token: API.OperationMethod<TokenRequest, TokenResponse, TokenError, GcpOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(13, __c3, 1) as any as S.Schema<TokenRequest>,
-    output: __S(14, __c3, 2) as any as S.Schema<TokenResponse>,
-    errors: [NotFound, Forbidden, BadRequest, Conflict],
-    serviceErrors: GcpServiceErrors,
-    protocol: GcpProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "Token",
-  }));
+/** Exchanges a refresh token or a service account's signed JWT for an access token at Google's OAuth 2.0 token endpoint. */
+export const token: API.OperationMethod<
+  TokenRequest,
+  TokenResponse,
+  TokenError,
+  GcpPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(13, __c3, 1) as any as S.Schema<TokenRequest>,
+  output: __S(14, __c3, 2) as any as S.Schema<TokenResponse>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "Token",
+}));
 
 export type Tokeninfo_Error = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 export const tokeninfo: API.OperationMethod<
