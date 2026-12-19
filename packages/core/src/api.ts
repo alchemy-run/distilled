@@ -18,6 +18,7 @@ import { getAnn, getProps, rawResponseRootSymbol } from "./annotations.ts";
 import { isThrottling } from "./category.ts";
 import * as Pagination from "./pagination.ts";
 import type { Operation, Protocol } from "./protocol.ts";
+import { withResponseStatus } from "./response-status.ts";
 import { takeLastRequest } from "./retry-state.ts";
 import {
   type Backoff,
@@ -630,7 +631,9 @@ const runWith = (
     const client = Context.get(context, HttpClient.HttpClient);
     return Effect.flatMap(protocol.encode({ input, inputAst, config: cfg }), (request) =>
       Effect.flatMap(Send.send(context, client, request), (response) =>
-        protocol.decode({ response, outputAst, errors, config: cfg }),
+        Effect.mapError(protocol.decode({ response, outputAst, errors, config: cfg }), (error) =>
+          withResponseStatus(error, response.status),
+        ),
       ),
     );
   });
