@@ -47,9 +47,9 @@ const str = (value: unknown): string | undefined => (typeof value === "string" ?
 /**
  * `{ error: "<message for people>", reason?: "<stable cause>" }`. `reason`
  * is the machine-readable code; some errors (a missing app, a wrong method)
- * have none. One 403 puts its code in `error` and the text in `message`
- * (`{"error": "module-upload-disabled", "message": "..."}`), so `message`
- * wins when both are present.
+ * have none. The 403 `module-upload-disabled` has a `reason` and puts the
+ * text in `message` (`error` repeats its code, for older clients), so
+ * `message` wins when both are present.
  */
 const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   if (body === null || typeof body !== "object") return undefined;

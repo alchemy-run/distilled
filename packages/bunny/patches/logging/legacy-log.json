@@ -1,0 +1,75 @@
+{
+  "description": "The spec declares `GET /{date}/{pullZoneId}.log` (the legacy day log) with a bare `200: OK` and no failure, so the operation returned nothing and typed nothing. Observed live on logging.bunnycdn.com, 2026-12-18/19, for a throwaway pull zone: with requests logged that day it answers 200 `text/plain; charset=utf-8` with one line per request, `|` separated (`MISS|502|1797638187473|2433|7228180|212.51.142.0|-|https://<zone>.b-cdn.net/x.txt|CH|<user agent>|<request id>|CH`), also with `download=true`; a day's log can be large, so model it as a raw `Blob` body the caller streams. A day with no requests is not an empty 200 but 404 `text/plain` `No logs are currently found for this time range` (`PullZoneLogsNotFound`). A date not written `MM-dd-yy` (`12-18-2026`, `nope`) answers 400 `Invalid date format. MM-dd-yy`, and a pull zone the key does not own, or a wrong key, answers 403 `Authorization failed` (not 401). A second export of the same day within seconds answered 429 `This day's log was exported too recently for this pull zone. Retry after the Retry-After delay, or use the v2 API with 'from' to fetch only new entries`, which is core's `TooManyRequests`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.logging#GetPullZoneLogResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The day's log: one line per request, fields separated by `|`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.logging#GetDatePullZoneIdLog/output/target",
+      "value": "net.bunny.logging#GetPullZoneLogResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.logging#PullZoneLogsNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "distilled.errors#categories": ["NotFoundError"],
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "No logs are currently found"
+              }
+            }
+          ],
+          "smithy.api#documentation": "The pull zone logged no requests on that day."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.logging#GetDatePullZoneIdLog/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.logging#PullZoneLogsNotFound"
+        },
+        {
+          "target": "net.bunny.logging#BadRequest"
+        },
+        {
+          "target": "net.bunny.logging#Forbidden"
+        },
+        {
+          "target": "net.bunny.logging#NotFound"
+        }
+      ]
+    }
+  ]
+}

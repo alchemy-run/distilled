@@ -807,7 +807,6 @@ export interface NatWestNamedMid {
   entityId: string;
   mcc?: string | null | undefined;
   name: string;
-  label?: string | undefined;
   enabled: boolean;
   currencies?: NatWestNamedMidCurrenciesList | undefined;
 }
@@ -2559,6 +2558,7 @@ export interface ICustomerString {
   fraudOverrideWhitelist?: boolean | undefined;
   excludeBlockCardReuseAcrossCustomers?: boolean | undefined;
   verisoul?: ICustomerVerisoulString | undefined;
+  updatedAt?: string | undefined;
 }
 export type IRefundCustomer = string | ICustomerString;
 export type IRefundMerchant = string | IMerchantString;
@@ -4559,6 +4559,7 @@ export interface ICustomerMongooseTypesObjectId {
   fraudOverrideWhitelist?: boolean | undefined;
   excludeBlockCardReuseAcrossCustomers?: boolean | undefined;
   verisoul?: ICustomerVerisoulMongooseTypesObjectId | undefined;
+  updatedAt?: string | undefined;
 }
 export type IPaymentMongooseTypesObjectIdCustomer = string | ICustomerMongooseTypesObjectId;
 export type IPaymentMongooseTypesObjectIdMerchant = string | IMerchantMongooseTypesObjectId;

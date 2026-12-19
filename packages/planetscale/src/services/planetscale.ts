@@ -5360,6 +5360,7 @@ export type GetBranchMetricsRequestMetricsItem =
   | "max_egress_bytes"
   | "max_ingress_bytes"
   | "max_shard_queries"
+  | "missing_statistics_count"
   | "planetscale_dedicated_pgbouncer_cpu_usage"
   | "planetscale_dedicated_pgbouncer_current_connections"
   | "planetscale_dedicated_pgbouncer_memory_usage"
@@ -5450,6 +5451,9 @@ export type GetBranchMetricsRequestMetricsItem =
   | "total_duration_millis"
   | "traffic_control_throttled"
   | "traffic_control_warnings"
+  | "underestimated_1000x_count"
+  | "underestimated_100x_count"
+  | "underestimated_10x_count"
   | "violations"
   | "vtgate_cpu_avg_by_az"
   | "vtgate_cpu_by_az"
@@ -5692,6 +5696,7 @@ export type GetBranchQueryMetricsRequestMetricsItem =
   | "max_egress_bytes"
   | "max_ingress_bytes"
   | "max_shard_queries"
+  | "missing_statistics_count"
   | "plan_change_score"
   | "queries"
   | "query_errors"
@@ -5705,7 +5710,10 @@ export type GetBranchQueryMetricsRequestMetricsItem =
   | "rows_written"
   | "total_duration_millis"
   | "traffic_control_throttled"
-  | "traffic_control_warnings";
+  | "traffic_control_warnings"
+  | "underestimated_1000x_count"
+  | "underestimated_100x_count"
+  | "underestimated_10x_count";
 export type GetBranchQueryMetricsRequestMetricsList = Array<
   GetBranchQueryMetricsRequestMetricsItem | (string & {})
 >;
@@ -5991,6 +5999,7 @@ export type GetBranchTagMetricsRequestMetricsItem =
   | "max_egress_bytes"
   | "max_ingress_bytes"
   | "max_shard_queries"
+  | "missing_statistics_count"
   | "queries"
   | "query_errors"
   | "rows_affected_per_query"
@@ -6002,7 +6011,10 @@ export type GetBranchTagMetricsRequestMetricsItem =
   | "rows_written"
   | "total_duration_millis"
   | "traffic_control_throttled"
-  | "traffic_control_warnings";
+  | "traffic_control_warnings"
+  | "underestimated_1000x_count"
+  | "underestimated_100x_count"
+  | "underestimated_10x_count";
 export type GetBranchTagMetricsRequestMetricsList = Array<
   GetBranchTagMetricsRequestMetricsItem | (string & {})
 >;
@@ -6724,7 +6736,9 @@ export interface InsightsAgentRunFeedback2 {
 }
 export type GetInstantBranchMetricsRequestMetricsItem =
   | "planetscale_backup_fetch_percent"
+  | "planetscale_backup_push_percent"
   | "planetscale_backup_restore_active"
+  | "planetscale_backup_wal_replay_percent"
   | "planetscale_dedicated_pgbouncer_cpu_usage"
   | "planetscale_dedicated_pgbouncer_current_client_connections"
   | "planetscale_dedicated_pgbouncer_current_connections"
@@ -6743,6 +6757,7 @@ export type GetInstantBranchMetricsRequestMetricsItem =
 export type GetInstantBranchMetricsRequestMetricsList = Array<
   GetInstantBranchMetricsRequestMetricsItem | (string & {})
 >;
+export type GetInstantBranchMetricsRequestComponent = "hzinstance" | "hzbackupjob";
 export interface GetInstantBranchMetricsRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -6762,6 +6777,8 @@ export interface GetInstantBranchMetricsRequest {
   container?: string | undefined;
   /** Filter by pod */
   pod?: string | undefined;
+  /** Filter by component */
+  component?: GetInstantBranchMetricsRequestComponent | (string & {}) | undefined;
 }
 /** The branch these metrics belong to */
 export type HorizonInstantMetricsBranch = OrganizationTeamMembershipUserDefaultOrganization;
@@ -24283,6 +24300,7 @@ function __c89(j: number): any {
           shard_config_profile: S.optional(S.String.pipe(T.Query())),
           container: S.optional(S.String.pipe(T.Query())),
           pod: S.optional(S.String.pipe(T.Query())),
+          component: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

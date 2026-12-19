@@ -98,7 +98,7 @@ export default { fetch: () => client.workers.scripts.list({ account_id: process.
     id: "gcp/storage.getBuckets",
     label: "Storage getBuckets",
     packages: ["@google-cloud/storage"],
-    compare: { pkg: "gcp", protocol: "GcpProtocol" },
+    compare: { pkg: "google", protocol: "GcpProtocol" },
     // A service-account key (generated per process) so the call signs a JWT
     // and exchanges it for a token, as a deployed app would.
     setup: `import { Storage } from "@google-cloud/storage";

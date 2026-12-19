@@ -91,6 +91,20 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export interface CreateAccessTokenRequest {
+  /** `Basic ` followed by `base64(clientId:clientSecret)`. */
+  authorization: Redacted.Redacted<string>;
+  /** Always `client_credentials`. */
+  grant_type: string;
+}
+export interface AccessToken {
+  /** The access token, sent as `Authorization: Bearer <access token>`. */
+  access_token: Redacted.Redacted<string>;
+  /** The token type. */
+  token_type?: string | undefined;
+  /** Seconds until the access token expires. */
+  expires_in: number;
+}
 /** Additional role IDs (read only) */
 export type CreateServiceAccountRequestAdditionalRoleIdsList = Array<string>;
 export interface CreateServiceAccountRequest {
@@ -224,6 +238,24 @@ export interface NotFound2 {
   /** Any fields/values that weren't found */
   fields?: NotFoundFieldsList | undefined;
 }
+export type CreateAccessTokenError = StarburstGalaxyOpError;
+/** Exchange a service account's client ID and secret (an API authentication token) for an access token. Access tokens expire after 10 minutes. */
+export const createAccessToken: API.OperationMethod<
+  CreateAccessTokenRequest,
+  AccessToken,
+  CreateAccessTokenError,
+  StarburstGalaxyOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c2, 0) as any as S.Schema<CreateAccessTokenRequest>,
+  output: __S(9, __c2, 1) as any as S.Schema<AccessToken>,
+  errors: [],
+  serviceErrors: StarburstGalaxyServiceErrors,
+  protocol: StarburstGalaxyProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAccessToken",
+}));
+
 export type CreateServiceAccountError =
   | BadRequest
   | Forbidden
@@ -237,8 +269,8 @@ export const createServiceAccount: API.OperationMethod<
   CreateServiceAccountError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<CreateServiceAccountRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<ServiceAccount>,
+  input: __S(12, __c3, 0) as any as S.Schema<CreateServiceAccountRequest>,
+  output: __S(22, __c5, 2) as any as S.Schema<ServiceAccount>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
@@ -260,8 +292,8 @@ export const createServiceAccountPassword: API.OperationMethod<
   CreateServiceAccountPasswordError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<CreateServiceAccountPasswordRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<ServiceAccountPassword>,
+  input: __S(24, __c6, 0) as any as S.Schema<CreateServiceAccountPasswordRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<ServiceAccountPassword>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
@@ -278,8 +310,8 @@ export const deleteServiceAccount: API.OperationMethod<
   DeleteServiceAccountError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DeleteServiceAccountRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<DeleteServiceAccountResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<DeleteServiceAccountRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<DeleteServiceAccountResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
@@ -300,8 +332,8 @@ export const deleteServiceAccountPassword: API.OperationMethod<
   DeleteServiceAccountPasswordError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<DeleteServiceAccountPasswordRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<DeleteServiceAccountPasswordResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<DeleteServiceAccountPasswordRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<DeleteServiceAccountPasswordResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
@@ -318,8 +350,8 @@ export const getServiceAccount: API.OperationMethod<
   GetServiceAccountError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetServiceAccountRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<ServiceAccount>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetServiceAccountRequest>,
+  output: __S(22, __c5, 2) as any as S.Schema<ServiceAccount>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
@@ -338,8 +370,8 @@ export const listServiceAccounts: API.PaginatedOperationMethod<
   ServiceAccount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(36, __c9, 0) as any as S.Schema<ListServiceAccountsRequest>,
-    output: __S(38, __c9, 2) as any as S.Schema<PaginatedServiceAccount>,
+    input: __S(0, __c0, 0) as any as S.Schema<ListServiceAccountsRequest>,
+    output: __S(2, __c0, 2) as any as S.Schema<PaginatedServiceAccount>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: StarburstGalaxyServiceErrors,
     protocol: StarburstGalaxyProtocol,
@@ -370,8 +402,8 @@ export const updateServiceAccount: API.OperationMethod<
   UpdateServiceAccountError,
   StarburstGalaxyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<UpdateServiceAccountRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<ServiceAccount>,
+  input: __S(4, __c1, 0) as any as S.Schema<UpdateServiceAccountRequest>,
+  output: __S(22, __c5, 2) as any as S.Schema<ServiceAccount>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: StarburstGalaxyServiceErrors,
   protocol: StarburstGalaxyProtocol,
@@ -386,9 +418,29 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/public/api/v1/serviceAccount", code: 200 })),
+      ).annotate({ identifier: "ListServiceAccountsRequest" });
+    case 1:
+      return S.Array(__S(22, __c5, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          result: __S(1, __c0, 1),
+        }),
+      ).annotate({ identifier: "PaginatedServiceAccount" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           serviceAccountId: S.String.pipe(T.Label()),
           roleId: S.optional(S.String),
-          additionalRoleIds: S.optional(__S(12, __c3, 0)),
+          additionalRoleIds: S.optional(__S(20, __c5, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -399,20 +451,46 @@ function __c0(j: number): any {
       ).annotate({ identifier: "UpdateServiceAccountRequest" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          authorization: S.String.pipe(T.Header("Authorization"), T.SensitiveValue({})),
+          grant_type: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/oauth/v2/token",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "CreateAccessTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          token_type: S.optional(S.String),
+          expires_in: S.Number,
+        }),
+      ).annotate({ identifier: "AccessToken" });
+  }
+}
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           username: S.String,
           roleId: S.optional(S.String),
-          additionalRoleIds: __S(12, __c3, 0),
+          additionalRoleIds: __S(20, __c5, 0),
           withInitialPassword: S.Boolean,
         }).pipe(T.Http({ method: "POST", uri: "/public/api/v1/serviceAccount", code: 200 })),
       ).annotate({ identifier: "CreateServiceAccountRequest" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -428,12 +506,12 @@ function __c2(j: number): any {
       ).annotate({ identifier: "ServiceAccountPassword" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
-      return S.Array(__S(8, __c2, 0));
+      return S.Array(__S(16, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -441,13 +519,13 @@ function __c3(j: number): any {
           serviceAccountId: S.String,
           userName: S.String,
           roleId: S.String,
-          additionalRoleIds: __S(12, __c3, 0),
-          passwords: __S(13, __c3, 1),
+          additionalRoleIds: __S(20, __c5, 0),
+          passwords: __S(21, __c5, 1),
         }),
       ).annotate({ identifier: "ServiceAccount" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -464,7 +542,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CreateServiceAccountPasswordRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -480,13 +558,13 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteServiceAccountRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteServiceAccountResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -503,7 +581,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteServiceAccountPasswordRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -517,26 +595,6 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetServiceAccountRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/public/api/v1/serviceAccount", code: 200 })),
-      ).annotate({ identifier: "ListServiceAccountsRequest" });
-    case 1:
-      return S.Array(__S(14, __c3, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          result: __S(37, __c9, 1),
-        }),
-      ).annotate({ identifier: "PaginatedServiceAccount" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -193,7 +193,7 @@ const cloudCredentials = /*@__PURE__*/ Effect.flatten(ApiKey);
 export const UniFiCloudProtocol = /*@__PURE__*/ restProtocol({
   credentials: cloudCredentials,
   baseUrl: (creds) => creds.apiBaseUrl,
-  headers: (creds) => ({ "X-API-KEY": Redacted.value(creds.apiKey), Accept: "application/json" }),
+  headers: (creds) => ({ "X-API-KEY": Redacted.value(creds.apiKey) }),
   unknownError: (info) => new UnknownUniFiError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new UniFiParseError({ body, cause }),
 });

@@ -112,6 +112,8 @@ export interface GetProjectBoxesRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+/** Target CPU architecture. Defaults to amd64. */
+export type GetProjectBoxesResponseDaemonsItemConfigArchitecture = "amd64" | "arm64";
 export type GetProjectBoxesResponseDaemonsItemConfigCommandList = Array<string>;
 /** Configured instances before the overrides. Present only when overrides exist. */
 export type GetProjectBoxesResponseDaemonsItemConfigConfiguredInstancesCase1Map = {
@@ -161,6 +163,8 @@ export interface GetProjectBoxesResponseDaemonsItemConfigResources {
   requests: GetProjectBoxesResponseDaemonsItemConfigResourcesRequests;
 }
 export interface GetProjectBoxesResponseDaemonsItemConfig {
+  /** Target CPU architecture. Defaults to amd64. */
+  architecture?: GetProjectBoxesResponseDaemonsItemConfigArchitecture | undefined;
   command?: GetProjectBoxesResponseDaemonsItemConfigCommandList | undefined;
   configuredInstances?: GetProjectBoxesResponseDaemonsItemConfigConfiguredInstances | undefined;
   image: GetProjectBoxesResponseDaemonsItemConfigImage;
@@ -171,6 +175,8 @@ export interface GetProjectBoxesResponseDaemonsItemConfig {
   resources: GetProjectBoxesResponseDaemonsItemConfigResources;
   terminationGracePeriodSeconds?: number | undefined;
 }
+/** CPU architecture at launch. Defaults to amd64. */
+export type GetProjectBoxesResponseDaemonsItemInstancesItemsItemArchitecture = "amd64" | "arm64";
 /** Quick restarts of the user container in a row. Absent when there are none. */
 export interface GetProjectBoxesResponseDaemonsItemInstancesItemsItemProcess {
   lastExitCode?: number | undefined;
@@ -179,6 +185,8 @@ export interface GetProjectBoxesResponseDaemonsItemInstancesItemsItemProcess {
 }
 export interface GetProjectBoxesResponseDaemonsItemInstancesItemsItem {
   alive?: boolean | undefined;
+  /** CPU architecture at launch. Defaults to amd64. */
+  architecture?: GetProjectBoxesResponseDaemonsItemInstancesItemsItemArchitecture | undefined;
   id: string;
   image?: string | undefined;
   lastCheckedAt?: string | undefined;
@@ -419,6 +427,7 @@ function __c0(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          architecture: S.optional(S.String),
           command: S.optional(__S(1, __c0, 1)),
           configuredInstances: S.optional(S.Unknown),
           image: __S(2, __c0, 2),
@@ -441,6 +450,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           alive: S.optional(S.Boolean),
+          architecture: S.optional(S.String),
           id: S.String,
           image: S.optional(S.String),
           lastCheckedAt: S.optional(S.String),
