@@ -5760,13 +5760,13 @@ export const revokeAuth: API.OperationMethod<
   RevokeAuthRequest,
   RevokeAuthResponse,
   RevokeAuthError,
-  DopplerOpContext
+  DopplerPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(184, __c23, 0) as any as S.Schema<RevokeAuthRequest>,
   output: __S(544, __c68, 0) as any as S.Schema<RevokeAuthResponse>,
   errors: [],
   serviceErrors: DopplerServiceErrors,
-  protocol: DopplerProtocol,
+  protocol: DopplerPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeAuth",
