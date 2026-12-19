@@ -1,5 +1,5 @@
 {
-  "description": "Adds the Microsoft identity platform token endpoint, `POST /{tenant}/oauth2/v2.0/token` on `login.microsoftonline.com`, which the Graph description leaves out: it is how an application gets the bearer token every Graph operation sends. Request and responses from \"OAuth 2.0 client credentials flow on the Microsoft identity platform\" (https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow), \"First case: Access token request with a shared secret\": an `application/x-www-form-urlencoded` body with `client_id`, `scope`, `client_secret` and `grant_type=client_credentials`; a success `{ token_type, expires_in, access_token }`; a failure HTTP 400 `{ error, error_description, error_codes, timestamp, trace_id, correlation_id }`. The operation runs on the authority host (`server: \"login\"`), sends no bearer token, and `client_secret` and `access_token` are secrets.",
+  "description": "Adds the Microsoft identity platform token endpoint, `POST /{tenant}/oauth2/v2.0/token` on `login.microsoftonline.com`, which the Graph description leaves out: it is how an application gets the bearer token every Graph operation sends. Request and responses from \"OAuth 2.0 client credentials flow on the Microsoft identity platform\" (https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow), \"First case: Access token request with a shared secret\": an `application/x-www-form-urlencoded` body with `client_id`, `scope`, `client_secret` and `grant_type=client_credentials`; a success `{ token_type, expires_in, access_token }`; a failure HTTP 400 `{ error, error_description, error_codes, timestamp, trace_id, correlation_id }`. The operation takes no credentials (empty `smithy.api#auth`), so it runs on the SDK's noAuth protocol, which sends it to the authority host with no bearer token; and `client_secret` and `access_token` are secrets.",
   "patches": [
     {
       "op": "add",
@@ -17,9 +17,9 @@
             "method": "POST",
             "uri": "/{tenantId}/oauth2/v2.0/token",
             "code": 200,
-            "contentType": "form-urlencoded",
-            "server": "login"
+            "contentType": "form-urlencoded"
           },
+          "smithy.api#auth": [],
           "smithy.api#documentation": "Request an access token\n\nGet an application access token from the Microsoft identity platform with the OAuth 2.0 client credentials grant. Runs on the authority host (https://login.microsoftonline.com by default) and sends no bearer token."
         }
       }

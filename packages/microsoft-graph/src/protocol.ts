@@ -10,16 +10,12 @@
  *             `@odata.nextLink` already carries the query (`$skiptoken`,
  *             `$filter`, `$select`, ...), so the other query members are
  *             dropped. The link must be on the base URL's origin; the token
- *             is never sent anywhere else. The token operation
- *             (`T.Http({ server: "login" })`) goes to the authority host
- *             with no `Authorization` header.
+ *             is never sent anywhere else.
  *
  *   response: 2xx JSON is the payload (no envelope; sensitive members
  *             delivered as `Redacted`); errors carry the OData envelope
  *             `{ error: { code, message, target, details } }` and are
  *             matched in this order:
- *               0. a 4xx OAuth `{ error, error_description }` body (the
- *                  token endpoint) -> `TokenAcquisitionFailed`
  *               1. `GRAPH_ERROR_MESSAGE_MATCHERS` (generic code + message)
  *               2. a mapped `details[].code` (the specific cause behind a
  *                  generic `Request_BadRequest`)
@@ -32,7 +28,7 @@
  *             from the classes the operation lists.
  */
 
-import { InternalServerError, InvalidInput, SdkError } from "@distilled.cloud/core/errors";
+import { InternalServerError, InvalidInput } from "@distilled.cloud/core/errors";
 import type {
   DeclaredErrorClass,
   DecodeArgs,
@@ -41,19 +37,18 @@ import type {
   Protocol,
   ProtocolOf,
 } from "@distilled.cloud/core/protocol";
-import { buildRequest, getAnn, mapKeys } from "@distilled.cloud/core/protocol-http";
+import { buildRequest, mapKeys } from "@distilled.cloud/core/protocol-http";
 import {
   declaredStatusClass,
   unwrapRedactedDeep,
   validateSuccess,
 } from "@distilled.cloud/core/protocol-rest";
 import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
-import { type HttpTrait, httpSymbol } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Redacted from "effect/Redacted";
-import { Credentials, DEFAULT_AUTHORITY_HOST } from "./credentials.ts";
+import { AuthorityHost, Credentials, DEFAULT_AUTHORITY_HOST } from "./credentials.ts";
 import {
   GRAPH_ERROR_CODE_MAP,
   matchGraphErrorMessage,
@@ -73,10 +68,13 @@ import {
  */
 export type MicrosoftGraphOpError =
   | MicrosoftGraphServiceError
-  | ErrorOf<typeof MicrosoftGraphProtocol>;
+  | ErrorOf<typeof MicrosoftGraphProtocol | typeof MicrosoftGraphPublicProtocol>;
 
 /** Context (requirements) shared by every generated Microsoft Graph operation. */
 export type MicrosoftGraphOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the Entra ID token operation, which sends no credentials. */
+export type MicrosoftGraphPublicOpContext = HttpClient.HttpClient;
 
 /** Input member a paginated operation reads its `@odata.nextLink` from. */
 const NEXT_LINK = "nextLink";
@@ -168,20 +166,6 @@ const encode = ({ input, inputAst }: EncodeArgs) =>
   Effect.gen(function* () {
     const resolveCredentials = yield* Credentials;
     const creds = yield* resolveCredentials;
-    const server = (getAnn(inputAst, httpSymbol) as HttpTrait | undefined)?.server;
-    if (server === "login") {
-      return yield* buildRequest({
-        input: unwrapRedactedDeep(input ?? {}),
-        inputAst,
-        baseUrl: (creds.authorityHost ?? DEFAULT_AUTHORITY_HOST).replace(/\/+$/, ""),
-        headers: {},
-      });
-    }
-    if (server !== undefined) {
-      return yield* new SdkError({
-        message: `Microsoft Graph operation runs on server "${server}", which has no base URL`,
-      });
-    }
     const raw = (input ?? {}) as Record<string, unknown>;
     const nextLink = typeof raw[NEXT_LINK] === "string" ? (raw[NEXT_LINK] as string) : undefined;
     const fields: Record<string, unknown> = { ...raw };
@@ -211,7 +195,7 @@ const encode = ({ input, inputAst }: EncodeArgs) =>
 // Decode
 // ---------------------------------------------------------------------------
 
-const decode = ({ response, outputAst, errors }: DecodeArgs) =>
+const decodeWith = ({ response, outputAst, errors }: DecodeArgs, oauthErrors: boolean) =>
   Effect.gen(function* () {
     // Read as text and parse tolerantly -- `$count` answers in text/plain and
     // gateway error pages are HTML. A body read that fails (reset or abort
@@ -230,7 +214,7 @@ const decode = ({ response, outputAst, errors }: DecodeArgs) =>
     const headers = response.headers as Record<string, string | undefined>;
 
     if (status >= 400) {
-      const oauth = status < 500 && !nonJson ? parseOAuthError(json) : undefined;
+      const oauth = oauthErrors && status < 500 && !nonJson ? parseOAuthError(json) : undefined;
       if (oauth !== undefined) {
         return yield* new TokenAcquisitionFailed({
           status,
@@ -308,6 +292,8 @@ const decode = ({ response, outputAst, errors }: DecodeArgs) =>
     );
   });
 
+const decode = (args: DecodeArgs) => decodeWith(args, false);
+
 const microsoftGraphProtocolMethods = {
   encode,
   decode,
@@ -315,3 +301,29 @@ const microsoftGraphProtocolMethods = {
 
 export const MicrosoftGraphProtocol: ProtocolOf<typeof microsoftGraphProtocolMethods> =
   microsoftGraphProtocolMethods;
+
+const encodePublic = ({ input, inputAst }: EncodeArgs) =>
+  Effect.flatMap(AuthorityHost, (authorityHost) =>
+    buildRequest({
+      input: unwrapRedactedDeep(input ?? {}),
+      inputAst,
+      baseUrl: (authorityHost ?? DEFAULT_AUTHORITY_HOST).replace(/\/+$/, ""),
+      headers: {},
+    }),
+  );
+
+/** A 4xx OAuth `{ error, error_description }` body is `TokenAcquisitionFailed`. */
+const decodePublic = (args: DecodeArgs) => decodeWith(args, true);
+
+const microsoftGraphPublicProtocolMethods = {
+  encode: encodePublic,
+  decode: decodePublic,
+} satisfies Protocol<unknown, unknown>;
+
+/**
+ * The protocol of operations that take no credentials (the Entra ID token
+ * endpoint): requests go to the `AuthorityHost` on the calling fiber
+ * (default https://login.microsoftonline.com) with no `Authorization` header.
+ */
+export const MicrosoftGraphPublicProtocol: ProtocolOf<typeof microsoftGraphPublicProtocolMethods> =
+  microsoftGraphPublicProtocolMethods;

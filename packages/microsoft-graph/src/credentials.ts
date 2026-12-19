@@ -56,9 +56,13 @@ export interface Config {
   readonly bearerToken: Redacted.Redacted<string>;
   /** Base URL for Graph requests (defaults to https://graph.microsoft.com/v1.0). */
   readonly apiBaseUrl: string;
-  /** Entra ID authority host for `requestAccessToken` (defaults to https://login.microsoftonline.com). */
-  readonly authorityHost?: string;
 }
+
+/** The Entra ID authority host `requestAccessToken` is sent to (default https://login.microsoftonline.com). */
+export const AuthorityHost = /*@__PURE__*/ Context.Reference<string | undefined>(
+  "@distilled.cloud/microsoft-graph/AuthorityHost",
+  { defaultValue: () => undefined },
+);
 
 /** Errors resolving credentials can raise: the token request's. */
 export type CredentialsError = TokenAcquisitionFailed | HttpClientError.HttpClientError;
@@ -135,10 +139,7 @@ const clientSecretCredentials = (
       scope: GRAPH_SCOPE,
     }).pipe(
       Effect.provide(lenient),
-      Effect.provideService(
-        Credentials,
-        Effect.succeed({ bearerToken: Redacted.make(""), apiBaseUrl, authorityHost: authority }),
-      ),
+      Effect.provideService(AuthorityHost, authority),
       Effect.provideService(HttpClient.HttpClient, tapped),
       Effect.catch((cause) =>
         cause._tag === "TokenAcquisitionFailed" || HttpClientError.isHttpClientError(cause)
@@ -169,13 +170,7 @@ const clientSecretCredentials = (
   // surrogate) is a ConfigError: the value comes from the credentials.
   return tenant.pipe(
     Effect.mapError(() => new ConfigError({ message: notASegment })),
-    Effect.as(
-      Effect.map(token, (minted) => ({
-        bearerToken: minted.value,
-        apiBaseUrl,
-        authorityHost: authority,
-      })),
-    ),
+    Effect.as(Effect.map(token, (minted) => ({ bearerToken: minted.value, apiBaseUrl }))),
   );
 };
 

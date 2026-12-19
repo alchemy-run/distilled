@@ -7,6 +7,8 @@ import { MicrosoftGraphServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   MicrosoftGraphProtocol,
+  MicrosoftGraphPublicProtocol,
+  type MicrosoftGraphPublicOpContext,
   type MicrosoftGraphOpError,
   type MicrosoftGraphOpContext,
 } from "../protocol.ts";
@@ -8893,13 +8895,13 @@ export const requestAccessToken: API.OperationMethod<
   RequestAccessTokenRequest,
   RequestAccessTokenResponse,
   RequestAccessTokenError,
-  MicrosoftGraphOpContext
+  MicrosoftGraphPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3936, __c123, 0) as any as S.Schema<RequestAccessTokenRequest>,
   output: __S(3937, __c123, 1) as any as S.Schema<RequestAccessTokenResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
-  protocol: MicrosoftGraphProtocol,
+  protocol: MicrosoftGraphPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RequestAccessToken",
@@ -12340,7 +12342,6 @@ function __c123(j: number): any {
             uri: "/{tenantId}/oauth2/v2.0/token",
             code: 200,
             contentType: "form-urlencoded",
-            server: "login",
           }),
         ),
       ).annotate({ identifier: "RequestAccessTokenRequest" });
