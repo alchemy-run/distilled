@@ -127,42 +127,156 @@ export interface CancelNamespacesExecutionsRequest {
 }
 /** Conditions show the status of reconciliation progress on a given resource. Most resource use a top-level condition type "Ready" or "Completed" to show overall status with other conditions to checkpoint each stage of reconciliation. Note that if metadata.Generation does not equal status.ObservedGeneration, the conditions shown may not be relevant for the current spec. */
 export interface GoogleCloudRunV1Condition {
+  /** Optional. Human readable message indicating details about the current status. */
+  message?: string | undefined;
   /** Optional. How to interpret this condition. One of Error, Warning, or Info. Conditions of severity Info do not contribute to resource readiness. */
   severity?: string | undefined;
   /** Optional. One-word CamelCase reason for the condition's last transition. These are intended to be stable, unique values which the client may use to trigger error handling logic, whereas messages which may be changed later by the server. */
   reason?: string | undefined;
-  /** type is used to communicate the status of the reconciliation process. Types common to all resources include: * "Ready" or "Completed": True when the Resource is ready. */
-  type?: string | undefined;
-  /** Optional. Human readable message indicating details about the current status. */
-  message?: string | undefined;
   /** Status of the condition, one of True, False, Unknown. */
   status?: string | undefined;
+  /** type is used to communicate the status of the reconciliation process. Types common to all resources include: * "Ready" or "Completed": True when the Resource is ready. */
+  type?: string | undefined;
   /** Optional. Last time the condition transitioned from one status to another. */
   lastTransitionTime?: string | undefined;
 }
 export type GoogleCloudRunV1ConditionList = Array<GoogleCloudRunV1Condition>;
 /** ExecutionStatus represents the current state of an Execution. */
 export interface ExecutionStatus {
-  /** Optional. The number of tasks which reached phase Cancelled. */
-  cancelledCount?: number | undefined;
-  /** Optional. Represents the time that the execution was completed. It is not guaranteed to be set in happens-before order across separate operations. It is represented in RFC3339 form and is in UTC. +optional */
-  completionTime?: string | undefined;
-  /** Optional. The number of tasks which have retried at least once. */
-  retriedCount?: number | undefined;
-  /** Optional. The number of tasks which reached phase Succeeded. */
-  succeededCount?: number | undefined;
   /** Optional. The 'generation' of the execution that was last processed by the controller. */
   observedGeneration?: number | undefined;
-  /** Optional. Represents the time that the execution started to run. It is not guaranteed to be set in happens-before order across separate operations. It is represented in RFC3339 form and is in UTC. */
-  startTime?: string | undefined;
   /** Optional. URI where logs for this execution can be found in Cloud Console. */
   logUri?: string | undefined;
   /** Optional. The number of actively running tasks. */
   runningCount?: number | undefined;
-  /** Optional. The number of tasks which reached phase Failed. */
-  failedCount?: number | undefined;
   /** Optional. Conditions communicate information about ongoing/complete reconciliation processes that bring the "spec" inline with the observed state of the world. Execution-specific conditions include: * `ResourcesAvailable`: `True` when underlying resources have been provisioned. * `Started`: `True` when the execution has started to execute. * `Completed`: `True` when the execution has succeeded. `False` when the execution has failed. */
   conditions?: GoogleCloudRunV1ConditionList | undefined;
+  /** Optional. The number of tasks which reached phase Succeeded. */
+  succeededCount?: number | undefined;
+  /** Optional. Represents the time that the execution was completed. It is not guaranteed to be set in happens-before order across separate operations. It is represented in RFC3339 form and is in UTC. +optional */
+  completionTime?: string | undefined;
+  /** Optional. The number of tasks which have retried at least once. */
+  retriedCount?: number | undefined;
+  /** Optional. Represents the time that the execution started to run. It is not guaranteed to be set in happens-before order across separate operations. It is represented in RFC3339 form and is in UTC. */
+  startTime?: string | undefined;
+  /** Optional. The number of tasks which reached phase Failed. */
+  failedCount?: number | undefined;
+  /** Optional. The number of tasks which reached phase Cancelled. */
+  cancelledCount?: number | undefined;
+}
+/** This is not supported or used by Cloud Run. */
+export interface OwnerReference {
+  /** This is not supported or used by Cloud Run. */
+  blockOwnerDeletion?: boolean | undefined;
+  /** This is not supported or used by Cloud Run. */
+  controller?: boolean | undefined;
+  /** This is not supported or used by Cloud Run. */
+  name?: string | undefined;
+  /** This is not supported or used by Cloud Run. */
+  kind?: string | undefined;
+  /** This is not supported or used by Cloud Run. */
+  apiVersion?: string | undefined;
+  /** This is not supported or used by Cloud Run. */
+  uid?: string | undefined;
+}
+export type OwnerReferenceList = Array<OwnerReference>;
+export type StringList = Array<string>;
+export type StringMap = { [key: string]: string | undefined };
+/** google.cloud.run.meta.v1.ObjectMeta is metadata that all persisted resources must have, which includes all objects users must create. */
+export interface ObjectMeta {
+  /** URL representing this object. */
+  selfLink?: string | undefined;
+  /** Unique, system-generated identifier for this resource. */
+  uid?: string | undefined;
+  /** Not supported by Cloud Run */
+  ownerReferences?: OwnerReferenceList | undefined;
+  /** Not supported by Cloud Run */
+  finalizers?: StringList | undefined;
+  /** Not supported by Cloud Run */
+  deletionGracePeriodSeconds?: number | undefined;
+  /** Required. Defines the space within each name must be unique within a Cloud Run region. In Cloud Run, it must be project ID or number. */
+  namespace?: string | undefined;
+  /** The read-only soft deletion timestamp for this resource. In Cloud Run, users are not able to set this field. Instead, they must call the corresponding Delete API. */
+  deletionTimestamp?: string | undefined;
+  /** A system-provided sequence number representing a specific generation of the desired state. */
+  generation?: number | undefined;
+  /** Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and routes. */
+  labels?: StringMap | undefined;
+  /** Opaque, system-generated value that represents the internal version of this object that can be used by clients to determine when objects have changed. May be used for optimistic concurrency, change detection, and the watch operation on a resource or set of resources. Clients must treat these values as opaque and passed unmodified back to the server or omit the value to disable conflict-detection. */
+  resourceVersion?: string | undefined;
+  /** Unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. In Cloud Run, annotations with 'run.googleapis.com/' and 'autoscaling.knative.dev' are restricted, and the accepted annotations will be different depending on the resource type. * `autoscaling.knative.dev/maxScale`: Revision. * `autoscaling.knative.dev/minScale`: Revision. * `run.googleapis.com/base-images`: Service, Revision. * `run.googleapis.com/binary-authorization-breakglass`: Service, Job, * `run.googleapis.com/binary-authorization`: Service, Job, Execution. * `run.googleapis.com/build-base-image`: Service. * `run.googleapis.com/build-enable-automatic-updates`: Service. * `run.googleapis.com/build-environment-variables`: Service. * `run.googleapis.com/build-function-target`: Service, Revision. * `run.googleapis.com/build-id`: Service, Revision. * `run.googleapis.com/build-image-uri`: Service. * `run.googleapis.com/build-name`: Service. * `run.googleapis.com/build-service-account`: Service. * `run.googleapis.com/build-source-location`: Service, Revision. * `run.googleapis.com/build-worker-pool`: Service. * `run.googleapis.com/client-name`: All resources. * `run.googleapis.com/cloudsql-instances`: Revision, Execution, Instance. * `run.googleapis.com/container-dependencies`: Revision, Instance. * `run.googleapis.com/cpu-throttling`: Revision. * `run.googleapis.com/custom-audiences`: Service. * `run.googleapis.com/default-url-disabled`: Service. * `run.googleapis.com/description`: Service. * `run.googleapis.com/encryption-key-shutdown-hours`: Revision. * `run.googleapis.com/encryption-key`: Revision, Execution, Instance. * `run.googleapis.com/execution-environment`: Revision, Execution. * `run.googleapis.com/gc-traffic-tags`: Service. * `run.googleapis.com/gpu-zonal-redundancy-disabled`: Revision. * `run.googleapis.com/health-check-disabled`: Revision. * `run.googleapis.com/ingress`: Service, Instance. * `run.googleapis.com/invoker-iam-disabled`: Service, Instance. * `run.googleapis.com/launch-stage`: Service, Job. * `run.googleapis.com/minScale`: Service. * `run.googleapis.com/maxScale`: Service. * `run.googleapis.com/manualInstanceCount`: Service. * `run.googleapis.com/network-interfaces`: Revision, Execution, Instance. * `run.googleapis.com/post-key-revocation-action-type`: Revision. * `run.googleapis.com/scalingMode`: Service. * `run.googleapis.com/secrets`: Revision, Execution. * `run.googleapis.com/secure-session-agent`: Revision. * `run.googleapis.com/sessionAffinity`: Revision. * `run.googleapis.com/startup-cpu-boost`: Revision. * `run.googleapis.com/vpc-access-connector`: Revision, Execution. * `run.googleapis.com/vpc-access-egress`: Revision, Execution, Instance. */
+  annotations?: StringMap | undefined;
+  /** Optional. The name of the resource. A name for creating top-level resources (Service, Job, WorkerPool). Must be unique within a Cloud Run project/region, and cannot be changed once created. If omitted, a default name will be generated. */
+  name?: string | undefined;
+  /** UTC timestamp representing the server time when this object was created. */
+  creationTimestamp?: string | undefined;
+  /** Not supported by Cloud Run */
+  clusterName?: string | undefined;
+  /** Optional. A prefix for the resource name if not provided in the create request. Must be less than 31 characters to allow for a random suffix. */
+  generateName?: string | undefined;
+}
+/** Not supported by Cloud Run. LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace. */
+export interface LocalObjectReference {
+  /** Name of the referent. */
+  name?: string | undefined;
+}
+/** SecretKeySelector selects a key of a Secret. */
+export interface SecretKeySelector {
+  /** Required. A Cloud Secret Manager secret version. Must be 'latest' for the latest version, an integer for a specific version, or a version alias. The key of the secret to select from. Must be a valid secret key. */
+  key?: string | undefined;
+  /** Specify whether the Secret or its key must be defined. */
+  optional?: boolean | undefined;
+  /** This field should not be used directly as it is meant to be inlined directly into the message. Use the "name" field instead. */
+  localObjectReference?: LocalObjectReference | undefined;
+  /** The name of the secret in Cloud Secret Manager. By default, the secret is assumed to be in the same project. If the secret is in another project, you must define an alias. An alias definition has the form: :projects//secrets/. If multiple alias definitions are needed, they must be separated by commas. The alias definitions must be set on the run.googleapis.com/secrets annotation. The name of the secret in the pod's namespace to select from. */
+  name?: string | undefined;
+}
+/** Not supported by Cloud Run. */
+export interface ConfigMapKeySelector {
+  /** Required. Not supported by Cloud Run. */
+  key?: string | undefined;
+  /** Not supported by Cloud Run. */
+  optional?: boolean | undefined;
+  /** Required. Not supported by Cloud Run. */
+  name?: string | undefined;
+  /** Not supported by Cloud Run. */
+  localObjectReference?: LocalObjectReference | undefined;
+}
+/** EnvVarSource represents a source for the value of an EnvVar. */
+export interface EnvVarSource {
+  /** Selects a key (version) of a secret in Secret Manager. */
+  secretKeyRef?: SecretKeySelector | undefined;
+  /** Not supported by Cloud Run. Not supported in Cloud Run. */
+  configMapKeyRef?: ConfigMapKeySelector | undefined;
+}
+/** EnvVar represents an environment variable present in a Container. */
+export interface EnvVar {
+  /** Value of the environment variable. Defaults to "". Variable references are not supported in Cloud Run. */
+  value?: string | undefined;
+  /** Required. Name of the environment variable. */
+  name?: string | undefined;
+  /** Source for the environment variable's value. Only supports secret_key_ref. Cannot be used if value is not empty. */
+  valueFrom?: EnvVarSource | undefined;
+}
+export type EnvVarList = Array<EnvVar>;
+/** ResourceRequirements describes the compute resource requirements. */
+export interface ResourceRequirements {
+  /** Limits describes the maximum amount of compute resources allowed. Only 'cpu', 'memory' and 'nvidia.com/gpu' keys are supported. * For supported 'cpu' values, go to https://cloud.google.com/run/docs/configuring/cpu. * For supported 'memory' values and syntax, go to https://cloud.google.com/run/docs/configuring/memory-limits. * The only supported 'nvidia.com/gpu' value is '1'. */
+  limits?: StringMap | undefined;
+  /** Requests describes the minimum amount of compute resources required. Only `cpu` and `memory` are supported. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. * For supported 'cpu' values, go to https://cloud.google.com/run/docs/configuring/cpu. * For supported 'memory' values and syntax, go to https://cloud.google.com/run/docs/configuring/memory-limits */
+  requests?: StringMap | undefined;
+}
+/** TCPSocketAction describes an action based on opening a socket */
+export interface TCPSocketAction {
+  /** Not supported by Cloud Run. */
+  host?: string | undefined;
+  /** Port number to access on the container. Number must be in the range 1 to 65535. */
+  port?: number | undefined;
+}
+/** Not supported by Cloud Run. ExecAction describes a "run in container" action. */
+export interface ExecAction {
+  /** Command is the command line to execute inside the container, the working directory for the command is root ('/') in the container's filesystem. The command is simply exec'd, it is not run inside a shell, so traditional shell instructions ('|', etc) won't work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. */
+  command?: StringList | undefined;
 }
 /** HTTPHeader describes a custom header to be used in HTTP probes */
 export interface HTTPHeader {
@@ -174,29 +288,16 @@ export interface HTTPHeader {
 export type HTTPHeaderList = Array<HTTPHeader>;
 /** HTTPGetAction describes an action based on HTTP Get requests. */
 export interface HTTPGetAction {
+  /** Path to access on the HTTP server. */
+  path?: string | undefined;
   /** Not supported by Cloud Run. */
   host?: string | undefined;
+  /** Port number to access on the container. Number must be in the range 1 to 65535. */
+  port?: number | undefined;
   /** Custom headers to set in the request. HTTP allows repeated headers. */
   httpHeaders?: HTTPHeaderList | undefined;
   /** Not supported by Cloud Run. */
   scheme?: string | undefined;
-  /** Path to access on the HTTP server. */
-  path?: string | undefined;
-  /** Port number to access on the container. Number must be in the range 1 to 65535. */
-  port?: number | undefined;
-}
-/** TCPSocketAction describes an action based on opening a socket */
-export interface TCPSocketAction {
-  /** Port number to access on the container. Number must be in the range 1 to 65535. */
-  port?: number | undefined;
-  /** Not supported by Cloud Run. */
-  host?: string | undefined;
-}
-export type StringList = Array<string>;
-/** Not supported by Cloud Run. ExecAction describes a "run in container" action. */
-export interface ExecAction {
-  /** Command is the command line to execute inside the container, the working directory for the command is root ('/') in the container's filesystem. The command is simply exec'd, it is not run inside a shell, so traditional shell instructions ('|', etc) won't work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy. */
-  command?: StringList | undefined;
 }
 /** GRPCAction describes an action involving a GRPC port. */
 export interface GRPCAction {
@@ -207,29 +308,41 @@ export interface GRPCAction {
 }
 /** Probe describes a health check to be performed against a container to determine whether it is alive or ready to receive traffic. */
 export interface Probe {
-  /** Minimum consecutive successes for the probe to be considered successful after having failed. Must be 1 if set. */
-  successThreshold?: number | undefined;
+  /** TCPSocket specifies an action involving a TCP port. */
+  tcpSocket?: TCPSocketAction | undefined;
+  /** Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. Maximum value is 3600. Must be smaller than period_seconds; if period_seconds is not set, must be less or equal than 10. */
+  timeoutSeconds?: number | undefined;
   /** Minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1. */
   failureThreshold?: number | undefined;
+  /** Not supported by Cloud Run. */
+  exec?: ExecAction | undefined;
   /** HTTPGet specifies the http request to perform. */
   httpGet?: HTTPGetAction | undefined;
   /** How often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1. Maximum value for liveness probe is 3600. Maximum value for startup probe is 240. Must be greater or equal than timeout_seconds. */
   periodSeconds?: number | undefined;
-  /** TCPSocket specifies an action involving a TCP port. */
-  tcpSocket?: TCPSocketAction | undefined;
   /** Number of seconds after the container has started before the probe is initiated. Defaults to 0 seconds. Minimum value is 0. Maximum value for liveness probe is 3600. Maximum value for startup probe is 240. */
   initialDelaySeconds?: number | undefined;
-  /** Not supported by Cloud Run. */
-  exec?: ExecAction | undefined;
+  /** Minimum consecutive successes for the probe to be considered successful after having failed. Must be 1 if set. */
+  successThreshold?: number | undefined;
   /** GRPCAction specifies an action involving a GRPC port. */
   grpc?: GRPCAction | undefined;
-  /** Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. Maximum value is 3600. Must be smaller than period_seconds; if period_seconds is not set, must be less or equal than 10. */
-  timeoutSeconds?: number | undefined;
 }
-/** Not supported by Cloud Run. LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace. */
-export interface LocalObjectReference {
-  /** Name of the referent. */
+/** VolumeMount describes a mounting of a Volume within a container. */
+export interface VolumeMount {
+  /** Required. The name of the volume. There must be a corresponding Volume with the same name. */
   name?: string | undefined;
+  /** Sets the mount to be read-only or read-write. Not used by Cloud Run. */
+  readOnly?: boolean | undefined;
+  /** Required. Path within the container at which the volume should be mounted. Must not contain ':'. */
+  mountPath?: string | undefined;
+  /** Path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root). This field is currently rejected in Secret volume mounts. */
+  subPath?: string | undefined;
+}
+export type VolumeMountList = Array<VolumeMount>;
+/** Not supported by Cloud Run. SecurityContext holds security configuration that will be applied to a container. Some fields are present in both SecurityContext and PodSecurityContext. When both are set, the values in SecurityContext take precedence. */
+export interface SecurityContext {
+  /** The UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. */
+  runAsUser?: number | undefined;
 }
 /** Not supported by Cloud Run. SecretEnvSource selects a Secret to populate the environment variables with. The contents of the target Secret's Data field will represent the key-value pairs as environment variables. */
 export interface SecretEnvSource {
@@ -253,214 +366,78 @@ export interface ConfigMapEnvSource {
 export interface EnvFromSource {
   /** The Secret to select from */
   secretRef?: SecretEnvSource | undefined;
-  /** The ConfigMap to select from */
-  configMapRef?: ConfigMapEnvSource | undefined;
   /** An optional identifier to prepend to each key in the ConfigMap. Must be a C_IDENTIFIER. */
   prefix?: string | undefined;
+  /** The ConfigMap to select from */
+  configMapRef?: ConfigMapEnvSource | undefined;
 }
 export type EnvFromSourceList = Array<EnvFromSource>;
-export type StringMap = { [key: string]: string | undefined };
-/** ResourceRequirements describes the compute resource requirements. */
-export interface ResourceRequirements {
-  /** Requests describes the minimum amount of compute resources required. Only `cpu` and `memory` are supported. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. * For supported 'cpu' values, go to https://cloud.google.com/run/docs/configuring/cpu. * For supported 'memory' values and syntax, go to https://cloud.google.com/run/docs/configuring/memory-limits */
-  requests?: StringMap | undefined;
-  /** Limits describes the maximum amount of compute resources allowed. Only 'cpu', 'memory' and 'nvidia.com/gpu' keys are supported. * For supported 'cpu' values, go to https://cloud.google.com/run/docs/configuring/cpu. * For supported 'memory' values and syntax, go to https://cloud.google.com/run/docs/configuring/memory-limits. * The only supported 'nvidia.com/gpu' value is '1'. */
-  limits?: StringMap | undefined;
-}
-/** Not supported by Cloud Run. SecurityContext holds security configuration that will be applied to a container. Some fields are present in both SecurityContext and PodSecurityContext. When both are set, the values in SecurityContext take precedence. */
-export interface SecurityContext {
-  /** The UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. */
-  runAsUser?: number | undefined;
-}
-/** VolumeMount describes a mounting of a Volume within a container. */
-export interface VolumeMount {
-  /** Required. Path within the container at which the volume should be mounted. Must not contain ':'. */
-  mountPath?: string | undefined;
-  /** Required. The name of the volume. There must be a corresponding Volume with the same name. */
-  name?: string | undefined;
-  /** Sets the mount to be read-only or read-write. Not used by Cloud Run. */
-  readOnly?: boolean | undefined;
-  /** Path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root). This field is currently rejected in Secret volume mounts. */
-  subPath?: string | undefined;
-}
-export type VolumeMountList = Array<VolumeMount>;
 /** ContainerPort represents a network port in a single container. */
 export interface ContainerPort {
-  /** Port number the container listens on. If present, this must be a valid port number, 0 < x < 65536. If not present, it will default to port 8080. For more information, see https://cloud.google.com/run/docs/container-contract#port */
-  containerPort?: number | undefined;
   /** If specified, used to specify which protocol to use. Allowed values are "http1" and "h2c". */
   name?: string | undefined;
+  /** Port number the container listens on. If present, this must be a valid port number, 0 < x < 65536. If not present, it will default to port 8080. For more information, see https://cloud.google.com/run/docs/container-contract#port */
+  containerPort?: number | undefined;
   /** Protocol for port. Must be "TCP". Defaults to "TCP". */
   protocol?: string | undefined;
 }
 export type ContainerPortList = Array<ContainerPort>;
-/** Not supported by Cloud Run. */
-export interface ConfigMapKeySelector {
-  /** Required. Not supported by Cloud Run. */
-  key?: string | undefined;
-  /** Not supported by Cloud Run. */
-  optional?: boolean | undefined;
-  /** Not supported by Cloud Run. */
-  localObjectReference?: LocalObjectReference | undefined;
-  /** Required. Not supported by Cloud Run. */
-  name?: string | undefined;
-}
-/** SecretKeySelector selects a key of a Secret. */
-export interface SecretKeySelector {
-  /** Required. A Cloud Secret Manager secret version. Must be 'latest' for the latest version, an integer for a specific version, or a version alias. The key of the secret to select from. Must be a valid secret key. */
-  key?: string | undefined;
-  /** This field should not be used directly as it is meant to be inlined directly into the message. Use the "name" field instead. */
-  localObjectReference?: LocalObjectReference | undefined;
-  /** The name of the secret in Cloud Secret Manager. By default, the secret is assumed to be in the same project. If the secret is in another project, you must define an alias. An alias definition has the form: :projects//secrets/. If multiple alias definitions are needed, they must be separated by commas. The alias definitions must be set on the run.googleapis.com/secrets annotation. The name of the secret in the pod's namespace to select from. */
-  name?: string | undefined;
-  /** Specify whether the Secret or its key must be defined. */
-  optional?: boolean | undefined;
-}
-/** EnvVarSource represents a source for the value of an EnvVar. */
-export interface EnvVarSource {
-  /** Not supported by Cloud Run. Not supported in Cloud Run. */
-  configMapKeyRef?: ConfigMapKeySelector | undefined;
-  /** Selects a key (version) of a secret in Secret Manager. */
-  secretKeyRef?: SecretKeySelector | undefined;
-}
-/** EnvVar represents an environment variable present in a Container. */
-export interface EnvVar {
-  /** Required. Name of the environment variable. */
-  name?: string | undefined;
-  /** Source for the environment variable's value. Only supports secret_key_ref. Cannot be used if value is not empty. */
-  valueFrom?: EnvVarSource | undefined;
-  /** Value of the environment variable. Defaults to "". Variable references are not supported in Cloud Run. */
-  value?: string | undefined;
-}
-export type EnvVarList = Array<EnvVar>;
 /** A single application container. This specifies both the container to run, the command to run in the container and the arguments to supply to it. Note that additional arguments may be supplied by the system to the container at runtime. */
 export interface Container {
-  /** Name of the container specified as a DNS_LABEL (RFC 1123). */
-  name?: string | undefined;
-  /** Optional. Indicates that this container can act as a sandbox supervisor and launch sandboxes. */
-  sandboxLauncher?: boolean | undefined;
-  /** Startup probe of application within the container. All other probes are disabled if a startup probe is provided, until it succeeds. Container will not receive traffic if the probe fails. If not provided, a default startup probe with TCP socket action is used. */
-  startupProbe?: Probe | undefined;
-  /** Not supported by Cloud Run. */
-  envFrom?: EnvFromSourceList | undefined;
-  /** Compute Resources required by this container. */
-  resources?: ResourceRequirements | undefined;
-  /** Not supported by Cloud Run. */
-  securityContext?: SecurityContext | undefined;
-  /** Volume to mount into the container's filesystem. Only supports SecretVolumeSources. Pod volumes to mount into the container's filesystem. */
-  volumeMounts?: VolumeMountList | undefined;
-  /** List of ports to expose from the container. Only a single port can be specified. The specified ports must be listening on all interfaces (0.0.0.0) within the container to be accessible. If omitted, a port number will be chosen and passed to the container through the PORT environment variable for the container to listen on. */
-  ports?: ContainerPortList | undefined;
-  /** Path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. */
-  terminationMessagePath?: string | undefined;
-  /** Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. */
-  imagePullPolicy?: string | undefined;
-  /** Readiness probe to be used for health checks. */
-  readinessProbe?: Probe | undefined;
-  /** Entrypoint array. Not executed within a shell. The docker image's ENTRYPOINT is used if this is not provided. Variable references are not supported in Cloud Run. */
-  command?: StringList | undefined;
-  /** Required. Name of the container image in Dockerhub, Google Artifact Registry, or Google Container Registry. If the host is not provided, Dockerhub is assumed. */
-  image?: string | undefined;
-  /** Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. */
-  workingDir?: string | undefined;
-  /** Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated. */
-  terminationMessagePolicy?: string | undefined;
   /** List of environment variables to set in the container. EnvVar with duplicate names are generally allowed; if referencing a secret, the name must be unique for the container. For non-secret EnvVar names, the Container will only get the last-declared one. */
   env?: EnvVarList | undefined;
+  /** Compute Resources required by this container. */
+  resources?: ResourceRequirements | undefined;
   /** Periodic probe of container liveness. Container will be restarted if the probe fails. */
   livenessProbe?: Probe | undefined;
+  /** Volume to mount into the container's filesystem. Only supports SecretVolumeSources. Pod volumes to mount into the container's filesystem. */
+  volumeMounts?: VolumeMountList | undefined;
+  /** Entrypoint array. Not executed within a shell. The docker image's ENTRYPOINT is used if this is not provided. Variable references are not supported in Cloud Run. */
+  command?: StringList | undefined;
+  /** Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. */
+  workingDir?: string | undefined;
+  /** Not supported by Cloud Run. */
+  securityContext?: SecurityContext | undefined;
+  /** Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated. */
+  terminationMessagePolicy?: string | undefined;
+  /** Not supported by Cloud Run. */
+  envFrom?: EnvFromSourceList | undefined;
+  /** Readiness probe to be used for health checks. */
+  readinessProbe?: Probe | undefined;
+  /** List of ports to expose from the container. Only a single port can be specified. The specified ports must be listening on all interfaces (0.0.0.0) within the container to be accessible. If omitted, a port number will be chosen and passed to the container through the PORT environment variable for the container to listen on. */
+  ports?: ContainerPortList | undefined;
+  /** Name of the container specified as a DNS_LABEL (RFC 1123). */
+  name?: string | undefined;
+  /** Startup probe of application within the container. All other probes are disabled if a startup probe is provided, until it succeeds. Container will not receive traffic if the probe fails. If not provided, a default startup probe with TCP socket action is used. */
+  startupProbe?: Probe | undefined;
+  /** Required. Name of the container image in Dockerhub, Google Artifact Registry, or Google Container Registry. If the host is not provided, Dockerhub is assumed. */
+  image?: string | undefined;
+  /** Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. */
+  imagePullPolicy?: string | undefined;
+  /** Optional. Indicates that this container can act as a sandbox supervisor and launch sandboxes. */
+  sandboxLauncher?: boolean | undefined;
   /** Arguments to the entrypoint. The docker image's CMD is used if this is not provided. Variable references are not supported in Cloud Run. */
   args?: StringList | undefined;
+  /** Path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. */
+  terminationMessagePath?: string | undefined;
 }
 export type ContainerList = Array<Container>;
-/** Maps a string key to a path within a volume. */
-export interface KeyToPath {
-  /** The relative path of the file to map the key to. May not be an absolute path. May not contain the path element '..'. May not start with the string '..'. */
-  path?: string | undefined;
-  /** (Optional) Mode bits to use on this file, must be a value between 01 and 0777 (octal). If 0 or not set, the Volume's default mode will be used. Notes * Internally, a umask of 0222 will be applied to any non-zero value. * This is an integer representation of the mode bits. So, the octal integer value should look exactly as the chmod numeric notation with a leading zero. Some examples: for chmod 777 (a=rwx), set to 0777 (octal) or 511 (base-10). For chmod 640 (u=rw,g=r), set to 0640 (octal) or 416 (base-10). For chmod 755 (u=rwx,g=rx,o=rx), set to 0755 (octal) or 493 (base-10). * This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. */
-  mode?: number | undefined;
-  /** The Cloud Secret Manager secret version. Can be 'latest' for the latest value, or an integer or a secret alias for a specific version. The key to project. */
-  key?: string | undefined;
-}
-export type KeyToPathList = Array<KeyToPath>;
-/** A volume representing a secret stored in Google Secret Manager. The secret's value will be presented as the content of a file whose name is defined in the item path. If no items are defined, the name of the file is the secret_name. The contents of the target Secret's Data field will be presented in a volume as files using the keys in the Data field as the file names. */
-export interface SecretVolumeSource {
-  /** Not supported by Cloud Run. */
-  optional?: boolean | undefined;
-  /** A list of secret versions to mount in the volume. If no items are specified, the volume will expose a file with the same name as the secret name. The contents of the file will be the data in the latest version of the secret. If items are specified, the key will be used as the version to fetch from Cloud Secret Manager and the path will be the name of the file exposed in the volume. When items are defined, they must specify both a key and a path. */
-  items?: KeyToPathList | undefined;
-  /** The name of the secret in Cloud Secret Manager. By default, the secret is assumed to be in the same project. If the secret is in another project, you must define an alias. An alias definition has the form: :projects//secrets/. If multiple alias definitions are needed, they must be separated by commas. The alias definitions must be set on the run.googleapis.com/secrets annotation. Name of the secret in the container's namespace to use. */
-  secretName?: string | undefined;
-  /** Integer representation of mode bits to use on created files by default. Must be a value between 01 and 0777 (octal). If 0 or not set, it will default to 0444. Directories within the path are not affected by this setting. Notes * Internally, a umask of 0222 will be applied to any non-zero value. * This is an integer representation of the mode bits. So, the octal integer value should look exactly as the chmod numeric notation with a leading zero. Some examples: for chmod 777 (a=rwx), set to 0777 (octal) or 511 (base-10). For chmod 640 (u=rw,g=r), set to 0640 (octal) or 416 (base-10). For chmod 755 (u=rwx,g=rx,o=rx), set to 0755 (octal) or 493 (base-10). * This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. */
-  defaultMode?: number | undefined;
-}
-/** Not supported by Cloud Run. Adapts a ConfigMap into a volume. The contents of the target ConfigMap's Data field will be presented in a volume as files using the keys in the Data field as the file names, unless the items element is populated with specific mappings of keys to paths. */
-export interface ConfigMapVolumeSource {
-  /** (Optional) Integer representation of mode bits to use on created files by default. Must be a value between 01 and 0777 (octal). If 0 or not set, it will default to 0644. Directories within the path are not affected by this setting. Notes * Internally, a umask of 0222 will be applied to any non-zero value. * This is an integer representation of the mode bits. So, the octal integer value should look exactly as the chmod numeric notation with a leading zero. Some examples: for chmod 777 (a=rwx), set to 0777 (octal) or 511 (base-10). For chmod 640 (u=rw,g=r), set to 0640 (octal) or 416 (base-10). For chmod 755 (u=rwx,g=rx,o=rx), set to 0755 (octal) or 493 (base-10). * This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. */
-  defaultMode?: number | undefined;
-  /** (Optional) If unspecified, each key-value pair in the Data field of the referenced Secret will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified that is not present in the Secret, the volume setup will error unless it is marked optional. */
-  items?: KeyToPathList | undefined;
-  /** (Optional) Specify whether the Secret or its keys must be defined. */
-  optional?: boolean | undefined;
-  /** Name of the config. */
-  name?: string | undefined;
-}
-/** Represents a persistent volume that will be mounted using NFS. This volume will be shared between all instances of the resource and data will not be deleted when the instance is shut down. */
-export interface NFSVolumeSource {
-  /** Path that is exported by the NFS server. */
-  path?: string | undefined;
-  /** Hostname or IP address of the NFS server. */
-  server?: string | undefined;
-  /** If true, mount the NFS volume as read only. Defaults to false. */
-  readOnly?: boolean | undefined;
-}
-/** In memory or disk-backed ephemeral storage. It is ephemeral in the sense that when the sandbox is taken down, the data is destroyed with it (it does not persist across sandbox runs). */
-export interface EmptyDirVolumeSource {
-  /** The medium on which the data is stored. The default is `""` which means to use the node's default medium. Must be an empty string (default), `Memory`, or `Disk`. For more information, see the [Kubernetes `emptyDir` volume documentation](https://kubernetes.io/docs/concepts/storage/volumes#emptydir). */
-  medium?: string | undefined;
-  /** Limit on the storage usable by this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers. The default is nil which means that the limit is undefined. For more information, see [Configure in-memory volume mounts](https://cloud.google.com/run/docs/configuring/in-memory-volumes#configure-volume) and the [Kubernetes `emptyDir` volume documentation](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir). */
-  sizeLimit?: string | undefined;
-}
-/** Storage volume source using the Container Storage Interface. */
-export interface CSIVolumeSource {
-  /** If true, mount the volume as read only. Defaults to false. */
-  readOnly?: boolean | undefined;
-  /** stores driver specific attributes. For Google Cloud Storage volumes, the following attributes are supported: * bucketName: the name of the Cloud Storage bucket to mount. The Cloud Run Service identity must have access to this bucket. * mountOptions: comma-separated list of mount options to pass to the gcsfuse. */
-  volumeAttributes?: StringMap | undefined;
-  /** name of the CSI driver for the requested storage system. Cloud Run supports the following drivers: * gcsfuse.run.googleapis.com : Mount a Cloud Storage Bucket as a volume. */
-  driver?: string | undefined;
-}
-/** Volume represents a named volume in a container. */
-export interface Volume {
-  /** The secret's value will be presented as the content of a file whose name is defined in the item path. If no items are defined, the name of the file is the secretName. */
-  secret?: SecretVolumeSource | undefined;
-  /** Not supported in Cloud Run. */
-  configMap?: ConfigMapVolumeSource | undefined;
-  nfs?: NFSVolumeSource | undefined;
-  /** Volume's name. In Cloud Run Fully Managed, the name 'cloudsql' is reserved. */
-  name?: string | undefined;
-  /** Ephemeral storage used as a shared volume. */
-  emptyDir?: EmptyDirVolumeSource | undefined;
-  /** Volume specified by the Container Storage Interface driver */
-  csi?: CSIVolumeSource | undefined;
-}
-export type VolumeList = Array<Volume>;
 /** Template for a single sandbox. */
 export interface SandboxTemplate {
-  /** Optional. Volume to mount into the container's filesystem. */
-  volumeMounts?: VolumeMountList | undefined;
-  /** Optional. Entrypoint array. Not executed within a shell. The docker image's ENTRYPOINT is used if this is not provided. */
-  command?: StringList | undefined;
-  /** Required. Name of the sandbox specified as a DNS_LABEL (RFC 1123). */
-  name?: string | undefined;
-  /** Optional. Arguments to the entrypoint. The docker image's CMD is used if this is not provided. */
-  args?: StringList | undefined;
-  /** Optional. List of environment variables to set in the sandbox. */
-  env?: EnvVarList | undefined;
   /** Optional. Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. */
   workingDir?: string | undefined;
+  /** Optional. Volume to mount into the container's filesystem. */
+  volumeMounts?: VolumeMountList | undefined;
+  /** Required. Name of the sandbox specified as a DNS_LABEL (RFC 1123). */
+  name?: string | undefined;
+  /** Optional. Entrypoint array. Not executed within a shell. The docker image's ENTRYPOINT is used if this is not provided. */
+  command?: StringList | undefined;
+  /** Optional. Arguments to the entrypoint. The docker image's CMD is used if this is not provided. */
+  args?: StringList | undefined;
   /** Required. Name of the container image in Dockerhub or Artifact Registry. If the host is not provided, Dockerhub is assumed. */
   image?: string | undefined;
+  /** Optional. List of environment variables to set in the sandbox. */
+  env?: EnvVarList | undefined;
 }
 export type SandboxTemplateList = Array<SandboxTemplate>;
 /** Configuration for sandboxes. */
@@ -468,22 +445,94 @@ export interface SandboxConfiguration {
   /** Required. Sandbox templates that can be launched through the `sandbox` CLI. */
   templates?: SandboxTemplateList | undefined;
 }
+/** Storage volume source using the Container Storage Interface. */
+export interface CSIVolumeSource {
+  /** stores driver specific attributes. For Google Cloud Storage volumes, the following attributes are supported: * bucketName: the name of the Cloud Storage bucket to mount. The Cloud Run Service identity must have access to this bucket. * mountOptions: comma-separated list of mount options to pass to the gcsfuse. */
+  volumeAttributes?: StringMap | undefined;
+  /** name of the CSI driver for the requested storage system. Cloud Run supports the following drivers: * gcsfuse.run.googleapis.com : Mount a Cloud Storage Bucket as a volume. */
+  driver?: string | undefined;
+  /** If true, mount the volume as read only. Defaults to false. */
+  readOnly?: boolean | undefined;
+}
+/** Maps a string key to a path within a volume. */
+export interface KeyToPath {
+  /** The Cloud Secret Manager secret version. Can be 'latest' for the latest value, or an integer or a secret alias for a specific version. The key to project. */
+  key?: string | undefined;
+  /** (Optional) Mode bits to use on this file, must be a value between 01 and 0777 (octal). If 0 or not set, the Volume's default mode will be used. Notes * Internally, a umask of 0222 will be applied to any non-zero value. * This is an integer representation of the mode bits. So, the octal integer value should look exactly as the chmod numeric notation with a leading zero. Some examples: for chmod 777 (a=rwx), set to 0777 (octal) or 511 (base-10). For chmod 640 (u=rw,g=r), set to 0640 (octal) or 416 (base-10). For chmod 755 (u=rwx,g=rx,o=rx), set to 0755 (octal) or 493 (base-10). * This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. */
+  mode?: number | undefined;
+  /** The relative path of the file to map the key to. May not be an absolute path. May not contain the path element '..'. May not start with the string '..'. */
+  path?: string | undefined;
+}
+export type KeyToPathList = Array<KeyToPath>;
+/** Not supported by Cloud Run. Adapts a ConfigMap into a volume. The contents of the target ConfigMap's Data field will be presented in a volume as files using the keys in the Data field as the file names, unless the items element is populated with specific mappings of keys to paths. */
+export interface ConfigMapVolumeSource {
+  /** (Optional) Specify whether the Secret or its keys must be defined. */
+  optional?: boolean | undefined;
+  /** Name of the config. */
+  name?: string | undefined;
+  /** (Optional) If unspecified, each key-value pair in the Data field of the referenced Secret will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified that is not present in the Secret, the volume setup will error unless it is marked optional. */
+  items?: KeyToPathList | undefined;
+  /** (Optional) Integer representation of mode bits to use on created files by default. Must be a value between 01 and 0777 (octal). If 0 or not set, it will default to 0644. Directories within the path are not affected by this setting. Notes * Internally, a umask of 0222 will be applied to any non-zero value. * This is an integer representation of the mode bits. So, the octal integer value should look exactly as the chmod numeric notation with a leading zero. Some examples: for chmod 777 (a=rwx), set to 0777 (octal) or 511 (base-10). For chmod 640 (u=rw,g=r), set to 0640 (octal) or 416 (base-10). For chmod 755 (u=rwx,g=rx,o=rx), set to 0755 (octal) or 493 (base-10). * This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. */
+  defaultMode?: number | undefined;
+}
+/** In memory or disk-backed ephemeral storage. It is ephemeral in the sense that when the sandbox is taken down, the data is destroyed with it (it does not persist across sandbox runs). */
+export interface EmptyDirVolumeSource {
+  /** Limit on the storage usable by this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers. The default is nil which means that the limit is undefined. For more information, see [Configure in-memory volume mounts](https://cloud.google.com/run/docs/configuring/in-memory-volumes#configure-volume) and the [Kubernetes `emptyDir` volume documentation](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir). */
+  sizeLimit?: string | undefined;
+  /** The medium on which the data is stored. The default is `""` which means to use the node's default medium. Must be an empty string (default), `Memory`, or `Disk`. For more information, see the [Kubernetes `emptyDir` volume documentation](https://kubernetes.io/docs/concepts/storage/volumes#emptydir). */
+  medium?: string | undefined;
+}
+/** Represents a persistent volume that will be mounted using NFS. This volume will be shared between all instances of the resource and data will not be deleted when the instance is shut down. */
+export interface NFSVolumeSource {
+  /** Hostname or IP address of the NFS server. */
+  server?: string | undefined;
+  /** If true, mount the NFS volume as read only. Defaults to false. */
+  readOnly?: boolean | undefined;
+  /** Path that is exported by the NFS server. */
+  path?: string | undefined;
+}
+/** A volume representing a secret stored in Google Secret Manager. The secret's value will be presented as the content of a file whose name is defined in the item path. If no items are defined, the name of the file is the secret_name. The contents of the target Secret's Data field will be presented in a volume as files using the keys in the Data field as the file names. */
+export interface SecretVolumeSource {
+  /** Not supported by Cloud Run. */
+  optional?: boolean | undefined;
+  /** Integer representation of mode bits to use on created files by default. Must be a value between 01 and 0777 (octal). If 0 or not set, it will default to 0444. Directories within the path are not affected by this setting. Notes * Internally, a umask of 0222 will be applied to any non-zero value. * This is an integer representation of the mode bits. So, the octal integer value should look exactly as the chmod numeric notation with a leading zero. Some examples: for chmod 777 (a=rwx), set to 0777 (octal) or 511 (base-10). For chmod 640 (u=rw,g=r), set to 0640 (octal) or 416 (base-10). For chmod 755 (u=rwx,g=rx,o=rx), set to 0755 (octal) or 493 (base-10). * This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set. */
+  defaultMode?: number | undefined;
+  /** A list of secret versions to mount in the volume. If no items are specified, the volume will expose a file with the same name as the secret name. The contents of the file will be the data in the latest version of the secret. If items are specified, the key will be used as the version to fetch from Cloud Secret Manager and the path will be the name of the file exposed in the volume. When items are defined, they must specify both a key and a path. */
+  items?: KeyToPathList | undefined;
+  /** The name of the secret in Cloud Secret Manager. By default, the secret is assumed to be in the same project. If the secret is in another project, you must define an alias. An alias definition has the form: :projects//secrets/. If multiple alias definitions are needed, they must be separated by commas. The alias definitions must be set on the run.googleapis.com/secrets annotation. Name of the secret in the container's namespace to use. */
+  secretName?: string | undefined;
+}
+/** Volume represents a named volume in a container. */
+export interface Volume {
+  /** Volume specified by the Container Storage Interface driver */
+  csi?: CSIVolumeSource | undefined;
+  /** Not supported in Cloud Run. */
+  configMap?: ConfigMapVolumeSource | undefined;
+  /** Ephemeral storage used as a shared volume. */
+  emptyDir?: EmptyDirVolumeSource | undefined;
+  /** Volume's name. In Cloud Run Fully Managed, the name 'cloudsql' is reserved. */
+  name?: string | undefined;
+  nfs?: NFSVolumeSource | undefined;
+  /** The secret's value will be presented as the content of a file whose name is defined in the item path. If no items are defined, the name of the file is the secretName. */
+  secret?: SecretVolumeSource | undefined;
+}
+export type VolumeList = Array<Volume>;
 /** TaskSpec is a description of a task. */
 export interface TaskSpec {
-  /** Optional. Duration in seconds the task may be active before the system will actively try to mark it failed and kill associated containers. This applies per attempt of a task, meaning each retry can run for the full timeout. Defaults to 600 seconds. */
-  timeoutSeconds?: string | undefined;
-  /** Optional. Email address of the IAM service account associated with the task of a job execution. The service account represents the identity of the running task, and determines what permissions the task has. If not provided, the task will use the project's default service account. */
-  serviceAccountName?: string | undefined;
   /** Optional. List of containers belonging to the task. We disallow a number of fields on this Container. */
   containers?: ContainerList | undefined;
   /** Optional. The Node Selector configuration. Map of selector key to a value which matches a node. */
   nodeSelector?: StringMap | undefined;
-  /** Optional. List of volumes that can be mounted by containers belonging to the task. */
-  volumes?: VolumeList | undefined;
+  /** Optional. Duration in seconds the task may be active before the system will actively try to mark it failed and kill associated containers. This applies per attempt of a task, meaning each retry can run for the full timeout. Defaults to 600 seconds. */
+  timeoutSeconds?: string | undefined;
   /** Optional. Sandbox configuration that can be launched through the `sandbox` CLI. */
   sandboxes?: SandboxConfiguration | undefined;
+  /** Optional. Email address of the IAM service account associated with the task of a job execution. The service account represents the identity of the running task, and determines what permissions the task has. If not provided, the task will use the project's default service account. */
+  serviceAccountName?: string | undefined;
   /** Optional. Number of retries allowed per task, before marking this job failed. Defaults to 3. */
   maxRetries?: number | undefined;
+  /** Optional. List of volumes that can be mounted by containers belonging to the task. */
+  volumes?: VolumeList | undefined;
 }
 /** TaskTemplateSpec describes the data a task should have when created from a template. */
 export interface TaskTemplateSpec {
@@ -492,76 +541,51 @@ export interface TaskTemplateSpec {
 }
 /** ExecutionSpec describes how the execution will look. */
 export interface ExecutionSpec {
-  /** Optional. Specifies the maximum desired number of tasks the execution should run at given time. When the job is run, if this field is 0 or unset, the maximum possible value will be used for that execution. The actual number of tasks running in steady state will be less than this number when there are fewer tasks waiting to be completed, i.e. when the work left to do is less than max parallelism. */
-  parallelism?: number | undefined;
-  /** Optional. The template used to create tasks for this execution. */
-  template?: TaskTemplateSpec | undefined;
   /** Optional. If true, the system will start the execution within the next 12 hours depending on available capacity. */
   delayExecution?: boolean | undefined;
   /** Optional. Specifies the desired number of tasks the execution should run. Setting to 1 means that parallelism is limited to 1 and the success of that task signals the success of the execution. Defaults to 1. */
   taskCount?: number | undefined;
-}
-/** This is not supported or used by Cloud Run. */
-export interface OwnerReference {
-  /** This is not supported or used by Cloud Run. */
-  uid?: string | undefined;
-  /** This is not supported or used by Cloud Run. */
-  name?: string | undefined;
-  /** This is not supported or used by Cloud Run. */
-  controller?: boolean | undefined;
-  /** This is not supported or used by Cloud Run. */
-  blockOwnerDeletion?: boolean | undefined;
-  /** This is not supported or used by Cloud Run. */
-  apiVersion?: string | undefined;
-  /** This is not supported or used by Cloud Run. */
-  kind?: string | undefined;
-}
-export type OwnerReferenceList = Array<OwnerReference>;
-/** google.cloud.run.meta.v1.ObjectMeta is metadata that all persisted resources must have, which includes all objects users must create. */
-export interface ObjectMeta {
-  /** Opaque, system-generated value that represents the internal version of this object that can be used by clients to determine when objects have changed. May be used for optimistic concurrency, change detection, and the watch operation on a resource or set of resources. Clients must treat these values as opaque and passed unmodified back to the server or omit the value to disable conflict-detection. */
-  resourceVersion?: string | undefined;
-  /** Unique, system-generated identifier for this resource. */
-  uid?: string | undefined;
-  /** Optional. A prefix for the resource name if not provided in the create request. Must be less than 31 characters to allow for a random suffix. */
-  generateName?: string | undefined;
-  /** URL representing this object. */
-  selfLink?: string | undefined;
-  /** Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and routes. */
-  labels?: StringMap | undefined;
-  /** Unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. In Cloud Run, annotations with 'run.googleapis.com/' and 'autoscaling.knative.dev' are restricted, and the accepted annotations will be different depending on the resource type. * `autoscaling.knative.dev/maxScale`: Revision. * `autoscaling.knative.dev/minScale`: Revision. * `run.googleapis.com/base-images`: Service, Revision. * `run.googleapis.com/binary-authorization-breakglass`: Service, Job, * `run.googleapis.com/binary-authorization`: Service, Job, Execution. * `run.googleapis.com/build-base-image`: Service. * `run.googleapis.com/build-enable-automatic-updates`: Service. * `run.googleapis.com/build-environment-variables`: Service. * `run.googleapis.com/build-function-target`: Service, Revision. * `run.googleapis.com/build-id`: Service, Revision. * `run.googleapis.com/build-image-uri`: Service. * `run.googleapis.com/build-name`: Service. * `run.googleapis.com/build-service-account`: Service. * `run.googleapis.com/build-source-location`: Service, Revision. * `run.googleapis.com/build-worker-pool`: Service. * `run.googleapis.com/client-name`: All resources. * `run.googleapis.com/cloudsql-instances`: Revision, Execution, Instance. * `run.googleapis.com/container-dependencies`: Revision, Instance. * `run.googleapis.com/cpu-throttling`: Revision. * `run.googleapis.com/custom-audiences`: Service. * `run.googleapis.com/default-url-disabled`: Service. * `run.googleapis.com/description`: Service. * `run.googleapis.com/encryption-key-shutdown-hours`: Revision. * `run.googleapis.com/encryption-key`: Revision, Execution, Instance. * `run.googleapis.com/execution-environment`: Revision, Execution. * `run.googleapis.com/gc-traffic-tags`: Service. * `run.googleapis.com/gpu-zonal-redundancy-disabled`: Revision. * `run.googleapis.com/health-check-disabled`: Revision. * `run.googleapis.com/ingress`: Service, Instance. * `run.googleapis.com/invoker-iam-disabled`: Service, Instance. * `run.googleapis.com/launch-stage`: Service, Job. * `run.googleapis.com/minScale`: Service. * `run.googleapis.com/maxScale`: Service. * `run.googleapis.com/manualInstanceCount`: Service. * `run.googleapis.com/network-interfaces`: Revision, Execution, Instance. * `run.googleapis.com/post-key-revocation-action-type`: Revision. * `run.googleapis.com/scalingMode`: Service. * `run.googleapis.com/secrets`: Revision, Execution. * `run.googleapis.com/secure-session-agent`: Revision. * `run.googleapis.com/sessionAffinity`: Revision. * `run.googleapis.com/startup-cpu-boost`: Revision. * `run.googleapis.com/vpc-access-connector`: Revision, Execution. * `run.googleapis.com/vpc-access-egress`: Revision, Execution, Instance. */
-  annotations?: StringMap | undefined;
-  /** Not supported by Cloud Run */
-  finalizers?: StringList | undefined;
-  /** A system-provided sequence number representing a specific generation of the desired state. */
-  generation?: number | undefined;
-  /** Optional. The name of the resource. A name for creating top-level resources (Service, Job, WorkerPool). Must be unique within a Cloud Run project/region, and cannot be changed once created. If omitted, a default name will be generated. */
-  name?: string | undefined;
-  /** Not supported by Cloud Run */
-  clusterName?: string | undefined;
-  /** Required. Defines the space within each name must be unique within a Cloud Run region. In Cloud Run, it must be project ID or number. */
-  namespace?: string | undefined;
-  /** Not supported by Cloud Run */
-  deletionGracePeriodSeconds?: number | undefined;
-  /** UTC timestamp representing the server time when this object was created. */
-  creationTimestamp?: string | undefined;
-  /** The read-only soft deletion timestamp for this resource. In Cloud Run, users are not able to set this field. Instead, they must call the corresponding Delete API. */
-  deletionTimestamp?: string | undefined;
-  /** Not supported by Cloud Run */
-  ownerReferences?: OwnerReferenceList | undefined;
+  /** Optional. Specifies the maximum desired number of tasks the execution should run at given time. When the job is run, if this field is 0 or unset, the maximum possible value will be used for that execution. The actual number of tasks running in steady state will be less than this number when there are fewer tasks waiting to be completed, i.e. when the work left to do is less than max parallelism. */
+  parallelism?: number | undefined;
+  /** Optional. The template used to create tasks for this execution. */
+  template?: TaskTemplateSpec | undefined;
 }
 /** Execution represents the configuration of a single execution. An execution is an immutable resource that references a container image which is run to completion. */
 export interface Execution {
-  /** Optional. APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. */
-  apiVersion?: string | undefined;
   /** Output only. Current status of an execution. */
   status?: ExecutionStatus | undefined;
-  /** Optional. Specification of the desired behavior of an execution. */
-  spec?: ExecutionSpec | undefined;
-  /** Optional. Standard object's metadata. */
-  metadata?: ObjectMeta | undefined;
+  /** Optional. APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. */
+  apiVersion?: string | undefined;
   /** Optional. Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. */
   kind?: string | undefined;
+  /** Optional. Standard object's metadata. */
+  metadata?: ObjectMeta | undefined;
+  /** Optional. Specification of the desired behavior of an execution. */
+  spec?: ExecutionSpec | undefined;
+}
+export type ResourceRecordTypeEnum = "RECORD_TYPE_UNSPECIFIED" | "A" | "AAAA" | "CNAME";
+/** A DNS resource record. */
+export interface ResourceRecord {
+  /** Name of the resource record relative to its apex domain, e.g. `www` for `www.example.com`. Omitted for apex records. */
+  name?: string | undefined;
+  /** Data for this record. Values vary by record type, as defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1). */
+  rrdata?: string | undefined;
+  /** Resource record type. Example: `AAAA`. */
+  type?: ResourceRecordTypeEnum | (string & {}) | undefined;
+}
+export type ResourceRecordList = Array<ResourceRecord>;
+/** The current state of the Domain Mapping. */
+export interface DomainMappingStatus {
+  /** Optional. Not supported by Cloud Run. */
+  url?: string | undefined;
+  /** The name of the route that the mapping currently points to. */
+  mappedRouteName?: string | undefined;
+  /** ObservedGeneration is the 'Generation' of the DomainMapping that was last processed by the controller. Clients polling for completed reconciliation should poll until observedGeneration = metadata.generation and the Ready condition's status is True or False. */
+  observedGeneration?: number | undefined;
+  /** Array of observed DomainMappingConditions, indicating the current state of the DomainMapping. */
+  conditions?: GoogleCloudRunV1ConditionList | undefined;
+  /** The resource records required to configure this domain mapping. These records must be added to the domain's DNS configuration in order to serve the application via this domain mapping. */
+  resourceRecords?: ResourceRecordList | undefined;
 }
 export type DomainMappingSpecCertificateModeEnum =
   | "CERTIFICATE_MODE_UNSPECIFIED"
@@ -576,89 +600,65 @@ export interface DomainMappingSpec {
   /** If set, the mapping will override any mapping set before this spec was set. It is recommended that the user leaves this empty to receive an error warning about a potential conflict and only set it once the respective UI has given such a warning. */
   forceOverride?: boolean | undefined;
 }
-export type ResourceRecordTypeEnum = "RECORD_TYPE_UNSPECIFIED" | "A" | "AAAA" | "CNAME";
-/** A DNS resource record. */
-export interface ResourceRecord {
-  /** Resource record type. Example: `AAAA`. */
-  type?: ResourceRecordTypeEnum | (string & {}) | undefined;
-  /** Data for this record. Values vary by record type, as defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1). */
-  rrdata?: string | undefined;
-  /** Name of the resource record relative to its apex domain, e.g. `www` for `www.example.com`. Omitted for apex records. */
-  name?: string | undefined;
-}
-export type ResourceRecordList = Array<ResourceRecord>;
-/** The current state of the Domain Mapping. */
-export interface DomainMappingStatus {
-  /** The name of the route that the mapping currently points to. */
-  mappedRouteName?: string | undefined;
-  /** Optional. Not supported by Cloud Run. */
-  url?: string | undefined;
-  /** ObservedGeneration is the 'Generation' of the DomainMapping that was last processed by the controller. Clients polling for completed reconciliation should poll until observedGeneration = metadata.generation and the Ready condition's status is True or False. */
-  observedGeneration?: number | undefined;
-  /** The resource records required to configure this domain mapping. These records must be added to the domain's DNS configuration in order to serve the application via this domain mapping. */
-  resourceRecords?: ResourceRecordList | undefined;
-  /** Array of observed DomainMappingConditions, indicating the current state of the DomainMapping. */
-  conditions?: GoogleCloudRunV1ConditionList | undefined;
-}
 /** Resource to hold the state and status of a user's domain mapping. NOTE: This resource is currently in Beta. */
 export interface DomainMapping {
-  /** The spec for this DomainMapping. */
-  spec?: DomainMappingSpec | undefined;
-  /** Metadata associated with this BuildTemplate. */
-  metadata?: ObjectMeta | undefined;
-  /** The API version for this call such as "domains.cloudrun.com/v1". */
-  apiVersion?: string | undefined;
-  /** The kind of resource, in this case "DomainMapping". */
-  kind?: string | undefined;
   /** The current status of the DomainMapping. */
   status?: DomainMappingStatus | undefined;
+  /** The kind of resource, in this case "DomainMapping". */
+  kind?: string | undefined;
+  /** Metadata associated with this BuildTemplate. */
+  metadata?: ObjectMeta | undefined;
+  /** The spec for this DomainMapping. */
+  spec?: DomainMappingSpec | undefined;
+  /** The API version for this call such as "domains.cloudrun.com/v1". */
+  apiVersion?: string | undefined;
 }
 export interface CreateNamespacesDomainmappingsRequest extends DomainMapping {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
-  dryRun?: string | undefined;
   /** Required. The namespace in which the domain mapping should be created. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   parent: string;
+  /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
+  dryRun?: string | undefined;
+}
+/** InstanceSpec describes how the Instance will look. */
+export interface InstanceSpec {
+  /** Optional. List of volumes that can be mounted by containers belonging to the Instance. */
+  volumes?: VolumeList | undefined;
+  /** Optional. Restart policy for the Instance. Allowable values are 'Always', 'OnFailure', or 'Never'. */
+  restartPolicy?: string | undefined;
+  /** Optional. List of containers belonging to the Instance. We disallow a number of fields on this Container. */
+  containers?: ContainerList | undefined;
+  /** Optional. Email address of the IAM service account associated with the Instance. The service account represents the identity of the running container, and determines what permissions the Instance has. If not provided, the Instance will use the project's default service account. */
+  serviceAccountName?: string | undefined;
+  /** Optional. Sandbox configuration that can be launched through the `sandbox` CLI. */
+  sandboxes?: SandboxConfiguration | undefined;
+  /** Optional. The Node Selector configuration. Map of selector key to a value which matches a node. */
+  nodeSelector?: StringMap | undefined;
 }
 /** InstanceStatus represents the current state of an Instance. */
 export interface InstanceStatus {
-  /** Output only. The 'generation' of the Instance that was last processed by the controller. */
-  observedGeneration?: number | undefined;
   /** Output only. Conditions communicate information about ongoing/complete reconciliation processes that bring the "spec" inline with the observed state of the world. Instance-specific conditions include: * `Ready`: `True` when the Instance is ready to be executed. */
   conditions?: GoogleCloudRunV1ConditionList | undefined;
+  /** Output only. The 'generation' of the Instance that was last processed by the controller. */
+  observedGeneration?: number | undefined;
   /** Optional. URI where logs for this execution can be found in Cloud Console. */
   logUri?: string | undefined;
   /** Output only. All URLs serving traffic for this Instance. */
   urls?: StringList | undefined;
 }
-/** InstanceSpec describes how the Instance will look. */
-export interface InstanceSpec {
-  /** Optional. The Node Selector configuration. Map of selector key to a value which matches a node. */
-  nodeSelector?: StringMap | undefined;
-  /** Optional. List of containers belonging to the Instance. We disallow a number of fields on this Container. */
-  containers?: ContainerList | undefined;
-  /** Optional. Restart policy for the Instance. Allowable values are 'Always', 'OnFailure', or 'Never'. */
-  restartPolicy?: string | undefined;
-  /** Optional. Email address of the IAM service account associated with the Instance. The service account represents the identity of the running container, and determines what permissions the Instance has. If not provided, the Instance will use the project's default service account. */
-  serviceAccountName?: string | undefined;
-  /** Optional. List of volumes that can be mounted by containers belonging to the Instance. */
-  volumes?: VolumeList | undefined;
-  /** Optional. Sandbox configuration that can be launched through the `sandbox` CLI. */
-  sandboxes?: SandboxConfiguration | undefined;
-}
 /** An Instance represents the configuration of a single instance that references a container image and runs to completion. */
 export interface Instance {
-  /** Output only. Current status of an Instance. */
-  status?: InstanceStatus | undefined;
-  /** Optional. Standard object's metadata. */
-  metadata?: ObjectMeta | undefined;
-  /** Optional. Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. */
-  kind?: string | undefined;
   /** Optional. APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. */
   apiVersion?: string | undefined;
+  /** Optional. Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. */
+  kind?: string | undefined;
   /** Optional. Specification of the desired behavior of an Instance. */
   spec?: InstanceSpec | undefined;
+  /** Optional. Standard object's metadata. */
+  metadata?: ObjectMeta | undefined;
+  /** Output only. Current status of an Instance. */
+  status?: InstanceStatus | undefined;
 }
 export interface CreateNamespacesInstancesRequest extends Instance {
   /** Selector specifying which fields to include in a partial response. */
@@ -667,22 +667,6 @@ export interface CreateNamespacesInstancesRequest extends Instance {
   parent: string;
   /** Optional. Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
-}
-/** ExecutionTemplateSpec describes the metadata and spec an Execution should have when created from a job. */
-export interface ExecutionTemplateSpec {
-  /** Optional. Optional metadata for this Execution, including labels and annotations. The following annotation keys set properties of the created execution: * `run.googleapis.com/cloudsql-instances` sets Cloud SQL connections. Multiple values should be comma separated. * `run.googleapis.com/vpc-access-connector` sets a Serverless VPC Access connector. * `run.googleapis.com/vpc-access-egress` sets VPC egress. Supported values are `all-traffic`, `all` (deprecated), and `private-ranges-only`. `all-traffic` and `all` provide the same functionality. `all` is deprecated but will continue to be supported. Prefer `all-traffic`. */
-  metadata?: ObjectMeta | undefined;
-  /** Required. ExecutionSpec holds the desired configuration for executions of this job. */
-  spec?: ExecutionSpec | undefined;
-}
-/** JobSpec describes how the job will look. */
-export interface JobSpec {
-  /** A unique string used as a suffix for creating a new execution. The Job will become ready when the execution is successfully started. The sum of job name and token length must be fewer than 63 characters. */
-  startExecutionToken?: string | undefined;
-  /** A unique string used as a suffix for creating a new execution. The Job will become ready when the execution is successfully completed. The sum of job name and token length must be fewer than 63 characters. */
-  runExecutionToken?: string | undefined;
-  /** Optional. Describes the execution that will be created when running a job. */
-  template?: ExecutionTemplateSpec | undefined;
 }
 export type ExecutionReferenceCompletionStatusEnum =
   | "COMPLETION_STATUS_UNSPECIFIED"
@@ -693,32 +677,46 @@ export type ExecutionReferenceCompletionStatusEnum =
   | "EXECUTION_CANCELLED";
 /** Reference to an Execution. Use /Executions.GetExecution with the given name to get full execution including the latest status. */
 export interface ExecutionReference {
-  /** Optional. Completion timestamp of the execution. */
-  completionTimestamp?: string | undefined;
-  /** Optional. Creation timestamp of the execution. */
-  creationTimestamp?: string | undefined;
   /** Optional. The read-only soft deletion timestamp of the execution. */
   deletionTimestamp?: string | undefined;
+  /** Optional. Completion timestamp of the execution. */
+  completionTimestamp?: string | undefined;
   /** Optional. Name of the execution. */
   name?: string | undefined;
+  /** Optional. Creation timestamp of the execution. */
+  creationTimestamp?: string | undefined;
   /** Optional. Status for the execution completion. */
   completionStatus?: ExecutionReferenceCompletionStatusEnum | (string & {}) | undefined;
 }
 /** JobStatus represents the current state of a Job. */
 export interface JobStatus {
+  /** Conditions communicate information about ongoing/complete reconciliation processes that bring the "spec" inline with the observed state of the world. Job-specific conditions include: * `Ready`: `True` when the job is ready to be executed. */
+  conditions?: GoogleCloudRunV1ConditionList | undefined;
+  /** The 'generation' of the job that was last processed by the controller. */
+  observedGeneration?: number | undefined;
   /** Number of executions created for this job. */
   executionCount?: number | undefined;
   /** A pointer to the most recently created execution for this job. This is set regardless of the eventual state of the execution. */
   latestCreatedExecution?: ExecutionReference | undefined;
-  /** The 'generation' of the job that was last processed by the controller. */
-  observedGeneration?: number | undefined;
-  /** Conditions communicate information about ongoing/complete reconciliation processes that bring the "spec" inline with the observed state of the world. Job-specific conditions include: * `Ready`: `True` when the job is ready to be executed. */
-  conditions?: GoogleCloudRunV1ConditionList | undefined;
+}
+/** ExecutionTemplateSpec describes the metadata and spec an Execution should have when created from a job. */
+export interface ExecutionTemplateSpec {
+  /** Required. ExecutionSpec holds the desired configuration for executions of this job. */
+  spec?: ExecutionSpec | undefined;
+  /** Optional. Optional metadata for this Execution, including labels and annotations. The following annotation keys set properties of the created execution: * `run.googleapis.com/cloudsql-instances` sets Cloud SQL connections. Multiple values should be comma separated. * `run.googleapis.com/vpc-access-connector` sets a Serverless VPC Access connector. * `run.googleapis.com/vpc-access-egress` sets VPC egress. Supported values are `all-traffic`, `all` (deprecated), and `private-ranges-only`. `all-traffic` and `all` provide the same functionality. `all` is deprecated but will continue to be supported. Prefer `all-traffic`. */
+  metadata?: ObjectMeta | undefined;
+}
+/** JobSpec describes how the job will look. */
+export interface JobSpec {
+  /** Optional. Describes the execution that will be created when running a job. */
+  template?: ExecutionTemplateSpec | undefined;
+  /** A unique string used as a suffix for creating a new execution. The Job will become ready when the execution is successfully started. The sum of job name and token length must be fewer than 63 characters. */
+  startExecutionToken?: string | undefined;
+  /** A unique string used as a suffix for creating a new execution. The Job will become ready when the execution is successfully completed. The sum of job name and token length must be fewer than 63 characters. */
+  runExecutionToken?: string | undefined;
 }
 /** Job represents the configuration of a single job, which references a container image which is run to completion. */
 export interface Job {
-  /** Optional. Specification of the desired behavior of a job. */
-  spec?: JobSpec | undefined;
   /** Optional. APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. */
   apiVersion?: string | undefined;
   /** Optional. Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. */
@@ -727,6 +725,8 @@ export interface Job {
   status?: JobStatus | undefined;
   /** Optional. Standard object's metadata. */
   metadata?: ObjectMeta | undefined;
+  /** Optional. Specification of the desired behavior of a job. */
+  spec?: JobSpec | undefined;
 }
 export interface CreateNamespacesJobsRequest extends Job {
   /** Selector specifying which fields to include in a partial response. */
@@ -736,6 +736,22 @@ export interface CreateNamespacesJobsRequest extends Job {
   /** Optional. Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
 }
+/** TrafficTarget holds a single entry of the routing table for a Route. */
+export interface TrafficTarget {
+  /** Output only. URL displays the URL for accessing tagged traffic targets. URL is displayed in status, and is disallowed on spec. URL must contain a scheme (e.g. https://) and a hostname, but may not contain anything else (e.g. basic auth, url path, etc.) */
+  url?: string | undefined;
+  /** Uses the "status.latestReadyRevisionName" of the Service to determine the traffic target. When it changes, traffic will automatically migrate from the prior "latest ready" revision to the new one. This field must be false if RevisionName is set. This field defaults to true otherwise. If the field is set to true on Status, this means that the Revision was resolved from the Service's latest ready revision. */
+  latestRevision?: boolean | undefined;
+  /** Points this traffic target to a specific Revision. This field is mutually exclusive with latest_revision. */
+  revisionName?: string | undefined;
+  /** Tag is used to expose a dedicated url for referencing this target exclusively. */
+  tag?: string | undefined;
+  /** [Deprecated] Not supported in Cloud Run. It must be empty. */
+  configurationName?: string | undefined;
+  /** Percent specifies percent of the traffic to this Revision or Configuration. This defaults to zero if unspecified. */
+  percent?: number | undefined;
+}
+export type TrafficTargetList = Array<TrafficTarget>;
 export type LocalObjectReferenceList = Array<LocalObjectReference>;
 /** RevisionSpec holds the desired state of the Revision (from the client). */
 export interface RevisionSpec {
@@ -743,21 +759,21 @@ export interface RevisionSpec {
   containers?: ContainerList | undefined;
   /** Optional. The Node Selector configuration. Map of selector key to a value which matches a node. */
   nodeSelector?: StringMap | undefined;
-  /** Optional. TimeoutSeconds holds the max duration the instance is allowed for responding to a request. Cloud Run: defaults to 300 seconds (5 minutes). Maximum allowed value is 3600 seconds (1 hour). */
-  timeoutSeconds?: number | undefined;
-  /** Optional. Runtime. Leave unset for default. */
-  runtimeClassName?: string | undefined;
   /** Not supported by Cloud Run. */
   imagePullSecrets?: LocalObjectReferenceList | undefined;
   /** ContainerConcurrency specifies the maximum allowed in-flight (concurrent) requests per container instance of the Revision. If not specified or 0, defaults to 80 when requested CPU >= 1 and defaults to 1 when requested CPU < 1. */
   containerConcurrency?: number | undefined;
   /** Email address of the IAM service account associated with the revision of the service. The service account represents the identity of the running revision, and determines what permissions the revision has. If not provided, the revision will use the project's default service account. */
   serviceAccountName?: string | undefined;
+  /** Optional. Runtime. Leave unset for default. */
+  runtimeClassName?: string | undefined;
   /** Not supported by Cloud Run. */
   enableServiceLinks?: boolean | undefined;
+  /** Optional. TimeoutSeconds holds the max duration the instance is allowed for responding to a request. Cloud Run: defaults to 300 seconds (5 minutes). Maximum allowed value is 3600 seconds (1 hour). */
+  timeoutSeconds?: number | undefined;
+  volumes?: VolumeList | undefined;
   /** Optional. Sandbox configuration that can be launched through the `sandbox` CLI. */
   sandboxes?: SandboxConfiguration | undefined;
-  volumes?: VolumeList | undefined;
 }
 /** RevisionTemplateSpec describes the data a revision should have when created from a template. */
 export interface RevisionTemplate {
@@ -766,28 +782,12 @@ export interface RevisionTemplate {
   /** RevisionSpec holds the desired state of the Revision (from the client). */
   spec?: RevisionSpec | undefined;
 }
-/** TrafficTarget holds a single entry of the routing table for a Route. */
-export interface TrafficTarget {
-  /** Output only. URL displays the URL for accessing tagged traffic targets. URL is displayed in status, and is disallowed on spec. URL must contain a scheme (e.g. https://) and a hostname, but may not contain anything else (e.g. basic auth, url path, etc.) */
-  url?: string | undefined;
-  /** Points this traffic target to a specific Revision. This field is mutually exclusive with latest_revision. */
-  revisionName?: string | undefined;
-  /** [Deprecated] Not supported in Cloud Run. It must be empty. */
-  configurationName?: string | undefined;
-  /** Percent specifies percent of the traffic to this Revision or Configuration. This defaults to zero if unspecified. */
-  percent?: number | undefined;
-  /** Uses the "status.latestReadyRevisionName" of the Service to determine the traffic target. When it changes, traffic will automatically migrate from the prior "latest ready" revision to the new one. This field must be false if RevisionName is set. This field defaults to true otherwise. If the field is set to true on Status, this means that the Revision was resolved from the Service's latest ready revision. */
-  latestRevision?: boolean | undefined;
-  /** Tag is used to expose a dedicated url for referencing this target exclusively. */
-  tag?: string | undefined;
-}
-export type TrafficTargetList = Array<TrafficTarget>;
 /** ServiceSpec holds the desired state of the Route (from the client), which is used to manipulate the underlying Route and Configuration(s). */
 export interface ServiceSpec {
-  /** Holds the latest specification for the Revision to be stamped out. */
-  template?: RevisionTemplate | undefined;
   /** Specifies how to distribute traffic over a collection of Knative Revisions and Configurations to the Service's main URL. */
   traffic?: TrafficTargetList | undefined;
+  /** Holds the latest specification for the Revision to be stamped out. */
+  template?: RevisionTemplate | undefined;
 }
 /** Information for connecting over HTTP(s). */
 export interface Addressable {
@@ -795,16 +795,16 @@ export interface Addressable {
 }
 /** The current state of the Service. Output only. */
 export interface ServiceStatus {
-  /** Name of the last revision that was created from this Service's Configuration. It might not be ready yet, for that use LatestReadyRevisionName. */
-  latestCreatedRevisionName?: string | undefined;
-  /** Name of the latest Revision from this Service's Configuration that has had its `Ready` condition become `True`. */
-  latestReadyRevisionName?: string | undefined;
   /** Returns the generation last seen by the system. Clients polling for completed reconciliation should poll until observedGeneration = metadata.generation and the Ready condition's status is True or False. */
   observedGeneration?: number | undefined;
-  /** Similar to url, information on where the service is available on HTTP. */
-  address?: Addressable | undefined;
   /** URL that will distribute traffic over the provided traffic targets. It generally has the form `https://{route-hash}-{project-hash}-{cluster-level-suffix}.a.run.app` */
   url?: string | undefined;
+  /** Name of the latest Revision from this Service's Configuration that has had its `Ready` condition become `True`. */
+  latestReadyRevisionName?: string | undefined;
+  /** Name of the last revision that was created from this Service's Configuration. It might not be ready yet, for that use LatestReadyRevisionName. */
+  latestCreatedRevisionName?: string | undefined;
+  /** Similar to url, information on where the service is available on HTTP. */
+  address?: Addressable | undefined;
   /** Conditions communicate information about ongoing/complete reconciliation processes that bring the `spec` inline with the observed state of the world. Service-specific conditions include: * `ConfigurationsReady`: `True` when the underlying Configuration is ready. * `RoutesReady`: `True` when the underlying Route is ready. * `Ready`: `True` when all underlying resources are ready. */
   conditions?: GoogleCloudRunV1ConditionList | undefined;
   /** Holds the configured traffic distribution. These entries will always contain RevisionName references. When ConfigurationName appears in the spec, this will hold the LatestReadyRevisionName that we last observed. */
@@ -812,16 +812,16 @@ export interface ServiceStatus {
 }
 /** Service acts as a top-level container that manages a set of Routes and Configurations which implement a network service. Service exists to provide a singular abstraction which can be access controlled, reasoned about, and which encapsulates software lifecycle decisions such as rollout policy and team resource ownership. Service acts only as an orchestrator of the underlying Routes and Configurations (much as a kubernetes Deployment orchestrates ReplicaSets). The Service's controller will track the statuses of its owned Configuration and Route, reflecting their statuses and conditions as its own. */
 export interface Service {
-  /** Metadata associated with this Service, including name, namespace, labels, and annotations. In Cloud Run, annotations with 'run.googleapis.com/' and 'autoscaling.knative.dev' are restricted, and the accepted annotations will be different depending on the resource type. The following Cloud Run-specific annotations are accepted in Service.metadata.annotations. * `run.googleapis.com/base-images` * `run.googleapis.com/binary-authorization-breakglass` * `run.googleapis.com/binary-authorization` * `run.googleapis.com/client-name` * `run.googleapis.com/custom-audiences` * `run.googleapis.com/default-url-disabled` * `run.googleapis.com/description` * `run.googleapis.com/gc-traffic-tags` * `run.googleapis.com/ingress` * `run.googleapis.com/ingress` sets the ingress settings for the Service. See [the ingress settings documentation](/run/docs/securing/ingress) for details on configuring ingress settings. * `run.googleapis.com/ingress-status` is output-only and contains the currently active ingress settings for the Service. `run.googleapis.com/ingress-status` may differ from `run.googleapis.com/ingress` while the system is processing a change to `run.googleapis.com/ingress` or if the system failed to process a change to `run.googleapis.com/ingress`. When the system has processed all changes successfully `run.googleapis.com/ingress-status` and `run.googleapis.com/ingress` are equal. */
-  metadata?: ObjectMeta | undefined;
-  /** The API version for this call. It must be "serving.knative.dev/v1". */
-  apiVersion?: string | undefined;
   /** Holds the desired state of the Service (from the client). */
   spec?: ServiceSpec | undefined;
   /** Communicates the system-controlled state of the Service. */
   status?: ServiceStatus | undefined;
+  /** Metadata associated with this Service, including name, namespace, labels, and annotations. In Cloud Run, annotations with 'run.googleapis.com/' and 'autoscaling.knative.dev' are restricted, and the accepted annotations will be different depending on the resource type. The following Cloud Run-specific annotations are accepted in Service.metadata.annotations. * `run.googleapis.com/base-images` * `run.googleapis.com/binary-authorization-breakglass` * `run.googleapis.com/binary-authorization` * `run.googleapis.com/client-name` * `run.googleapis.com/custom-audiences` * `run.googleapis.com/default-url-disabled` * `run.googleapis.com/description` * `run.googleapis.com/gc-traffic-tags` * `run.googleapis.com/ingress` * `run.googleapis.com/ingress` sets the ingress settings for the Service. See [the ingress settings documentation](/run/docs/securing/ingress) for details on configuring ingress settings. * `run.googleapis.com/ingress-status` is output-only and contains the currently active ingress settings for the Service. `run.googleapis.com/ingress-status` may differ from `run.googleapis.com/ingress` while the system is processing a change to `run.googleapis.com/ingress` or if the system failed to process a change to `run.googleapis.com/ingress`. When the system has processed all changes successfully `run.googleapis.com/ingress-status` and `run.googleapis.com/ingress` are equal. */
+  metadata?: ObjectMeta | undefined;
   /** The kind of resource. It must be "Service". */
   kind?: string | undefined;
+  /** The API version for this call. It must be "serving.knative.dev/v1". */
+  apiVersion?: string | undefined;
 }
 export interface CreateNamespacesServicesRequest extends Service {
   /** Selector specifying which fields to include in a partial response. */
@@ -835,44 +835,44 @@ export interface CreateNamespacesServicesRequest extends Service {
 export interface InstanceSplit {
   /** Revision to which to assign this portion of instances. */
   revisionName?: string | undefined;
-  /** Optional. Specifies percent of the instance split to this Revision. This defaults to zero if unspecified. */
-  percent?: number | undefined;
   /** Uses the "status.latestReadyRevisionName" to determine the instance split target. When it changes, workloads will automatically migrate from the prior "latest ready" revision to the new one. */
   latestRevision?: boolean | undefined;
+  /** Optional. Specifies percent of the instance split to this Revision. This defaults to zero if unspecified. */
+  percent?: number | undefined;
 }
 export type InstanceSplitList = Array<InstanceSplit>;
 /** WorkerPoolSpec holds the desired state of the WorkerPool's template and instance splits. */
 export interface WorkerPoolSpec {
-  /** Holds the latest specification for the Revision to be stamped out. */
-  template?: RevisionTemplate | undefined;
   /** Specifies how to distribute instances over a collection of Revisions. */
   instanceSplits?: InstanceSplitList | undefined;
+  /** Holds the latest specification for the Revision to be stamped out. */
+  template?: RevisionTemplate | undefined;
 }
 /** The current state of the WorkerPool. Output only. */
 export interface WorkerPoolStatus {
+  /** Holds the configured workload distribution. These entries will always contain RevisionName references. When ConfigurationName appears in the spec, this will hold the LatestReadyRevisionName that we last observed. */
+  instanceSplits?: InstanceSplitList | undefined;
+  /** Returns the generation last seen by the system. Clients polling for completed reconciliation should poll until observedGeneration = metadata.generation and the Ready condition's status is True or False. */
+  observedGeneration?: number | undefined;
   /** Name of the last revision that was created from this WorkerPool's template. It might not be ready yet, for that use LatestReadyRevisionName. */
   latestCreatedRevisionName?: string | undefined;
   /** Name of the latest Revision from this WorkerPool's template that has had its `Ready` condition become `True`. */
   latestReadyRevisionName?: string | undefined;
   /** Conditions communicate information about ongoing/complete reconciliation processes that bring the `spec` inline with the observed state of the world. * `Ready`: `True` when all underlying resources are ready. */
   conditions?: GoogleCloudRunV1ConditionList | undefined;
-  /** Returns the generation last seen by the system. Clients polling for completed reconciliation should poll until observedGeneration = metadata.generation and the Ready condition's status is True or False. */
-  observedGeneration?: number | undefined;
-  /** Holds the configured workload distribution. These entries will always contain RevisionName references. When ConfigurationName appears in the spec, this will hold the LatestReadyRevisionName that we last observed. */
-  instanceSplits?: InstanceSplitList | undefined;
 }
 /** WorkerPool acts as a top-level container that manages a set instance splits among a set of Revisions and a template for creating new Revisions. */
 export interface WorkerPool {
-  /** The API version for this call. It must be "run.googleapis.com/v1". */
-  apiVersion?: string | undefined;
-  /** The kind of resource. It must be "WorkerPool". */
-  kind?: string | undefined;
+  /** Metadata associated with this WorkerPool, including name, namespace, labels, and annotations. In Cloud Run, annotations with 'run.googleapis.com/' and 'autoscaling.knative.dev' are restricted, and the accepted annotations will be different depending on the resource type. The following Cloud Run-specific annotations are accepted in WorkerPool.metadata.annotations. * `run.googleapis.com/binary-authorization-breakglass` * `run.googleapis.com/binary-authorization` * `run.googleapis.com/client-name` * `run.googleapis.com/description` */
+  metadata?: ObjectMeta | undefined;
   /** Holds the desired state of the WorkerPool (from the client). */
   spec?: WorkerPoolSpec | undefined;
   /** Communicates the system-controlled state of the WorkerPool. */
   status?: WorkerPoolStatus | undefined;
-  /** Metadata associated with this WorkerPool, including name, namespace, labels, and annotations. In Cloud Run, annotations with 'run.googleapis.com/' and 'autoscaling.knative.dev' are restricted, and the accepted annotations will be different depending on the resource type. The following Cloud Run-specific annotations are accepted in WorkerPool.metadata.annotations. * `run.googleapis.com/binary-authorization-breakglass` * `run.googleapis.com/binary-authorization` * `run.googleapis.com/client-name` * `run.googleapis.com/description` */
-  metadata?: ObjectMeta | undefined;
+  /** The kind of resource. It must be "WorkerPool". */
+  kind?: string | undefined;
+  /** The API version for this call. It must be "run.googleapis.com/v1". */
+  apiVersion?: string | undefined;
 }
 export interface CreateNamespacesWorkerpoolsRequest extends WorkerPool {
   /** Selector specifying which fields to include in a partial response. */
@@ -902,64 +902,64 @@ export interface DeleteNamespacesDomainmappingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Cloud Run currently ignores this parameter. */
-  kind?: string | undefined;
-  /** Cloud Run currently ignores this parameter. */
   apiVersion?: string | undefined;
   /** Specifies the propagation policy of delete. Cloud Run currently ignores this setting, and deletes in the background. Please see kubernetes.io/docs/concepts/architecture/garbage-collection/ for more information. */
   propagationPolicy?: string | undefined;
-  /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
-  dryRun?: string | undefined;
   /** Required. The name of the domain mapping to delete. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
-}
-/** Metadata for synthetic resources like List. In Cloud Run, all List Resources Responses will have a ListMeta instead of ObjectMeta. */
-export interface ListMeta {
-  /** Opaque string that identifies the server's internal version of this object. It can be used by clients to determine when objects have changed. If the message is passed back to the server, it must be left unmodified. */
-  resourceVersion?: string | undefined;
-  /** URL representing this object. */
-  selfLink?: string | undefined;
-  /** Continuation token is a value emitted when the count of items is larger than the user/system limit. To retrieve the next page of items, pass the value of `continue` as the next request's `page_token`. */
-  continue?: string | undefined;
+  /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
+  dryRun?: string | undefined;
+  /** Cloud Run currently ignores this parameter. */
+  kind?: string | undefined;
 }
 /** StatusCause provides more information about an api.Status failure, including cases when multiple errors are encountered. */
 export interface StatusCause {
   /** The field of the resource that has caused this error, as named by its JSON serialization. May include dot and postfix notation for nested attributes. Arrays are zero-indexed. Fields may appear more than once in an array of causes due to fields having multiple errors. Examples: "name" - the field "name" on the current resource "items[0].name" - the field "name" on the first array entry in "items" */
   field?: string | undefined;
-  /** A human-readable description of the cause of the error. This field may be presented as-is to a reader. */
-  message?: string | undefined;
   /** A machine-readable description of the cause of the error. If this value is empty there is no information available. */
   reason?: string | undefined;
+  /** A human-readable description of the cause of the error. This field may be presented as-is to a reader. */
+  message?: string | undefined;
 }
 export type StatusCauseList = Array<StatusCause>;
 /** StatusDetails is a set of additional properties that MAY be set by the server to provide additional information about a response. The Reason field of a Status object defines what attributes will be set. Clients must ignore fields that do not match the defined type of each attribute, and should assume that any attribute may be empty, invalid, or under defined. */
 export interface StatusDetails {
-  /** The Causes array includes more details associated with the StatusReason failure. Not all StatusReasons may provide detailed causes. */
-  causes?: StatusCauseList | undefined;
-  /** If specified, the time in seconds before the operation should be retried. Some errors may indicate the client must take an alternate action - for those errors this field may indicate how long to wait before taking the alternate action. */
-  retryAfterSeconds?: number | undefined;
   /** The kind attribute of the resource associated with the status StatusReason. On some operations may differ from the requested resource Kind. */
   kind?: string | undefined;
-  /** The group attribute of the resource associated with the status StatusReason. */
-  group?: string | undefined;
+  /** If specified, the time in seconds before the operation should be retried. Some errors may indicate the client must take an alternate action - for those errors this field may indicate how long to wait before taking the alternate action. */
+  retryAfterSeconds?: number | undefined;
   /** UID of the resource. (when there is a single resource which can be described). */
   uid?: string | undefined;
+  /** The Causes array includes more details associated with the StatusReason failure. Not all StatusReasons may provide detailed causes. */
+  causes?: StatusCauseList | undefined;
   /** The name attribute of the resource associated with the status StatusReason (when there is a single name which can be described). */
   name?: string | undefined;
+  /** The group attribute of the resource associated with the status StatusReason. */
+  group?: string | undefined;
+}
+/** Metadata for synthetic resources like List. In Cloud Run, all List Resources Responses will have a ListMeta instead of ObjectMeta. */
+export interface ListMeta {
+  /** URL representing this object. */
+  selfLink?: string | undefined;
+  /** Opaque string that identifies the server's internal version of this object. It can be used by clients to determine when objects have changed. If the message is passed back to the server, it must be left unmodified. */
+  resourceVersion?: string | undefined;
+  /** Continuation token is a value emitted when the count of items is larger than the user/system limit. To retrieve the next page of items, pass the value of `continue` as the next request's `page_token`. */
+  continue?: string | undefined;
 }
 /** Status is a return value for calls that don't return other objects. */
 export interface Status {
+  /** Extended data associated with the reason. Each reason may define its own extended details. This field is optional and the data returned is not guaranteed to conform to any schema except that defined by the reason type. */
+  details?: StatusDetails | undefined;
   /** Suggested HTTP return code for this status, 0 if not set. */
   code?: number | undefined;
   /** Status of the operation. One of: "Success" or "Failure". */
   status?: string | undefined;
-  /** A machine-readable description of why this operation is in the "Failure" status. If this value is empty there is no information available. A Reason clarifies an HTTP status code but does not override it. */
-  reason?: string | undefined;
   /** Standard list metadata. */
   metadata?: ListMeta | undefined;
   /** A human-readable description of the status of this operation. */
   message?: string | undefined;
-  /** Extended data associated with the reason. Each reason may define its own extended details. This field is optional and the data returned is not guaranteed to conform to any schema except that defined by the reason type. */
-  details?: StatusDetails | undefined;
+  /** A machine-readable description of why this operation is in the "Failure" status. If this value is empty there is no information available. A Reason clarifies an HTTP status code but does not override it. */
+  reason?: string | undefined;
 }
 export interface DeleteNamespacesExecutionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -976,14 +976,14 @@ export interface DeleteNamespacesExecutionsRequest {
 export interface DeleteNamespacesInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Cloud Run currently ignores this parameter. */
-  apiVersion?: string | undefined;
   /** Optional. Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
   /** Optional. Specifies the propagation policy of delete. Cloud Run currently ignores this setting, and deletes in the background. Please see kubernetes.io/docs/concepts/workloads/controllers/garbage-collection/ for more information. */
   propagationPolicy?: string | undefined;
   /** Optional. Cloud Run currently ignores this parameter. */
   kind?: string | undefined;
+  /** Optional. Cloud Run currently ignores this parameter. */
+  apiVersion?: string | undefined;
   /** Required. The fully qualified name of the Instance to delete. It can be any of the following forms: * `namespaces/{project_id_or_number}/instances/{instance_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/instances/{instance_name}` * `projects/{project_id_or_number}/regions/{region}/instances/{instance_name}` Parent resource namespace. */
   name: string;
 }
@@ -993,61 +993,61 @@ export interface DeleteNamespacesJobsRequest {
   /** Optional. Specifies the propagation policy of delete. Cloud Run currently ignores this setting, and deletes in the background. Please see kubernetes.io/docs/concepts/workloads/controllers/garbage-collection/ for more information. */
   propagationPolicy?: string | undefined;
   /** Optional. Cloud Run currently ignores this parameter. */
-  kind?: string | undefined;
-  /** Required. The name of the job to delete. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
-  name: string;
+  apiVersion?: string | undefined;
   /** Optional. Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
   /** Optional. Cloud Run currently ignores this parameter. */
-  apiVersion?: string | undefined;
+  kind?: string | undefined;
+  /** Required. The name of the job to delete. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
+  name: string;
 }
 export interface DeleteNamespacesRevisionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Cloud Run currently ignores this parameter. */
-  kind?: string | undefined;
+  /** The name of the revision to delete. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
+  name: string;
   /** Cloud Run currently ignores this parameter. */
   apiVersion?: string | undefined;
   /** Specifies the propagation policy of delete. Cloud Run currently ignores this setting, and deletes in the background. */
   propagationPolicy?: string | undefined;
-  /** The name of the revision to delete. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
-  name: string;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
+  /** Cloud Run currently ignores this parameter. */
+  kind?: string | undefined;
 }
 export interface DeleteNamespacesServicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Not supported, and ignored by Cloud Run. */
-  propagationPolicy?: string | undefined;
-  /** Not supported, and ignored by Cloud Run. */
-  kind?: string | undefined;
   /** Required. The fully qualified name of the service to delete. It can be any of the following forms: * `namespaces/{project_id_or_number}/services/{service_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/services/{service_name}` * `projects/{project_id_or_number}/regions/{region}/services/{service_name}` */
   name: string;
-  /** Not supported, and ignored by Cloud Run. */
-  apiVersion?: string | undefined;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
+  /** Not supported, and ignored by Cloud Run. */
+  kind?: string | undefined;
+  /** Not supported, and ignored by Cloud Run. */
+  apiVersion?: string | undefined;
+  /** Not supported, and ignored by Cloud Run. */
+  propagationPolicy?: string | undefined;
 }
 export interface DeleteNamespacesWorkerpoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The fully qualified name of the worker pool to delete. It can be any of the following forms: * `namespaces/{project_id_or_number}/workerpools/{worker_pool_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/workerpools/{worker_pool_name}` * `projects/{project_id_or_number}/regions/{region}/workerpools/{worker_pool_name}` */
-  name: string;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
+  /** Required. The fully qualified name of the worker pool to delete. It can be any of the following forms: * `namespaces/{project_id_or_number}/workerpools/{worker_pool_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/workerpools/{worker_pool_name}` * `projects/{project_id_or_number}/regions/{region}/workerpools/{worker_pool_name}` */
+  name: string;
 }
 export interface DeleteProjectsLocationsDomainmappingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Cloud Run currently ignores this parameter. */
+  apiVersion?: string | undefined;
+  /** Cloud Run currently ignores this parameter. */
   kind?: string | undefined;
-  /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
-  dryRun?: string | undefined;
   /** Specifies the propagation policy of delete. Cloud Run currently ignores this setting, and deletes in the background. Please see kubernetes.io/docs/concepts/architecture/garbage-collection/ for more information. */
   propagationPolicy?: string | undefined;
-  /** Cloud Run currently ignores this parameter. */
-  apiVersion?: string | undefined;
+  /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
+  dryRun?: string | undefined;
   /** Required. The name of the domain mapping to delete. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   name: string;
 }
@@ -1062,30 +1062,30 @@ export interface Empty {}
 export interface DeleteProjectsLocationsRevisionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the revision to delete. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
-  name: string;
-  /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
-  dryRun?: string | undefined;
   /** Cloud Run currently ignores this parameter. */
   kind?: string | undefined;
   /** Cloud Run currently ignores this parameter. */
   apiVersion?: string | undefined;
+  /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
+  dryRun?: string | undefined;
+  /** The name of the revision to delete. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
+  name: string;
   /** Specifies the propagation policy of delete. Cloud Run currently ignores this setting, and deletes in the background. */
   propagationPolicy?: string | undefined;
 }
 export interface DeleteProjectsLocationsServicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Not supported, and ignored by Cloud Run. */
-  apiVersion?: string | undefined;
   /** Required. The fully qualified name of the service to delete. It can be any of the following forms: * `namespaces/{project_id_or_number}/services/{service_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/services/{service_name}` * `projects/{project_id_or_number}/regions/{region}/services/{service_name}` */
   name: string;
   /** Not supported, and ignored by Cloud Run. */
-  propagationPolicy?: string | undefined;
+  apiVersion?: string | undefined;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
   /** Not supported, and ignored by Cloud Run. */
   kind?: string | undefined;
+  /** Not supported, and ignored by Cloud Run. */
+  propagationPolicy?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1095,27 +1095,6 @@ export interface GetIamPolicyProjectsLocationsInstancesRequest {
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface Expr {
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-}
-/** Associates `members`, or principals, with a `role`. */
-export interface Binding {
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
-}
-export type BindingList = Array<Binding>;
 export type AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
@@ -1123,46 +1102,67 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** The log type that this config enables. */
-  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
   /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
   exemptedMembers?: StringList | undefined;
+  /** The log type that this config enables. */
+  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
 export interface AuditConfig {
-  /** The configuration for logging of each type of permission. */
-  auditLogConfigs?: AuditLogConfigList | undefined;
   /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
   service?: string | undefined;
+  /** The configuration for logging of each type of permission. */
+  auditLogConfigs?: AuditLogConfigList | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface Expr {
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+}
+/** Associates `members`, or principals, with a `role`. */
+export interface Binding {
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+}
+export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsServicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetIamPolicyProjectsLocationsWorkerpoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1185,27 +1185,27 @@ export interface ConfigurationSpec {
 }
 /** ConfigurationStatus communicates the observed state of the Configuration (from the controller). */
 export interface ConfigurationStatus {
-  /** Conditions communicate information about ongoing/complete reconciliation processes that bring the "spec" inline with the observed state of the world. */
-  conditions?: GoogleCloudRunV1ConditionList | undefined;
   /** LatestCreatedRevisionName is the last revision that was created from this Configuration. It might not be ready yet, so for the latest ready revision, use LatestReadyRevisionName. */
   latestCreatedRevisionName?: string | undefined;
-  /** ObservedGeneration is the 'Generation' of the Configuration that was last processed by the controller. The observed generation is updated even if the controller failed to process the spec and create the Revision. Clients polling for completed reconciliation should poll until observedGeneration = metadata.generation, and the Ready condition's status is True or False. */
-  observedGeneration?: number | undefined;
+  /** Conditions communicate information about ongoing/complete reconciliation processes that bring the "spec" inline with the observed state of the world. */
+  conditions?: GoogleCloudRunV1ConditionList | undefined;
   /** LatestReadyRevisionName holds the name of the latest Revision stamped out from this Configuration that has had its "Ready" condition become "True". */
   latestReadyRevisionName?: string | undefined;
+  /** ObservedGeneration is the 'Generation' of the Configuration that was last processed by the controller. The observed generation is updated even if the controller failed to process the spec and create the Revision. Clients polling for completed reconciliation should poll until observedGeneration = metadata.generation, and the Ready condition's status is True or False. */
+  observedGeneration?: number | undefined;
 }
 /** Configuration represents the "floating HEAD" of a linear history of Revisions, and optionally how the containers those revisions reference are built. Users create new Revisions by updating the Configuration's spec. The "latest created" revision's name is available under status, as is the "latest ready" revision's name. */
 export interface Configuration {
-  /** The API version for this call such as "serving.knative.dev/v1". */
-  apiVersion?: string | undefined;
   /** Spec holds the desired state of the Configuration (from the client). */
   spec?: ConfigurationSpec | undefined;
-  /** Status communicates the observed state of the Configuration (from the controller). */
-  status?: ConfigurationStatus | undefined;
+  /** The API version for this call such as "serving.knative.dev/v1". */
+  apiVersion?: string | undefined;
   /** Metadata associated with this Configuration, including name, namespace, labels, and annotations. */
   metadata?: ObjectMeta | undefined;
   /** The kind of resource, in this case always "Configuration". */
   kind?: string | undefined;
+  /** Status communicates the observed state of the Configuration (from the controller). */
+  status?: ConfigurationStatus | undefined;
 }
 export interface GetNamespacesDomainmappingsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1239,10 +1239,10 @@ export interface GetNamespacesRevisionsRequest {
 }
 /** BuildStatus holds the status of a build. */
 export interface BuildStatus {
-  /** The log URL for the Cloud Build execution. */
-  cloudBuildLogUrl?: string | undefined;
   /** The message details of the build. */
   message?: string | undefined;
+  /** The log URL for the Cloud Build execution. */
+  cloudBuildLogUrl?: string | undefined;
   /** The status of the build. */
   status?: string | undefined;
 }
@@ -1250,39 +1250,39 @@ export interface BuildStatus {
 export interface ContainerStatus {
   /** ImageDigest holds the resolved digest for the image specified and resolved during the creation of Revision. This field holds the digest value regardless of whether a tag or digest was originally specified in the Container object. */
   imageDigest?: string | undefined;
-  /** The name of the container, if specified. */
-  name?: string | undefined;
   /** Output only. The build status of the container image. */
   buildStatus?: BuildStatus | undefined;
+  /** The name of the container, if specified. */
+  name?: string | undefined;
 }
 export type ContainerStatusList = Array<ContainerStatus>;
 /** RevisionStatus communicates the observed state of the Revision (from the controller). */
 export interface RevisionStatus {
+  /** Conditions communicate information about ongoing/complete reconciliation processes that bring the "spec" inline with the observed state of the world. As a Revision is being prepared, it will incrementally update conditions. Revision-specific conditions include: * `ResourcesAvailable`: `True` when underlying resources have been provisioned. * `ContainerHealthy`: `True` when the Revision readiness check completes. * `Active`: `True` when the Revision may receive traffic. */
+  conditions?: GoogleCloudRunV1ConditionList | undefined;
+  /** Optional. Specifies the generated logging url for this particular revision based on the revision url template specified in the controller's config. */
+  logUrl?: string | undefined;
   /** Output only. The configured number of instances running this revision. For Cloud Run, this only includes instances provisioned using the minScale annotation. It does not include instances created by autoscaling. */
   desiredReplicas?: number | undefined;
   /** ImageDigest holds the resolved digest for the image specified within .Spec.Container.Image. The digest is resolved during the creation of Revision. This field holds the digest value regardless of whether a tag or digest was originally specified in the Container object. */
   imageDigest?: string | undefined;
-  /** Output only. Status information for each of the specified containers. The status includes the resolved digest for specified images. */
-  containerStatuses?: ContainerStatusList | undefined;
-  /** Optional. Specifies the generated logging url for this particular revision based on the revision url template specified in the controller's config. */
-  logUrl?: string | undefined;
-  /** ObservedGeneration is the 'Generation' of the Revision that was last processed by the controller. Clients polling for completed reconciliation should poll until observedGeneration = metadata.generation, and the Ready condition's status is True or False. */
-  observedGeneration?: number | undefined;
   /** Not currently used by Cloud Run. */
   serviceName?: string | undefined;
-  /** Conditions communicate information about ongoing/complete reconciliation processes that bring the "spec" inline with the observed state of the world. As a Revision is being prepared, it will incrementally update conditions. Revision-specific conditions include: * `ResourcesAvailable`: `True` when underlying resources have been provisioned. * `ContainerHealthy`: `True` when the Revision readiness check completes. * `Active`: `True` when the Revision may receive traffic. */
-  conditions?: GoogleCloudRunV1ConditionList | undefined;
+  /** ObservedGeneration is the 'Generation' of the Revision that was last processed by the controller. Clients polling for completed reconciliation should poll until observedGeneration = metadata.generation, and the Ready condition's status is True or False. */
+  observedGeneration?: number | undefined;
+  /** Output only. Status information for each of the specified containers. The status includes the resolved digest for specified images. */
+  containerStatuses?: ContainerStatusList | undefined;
 }
 /** Revision is an immutable snapshot of code and configuration. A revision references one or more container images. Revisions are created by updates to a Service. */
 export interface Revision {
+  /** Status communicates the observed state of the Revision (from the controller). */
+  status?: RevisionStatus | undefined;
+  /** Metadata associated with this Revision, including name, namespace, labels, and annotations. */
+  metadata?: ObjectMeta | undefined;
   /** The API version for this call such as "serving.knative.dev/v1". */
   apiVersion?: string | undefined;
   /** The kind of this resource, in this case "Revision". */
   kind?: string | undefined;
-  /** Metadata associated with this Revision, including name, namespace, labels, and annotations. */
-  metadata?: ObjectMeta | undefined;
-  /** Status communicates the observed state of the Revision (from the controller). */
-  status?: RevisionStatus | undefined;
   /** Spec holds the desired state of the Revision (from the client). */
   spec?: RevisionSpec | undefined;
 }
@@ -1301,17 +1301,19 @@ export interface RouteSpec {
 export interface RouteStatus {
   /** URL holds the url that will distribute traffic over the provided traffic targets. It generally has the form: `https://{route-hash}-{project-hash}-{cluster-level-suffix}.a.run.app` */
   url?: string | undefined;
-  /** ObservedGeneration is the 'Generation' of the Route that was last processed by the controller. Clients polling for completed reconciliation should poll until observedGeneration = metadata.generation and the Ready condition's status is True or False. Note that providing a TrafficTarget that has latest_revision=True will result in a Route that does not increment either its metadata.generation or its observedGeneration, as new "latest ready" revisions from the Configuration are processed without an update to the Route's spec. */
-  observedGeneration?: number | undefined;
-  /** Conditions communicates information about ongoing/complete reconciliation processes that bring the "spec" inline with the observed state of the world. */
-  conditions?: GoogleCloudRunV1ConditionList | undefined;
-  /** Traffic holds the configured traffic distribution. These entries will always contain RevisionName references. When ConfigurationName appears in the spec, this will hold the LatestReadyRevisionName that was last observed. */
-  traffic?: TrafficTargetList | undefined;
   /** Similar to url, information on where the service is available on HTTP. */
   address?: Addressable | undefined;
+  /** ObservedGeneration is the 'Generation' of the Route that was last processed by the controller. Clients polling for completed reconciliation should poll until observedGeneration = metadata.generation and the Ready condition's status is True or False. Note that providing a TrafficTarget that has latest_revision=True will result in a Route that does not increment either its metadata.generation or its observedGeneration, as new "latest ready" revisions from the Configuration are processed without an update to the Route's spec. */
+  observedGeneration?: number | undefined;
+  /** Traffic holds the configured traffic distribution. These entries will always contain RevisionName references. When ConfigurationName appears in the spec, this will hold the LatestReadyRevisionName that was last observed. */
+  traffic?: TrafficTargetList | undefined;
+  /** Conditions communicates information about ongoing/complete reconciliation processes that bring the "spec" inline with the observed state of the world. */
+  conditions?: GoogleCloudRunV1ConditionList | undefined;
 }
 /** Route is responsible for configuring ingress over a collection of Revisions. Some of the Revisions a Route distributes traffic over may be specified by referencing the Configuration responsible for creating them; in these cases the Route is additionally responsible for monitoring the Configuration for "latest ready" revision changes, and smoothly rolling out latest revisions. Cloud Run currently supports referencing a single Configuration to automatically deploy the "latest ready" Revision from that Configuration. */
 export interface Route {
+  /** The kind of this resource, in this case always "Route". */
+  kind?: string | undefined;
   /** The API version for this call such as "serving.knative.dev/v1". */
   apiVersion?: string | undefined;
   /** Metadata associated with this Route, including name, namespace, labels, and annotations. */
@@ -1320,8 +1322,6 @@ export interface Route {
   spec?: RouteSpec | undefined;
   /** Status communicates the observed state of the Route (from the controller). */
   status?: RouteStatus | undefined;
-  /** The kind of this resource, in this case always "Route". */
-  kind?: string | undefined;
 }
 export interface GetNamespacesServicesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1341,51 +1341,51 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface GoogleRpcStatus {
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** Result of a task attempt. */
 export interface TaskAttemptResult {
   /** Optional. The status of this attempt. If the status code is OK, then the attempt succeeded. */
   status?: GoogleRpcStatus | undefined;
-  /** Optional. Termination signal of the container. This is set to non-zero if the container is terminated by the system. At most one of exit_code or term_signal will be set. */
-  termSignal?: number | undefined;
   /** Optional. The exit code of this attempt. This may be unset if the container was unable to exit cleanly with a code due to some other failure. See status field for possible failure details. At most one of exit_code or term_signal will be set. */
   exitCode?: number | undefined;
+  /** Optional. Termination signal of the container. This is set to non-zero if the container is terminated by the system. At most one of exit_code or term_signal will be set. */
+  termSignal?: number | undefined;
 }
 /** TaskStatus represents the status of a task. */
 export interface TaskStatus {
-  /** Optional. The number of times this task was retried. Instances are retried when they fail up to the maxRetries limit. */
-  retried?: number | undefined;
-  /** Optional. Conditions communicate information about ongoing/complete reconciliation processes that bring the "spec" inline with the observed state of the world. Task-specific conditions include: * `Started`: `True` when the task has started to execute. * `Completed`: `True` when the task has succeeded. `False` when the task has failed. */
-  conditions?: GoogleCloudRunV1ConditionList | undefined;
-  /** Required. Index of the task, unique per execution, and beginning at 0. */
-  index?: number | undefined;
   /** Optional. Represents time when the task was completed. It is not guaranteed to be set in happens-before order across separate operations. It is represented in RFC3339 form and is in UTC. */
   completionTime?: string | undefined;
-  /** Optional. Result of the last attempt of this task. */
-  lastAttemptResult?: TaskAttemptResult | undefined;
+  /** Optional. Conditions communicate information about ongoing/complete reconciliation processes that bring the "spec" inline with the observed state of the world. Task-specific conditions include: * `Started`: `True` when the task has started to execute. * `Completed`: `True` when the task has succeeded. `False` when the task has failed. */
+  conditions?: GoogleCloudRunV1ConditionList | undefined;
+  /** Optional. The number of times this task was retried. Instances are retried when they fail up to the maxRetries limit. */
+  retried?: number | undefined;
+  /** Required. Index of the task, unique per execution, and beginning at 0. */
+  index?: number | undefined;
   /** Optional. URI where logs for this task can be found in Cloud Console. */
   logUri?: string | undefined;
-  /** Optional. The 'generation' of the task that was last processed by the controller. */
-  observedGeneration?: number | undefined;
+  /** Optional. Result of the last attempt of this task. */
+  lastAttemptResult?: TaskAttemptResult | undefined;
   /** Optional. Represents time when the task started to run. It is not guaranteed to be set in happens-before order across separate operations. It is represented in RFC3339 form and is in UTC. */
   startTime?: string | undefined;
+  /** Optional. The 'generation' of the task that was last processed by the controller. */
+  observedGeneration?: number | undefined;
 }
 /** Task represents a single run of a container to completion. */
 export interface Task {
-  /** Optional. Specification of the desired behavior of a task. */
-  spec?: TaskSpec | undefined;
-  /** Optional. Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. */
-  kind?: string | undefined;
-  /** Optional. APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. */
-  apiVersion?: string | undefined;
-  /** Optional. Standard object's metadata. */
-  metadata?: ObjectMeta | undefined;
   /** Output only. Current status of a task. */
   status?: TaskStatus | undefined;
+  /** Optional. Standard object's metadata. */
+  metadata?: ObjectMeta | undefined;
+  /** Optional. APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. */
+  apiVersion?: string | undefined;
+  /** Optional. Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. */
+  kind?: string | undefined;
+  /** Optional. Specification of the desired behavior of a task. */
+  spec?: TaskSpec | undefined;
 }
 export interface GetNamespacesWorkerpoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1415,14 +1415,14 @@ export interface GetProjectsLocationsOperationsRequest {
 export interface GoogleLongrunningOperation {
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: GoogleRpcStatus | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: GoogleRpcStatus | undefined;
 }
 export interface GetProjectsLocationsRevisionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1445,12 +1445,12 @@ export interface GetProjectsLocationsServicesRequest {
 export interface ListNamespacesAuthorizeddomainsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
-  /** Maximum results to return per page. */
-  pageSize?: number | undefined;
   /** Name of the parent Project resource. Example: `projects/myproject`. */
   parent: string;
+  /** Maximum results to return per page. */
+  pageSize?: number | undefined;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
 }
 /** A domain that a user has been authorized to administer. To authorize use of a domain, verify ownership via [Search Console](https://search.google.com/search-console/welcome). */
 export interface AuthorizedDomain {
@@ -1462,84 +1462,90 @@ export interface AuthorizedDomain {
 export type AuthorizedDomainList = Array<AuthorizedDomain>;
 /** A list of Authorized Domains. */
 export interface ListAuthorizedDomainsResponse {
-  /** The authorized domains belonging to the user. */
-  domains?: AuthorizedDomainList | undefined;
   /** Continuation token for fetching the next page of results. */
   nextPageToken?: string | undefined;
+  /** The authorized domains belonging to the user. */
+  domains?: AuthorizedDomainList | undefined;
 }
 export interface ListNamespacesConfigurationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Not supported by Cloud Run. */
-  fieldSelector?: string | undefined;
-  /** Optional. The maximum number of the records that should be returned. */
-  limit?: number | undefined;
   /** Optional. Encoded string to continue paging. */
   continue?: string | undefined;
-  /** Not supported by Cloud Run. */
-  watch?: boolean | undefined;
+  /** Optional. The maximum number of the records that should be returned. */
+  limit?: number | undefined;
   /** Not supported by Cloud Run. */
   resourceVersion?: string | undefined;
-  /** The namespace from which the configurations should be listed. For Cloud Run, replace {namespace_id} with the project ID or number. */
-  parent: string;
-  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
-  labelSelector?: string | undefined;
   /** Not supported by Cloud Run. */
   includeUninitialized?: boolean | undefined;
+  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
+  labelSelector?: string | undefined;
+  /** The namespace from which the configurations should be listed. For Cloud Run, replace {namespace_id} with the project ID or number. */
+  parent: string;
+  /** Not supported by Cloud Run. */
+  fieldSelector?: string | undefined;
+  /** Not supported by Cloud Run. */
+  watch?: boolean | undefined;
 }
 export type ConfigurationList = Array<Configuration>;
 /** ListConfigurationsResponse is a list of Configuration resources. */
 export interface ListConfigurationsResponse {
   /** List of Configurations. */
   items?: ConfigurationList | undefined;
-  /** Metadata associated with this Configuration list. */
-  metadata?: ListMeta | undefined;
   /** The kind of this resource, in this case "ConfigurationList". */
   kind?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
+  /** Metadata associated with this Configuration list. */
+  metadata?: ListMeta | undefined;
   /** The API version for this call such as "serving.knative.dev/v1". */
   apiVersion?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListNamespacesDomainmappingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
-  resourceVersion?: string | undefined;
   /** Optional. The maximum number of records that should be returned. */
   limit?: number | undefined;
-  /** Required. The namespace from which the domain mappings should be listed. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
-  parent: string;
-  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
-  labelSelector?: string | undefined;
-  /** Allows to filter resources based on a specific value for a field name. Send this in a query string format. i.e. 'metadata.name%3Dlorem'. Not currently used by Cloud Run. */
-  fieldSelector?: string | undefined;
   /** Optional. Encoded string to continue paging. */
   continue?: string | undefined;
+  /** Required. The namespace from which the domain mappings should be listed. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
+  parent: string;
+  /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
+  resourceVersion?: string | undefined;
+  /** Allows to filter resources based on a specific value for a field name. Send this in a query string format. i.e. 'metadata.name%3Dlorem'. Not currently used by Cloud Run. */
+  fieldSelector?: string | undefined;
   /** Not currently used by Cloud Run. */
   includeUninitialized?: boolean | undefined;
   /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
   watch?: boolean | undefined;
+  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
+  labelSelector?: string | undefined;
 }
 export type DomainMappingList = Array<DomainMapping>;
 /** ListDomainMappingsResponse is a list of DomainMapping resources. */
 export interface ListDomainMappingsResponse {
-  /** The API version for this call such as "domains.cloudrun.com/v1". */
-  apiVersion?: string | undefined;
   /** List of DomainMappings. */
   items?: DomainMappingList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
-  /** The kind of this resource, in this case "DomainMappingList". */
-  kind?: string | undefined;
   /** Metadata associated with this DomainMapping list. */
   metadata?: ListMeta | undefined;
+  /** The kind of this resource, in this case "DomainMappingList". */
+  kind?: string | undefined;
+  /** The API version for this call such as "domains.cloudrun.com/v1". */
+  apiVersion?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListNamespacesExecutionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. The maximum number of the records that should be returned. */
+  limit?: number | undefined;
   /** Optional. Not supported by Cloud Run. */
-  fieldSelector?: string | undefined;
+  includeUninitialized?: boolean | undefined;
+  /** Optional. Optional encoded string to continue paging. */
+  continue?: string | undefined;
+  /** Optional. Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
+  labelSelector?: string | undefined;
   /** Required. The namespace from which the executions should be listed. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   parent: string;
   /** Optional. Not supported by Cloud Run. */
@@ -1547,57 +1553,51 @@ export interface ListNamespacesExecutionsRequest {
   /** Optional. Not supported by Cloud Run. */
   resourceVersion?: string | undefined;
   /** Optional. Not supported by Cloud Run. */
-  includeUninitialized?: boolean | undefined;
-  /** Optional. The maximum number of the records that should be returned. */
-  limit?: number | undefined;
-  /** Optional. Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
-  labelSelector?: string | undefined;
-  /** Optional. Optional encoded string to continue paging. */
-  continue?: string | undefined;
+  fieldSelector?: string | undefined;
 }
 export type ExecutionList = Array<Execution>;
 /** ListExecutionsResponse is a list of Executions resources. */
 export interface ListExecutionsResponse {
-  /** The kind of this resource, in this case "ExecutionsList". */
-  kind?: string | undefined;
   /** Metadata associated with this executions list. */
   metadata?: ListMeta | undefined;
+  /** The API version for this call such as "run.googleapis.com/v1". */
+  apiVersion?: string | undefined;
+  /** The kind of this resource, in this case "ExecutionsList". */
+  kind?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** List of Executions. */
   items?: ExecutionList | undefined;
-  /** The API version for this call such as "run.googleapis.com/v1". */
-  apiVersion?: string | undefined;
 }
 export interface ListNamespacesInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Not supported by Cloud Run. */
   fieldSelector?: string | undefined;
-  /** Optional. Not supported by Cloud Run. */
-  watch?: boolean | undefined;
-  /** Optional. Not supported by Cloud Run. */
-  includeUninitialized?: boolean | undefined;
-  /** Optional. Optional encoded string to continue paging. */
-  continue?: string | undefined;
-  /** Optional. Not supported by Cloud Run. */
-  resourceVersion?: string | undefined;
   /** Required. The parent from where the resources should be listed. In Cloud Run, it may be one of the following: * `{project_id_or_number}` * `namespaces/{project_id_or_number}` * `namespaces/{project_id_or_number}/instances` * `projects/{project_id_or_number}/locations/{region}` * `projects/{project_id_or_number}/regions/{region}` Parent resource namespace. */
   parent: string;
-  /** Optional. The maximum number of records that should be returned. */
-  limit?: number | undefined;
   /** Optional. Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
   labelSelector?: string | undefined;
+  /** Optional. Not supported by Cloud Run. */
+  includeUninitialized?: boolean | undefined;
+  /** Optional. The maximum number of records that should be returned. */
+  limit?: number | undefined;
+  /** Optional. Not supported by Cloud Run. */
+  resourceVersion?: string | undefined;
+  /** Optional. Not supported by Cloud Run. */
+  watch?: boolean | undefined;
+  /** Optional. Optional encoded string to continue paging. */
+  continue?: string | undefined;
 }
 export type InstanceList = Array<Instance>;
 /** ListInstancesResponse is a list of Instances resources. */
 export interface ListInstancesResponse {
-  /** List of Instances. */
-  items?: InstanceList | undefined;
   /** The kind of this resource, in this case "InstancesList". */
   kind?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** List of Instances. */
+  items?: InstanceList | undefined;
   /** Metadata associated with this Instances list. */
   metadata?: ListMeta | undefined;
   /** The API version for this call such as "run.googleapis.com/v1". */
@@ -1608,18 +1608,18 @@ export interface ListNamespacesJobsRequest {
   fields?: string | undefined;
   /** Optional. Not supported by Cloud Run. */
   fieldSelector?: string | undefined;
+  /** Required. The namespace from which the jobs should be listed. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
+  parent: string;
+  /** Optional. Not supported by Cloud Run. */
+  watch?: boolean | undefined;
+  /** Optional. Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
+  labelSelector?: string | undefined;
   /** Optional. Optional encoded string to continue paging. */
   continue?: string | undefined;
   /** Optional. Not supported by Cloud Run. */
   includeUninitialized?: boolean | undefined;
-  /** Optional. Not supported by Cloud Run. */
-  watch?: boolean | undefined;
-  /** Required. The namespace from which the jobs should be listed. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
-  parent: string;
   /** Optional. The maximum number of records that should be returned. */
   limit?: number | undefined;
-  /** Optional. Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
-  labelSelector?: string | undefined;
   /** Optional. Not supported by Cloud Run. */
   resourceVersion?: string | undefined;
 }
@@ -1628,196 +1628,196 @@ export type JobList = Array<Job>;
 export interface ListJobsResponse {
   /** List of Jobs. */
   items?: JobList | undefined;
-  /** Metadata associated with this jobs list. */
-  metadata?: ListMeta | undefined;
-  /** The kind of this resource, in this case "JobsList". */
-  kind?: string | undefined;
   /** The API version for this call such as "run.googleapis.com/v1". */
   apiVersion?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** Metadata associated with this jobs list. */
+  metadata?: ListMeta | undefined;
+  /** The kind of this resource, in this case "JobsList". */
+  kind?: string | undefined;
 }
 export interface ListNamespacesRevisionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
-  labelSelector?: string | undefined;
-  /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
-  watch?: boolean | undefined;
   /** Not currently used by Cloud Run. */
   includeUninitialized?: boolean | undefined;
-  /** The namespace from which the revisions should be listed. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
-  parent: string;
-  /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
-  resourceVersion?: string | undefined;
-  /** Optional. Encoded string to continue paging. */
-  continue?: string | undefined;
   /** Allows to filter resources based on a specific value for a field name. Send this in a query string format. i.e. 'metadata.name%3Dlorem'. Not currently used by Cloud Run. */
   fieldSelector?: string | undefined;
   /** Optional. The maximum number of records that should be returned. */
   limit?: number | undefined;
+  /** The namespace from which the revisions should be listed. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
+  parent: string;
+  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
+  labelSelector?: string | undefined;
+  /** Optional. Encoded string to continue paging. */
+  continue?: string | undefined;
+  /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
+  resourceVersion?: string | undefined;
+  /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
+  watch?: boolean | undefined;
 }
 export type RevisionList = Array<Revision>;
 /** ListRevisionsResponse is a list of Revision resources. */
 export interface ListRevisionsResponse {
-  /** List of Revisions. */
-  items?: RevisionList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The kind of this resource, in this case "RevisionList". */
   kind?: string | undefined;
-  /** The API version for this call such as "serving.knative.dev/v1". */
-  apiVersion?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** List of Revisions. */
+  items?: RevisionList | undefined;
   /** Metadata associated with this revision list. */
   metadata?: ListMeta | undefined;
+  /** The API version for this call such as "serving.knative.dev/v1". */
+  apiVersion?: string | undefined;
 }
 export interface ListNamespacesRoutesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of records that should be returned. */
-  limit?: number | undefined;
-  /** Allows to filter resources based on a specific value for a field name. Send this in a query string format. i.e. 'metadata.name%3Dlorem'. Not currently used by Cloud Run. */
-  fieldSelector?: string | undefined;
-  /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
-  resourceVersion?: string | undefined;
-  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
-  labelSelector?: string | undefined;
-  /** Optional. Encoded string to continue paging. */
-  continue?: string | undefined;
-  /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
-  watch?: boolean | undefined;
-  /** Not currently used by Cloud Run. */
-  includeUninitialized?: boolean | undefined;
   /** The namespace from which the routes should be listed. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   parent: string;
+  /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
+  resourceVersion?: string | undefined;
+  /** Optional. The maximum number of records that should be returned. */
+  limit?: number | undefined;
+  /** Not currently used by Cloud Run. */
+  includeUninitialized?: boolean | undefined;
+  /** Optional. Encoded string to continue paging. */
+  continue?: string | undefined;
+  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
+  labelSelector?: string | undefined;
+  /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
+  watch?: boolean | undefined;
+  /** Allows to filter resources based on a specific value for a field name. Send this in a query string format. i.e. 'metadata.name%3Dlorem'. Not currently used by Cloud Run. */
+  fieldSelector?: string | undefined;
 }
 export type RouteList = Array<Route>;
 /** ListRoutesResponse is a list of Route resources. */
 export interface ListRoutesResponse {
-  /** List of Routes. */
-  items?: RouteList | undefined;
-  /** Metadata associated with this Route list. */
-  metadata?: ListMeta | undefined;
-  /** The API version for this call such as "serving.knative.dev/v1". */
-  apiVersion?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The kind of this resource, in this case always "RouteList". */
   kind?: string | undefined;
+  /** The API version for this call such as "serving.knative.dev/v1". */
+  apiVersion?: string | undefined;
+  /** Metadata associated with this Route list. */
+  metadata?: ListMeta | undefined;
+  /** List of Routes. */
+  items?: RouteList | undefined;
 }
 export interface ListNamespacesServicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Not supported, and ignored by Cloud Run. */
-  resourceVersion?: string | undefined;
-  /** Not supported, and ignored by Cloud Run. */
   includeUninitialized?: boolean | undefined;
-  /** Encoded string to continue paging. */
-  continue?: string | undefined;
-  /** Required. The parent from where the resources should be listed. In Cloud Run, it may be one of the following: * `{project_id_or_number}` * `namespaces/{project_id_or_number}` * `namespaces/{project_id_or_number}/services` * `projects/{project_id_or_number}/locations/{region}` * `projects/{project_id_or_number}/regions/{region}` */
-  parent: string;
   /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
   labelSelector?: string | undefined;
-  /** The maximum number of records that should be returned. */
-  limit?: number | undefined;
-  /** Not supported, and ignored by Cloud Run. */
-  watch?: boolean | undefined;
   /** Not supported, and ignored by Cloud Run. */
   fieldSelector?: string | undefined;
+  /** The maximum number of records that should be returned. */
+  limit?: number | undefined;
+  /** Required. The parent from where the resources should be listed. In Cloud Run, it may be one of the following: * `{project_id_or_number}` * `namespaces/{project_id_or_number}` * `namespaces/{project_id_or_number}/services` * `projects/{project_id_or_number}/locations/{region}` * `projects/{project_id_or_number}/regions/{region}` */
+  parent: string;
+  /** Not supported, and ignored by Cloud Run. */
+  resourceVersion?: string | undefined;
+  /** Encoded string to continue paging. */
+  continue?: string | undefined;
+  /** Not supported, and ignored by Cloud Run. */
+  watch?: boolean | undefined;
 }
 export type ServiceList = Array<Service>;
 /** A list of Service resources. */
 export interface ListServicesResponse {
-  /** The API version for this call; returns "serving.knative.dev/v1". */
-  apiVersion?: string | undefined;
-  /** Metadata associated with this Service list. */
-  metadata?: ListMeta | undefined;
   /** For calls against the global endpoint, returns the list of Cloud locations that could not be reached. For regional calls, this field is not used. */
   unreachable?: StringList | undefined;
-  /** The kind of this resource; returns "ServiceList". */
-  kind?: string | undefined;
+  /** Metadata associated with this Service list. */
+  metadata?: ListMeta | undefined;
+  /** The API version for this call; returns "serving.knative.dev/v1". */
+  apiVersion?: string | undefined;
   /** List of Services. */
   items?: ServiceList | undefined;
+  /** The kind of this resource; returns "ServiceList". */
+  kind?: string | undefined;
 }
 export interface ListNamespacesTasksRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Not supported by Cloud Run. */
   fieldSelector?: string | undefined;
+  /** Optional. Not supported by Cloud Run. */
+  resourceVersion?: string | undefined;
   /** Optional. The maximum number of records that should be returned. */
   limit?: number | undefined;
+  /** Optional. Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. For example, to list all tasks of execution "foo" in succeeded state: `run.googleapis.com/execution=foo,run.googleapis.com/runningState=Succeeded`. Supported states are: * `Pending`: Initial state of all tasks. The task has not yet started but eventually will. * `Running`: Container instances for this task are running or will be running shortly. * `Succeeded`: No more container instances to run for the task, and the last attempt succeeded. * `Failed`: No more container instances to run for the task, and the last attempt failed. This task has run out of retry attempts. * `Cancelled`: Task was running but got stopped because its parent execution has been aborted. * `Abandoned`: The task has not yet started and never will because its parent execution has been aborted. */
+  labelSelector?: string | undefined;
+  /** Required. The namespace from which the tasks should be listed. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
+  parent: string;
+  /** Optional. Optional encoded string to continue paging. */
+  continue?: string | undefined;
   /** Optional. Not supported by Cloud Run. */
   includeUninitialized?: boolean | undefined;
   /** Optional. Not supported by Cloud Run. */
-  resourceVersion?: string | undefined;
-  /** Optional. Optional encoded string to continue paging. */
-  continue?: string | undefined;
-  /** Required. The namespace from which the tasks should be listed. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
-  parent: string;
-  /** Optional. Not supported by Cloud Run. */
   watch?: boolean | undefined;
-  /** Optional. Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. For example, to list all tasks of execution "foo" in succeeded state: `run.googleapis.com/execution=foo,run.googleapis.com/runningState=Succeeded`. Supported states are: * `Pending`: Initial state of all tasks. The task has not yet started but eventually will. * `Running`: Container instances for this task are running or will be running shortly. * `Succeeded`: No more container instances to run for the task, and the last attempt succeeded. * `Failed`: No more container instances to run for the task, and the last attempt failed. This task has run out of retry attempts. * `Cancelled`: Task was running but got stopped because its parent execution has been aborted. * `Abandoned`: The task has not yet started and never will because its parent execution has been aborted. */
-  labelSelector?: string | undefined;
 }
 export type TaskList = Array<Task>;
 /** ListTasksResponse is a list of Tasks resources. */
 export interface ListTasksResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
-  /** Metadata associated with this tasks list. */
-  metadata?: ListMeta | undefined;
-  /** The API version for this call such as "run.googleapis.com/v1". */
-  apiVersion?: string | undefined;
   /** List of Tasks. */
   items?: TaskList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** The API version for this call such as "run.googleapis.com/v1". */
+  apiVersion?: string | undefined;
+  /** Metadata associated with this tasks list. */
+  metadata?: ListMeta | undefined;
   /** The kind of this resource, in this case "TasksList". */
   kind?: string | undefined;
 }
 export interface ListNamespacesWorkerpoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent from where the resources should be listed. In Cloud Run, it may be one of the following: * `{project_id_or_number}` * `namespaces/{project_id_or_number}` * `namespaces/{project_id_or_number}/workerpools` * `projects/{project_id_or_number}/locations/{region}` * `projects/{project_id_or_number}/regions/{region}` */
-  parent: string;
-  /** =, !=, exists, in, and notIn. */
-  labelSelector?: string | undefined;
   /** The maximum number of records that should be returned. */
   limit?: number | undefined;
+  /** =, !=, exists, in, and notIn. */
+  labelSelector?: string | undefined;
   /** Encoded string to continue paging. */
   continue?: string | undefined;
+  /** Required. The parent from where the resources should be listed. In Cloud Run, it may be one of the following: * `{project_id_or_number}` * `namespaces/{project_id_or_number}` * `namespaces/{project_id_or_number}/workerpools` * `projects/{project_id_or_number}/locations/{region}` * `projects/{project_id_or_number}/regions/{region}` */
+  parent: string;
 }
 export type WorkerPoolList = Array<WorkerPool>;
 /** A list of WorkerPool resources. */
 export interface ListWorkerPoolsResponse {
-  /** Metadata associated with this WorkerPool list. */
-  metadata?: ListMeta | undefined;
   /** The API version for this call; returns "run.googleapis.com/v1". */
   apiVersion?: string | undefined;
   /** For calls against the global endpoint, returns the list of Cloud locations that could not be reached. For regional calls, this field is not used. */
   unreachable?: StringList | undefined;
-  /** List of WorkerPools. */
-  items?: WorkerPoolList | undefined;
   /** The kind of this resource; returns "WorkerPoolList". */
   kind?: string | undefined;
+  /** List of WorkerPools. */
+  items?: WorkerPoolList | undefined;
+  /** Metadata associated with this WorkerPool list. */
+  metadata?: ListMeta | undefined;
 }
 export interface ListProjectsAuthorizeddomainsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Name of the parent Project resource. Example: `projects/myproject`. */
   parent: string;
-  /** Maximum results to return per page. */
-  pageSize?: number | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
+  /** Maximum results to return per page. */
+  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
@@ -1827,12 +1827,12 @@ export interface ListProjectsLocationsRequest {
 export interface Location {
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
 }
@@ -1847,12 +1847,12 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsAuthorizeddomainsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
   /** Name of the parent Project resource. Example: `projects/myproject`. */
   parent: string;
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsConfigurationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1860,51 +1860,51 @@ export interface ListProjectsLocationsConfigurationsRequest {
   /** Not supported by Cloud Run. */
   resourceVersion?: string | undefined;
   /** Not supported by Cloud Run. */
-  fieldSelector?: string | undefined;
-  /** Optional. The maximum number of the records that should be returned. */
-  limit?: number | undefined;
-  /** Optional. Encoded string to continue paging. */
-  continue?: string | undefined;
-  /** Not supported by Cloud Run. */
   includeUninitialized?: boolean | undefined;
+  /** Not supported by Cloud Run. */
+  fieldSelector?: string | undefined;
   /** The namespace from which the configurations should be listed. For Cloud Run, replace {namespace_id} with the project ID or number. */
   parent: string;
   /** Not supported by Cloud Run. */
   watch?: boolean | undefined;
   /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
   labelSelector?: string | undefined;
+  /** Optional. Encoded string to continue paging. */
+  continue?: string | undefined;
+  /** Optional. The maximum number of the records that should be returned. */
+  limit?: number | undefined;
 }
 export interface ListProjectsLocationsDomainmappingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of records that should be returned. */
-  limit?: number | undefined;
-  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
-  labelSelector?: string | undefined;
-  /** Optional. Encoded string to continue paging. */
-  continue?: string | undefined;
-  /** Not currently used by Cloud Run. */
-  includeUninitialized?: boolean | undefined;
-  /** Allows to filter resources based on a specific value for a field name. Send this in a query string format. i.e. 'metadata.name%3Dlorem'. Not currently used by Cloud Run. */
-  fieldSelector?: string | undefined;
-  /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
-  watch?: boolean | undefined;
-  /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
-  resourceVersion?: string | undefined;
   /** Required. The namespace from which the domain mappings should be listed. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   parent: string;
+  /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
+  watch?: boolean | undefined;
+  /** Allows to filter resources based on a specific value for a field name. Send this in a query string format. i.e. 'metadata.name%3Dlorem'. Not currently used by Cloud Run. */
+  fieldSelector?: string | undefined;
+  /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
+  resourceVersion?: string | undefined;
+  /** Optional. The maximum number of records that should be returned. */
+  limit?: number | undefined;
+  /** Not currently used by Cloud Run. */
+  includeUninitialized?: boolean | undefined;
+  /** Optional. Encoded string to continue paging. */
+  continue?: string | undefined;
+  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
+  labelSelector?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. To query for all of the operations for a project. */
-  name: string;
-  /** Token identifying which result to start with, which is returned by a previous list call. */
-  pageToken?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** Required. To query for all of the operations for a project. */
+  name: string;
   /** Optional. A filter for matching the completed or in-progress operations. The supported formats of *filter* are: To query for only completed operations: done:true To query for only ongoing operations: done:false Must be empty to query for all of the latest operations for the given parent project. */
   filter?: string | undefined;
+  /** Token identifying which result to start with, which is returned by a previous list call. */
+  pageToken?: string | undefined;
   /** The maximum number of records that should be returned. Requested page size cannot exceed 100. If not set or set to less than or equal to 0, the default page size is 100. . */
   pageSize?: number | undefined;
 }
@@ -1913,70 +1913,70 @@ export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 export interface GoogleLongrunningListOperationsResponse {
   /** A list of operations that matches the specified filter in the request. */
   operations?: GoogleLongrunningOperationList | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRevisionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Encoded string to continue paging. */
+  continue?: string | undefined;
   /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
   labelSelector?: string | undefined;
-  /** Not currently used by Cloud Run. */
-  includeUninitialized?: boolean | undefined;
-  /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
-  watch?: boolean | undefined;
-  /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
-  resourceVersion?: string | undefined;
   /** The namespace from which the revisions should be listed. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   parent: string;
   /** Optional. The maximum number of records that should be returned. */
   limit?: number | undefined;
+  /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
+  resourceVersion?: string | undefined;
   /** Allows to filter resources based on a specific value for a field name. Send this in a query string format. i.e. 'metadata.name%3Dlorem'. Not currently used by Cloud Run. */
   fieldSelector?: string | undefined;
-  /** Optional. Encoded string to continue paging. */
-  continue?: string | undefined;
+  /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
+  watch?: boolean | undefined;
+  /** Not currently used by Cloud Run. */
+  includeUninitialized?: boolean | undefined;
 }
 export interface ListProjectsLocationsRoutesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of records that should be returned. */
-  limit?: number | undefined;
+  /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
+  watch?: boolean | undefined;
+  /** Not currently used by Cloud Run. */
+  includeUninitialized?: boolean | undefined;
+  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
+  labelSelector?: string | undefined;
+  /** Optional. Encoded string to continue paging. */
+  continue?: string | undefined;
   /** Allows to filter resources based on a specific value for a field name. Send this in a query string format. i.e. 'metadata.name%3Dlorem'. Not currently used by Cloud Run. */
   fieldSelector?: string | undefined;
   /** The namespace from which the routes should be listed. For Cloud Run (fully managed), replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
   parent: string;
-  /** Not currently used by Cloud Run. */
-  includeUninitialized?: boolean | undefined;
-  /** Optional. Encoded string to continue paging. */
-  continue?: string | undefined;
-  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
-  labelSelector?: string | undefined;
-  /** Flag that indicates that the client expects to watch this resource as well. Not currently used by Cloud Run. */
-  watch?: boolean | undefined;
   /** The baseline resource version from which the list or watch operation should start. Not currently used by Cloud Run. */
   resourceVersion?: string | undefined;
+  /** Optional. The maximum number of records that should be returned. */
+  limit?: number | undefined;
 }
 export interface ListProjectsLocationsServicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Encoded string to continue paging. */
-  continue?: string | undefined;
+  /** Not supported, and ignored by Cloud Run. */
+  resourceVersion?: string | undefined;
+  /** Required. The parent from where the resources should be listed. In Cloud Run, it may be one of the following: * `{project_id_or_number}` * `namespaces/{project_id_or_number}` * `namespaces/{project_id_or_number}/services` * `projects/{project_id_or_number}/locations/{region}` * `projects/{project_id_or_number}/regions/{region}` */
+  parent: string;
+  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
+  labelSelector?: string | undefined;
+  /** Not supported, and ignored by Cloud Run. */
+  includeUninitialized?: boolean | undefined;
+  /** The maximum number of records that should be returned. */
+  limit?: number | undefined;
   /** Not supported, and ignored by Cloud Run. */
   fieldSelector?: string | undefined;
   /** Not supported, and ignored by Cloud Run. */
   watch?: boolean | undefined;
-  /** Required. The parent from where the resources should be listed. In Cloud Run, it may be one of the following: * `{project_id_or_number}` * `namespaces/{project_id_or_number}` * `namespaces/{project_id_or_number}/services` * `projects/{project_id_or_number}/locations/{region}` * `projects/{project_id_or_number}/regions/{region}` */
-  parent: string;
-  /** Not supported, and ignored by Cloud Run. */
-  includeUninitialized?: boolean | undefined;
-  /** Allows to filter resources based on a label. Supported operations are =, !=, exists, in, and notIn. */
-  labelSelector?: string | undefined;
-  /** The maximum number of records that should be returned. */
-  limit?: number | undefined;
-  /** Not supported, and ignored by Cloud Run. */
-  resourceVersion?: string | undefined;
+  /** Encoded string to continue paging. */
+  continue?: string | undefined;
 }
 export interface ReplaceInstanceNamespacesInstancesRequest extends Instance {
   /** Selector specifying which fields to include in a partial response. */
@@ -1989,26 +1989,26 @@ export interface ReplaceInstanceNamespacesInstancesRequest extends Instance {
 export interface ReplaceJobNamespacesJobsRequest extends Job {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the job being replaced. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
-  name: string;
   /** Optional. Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
+  /** Required. The name of the job being replaced. Replace {namespace} with the project ID or number. It takes the form namespaces/{namespace}. For example: namespaces/PROJECT_ID */
+  name: string;
 }
 export interface ReplaceServiceNamespacesServicesRequest extends Service {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The fully qualified name of the service to replace. It can be any of the following forms: * `namespaces/{project_id_or_number}/services/{service_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/services/{service_name}` * `projects/{project_id_or_number}/regions/{region}/services/{service_name}` */
-  name: string;
   /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
   dryRun?: string | undefined;
+  /** Required. The fully qualified name of the service to replace. It can be any of the following forms: * `namespaces/{project_id_or_number}/services/{service_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/services/{service_name}` * `projects/{project_id_or_number}/regions/{region}/services/{service_name}` */
+  name: string;
 }
 export interface ReplaceServiceProjectsLocationsServicesRequest extends Service {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
-  dryRun?: string | undefined;
   /** Required. The fully qualified name of the service to replace. It can be any of the following forms: * `namespaces/{project_id_or_number}/services/{service_name}` (only when the `endpoint` is regional) * `projects/{project_id_or_number}/locations/{region}/services/{service_name}` * `projects/{project_id_or_number}/regions/{region}/services/{service_name}` */
   name: string;
+  /** Indicates that the server should validate the request and populate default values without persisting the request. Supported values: `all` */
+  dryRun?: string | undefined;
 }
 export interface ReplaceWorkerPoolNamespacesWorkerpoolsRequest extends WorkerPool {
   /** Selector specifying which fields to include in a partial response. */
@@ -2020,26 +2020,26 @@ export interface ReplaceWorkerPoolNamespacesWorkerpoolsRequest extends WorkerPoo
 }
 /** Per container override specification. */
 export interface ContainerOverride {
-  /** List of environment variables to set in the container. All specified environment variables are merged with existing environment variables. When the specified environment variables exist, these values override any existing values. */
-  env?: EnvVarList | undefined;
-  /** The name of the container specified as a DNS_LABEL. */
-  name?: string | undefined;
   /** Arguments to the entrypoint. The specified arguments replace and override any existing entrypoint arguments. Must be empty if `clear_args` is set to true. */
   args?: StringList | undefined;
   /** Optional. Set to True to clear all existing arguments. */
   clearArgs?: boolean | undefined;
+  /** List of environment variables to set in the container. All specified environment variables are merged with existing environment variables. When the specified environment variables exist, these values override any existing values. */
+  env?: EnvVarList | undefined;
+  /** The name of the container specified as a DNS_LABEL. */
+  name?: string | undefined;
 }
 export type ContainerOverrideList = Array<ContainerOverride>;
 /** RunJob Overrides that contains Execution fields to be overridden on the go. */
 export interface Overrides {
+  /** Duration in seconds the task may be active before the system will actively try to mark it failed and kill associated containers. Will replace existing timeout_seconds value. */
+  timeoutSeconds?: number | undefined;
+  /** The desired number of tasks the execution should run. Will replace existing task_count value. */
+  taskCount?: number | undefined;
   /** Optional. If true, the system will start the execution within the next 12 hours depending on available capacity. */
   delayExecution?: boolean | undefined;
   /** Per container override specification. */
   containerOverrides?: ContainerOverrideList | undefined;
-  /** The desired number of tasks the execution should run. Will replace existing task_count value. */
-  taskCount?: number | undefined;
-  /** Duration in seconds the task may be active before the system will actively try to mark it failed and kill associated containers. Will replace existing timeout_seconds value. */
-  timeoutSeconds?: number | undefined;
 }
 /** Request message for creating a new execution of a job. */
 export interface RunJobRequest {
@@ -3751,11 +3751,11 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          kind: S.optional(S.String.pipe(T.Query())),
           apiVersion: S.optional(S.String.pipe(T.Query())),
           propagationPolicy: S.optional(S.String.pipe(T.Query())),
-          dryRun: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          dryRun: S.optional(S.String.pipe(T.Query())),
+          kind: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3772,8 +3772,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           field: S.optional(S.String),
-          message: S.optional(S.String),
           reason: S.optional(S.String),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "StatusCause" });
     case 1:
@@ -3781,23 +3781,23 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          causes: S.optional(__S(97, __c3, 1)),
-          retryAfterSeconds: S.optional(S.Number),
           kind: S.optional(S.String),
-          group: S.optional(S.String),
+          retryAfterSeconds: S.optional(S.Number),
           uid: S.optional(S.String),
+          causes: S.optional(__S(97, __c3, 1)),
           name: S.optional(S.String),
+          group: S.optional(S.String),
         }),
       ).annotate({ identifier: "StatusDetails" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          details: S.optional(__S(98, __c3, 2)),
           code: S.optional(S.Number),
           status: S.optional(S.String),
-          reason: S.optional(S.String),
           metadata: S.optional(__S(128, __c4, 0)),
           message: S.optional(S.String),
-          details: S.optional(__S(98, __c3, 2)),
+          reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -3807,8 +3807,8 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceVersion: S.optional(S.String),
           selfLink: S.optional(S.String),
+          resourceVersion: S.optional(S.String),
           continue: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListMeta" });
@@ -3840,10 +3840,10 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          apiVersion: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           propagationPolicy: S.optional(S.String.pipe(T.Query())),
           kind: S.optional(S.String.pipe(T.Query())),
+          apiVersion: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3862,10 +3862,10 @@ function __c7(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           propagationPolicy: S.optional(S.String.pipe(T.Query())),
+          apiVersion: S.optional(S.String.pipe(T.Query())),
+          dryRun: S.optional(S.String.pipe(T.Query())),
           kind: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          dryRun: S.optional(S.String.pipe(T.Query())),
-          apiVersion: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3882,11 +3882,11 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          kind: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           apiVersion: S.optional(S.String.pipe(T.Query())),
           propagationPolicy: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           dryRun: S.optional(S.String.pipe(T.Query())),
+          kind: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3903,11 +3903,11 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          propagationPolicy: S.optional(S.String.pipe(T.Query())),
-          kind: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          apiVersion: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
+          kind: S.optional(S.String.pipe(T.Query())),
+          apiVersion: S.optional(S.String.pipe(T.Query())),
+          propagationPolicy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3924,8 +3924,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           dryRun: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3942,10 +3942,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          kind: S.optional(S.String.pipe(T.Query())),
-          dryRun: S.optional(S.String.pipe(T.Query())),
-          propagationPolicy: S.optional(S.String.pipe(T.Query())),
           apiVersion: S.optional(S.String.pipe(T.Query())),
+          kind: S.optional(S.String.pipe(T.Query())),
+          propagationPolicy: S.optional(S.String.pipe(T.Query())),
+          dryRun: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://run.googleapis.com/" }),
@@ -3972,10 +3972,10 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          dryRun: S.optional(S.String.pipe(T.Query())),
           kind: S.optional(S.String.pipe(T.Query())),
           apiVersion: S.optional(S.String.pipe(T.Query())),
+          dryRun: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           propagationPolicy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://run.googleapis.com/" }),
@@ -3989,11 +3989,11 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          apiVersion: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          propagationPolicy: S.optional(S.String.pipe(T.Query())),
+          apiVersion: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           kind: S.optional(S.String.pipe(T.Query())),
+          propagationPolicy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://run.googleapis.com/" }),
         ),
@@ -4023,47 +4023,47 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
-          expression: S.optional(S.String),
-          title: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Expr" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          role: S.optional(S.String),
-          members: S.optional(__S(1376, __c43, 0)),
-          condition: S.optional(__S(512, __c16, 0)),
-        }),
-      ).annotate({ identifier: "Binding" });
-    case 2:
-      return S.Array(__S(513, __c16, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          logType: S.optional(S.String),
           exemptedMembers: S.optional(__S(1376, __c43, 0)),
+          logType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
+    case 1:
+      return S.Array(__S(512, __c16, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(513, __c16, 1)),
+        }),
+      ).annotate({ identifier: "AuditConfig" });
+    case 3:
+      return S.Array(__S(514, __c16, 2));
     case 4:
-      return S.Array(__S(515, __c16, 3));
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          expression: S.optional(S.String),
+          description: S.optional(S.String),
+          location: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Expr" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          auditLogConfigs: S.optional(__S(516, __c16, 4)),
-          service: S.optional(S.String),
+          condition: S.optional(__S(516, __c16, 4)),
+          members: S.optional(__S(1376, __c43, 0)),
+          role: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AuditConfig" });
+      ).annotate({ identifier: "Binding" });
     case 6:
       return S.Array(__S(517, __c16, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          bindings: S.optional(__S(514, __c16, 2)),
-          auditConfigs: S.optional(__S(518, __c16, 6)),
+          auditConfigs: S.optional(__S(515, __c16, 3)),
+          bindings: S.optional(__S(518, __c16, 6)),
           version: S.optional(S.Number),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -4074,8 +4074,8 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4092,8 +4092,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4150,20 +4150,20 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          conditions: S.optional(__S(1441, __c45, 1)),
           latestCreatedRevisionName: S.optional(S.String),
-          observedGeneration: S.optional(S.Number),
+          conditions: S.optional(__S(1441, __c45, 1)),
           latestReadyRevisionName: S.optional(S.String),
+          observedGeneration: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ConfigurationStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          apiVersion: S.optional(S.String),
           spec: S.optional(__S(672, __c21, 0)),
-          status: S.optional(__S(673, __c21, 1)),
+          apiVersion: S.optional(S.String),
           metadata: S.optional(__S(1444, __c45, 4)),
           kind: S.optional(S.String),
+          status: S.optional(__S(673, __c21, 1)),
         }),
       ).annotate({ identifier: "Configuration" });
   }
@@ -4258,8 +4258,8 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cloudBuildLogUrl: S.optional(S.String),
           message: S.optional(S.String),
+          cloudBuildLogUrl: S.optional(S.String),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "BuildStatus" });
@@ -4267,8 +4267,8 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           imageDigest: S.optional(S.String),
-          name: S.optional(S.String),
           buildStatus: S.optional(__S(864, __c27, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContainerStatus" });
     case 2:
@@ -4276,22 +4276,22 @@ function __c27(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          conditions: S.optional(__S(1441, __c45, 1)),
+          logUrl: S.optional(S.String),
           desiredReplicas: S.optional(S.Number),
           imageDigest: S.optional(S.String),
-          containerStatuses: S.optional(__S(866, __c27, 2)),
-          logUrl: S.optional(S.String),
-          observedGeneration: S.optional(S.Number),
           serviceName: S.optional(S.String),
-          conditions: S.optional(__S(1441, __c45, 1)),
+          observedGeneration: S.optional(S.Number),
+          containerStatuses: S.optional(__S(866, __c27, 2)),
         }),
       ).annotate({ identifier: "RevisionStatus" });
     case 4:
       return S.suspend(() =>
         S.Struct({
+          status: S.optional(__S(867, __c27, 3)),
+          metadata: S.optional(__S(1444, __c45, 4)),
           apiVersion: S.optional(S.String),
           kind: S.optional(S.String),
-          metadata: S.optional(__S(1444, __c45, 4)),
-          status: S.optional(__S(867, __c27, 3)),
           spec: S.optional(__S(3457, __c108, 1)),
         }),
       ).annotate({ identifier: "Revision" });
@@ -4326,20 +4326,20 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
-          observedGeneration: S.optional(S.Number),
-          conditions: S.optional(__S(1441, __c45, 1)),
-          traffic: S.optional(__S(3393, __c106, 1)),
           address: S.optional(__S(3394, __c106, 2)),
+          observedGeneration: S.optional(S.Number),
+          traffic: S.optional(__S(3393, __c106, 1)),
+          conditions: S.optional(__S(1441, __c45, 1)),
         }),
       ).annotate({ identifier: "RouteStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          kind: S.optional(S.String),
           apiVersion: S.optional(S.String),
           metadata: S.optional(__S(1444, __c45, 4)),
           spec: S.optional(__S(928, __c29, 0)),
           status: S.optional(__S(929, __c29, 1)),
-          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Route" });
   }
@@ -4392,8 +4392,8 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          code: S.optional(S.Number),
           details: S.optional(__S(1056, __c33, 0)),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
   }
@@ -4404,31 +4404,31 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(__S(1057, __c33, 1)),
-          termSignal: S.optional(S.Number),
           exitCode: S.optional(S.Number),
+          termSignal: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TaskAttemptResult" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          retried: S.optional(S.Number),
-          conditions: S.optional(__S(1441, __c45, 1)),
-          index: S.optional(S.Number),
           completionTime: S.optional(S.String),
-          lastAttemptResult: S.optional(__S(1088, __c34, 0)),
+          conditions: S.optional(__S(1441, __c45, 1)),
+          retried: S.optional(S.Number),
+          index: S.optional(S.Number),
           logUri: S.optional(S.String),
-          observedGeneration: S.optional(S.Number),
+          lastAttemptResult: S.optional(__S(1088, __c34, 0)),
           startTime: S.optional(S.String),
+          observedGeneration: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TaskStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          spec: S.optional(__S(1536, __c48, 0)),
-          kind: S.optional(S.String),
-          apiVersion: S.optional(S.String),
-          metadata: S.optional(__S(1444, __c45, 4)),
           status: S.optional(__S(1089, __c34, 1)),
+          metadata: S.optional(__S(1444, __c45, 4)),
+          apiVersion: S.optional(S.String),
+          kind: S.optional(S.String),
+          spec: S.optional(__S(1536, __c48, 0)),
         }),
       ).annotate({ identifier: "Task" });
   }
@@ -4495,10 +4495,10 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           response: S.optional(__S(1024, __c32, 0)),
-          done: S.optional(S.Boolean),
-          metadata: S.optional(__S(1024, __c32, 0)),
-          error: S.optional(__S(1057, __c33, 1)),
           name: S.optional(S.String),
+          metadata: S.optional(__S(1024, __c32, 0)),
+          done: S.optional(S.Boolean),
+          error: S.optional(__S(1057, __c33, 1)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -4532,26 +4532,26 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cancelledCount: S.optional(S.Number),
-          completionTime: S.optional(S.String),
-          retriedCount: S.optional(S.Number),
-          succeededCount: S.optional(S.Number),
           observedGeneration: S.optional(S.Number),
-          startTime: S.optional(S.String),
           logUri: S.optional(S.String),
           runningCount: S.optional(S.Number),
-          failedCount: S.optional(S.Number),
           conditions: S.optional(__S(1441, __c45, 1)),
+          succeededCount: S.optional(S.Number),
+          completionTime: S.optional(S.String),
+          retriedCount: S.optional(S.Number),
+          startTime: S.optional(S.String),
+          failedCount: S.optional(S.Number),
+          cancelledCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ExecutionStatus" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          apiVersion: S.optional(S.String),
           status: S.optional(__S(1344, __c42, 0)),
-          spec: S.optional(__S(1569, __c49, 1)),
-          metadata: S.optional(__S(1444, __c45, 4)),
+          apiVersion: S.optional(S.String),
           kind: S.optional(S.String),
+          metadata: S.optional(__S(1444, __c45, 4)),
+          spec: S.optional(__S(1569, __c49, 1)),
         }),
       ).annotate({ identifier: "Execution" });
   }
@@ -4573,11 +4573,11 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          message: S.optional(S.String),
           severity: S.optional(S.String),
           reason: S.optional(S.String),
-          type: S.optional(S.String),
-          message: S.optional(S.String),
           status: S.optional(S.String),
+          type: S.optional(S.String),
           lastTransitionTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRunV1Condition" });
@@ -4586,12 +4586,12 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
-          name: S.optional(S.String),
-          controller: S.optional(S.Boolean),
           blockOwnerDeletion: S.optional(S.Boolean),
-          apiVersion: S.optional(S.String),
+          controller: S.optional(S.Boolean),
+          name: S.optional(S.String),
           kind: S.optional(S.String),
+          apiVersion: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "OwnerReference" });
     case 3:
@@ -4599,21 +4599,21 @@ function __c45(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          resourceVersion: S.optional(S.String),
-          uid: S.optional(S.String),
-          generateName: S.optional(S.String),
           selfLink: S.optional(S.String),
-          labels: S.optional(__S(1408, __c44, 0)),
-          annotations: S.optional(__S(1408, __c44, 0)),
-          finalizers: S.optional(__S(1376, __c43, 0)),
-          generation: S.optional(S.Number),
-          name: S.optional(S.String),
-          clusterName: S.optional(S.String),
-          namespace: S.optional(S.String),
-          deletionGracePeriodSeconds: S.optional(S.Number),
-          creationTimestamp: S.optional(S.String),
-          deletionTimestamp: S.optional(S.String),
+          uid: S.optional(S.String),
           ownerReferences: S.optional(__S(1443, __c45, 3)),
+          finalizers: S.optional(__S(1376, __c43, 0)),
+          deletionGracePeriodSeconds: S.optional(S.Number),
+          namespace: S.optional(S.String),
+          deletionTimestamp: S.optional(S.String),
+          generation: S.optional(S.Number),
+          labels: S.optional(__S(1408, __c44, 0)),
+          resourceVersion: S.optional(S.String),
+          annotations: S.optional(__S(1408, __c44, 0)),
+          name: S.optional(S.String),
+          creationTimestamp: S.optional(S.String),
+          clusterName: S.optional(S.String),
+          generateName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObjectMeta" });
   }
@@ -4624,106 +4624,109 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "HTTPHeader" });
+      ).annotate({ identifier: "LocalObjectReference" });
     case 1:
-      return S.Array(__S(1472, __c46, 0));
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          optional: S.optional(S.Boolean),
+          localObjectReference: S.optional(__S(1472, __c46, 0)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecretKeySelector" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          httpHeaders: S.optional(__S(1473, __c46, 1)),
-          scheme: S.optional(S.String),
-          path: S.optional(S.String),
-          port: S.optional(S.Number),
+          key: S.optional(S.String),
+          optional: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          localObjectReference: S.optional(__S(1472, __c46, 0)),
         }),
-      ).annotate({ identifier: "HTTPGetAction" });
+      ).annotate({ identifier: "ConfigMapKeySelector" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          port: S.optional(S.Number),
+          secretKeyRef: S.optional(__S(1473, __c46, 1)),
+          configMapKeyRef: S.optional(__S(1474, __c46, 2)),
+        }),
+      ).annotate({ identifier: "EnvVarSource" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          name: S.optional(S.String),
+          valueFrom: S.optional(__S(1475, __c46, 3)),
+        }),
+      ).annotate({ identifier: "EnvVar" });
+    case 5:
+      return S.Array(__S(1476, __c46, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          limits: S.optional(__S(1408, __c44, 0)),
+          requests: S.optional(__S(1408, __c44, 0)),
+        }),
+      ).annotate({ identifier: "ResourceRequirements" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           host: S.optional(S.String),
+          port: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TCPSocketAction" });
-    case 4:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           command: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "ExecAction" });
-    case 5:
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HTTPHeader" });
+    case 10:
+      return S.Array(__S(1481, __c46, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          host: S.optional(S.String),
+          port: S.optional(S.Number),
+          httpHeaders: S.optional(__S(1482, __c46, 10)),
+          scheme: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HTTPGetAction" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           service: S.optional(S.String),
           port: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GRPCAction" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          successThreshold: S.optional(S.Number),
-          failureThreshold: S.optional(S.Number),
-          httpGet: S.optional(__S(1474, __c46, 2)),
-          periodSeconds: S.optional(S.Number),
-          tcpSocket: S.optional(__S(1475, __c46, 3)),
-          initialDelaySeconds: S.optional(S.Number),
-          exec: S.optional(__S(1476, __c46, 4)),
-          grpc: S.optional(__S(1477, __c46, 5)),
-          timeoutSeconds: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Probe" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LocalObjectReference" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          localObjectReference: S.optional(__S(1479, __c46, 7)),
-          name: S.optional(S.String),
-          optional: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SecretEnvSource" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          localObjectReference: S.optional(__S(1479, __c46, 7)),
-          optional: S.optional(S.Boolean),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConfigMapEnvSource" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          secretRef: S.optional(__S(1480, __c46, 8)),
-          configMapRef: S.optional(__S(1481, __c46, 9)),
-          prefix: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnvFromSource" });
-    case 11:
-      return S.Array(__S(1482, __c46, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          requests: S.optional(__S(1408, __c44, 0)),
-          limits: S.optional(__S(1408, __c44, 0)),
-        }),
-      ).annotate({ identifier: "ResourceRequirements" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          runAsUser: S.optional(S.Number),
+          tcpSocket: S.optional(__S(1479, __c46, 7)),
+          timeoutSeconds: S.optional(S.Number),
+          failureThreshold: S.optional(S.Number),
+          exec: S.optional(__S(1480, __c46, 8)),
+          httpGet: S.optional(__S(1483, __c46, 11)),
+          periodSeconds: S.optional(S.Number),
+          initialDelaySeconds: S.optional(S.Number),
+          successThreshold: S.optional(S.Number),
+          grpc: S.optional(__S(1484, __c46, 12)),
         }),
-      ).annotate({ identifier: "SecurityContext" });
+      ).annotate({ identifier: "Probe" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          mountPath: S.optional(S.String),
           name: S.optional(S.String),
           readOnly: S.optional(S.Boolean),
+          mountPath: S.optional(S.String),
           subPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "VolumeMount" });
@@ -4732,69 +4735,66 @@ function __c46(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          containerPort: S.optional(S.Number),
-          name: S.optional(S.String),
-          protocol: S.optional(S.String),
+          runAsUser: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ContainerPort" });
+      ).annotate({ identifier: "SecurityContext" });
     case 17:
-      return S.Array(__S(1488, __c46, 16));
+      return S.suspend(() =>
+        S.Struct({
+          localObjectReference: S.optional(__S(1472, __c46, 0)),
+          name: S.optional(S.String),
+          optional: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SecretEnvSource" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
+          localObjectReference: S.optional(__S(1472, __c46, 0)),
           optional: S.optional(S.Boolean),
-          localObjectReference: S.optional(__S(1479, __c46, 7)),
           name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConfigMapKeySelector" });
+      ).annotate({ identifier: "ConfigMapEnvSource" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          localObjectReference: S.optional(__S(1479, __c46, 7)),
-          name: S.optional(S.String),
-          optional: S.optional(S.Boolean),
+          secretRef: S.optional(__S(1489, __c46, 17)),
+          prefix: S.optional(S.String),
+          configMapRef: S.optional(__S(1490, __c46, 18)),
         }),
-      ).annotate({ identifier: "SecretKeySelector" });
+      ).annotate({ identifier: "EnvFromSource" });
     case 20:
-      return S.suspend(() =>
-        S.Struct({
-          configMapKeyRef: S.optional(__S(1490, __c46, 18)),
-          secretKeyRef: S.optional(__S(1491, __c46, 19)),
-        }),
-      ).annotate({ identifier: "EnvVarSource" });
+      return S.Array(__S(1491, __c46, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          valueFrom: S.optional(__S(1492, __c46, 20)),
-          value: S.optional(S.String),
+          containerPort: S.optional(S.Number),
+          protocol: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EnvVar" });
+      ).annotate({ identifier: "ContainerPort" });
     case 22:
       return S.Array(__S(1493, __c46, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          sandboxLauncher: S.optional(S.Boolean),
-          startupProbe: S.optional(__S(1478, __c46, 6)),
-          envFrom: S.optional(__S(1483, __c46, 11)),
-          resources: S.optional(__S(1484, __c46, 12)),
-          securityContext: S.optional(__S(1485, __c46, 13)),
+          env: S.optional(__S(1477, __c46, 5)),
+          resources: S.optional(__S(1478, __c46, 6)),
+          livenessProbe: S.optional(__S(1485, __c46, 13)),
           volumeMounts: S.optional(__S(1487, __c46, 15)),
-          ports: S.optional(__S(1489, __c46, 17)),
-          terminationMessagePath: S.optional(S.String),
-          imagePullPolicy: S.optional(S.String),
-          readinessProbe: S.optional(__S(1478, __c46, 6)),
           command: S.optional(__S(1376, __c43, 0)),
-          image: S.optional(S.String),
           workingDir: S.optional(S.String),
+          securityContext: S.optional(__S(1488, __c46, 16)),
           terminationMessagePolicy: S.optional(S.String),
-          env: S.optional(__S(1494, __c46, 22)),
-          livenessProbe: S.optional(__S(1478, __c46, 6)),
+          envFrom: S.optional(__S(1492, __c46, 20)),
+          readinessProbe: S.optional(__S(1485, __c46, 13)),
+          ports: S.optional(__S(1494, __c46, 22)),
+          name: S.optional(S.String),
+          startupProbe: S.optional(__S(1485, __c46, 13)),
+          image: S.optional(S.String),
+          imagePullPolicy: S.optional(S.String),
+          sandboxLauncher: S.optional(S.Boolean),
           args: S.optional(__S(1376, __c43, 0)),
+          terminationMessagePath: S.optional(S.String),
         }),
       ).annotate({ identifier: "Container" });
     case 24:
@@ -4802,54 +4802,50 @@ function __c46(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
-          mode: S.optional(S.Number),
-          key: S.optional(S.String),
+          workingDir: S.optional(S.String),
+          volumeMounts: S.optional(__S(1487, __c46, 15)),
+          name: S.optional(S.String),
+          command: S.optional(__S(1376, __c43, 0)),
+          args: S.optional(__S(1376, __c43, 0)),
+          image: S.optional(S.String),
+          env: S.optional(__S(1477, __c46, 5)),
         }),
-      ).annotate({ identifier: "KeyToPath" });
+      ).annotate({ identifier: "SandboxTemplate" });
     case 26:
       return S.Array(__S(1497, __c46, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
-          optional: S.optional(S.Boolean),
-          items: S.optional(__S(1498, __c46, 26)),
-          secretName: S.optional(S.String),
-          defaultMode: S.optional(S.Number),
+          templates: S.optional(__S(1498, __c46, 26)),
         }),
-      ).annotate({ identifier: "SecretVolumeSource" });
+      ).annotate({ identifier: "SandboxConfiguration" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          defaultMode: S.optional(S.Number),
-          items: S.optional(__S(1498, __c46, 26)),
-          optional: S.optional(S.Boolean),
-          name: S.optional(S.String),
+          volumeAttributes: S.optional(__S(1408, __c44, 0)),
+          driver: S.optional(S.String),
+          readOnly: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ConfigMapVolumeSource" });
+      ).annotate({ identifier: "CSIVolumeSource" });
     case 29:
       return S.suspend(() =>
         S.Struct({
+          key: S.optional(S.String),
+          mode: S.optional(S.Number),
           path: S.optional(S.String),
-          server: S.optional(S.String),
-          readOnly: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "NFSVolumeSource" });
+      ).annotate({ identifier: "KeyToPath" });
     case 30:
-      return S.suspend(() =>
-        S.Struct({
-          medium: S.optional(S.String),
-          sizeLimit: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EmptyDirVolumeSource" });
+      return S.Array(__S(1501, __c46, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          readOnly: S.optional(S.Boolean),
-          volumeAttributes: S.optional(__S(1408, __c44, 0)),
-          driver: S.optional(S.String),
+          optional: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          items: S.optional(__S(1502, __c46, 30)),
+          defaultMode: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "CSIVolumeSource" });
+      ).annotate({ identifier: "ConfigMapVolumeSource" });
   }
 }
 function __c47(j: number): any {
@@ -4857,36 +4853,40 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          secret: S.optional(__S(1499, __c46, 27)),
-          configMap: S.optional(__S(1500, __c46, 28)),
-          nfs: S.optional(__S(1501, __c46, 29)),
-          name: S.optional(S.String),
-          emptyDir: S.optional(__S(1502, __c46, 30)),
-          csi: S.optional(__S(1503, __c46, 31)),
+          sizeLimit: S.optional(S.String),
+          medium: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Volume" });
+      ).annotate({ identifier: "EmptyDirVolumeSource" });
     case 1:
-      return S.Array(__S(1504, __c47, 0));
+      return S.suspend(() =>
+        S.Struct({
+          server: S.optional(S.String),
+          readOnly: S.optional(S.Boolean),
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NFSVolumeSource" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          volumeMounts: S.optional(__S(1487, __c46, 15)),
-          command: S.optional(__S(1376, __c43, 0)),
-          name: S.optional(S.String),
-          args: S.optional(__S(1376, __c43, 0)),
-          env: S.optional(__S(1494, __c46, 22)),
-          workingDir: S.optional(S.String),
-          image: S.optional(S.String),
+          optional: S.optional(S.Boolean),
+          defaultMode: S.optional(S.Number),
+          items: S.optional(__S(1502, __c46, 30)),
+          secretName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SandboxTemplate" });
+      ).annotate({ identifier: "SecretVolumeSource" });
     case 3:
-      return S.Array(__S(1506, __c47, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          templates: S.optional(__S(1507, __c47, 3)),
+          csi: S.optional(__S(1500, __c46, 28)),
+          configMap: S.optional(__S(1503, __c46, 31)),
+          emptyDir: S.optional(__S(1504, __c47, 0)),
+          name: S.optional(S.String),
+          nfs: S.optional(__S(1505, __c47, 1)),
+          secret: S.optional(__S(1506, __c47, 2)),
         }),
-      ).annotate({ identifier: "SandboxConfiguration" });
+      ).annotate({ identifier: "Volume" });
+    case 4:
+      return S.Array(__S(1507, __c47, 3));
   }
 }
 function __c48(j: number): any {
@@ -4894,13 +4894,13 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeoutSeconds: S.optional(S.String),
-          serviceAccountName: S.optional(S.String),
           containers: S.optional(__S(1496, __c46, 24)),
           nodeSelector: S.optional(__S(1408, __c44, 0)),
-          volumes: S.optional(__S(1505, __c47, 1)),
-          sandboxes: S.optional(__S(1508, __c47, 4)),
+          timeoutSeconds: S.optional(S.String),
+          sandboxes: S.optional(__S(1499, __c46, 27)),
+          serviceAccountName: S.optional(S.String),
           maxRetries: S.optional(S.Number),
+          volumes: S.optional(__S(1508, __c47, 4)),
         }),
       ).annotate({ identifier: "TaskSpec" });
   }
@@ -4916,10 +4916,10 @@ function __c49(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          parallelism: S.optional(S.Number),
-          template: S.optional(__S(1568, __c49, 0)),
           delayExecution: S.optional(S.Boolean),
           taskCount: S.optional(S.Number),
+          parallelism: S.optional(S.Number),
+          template: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "ExecutionSpec" });
   }
@@ -4969,9 +4969,9 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4996,8 +4996,8 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domains: S.optional(__S(1729, __c54, 1)),
           nextPageToken: S.optional(S.String),
+          domains: S.optional(__S(1729, __c54, 1)),
         }),
       ).annotate({ identifier: "ListAuthorizedDomainsResponse" });
   }
@@ -5008,14 +5008,14 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          fieldSelector: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
-          watch: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
           resourceVersion: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          labelSelector: S.optional(S.String.pipe(T.Query())),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
+          labelSelector: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          fieldSelector: S.optional(S.String.pipe(T.Query())),
+          watch: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5034,10 +5034,10 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: S.optional(__S(1792, __c56, 0)),
-          metadata: S.optional(__S(128, __c4, 0)),
           kind: S.optional(S.String),
-          unreachable: S.optional(__S(1376, __c43, 0)),
+          metadata: S.optional(__S(128, __c4, 0)),
           apiVersion: S.optional(S.String),
+          unreachable: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "ListConfigurationsResponse" });
   }
@@ -5048,14 +5048,14 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resourceVersion: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          labelSelector: S.optional(S.String.pipe(T.Query())),
-          fieldSelector: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          resourceVersion: S.optional(S.String.pipe(T.Query())),
+          fieldSelector: S.optional(S.String.pipe(T.Query())),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
           watch: S.optional(S.Boolean.pipe(T.Query())),
+          labelSelector: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5073,11 +5073,11 @@ function __c58(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          apiVersion: S.optional(S.String),
           items: S.optional(__S(1856, __c58, 0)),
-          unreachable: S.optional(__S(1376, __c43, 0)),
-          kind: S.optional(S.String),
           metadata: S.optional(__S(128, __c4, 0)),
+          kind: S.optional(S.String),
+          apiVersion: S.optional(S.String),
+          unreachable: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "ListDomainMappingsResponse" });
   }
@@ -5088,14 +5088,14 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          fieldSelector: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
+          continue: S.optional(S.String.pipe(T.Query())),
+          labelSelector: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           watch: S.optional(S.Boolean.pipe(T.Query())),
           resourceVersion: S.optional(S.String.pipe(T.Query())),
-          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          labelSelector: S.optional(S.String.pipe(T.Query())),
-          continue: S.optional(S.String.pipe(T.Query())),
+          fieldSelector: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5109,11 +5109,11 @@ function __c59(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           metadata: S.optional(__S(128, __c4, 0)),
+          apiVersion: S.optional(S.String),
+          kind: S.optional(S.String),
           unreachable: S.optional(__S(1376, __c43, 0)),
           items: S.optional(__S(1889, __c59, 1)),
-          apiVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListExecutionsResponse" });
   }
@@ -5125,13 +5125,13 @@ function __c60(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
-          watch: S.optional(S.Boolean.pipe(T.Query())),
-          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
-          continue: S.optional(S.String.pipe(T.Query())),
-          resourceVersion: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
           labelSelector: S.optional(S.String.pipe(T.Query())),
+          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          resourceVersion: S.optional(S.String.pipe(T.Query())),
+          watch: S.optional(S.Boolean.pipe(T.Query())),
+          continue: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5145,9 +5145,9 @@ function __c60(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(1921, __c60, 1)),
           kind: S.optional(S.String),
           unreachable: S.optional(__S(1376, __c43, 0)),
+          items: S.optional(__S(1921, __c60, 1)),
           metadata: S.optional(__S(128, __c4, 0)),
           apiVersion: S.optional(S.String),
         }),
@@ -5161,12 +5161,12 @@ function __c61(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          watch: S.optional(S.Boolean.pipe(T.Query())),
+          labelSelector: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
-          watch: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
-          labelSelector: S.optional(S.String.pipe(T.Query())),
           resourceVersion: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5182,10 +5182,10 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: S.optional(__S(1953, __c61, 1)),
-          metadata: S.optional(__S(128, __c4, 0)),
-          kind: S.optional(S.String),
           apiVersion: S.optional(S.String),
           unreachable: S.optional(__S(1376, __c43, 0)),
+          metadata: S.optional(__S(128, __c4, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListJobsResponse" });
   }
@@ -5196,14 +5196,14 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          labelSelector: S.optional(S.String.pipe(T.Query())),
-          watch: S.optional(S.Boolean.pipe(T.Query())),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          resourceVersion: S.optional(S.String.pipe(T.Query())),
-          continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          labelSelector: S.optional(S.String.pipe(T.Query())),
+          continue: S.optional(S.String.pipe(T.Query())),
+          resourceVersion: S.optional(S.String.pipe(T.Query())),
+          watch: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5221,11 +5221,11 @@ function __c63(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(2016, __c63, 0)),
-          unreachable: S.optional(__S(1376, __c43, 0)),
           kind: S.optional(S.String),
-          apiVersion: S.optional(S.String),
+          unreachable: S.optional(__S(1376, __c43, 0)),
+          items: S.optional(__S(2016, __c63, 0)),
           metadata: S.optional(__S(128, __c4, 0)),
+          apiVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRevisionsResponse" });
   }
@@ -5238,8 +5238,8 @@ function __c64(j: number): any {
           __S(2084, __c65, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            dryRun: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            dryRun: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5256,39 +5256,39 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          rrdata: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ResourceRecord" });
+    case 1:
+      return S.Array(__S(2080, __c65, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+          mappedRouteName: S.optional(S.String),
+          observedGeneration: S.optional(S.Number),
+          conditions: S.optional(__S(1441, __c45, 1)),
+          resourceRecords: S.optional(__S(2081, __c65, 1)),
+        }),
+      ).annotate({ identifier: "DomainMappingStatus" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           certificateMode: S.optional(S.String),
           routeName: S.optional(S.String),
           forceOverride: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DomainMappingSpec" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          rrdata: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ResourceRecord" });
-    case 2:
-      return S.Array(__S(2081, __c65, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          mappedRouteName: S.optional(S.String),
-          url: S.optional(S.String),
-          observedGeneration: S.optional(S.Number),
-          resourceRecords: S.optional(__S(2082, __c65, 2)),
-          conditions: S.optional(__S(1441, __c45, 1)),
-        }),
-      ).annotate({ identifier: "DomainMappingStatus" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          spec: S.optional(__S(2080, __c65, 0)),
-          metadata: S.optional(__S(1444, __c45, 4)),
-          apiVersion: S.optional(S.String),
+          status: S.optional(__S(2082, __c65, 2)),
           kind: S.optional(S.String),
-          status: S.optional(__S(2083, __c65, 3)),
+          metadata: S.optional(__S(1444, __c45, 4)),
+          spec: S.optional(__S(2083, __c65, 3)),
+          apiVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "DomainMapping" });
   }
@@ -5299,14 +5299,14 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          fieldSelector: S.optional(S.String.pipe(T.Query())),
-          resourceVersion: S.optional(S.String.pipe(T.Query())),
-          labelSelector: S.optional(S.String.pipe(T.Query())),
-          continue: S.optional(S.String.pipe(T.Query())),
-          watch: S.optional(S.Boolean.pipe(T.Query())),
-          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          resourceVersion: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
+          continue: S.optional(S.String.pipe(T.Query())),
+          labelSelector: S.optional(S.String.pipe(T.Query())),
+          watch: S.optional(S.Boolean.pipe(T.Query())),
+          fieldSelector: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5324,11 +5324,11 @@ function __c67(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(2144, __c67, 0)),
-          metadata: S.optional(__S(128, __c4, 0)),
-          apiVersion: S.optional(S.String),
           unreachable: S.optional(__S(1376, __c43, 0)),
           kind: S.optional(S.String),
+          apiVersion: S.optional(S.String),
+          metadata: S.optional(__S(128, __c4, 0)),
+          items: S.optional(__S(2144, __c67, 0)),
         }),
       ).annotate({ identifier: "ListRoutesResponse" });
   }
@@ -5339,14 +5339,14 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resourceVersion: S.optional(S.String.pipe(T.Query())),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
-          continue: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           labelSelector: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          watch: S.optional(S.Boolean.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          resourceVersion: S.optional(S.String.pipe(T.Query())),
+          continue: S.optional(S.String.pipe(T.Query())),
+          watch: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5364,11 +5364,11 @@ function __c69(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          apiVersion: S.optional(S.String),
-          metadata: S.optional(__S(128, __c4, 0)),
           unreachable: S.optional(__S(1376, __c43, 0)),
-          kind: S.optional(S.String),
+          metadata: S.optional(__S(128, __c4, 0)),
+          apiVersion: S.optional(S.String),
           items: S.optional(__S(2208, __c69, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListServicesResponse" });
   }
@@ -5380,13 +5380,13 @@ function __c70(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
           resourceVersion: S.optional(S.String.pipe(T.Query())),
-          continue: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          watch: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
           labelSelector: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          continue: S.optional(S.String.pipe(T.Query())),
+          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
+          watch: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5400,10 +5400,10 @@ function __c70(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1376, __c43, 0)),
-          metadata: S.optional(__S(128, __c4, 0)),
-          apiVersion: S.optional(S.String),
           items: S.optional(__S(2241, __c70, 1)),
+          unreachable: S.optional(__S(1376, __c43, 0)),
+          apiVersion: S.optional(S.String),
+          metadata: S.optional(__S(128, __c4, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTasksResponse" });
@@ -5415,10 +5415,10 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          labelSelector: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
+          labelSelector: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5432,11 +5432,11 @@ function __c71(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(128, __c4, 0)),
           apiVersion: S.optional(S.String),
           unreachable: S.optional(__S(1376, __c43, 0)),
-          items: S.optional(__S(2273, __c71, 1)),
           kind: S.optional(S.String),
+          items: S.optional(__S(2273, __c71, 1)),
+          metadata: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "ListWorkerPoolsResponse" });
   }
@@ -5448,8 +5448,8 @@ function __c72(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5466,9 +5466,9 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(1376, __c43, 0).pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5483,9 +5483,9 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          locationId: S.optional(S.String),
           displayName: S.optional(S.String),
           labels: S.optional(__S(1408, __c44, 0)),
+          locationId: S.optional(S.String),
           metadata: S.optional(__S(1024, __c32, 0)),
         }),
       ).annotate({ identifier: "Location" });
@@ -5506,9 +5506,9 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5526,13 +5526,13 @@ function __c75(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           resourceVersion: S.optional(S.String.pipe(T.Query())),
-          fieldSelector: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          continue: S.optional(S.String.pipe(T.Query())),
           includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
+          fieldSelector: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           watch: S.optional(S.Boolean.pipe(T.Query())),
           labelSelector: S.optional(S.String.pipe(T.Query())),
+          continue: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5549,14 +5549,14 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          labelSelector: S.optional(S.String.pipe(T.Query())),
-          continue: S.optional(S.String.pipe(T.Query())),
-          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
-          fieldSelector: S.optional(S.String.pipe(T.Query())),
-          watch: S.optional(S.Boolean.pipe(T.Query())),
-          resourceVersion: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          watch: S.optional(S.Boolean.pipe(T.Query())),
+          fieldSelector: S.optional(S.String.pipe(T.Query())),
+          resourceVersion: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
+          continue: S.optional(S.String.pipe(T.Query())),
+          labelSelector: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5573,10 +5573,10 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5592,8 +5592,8 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operations: S.optional(__S(2465, __c77, 1)),
-          unreachable: S.optional(__S(1376, __c43, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
@@ -5624,31 +5624,31 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          observedGeneration: S.optional(S.Number),
+          volumes: S.optional(__S(1508, __c47, 4)),
+          restartPolicy: S.optional(S.String),
+          containers: S.optional(__S(1496, __c46, 24)),
+          serviceAccountName: S.optional(S.String),
+          sandboxes: S.optional(__S(1499, __c46, 27)),
+          nodeSelector: S.optional(__S(1408, __c44, 0)),
+        }),
+      ).annotate({ identifier: "InstanceSpec" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           conditions: S.optional(__S(1441, __c45, 1)),
+          observedGeneration: S.optional(S.Number),
           logUri: S.optional(S.String),
           urls: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "InstanceStatus" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nodeSelector: S.optional(__S(1408, __c44, 0)),
-          containers: S.optional(__S(1496, __c46, 24)),
-          restartPolicy: S.optional(S.String),
-          serviceAccountName: S.optional(S.String),
-          volumes: S.optional(__S(1505, __c47, 1)),
-          sandboxes: S.optional(__S(1508, __c47, 4)),
-        }),
-      ).annotate({ identifier: "InstanceSpec" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(2528, __c79, 0)),
-          metadata: S.optional(__S(1444, __c45, 4)),
-          kind: S.optional(S.String),
           apiVersion: S.optional(S.String),
-          spec: S.optional(__S(2529, __c79, 1)),
+          kind: S.optional(S.String),
+          spec: S.optional(__S(2528, __c79, 0)),
+          metadata: S.optional(__S(1444, __c45, 4)),
+          status: S.optional(__S(2529, __c79, 1)),
         }),
       ).annotate({ identifier: "Instance" });
   }
@@ -5659,14 +5659,14 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          continue: S.optional(S.String.pipe(T.Query())),
           labelSelector: S.optional(S.String.pipe(T.Query())),
-          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
-          watch: S.optional(S.Boolean.pipe(T.Query())),
-          resourceVersion: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
+          resourceVersion: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
-          continue: S.optional(S.String.pipe(T.Query())),
+          watch: S.optional(S.Boolean.pipe(T.Query())),
+          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5683,14 +5683,14 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
+          watch: S.optional(S.Boolean.pipe(T.Query())),
+          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
+          labelSelector: S.optional(S.String.pipe(T.Query())),
+          continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
-          continue: S.optional(S.String.pipe(T.Query())),
-          labelSelector: S.optional(S.String.pipe(T.Query())),
-          watch: S.optional(S.Boolean.pipe(T.Query())),
           resourceVersion: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5707,14 +5707,14 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          continue: S.optional(S.String.pipe(T.Query())),
+          resourceVersion: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          labelSelector: S.optional(S.String.pipe(T.Query())),
+          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
           watch: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          includeUninitialized: S.optional(S.Boolean.pipe(T.Query())),
-          labelSelector: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          resourceVersion: S.optional(S.String.pipe(T.Query())),
+          continue: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5754,8 +5754,8 @@ function __c84(j: number): any {
           __S(2948, __c92, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             dryRun: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5775,8 +5775,8 @@ function __c85(j: number): any {
           __S(3426, __c107, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             dryRun: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5796,8 +5796,8 @@ function __c86(j: number): any {
           __S(3426, __c107, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            dryRun: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            dryRun: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PUT", uri: "v1/{+name}", baseUrl: "https://run.googleapis.com/" }),
@@ -5831,10 +5831,10 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          env: S.optional(__S(1494, __c46, 22)),
-          name: S.optional(S.String),
           args: S.optional(__S(1376, __c43, 0)),
           clearArgs: S.optional(S.Boolean),
+          env: S.optional(__S(1477, __c46, 5)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContainerOverride" });
     case 1:
@@ -5842,10 +5842,10 @@ function __c88(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          timeoutSeconds: S.optional(S.Number),
+          taskCount: S.optional(S.Number),
           delayExecution: S.optional(S.Boolean),
           containerOverrides: S.optional(__S(2817, __c88, 1)),
-          taskCount: S.optional(S.Number),
-          timeoutSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Overrides" });
     case 3:
@@ -5929,45 +5929,45 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(1444, __c45, 4)),
-          spec: S.optional(__S(1569, __c49, 1)),
-        }),
-      ).annotate({ identifier: "ExecutionTemplateSpec" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          startExecutionToken: S.optional(S.String),
-          runExecutionToken: S.optional(S.String),
-          template: S.optional(__S(2944, __c92, 0)),
-        }),
-      ).annotate({ identifier: "JobSpec" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          completionTimestamp: S.optional(S.String),
-          creationTimestamp: S.optional(S.String),
           deletionTimestamp: S.optional(S.String),
+          completionTimestamp: S.optional(S.String),
           name: S.optional(S.String),
+          creationTimestamp: S.optional(S.String),
           completionStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecutionReference" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: S.optional(__S(1441, __c45, 1)),
+          observedGeneration: S.optional(S.Number),
+          executionCount: S.optional(S.Number),
+          latestCreatedExecution: S.optional(__S(2944, __c92, 0)),
+        }),
+      ).annotate({ identifier: "JobStatus" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          spec: S.optional(__S(1569, __c49, 1)),
+          metadata: S.optional(__S(1444, __c45, 4)),
+        }),
+      ).annotate({ identifier: "ExecutionTemplateSpec" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          executionCount: S.optional(S.Number),
-          latestCreatedExecution: S.optional(__S(2946, __c92, 2)),
-          observedGeneration: S.optional(S.Number),
-          conditions: S.optional(__S(1441, __c45, 1)),
+          template: S.optional(__S(2946, __c92, 2)),
+          startExecutionToken: S.optional(S.String),
+          runExecutionToken: S.optional(S.String),
         }),
-      ).annotate({ identifier: "JobStatus" });
+      ).annotate({ identifier: "JobSpec" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          spec: S.optional(__S(2945, __c92, 1)),
           apiVersion: S.optional(S.String),
           kind: S.optional(S.String),
-          status: S.optional(__S(2947, __c92, 3)),
+          status: S.optional(__S(2945, __c92, 1)),
           metadata: S.optional(__S(1444, __c45, 4)),
+          spec: S.optional(__S(2947, __c92, 3)),
         }),
       ).annotate({ identifier: "Job" });
   }
@@ -6225,11 +6225,11 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
+          latestRevision: S.optional(S.Boolean),
           revisionName: S.optional(S.String),
+          tag: S.optional(S.String),
           configurationName: S.optional(S.String),
           percent: S.optional(S.Number),
-          latestRevision: S.optional(S.Boolean),
-          tag: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrafficTarget" });
     case 1:
@@ -6247,18 +6247,18 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          template: S.optional(__S(3488, __c109, 0)),
           traffic: S.optional(__S(3393, __c106, 1)),
+          template: S.optional(__S(3488, __c109, 0)),
         }),
       ).annotate({ identifier: "ServiceSpec" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          latestCreatedRevisionName: S.optional(S.String),
-          latestReadyRevisionName: S.optional(S.String),
           observedGeneration: S.optional(S.Number),
-          address: S.optional(__S(3394, __c106, 2)),
           url: S.optional(S.String),
+          latestReadyRevisionName: S.optional(S.String),
+          latestCreatedRevisionName: S.optional(S.String),
+          address: S.optional(__S(3394, __c106, 2)),
           conditions: S.optional(__S(1441, __c45, 1)),
           traffic: S.optional(__S(3393, __c106, 1)),
         }),
@@ -6266,11 +6266,11 @@ function __c107(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(1444, __c45, 4)),
-          apiVersion: S.optional(S.String),
           spec: S.optional(__S(3424, __c107, 0)),
           status: S.optional(__S(3425, __c107, 1)),
+          metadata: S.optional(__S(1444, __c45, 4)),
           kind: S.optional(S.String),
+          apiVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "Service" });
   }
@@ -6278,20 +6278,20 @@ function __c107(j: number): any {
 function __c108(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1479, __c46, 7));
+      return S.Array(__S(1472, __c46, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           containers: S.optional(__S(1496, __c46, 24)),
           nodeSelector: S.optional(__S(1408, __c44, 0)),
-          timeoutSeconds: S.optional(S.Number),
-          runtimeClassName: S.optional(S.String),
           imagePullSecrets: S.optional(__S(3456, __c108, 0)),
           containerConcurrency: S.optional(S.Number),
           serviceAccountName: S.optional(S.String),
+          runtimeClassName: S.optional(S.String),
           enableServiceLinks: S.optional(S.Boolean),
-          sandboxes: S.optional(__S(1508, __c47, 4)),
-          volumes: S.optional(__S(1505, __c47, 1)),
+          timeoutSeconds: S.optional(S.Number),
+          volumes: S.optional(__S(1508, __c47, 4)),
+          sandboxes: S.optional(__S(1499, __c46, 27)),
         }),
       ).annotate({ identifier: "RevisionSpec" });
   }
@@ -6334,8 +6334,8 @@ function __c111(j: number): any {
       return S.suspend(() =>
         S.Struct({
           revisionName: S.optional(S.String),
-          percent: S.optional(S.Number),
           latestRevision: S.optional(S.Boolean),
+          percent: S.optional(S.Number),
         }),
       ).annotate({ identifier: "InstanceSplit" });
     case 1:
@@ -6343,28 +6343,28 @@ function __c111(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          template: S.optional(__S(3488, __c109, 0)),
           instanceSplits: S.optional(__S(3553, __c111, 1)),
+          template: S.optional(__S(3488, __c109, 0)),
         }),
       ).annotate({ identifier: "WorkerPoolSpec" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          instanceSplits: S.optional(__S(3553, __c111, 1)),
+          observedGeneration: S.optional(S.Number),
           latestCreatedRevisionName: S.optional(S.String),
           latestReadyRevisionName: S.optional(S.String),
           conditions: S.optional(__S(1441, __c45, 1)),
-          observedGeneration: S.optional(S.Number),
-          instanceSplits: S.optional(__S(3553, __c111, 1)),
         }),
       ).annotate({ identifier: "WorkerPoolStatus" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          apiVersion: S.optional(S.String),
-          kind: S.optional(S.String),
+          metadata: S.optional(__S(1444, __c45, 4)),
           spec: S.optional(__S(3554, __c111, 2)),
           status: S.optional(__S(3555, __c111, 3)),
-          metadata: S.optional(__S(1444, __c45, 4)),
+          kind: S.optional(S.String),
+          apiVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkerPool" });
   }

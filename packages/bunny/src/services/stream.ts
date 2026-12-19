@@ -121,7 +121,11 @@ export class InvalidThumbnailFile
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
-    [{ status: 403, message: "Invalid file" }],
+    [
+      { status: 403, message: "Invalid file" },
+      { status: 403, message: "Invalid thumbnail file size." },
+      { status: 403, message: { includes: "Only image files are allowed" } },
+    ],
   )
 {
   declare readonly message: string;
@@ -650,9 +654,9 @@ export interface CollectionModel {
   /** The video library ID that contains the collection */
   videoLibraryId?: number | undefined;
   /** The unique ID of the collection */
-  guid?: string | null | undefined;
+  guid: string;
   /** The name of the collection */
-  name?: string | null | undefined;
+  name: string;
   /** The number of on-demand videos in the collection. Live streams in the collection are not included in this count. */
   videoCount?: number | undefined;
   /** The number of live streams in the collection. On-demand videos are not included in this count. */
@@ -1297,6 +1301,8 @@ export interface UploadVideoRequest {
   /** Whether video moments should be generated from transcription. */
   generateMoments?: boolean | undefined;
   body: RawBody;
+  /** Size of the video in bytes. Give it with a `Stream` body: bunny.net answers a chunked upload with 500 and marks the video as failed, so a stream has to go out with its length. */
+  contentLength?: number | undefined;
 }
 export interface StatusModelOfCaptionValidationModel {
   /** Determines if the request was successful */
@@ -1716,6 +1722,7 @@ export const getVideoStatistics: API.OperationMethod<
 export type GetVideoStorageSizeError =
   | VideoNotFound
   | NotFound
+  | Forbidden
   | VideoLibraryNotFound
   | BunnyOpError;
 /** Get video storage size info Scoped API key permissions (any one of): - `VideoLibrary.Read` - `VideoLibrary.Update` */
@@ -1727,7 +1734,7 @@ export const getVideoStorageSize: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c26, 0) as any as S.Schema<GetVideoStorageSizeRequest>,
   output: __S(420, __c26, 4) as any as S.Schema<GetVideoStorageSizeResponse>,
-  errors: [VideoNotFound, NotFound, VideoLibraryNotFound],
+  errors: [VideoNotFound, NotFound, Forbidden, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyStreamProtocol,
   retry: Retry.Retry,
@@ -2260,8 +2267,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           videoLibraryId: S.optional(S.Number),
-          guid: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
+          guid: S.String,
+          name: S.String,
           videoCount: S.optional(S.Number),
           liveStreamCount: S.optional(S.Number),
           totalSize: S.optional(S.Number),
@@ -2942,6 +2949,7 @@ function __c36(j: number): any {
           generateChapters: S.optional(S.Boolean.pipe(T.Query())),
           generateMoments: S.optional(S.Boolean.pipe(T.Query())),
           body: RawBody.pipe(T.HttpBody()),
+          contentLength: S.optional(S.Number.pipe(T.Header("content-length"))),
         }).pipe(
           T.Http({
             method: "PUT",

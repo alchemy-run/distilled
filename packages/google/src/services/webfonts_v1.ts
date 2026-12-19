@@ -98,10 +98,10 @@ export interface ListWebfontsRequest {
 }
 /** Metadata for a variable font axis. */
 export interface Axis {
-  /** minimum value */
-  start?: number | undefined;
   /** tag name. */
   tag?: string | undefined;
+  /** minimum value */
+  start?: number | undefined;
   /** maximum value */
   end?: number | undefined;
 }
@@ -117,38 +117,38 @@ export interface Tag {
 export type TagList = Array<Tag>;
 /** Metadata describing a family of fonts. */
 export interface Webfont {
-  /** Axis for variable fonts. */
-  axes?: AxisList | undefined;
-  /** Font URL for menu subset, a subset of the font that is enough to display the font name */
-  menu?: string | undefined;
-  /** The available variants for the font. */
-  variants?: StringList | undefined;
-  /** The font files (with all supported scripts) for each one of the available variants, as a key : value map. */
-  files?: StringMap | undefined;
-  /** The scripts supported by the font. */
-  subsets?: StringList | undefined;
   /** The category of the font. */
   category?: string | undefined;
-  /** The color format(s) available for this family. */
-  colorCapabilities?: StringList | undefined;
-  /** This kind represents a webfont object in the webfonts service. */
-  kind?: string | undefined;
-  /** The tags that apply to this family. */
-  tags?: TagList | undefined;
   /** The font version. */
   version?: string | undefined;
-  /** The date (format "yyyy-MM-dd") the font was modified for the last time. */
-  lastModified?: string | undefined;
   /** The name of the font. */
   family?: string | undefined;
+  /** The scripts supported by the font. */
+  subsets?: StringList | undefined;
+  /** Axis for variable fonts. */
+  axes?: AxisList | undefined;
+  /** The color format(s) available for this family. */
+  colorCapabilities?: StringList | undefined;
+  /** The font files (with all supported scripts) for each one of the available variants, as a key : value map. */
+  files?: StringMap | undefined;
+  /** The available variants for the font. */
+  variants?: StringList | undefined;
+  /** The date (format "yyyy-MM-dd") the font was modified for the last time. */
+  lastModified?: string | undefined;
+  /** This kind represents a webfont object in the webfonts service. */
+  kind?: string | undefined;
+  /** Font URL for menu subset, a subset of the font that is enough to display the font name */
+  menu?: string | undefined;
+  /** The tags that apply to this family. */
+  tags?: TagList | undefined;
 }
 export type WebfontList_ = Array<Webfont>;
 /** Response containing the list of fonts currently served by the Google Fonts API. */
 export interface WebfontList {
-  /** The list of fonts currently served by the Google Fonts API. */
-  items?: WebfontList_ | undefined;
   /** This kind represents a list of webfont objects in the webfonts service. */
   kind?: string | undefined;
+  /** The list of fonts currently served by the Google Fonts API. */
+  items?: WebfontList_ | undefined;
 }
 export type ListWebfontsError = NotFound | Forbidden | GcpOpError;
 /** Retrieves the list of fonts currently served by the Google Fonts Developer API. */
@@ -195,8 +195,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(S.Number),
           tag: S.optional(S.String),
+          start: S.optional(S.Number),
           end: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Axis" });
@@ -216,18 +216,18 @@ function __c0(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          axes: S.optional(__S(4, __c0, 4)),
-          menu: S.optional(S.String),
-          variants: S.optional(__S(0, __c0, 0)),
-          files: S.optional(__S(5, __c0, 5)),
-          subsets: S.optional(__S(0, __c0, 0)),
           category: S.optional(S.String),
-          colorCapabilities: S.optional(__S(0, __c0, 0)),
-          kind: S.optional(S.String),
-          tags: S.optional(__S(7, __c0, 7)),
           version: S.optional(S.String),
-          lastModified: S.optional(S.String),
           family: S.optional(S.String),
+          subsets: S.optional(__S(0, __c0, 0)),
+          axes: S.optional(__S(4, __c0, 4)),
+          colorCapabilities: S.optional(__S(0, __c0, 0)),
+          files: S.optional(__S(5, __c0, 5)),
+          variants: S.optional(__S(0, __c0, 0)),
+          lastModified: S.optional(S.String),
+          kind: S.optional(S.String),
+          menu: S.optional(S.String),
+          tags: S.optional(__S(7, __c0, 7)),
         }),
       ).annotate({ identifier: "Webfont" });
     case 9:
@@ -235,8 +235,8 @@ function __c0(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(9, __c0, 9)),
           kind: S.optional(S.String),
+          items: S.optional(__S(9, __c0, 9)),
         }),
       ).annotate({ identifier: "WebfontList" });
   }

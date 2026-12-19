@@ -833,3 +833,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-bunny.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/dropbox/specs/spec-mirror-dropbox"]
+	path = packages/dropbox/specs/spec-mirror-dropbox
+	url = https://github.com/distilled-mirror/spec-mirror-dropbox.git
+	ignore = dirty
+	shallow = true

@@ -49,7 +49,7 @@ export interface AssetReportAuditCopyCreateRequest {
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
   asset_report_token: Redacted.Redacted<string>;
-  /** The `auditor_id` of the third party with whom you would like to share the Asset Report. */
+  /** The `auditor_id` of the third party with whom you would like to share the Asset Report. If omitted, the Audit Copy is shared with both Fannie Mae and Freddie Mac. */
   auditor_id?: string | undefined;
 }
 /** AssetReportAuditCopyCreateResponse defines the response schema for `/asset_report/audit_copy/create` */
@@ -383,6 +383,7 @@ export type AccountSubtype =
   | "auto"
   | "brokerage"
   | "business"
+  | "buy now pay later"
   | "cash isa"
   | "cash management"
   | "cd"
@@ -499,19 +500,19 @@ export interface Location {
 export interface PaymentMeta {
   /** The transaction reference number supplied by the financial institution. */
   reference_number: string | null;
-  /** The ACH PPD ID for the payer. */
+  /** The ACH PPD ID for the payer. This field is not currently populated and is always `null`. */
   ppd_id: string | null;
-  /** For transfers, the party that is receiving the transaction. */
+  /** For transfers, the party that is receiving the transaction. This field is not currently populated and is always `null`. */
   payee: string | null;
-  /** The party initiating a wire transfer. Will be `null` if the transaction is not a wire transfer. */
+  /** The party initiating a wire transfer. This field is not currently populated and is always `null`. */
   by_order_of: string | null;
-  /** For transfers, the party that is paying the transaction. */
+  /** For transfers, the party that is paying the transaction. This field is not currently populated and is always `null`. */
   payer: string | null;
   /** The type of transfer, e.g. 'ACH' */
   payment_method: string | null;
   /** The name of the payment processor */
   payment_processor: string | null;
-  /** The payer-supplied description of the transfer. */
+  /** The payer-supplied description of the transfer. This field is not currently populated and is always `null`. */
   reason: string | null;
   [key: string]: unknown;
 }
@@ -628,7 +629,7 @@ export interface AssetReportInvestmentSecurity {
 }
 /** Details of specific securities held in on the investment account. */
 export type AssetReportInvestmentsSecuritiesList = Array<AssetReportInvestmentSecurity>;
-/** Value is one of the following: `buy`: Buying an investment `sell`: Selling an investment `cancel`: A cancellation of a pending transaction `cash`: Activity that modifies a cash position `fee`: A fee on the account `transfer`: Activity which modifies a position, but not through buy/sell activity e.g. options exercise, portfolio transfer For descriptions of possible transaction types and subtypes, see the [Investment transaction types schema](https://plaid.com/docs/api/accounts/#investment-transaction-types-schema). */
+/** Value is one of the following: `buy`: Buying an investment `sell`: Selling an investment `cancel`: Not returned. Plaid removes cancellation records before returning investment transactions. `cash`: Activity that modifies a cash position `fee`: A fee on the account `transfer`: Activity which modifies a position, but not through buy/sell activity e.g. options exercise, portfolio transfer For descriptions of possible transaction types and subtypes, see the [Investment transaction types schema](https://plaid.com/docs/api/accounts/#investment-transaction-types-schema). */
 export type InvestmentTransactionType = "buy" | "sell" | "cancel" | "cash" | "fee" | "transfer";
 /** For descriptions of possible transaction types and subtypes, see the [Investment transaction types schema](https://plaid.com/docs/api/accounts/#investment-transaction-types-schema). */
 export type InvestmentTransactionSubtype =
@@ -717,7 +718,7 @@ export interface AssetReportInvestments {
   transactions: AssetReportInvestmentsTransactionsList;
   [key: string]: unknown;
 }
-/** A list of names associated with the account by the financial institution. In the case of a joint account, Plaid will make a best effort to report the names of all account holders. If an Item contains multiple accounts with different owner names, some institutions will report all names associated with the Item in each account's `names` array. */
+/** A list of names associated with the account by the financial institution. In the case of a joint account, Plaid will make a best effort to report the names of all account holders. If an Item contains multiple accounts with different owner names, some institutions will report all names associated with the Item in each account's `names` array. May be `null` in Base Reports if no names are returned. */
 export type OwnerNamesList = Array<string>;
 /** The type of phone number. */
 export type PhoneNumberType = "home" | "work" | "office" | "mobile" | "mobile1" | "other";
@@ -731,7 +732,7 @@ export interface PhoneNumber {
   type: PhoneNumberType;
   [key: string]: unknown;
 }
-/** A list of phone numbers associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution. */
+/** A list of phone numbers associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution. */
 export type OwnerPhoneNumbersList = Array<PhoneNumber>;
 /** The type of email account as described by the financial institution. */
 export type EmailType = "primary" | "secondary" | "other";
@@ -745,7 +746,7 @@ export interface Email {
   type: EmailType;
   [key: string]: unknown;
 }
-/** A list of email addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution. */
+/** A list of email addresses associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution. */
 export type OwnerEmailsList = Array<Email>;
 /** Data about the components comprising an address. */
 export interface AddressData {
@@ -765,21 +766,23 @@ export interface AddressData {
 export interface Address {
   data: AddressData;
   /** When `true`, identifies the address as the primary address on an account. */
-  primary?: boolean | undefined;
+  primary: boolean;
   [key: string]: unknown;
 }
-/** Data about the various addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution. */
+/** Data about the various addresses associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution. */
 export type OwnerAddressesList = Array<Address>;
-/** Data returned from the financial institution about the owner or owners of an account. Only the `names` array must be non-empty. */
+/** Data returned from the financial institution about the owner or owners of an account. `names` is non-empty, except in Base Reports. Any of the lists can be `null` instead of empty in some responses, such as Base Reports and manually entered identities on `/processor/identity/get`. */
 export interface Owner {
-  /** A list of names associated with the account by the financial institution. In the case of a joint account, Plaid will make a best effort to report the names of all account holders. If an Item contains multiple accounts with different owner names, some institutions will report all names associated with the Item in each account's `names` array. */
-  names: OwnerNamesList;
-  /** A list of phone numbers associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution. */
-  phone_numbers: OwnerPhoneNumbersList;
-  /** A list of email addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution. */
-  emails: OwnerEmailsList;
-  /** Data about the various addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution. */
-  addresses: OwnerAddressesList;
+  /** A list of names associated with the account by the financial institution. In the case of a joint account, Plaid will make a best effort to report the names of all account holders. If an Item contains multiple accounts with different owner names, some institutions will report all names associated with the Item in each account's `names` array. May be `null` in Base Reports if no names are returned. */
+  names: OwnerNamesList | null;
+  /** A list of phone numbers associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution. */
+  phone_numbers: OwnerPhoneNumbersList | null;
+  /** A list of email addresses associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution. */
+  emails: OwnerEmailsList | null;
+  /** Data about the various addresses associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution. */
+  addresses: OwnerAddressesList | null;
+  /** Only returned by `/identity/documents/uploads/get`. The `document_id` of the entry in `documents` that this owner information came from, or `null` if it didn't come from an uploaded document. */
+  document_id?: string | null | undefined;
   [key: string]: unknown;
 }
 /** Data returned by the financial institution about the account owner or owners. For business accounts, the name reported may be either the name of the individual or the name of the business, depending on the institution. Multiple owners on a single account will be represented in the same `owner` object, not in multiple owner objects within the array. In API versions 2018-05-22 and earlier, the `owners` object is not returned, and instead identity information is returned in the top level `identity` object. For more details, see [Plaid API versioning](https://plaid.com/docs/api/versioning/#version-2019-05-29) */
@@ -957,12 +960,12 @@ export interface Warning {
   cause: Cause | null;
   [key: string]: unknown;
 }
-/** If the Asset Report generation was successful but identity information cannot be returned, this array will contain information about the errors causing identity information to be missing */
+/** Warnings about data Plaid couldn't retrieve for a report that otherwise generated successfully, such as missing owner, transactions, investments, or Bank Income Insights data. */
 export type AssetReportGetResponseWarningsList = Array<Warning>;
 /** AssetReportGetResponse defines the response schema for `/asset_report/get` */
 export interface AssetReportGetResponse {
   report: AssetReport;
-  /** If the Asset Report generation was successful but identity information cannot be returned, this array will contain information about the errors causing identity information to be missing */
+  /** Warnings about data Plaid couldn't retrieve for a report that otherwise generated successfully, such as missing owner, transactions, investments, or Bank Income Insights data. */
   warnings: AssetReportGetResponseWarningsList;
   request_id: string;
   [key: string]: unknown;
@@ -1125,9 +1128,9 @@ export interface BusinessOfficer {
   name: string;
   [key: string]: unknown;
 }
-/** Officers of the business, used to check that the people listed match public records. At most 10. */
+/** Officers of the business, used to match the submitted names against officer and registered-agent records for the business. Submit at most 10 officers. A single summary is returned for all submitted officer names; individual-officer match results are not returned. */
 export type BusinessVerificationCreateRequestBusinessOfficersList = Array<BusinessOfficer>;
-/** Business information provided in the verification request */
+/** Business information provided in the verification request. Provide the business name and a complete US address, including a valid state or region and five-digit ZIP code. Also provide any of `tin`, `email_address`, `phone_number`, and `website` that the template marks as required. If a required field is missing, the request returns HTTP 400. */
 export interface BusinessVerificationCreateRequestBusiness {
   name: string;
   alternative_name?: string | null | undefined;
@@ -1135,29 +1138,31 @@ export interface BusinessVerificationCreateRequestBusiness {
   website?: string | undefined;
   phone_number?: string | undefined;
   email_address?: string | undefined;
-  /** The business's Taxpayer Identification Number (TIN), such as an Employer Identification Number (EIN), as 9 digits. An EIN may include a dash after the first two digits, such as `12-3456789`. */
+  /** The business's Taxpayer Identification Number (TIN), used with the business name to check IRS records. Provide 9 digits. An Employer Identification Number (EIN) may include a dash after the first two digits, such as `12-3456789`. */
   tin?: string | null | undefined;
-  /** Officers of the business, used to check that the people listed match public records. At most 10. */
+  /** Officers of the business, used to match the submitted names against officer and registered-agent records for the business. Submit at most 10 officers. A single summary is returned for all submitted officer names; individual-officer match results are not returned. */
   officers?: BusinessVerificationCreateRequestBusinessOfficersList | null | undefined;
   [key: string]: unknown;
 }
-/** Optional checks to run for this verification. Omit or set to null to run Business Search only. */
-export interface BusinessVerificationCreateRequestOptions {
-  /** Whether to run website analysis. Defaults to `false` when omitted or `null`. When `true`, `business.website` is required. */
-  include_website_analysis?: boolean | null | undefined;
-  /** Whether to run industry classification. Defaults to `false` when omitted or `null`. */
-  include_industry_classification?: boolean | null | undefined;
-}
 export interface CreateBusinessVerificationRequest {
+  /** Logical ID of the Business Verification template to apply. The server selects its active published version in this environment. Do not supply a template version. */
+  template_id: string;
   client_user_id: string;
   business: BusinessVerificationCreateRequestBusiness;
-  options?: BusinessVerificationCreateRequestOptions | null | undefined;
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
+  /** An optional flag specifying how to handle attempts to create a Business Verification when one already exists for this client, `client_user_id`, and logical `template_id`, regardless of template version. Applies only to `/business_verification/create`. If true, return the existing Business Verification with HTTP 200, including its current results and originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when `is_idempotent` is `true`. If omitted, null, or false, reject a duplicate create with HTTP 400. Setting this flag to false does not start a new verification attempt. */
+  is_idempotent?: boolean | null | undefined;
 }
-/** Status of the overall business verification */
-export type BusinessVerificationStatusOverall = "active" | "success" | "failed";
-/** The optional checks requested for this business verification. */
+/** The resource ID and applied version number of the template configuring this Business Verification. Publishing a newer version does not change this reference. */
+export interface BusinessVerificationTemplateReference {
+  id: string;
+  version: number;
+  [key: string]: unknown;
+}
+/** Status of the overall business verification. Read this status for the overall outcome and individual check results for supporting details. `active`: The verification is in progress and one or more checks have not finished. `success`: The verification has completed and passed. `failed`: The verification has completed and failed. `pending_review`: The template's watchlist screening found potential hits that your team must review in the Plaid Dashboard before the verification can complete. `completed_at` is `null` while the verification is in this state. After the review, the status moves to `success` or `failed`, or returns to `active` if other checks are still running. */
+export type BusinessVerificationStatusOverall = "active" | "success" | "failed" | "pending_review";
+/** The optional checks selected by the template applied to this business verification. Use these values with the verification and check statuses to interpret result availability. */
 export interface BusinessVerificationRequestedChecks {
   /** Whether website analysis was requested. */
   include_website_analysis: boolean;
@@ -1194,9 +1199,16 @@ export interface BusinessSearchTerms {
   officers: BusinessSearchTermsOfficersList;
   [key: string]: unknown;
 }
-/** Status of the business identity verification check */
-export type BusinessVerificationStatusBusinessVerificationCheck = "active" | "success" | "failed";
-/** An enum indicating the match type between data provided by user and data checked against an external data source. `match` indicates that the provided input data was a strong match against external data. `partial_match` indicates the data approximately matched against external data. For example, "Knope" vs. "Knope-Wyatt" for last name. `no_match` indicates that Plaid was able to perform a check against an external data source and it did not match the provided input data. `no_data` indicates that Plaid was unable to find external data to compare against the provided input data. `no_input` indicates that Plaid was unable to perform a check because no information was provided for this field by the end user. */
+/** Status of the business identity verification check. The overall verification can fail even when this check reports `success`. `waiting_for_prerequisite`: The check is waiting for an earlier step of the verification to finish. `active`: The check is running and has neither failed nor passed. `success`: The check has completed and passed. `failed`: The check has completed and failed. `not_applicable`: The check doesn't apply to this verification, such as for a sole proprietor. `manually_approved`: The check's result was overridden to pass by a reviewer. `manually_rejected`: The check's result was overridden to fail by a reviewer. */
+export type BusinessVerificationStatusBusinessVerificationCheck =
+  | "waiting_for_prerequisite"
+  | "active"
+  | "success"
+  | "failed"
+  | "not_applicable"
+  | "manually_approved"
+  | "manually_rejected";
+/** An enum indicating the match type between the submitted input data and data checked against an external data source. `match` indicates that the provided input data was a strong match against external data. `partial_match` indicates the data approximately matched against external data. For example, "Knope" vs. "Knope-Wyatt" for last name. `no_match` indicates that Plaid was able to perform a check against an external data source and it did not match the provided input data. `no_data` indicates that Plaid was unable to find external data to compare against the provided input data. `no_input` indicates that Plaid was unable to perform a check because no input was provided for this field. */
 export type MatchSummaryCode = "match" | "partial_match" | "no_match" | "no_data" | "no_input";
 /** Summary of how a specific business field matched against data provider results */
 export interface BusinessFieldMatchSummary {
@@ -1239,14 +1251,14 @@ export interface BusinessAddressDeliverabilityNullable {
   delivery_type: BusinessDeliveryType | null;
   [key: string]: unknown;
 }
-/** How the data provider standardized and validated the submitted address. `null` when the provider returned neither a validation level nor a standardized address. Only US addresses are validated, so this is always `null` when the submitted address is outside the US. */
+/** How the data provider standardized and validated the submitted address. `null` when the provider returned neither a validation level nor a standardized address. Only US addresses are validated, so this is always `null` when the submitted address is outside the US. Postal validation does not establish that the business operates at the address. */
 export interface BusinessAddressValidation {
   level: BusinessAddressValidationLevel | null;
   standardized_address: BusinessStandardizedAddress | null;
   deliverability: BusinessAddressDeliverabilityNullable | null;
   [key: string]: unknown;
 }
-/** How the submitted address matched data provider records, and how the provider validated it. */
+/** How the submitted address matched data provider records, and how the provider validated it. `summary` describes matching the submitted address to business records. `validation` describes standardization and validation against postal records. */
 export interface BusinessAddressMatch {
   summary: MatchSummaryCode;
   validation: BusinessAddressValidation | null;
@@ -1254,7 +1266,7 @@ export interface BusinessAddressMatch {
 }
 /** The kind of TIN the IRS reported. `unknown` means the IRS did not say which kind it is. `null` when no TIN was submitted (`summary` is `no_input`) or the IRS did not report a type, as when the check could not run (`summary` is `no_data`). A non-null `tin_type` does not mean the TIN matched; read `summary` for that. */
 export type BusinessTINType = "ein" | "ssn" | "unknown";
-/** How the submitted TIN matched IRS records. */
+/** How the submitted business name and Taxpayer Identification Number (TIN) matched IRS records. */
 export interface BusinessTINMatch {
   summary: MatchSummaryCode;
   tin_type: BusinessTINType | null;
@@ -1424,7 +1436,7 @@ export interface BusinessRegistration {
 }
 /** The business's state registrations, as the data provider reported them. */
 export type BusinessDetailsRegistrationsList = Array<BusinessRegistration>;
-/** Confidence in the business's industry classification. `high`: High confidence in the classification. `medium`: Moderate confidence in the classification. `low`: Low confidence in the classification. `null`: Confidence is unavailable. */
+/** Strength of evidence supporting the predicted industry classification, not a percentage probability or business-risk assessment. `high`: High confidence in the classification. `medium`: Moderate confidence in the classification. `low`: Low confidence based on less conclusive evidence; the prediction may still be correct. `null`: Confidence is unavailable. */
 export type BusinessIndustryConfidence = "low" | "medium" | "high";
 /** A related Merchant Category Code (MCC) and its description. */
 export interface BusinessMerchantCategoryCode {
@@ -1434,7 +1446,7 @@ export interface BusinessMerchantCategoryCode {
   description: string | null;
   [key: string]: unknown;
 }
-/** Related Merchant Category Codes. Empty when no codes are available. */
+/** Merchant Category Codes associated with the predicted industry; the processor-assigned MCC may differ. Empty when no codes are available. */
 export type IndustryClassificationMccCodesList = Array<BusinessMerchantCategoryCode>;
 /** A related Standard Industrial Classification (SIC) code and its description. */
 export interface BusinessStandardIndustrialClassificationCode {
@@ -1447,14 +1459,14 @@ export interface BusinessStandardIndustrialClassificationCode {
 /** Related Standard Industrial Classification codes. Empty when no codes are available. */
 export type IndustryClassificationSicCodesList =
   Array<BusinessStandardIndustrialClassificationCode>;
-/** A predicted NAICS industry classification. Null when classification was not requested or no prediction is available. */
+/** A predicted NAICS industry classification, with related MCC and SIC codes describing the business's activities. `null` when classification was not requested or no prediction is available. */
 export interface IndustryClassification {
   /** NAICS industry code. */
   code: string;
   /** Description of the NAICS industry. */
   description: string;
   confidence: BusinessIndustryConfidence | null;
-  /** Related Merchant Category Codes. Empty when no codes are available. */
+  /** Merchant Category Codes associated with the predicted industry; the processor-assigned MCC may differ. Empty when no codes are available. */
   mcc_codes: IndustryClassificationMccCodesList;
   /** Related Standard Industrial Classification codes. Empty when no codes are available. */
   sic_codes: IndustryClassificationSicCodesList;
@@ -1483,7 +1495,102 @@ export interface BusinessSECRegistration {
 }
 /** SEC EDGAR registrations the data provider linked to the business. */
 export type BusinessDetailsSecRegistrationsList = Array<BusinessSECRegistration>;
-/** The business the data provider matched, and the records it holds for it. When there is no business search result, for example when only industry classification ran, every scalar is `null` and every list is empty. `incorporation_date` is the date the business was incorporated, or `null` when not available. */
+/** Tri-state boolean status. `yes` means true, `no` means false, and `no_data` means the check could not determine a value. */
+export type BusinessCheckBooleanStatus = "yes" | "no" | "no_data";
+/** The website's reported operational status, `active`, `coming_soon`, or `inactive`. `null` if the status could not be determined. */
+export type BusinessWebsiteBuildStatus = "coming_soon" | "active" | "inactive";
+/** Domain registration information for the business website. `domain_created_at` is when the domain was first registered, `domain_updated_at` is when the registration record was last updated, and `domain_expires_at` is its expiration date. These dates describe the domain's history. */
+export interface BusinessWhoisRecord {
+  domain_created_at: string | null;
+  domain_updated_at: string | null;
+  domain_expires_at: string | null;
+  /** Domain registrar. */
+  registrar: string | null;
+  [key: string]: unknown;
+}
+/** Whether the website's SSL certificate is reported as valid and active. `is_valid` uses `yes` for true, `no` for false, and `no_data` when a result is unavailable. SSL validity does not establish the business's legitimacy. */
+export interface BusinessWebsiteSSL {
+  is_valid: BusinessCheckBooleanStatus;
+  [key: string]: unknown;
+}
+/** The platform the profile is on. `linkedin_personal` is a personal LinkedIn profile and `linkedin_company` is a LinkedIn company page. `x` includes profiles on twitter.com. */
+export type BusinessSocialPlatform =
+  | "linkedin_personal"
+  | "linkedin_company"
+  | "instagram"
+  | "facebook"
+  | "youtube"
+  | "tiktok"
+  | "pinterest"
+  | "x";
+/** The data provider's confidence level, `high`, `medium`, or `low`. `null` when not available. */
+export type BusinessConfidence = "high" | "medium" | "low";
+/** A social media profile the data provider found for the business. */
+export interface BusinessSocialProfile {
+  platform: BusinessSocialPlatform;
+  /** The URL of the profile. `null` when not available. */
+  url: string | null;
+  /** The profile's username on the platform. `null` when not available. */
+  username: string | null;
+  confidence: BusinessConfidence | null;
+  [key: string]: unknown;
+}
+/** Social media profiles the data provider found for the business. Empty when it found none. */
+export type BusinessDetailsWebsiteAnalysisSocialProfilesList = Array<BusinessSocialProfile>;
+/** The review site the listing is on. `other` is a site not listed here. */
+export type BusinessReviewSource = "yelp" | "google" | "trustpilot" | "tripadvisor" | "other";
+/** The phone number on the listing. `null` when the listing has no valid phone number. */
+export interface BusinessReviewPhoneNumber {
+  /** The phone number, in E.164 format. */
+  number: string;
+  [key: string]: unknown;
+}
+/** The address on the listing. `null` when the listing has no address. */
+export interface BusinessReviewAddress {
+  /** The address as written on the listing, which may not be complete or well formatted. */
+  full: string;
+  [key: string]: unknown;
+}
+/** A listing for the business on a review site, as the data provider found it. */
+export interface BusinessReview {
+  source: BusinessReviewSource;
+  /** The URL of the listing. `null` when not available. */
+  url: string | null;
+  confidence: BusinessConfidence | null;
+  /** The business's rating on the review site, from 0 to 5. `null` when not available. */
+  rating: number | null;
+  /** The number of reviews the business has on the review site. `null` when not available. */
+  review_count: number | null;
+  /** The data provider's summary of the reviews. `null` when not available. */
+  summary: string | null;
+  listed_phone_number: BusinessReviewPhoneNumber | null;
+  listed_address: BusinessReviewAddress | null;
+  /** The website on the listing, as written there, which may not be a full URL. `null` when not available. */
+  listed_website: string | null;
+  [key: string]: unknown;
+}
+/** The business's listings on review sites, as the data provider found them. Empty when it found none. */
+export type BusinessDetailsWebsiteAnalysisReviewsList = Array<BusinessReview>;
+/** Results of website analysis: how well the business's online presence matched the submitted business information, what the analysis found about the submitted website, and the social media profiles and review site listings the data provider found for the business. `null` when the verification did not include website analysis, or when no website analysis result is available. `is_parked` indicates whether the domain is undeveloped or displays a parked page. `email_is_deliverable` indicates whether email for the analyzed domain is reported as deliverable; it does not verify control of an individual mailbox. These fields and `ssl.is_valid` use `yes` for true, `no` for false, and `no_data` when a result is unavailable, including when no website was analyzed. */
+export interface BusinessDetailsWebsiteAnalysis {
+  /** Website analysis confidence from 0 to 100. Higher scores indicate stronger verification evidence from the business's online presence. The score measures verification confidence, not website security, design quality, or a percentage probability. Interpret it with the field-level results. `null` means unavailable, not zero, including when website analysis produced no score. */
+  score: number | null;
+  address: BusinessFieldMatchSummary;
+  phone_number: BusinessFieldMatchSummary;
+  email_address: BusinessFieldMatchSummary;
+  website: BusinessFieldMatchSummary;
+  is_parked: BusinessCheckBooleanStatus;
+  email_is_deliverable: BusinessCheckBooleanStatus;
+  website_build_status: BusinessWebsiteBuildStatus | null;
+  whois_record: BusinessWhoisRecord;
+  ssl: BusinessWebsiteSSL;
+  /** Social media profiles the data provider found for the business. Empty when it found none. */
+  social_profiles: BusinessDetailsWebsiteAnalysisSocialProfilesList;
+  /** The business's listings on review sites, as the data provider found them. Empty when it found none. */
+  reviews: BusinessDetailsWebsiteAnalysisReviewsList;
+  [key: string]: unknown;
+}
+/** The business the data provider matched, and the records it holds for it. When there is no business search result, for example when only industry classification or website analysis ran, every scalar is `null` and every list is empty, while `industry` and `website_analysis` still report their results. `incorporation_date` is the date the business was incorporated, or `null` when not available. */
 export interface BusinessDetails {
   /** The name of the business, as the data provider reported it. `null` when not available. */
   name: string | null;
@@ -1508,79 +1615,68 @@ export interface BusinessDetails {
   industry: BusinessIndustry;
   /** SEC EDGAR registrations the data provider linked to the business. */
   sec_registrations: BusinessDetailsSecRegistrationsList;
+  website_analysis: BusinessDetailsWebsiteAnalysis | null;
   [key: string]: unknown;
 }
-/** Results from the business identity verification check, which matches the submitted business information against data provider records. `officers` is one result for all submitted officers, as reported by the data provider. `registered_agent` compares the submitted officer names against the business's registered agent. Both are `no_input` when no officers were submitted. */
+/** Results of matching submitted business information against provider records. `officers` returns a single match summary for all submitted officer names; `registered_agent` matches those names against the business's registered-agent records. Both are `no_input` when officer names were omitted. These name matches do not establish individual identity or beneficial ownership. Returned from creation. Until the check finishes (`status` is `waiting_for_prerequisite` or `active`), and for a sole proprietor, where the check doesn't apply (`status` is `not_applicable`), it has a `null` score, `no_data` match summaries, and `business_details` with `null` values and empty lists. When website analysis or industry classification ran without a business search match, this check has `status: failed` with the same empty results, alongside the website analysis and industry classification results. */
 export interface BusinessVerificationCheck {
   status: BusinessVerificationStatusBusinessVerificationCheck;
-  /** A score from 0 to 100 indicating confidence in the business identity assessment. `null` when no score is available, including when industry classification succeeds without a business search result. */
+  /** Business identity confidence from 0 to 100. Higher scores indicate stronger evidence that the business information could be found and verified against external records. Interpret the score with the check status and field-level results; it is not a percentage probability or confirmation that every field matched. `null` means unavailable, not zero, including until the check finishes, when it doesn't apply, and when industry classification succeeds without a business search result. */
   score: number | null;
   name: BusinessFieldMatchSummary;
   address: BusinessAddressMatch;
-  website: BusinessFieldMatchSummary;
   tin: BusinessTINMatch;
   officers: BusinessFieldMatchSummary;
   registered_agent: BusinessFieldMatchSummary;
   business_details: BusinessDetails;
   [key: string]: unknown;
 }
-/** Status of the business risk assessment check */
-export type BusinessVerificationStatusRiskCheck = "active" | "success" | "failed";
-/** Results from the business risk assessment check */
-export interface BusinessRiskCheck {
-  status: BusinessVerificationStatusRiskCheck;
-  /** A score from 0 to 100 indicating the risk assessment for the business. `null` if no risk score is available for this verification. Industry classification may still be available when the risk score is `null`. A completed check can have `status: failed` and a `null` score when the risk assessment could not be completed; this does not represent a score of zero or a high-risk assessment. Read `status` separately to determine the check outcome; `null` does not mean the check is still running. */
-  score: number | null;
-  [key: string]: unknown;
-}
-/** Status of the digital presence check */
-export type BusinessVerificationStatusWebPresenceCheck =
+/** Status of the business risk assessment check. The overall verification can fail even when this check reports `success`. `waiting_for_prerequisite`: The check is waiting for an earlier step of the verification to finish. `active`: The check is running and has neither failed nor passed. `success`: The check has completed and passed. `failed`: The check has completed and failed. `not_applicable`: The check doesn't apply to this verification, such as for a sole proprietor. `manually_approved`: The check's result was overridden to pass by a reviewer. `manually_rejected`: The check's result was overridden to fail by a reviewer. */
+export type BusinessVerificationStatusRiskCheck =
+  | "waiting_for_prerequisite"
   | "active"
   | "success"
   | "failed"
-  | "not_applicable";
-/** Tri-state boolean status, where `no_data` indicates the check could not determine a value. */
-export type BusinessCheckBooleanStatus = "yes" | "no" | "no_data";
-/** Build status of the business website. `null` if the build status could not be determined. */
-export type BusinessWebsiteBuildStatus = "coming_soon" | "active" | "inactive";
-/** WHOIS metadata for the business website domain. */
-export interface BusinessWhoisRecord {
-  domain_created_at: string | null;
-  domain_updated_at: string | null;
-  domain_expires_at: string | null;
-  /** Domain registrar. */
-  registrar: string | null;
-  [key: string]: unknown;
-}
-/** SSL status for the business website. */
-export interface BusinessWebsiteSSL {
-  is_valid: BusinessCheckBooleanStatus;
-  [key: string]: unknown;
-}
-/** Website analysis details if a website is found for the provided website in the search terms. */
-export interface BusinessWebsiteAnalysis {
-  is_parked: BusinessCheckBooleanStatus;
-  email_is_deliverable: BusinessCheckBooleanStatus;
-  website_build_status: BusinessWebsiteBuildStatus | null;
-  whois_record: BusinessWhoisRecord;
-  ssl: BusinessWebsiteSSL;
-  [key: string]: unknown;
-}
-/** Results from the digital presence check. */
-export interface BusinessDigitalPresenceCheck {
-  status: BusinessVerificationStatusWebPresenceCheck;
-  /** A score from 0 to 100 indicating digital presence confidence. `null` if no digital presence score is available for this verification. A completed check can have `status: failed` and a `null` score when website analysis could not produce a score; this does not represent a score of zero. Read `status` separately to determine the check outcome; `null` does not mean the check is still running. When website analysis was not requested, the entire `digital_presence_check` object is `null`. */
+  | "not_applicable"
+  | "manually_approved"
+  | "manually_rejected";
+/** Results from the business risk assessment check. Returned from creation. `score` is `null` until the check finishes (`status` is `waiting_for_prerequisite` or `active`), and for a sole proprietor, where the check doesn't apply (`status` is `not_applicable`). Missing risk evidence isn't treated as a failure, so when neither the business search nor website analysis returned risk evidence, `status` is `success` and `score` is `null`. */
+export interface BusinessRiskCheck {
+  status: BusinessVerificationStatusRiskCheck;
+  /** Business risk score from 0 to 100. Higher scores indicate lower assessed risk. The score is the one behind `status`: the website risk score when the website risk rating alone failed the check or the business search found no business, a combined score when the business search and website risk scores were weighed together, and otherwise the business search risk score. Interpret the score with the check status and field-level results; it is not a percentage probability. Use `status` to determine the check outcome. `null` means unavailable, not zero: the check hasn't finished or doesn't apply, or neither the business search nor website analysis returned risk evidence. */
   score: number | null;
-  address: BusinessFieldMatchSummary;
-  phone_number: BusinessFieldMatchSummary;
-  email_address: BusinessFieldMatchSummary;
-  website: BusinessFieldMatchSummary;
-  website_analysis: BusinessWebsiteAnalysis | null;
   [key: string]: unknown;
 }
+/** Status of the initial entity watchlist screening for this business verification. Once the screening is cleared or rejected, this status doesn't change, even if ongoing monitoring later updates the screening. `waiting_for_prerequisite`: Watchlist screening is configured on the template, but the screening is waiting for an earlier step of the verification to finish before it's created. `active`: Watchlist screening is configured on the template and the screening is being created or run. `pending_review`: The screening needs review by your team. `success`: The screening was cleared. `failed`: The screening was rejected. `not_applicable`: Watchlist screening isn't configured on the template version used for this verification. `manually_approved`: The screening's result was overridden to pass by a reviewer. `manually_rejected`: The screening's result was overridden to fail by a reviewer. */
+export type BusinessWatchlistScreeningStatus =
+  | "waiting_for_prerequisite"
+  | "active"
+  | "pending_review"
+  | "success"
+  | "failed"
+  | "not_applicable"
+  | "manually_approved"
+  | "manually_rejected";
+/** Results from the initial entity watchlist screening for this business verification. When watchlist screening isn't configured on the template, the object is still returned, with a `status` of `not_applicable`. */
+export interface BusinessWatchlistScreeningCheck {
+  status: BusinessWatchlistScreeningStatus;
+  /** The ID of the entity watchlist screening created for this business verification. Use it to match `ENTITY_SCREENING` webhooks or to retrieve the screening's hits with `/watchlist_screening/entity/get`. `null` until the screening is created, or when watchlist screening isn't configured on the template. */
+  entity_watchlist_screening_id: string | null;
+  [key: string]: unknown;
+}
+/** The type of warning. `TIN_VERIFICATION_UNAVAILABLE`: TIN verification could not be completed because the verification source was temporarily unavailable. The business verification stays `active` while Plaid retries the TIN check automatically. If the source is still unavailable after 24 hours, Plaid stops retrying, `business_verification.tin.summary` is `no_data`, and the business verification completes based on its other checks. The warning is still returned after the verification completes. */
+export type BusinessVerificationWarningCode = "TIN_VERIFICATION_UNAVAILABLE";
+/** A warning about unavailable or incomplete verification data. */
+export interface BusinessVerificationWarning {
+  warning_code: BusinessVerificationWarningCode;
+  [key: string]: unknown;
+}
+/** Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification. */
+export type BusinessVerificationCreateResponseWarningsList = Array<BusinessVerificationWarning>;
 /** A business verification represents a check of a business's identity and risk profile, including information collected about the business and results from third-party data providers. */
 export interface BusinessVerificationCreateResponse {
   id: string;
+  template: BusinessVerificationTemplateReference;
   client_user_id: string;
   created_at: string;
   completed_at: string | null;
@@ -1590,9 +1686,11 @@ export interface BusinessVerificationCreateResponse {
   search_terms: BusinessSearchTerms;
   business_verification: BusinessVerificationCheck | null;
   risk_check: BusinessRiskCheck | null;
-  digital_presence_check: BusinessDigitalPresenceCheck | null;
+  watchlist_screening: BusinessWatchlistScreeningCheck | null;
   request_id: string;
   shareable_url: string | null;
+  /** Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification. */
+  warnings: BusinessVerificationCreateResponseWarningsList;
   [key: string]: unknown;
 }
 /** A list of products that an institution can support. All Items must be initialized with at least one product. The Balance product is always available and does not need to be specified during initialization. */
@@ -1633,9 +1731,13 @@ export type Products =
   | "cra_plaid_credit_score"
   | "cra_qualify"
   | "cra_home_lending"
+  | "cra_home_lending_insights"
   | "cra_lend_score_complete"
   | "cra_income_complete"
   | "cra_home_lending_voa"
+  | "cra_prism"
+  | "cra_ultrafico"
+  | "cra"
   | "layer"
   | "pay_by_bank"
   | "protect_linked_bank"
@@ -1668,7 +1770,7 @@ export interface CraCheckReportHomeLendingReportOptions {
   reports_requested: CraCheckReportHomeLendingReportOptionsReportsRequestedList;
   employment_refresh_options?: CraCheckReportCreateEmploymentRefreshOptions | null | undefined;
 }
-/** The version of the Base Report to use. `V1` and `V2` are supported. Defaults to `V1`. */
+/** The version of the Base Report to use. `V1` and `V2` are supported. Defaults to `V1`. Requests that set `V2` and also request GSE or Home Lending reports are rejected with an `INVALID_FIELD` error. */
 export type BaseReportVersion = "V1" | "V2";
 /** Defines configuration options to generate a Base Report */
 export interface CraCheckReportCreateBaseReportOptions {
@@ -1678,7 +1780,7 @@ export interface CraCheckReportCreateBaseReportOptions {
   /** Indicates that the report must include identity information. If identity information is not available, the report will fail. */
   require_identity?: boolean | null | undefined;
   home_lending_report_options?: CraCheckReportHomeLendingReportOptions | null | undefined;
-  /** When set to `true`, this option excludes account transaction records from the Base Report before it is stored. In the `/cra/check_report/base_report/get` response, each account's `transactions` field remains present as an empty array. This option does not affect insight calculations. Omitting this option or setting it to `null` or `false` preserves existing behavior. These values do not override any client configuration that excludes transactions. Requests with `exclude_transactions` set to `true` are rejected with an `INVALID_FIELD` error if they also request GSE or Home Lending reports. A Base Report created with this option set to `true` cannot be used to generate those reports later. */
+  /** When set to `true`, this option excludes account transaction records from the Base Report before it is stored. In the `/cra/check_report/base_report/get` response, each account's `transactions` field remains present as an empty array. This option does not affect insight calculations. Omitting this option or setting it to `null` or `false` preserves existing behavior. These values do not override any client configuration that excludes transactions. Requests with `exclude_transactions` set to `true` are rejected with an `INVALID_FIELD` error if they also request GSE or Home Lending reports. A Base Report created with this option set to `true` cannot be used to generate those reports later. Requests that set both `exclude_transactions` and `include_investments` to `true` are also rejected with an `INVALID_FIELD` error. */
   exclude_transactions?: boolean | null | undefined;
   base_report_version?: BaseReportVersion | (string & {}) | null | undefined;
 }
@@ -1806,9 +1908,9 @@ export interface CreateCraCheckReportRequest {
   secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
   user_token?: Redacted.Redacted<string> | undefined;
-  /** The destination URL to which webhooks will be sent */
+  /** The destination URL to which webhooks will be sent. When the request uses a delegated OAuth2 access token, the webhooks for this report go to the URL the partner provides here. */
   webhook: string;
-  /** The number of days of data to request for the report. Maximum is 731; minimum is 180. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. */
+  /** The number of days of data to request for the report. Maximum is 731. */
   days_requested: number;
   /** The minimum number of days of data required for the report to be successfully generated. */
   days_required?: number | undefined;
@@ -1837,7 +1939,7 @@ export type CraReportCreateBaseReportProductConfigProduct = "cra_base_report";
 export interface CraReportCreateBaseReportOptions {
   /** Require the report to include identity information. If identity information is not available, report generation fails. */
   require_identity?: boolean | null | undefined;
-  /** Exclude transactions from the Base Report. Each account's `transactions` field is returned as an empty array. Insights and other products in the report are not affected. */
+  /** Exclude transactions from the Base Report. Each account's `transactions` field is returned as an empty array. Insights and other products in the report are not affected. Requests that also set `include_investments` to `true` are rejected with an `INVALID_FIELD` error. */
   exclude_transactions?: boolean | null | undefined;
 }
 /** Requests the given version of the Base Report product, optionally configuring how it is generated. */
@@ -1857,11 +1959,11 @@ export interface CraReportCreateCashflowInsightsProductConfig {
   version: string;
   [key: string]: unknown;
 }
-/** Set to `cra_home_lending` to request the Home Lending product. */
+/** Deprecated product name. Use `cra_home_lending_insights` for new requests. */
 export type CraReportCreateHomeLendingProductConfigProduct = "cra_home_lending";
-/** Requests the given version of the Home Lending product. Home Lending accepts no additional configuration today. */
+/** Deprecated. Requests a version of Home Lending Insights by its legacy product name. Use `cra_home_lending_insights`. Home Lending Insights accepts no additional configuration. */
 export interface CraReportCreateHomeLendingProductConfig {
-  /** Set to `cra_home_lending` to request the Home Lending product. */
+  /** Deprecated product name. Use `cra_home_lending_insights` for new requests. */
   product: CraReportCreateHomeLendingProductConfigProduct;
   version: string;
   [key: string]: unknown;
@@ -1969,7 +2071,7 @@ export interface CraReportCreateUltraFicoBaseFicoScore {
   score: number;
   /** The reason codes associated with the score, in priority order. */
   reason_codes: CraReportCreateUltraFicoBaseFicoScoreReasonCodesList;
-  /** Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag. */
+  /** Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag. If `true`, `reason_codes` must contain exactly four entries. */
   did_inquiries_adversely_affect_score?: boolean | null | undefined;
   base_fico_score_version: CraUltraFicoBaseFicoScoreVersion | (string & {});
   [key: string]: unknown;
@@ -1977,7 +2079,7 @@ export interface CraReportCreateUltraFicoBaseFicoScore {
 /** Configuration for one UltraFICO scoring request. */
 export interface CraReportCreateUltraFicoScoreRequest {
   ultrafico_score_version: CraUltraFicoScoreVersion | (string & {});
-  /** Client-generated identifier used to correlate a scoring request with its result. */
+  /** Client-generated identifier used to correlate a scoring request with its result. Nonempty values must be unique within `ultrafico_score_requests`. */
   request_correlation_id?: string | undefined;
   /** FICO-provided identifier for a scoring request. Only provide this for a FICO-led flow. */
   fico_scoring_request_id?: string | undefined;
@@ -1991,7 +2093,7 @@ export type CraReportCreateUltraFicoOptionsUltraficoScoreRequestsList =
 export interface CraReportCreateUltraFicoOptions {
   /** The FICO-provided identifier for the lender, sometimes called the Lender Org ID. */
   fico_lender_id: string;
-  /** Client-generated identifier for the application across FICO systems. */
+  /** Client-generated identifier for the application across FICO systems. Maximum length is 40 bytes. */
   lender_application_id: string;
   /** The UltraFICO scoring requests to evaluate. */
   ultrafico_score_requests: CraReportCreateUltraFicoOptionsUltraficoScoreRequestsList;
@@ -2045,6 +2147,15 @@ export interface CraReportCreateIncomeCompleteBundleProductConfig {
   options?: CraReportCreateIncomeInsightsOptions | null | undefined;
   [key: string]: unknown;
 }
+/** Set to `cra_home_lending_insights` to request the Home Lending Insights product. */
+export type CraReportCreateHomeLendingInsightsProductConfigProduct = "cra_home_lending_insights";
+/** Requests the given version of the Home Lending Insights product. Home Lending Insights accepts no additional configuration today. */
+export interface CraReportCreateHomeLendingInsightsProductConfig {
+  /** Set to `cra_home_lending_insights` to request the Home Lending Insights product. */
+  product: CraReportCreateHomeLendingInsightsProductConfigProduct;
+  version: string;
+  [key: string]: unknown;
+}
 /** A Plaid Check product and version to generate for the report, with the options that apply to that product, selected by the `product` field. */
 export type CraReportProduct =
   | CraReportCreateBaseReportProductConfig
@@ -2058,8 +2169,9 @@ export type CraReportProduct =
   | CraReportCreateUltraFicoProductConfig
   | CraReportCreateQualifyProductConfig
   | CraReportCreateLendScoreCompleteBundleProductConfig
-  | CraReportCreateIncomeCompleteBundleProductConfig;
-/** The Plaid Check products, versions, and options to generate for the report. */
+  | CraReportCreateIncomeCompleteBundleProductConfig
+  | CraReportCreateHomeLendingInsightsProductConfig;
+/** The Plaid Check products, versions, and options to generate for the report. `cra_base_report`, `cra_home_lending_voa`, `cra_prism`, and `cra_ultrafico` require a `scope` of `CLIENT_USER`. */
 export type CreateCraReportRequestProductsList = Array<CraReportProduct>;
 /** The stage in the credit or other eligibility decisioning lifecycle for which a given report will be utilized. Allowable permissible purposes for `PREQUALIFICATION`: - `WRITTEN_INSTRUCTION_PREQUALIFICATION` Allowable permissible purposes for `DECISIONING`: - `ELIGIBILITY_FOR_GOVT_BENEFITS` - `EXTENSION_OF_CREDIT` - `INSURANCE_UNDERWRITING` - `LEGITIMATE_BUSINESS_NEED_OTHER` - `LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING` - `WRITTEN_INSTRUCTION_OTHER` If an incompatible `decision_stage` and `consumer_report_permissible_purpose` pairing is requested, an `INVALID_FIELD` error is returned. If your client isn't yet enabled for a given `decision_stage` on a product, a `DECISION_STAGE_NOT_ENABLED` error is returned instead (contact your Plaid account manager to enable it). */
 export type CraReportDecisionStage = "PREQUALIFICATION" | "DECISIONING" | "SERVICING";
@@ -2067,11 +2179,11 @@ export interface CreateCraReportRequest {
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
-  /** The Plaid Check products, versions, and options to generate for the report. */
+  /** The Plaid Check products, versions, and options to generate for the report. `cra_base_report`, `cra_home_lending_voa`, `cra_prism`, and `cra_ultrafico` require a `scope` of `CLIENT_USER`. */
   products: CreateCraReportRequestProductsList;
   scope: unknown;
   decision_stage: CraReportDecisionStage | (string & {});
-  consumer_report_permissible_purpose: unknown;
+  consumer_report_permissible_purpose?: unknown | undefined;
   /** Client-generated identifier, which can be used by lenders to track loan applications. */
   client_report_id?: string | null | undefined;
   /** The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. */
@@ -2092,44 +2204,11 @@ export interface CraReportCreateResponse {
   [key: string]: unknown;
 }
 /** Determines whose items are used. `PLAID_NETWORK` (default) uses the Plaid Network view of the user's profile. `CLIENT_USER` uses only the items linked by this client. */
-export type CraReportScope = "PLAID_NETWORK" | "CLIENT_USER";
-/** The cadence at which products are generated and webhooks are fired. Required when `scope` is `CLIENT_USER`; must be null or omitted when `scope` is `PLAID_NETWORK`. If the Qualify product is requested, cadence must be null or omitted, because Qualify's generation cadence is controlled by Plaid. */
+export type CraReportScope = "PLAID_NETWORK" | "CLIENT_USER" | "ON_US";
+/** The cadence at which products are generated and webhooks are fired. Required for Servicing subscriptions. */
 export type CraSubscriptionCadence = "DAILY";
-/** The Qualify product discriminator. */
-export type CraQualifyProductConfigProduct = "cra_qualify";
-/** The Qualify product at a given version. Qualify accepts no additional configuration today. */
-export interface CraQualifyProductConfig {
-  /** The Qualify product discriminator. */
-  product: CraQualifyProductConfigProduct;
-  version: string;
-  [key: string]: unknown;
-}
-/** The Base Report product discriminator. */
-export type CraBaseReportProductConfigProduct = "cra_base_report";
-/** The Base Report product at a given version. Base Report accepts no additional configuration today. */
-export interface CraBaseReportProductConfig {
-  /** The Base Report product discriminator. */
-  product: CraBaseReportProductConfigProduct;
-  version: string;
-  [key: string]: unknown;
-}
-/** The Income Insights product discriminator. */
-export type CraIncomeInsightsProductConfigProduct = "cra_income_insights";
-/** The Income Insights product at a given version, together with options for additional configuration. */
-export interface CraIncomeInsightsProductConfig {
-  /** The Income Insights product discriminator. */
-  product: CraIncomeInsightsProductConfigProduct;
-  version: string;
-  options?: CraCheckReportCreateIncomeInsightsOptions | null | undefined;
-  [key: string]: unknown;
-}
-/** A product and its configuration, for use with CRA servicing subscription endpoints. */
-export type CraSubscriptionProductConfig =
-  | CraQualifyProductConfig
-  | CraBaseReportProductConfig
-  | CraIncomeInsightsProductConfig;
-/** The products included in this subscription. */
-export type CreateCraServicingSubscriptionRequestProductsList = Array<CraSubscriptionProductConfig>;
+/** The products included in this subscription. `options` are not supported for `cra_base_report` on servicing subscriptions. */
+export type CreateCraServicingSubscriptionRequestProductsList = Array<CraReportProduct>;
 export interface CreateCraServicingSubscriptionRequest {
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
@@ -2138,8 +2217,10 @@ export interface CreateCraServicingSubscriptionRequest {
   cadence?: CraSubscriptionCadence | (string & {}) | null | undefined;
   /** The URL to which the webhook should be sent. If provided, this will override the URL set in the dashboard. */
   webhook?: string | undefined;
-  /** The products included in this subscription. */
+  /** The products included in this subscription. `options` are not supported for `cra_base_report` on servicing subscriptions. */
   products: CreateCraServicingSubscriptionRequestProductsList;
+  /** The number of days of history to include in each report the subscription generates. Defaults to 184. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Only supported for subscriptions with a `cadence`; must be null or omitted otherwise. */
+  days_requested?: number | null | undefined;
 }
 /** CraServicingSubscriptionCreateResponse defines the response schema for `/cra/servicing/subscription/create`. */
 export interface CraServicingSubscriptionCreateResponse {
@@ -2246,6 +2327,7 @@ export interface IdentityVerificationCreateRequestUser {
   ip_address?: string | null | undefined;
 }
 export interface CreateIdentityVerificationRequest {
+  /** A unique ID that identifies the end user in your system. Either a `user_id` or the `client_user_id` must be provided. This ID can also be used to associate user-specific data from other Plaid products. Financial Account Matching requires this field and the `/link/token/create` `client_user_id` to be consistent. Personally identifiable information, such as an email address or phone number, should not be used in the `client_user_id`. */
   client_user_id?: string | undefined;
   user_id?: string | undefined;
   /** A flag specifying whether you would like Plaid to expose a shareable URL for the verification being created. */
@@ -2259,11 +2341,7 @@ export interface CreateIdentityVerificationRequest {
   is_idempotent?: boolean | null | undefined;
 }
 /** The resource ID and version number of the template configuring the behavior of a given Identity Verification. */
-export interface IdentityVerificationTemplateReference {
-  id: string;
-  version: number;
-  [key: string]: unknown;
-}
+export type IdentityVerificationTemplateReference = BusinessVerificationTemplateReference;
 /** The full name provided by the user. If the user has not submitted their name, this field will be null. Otherwise, both fields are guaranteed to be filled. */
 export interface IdentityVerificationResponseUserName {
   given_name: string;
@@ -2944,7 +3022,7 @@ export interface IdentityVerificationCreateResponse {
   completed_at: string | null;
   previous_attempt_id: string | null;
   shareable_url: string | null;
-  template: IdentityVerificationTemplateReference;
+  template: BusinessVerificationTemplateReference;
   user: IdentityVerificationUserData;
   status: IdentityVerificationStatus;
   steps: IdentityVerificationStepSummary;
@@ -3105,6 +3183,7 @@ export interface CreditFilter {
 export type LoanAccountSubtype =
   | "auto"
   | "business"
+  | "buy now pay later"
   | "commercial"
   | "commercial line of credit"
   | "construction"
@@ -3203,7 +3282,7 @@ export interface OtherFilter {
   account_subtypes: OtherAccountSubtypes;
   [key: string]: unknown;
 }
-/** By default, Link will provide limited account filtering: it will only display Institutions that are compatible with all products supplied in the `products` parameter of `/link/token/create`, and, if `auth` is specified in the `products` array, will also filter out accounts other than `checking`, `savings`, and `cash management` accounts on the Account Select pane. You can further limit the accounts shown in Link by using `account_filters` to specify the account subtypes to be shown in Link. Only the specified subtypes will be shown. This filtering applies to both the Account Select view (if enabled) and the Institution Select view. Institutions that do not support the selected subtypes will be omitted from Link. To indicate that all subtypes should be shown, use the value `"all"`. If the `account_filters` filter is used, any account type for which a filter is not specified will be entirely omitted from Link. For a full list of valid types and subtypes, see the [Account schema](https://plaid.com/docs/api/accounts#account-type-schema). The filter may or may not impact the list of accounts shown by the institution in the OAuth account selection flow, depending on the specific institution. If the user selects excluded account subtypes in the OAuth flow, these accounts will not be added to the Item. If the user selects only excluded account subtypes, the link attempt will fail and the user will be prompted to try again. */
+/** By default, Link will provide limited account filtering: it will only display Institutions that are compatible with all products supplied in the `products` parameter of `/link/token/create`, and, if `auth` is specified in the `products` array, will also filter out accounts that are not eligible for Auth. By default, checking, savings, and cash management accounts are eligible for Auth. To enable additional account types for Auth, follow the instructions [here](https://plaid.com/docs/auth/#enabling-additional-account-types-for-auth). You can further limit the accounts shown in Link by using `account_filters` to specify the account subtypes to be shown in Link. Only the specified subtypes will be shown. This filtering applies to both the Account Select view (if enabled) and the Institution Select view. Institutions that do not support the selected subtypes will be omitted from Link. To indicate that all subtypes should be shown, use the value `"all"`. If the `account_filters` filter is used, any account type for which a filter is not specified will be entirely omitted from Link. For a full list of valid types and subtypes, see the [Account schema](https://plaid.com/docs/api/accounts#account-type-schema). The filter may or may not impact the list of accounts shown by the institution in the OAuth account selection flow, depending on the specific institution. If the user selects excluded account subtypes in the OAuth flow, these accounts will not be added to the Item. If the user selects only excluded account subtypes, the link attempt will fail and the user will be prompted to try again. */
 export interface LinkTokenAccountFilters {
   depository?: DepositoryFilter | undefined;
   credit?: CreditFilter | undefined;
@@ -3382,7 +3461,7 @@ export interface LinkTokenCreateRequestCraOptionsBaseReport {
   /** Indicates that the report must include identity information. If identity information is not available, the report will fail. */
   require_identity?: boolean | null | undefined;
   home_lending_report_options?: CraCheckReportHomeLendingReportOptions | null | undefined;
-  /** When set to `true`, this option excludes account transaction records from the Base Report before it is stored. In the `/cra/check_report/base_report/get` response, each account's `transactions` field remains present as an empty array. This option does not affect insight calculations. Omitting this option or setting it to `null` or `false` preserves existing behavior. These values do not override any client configuration that excludes transactions. Requests with `exclude_transactions` set to `true` are rejected with an `INVALID_FIELD` error if they also request GSE or Home Lending reports. A Base Report created with this option set to `true` cannot be used to generate those reports later. */
+  /** When set to `true`, this option excludes account transaction records from the Base Report before it is stored. In the `/cra/check_report/base_report/get` response, each account's `transactions` field remains present as an empty array. This option does not affect insight calculations. Omitting this option or setting it to `null` or `false` preserves existing behavior. These values do not override any client configuration that excludes transactions. Requests with `exclude_transactions` set to `true` are rejected with an `INVALID_FIELD` error if they also request GSE or Home Lending reports. A Base Report created with this option set to `true` cannot be used to generate those reports later. Requests that set both `exclude_transactions` and `include_investments` to `true` are also rejected with an `INVALID_FIELD` error. */
   exclude_transactions?: boolean | null | undefined;
   base_report_version?: BaseReportVersion | (string & {}) | null | undefined;
 }
@@ -3414,7 +3493,7 @@ export interface LinkTokenCreateRequestCraOptions {
   include_investments?: boolean | null | undefined;
   income_insights?: CraCheckReportCreateIncomeInsightsOptions | undefined;
 }
-/** The Plaid Check products, versions, and options to generate for the report. */
+/** The Plaid Check products, versions, and options to generate for the report. Required for `cra_prism` and `cra_ultrafico`. */
 export type LinkTokenCreateRequestCraReportParameterProductsList = Array<CraReportProduct>;
 /** Specifies the report parameters for Plaid Check products, mirroring the parameters accepted on `/cra/report/create`. */
 export interface LinkTokenCreateRequestCraReportParameter {
@@ -3430,7 +3509,9 @@ export interface LinkTokenCreateRequestCraReportParameter {
   include_investments?: boolean | null | undefined;
   /** Indicates that identity match results should be included for all products in the report that contain identity information. Defaults to `false`. */
   include_identity_match?: boolean | null | undefined;
-  /** The Plaid Check products, versions, and options to generate for the report. */
+  /** Set to `true` to request an Embedded CRA Consent session. Defaults to `false`. */
+  is_embedded_cra_consent?: boolean | null | undefined;
+  /** The Plaid Check products, versions, and options to generate for the report. Required for `cra_prism` and `cra_ultrafico`. */
   products?: LinkTokenCreateRequestCraReportParameterProductsList | undefined;
 }
 /** Specifies what type of [Reroute to Credentials](https://plaid.com/docs/auth/coverage/flow-options/#removing-manual-verification-entry-points-with-reroute-to-credentials) pane should be used in the Link session for the Same-Day Micro-deposits flow. Default behavior is `OPTIONAL`. */
@@ -3504,7 +3585,7 @@ export interface LinkTokenInvestments {
   allow_unverified_crypto_wallets?: boolean | undefined;
   /** If `true`, allow users to manually enter Investments account and holdings information. Defaults to `false`. */
   allow_manual_entry?: boolean | undefined;
-  /** If `true`, only a 30-day initial history of investment transactions is pulled synchronously before the Link session completes, with the full history being pulled asynchronously after Link. When the full history is available, an `INVESTMENTS_TRANSACTIONS: HISTORICAL_UPDATE` webhook will be sent. If `false`, Link pulls the full history before the session completes. Only applies when `investments` is initialized in the `products` array. This field is configurable only for clients created before November 30, 2026, and will default to `false` if omitted. For newer clients created on or after that date, this field is ignored and is automatically `true`. */
+  /** If `true`, only a 30-day initial history of investment transactions is pulled synchronously before the Link session completes, with the full history being pulled asynchronously after Link. When the full history is available, an `INVESTMENTS_TRANSACTIONS: HISTORICAL_UPDATE` webhook will be sent. If `false`, Plaid pulls the full history before the Link session completes. Only applies when `investments` is initialized in the `products` array. This field is configurable only for Plaid teams created before November 18, 2026, and will default to `false` if omitted. For Plaid teams created on or after that date, this field is ignored, and the full history is always pulled asynchronously after Link. */
   async_update?: boolean | null | undefined;
 }
 /** Configuration parameters for the Investments Move product. Masked Number Match and Stated Account Number default to `true` when omitted. Manual Entry defaults to `false`. */
@@ -3626,6 +3707,8 @@ export interface CreateLinkTokenRequest {
   identity?: LinkTokenCreateIdentity | undefined;
   /** If `true`, indicates that client supports linking FinanceKit / AppleCard items. Defaults to `false`. */
   financekit_supported?: boolean | undefined;
+  /** Whether the app build opening this Link token may use native passkey sign-in and creation. On iOS, set `true` only for builds whose Associated Domains entitlement includes `webcredentials:plaid.com`; omitted or `null` means `false`. On Android, omitted or `null` means native passkeys are on for apps whose package and signing certificate are registered with Plaid; set `false` to turn them off. */
+  native_passkey_supported?: boolean | null | undefined;
   /** If `true`, enable linking multiple items in the same Link session. Defaults to `false`. */
   enable_multi_item_link?: boolean | undefined;
   /** A user token generated using `/user/create`. Any Item created during the Link session will be associated with the user. Integrations that began using Plaid Protect, Multi-Item Link, or Plaid Check Consumer Report before December 10, 2025 use this field instead of the `user_id`. */
@@ -3643,7 +3726,7 @@ export interface LinkTokenCreateResponse {
   user_id?: string | undefined;
   [key: string]: unknown;
 }
-/** The products to be enabled for the end customer. If empty or `null`, this field will default to the products enabled for the reseller at the time this endpoint is called. */
+/** The products to be enabled for the end customer. If empty or `null`, defaults to the products enabled for the reseller in the end customer's country, excluding Transfer. */
 export type CreatePartnerCustomerRequestProductsList = Array<Products | (string & {})>;
 /** The technical contact for the end customer. Defaults to partner's technical contact if omitted. */
 export interface PartnerEndCustomerTechnicalContact {
@@ -3676,6 +3759,7 @@ export interface PartnerEndCustomerAddress {
 /** Assets under management for the given end customer. Required for end customers with monthly service commitments. */
 export interface PartnerEndCustomerAssetsUnderManagement {
   amount: number;
+  /** The ISO-4217 currency code. Only `USD` is supported. */
   iso_currency_code: string;
   [key: string]: unknown;
 }
@@ -3686,9 +3770,9 @@ export interface CreatePartnerCustomerRequest {
   secret?: Redacted.Redacted<string> | undefined;
   /** The company name of the end customer being created. This will be used to display the end customer in the Plaid Dashboard. It will not be shown to end users. */
   company_name: string;
-  /** Denotes whether or not the partner has completed attestation of diligence for the end customer to be created. */
+  /** Must be `true`. Confirms that the partner has completed diligence on the end customer to be created. */
   is_diligence_attested: boolean;
-  /** The products to be enabled for the end customer. If empty or `null`, this field will default to the products enabled for the reseller at the time this endpoint is called. */
+  /** The products to be enabled for the end customer. If empty or `null`, defaults to the products enabled for the reseller in the end customer's country, excluding Transfer. */
   products?: CreatePartnerCustomerRequestProductsList | undefined;
   /** If `true`, the end customer's default Link customization will be set to match the partner's. You can always change the end customer's Link customization in the Plaid Dashboard. See the [Link Customization docs](https://plaid.com/docs/link/customization/) for more information. If you require the ability to programmatically create end customers using multiple different Link customization profiles, contact your Plaid account manager for assistance. Important: Data Transparency Messaging (DTM) use cases will not be copied to the end customer's Link customization unless the **Publish changes** button is clicked after the use cases are applied. Link will not work in Production unless the end customer's DTM use cases are configured. For more details, see [Data Transparency Messaging](https://plaid.com/docs/link/data-transparency-messaging-migration-guide/). */
   create_link_customization?: boolean | undefined;
@@ -3704,7 +3788,7 @@ export interface CreatePartnerCustomerRequest {
   billing_contact?: PartnerEndCustomerTechnicalContact | undefined;
   customer_support_info?: PartnerEndCustomerCustomerSupportInfo | undefined;
   address: PartnerEndCustomerAddress;
-  /** Denotes whether the partner has forwarded the Plaid bank addendum to the end customer. */
+  /** Must be `true`. Confirms that the partner has forwarded the Plaid bank addendum to the end customer. */
   is_bank_addendum_completed: boolean;
   assets_under_management?: PartnerEndCustomerAssetsUnderManagement | undefined;
   /** A list of URIs indicating the destination(s) where a user can be forwarded after completing the Link flow; used to support OAuth authentication flows when launching Link in the browser or another app. URIs should not contain any query parameters. When used in Production, URIs must use https. To modify redirect URIs for an end customer after creating them, go to the end customer's [API page](https://dashboard.plaid.com/team/api) in the Dashboard. */
@@ -3880,9 +3964,9 @@ export interface ExternalPaymentScheduleRequest {
   interval: PaymentScheduleInterval | (string & {});
   /** The day of the interval on which to schedule the payment. If the payment interval is weekly, `interval_execution_day` should be an integer from 1 (Monday) to 7 (Sunday). If the payment interval is monthly, `interval_execution_day` should be an integer indicating which day of the month to make the payment on. Integers from 1 to 28 can be used to make a payment on that day of the month. Negative integers from -1 to -5 can be used to make a payment relative to the end of the month. To make a payment on the last day of the month, use -1; to make the payment on the second-to-last day, use -2, and so on. */
   interval_execution_day: number;
-  /** A date in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). Standing order payments will begin on the first `interval_execution_day` on or after the `start_date`. If the first `interval_execution_day` on or after the start date is also the same day that `/payment_initiation/payment/create` was called, the bank *may* make the first payment on that day, but it is not guaranteed to do so. */
+  /** A date in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). Standing order payments will begin on the first `interval_execution_day` on or after the `start_date`. The `start_date` must be a future date (UTC). */
   start_date: string;
-  /** A date in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). Standing order payments will end on the last `interval_execution_day` on or before the `end_date`. If the only `interval_execution_day` between the start date and the end date (inclusive) is also the same day that `/payment_initiation/payment/create` was called, the bank *may* make a payment on that day, but it is not guaranteed to do so. */
+  /** A date in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). Standing order payments will end on the last `interval_execution_day` on or before the `end_date`. */
   end_date?: string | null | undefined;
   /** The start date sent to the bank after adjusting for holidays or weekends. Will be provided in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). If the start date did not require adjustment, this field will be `null`. */
   adjusted_start_date?: string | null | undefined;
@@ -3956,20 +4040,6 @@ export interface CreateProcessorApexProcessorTokenRequest {
 export interface ProcessorTokenCreateResponse {
   /** The `processor_token` that can then be used by the Plaid partner to make API requests */
   processor_token: Redacted.Redacted<string>;
-  request_id: string;
-  [key: string]: unknown;
-}
-export interface CreateProcessorStripeBankAccountTokenRequest {
-  client_id?: string | undefined;
-  secret?: Redacted.Redacted<string> | undefined;
-  access_token: Redacted.Redacted<string>;
-  /** The `account_id` value obtained from the `onSuccess` callback in Link */
-  account_id: string;
-}
-/** ProcessorStripeBankAccountTokenCreateResponse defines the response schema for `/processor/stripe/bank_account_token/create` */
-export interface ProcessorStripeBankAccountTokenCreateResponse {
-  /** A token that can be sent to Stripe for use in making API calls to Plaid */
-  stripe_bank_account_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -4065,7 +4135,9 @@ export type CreateProcessorTokenRequestProcessor =
   | "bitgo"
   | "anchorage"
   | "affina"
-  | "whop";
+  | "whop"
+  | "coinbase"
+  | "upward";
 export interface CreateProcessorTokenRequest {
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
@@ -4303,6 +4375,10 @@ export interface SandboxPublicTokenCreateRequestOptionsIncomeVerification {
     | undefined;
   bank_income?: SandboxPublicTokenCreateRequestIncomeVerificationBankIncome | undefined;
 }
+/** Additional Plaid products the Item consents to, matching [`additional_consented_products`](https://plaid.com/docs/api/link/#link-token-create-request-additional-consented-products) on `/link/token/create`. If you omit this field, the Item gets the consent a Link session with the same `initial_products` would give, so calling another product's endpoint later can return `ADDITIONAL_CONSENT_REQUIRED`, as it would for an Item created through Link. Applies only when Link would show Data Transparency Messaging for the session. */
+export type SandboxPublicTokenCreateRequestOptionsAdditionalConsentedProductsList = Array<
+  Products | (string & {})
+>;
 /** An optional set of options to be used when configuring the Item. If specified, must not be `null`. */
 export interface SandboxPublicTokenCreateRequestOptions {
   /** Specify a webhook to associate with the new Item. */
@@ -4312,6 +4388,10 @@ export interface SandboxPublicTokenCreateRequestOptions {
   transactions?: SandboxPublicTokenCreateRequestOptionsTransactions | null | undefined;
   statements?: SandboxPublicTokenCreateRequestOptionsStatements | null | undefined;
   income_verification?: SandboxPublicTokenCreateRequestOptionsIncomeVerification | undefined;
+  /** Additional Plaid products the Item consents to, matching [`additional_consented_products`](https://plaid.com/docs/api/link/#link-token-create-request-additional-consented-products) on `/link/token/create`. If you omit this field, the Item gets the consent a Link session with the same `initial_products` would give, so calling another product's endpoint later can return `ADDITIONAL_CONSENT_REQUIRED`, as it would for an Item created through Link. Applies only when Link would show Data Transparency Messaging for the session. */
+  additional_consented_products?:
+    | SandboxPublicTokenCreateRequestOptionsAdditionalConsentedProductsList
+    | undefined;
 }
 export interface CreateSandboxPublicTokenRequest {
   client_id?: string | undefined;
@@ -4640,7 +4720,7 @@ export interface Transfer {
   unauthorized_return_window: string | null;
   /** Deprecated for Plaid Ledger clients, use `expected_funds_available_date` instead. */
   expected_settlement_date: string | null;
-  /** The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer does return before this date, this field will be null. Only applies to debit transfers. This will be of the form YYYY-MM-DD. */
+  /** The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer returns before this date, this field is null, unless Plaid guaranteed the transfer. Only applies to debit transfers. This will be of the form YYYY-MM-DD. */
   expected_funds_available_date?: string | null | undefined;
   /** The Plaid client ID that is the originator of this transfer. Only present if created on behalf of another client as a [Platform customer](https://plaid.com/docs/transfer/application/#originators-vs-platforms). */
   originator_client_id: string | null;
@@ -4750,7 +4830,7 @@ export interface TransferAuthorizationDecisionRationale {
   description: string;
   [key: string]: unknown;
 }
-/** The adaptive guarantee outcome for a transfer. `FULL_INSTANT`: The full transfer amount is guaranteed and funds are available instantly. `PARTIAL_INSTANT_ONLY`: A partial amount is guaranteed and available instantly; the remainder is not guaranteed. `PARTIAL_INSTANT_WITH_OBSERVATION_WINDOW`: None of the amount is guaranteed instantly. The full amount becomes guaranteed after an observation window if the transfer has not returned before the window expires. `NOT_GUARANTEED`: Plaid did not provide a guarantee for this transfer. */
+/** The adaptive guarantee outcome for a transfer. `FULL_INSTANT`: The full transfer amount is guaranteed and funds are available instantly. `PARTIAL_INSTANT_ONLY`: A partial amount is guaranteed and available instantly; the remainder is not guaranteed. `PARTIAL_INSTANT_WITH_OBSERVATION_WINDOW`: A partial amount is guaranteed instantly; the remaining amount is conditionally guaranteed subject to an observation window. `NOT_GUARANTEED`: Plaid did not provide a guarantee for this transfer. */
 export type TransferGuaranteeOutcome =
   | "FULL_INSTANT"
   | "PARTIAL_INSTANT_ONLY"
@@ -5040,7 +5120,7 @@ export interface TransferQuestionnaireCreateResponse {
   request_id: string;
   [key: string]: unknown;
 }
-/** Networks eligible for recurring transfers. */
+/** Networks eligible for recurring transfers. `rtp` recurring transfers are not enabled by default. To request access, contact your account manager. */
 export type TransferRecurringNetwork = "ach" | "same-day-ach" | "rtp";
 /** The unit of the recurring interval. */
 export type TransferScheduleIntervalUnit = "week" | "month";
@@ -5079,7 +5159,7 @@ export interface CreateTransferRecurringRequest {
   user_present?: boolean | null | undefined;
   /** The currency of the transfer amount. The default value is "USD". */
   iso_currency_code?: string | undefined;
-  /** The description of the recurring transfer. */
+  /** The description of the recurring transfer. Maximum of 15 characters. */
   description: string;
   /** Plaid's unique identifier for a test clock. This field may only be used when using the `sandbox` environment. If provided, the created `recurring_transfer` is associated with the `test_clock`. New originations are automatically generated when the associated `test_clock` advances. For more details, see [Simulating recurring transfers](https://plaid.com/docs/transfer/sandbox/#simulating-recurring-transfers). */
   test_clock_id?: string | null | undefined;
@@ -5310,6 +5390,78 @@ export interface CreateWalletResponse {
   status: WalletStatus;
   request_id: string;
 }
+/** Whether the counterparty is a personal or a business account holder. Payee verification schemes match a different set of identifiers for a natural person and a legal entity. `personal`: the counterparty is an individual. `business`: the counterparty is a company. If this is omitted, a payee verification check on a GBP payout returns `CHECK_NOT_POSSIBLE`. Accepted on `/wallet/transaction/execute` and not returned on read endpoints. */
+export type WalletTransactionCounterpartyHolderCategory = "personal" | "business";
+/** The account number and sort code of the counterparty's account. The account number must be exactly 8 characters. */
+export type WalletTransactionCounterpartyBACS = PaymentInitiationOptionalRestrictionBacs;
+/** International Bank Account Number for a Wallet Transaction */
+export interface WalletTransactionCounterpartyInternational {
+  iban?: string | undefined;
+  [key: string]: unknown;
+}
+/** The counterparty's bank account numbers. Exactly one of IBAN or Bacs data is required. */
+export interface WalletTransactionCounterpartyNumbers {
+  bacs?: PaymentInitiationOptionalRestrictionBacs | undefined;
+  international?: WalletTransactionCounterpartyInternational | null | undefined;
+  [key: string]: unknown;
+}
+/** The payee to check. `holder_category` is required when `numbers.bacs` is set. */
+export interface WalletPayeeVerificationCreateCounterparty {
+  /** The name of the payee */
+  name: string;
+  holder_category?: WalletTransactionCounterpartyHolderCategory | (string & {}) | undefined;
+  numbers: WalletTransactionCounterpartyNumbers;
+  [key: string]: unknown;
+}
+export interface CreateWalletPayeeVerificationRequest {
+  client_id?: string | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  idempotency_key: string;
+  /** The ID of the e-wallet the payout would be sent from */
+  wallet_id: string;
+  counterparty: WalletPayeeVerificationCreateCounterparty;
+}
+/** The payee verification scheme Plaid used for the check. It is chosen from the account details you provide. `COP`: Confirmation of Payee, used for UK accounts. `VOP`: Verification of Payee, used for accounts identified by an IBAN. */
+export type WalletPayeeVerificationScheme = "COP" | "VOP";
+/** The outcome of a payee verification check. The values match `payee_verification_status` on wallet transactions. `FULL_MATCH`: The payee name fully matches the account holder. `PARTIAL_MATCH`: The payee name partially matches the account holder, or the account type differs. `NO_MATCH`: The payee name does not match the account holder, or the account was not found. `ERROR`: An error occurred during payee verification. `CHECK_NOT_POSSIBLE`: Payee verification could not be performed. */
+export type WalletPayeeVerificationStatus =
+  | "FULL_MATCH"
+  | "PARTIAL_MATCH"
+  | "NO_MATCH"
+  | "ERROR"
+  | "CHECK_NOT_POSSIBLE";
+/** The reason for the `status`. It is `null` when `status` is `ERROR`. Use the code, not its description, for programmatic decisions. `FULL_MATCH`: The payee name matches the account holder name. The account type also matches where it was checked. Status is `FULL_MATCH`. `NAME_PARTIAL_MATCH`: The payee name is similar to the account holder name but is not a full match. Status is `PARTIAL_MATCH`. `ACCOUNT_TYPE_MISMATCH`: The name matches, but the account is personal when business was specified, or the other way round. Status is `PARTIAL_MATCH`. `NAME_PARTIAL_MATCH_ACCOUNT_TYPE_MISMATCH`: The name is a partial match and the account type also differs. Status is `PARTIAL_MATCH`. `NO_MATCH`: The details do not match the account records, and no more specific reason is available. Status is `NO_MATCH`. `ACCOUNT_NOT_FOUND`: The payee's bank reports that no account exists for the account details provided. Status is `NO_MATCH`. `SECONDARY_REFERENCE_INVALID`: The secondary reference for the account, such as a building society roll number, could not identify the account. Status is `CHECK_NOT_POSSIBLE`. `ACCOUNT_NOT_SUPPORTED`: The account does not support payee verification. Status is `CHECK_NOT_POSSIBLE`. `ACCOUNT_SWITCHED`: The account has been switched to another bank through the Current Account Switch Service. Get updated account details before checking again. Status is `CHECK_NOT_POSSIBLE`. `INSTITUTION_NOT_ENROLLED`: The payee's bank does not take part in the verification scheme. Status is `CHECK_NOT_POSSIBLE`. `INSTITUTION_NO_RESPONSE`: The payee's bank did not respond to the check, so no conclusion about a match is available. Status is `CHECK_NOT_POSSIBLE`. `PAYEE_OPTED_OUT`: The payee has opted out of name checks at their bank. Status is `CHECK_NOT_POSSIBLE`. `CHECK_NOT_POSSIBLE`: The check could not be performed and no more specific reason is available. This does not mean the details are incorrect. Status is `CHECK_NOT_POSSIBLE`. */
+export type WalletPayeeVerificationResultCode =
+  | "FULL_MATCH"
+  | "NAME_PARTIAL_MATCH"
+  | "ACCOUNT_TYPE_MISMATCH"
+  | "NAME_PARTIAL_MATCH_ACCOUNT_TYPE_MISMATCH"
+  | "NO_MATCH"
+  | "ACCOUNT_NOT_FOUND"
+  | "SECONDARY_REFERENCE_INVALID"
+  | "ACCOUNT_NOT_SUPPORTED"
+  | "ACCOUNT_SWITCHED"
+  | "INSTITUTION_NOT_ENROLLED"
+  | "INSTITUTION_NO_RESPONSE"
+  | "PAYEE_OPTED_OUT"
+  | "CHECK_NOT_POSSIBLE";
+/** The type of account holder the bank reported for the account. It is set only when it differs from the holder category in the request. */
+export type WalletPayeeVerificationMatchedHolderCategory = "personal" | "business";
+export interface CreateWalletPayeeVerificationResponse {
+  /** The ID of the payee verification */
+  payee_verification_id: string;
+  /** The ID of the e-wallet the check was run for */
+  wallet_id: string;
+  verification_scheme: WalletPayeeVerificationScheme;
+  status: WalletPayeeVerificationStatus;
+  result_code: WalletPayeeVerificationResultCode | null;
+  /** The account holder name returned by the payee's bank, or `null` if none was returned. */
+  matched_name: string | null;
+  matched_holder_category: WalletPayeeVerificationMatchedHolderCategory | null;
+  /** Timestamp when the check was created, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format. */
+  created_at: string;
+  request_id: string;
+}
 /** Search inputs for creating an entity watchlist screening */
 export interface EntityWatchlistSearchTerms {
   entity_watchlist_program_id: string;
@@ -5340,7 +5492,7 @@ export interface EntityWatchlistScreeningSearchTerms {
   [key: string]: unknown;
 }
 /** A status enum indicating whether a screening is still pending review, has been rejected, or has been cleared. */
-export type WatchlistScreeningStatus = "rejected" | "pending_review" | "cleared";
+export type WatchlistScreeningStatus = "rejected" | "pending_review" | "cleared" | "processing";
 /** A type indicating who or what last touched this object. `dashboard`, `link`, and `api` indicate the originating surface; `system` indicates Plaid. `retro` indicates a screening created retroactively via a bulk screening creation. */
 export type Source = "dashboard" | "link" | "api" | "system" | "retro";
 /** Information about the last change made to the parent object specifying what caused the change as well as when it occurred. */
@@ -5472,14 +5624,14 @@ export interface CreditAuditCopyTokenCreateResponse {
   request_id: string;
   [key: string]: unknown;
 }
-/** Array of tokens which the specified Audit Copy Token will be updated with. The types of token supported are asset report token and employment report token. There can be at most 1 of each token type in the array. */
+/** Asset Report tokens used to update the specified Audit Copy Token. You can provide at most one standard (VOA) Asset Report token and one VOE Asset Report token. */
 export type CreditAuditCopyTokenUpdateRequestReportTokensList = Array<Redacted.Redacted<string>>;
 export interface CreditAuditCopyTokenUpdateRequest {
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
   /** The `audit_copy_token` you would like to update. */
   audit_copy_token: Redacted.Redacted<string>;
-  /** Array of tokens which the specified Audit Copy Token will be updated with. The types of token supported are asset report token and employment report token. There can be at most 1 of each token type in the array. */
+  /** Asset Report tokens used to update the specified Audit Copy Token. You can provide at most one standard (VOA) Asset Report token and one VOE Asset Report token. */
   report_tokens: CreditAuditCopyTokenUpdateRequestReportTokensList;
 }
 /** Defines the response schema for `/credit/audit_copy_token/update` */
@@ -5533,7 +5685,7 @@ export interface PartnerCustomerEnableResponse {
   request_id?: string | undefined;
   [key: string]: unknown;
 }
-/** Decides the mode under which the payment processing should be performed, using `IMMEDIATE` as default. `IMMEDIATE`: Will immediately execute the payment, waiting for a response from the ASPSP before returning the result of the payment initiation. This is ideal for user-present flows. `ASYNC`: Will accept a payment execution request and schedule it for processing, immediately returning the new `payment_id`. Listen for webhooks to obtain real-time updates on the payment status. This is ideal for non user-present flows. */
+/** Decides the mode under which the payment processing should be performed. If omitted, defaults to `ASYNC`. `IMMEDIATE`: Will immediately execute the payment, waiting for a response from the ASPSP before returning the result of the payment initiation. This is ideal for user-present flows. `ASYNC`: Will accept a payment execution request and schedule it for processing, immediately returning the new `payment_id`. Listen for webhooks to obtain real-time updates on the payment status. This is ideal for non user-present flows. */
 export type PaymentInitiationConsentProcessingMode = "ASYNC" | "IMMEDIATE";
 export interface ExecutePaymentInitiationConsentPaymentRequest {
   client_id?: string | undefined;
@@ -5542,7 +5694,7 @@ export interface ExecutePaymentInitiationConsentPaymentRequest {
   consent_id: string;
   amount: PaymentAmount;
   idempotency_key: string;
-  /** A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them). If not provided, Plaid will automatically fall back to the reference from consent. In order to track settlement via Payment Confirmation, each payment must have a unique reference. If the reference provided through the API is not unique, Plaid will adjust it. Some institutions may limit the reference to less than 18 characters. If necessary, Plaid will adjust the reference by truncating it to fit the institution's requirements. Both the originally provided and automatically adjusted references (if any) can be found in the `reference` and `adjusted_reference` fields, respectively. */
+  /** A reference for the payment. This must be a string of at most 18 characters containing only letters, numbers, and spaces (since not all institutions support them). Some UK banks accept only the consent's `reference` on payments made under the consent. At those banks, Plaid replaces this value with the consent's `reference` and returns the value it sent as `adjusted_reference` in `/payment_initiation/payment/get` and the `PAYMENT_STATUS_UPDATE` webhook. If not provided, Plaid will automatically fall back to the reference from consent. In order to track settlement via Payment Confirmation, each payment must have a unique reference. If the reference provided through the API is not unique, Plaid will adjust it. Some institutions may limit the reference to less than 18 characters. If necessary, Plaid will adjust the reference by truncating it to fit the institution's requirements. Both the originally provided and automatically adjusted references (if any) can be found in the `reference` and `adjusted_reference` fields, respectively. */
   reference?: string | null | undefined;
   scope?: unknown | undefined;
   processing_mode?: PaymentInitiationConsentProcessingMode | (string & {}) | undefined;
@@ -5605,21 +5757,6 @@ export interface PaymentInitiationConsentPaymentExecuteResponse {
   error?: PlaidError | null | undefined;
   [key: string]: unknown;
 }
-/** The account number and sort code of the counterparty's account. The account number must be exactly 8 characters. */
-export type WalletTransactionCounterpartyBACS = PaymentInitiationOptionalRestrictionBacs;
-/** International Bank Account Number for a Wallet Transaction */
-export interface WalletTransactionCounterpartyInternational {
-  iban?: string | undefined;
-  [key: string]: unknown;
-}
-/** The counterparty's bank account numbers. Exactly one of IBAN or Bacs data is required. */
-export interface WalletTransactionCounterpartyNumbers {
-  bacs?: PaymentInitiationOptionalRestrictionBacs | undefined;
-  international?: WalletTransactionCounterpartyInternational | null | undefined;
-  [key: string]: unknown;
-}
-/** Whether the counterparty is a personal or a business account holder. Payee verification schemes match a different set of identifiers for a natural person and a legal entity. `personal`: the counterparty is an individual. `business`: the counterparty is a company. If this is omitted, a payee verification check on a GBP payout returns `CHECK_NOT_POSSIBLE`. Accepted on `/wallet/transaction/execute` and not returned on read endpoints. */
-export type WalletTransactionCounterpartyHolderCategory = "personal" | "business";
 /** An object representing the e-wallet transaction's counterparty */
 export interface WalletTransactionCounterparty {
   /** The name of the counterparty */
@@ -5660,9 +5797,11 @@ export interface ExecuteWalletTransactionRequest {
   amount: WalletTransactionAmount;
   /** The `user_id` of the end user the transaction is for, as returned by [`/user/create`](https://plaid.com/docs/api/users/#usercreate). The user must have a `name` and either an email address or a phone number. Required for new integrations. */
   user_id?: string | undefined;
-  /** A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. Ensure that the `reference` field is unique for each transaction. */
+  /** A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same. Ensure that the `reference` field is unique for each transaction. */
   reference: string;
   originating_fund_source?: OriginatingFundSource | null | undefined;
+  /** The ID of a payee verification from `/wallet/payee/verification/create`. The payout uses that check's result and does not run another check. Plaid rejects the request if the check is for a different wallet or a different payee account, or if the check's status is `ERROR`. */
+  payee_verification_id?: string | undefined;
 }
 /** The status of the transaction. `AUTHORISING`: The transaction is being processed for validation and compliance. `INITIATED`: The transaction has been initiated and is currently being processed. `EXECUTED`: The transaction has been successfully executed and is considered complete. This is only applicable for debit transactions. `SETTLED`: The transaction has settled and funds are available for use. This is only applicable for credit transactions. A transaction will typically settle within seconds to several days, depending on which payment rail is used. `FAILED`: The transaction failed to process successfully. This is a terminal status. `BLOCKED`: The transaction has been blocked for violating compliance rules. This is a terminal status. */
 export type WalletTransactionStatus =
@@ -5817,9 +5956,9 @@ export interface GetAccountRequest {
 }
 /** A set of fields describing the balance for an account. For real-time values, use `/accounts/balance/get` or `/signal/evaluate` (with a Balance-only ruleset), which are fetched live from the institution at request time. Values returned by other endpoints may be cached, or adjusted by Plaid to reflect transaction activity received since the last refresh. */
 export interface AccountBalance {
-  /** The amount of funds available to be withdrawn from the account, as determined by the financial institution. For `credit`-type accounts, the `available` balance typically equals the `limit` less the `current` balance, less any pending outflows plus any pending inflows. For `depository`-type accounts, the `available` balance typically equals the `current` balance less any pending outflows plus any pending inflows. For `depository`-type accounts, the `available` balance does not include the overdraft limit. For `investment`-type accounts (or `brokerage`-type accounts for API versions 2018-05-22 and earlier), the `available` balance is the total cash available to withdraw as presented by the institution. Note that not all institutions calculate the `available` balance. In the event that `available` balance is unavailable, Plaid will return an `available` balance value of `null`. Available balance may be cached and is not guaranteed to be up-to-date in real-time unless the value was returned by `/accounts/balance/get`, or by `/signal/evaluate` with a Balance-only ruleset. If `current` is `null` this field is guaranteed not to be `null`, unless you have opted into enabling [limited-purpose checking accounts](https://plaid.com/docs/auth/#enabling-limited-purpose-checking-accounts), which always have `null` values for both `available` and `current` balance. */
+  /** The amount of funds available to be withdrawn from the account, as determined by the financial institution. If an institution reports only one balance, Plaid may return that value as both `available` and `current`. For `credit`-type accounts, the `available` balance typically equals the `limit` less the `current` balance, less any pending outflows plus any pending inflows. For `depository`-type accounts, the `available` balance typically equals the `current` balance less any pending outflows plus any pending inflows. For `depository`-type accounts, the `available` balance does not include the overdraft limit. For `investment`-type accounts (or `brokerage`-type accounts for API versions 2018-05-22 and earlier), the `available` balance is the total cash available to withdraw as presented by the institution. Note that not all institutions calculate the `available` balance. In the event that `available` balance is unavailable, Plaid will return an `available` balance value of `null`. Available balance may be cached and is not guaranteed to be up-to-date in real-time unless the value was returned by `/accounts/balance/get`, or by `/signal/evaluate` with a Balance-only ruleset. If `current` is `null` this field is guaranteed not to be `null`, unless you have opted into enabling [limited-purpose checking accounts](https://plaid.com/docs/auth/#enabling-limited-purpose-checking-accounts), which always have `null` values for both `available` and `current` balance. */
   available: number | null;
-  /** The total amount of funds in or owed by the account. For `credit`-type accounts, a positive balance indicates the amount owed; a negative amount indicates the lender owing the account holder. For `loan`-type accounts, the current balance is the principal remaining on the loan, except in the case of student loan accounts at Sallie Mae (`ins_116944`). For Sallie Mae student loans, the account's balance includes both principal and any outstanding interest. Similar to `credit`-type accounts, a positive balance is typically expected, while a negative amount indicates the lender owing the account holder. For `investment`-type accounts (or `brokerage`-type accounts for API versions 2018-05-22 and earlier), the current balance is the total value of assets as presented by the institution. Note that balance information may be cached unless the value was returned by `/accounts/balance/get` or by `/signal/evaluate` with a Balance-only ruleset; if the Item is enabled for Transactions, the balance will be at least as recent as the most recent Transaction update. If you require real-time balance information, use the `available` balance as provided by `/accounts/balance/get` or `/signal/evaluate` called with a Balance-only `ruleset_key`. When returned by `/accounts/balance/get`, this field may be `null`. When this happens, `available` is guaranteed not to be `null`, unless you have opted into enabling [limited-purpose checking accounts](https://plaid.com/docs/auth/#enabling-limited-purpose-checking-accounts), which always have `null` values for both `available` and `current` balance. */
+  /** The total amount of funds in or owed by the account. If an institution reports only one balance, Plaid may return that value as both `available` and `current`. For `credit`-type accounts, a positive balance indicates the amount owed; a negative amount indicates the lender owing the account holder. For `loan`-type accounts, the current balance is the principal remaining on the loan, except in the case of student loan accounts at Sallie Mae (`ins_116944`). For Sallie Mae student loans, the account's balance includes both principal and any outstanding interest. Similar to `credit`-type accounts, a positive balance is typically expected, while a negative amount indicates the lender owing the account holder. For `investment`-type accounts (or `brokerage`-type accounts for API versions 2018-05-22 and earlier), the current balance is the total value of assets as presented by the institution. Note that balance information may be cached unless the value was returned by `/accounts/balance/get` or by `/signal/evaluate` with a Balance-only ruleset; if the Item is enabled for Transactions, the balance will be at least as recent as the most recent Transaction update. If you require real-time balance information, use the `available` balance as provided by `/accounts/balance/get` or `/signal/evaluate` called with a Balance-only `ruleset_key`. When returned by `/accounts/balance/get`, this field may be `null`. When this happens, `available` is guaranteed not to be `null`, unless you have opted into enabling [limited-purpose checking accounts](https://plaid.com/docs/auth/#enabling-limited-purpose-checking-accounts), which always have `null` values for both `available` and `current` balance. */
   current: number | null;
   /** For `credit`-type accounts, this represents the credit limit. For `depository`-type accounts, this represents the pre-arranged overdraft limit, which is common for current (checking) accounts in Europe. In North America, this field is typically only available for `credit`-type accounts. */
   limit: number | null;
@@ -5827,7 +5966,7 @@ export interface AccountBalance {
   iso_currency_code: string | null;
   /** The unofficial currency code associated with the balance. Always null if `iso_currency_code` is non-null. Unofficial currency codes are used for currencies that do not have official ISO currency codes, such as cryptocurrencies and the currencies of certain countries. See the [currency code schema](https://plaid.com/docs/api/accounts#currency-code-schema) for a full listing of supported `unofficial_currency_code`s. */
   unofficial_currency_code: string | null;
-  /** Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format (`YYYY-MM-DDTHH:mm:ssZ`) indicating the last time the balance was updated. This field is returned only when the institution is `ins_128026` (Capital One) or `ins_136439` (Apple Card). */
+  /** Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format (`YYYY-MM-DDTHH:mm:ssZ`) indicating the last time the balance was updated. This field is returned only when the institution is `ins_136439` (Apple Card). */
   last_updated_datetime?: string | null | undefined;
   [key: string]: unknown;
 }
@@ -5882,14 +6021,16 @@ export interface AccountBase {
   name: string;
   /** The official name of the account as given by the financial institution */
   official_name: string | null;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   type: AccountType;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   subtype: AccountSubtype | null;
   /** Indicates an Item's micro-deposit-based verification or database verification status. This field is only populated when using Auth and falling back to micro-deposit or database verification. Possible values are: `pending_automatic_verification`: The Item is pending automatic verification. `pending_manual_verification`: The Item is pending manual micro-deposit verification. Items remain in this state until the user successfully verifies the code. `automatically_verified`: The Item has successfully been automatically verified. `manually_verified`: The Item has successfully been manually verified. `verification_expired`: Plaid was unable to automatically verify the deposit within 7 calendar days and will no longer attempt to validate the Item. Users may retry by submitting their information again through Link. `verification_failed`: The Item failed manual micro-deposit verification because the user exhausted all 3 verification attempts. Users may retry by submitting their information again through Link. `unsent`: The Item is pending micro-deposit verification, but Plaid has not yet sent the micro-deposit. `database_insights_fail`: The Item's numbers have been verified using Plaid's data sources and have signal for being invalid and/or have no signal for being valid. Typically this indicates that the routing number is invalid, the account number does not match the account number format associated with the routing number, or the account has been reported as closed or frozen. Only returned for Auth Items created via Database Auth. `database_insights_pass`: The Item's numbers have been verified using Plaid's data sources: the routing and account number match a routing and account number of an account recognized on the Plaid network, and the account is not known by Plaid to be frozen or closed. Only returned for Auth Items created via Database Auth. `database_insights_pass_with_caution`: The Item's numbers have been verified using Plaid's data sources and have some signal for being valid: the routing and account number were not recognized on the Plaid network, but the routing number is valid and the account number is a potential valid account number for that routing number. Only returned for Auth Items created via Database Auth. `database_matched`: (deprecated) The Item has successfully been verified using Plaid's data sources. Only returned for Auth Items created via Database Match. Omitted or empty string: Neither micro-deposit-based verification nor database verification are being used for the Item. */
   verification_status?: AccountBaseVerificationStatus | undefined;
   /** The account holder name that was used for micro-deposit and/or database verification. Only returned for Auth Items created via micro-deposit or database verification. This name was manually-entered by the user during Link, unless it was otherwise provided via the `user.legal_name` request field in `/link/token/create` for the Link session that created the Item. */
   verification_name?: string | undefined;
   verification_insights?: AccountVerificationInsights | null | undefined;
-  /** A unique and persistent identifier for accounts that can be used to trace multiple instances of the same account across different Items for depository accounts. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (i.e., Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated for TAN-based institutions (`ins_56`, `ins_13`, `ins_127990`) as well as the OAuth Sandbox institution (`ins_127287`); in Production, it will only be populated for accounts at applicable institutions. */
+  /** A unique and persistent identifier for depository accounts that can be used to trace multiple instances of the same account across different Items. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated at Chase (`ins_56`), PNC (`ins_13`), US Bank (`ins_127990`), and Platypus OAuth Bank (`ins_127287`). */
   persistent_account_id?: string | undefined;
   /** The annual percentage yield (APY) on an interest-bearing deposit account, expressed as a percentage (e.g. `4.25` means 4.25%). In the event that the APY is not provided by the financial institution, Plaid will return a value of `null`. */
   apy?: number | null | undefined;
@@ -6134,9 +6275,12 @@ export interface GetBusinessVerificationRequest {
   secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
 }
+/** Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification. */
+export type BusinessVerificationGetResponseWarningsList = Array<BusinessVerificationWarning>;
 /** A business verification represents a check of a business's identity and risk profile, including information collected about the business and results from third-party data providers. */
 export interface BusinessVerificationGetResponse {
   id: string;
+  template: BusinessVerificationTemplateReference;
   client_user_id: string;
   created_at: string;
   completed_at: string | null;
@@ -6146,9 +6290,11 @@ export interface BusinessVerificationGetResponse {
   search_terms: BusinessSearchTerms;
   business_verification: BusinessVerificationCheck | null;
   risk_check: BusinessRiskCheck | null;
-  digital_presence_check: BusinessDigitalPresenceCheck | null;
+  watchlist_screening: BusinessWatchlistScreeningCheck | null;
   request_id: string;
   shareable_url: string | null;
+  /** Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification. */
+  warnings: BusinessVerificationGetResponseWarningsList;
   [key: string]: unknown;
 }
 /** A list of `account_ids` to retrieve for the Item Note: An error will be returned if a provided `account_id` is not associated with the Item. */
@@ -6196,14 +6342,16 @@ export interface BusinessAccount {
   name: string;
   /** The official name of the account as given by the financial institution */
   official_name: string | null;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   type: AccountType;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   subtype: AccountSubtype | null;
   /** Indicates an Item's micro-deposit-based verification or database verification status. This field is only populated when using Auth and falling back to micro-deposit or database verification. Possible values are: `pending_automatic_verification`: The Item is pending automatic verification. `pending_manual_verification`: The Item is pending manual micro-deposit verification. Items remain in this state until the user successfully verifies the code. `automatically_verified`: The Item has successfully been automatically verified. `manually_verified`: The Item has successfully been manually verified. `verification_expired`: Plaid was unable to automatically verify the deposit within 7 calendar days and will no longer attempt to validate the Item. Users may retry by submitting their information again through Link. `verification_failed`: The Item failed manual micro-deposit verification because the user exhausted all 3 verification attempts. Users may retry by submitting their information again through Link. `unsent`: The Item is pending micro-deposit verification, but Plaid has not yet sent the micro-deposit. `database_insights_fail`: The Item's numbers have been verified using Plaid's data sources and have signal for being invalid and/or have no signal for being valid. Typically this indicates that the routing number is invalid, the account number does not match the account number format associated with the routing number, or the account has been reported as closed or frozen. Only returned for Auth Items created via Database Auth. `database_insights_pass`: The Item's numbers have been verified using Plaid's data sources: the routing and account number match a routing and account number of an account recognized on the Plaid network, and the account is not known by Plaid to be frozen or closed. Only returned for Auth Items created via Database Auth. `database_insights_pass_with_caution`: The Item's numbers have been verified using Plaid's data sources and have some signal for being valid: the routing and account number were not recognized on the Plaid network, but the routing number is valid and the account number is a potential valid account number for that routing number. Only returned for Auth Items created via Database Auth. `database_matched`: (deprecated) The Item has successfully been verified using Plaid's data sources. Only returned for Auth Items created via Database Match. Omitted or empty string: Neither micro-deposit-based verification nor database verification are being used for the Item. */
   verification_status?: BusinessAccountVerificationStatus | undefined;
   /** The account holder name that was used for micro-deposit and/or database verification. Only returned for Auth Items created via micro-deposit or database verification. This name was manually-entered by the user during Link, unless it was otherwise provided via the `user.legal_name` request field in `/link/token/create` for the Link session that created the Item. */
   verification_name?: string | undefined;
   verification_insights?: AccountVerificationInsights | null | undefined;
-  /** A unique and persistent identifier for accounts that can be used to trace multiple instances of the same account across different Items for depository accounts. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (i.e., Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated for TAN-based institutions (`ins_56`, `ins_13`, `ins_127990`) as well as the OAuth Sandbox institution (`ins_127287`); in Production, it will only be populated for accounts at applicable institutions. */
+  /** A unique and persistent identifier for depository accounts that can be used to trace multiple instances of the same account across different Items. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated at Chase (`ins_56`), PNC (`ins_13`), US Bank (`ins_127990`), and Platypus OAuth Bank (`ins_127287`). */
   persistent_account_id?: string | undefined;
   /** The annual percentage yield (APY) on an interest-bearing deposit account, expressed as a percentage (e.g. `4.25` means 4.25%). In the event that the APY is not provided by the financial institution, Plaid will return a value of `null`. */
   apy?: number | null | undefined;
@@ -6224,10 +6372,10 @@ export type PaymentChannel = "online" | "in store" | "other";
 export type PersonalFinanceCategoryVersion = "v1" | "v2";
 /** Information describing the intent of the transaction. Most relevant for personal finance use cases, but not limited to such use cases. See the [taxonomy CSV file](https://plaid.com/documents/pfc-taxonomy-all.csv) for a full list of personal finance categories. If you are migrating to personal finance categories from the legacy categories, also refer to the [migration guide](https://plaid.com/docs/transactions/pfc-migration/). */
 export interface PersonalFinanceCategory {
-  /** A high level category that communicates the broad category of the transaction. */
-  primary: string;
-  /** A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category. */
-  detailed: string;
+  /** A high level category that communicates the broad category of the transaction. Can be `null` when no category is available. */
+  primary: string | null;
+  /** A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category. Can be `null` when no category is available. */
+  detailed: string | null;
   /** A description of how confident we are that the provided categories accurately describe the transaction intent. `VERY_HIGH`: We are more than 98% confident that this category reflects the intent of the transaction. `HIGH`: We are more than 90% confident that this category reflects the intent of the transaction. `MEDIUM`: We are moderately confident that this category reflects the intent of the transaction. `LOW`: This category may reflect the intent, but there may be other categories that are more accurate. `UNKNOWN`: We don't know the confidence level for this category. */
   confidence_level?: string | null | undefined;
   version?: PersonalFinanceCategoryVersion | undefined;
@@ -6702,6 +6850,7 @@ export interface BaseReportTransaction {
   name?: string | null | undefined;
   /** The string returned by the financial institution to describe the transaction. */
   original_description: string | null;
+  /** Information describing the intent of the transaction. Most relevant for credit use cases, but not limited to such use cases. For a full list of credit categories, see the [`V1` taxonomy csv file](https://plaid.com/documents/credit-category-taxonomy.csv) for a `V1` Base Report or the [`V2` taxonomy csv file](https://plaid.com/documents/credit-category-v2-taxonomy.csv) for a `V2` Base Report, as set by `base_report_version` in `/cra/check_report/create` or `cra_options.base_report` in `/link/token/create` when the report is created. */
   credit_category?: CreditCategory | null | undefined;
   /** The check number of the transaction. This field is only populated for check transactions. */
   check_number?: string | null | undefined;
@@ -7084,11 +7233,12 @@ export interface CraCashflowInsightsReport {
   attributes?: unknown | undefined;
   [key: string]: unknown;
 }
-/** The warning code identifies a specific kind of warning. `IDENTITY_UNAVAILABLE`: Account-owner information is not available. `TRANSACTIONS_UNAVAILABLE`: Transactions information associated with Credit and Depository accounts are unavailable. `USER_FRAUD_ALERT`: The user has placed a fraud alert on their Plaid Check consumer report due to suspected fraud. Please note that when a fraud alert is in place, the recipient of the consumer report has an obligation to verify the consumer's identity. */
+/** The warning code identifies a specific kind of warning. `IDENTITY_UNAVAILABLE`: Account-owner information is not available. `TRANSACTIONS_UNAVAILABLE`: Transactions information associated with Credit and Depository accounts are unavailable. `USER_FRAUD_ALERT`: The user has placed a fraud alert on their Plaid Check consumer report due to suspected fraud. Please note that when a fraud alert is in place, the recipient of the consumer report has an obligation to verify the consumer's identity. `ITEMS_OMITTED`: An Item was left out of the report because it had an error, expired consent or no shared accounts when the report was created. The `cause` contains the Item's `item_id` and its error. Send the user through Link update mode to repair the Item, then refresh the report. Returned only by `/cra/report/get`, and not for `PLAID_NETWORK` reports. */
 export type CheckReportWarningCode =
   | "IDENTITY_UNAVAILABLE"
   | "TRANSACTIONS_UNAVAILABLE"
-  | "USER_FRAUD_ALERT";
+  | "USER_FRAUD_ALERT"
+  | "ITEMS_OMITTED";
 /** It is possible for a Check Report product to be returned with missing information. In such cases, the product will contain warning data in the response, indicating why some of the requested information could not be retrieved. */
 export interface CheckReportWarning {
   /** The warning type, which will always be `CHECK_REPORT_WARNING` */
@@ -7184,7 +7334,7 @@ export type CreditBankIncomePayFrequency =
   | "MONTHLY"
   | "DAILY"
   | "UNKNOWN";
-/** The status of the income sources. `ACTIVE`: The income source is active. `INACTIVE`: The income source is inactive. `UNKNOWN`: The income source status is unknown. */
+/** The status of the income sources. `ACTIVE`: An income stream is active when its most recent transaction is within a set number of days of the report date. The number of days depends on the pay frequency: 8 days for `DAILY`, 15 days for `WEEKLY` or `UNKNOWN`, 23 days for `BIWEEKLY` or `SEMI_MONTHLY`, and 38 days for `MONTHLY`. `INACTIVE`: An income stream is inactive when its most recent transaction is not within the number of days listed for its pay frequency under `ACTIVE`. `UNKNOWN`: The income source status is unknown. */
 export type CraBankIncomeStatus = "ACTIVE" | "INACTIVE" | "UNKNOWN";
 /** The object containing prediction interval data. */
 export interface CraPredictionInterval {
@@ -7309,7 +7459,7 @@ export interface CraBankIncomeItem {
 export type CraIncomeInsightsItemsList = Array<CraBankIncomeItem>;
 /** Modeled estimate of the monthly income. */
 export interface CraMonthlyIncomeValues {
-  /** Gross Income modeled from trends of observed transactions. */
+  /** Estimated gross income. For `EARNED_INCOME.SALARY` streams, Plaid estimates gross income from net income by adding back estimated income tax, Social Security, Medicare, and estimated 401(k) and health insurance withholdings. For `RETIREMENT.*` streams, Plaid adds back estimated income tax only. For all other income categories, `gross_income` equals `net_income`. */
   gross_income: number;
   /** Net Income estimated from observed transactions. */
   net_income: number;
@@ -8135,7 +8285,7 @@ export type CraVerificationIncomePayFrequency =
   | "UNKNOWN";
 /** The object containing data about the income provider. */
 export type CraVerificationIncomeProvider = CraBankIncomeIncomeProvider;
-/** The status of the income source. `ACTIVE`: The income source is active. `INACTIVE`: The income source is inactive. `UNKNOWN`: The income source status is unknown. */
+/** The status of the income source. `ACTIVE`: An income stream is active when its most recent transaction is within a set number of days of the report date. The number of days depends on the pay frequency: 8 days for `DAILY`, 15 days for `WEEKLY` or `UNKNOWN`, 23 days for `BIWEEKLY` or `SEMI_MONTHLY`, and 38 days for `MONTHLY`. `INACTIVE`: An income stream is inactive when its most recent transaction is not within the number of days listed for its pay frequency under `ACTIVE`. `UNKNOWN`: The income source status is unknown. */
 export type CraVerificationIncomeStatus = "ACTIVE" | "INACTIVE" | "UNKNOWN";
 /** Metadata of the income stream's next payment. */
 export type CraVerificationIncomeNextPayment = CraIncomeNextPayment;
@@ -8288,6 +8438,8 @@ export interface CraCreditProfileLendScore {
   variant: string;
   /** Human-readable description of why the LendScore could not be computed. */
   error_reason: string | null;
+  /** The error code explaining why the LendScore could not be computed. `null` on success. Possible values: `INSUFFICIENT_TRANSACTION_HISTORY_30D`: User must have at least 30 days of transaction history `INSUFFICIENT_TRANSACTIONS_30D`: User must have at least 1 transaction in the past 30 days `INSUFFICIENT_INFLOW_TRANSACTIONS_30D`: User must have at least 1 inflow transaction in the past 30 days `INSUFFICIENT_INFLOW_TRANSACTIONS_180D`: User must have at least 2 inflow transactions in the past 180 days `INSUFFICIENT_OUTFLOW_TRANSACTIONS_30D`: User must have at least 2 outflow transactions in the past 30 days `INSUFFICIENT_OUTFLOW_TRANSACTIONS_180D`: User must have at least 4 outflow transactions in the past 180 days `BALANCE_UNAVAILABLE`: Balance unavailable for one or more of the user's accounts Other failures return `PRODUCT_GENERATION_FAILED`. New codes may be added over time, so treat an unrecognized value as a generic failure. */
+  error_code: string | null;
   [key: string]: unknown;
 }
 /** The LendScore results for the credit profile report. */
@@ -8382,11 +8534,11 @@ export interface CraIncomeInsightsProduct {
   version: string;
   [key: string]: unknown;
 }
-/** The Home Lending product discriminator. */
+/** Deprecated product name. Use `cra_home_lending_insights` for new requests. */
 export type CraHomeLendingProductProduct = "cra_home_lending";
-/** Names the Home Lending product at a given version. */
+/** Deprecated. Identifies a version of Home Lending Insights by its legacy product name. Use `cra_home_lending_insights`. */
 export interface CraHomeLendingProduct {
-  /** The Home Lending product discriminator. */
+  /** Deprecated product name. Use `cra_home_lending_insights` for new requests. */
   product: CraHomeLendingProductProduct;
   version: string;
   [key: string]: unknown;
@@ -8493,6 +8645,15 @@ export interface CraUltraFicoProduct {
   version: string;
   [key: string]: unknown;
 }
+/** The Home Lending Insights product discriminator. */
+export type CraHomeLendingInsightsProductProduct = "cra_home_lending_insights";
+/** Names the Home Lending Insights product at a given version. */
+export interface CraHomeLendingInsightsProduct {
+  /** The Home Lending Insights product discriminator. */
+  product: CraHomeLendingInsightsProductProduct;
+  version: string;
+  [key: string]: unknown;
+}
 /** CraReportGetRequestProduct specifies one product and version requested from `/cra/report/get`, selected by the `product` discriminator. */
 export type CraReportGetRequestProduct =
   | CraQualifyProduct
@@ -8506,18 +8667,19 @@ export type CraReportGetRequestProduct =
   | CraLendScoreCompleteBundleProduct
   | CraIncomeCompleteBundleProduct
   | CraPrismProduct
-  | CraUltraFicoProduct;
-/** The requested products and their versions, e.g. `[{"product":"cra_income_insights","version":"V2"}]`. */
+  | CraUltraFicoProduct
+  | CraHomeLendingInsightsProduct;
+/** The requested products and their versions, e.g. `[{"product":"cra_income_insights","version":"V2"}]`. `cra_base_report`, `cra_home_lending_voa`, `cra_prism`, and `cra_ultrafico` require a `scope` of `CLIENT_USER`. `cra_qualify` and `cra_home_lending` require a `scope` of `PLAID_NETWORK`. */
 export type GetCraReportRequestProductsList = Array<CraReportGetRequestProduct>;
 export interface GetCraReportRequest {
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
-  /** The requested products and their versions, e.g. `[{"product":"cra_income_insights","version":"V2"}]`. */
+  /** The requested products and their versions, e.g. `[{"product":"cra_income_insights","version":"V2"}]`. `cra_base_report`, `cra_home_lending_voa`, `cra_prism`, and `cra_ultrafico` require a `scope` of `CLIENT_USER`. `cra_qualify` and `cra_home_lending` require a `scope` of `PLAID_NETWORK`. */
   products: GetCraReportRequestProductsList;
   scope?: CraReportScope | (string & {}) | undefined;
-  decision_stage: CraReportDecisionStage | (string & {});
-  consumer_report_permissible_purpose: unknown;
+  decision_stage: unknown;
+  consumer_report_permissible_purpose?: unknown | undefined;
   report_id?: unknown | undefined;
 }
 /** The Qualify product. */
@@ -8587,6 +8749,8 @@ export interface CraReportGetIncomeInsightsStream {
   income_metrics: CraIncomeMetrics;
   /** The transactions data for the income stream ordered by ascending date. Only populated when `scope` is `CLIENT_USER`; empty for any other scope. */
   transactions: CraReportGetIncomeInsightsStreamTransactionsList;
+  /** The number of transactions that make up this income stream over the report's requested lookback window (`days_requested`). Unlike `transactions`, this is populated for every `scope`. */
+  transaction_count: number;
   [key: string]: unknown;
 }
 /** The income streams detected for the user. */
@@ -8617,7 +8781,7 @@ export interface CraReportGetIncomeInsightsAccount {
   consumer_disputes: CraReportGetIncomeInsightsAccountConsumerDisputesList;
   [key: string]: unknown;
 }
-/** The accounts on the Item used to generate the product. */
+/** The accounts on the Item. Income Insights identifies income streams from `depository` accounts only; accounts of other types, such as investment accounts, are listed but aren't used. */
 export type CraReportGetIncomeInsightsItemAccountsList = Array<CraReportGetIncomeInsightsAccount>;
 /** An Item used to generate `cra_income_insights`, with the consumer's dispute statements on each account. */
 export interface CraReportGetIncomeInsightsItem {
@@ -8628,7 +8792,7 @@ export interface CraReportGetIncomeInsightsItem {
   item_id: string;
   /** The time when this Item's data was last retrieved from the financial institution prior to report generation. */
   last_updated_time: string;
-  /** The accounts on the Item used to generate the product. */
+  /** The accounts on the Item. Income Insights identifies income streams from `depository` accounts only; accounts of other types, such as investment accounts, are listed but aren't used. */
   accounts: CraReportGetIncomeInsightsItemAccountsList;
   [key: string]: unknown;
 }
@@ -8650,7 +8814,7 @@ export interface CraReportGetIncomeInsightsResponseProduct {
   errors: CraReportGetIncomeInsightsResponseProductErrorsList;
   [key: string]: unknown;
 }
-/** The Home Lending product. */
+/** The deprecated product name supplied in the request. Use `cra_home_lending_insights` for new requests. */
 export type CraReportGetHomeLendingResponseProductProduct = "cra_home_lending";
 /** The institution IDs of the Items used to generate the report. */
 export type CraReportGetProductBaseMetadataInstitutionIdsList = Array<string>;
@@ -8767,7 +8931,7 @@ export interface CraReportGetAccountIdentityMatch {
 }
 /** Data returned by the financial institution about the account owner or owners. Multiple owners on a single account will be represented in the same `owner` object, not in multiple owner objects within the array. Empty if no owners are found, or if data is not supported by the product and/or scope. */
 export type CraReportGetHomeLendingAccountOwnersList = Array<Owner>;
-/** An account used to generate `cra_home_lending`, with its owners, identity match scores, and primary account prediction. */
+/** An account used to generate `cra_home_lending_insights`, with its owners, identity match scores, and primary account prediction. */
 export interface CraReportGetHomeLendingAccount {
   /** Plaid's unique identifier for the account. This value will not change unless Plaid can't reconcile the account with the data returned by the financial institution. If this happens a new `account_id` will be assigned to the account. Like all Plaid identifiers, the `account_id` is case sensitive. */
   account_id: string;
@@ -8787,7 +8951,7 @@ export interface CraReportGetHomeLendingAccount {
 }
 /** The accounts on the Item used to generate the product. */
 export type CraReportGetHomeLendingItemAccountsList = Array<CraReportGetHomeLendingAccount>;
-/** An Item used to generate `cra_home_lending`, with each account's owners, identity match scores, and primary account prediction. */
+/** An Item used to generate `cra_home_lending_insights`, with each account's owners, identity match scores, and primary account prediction. */
 export interface CraReportGetHomeLendingItem {
   /** The ID of the financial institution associated with the Item. */
   institution_id: string;
@@ -8804,9 +8968,9 @@ export interface CraReportGetHomeLendingItem {
 export type CraReportGetHomeLendingResponseProductItemsList = Array<CraReportGetHomeLendingItem>;
 /** Product-level errors. Non-empty when this product failed to generate; empty on success. */
 export type CraReportGetHomeLendingResponseProductErrorsList = Array<PlaidError | null>;
-/** Home Lending data returned by `/cra/report/get`. */
+/** Deprecated. Home Lending Insights data returned by `/cra/report/get` for the legacy product name. Use `cra_home_lending_insights` for new requests. */
 export interface CraReportGetHomeLendingResponseProduct {
-  /** The Home Lending product. */
+  /** The deprecated product name supplied in the request. Use `cra_home_lending_insights` for new requests. */
   product: CraReportGetHomeLendingResponseProductProduct;
   version: string;
   metadata: CraReportGetProductBaseMetadata | null;
@@ -9234,6 +9398,7 @@ export interface CraReportGetBaseReportTransaction {
   original_description: string | null;
   /** The merchant name, as enriched by Plaid. `null` for transactions with no meaningful merchant, such as checks or account transfers. */
   merchant_name: string | null;
+  /** Information describing the intent of the transaction. Most relevant for credit use cases, but not limited to such use cases. For a full list of credit categories, see the [`V1` taxonomy csv file](https://plaid.com/documents/credit-category-taxonomy.csv) for a `V1` Base Report or the [`V2` taxonomy csv file](https://plaid.com/documents/credit-category-v2-taxonomy.csv) for a `V2` Base Report. */
   credit_category: CreditCategory | null;
   /** The check number of the transaction. Only populated for check transactions. */
   check_number: string | null;
@@ -9921,6 +10086,26 @@ export interface CraReportGetUltraFicoResponseProduct {
   errors: CraReportGetUltraFicoResponseProductErrorsList;
   [key: string]: unknown;
 }
+/** The Home Lending Insights product. */
+export type CraReportGetHomeLendingInsightsResponseProductProduct = "cra_home_lending_insights";
+/** The Items, and their accounts, used to generate this product. Always empty when `scope` is `PLAID_NETWORK`, or if this product failed to generate. */
+export type CraReportGetHomeLendingInsightsResponseProductItemsList =
+  Array<CraReportGetHomeLendingItem>;
+/** Product-level errors. Non-empty when this product failed to generate; empty on success. */
+export type CraReportGetHomeLendingInsightsResponseProductErrorsList = Array<PlaidError | null>;
+/** Home Lending Insights data returned by `/cra/report/get`. */
+export interface CraReportGetHomeLendingInsightsResponseProduct {
+  /** The Home Lending Insights product. */
+  product: CraReportGetHomeLendingInsightsResponseProductProduct;
+  version: string;
+  metadata: CraReportGetProductBaseMetadata | null;
+  attributes: CraReportGetHomeLendingAttributes | null;
+  /** The Items, and their accounts, used to generate this product. Always empty when `scope` is `PLAID_NETWORK`, or if this product failed to generate. */
+  items: CraReportGetHomeLendingInsightsResponseProductItemsList;
+  /** Product-level errors. Non-empty when this product failed to generate; empty on success. */
+  errors: CraReportGetHomeLendingInsightsResponseProductErrorsList;
+  [key: string]: unknown;
+}
 /** Per-product report data, selected by the `product` discriminator. */
 export type CraReportGetResponseProduct =
   | CraReportGetQualifyResponseProduct
@@ -9934,7 +10119,8 @@ export type CraReportGetResponseProduct =
   | CraReportGetLendScoreCompleteResponseProduct
   | CraReportGetIncomeCompleteResponseProduct
   | CraReportGetPrismResponseProduct
-  | CraReportGetUltraFicoResponseProduct;
+  | CraReportGetUltraFicoResponseProduct
+  | CraReportGetHomeLendingInsightsResponseProduct;
 /** Per-product report data. Each entry corresponds to one requested product. */
 export type CraReportGetReportProductsList = Array<CraReportGetResponseProduct>;
 /** The Consumer Report returned by `/cra/report/get`. */
@@ -9946,7 +10132,7 @@ export interface CraReportGetReport {
   retrieved_time: string;
   scope: CraReportScope;
   decision_stage: CraReportDecisionStage;
-  consumer_report_permissible_purpose: unknown;
+  consumer_report_permissible_purpose?: unknown | undefined;
   /** Per-product report data. Each entry corresponds to one requested product. */
   products: CraReportGetReportProductsList;
   [key: string]: unknown;
@@ -9970,7 +10156,7 @@ export interface GetCraServicingSubscriptionRequest {
   subscription_id: string;
 }
 /** The products this subscription covers, each with the options it is configured with. */
-export type CraServicingSubscriptionProductsList = Array<CraSubscriptionProductConfig>;
+export type CraServicingSubscriptionProductsList = Array<CraReportProduct>;
 /** A single CRA servicing subscription. */
 export interface CraServicingSubscription {
   subscription_id: string;
@@ -9981,6 +10167,8 @@ export interface CraServicingSubscription {
   webhook?: string | null | undefined;
   /** The products this subscription covers, each with the options it is configured with. */
   products: CraServicingSubscriptionProductsList;
+  /** The number of days of history included in each report the subscription generates. Null for subscriptions without a `cadence`. */
+  days_requested?: number | null | undefined;
   [key: string]: unknown;
 }
 /** CraServicingSubscriptionGetResponse defines the response schema for `/cra/servicing/subscription/get`. */
@@ -10655,7 +10843,7 @@ export interface CreditDocumentMetadata {
   /** The name of the document. */
   name: string;
   document_type: string | null;
-  /** Signed URL to retrieve the document(s). The payload will be a .zip file containing the document(s). For Payroll Income, the file type of the documents will always be PDF, and the documents may not be available, in which case the field will be `null`. If you would like Plaid to generate a PDF if the original is not available, contact your account manager. [Example generated pay stub](https://plaid.com/documents/plaid-generated-mock-paystub.pdf). For Document Income, this field will not be `null`, and the file type of the underlying document(s) will be the original file type uploaded by the user. For more details on available file types, see the [Document Income](https://plaid.com/docs/income/document-income) documentation. This download URL can only be used once and expires after two minutes. To generate a new download URL, call `/credit/payroll_income/get` again. */
+  /** Signed URL to retrieve the document(s). The payload will be a .zip file containing the document(s). For Payroll Income, the file type of the documents will always be PDF, and the documents may not be available, in which case the field will be `null`. If you would like Plaid to generate a PDF if the original is not available, contact your account manager. [Example generated pay stub](https://plaid.com/documents/plaid-generated-mock-paystub.pdf). For Document Income, this field will not be `null`, and the file type of the underlying document(s) will be the original file type uploaded by the user. For more details on available file types, see the [Document Income](https://plaid.com/docs/income/document-income) documentation. This download URL can only be used once and expires after 10 minutes. To generate a new download URL, call `/credit/payroll_income/get` again. */
   download_url: string | null;
   /** The processing status of the document. `PROCESSING_COMPLETE`: The document was successfully processed. `DOCUMENT_ERROR`: The document could not be processed. Possible causes include: The document was an unacceptable document type such as an offer letter or bank statement, the document image was cropped or blurry, or the document was corrupted. `UNKNOWN` or `null`: An internal error occurred. If this happens repeatedly, contact support or your Plaid account manager. */
   status: string | null;
@@ -11273,7 +11461,11 @@ export interface CreditW2 {
 /** Array of tax form W-2s. */
 export type PayrollIncomeObjectW2sList = Array<CreditW2>;
 /** Form 1099 Type */
-export type Form1099Type = "FORM_1099_TYPE_UNKNOWN" | "FORM_1099_TYPE_MISC" | "FORM_1099_TYPE_K";
+export type Form1099Type =
+  | "FORM_1099_TYPE_UNKNOWN"
+  | "FORM_1099_TYPE_MISC"
+  | "FORM_1099_TYPE_K"
+  | "FORM_1099_TYPE_NEC";
 /** An object representing a recipient used in both 1099-K and 1099-MISC tax documents. */
 export interface Credit1099Recipient {
   address?: CreditBankStatementUploadAccountOwnerAddress | undefined;
@@ -11909,14 +12101,16 @@ export interface AccountIdentity {
   name: string;
   /** The official name of the account as given by the financial institution */
   official_name: string | null;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   type: AccountType;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   subtype: AccountSubtype | null;
   /** Indicates an Item's micro-deposit-based verification or database verification status. This field is only populated when using Auth and falling back to micro-deposit or database verification. Possible values are: `pending_automatic_verification`: The Item is pending automatic verification. `pending_manual_verification`: The Item is pending manual micro-deposit verification. Items remain in this state until the user successfully verifies the code. `automatically_verified`: The Item has successfully been automatically verified. `manually_verified`: The Item has successfully been manually verified. `verification_expired`: Plaid was unable to automatically verify the deposit within 7 calendar days and will no longer attempt to validate the Item. Users may retry by submitting their information again through Link. `verification_failed`: The Item failed manual micro-deposit verification because the user exhausted all 3 verification attempts. Users may retry by submitting their information again through Link. `unsent`: The Item is pending micro-deposit verification, but Plaid has not yet sent the micro-deposit. `database_insights_fail`: The Item's numbers have been verified using Plaid's data sources and have signal for being invalid and/or have no signal for being valid. Typically this indicates that the routing number is invalid, the account number does not match the account number format associated with the routing number, or the account has been reported as closed or frozen. Only returned for Auth Items created via Database Auth. `database_insights_pass`: The Item's numbers have been verified using Plaid's data sources: the routing and account number match a routing and account number of an account recognized on the Plaid network, and the account is not known by Plaid to be frozen or closed. Only returned for Auth Items created via Database Auth. `database_insights_pass_with_caution`: The Item's numbers have been verified using Plaid's data sources and have some signal for being valid: the routing and account number were not recognized on the Plaid network, but the routing number is valid and the account number is a potential valid account number for that routing number. Only returned for Auth Items created via Database Auth. `database_matched`: (deprecated) The Item has successfully been verified using Plaid's data sources. Only returned for Auth Items created via Database Match. Omitted or empty string: Neither micro-deposit-based verification nor database verification are being used for the Item. */
   verification_status?: AccountIdentityVerificationStatus | undefined;
   /** The account holder name that was used for micro-deposit and/or database verification. Only returned for Auth Items created via micro-deposit or database verification. This name was manually-entered by the user during Link, unless it was otherwise provided via the `user.legal_name` request field in `/link/token/create` for the Link session that created the Item. */
   verification_name?: string | undefined;
   verification_insights?: AccountVerificationInsights | null | undefined;
-  /** A unique and persistent identifier for accounts that can be used to trace multiple instances of the same account across different Items for depository accounts. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (i.e., Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated for TAN-based institutions (`ins_56`, `ins_13`, `ins_127990`) as well as the OAuth Sandbox institution (`ins_127287`); in Production, it will only be populated for accounts at applicable institutions. */
+  /** A unique and persistent identifier for depository accounts that can be used to trace multiple instances of the same account across different Items. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated at Chase (`ins_56`), PNC (`ins_13`), US Bank (`ins_127990`), and Platypus OAuth Bank (`ins_127287`). */
   persistent_account_id?: string | undefined;
   /** The annual percentage yield (APY) on an interest-bearing deposit account, expressed as a percentage (e.g. `4.25` means 4.25%). In the event that the APY is not provided by the financial institution, Plaid will return a value of `null`. */
   apy?: number | null | undefined;
@@ -12004,7 +12198,7 @@ export type IdentityDocumentUploadRiskInsightsRiskSignalsList =
 export interface IdentityDocumentUploadRiskInsights {
   risk_summary?: IdentityDocumentUploadRiskSummary | undefined;
   /** An array of risk signals. */
-  risk_signals?: IdentityDocumentUploadRiskInsightsRiskSignalsList | undefined;
+  risk_signals: IdentityDocumentUploadRiskInsightsRiskSignalsList | null;
   [key: string]: unknown;
 }
 /** Document object with metadata of the uploaded document */
@@ -12027,14 +12221,16 @@ export interface AccountIdentityDocumentUpload {
   name: string;
   /** The official name of the account as given by the financial institution */
   official_name: string | null;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   type: AccountType;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   subtype: AccountSubtype | null;
   /** Indicates an Item's micro-deposit-based verification or database verification status. This field is only populated when using Auth and falling back to micro-deposit or database verification. Possible values are: `pending_automatic_verification`: The Item is pending automatic verification. `pending_manual_verification`: The Item is pending manual micro-deposit verification. Items remain in this state until the user successfully verifies the code. `automatically_verified`: The Item has successfully been automatically verified. `manually_verified`: The Item has successfully been manually verified. `verification_expired`: Plaid was unable to automatically verify the deposit within 7 calendar days and will no longer attempt to validate the Item. Users may retry by submitting their information again through Link. `verification_failed`: The Item failed manual micro-deposit verification because the user exhausted all 3 verification attempts. Users may retry by submitting their information again through Link. `unsent`: The Item is pending micro-deposit verification, but Plaid has not yet sent the micro-deposit. `database_insights_fail`: The Item's numbers have been verified using Plaid's data sources and have signal for being invalid and/or have no signal for being valid. Typically this indicates that the routing number is invalid, the account number does not match the account number format associated with the routing number, or the account has been reported as closed or frozen. Only returned for Auth Items created via Database Auth. `database_insights_pass`: The Item's numbers have been verified using Plaid's data sources: the routing and account number match a routing and account number of an account recognized on the Plaid network, and the account is not known by Plaid to be frozen or closed. Only returned for Auth Items created via Database Auth. `database_insights_pass_with_caution`: The Item's numbers have been verified using Plaid's data sources and have some signal for being valid: the routing and account number were not recognized on the Plaid network, but the routing number is valid and the account number is a potential valid account number for that routing number. Only returned for Auth Items created via Database Auth. `database_matched`: (deprecated) The Item has successfully been verified using Plaid's data sources. Only returned for Auth Items created via Database Match. Omitted or empty string: Neither micro-deposit-based verification nor database verification are being used for the Item. */
   verification_status?: AccountIdentityDocumentUploadVerificationStatus | undefined;
   /** The account holder name that was used for micro-deposit and/or database verification. Only returned for Auth Items created via micro-deposit or database verification. This name was manually-entered by the user during Link, unless it was otherwise provided via the `user.legal_name` request field in `/link/token/create` for the Link session that created the Item. */
   verification_name?: string | undefined;
   verification_insights?: AccountVerificationInsights | null | undefined;
-  /** A unique and persistent identifier for accounts that can be used to trace multiple instances of the same account across different Items for depository accounts. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (i.e., Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated for TAN-based institutions (`ins_56`, `ins_13`, `ins_127990`) as well as the OAuth Sandbox institution (`ins_127287`); in Production, it will only be populated for accounts at applicable institutions. */
+  /** A unique and persistent identifier for depository accounts that can be used to trace multiple instances of the same account across different Items. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated at Chase (`ins_56`), PNC (`ins_13`), US Bank (`ins_127990`), and Platypus OAuth Bank (`ins_127287`). */
   persistent_account_id?: string | undefined;
   /** The annual percentage yield (APY) on an interest-bearing deposit account, expressed as a percentage (e.g. `4.25` means 4.25%). In the event that the APY is not provided by the financial institution, Plaid will return a value of `null`. */
   apy?: number | null | undefined;
@@ -12044,7 +12240,7 @@ export interface AccountIdentityDocumentUpload {
   /** Data returned by the financial institution about the account owner or owners. Only returned by Identity or Assets endpoints. For business accounts, the name reported may be either the name of the individual or the name of the business, depending on the institution. To determine whether the linked account is a business account, use the `holder_category` field on the account object. Multiple owners on a single account will be represented in the same `owner` object, not in multiple owner objects within the array. In API versions 2018-05-22 and earlier, the `owners` object is not returned, and instead identity information is returned in the top level `identity` object. For more details, see [Plaid API versioning](https://plaid.com/docs/api/versioning/#version-2019-05-29) */
   owners: AccountIdentityDocumentUploadOwnersList;
   /** Data about the documents that were uploaded as proof of account ownership. */
-  documents?: AccountIdentityDocumentUploadDocumentsList | null | undefined;
+  documents: AccountIdentityDocumentUploadDocumentsList | null;
   [key: string]: unknown;
 }
 /** The accounts for which Identity data has been requested */
@@ -12070,7 +12266,7 @@ export interface IdentityVerificationGetResponse {
   completed_at: string | null;
   previous_attempt_id: string | null;
   shareable_url: string | null;
-  template: IdentityVerificationTemplateReference;
+  template: BusinessVerificationTemplateReference;
   user: IdentityVerificationUserData;
   status: IdentityVerificationStatus;
   steps: IdentityVerificationStepSummary;
@@ -12303,9 +12499,9 @@ export interface GetInvestmentsAuthRequest {
 }
 /** A set of fields describing the balance for an account, including margin loan information for investment accounts. */
 export interface InvestmentAccountBalance {
-  /** The amount of funds available to be withdrawn from the account, as determined by the financial institution. For `credit`-type accounts, the `available` balance typically equals the `limit` less the `current` balance, less any pending outflows plus any pending inflows. For `depository`-type accounts, the `available` balance typically equals the `current` balance less any pending outflows plus any pending inflows. For `depository`-type accounts, the `available` balance does not include the overdraft limit. For `investment`-type accounts (or `brokerage`-type accounts for API versions 2018-05-22 and earlier), the `available` balance is the total cash available to withdraw as presented by the institution. Note that not all institutions calculate the `available` balance. In the event that `available` balance is unavailable, Plaid will return an `available` balance value of `null`. Available balance may be cached and is not guaranteed to be up-to-date in real-time unless the value was returned by `/accounts/balance/get`, or by `/signal/evaluate` with a Balance-only ruleset. If `current` is `null` this field is guaranteed not to be `null`, unless you have opted into enabling [limited-purpose checking accounts](https://plaid.com/docs/auth/#enabling-limited-purpose-checking-accounts), which always have `null` values for both `available` and `current` balance. */
+  /** The amount of funds available to be withdrawn from the account, as determined by the financial institution. If an institution reports only one balance, Plaid may return that value as both `available` and `current`. For `credit`-type accounts, the `available` balance typically equals the `limit` less the `current` balance, less any pending outflows plus any pending inflows. For `depository`-type accounts, the `available` balance typically equals the `current` balance less any pending outflows plus any pending inflows. For `depository`-type accounts, the `available` balance does not include the overdraft limit. For `investment`-type accounts (or `brokerage`-type accounts for API versions 2018-05-22 and earlier), the `available` balance is the total cash available to withdraw as presented by the institution. Note that not all institutions calculate the `available` balance. In the event that `available` balance is unavailable, Plaid will return an `available` balance value of `null`. Available balance may be cached and is not guaranteed to be up-to-date in real-time unless the value was returned by `/accounts/balance/get`, or by `/signal/evaluate` with a Balance-only ruleset. If `current` is `null` this field is guaranteed not to be `null`, unless you have opted into enabling [limited-purpose checking accounts](https://plaid.com/docs/auth/#enabling-limited-purpose-checking-accounts), which always have `null` values for both `available` and `current` balance. */
   available: number | null;
-  /** The total amount of funds in or owed by the account. For `credit`-type accounts, a positive balance indicates the amount owed; a negative amount indicates the lender owing the account holder. For `loan`-type accounts, the current balance is the principal remaining on the loan, except in the case of student loan accounts at Sallie Mae (`ins_116944`). For Sallie Mae student loans, the account's balance includes both principal and any outstanding interest. Similar to `credit`-type accounts, a positive balance is typically expected, while a negative amount indicates the lender owing the account holder. For `investment`-type accounts (or `brokerage`-type accounts for API versions 2018-05-22 and earlier), the current balance is the total value of assets as presented by the institution. Note that balance information may be cached unless the value was returned by `/accounts/balance/get` or by `/signal/evaluate` with a Balance-only ruleset; if the Item is enabled for Transactions, the balance will be at least as recent as the most recent Transaction update. If you require real-time balance information, use the `available` balance as provided by `/accounts/balance/get` or `/signal/evaluate` called with a Balance-only `ruleset_key`. When returned by `/accounts/balance/get`, this field may be `null`. When this happens, `available` is guaranteed not to be `null`, unless you have opted into enabling [limited-purpose checking accounts](https://plaid.com/docs/auth/#enabling-limited-purpose-checking-accounts), which always have `null` values for both `available` and `current` balance. */
+  /** The total amount of funds in or owed by the account. If an institution reports only one balance, Plaid may return that value as both `available` and `current`. For `credit`-type accounts, a positive balance indicates the amount owed; a negative amount indicates the lender owing the account holder. For `loan`-type accounts, the current balance is the principal remaining on the loan, except in the case of student loan accounts at Sallie Mae (`ins_116944`). For Sallie Mae student loans, the account's balance includes both principal and any outstanding interest. Similar to `credit`-type accounts, a positive balance is typically expected, while a negative amount indicates the lender owing the account holder. For `investment`-type accounts (or `brokerage`-type accounts for API versions 2018-05-22 and earlier), the current balance is the total value of assets as presented by the institution. Note that balance information may be cached unless the value was returned by `/accounts/balance/get` or by `/signal/evaluate` with a Balance-only ruleset; if the Item is enabled for Transactions, the balance will be at least as recent as the most recent Transaction update. If you require real-time balance information, use the `available` balance as provided by `/accounts/balance/get` or `/signal/evaluate` called with a Balance-only `ruleset_key`. When returned by `/accounts/balance/get`, this field may be `null`. When this happens, `available` is guaranteed not to be `null`, unless you have opted into enabling [limited-purpose checking accounts](https://plaid.com/docs/auth/#enabling-limited-purpose-checking-accounts), which always have `null` values for both `available` and `current` balance. */
   current: number | null;
   /** For `credit`-type accounts, this represents the credit limit. For `depository`-type accounts, this represents the pre-arranged overdraft limit, which is common for current (checking) accounts in Europe. In North America, this field is typically only available for `credit`-type accounts. */
   limit: number | null;
@@ -12313,7 +12509,7 @@ export interface InvestmentAccountBalance {
   iso_currency_code: string | null;
   /** The unofficial currency code associated with the balance. Always null if `iso_currency_code` is non-null. Unofficial currency codes are used for currencies that do not have official ISO currency codes, such as cryptocurrencies and the currencies of certain countries. See the [currency code schema](https://plaid.com/docs/api/accounts#currency-code-schema) for a full listing of supported `unofficial_currency_code`s. */
   unofficial_currency_code: string | null;
-  /** Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format (`YYYY-MM-DDTHH:mm:ssZ`) indicating the last time the balance was updated. This field is returned only when the institution is `ins_128026` (Capital One) or `ins_136439` (Apple Card). */
+  /** Timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format (`YYYY-MM-DDTHH:mm:ssZ`) indicating the last time the balance was updated. This field is returned only when the institution is `ins_136439` (Apple Card). */
   last_updated_datetime?: string | null | undefined;
   /** The total amount of borrowed funds in the account, as determined by the financial institution. For investment-type accounts, the margin balance is the total value of borrowed assets in the account, as presented by the institution. This is commonly referred to as margin or a loan. */
   margin_loan_amount: number | null;
@@ -12343,14 +12539,16 @@ export interface InvestmentAccount {
   name: string;
   /** The official name of the account as given by the financial institution */
   official_name: string | null;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   type: AccountType;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   subtype: AccountSubtype | null;
   /** Indicates an Item's micro-deposit-based verification or database verification status. This field is only populated when using Auth and falling back to micro-deposit or database verification. Possible values are: `pending_automatic_verification`: The Item is pending automatic verification. `pending_manual_verification`: The Item is pending manual micro-deposit verification. Items remain in this state until the user successfully verifies the code. `automatically_verified`: The Item has successfully been automatically verified. `manually_verified`: The Item has successfully been manually verified. `verification_expired`: Plaid was unable to automatically verify the deposit within 7 calendar days and will no longer attempt to validate the Item. Users may retry by submitting their information again through Link. `verification_failed`: The Item failed manual micro-deposit verification because the user exhausted all 3 verification attempts. Users may retry by submitting their information again through Link. `unsent`: The Item is pending micro-deposit verification, but Plaid has not yet sent the micro-deposit. `database_insights_fail`: The Item's numbers have been verified using Plaid's data sources and have signal for being invalid and/or have no signal for being valid. Typically this indicates that the routing number is invalid, the account number does not match the account number format associated with the routing number, or the account has been reported as closed or frozen. Only returned for Auth Items created via Database Auth. `database_insights_pass`: The Item's numbers have been verified using Plaid's data sources: the routing and account number match a routing and account number of an account recognized on the Plaid network, and the account is not known by Plaid to be frozen or closed. Only returned for Auth Items created via Database Auth. `database_insights_pass_with_caution`: The Item's numbers have been verified using Plaid's data sources and have some signal for being valid: the routing and account number were not recognized on the Plaid network, but the routing number is valid and the account number is a potential valid account number for that routing number. Only returned for Auth Items created via Database Auth. `database_matched`: (deprecated) The Item has successfully been verified using Plaid's data sources. Only returned for Auth Items created via Database Match. Omitted or empty string: Neither micro-deposit-based verification nor database verification are being used for the Item. */
   verification_status?: InvestmentAccountVerificationStatus | undefined;
   /** The account holder name that was used for micro-deposit and/or database verification. Only returned for Auth Items created via micro-deposit or database verification. This name was manually-entered by the user during Link, unless it was otherwise provided via the `user.legal_name` request field in `/link/token/create` for the Link session that created the Item. */
   verification_name?: string | undefined;
   verification_insights?: AccountVerificationInsights | null | undefined;
-  /** A unique and persistent identifier for accounts that can be used to trace multiple instances of the same account across different Items for depository accounts. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (i.e., Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated for TAN-based institutions (`ins_56`, `ins_13`, `ins_127990`) as well as the OAuth Sandbox institution (`ins_127287`); in Production, it will only be populated for accounts at applicable institutions. */
+  /** A unique and persistent identifier for depository accounts that can be used to trace multiple instances of the same account across different Items. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated at Chase (`ins_56`), PNC (`ins_13`), US Bank (`ins_127990`), and Platypus OAuth Bank (`ins_127287`). */
   persistent_account_id?: string | undefined;
   /** The annual percentage yield (APY) on an interest-bearing deposit account, expressed as a percentage (e.g. `4.25` means 4.25%). In the event that the APY is not provided by the financial institution, Plaid will return a value of `null`. */
   apy?: number | null | undefined;
@@ -12361,7 +12559,7 @@ export interface InvestmentAccount {
 }
 /** The accounts for which data is being retrieved */
 export type InvestmentsAuthGetResponseAccountsList = Array<InvestmentAccount>;
-/** Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. */
+/** Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. This field is omitted when using plaid-python earlier than 13.0.0. */
 export type HoldingTaxLotsList = Array<HoldingTaxLot>;
 /** A securities holding at an institution. */
 export interface Holding {
@@ -12389,11 +12587,11 @@ export interface Holding {
   vested_quantity?: number | null | undefined;
   /** The value of the vested holdings as reported by the institution. */
   vested_value?: number | null | undefined;
-  /** Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. */
+  /** Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. This field is omitted when using plaid-python earlier than 13.0.0. */
   tax_lots: HoldingTaxLotsList;
   [key: string]: unknown;
 }
-/** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. */
+/** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. An account can contain multiple holdings with the same `security_id`, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account's holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the `quantity`, `institution_value`, and `cost_basis` of the holdings that share an `account_id` and `security_id`. */
 export type InvestmentsAuthGetResponseHoldingsList = Array<Holding>;
 /** Details about the option security. For the Sandbox environment, this data is currently only available if the Item is using a [custom Sandbox user](https://plaid.com/docs/sandbox/user-custom/) and the `ticker_symbol` field of the custom security follows the [OCC Option Symbol](https://en.wikipedia.org/wiki/Option_symbol#The_OCC_Option_Symbol) standard with no spaces. For an example of simulating this in Sandbox, see the [custom Sandbox GitHub](https://github.com/plaid/sandbox-custom-users). */
 export interface OptionContract {
@@ -12441,7 +12639,7 @@ export interface Security {
   institution_security_id: string | null;
   /** If `institution_security_id` is present, this field indicates the Plaid `institution_id` of the institution to whom the identifier belongs. */
   institution_id: string | null;
-  /** In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security. */
+  /** In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security. The proxy is an automated prediction and is not guaranteed to match this security. */
   proxy_security_id: string | null;
   /** A descriptive name for the security, suitable for display. */
   name: string | null;
@@ -12572,7 +12770,7 @@ export interface InvestmentTransaction {
   price: number | null;
   /** The combined value of all fees applied to this transaction */
   fees: number | null;
-  /** Value is one of the following: `buy`: Buying an investment `sell`: Selling an investment `cancel`: A cancellation of a pending transaction `cash`: Activity that modifies a cash position `fee`: A fee on the account `transfer`: Activity which modifies a position, but not through buy/sell activity e.g. options exercise, portfolio transfer For descriptions of possible transaction types and subtypes, see the [Investment transaction types schema](https://plaid.com/docs/api/accounts/#investment-transaction-types-schema). `null` if the institution does not provide the transaction type. */
+  /** Value is one of the following: `buy`: Buying an investment `sell`: Selling an investment `cancel`: Not returned. Plaid removes cancellation records before returning investment transactions. `cash`: Activity that modifies a cash position `fee`: A fee on the account `transfer`: Activity which modifies a position, but not through buy/sell activity e.g. options exercise, portfolio transfer For descriptions of possible transaction types and subtypes, see the [Investment transaction types schema](https://plaid.com/docs/api/accounts/#investment-transaction-types-schema). `null` if the institution does not provide the transaction type. */
   type: InvestmentTransactionType | null;
   /** For descriptions of possible transaction types and subtypes, see the [Investment transaction types schema](https://plaid.com/docs/api/accounts/#investment-transaction-types-schema). `null` if the institution does not provide the transaction subtype. */
   subtype: InvestmentTransactionSubtype | null;
@@ -12618,7 +12816,7 @@ export type InvestmentsAuthGetResponseAccountDetails401kList =
 export interface InvestmentsAuthGetResponse {
   /** The accounts for which data is being retrieved */
   accounts: InvestmentsAuthGetResponseAccountsList;
-  /** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. */
+  /** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. An account can contain multiple holdings with the same `security_id`, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account's holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the `quantity`, `institution_value`, and `cost_basis` of the holdings that share an `account_id` and `security_id`. */
   holdings: InvestmentsAuthGetResponseHoldingsList;
   /** Objects describing the securities held in the accounts associated with the Item. */
   securities: InvestmentsAuthGetResponseSecuritiesList;
@@ -12647,7 +12845,7 @@ export interface GetInvestmentsHoldingRequest {
 }
 /** The accounts associated with the Item */
 export type InvestmentsHoldingsGetResponseAccountsList = Array<InvestmentAccount>;
-/** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. */
+/** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. An account can contain multiple holdings with the same `security_id`, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account's holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the `quantity`, `institution_value`, and `cost_basis` of the holdings that share an `account_id` and `security_id`. */
 export type InvestmentsHoldingsGetResponseHoldingsList = Array<Holding>;
 /** Objects describing the securities held in the accounts associated with the Item. */
 export type InvestmentsHoldingsGetResponseSecuritiesList = Array<Security>;
@@ -12655,7 +12853,7 @@ export type InvestmentsHoldingsGetResponseSecuritiesList = Array<Security>;
 export interface InvestmentsHoldingsGetResponse {
   /** The accounts associated with the Item */
   accounts: InvestmentsHoldingsGetResponseAccountsList;
-  /** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. */
+  /** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. An account can contain multiple holdings with the same `security_id`, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account's holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the `quantity`, `institution_value`, and `cost_basis` of the holdings that share an `account_id` and `security_id`. */
   holdings: InvestmentsHoldingsGetResponseHoldingsList;
   /** Objects describing the securities held in the accounts associated with the Item. */
   securities: InvestmentsHoldingsGetResponseSecuritiesList;
@@ -12675,7 +12873,7 @@ export interface InvestmentsTransactionsGetRequestOptions {
   count?: number | undefined;
   /** The number of transactions to skip when fetching transaction history */
   offset?: number | undefined;
-  /** If the Item was not initialized with the investments product via the `products`, `required_if_supported_products`, or `optional_products` array when calling `/link/token/create`, and `async_update` is set to true, the initial Investments extraction will happen asynchronously. Plaid will subsequently fire a `HISTORICAL_UPDATE` webhook when the extraction completes. When `false`, Plaid will wait to return a response until extraction completion and no `HISTORICAL_UPDATE` webhook will fire. Note that while the extraction is happening asynchronously, calls to `/investments/transactions/get` and `/investments/refresh` will return `PRODUCT_NOT_READY` errors until the extraction completes. */
+  /** If the Item was not initialized with the investments product via the `products`, `required_if_supported_products`, or `optional_products` array when calling `/link/token/create`, and `async_update` is set to true, the initial Investments extraction will happen asynchronously. Plaid will subsequently fire a `HISTORICAL_UPDATE` webhook when the extraction completes. When `false`, Plaid will wait to return a response until extraction completion and no `HISTORICAL_UPDATE` webhook will fire. Note that while the extraction is happening asynchronously, calls to `/investments/transactions/get` and `/investments/refresh` will return `PRODUCT_NOT_READY` errors until the extraction completes. On `/investments/transactions/get`, this field is ignored for Plaid teams created on or after November 18, 2026, and the extraction always happens asynchronously. If the Item's initial Investments extraction has already completed, this field has no effect. */
   async_update?: boolean | undefined;
 }
 export interface GetInvestmentsTransactionRequest {
@@ -13179,7 +13377,7 @@ export interface LoanLiability {
   compounding_period: LoanCompoundingPeriod | null;
   [key: string]: unknown;
 }
-/** The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0. */
+/** The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0. */
 export type LiabilitiesObjectLoanList = Array<LoanLiability>;
 /** The various interest rates that apply to the account. */
 export type LineOfCreditLiabilityAprsList = Array<APR>;
@@ -13218,7 +13416,7 @@ export interface LineOfCreditLiability {
   aprs: LineOfCreditLiabilityAprsList;
   [key: string]: unknown;
 }
-/** The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0. */
+/** The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0. */
 export type LiabilitiesObjectLineOfCreditList = Array<LineOfCreditLiability>;
 /** An object containing liability accounts */
 export interface LiabilitiesObject {
@@ -13228,9 +13426,9 @@ export interface LiabilitiesObject {
   mortgage: LiabilitiesObjectMortgageList | null;
   /** The student loan accounts returned. */
   student: LiabilitiesObjectStudentList | null;
-  /** The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0. */
+  /** The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0. */
   loan?: LiabilitiesObjectLoanList | null | undefined;
-  /** The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0. */
+  /** The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0. */
   line_of_credit?: LiabilitiesObjectLineOfCreditList | null | undefined;
   [key: string]: unknown;
 }
@@ -13307,6 +13505,8 @@ export interface LinkSessionExitMetadataStatus {
   requires_questions?: unknown | undefined;
   /** User prompted to answer multiple choice question(s) */
   requires_selections?: unknown | undefined;
+  /** User prompted to solve a reCAPTCHA challenge */
+  requires_recaptcha?: unknown | undefined;
   /** User prompted to provide a one-time passcode */
   requires_code?: unknown | undefined;
   /** User prompted to select a device on which to receive a one-time passcode */
@@ -13317,7 +13517,7 @@ export interface LinkSessionExitMetadataStatus {
   requires_account_selection?: unknown | undefined;
   /** User prompted to enter an OAuth flow */
   requires_oauth?: unknown | undefined;
-  /** User exited the Link flow after unsuccessfully (no results returned) searching for a financial institution */
+  /** User exited the Link flow on the institution selection pane. Typically this occurs after the user unsuccessfully (no results returned) searched for a financial institution. Note that this status does not necessarily indicate that the user was unable to find their institution, as it is used for all user exits that occur from the institution selection pane, regardless of other user behavior. */
   institution_not_found?: unknown | undefined;
   /** User exited the Link flow after discovering their selected institution is no longer supported by Plaid */
   institution_not_supported?: unknown | undefined;
@@ -13684,9 +13884,9 @@ export interface ExternalPaymentScheduleGet {
   interval: PaymentScheduleInterval;
   /** The day of the interval on which to schedule the payment. If the payment interval is weekly, `interval_execution_day` should be an integer from 1 (Monday) to 7 (Sunday). If the payment interval is monthly, `interval_execution_day` should be an integer indicating which day of the month to make the payment on. Integers from 1 to 28 can be used to make a payment on that day of the month. Negative integers from -1 to -5 can be used to make a payment relative to the end of the month. To make a payment on the last day of the month, use -1; to make the payment on the second-to-last day, use -2, and so on. */
   interval_execution_day: number;
-  /** A date in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). Standing order payments will begin on the first `interval_execution_day` on or after the `start_date`. If the first `interval_execution_day` on or after the start date is also the same day that `/payment_initiation/payment/create` was called, the bank *may* make the first payment on that day, but it is not guaranteed to do so. */
+  /** A date in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). Standing order payments will begin on the first `interval_execution_day` on or after the `start_date`. The `start_date` must be a future date (UTC). */
   start_date: string;
-  /** A date in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). Standing order payments will end on the last `interval_execution_day` on or before the `end_date`. If the only `interval_execution_day` between the start date and the end date (inclusive) is also the same day that `/payment_initiation/payment/create` was called, the bank *may* make a payment on that day, but it is not guaranteed to do so. */
+  /** A date in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). Standing order payments will end on the last `interval_execution_day` on or before the `end_date`. */
   end_date: string | null;
   /** The start date sent to the bank after adjusting for holidays or weekends. Will be provided in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (YYYY-MM-DD). If the start date did not require adjustment, this field will be `null`. */
   adjusted_start_date: string | null;
@@ -13861,14 +14061,14 @@ export interface GetProcessorInvestmentsHoldingRequest {
   processor_token: Redacted.Redacted<string>;
   secret?: Redacted.Redacted<string> | undefined;
 }
-/** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. */
+/** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. An account can contain multiple holdings with the same `security_id`, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account's holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the `quantity`, `institution_value`, and `cost_basis` of the holdings that share an `account_id` and `security_id`. */
 export type ProcessorInvestmentsHoldingsGetResponseHoldingsList = Array<Holding>;
 /** Objects describing the securities held in the account. */
 export type ProcessorInvestmentsHoldingsGetResponseSecuritiesList = Array<Security>;
 /** ProcessorInvestmentsHoldingsGetResponse defines the response schema for `/processor/investments/holdings/get` */
 export interface ProcessorInvestmentsHoldingsGetResponse {
   account: InvestmentAccount;
-  /** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. */
+  /** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. An account can contain multiple holdings with the same `security_id`, such as when the institution reports a security as separate positions by contribution source or vesting schedule. Holdings have no unique identifier, and no combination of holding fields is guaranteed to be unique. Treat each response as a complete snapshot of the account's holdings that replaces any holdings you stored previously. To combine holdings into one entry per security, add up the `quantity`, `institution_value`, and `cost_basis` of the holdings that share an `account_id` and `security_id`. */
   holdings: ProcessorInvestmentsHoldingsGetResponseHoldingsList;
   /** Objects describing the securities held in the account. */
   securities: ProcessorInvestmentsHoldingsGetResponseSecuritiesList;
@@ -14019,13 +14219,13 @@ export interface Transaction {
   datetime: string | null;
   /** The channel used to make a payment. `online:` transactions that took place online. `in store:` transactions that were made at a physical location. `other:` transactions that relate to banks, e.g. fees or deposits. This field replaces the `transaction_type` field. */
   payment_channel: TransactionPaymentChannel;
-  personal_finance_category?: PersonalFinanceCategory | null | undefined;
+  personal_finance_category: PersonalFinanceCategory | null;
   business_finance_category?: BusinessFinanceCategory | null | undefined;
   transaction_code: TransactionCode | null;
   /** The URL of an icon associated with the primary personal finance category. The icon will always be a 100×100 pixel PNG file. */
   personal_finance_category_icon_url?: string | undefined;
   /** The counterparties present in the transaction. Counterparties, such as the merchant or the financial institution, are extracted by Plaid from the raw description. */
-  counterparties?: TransactionCounterpartiesList | undefined;
+  counterparties: TransactionCounterpartiesList;
   /** A unique, stable, Plaid-generated ID that maps to the merchant. In the case of a merchant with multiple retail locations, this field will map to the broader merchant, not a specific location or store. */
   merchant_entity_id?: string | null | undefined;
   /** The merchant category code for the transaction, typically a four-digit [ISO 18245](https://www.iso.org/standard/33365.html) string. This field is in beta: it is populated primarily for card transactions, coverage varies by institution, and values are subject to change. */
@@ -14111,6 +14311,7 @@ export interface TransactionStream {
   /** Indicates whether the transaction stream is still live. */
   is_active: boolean;
   status: TransactionStreamStatus;
+  /** The category of the transaction stream. Plaid maps it from the stream's legacy category instead of predicting it with a model, so `confidence_level` is always `UNKNOWN`. `version` is the taxonomy version of the returned category. If `v2` is requested and the category can't be mapped to the `v2` taxonomy, `version` is `v1`. */
   personal_finance_category?: PersonalFinanceCategory | null | undefined;
   /** As the ability to modify transactions streams has been discontinued, this field will always be `false`. */
   is_user_modified: boolean;
@@ -14720,8 +14921,8 @@ export interface UserGetResponse {
 export interface GetUserAccountSessionRequest {
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
-  /** The public token generated by the end user Layer session. */
-  public_token: string;
+  /** The public token generated by the end user Layer session. Required. */
+  public_token?: string | undefined;
 }
 /** The user's first name and last name. */
 export interface UserAccountIdentityName {
@@ -14866,6 +15067,27 @@ export interface GetWalletResponse {
   status: WalletStatus;
   request_id: string;
 }
+export interface GetWalletPayeeVerificationRequest {
+  client_id?: string | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  /** The ID of the payee verification, as returned by `/wallet/payee/verification/create` */
+  payee_verification_id: string;
+}
+export interface GetWalletPayeeVerificationResponse {
+  /** The ID of the payee verification */
+  payee_verification_id: string;
+  /** The ID of the e-wallet the check was run for */
+  wallet_id: string;
+  verification_scheme: WalletPayeeVerificationScheme;
+  status: WalletPayeeVerificationStatus;
+  result_code: WalletPayeeVerificationResultCode | null;
+  /** The account holder name returned by the payee's bank, or `null` if none was returned. */
+  matched_name: string | null;
+  matched_holder_category: WalletPayeeVerificationMatchedHolderCategory | null;
+  /** Timestamp when the check was created, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format. */
+  created_at: string;
+  request_id: string;
+}
 export interface GetWalletTransactionRequest {
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
@@ -14999,7 +15221,8 @@ export type EntityWatchlistCode =
   | "US_SAM"
   | "US_TEL"
   | "AU_CON"
-  | "UK_HMC";
+  | "UK_HMC"
+  | "ADVERSE_MEDIA";
 /** Watchlists enabled for the associated program */
 export type WatchlistScreeningEntityProgramGetResponseListsEnabledList = Array<EntityWatchlistCode>;
 /** The valid name matching sensitivity configurations for a screening program. Note that while certain matching techniques may be more prevalent on less strict settings, all matching algorithms are enabled for every sensitivity. `coarse` - See more potential matches. This sensitivity will see more broad phonetic matches across alphabets that make missing a potential hit very unlikely. This setting is noisier and will require more manual review. `balanced` - A good default for most companies. This sensitivity is balanced to show high quality hits with reduced noise. `strict` - Aggressive false positive reduction. This sensitivity will require names to be more similar than `coarse` and `balanced` settings, relying less on phonetics, while still accounting for character transpositions, missing tokens, and other common permutations. `exact` - Matches must be nearly exact. This sensitivity will only show hits with exact or nearly exact name matches with only basic correction such as extraneous symbols and capitalization. This setting is generally not recommended unless you have a very specific use case. */
@@ -15066,7 +15289,8 @@ export type IndividualWatchlistCode =
   | "TR_DFD"
   | "TR_FOR"
   | "TR_WMD"
-  | "TR_CMB";
+  | "TR_CMB"
+  | "ADVERSE_MEDIA";
 /** Watchlists enabled for the associated program */
 export type WatchlistScreeningIndividualProgramGetResponseListsEnabledList =
   Array<IndividualWatchlistCode>;
@@ -15182,14 +15406,16 @@ export interface AccountIdentityMatchScore {
   name: string;
   /** The official name of the account as given by the financial institution */
   official_name: string | null;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   type: AccountType;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   subtype: AccountSubtype | null;
   /** Indicates an Item's micro-deposit-based verification or database verification status. This field is only populated when using Auth and falling back to micro-deposit or database verification. Possible values are: `pending_automatic_verification`: The Item is pending automatic verification. `pending_manual_verification`: The Item is pending manual micro-deposit verification. Items remain in this state until the user successfully verifies the code. `automatically_verified`: The Item has successfully been automatically verified. `manually_verified`: The Item has successfully been manually verified. `verification_expired`: Plaid was unable to automatically verify the deposit within 7 calendar days and will no longer attempt to validate the Item. Users may retry by submitting their information again through Link. `verification_failed`: The Item failed manual micro-deposit verification because the user exhausted all 3 verification attempts. Users may retry by submitting their information again through Link. `unsent`: The Item is pending micro-deposit verification, but Plaid has not yet sent the micro-deposit. `database_insights_fail`: The Item's numbers have been verified using Plaid's data sources and have signal for being invalid and/or have no signal for being valid. Typically this indicates that the routing number is invalid, the account number does not match the account number format associated with the routing number, or the account has been reported as closed or frozen. Only returned for Auth Items created via Database Auth. `database_insights_pass`: The Item's numbers have been verified using Plaid's data sources: the routing and account number match a routing and account number of an account recognized on the Plaid network, and the account is not known by Plaid to be frozen or closed. Only returned for Auth Items created via Database Auth. `database_insights_pass_with_caution`: The Item's numbers have been verified using Plaid's data sources and have some signal for being valid: the routing and account number were not recognized on the Plaid network, but the routing number is valid and the account number is a potential valid account number for that routing number. Only returned for Auth Items created via Database Auth. `database_matched`: (deprecated) The Item has successfully been verified using Plaid's data sources. Only returned for Auth Items created via Database Match. Omitted or empty string: Neither micro-deposit-based verification nor database verification are being used for the Item. */
   verification_status?: AccountIdentityMatchScoreVerificationStatus | undefined;
   /** The account holder name that was used for micro-deposit and/or database verification. Only returned for Auth Items created via micro-deposit or database verification. This name was manually-entered by the user during Link, unless it was otherwise provided via the `user.legal_name` request field in `/link/token/create` for the Link session that created the Item. */
   verification_name?: string | undefined;
   verification_insights?: AccountVerificationInsights | null | undefined;
-  /** A unique and persistent identifier for accounts that can be used to trace multiple instances of the same account across different Items for depository accounts. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (i.e., Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated for TAN-based institutions (`ins_56`, `ins_13`, `ins_127990`) as well as the OAuth Sandbox institution (`ins_127287`); in Production, it will only be populated for accounts at applicable institutions. */
+  /** A unique and persistent identifier for depository accounts that can be used to trace multiple instances of the same account across different Items. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated at Chase (`ins_56`), PNC (`ins_13`), US Bank (`ins_127990`), and Platypus OAuth Bank (`ins_127287`). */
   persistent_account_id?: string | undefined;
   /** The annual percentage yield (APY) on an interest-bearing deposit account, expressed as a percentage (e.g. `4.25` means 4.25%). In the event that the APY is not provided by the financial institution, Plaid will return a value of `null`. */
   apy?: number | null | undefined;
@@ -15514,7 +15740,7 @@ export interface IdentityVerification {
   completed_at: string | null;
   previous_attempt_id: string | null;
   shareable_url: string | null;
-  template: IdentityVerificationTemplateReference;
+  template: BusinessVerificationTemplateReference;
   user: IdentityVerificationUserData;
   status: IdentityVerificationStatus;
   steps: IdentityVerificationStepSummary;
@@ -16043,7 +16269,7 @@ export interface TransferLedgerEvent {
   pending_balance: string;
   /** The new available balance after this event. */
   available_balance: string;
-  /** The type of ledger event. One of `transfer`, `refund`, `deposit`, `withdrawal`, `distribution`, or `manual_adjustment`. */
+  /** The type of ledger event. One of `transfer`, `refund`, `deposit`, `withdrawal`, `distribution`, `manual_adjustment`, or `reinitiation`. `reinitiation` events come from Plaid reinitiating a returned transfer. */
   type: string;
   /** The datetime when this ledger event occurred. */
   timestamp: string;
@@ -16407,8 +16633,8 @@ export interface GenericScreeningHitLocationItems {
 }
 /** Locations associated with the watchlist hit */
 export type EntityScreeningHitDataLocationsList = Array<GenericScreeningHitLocationItems>;
-/** Names that are explicitly marked as low quality either by their `source` list, or by `plaid` by a series of additional checks done by Plaid. Plaid does not ever surface a hit as a result of a weak name alone. If a name has no quality issues, this value will be `none`. */
-export type WeakAliasDetermination = "none" | "source" | "plaid";
+/** Names that are explicitly marked as low quality either by their `source` list, or by Plaid's additional checks (`cognito`). Plaid does not ever surface a hit as a result of a weak name alone. If a name has no quality issues, this value will be `none`. */
+export type WeakAliasDetermination = "none" | "source" | "cognito";
 /** Name information for the associated entity watchlist hit */
 export interface EntityScreeningHitNames {
   /** The full name of the entity. */
@@ -16471,7 +16697,41 @@ export interface EntityScreeningHitData {
   urls?: EntityScreeningHitDataUrlsList | undefined;
   [key: string]: unknown;
 }
-/** Data from a government watchlist that has been attached to the screening. */
+/** An adverse media risk type. `terrorist_financing`: Funding or other financial support for terrorist individuals, groups, or acts. `money_laundering`: Money laundering and the crimes that generate the money being laundered, such as bribery and corruption, tax crimes, drug, arms, or human trafficking, organized crime, cybercrime, extortion, forgery, insider trading and market manipulation, robbery and theft, kidnapping, and violent crime. `regulatory_reputational`: Breaches of AML/CFT, financial, or other regulations, financial difficulty, and criminal conduct that doesn't generate illicit funds, any of which may affect the matched person's or business's reputation. `fraud`: Deception for unlawful gain, such as scams, identity fraud, and other fraudulent activity. */
+export type AdverseMediaRiskType =
+  | "terrorist_financing"
+  | "money_laundering"
+  | "regulatory_reputational"
+  | "fraud";
+/** The adverse media risk types the hit's coverage falls under. */
+export type ScreeningHitAdverseMediaRiskTypesList = Array<AdverseMediaRiskType>;
+/** Excerpts of the article that mention the matched person or business. May be empty. */
+export type AdverseMediaArticleSnippetsList = Array<string>;
+/** A news article that mentions the person or business matched by an adverse media hit. */
+export interface AdverseMediaArticle {
+  /** The article's URL. */
+  url: string;
+  /** The article's headline, or `null` when it is not available. */
+  title: string | null;
+  /** When the article was published, as an ISO 8601 timestamp in UTC, or `null` when it is not available. */
+  published_at: string | null;
+  /** Excerpts of the article that mention the matched person or business. May be empty. */
+  snippets: AdverseMediaArticleSnippetsList;
+  [key: string]: unknown;
+}
+/** Up to 200 of the hit's articles, newest first. Articles without a publication date come last. Articles with the same URL are combined into one. When `article_count` is more than 200, only the first 200 in this order are returned. */
+export type ScreeningHitAdverseMediaArticlesList = Array<AdverseMediaArticle>;
+/** The risk types and news coverage behind an adverse media hit. Present only on hits whose `list_code` is `ADVERSE_MEDIA`. Unlike other hits, an adverse media hit's risk types and articles can change after it is confirmed or dismissed, as the news coverage behind it changes. When a reviewed hit gains an article, it goes back to `pending_review`, and its screening returns to `pending_review` unless the screening was rejected. */
+export interface ScreeningHitAdverseMedia {
+  /** The adverse media risk types the hit's coverage falls under. */
+  risk_types: ScreeningHitAdverseMediaRiskTypesList;
+  /** Up to 200 of the hit's articles, newest first. Articles without a publication date come last. Articles with the same URL are combined into one. When `article_count` is more than 200, only the first 200 in this order are returned. */
+  articles: ScreeningHitAdverseMediaArticlesList;
+  /** The total number of articles about the match that Plaid holds for the hit, including any not returned in `articles`. A hit holds at most the 2,000 newest articles. When newer articles push it past 2,000, the oldest are dropped. */
+  article_count: number;
+  [key: string]: unknown;
+}
+/** Data from a government watchlist or adverse media coverage that has been attached to the screening. */
 export interface EntityWatchlistScreeningHit {
   id: string;
   review_status: WatchlistScreeningHitStatus;
@@ -16485,6 +16745,7 @@ export interface EntityWatchlistScreeningHit {
   sub_programs: EntityWatchlistScreeningHitSubProgramsList;
   analysis?: EntityScreeningHitAnalysis | undefined;
   data?: EntityScreeningHitData | undefined;
+  adverse_media?: ScreeningHitAdverseMedia | null | undefined;
   [key: string]: unknown;
 }
 /** List of entity watchlist screening hits */
@@ -16701,7 +16962,7 @@ export interface ScreeningHitData {
   names?: ScreeningHitDataNamesList | undefined;
   [key: string]: unknown;
 }
-/** Data from a government watchlist or PEP list that has been attached to the screening. */
+/** Data from a government watchlist, PEP list, or adverse media coverage that has been attached to the screening. */
 export interface WatchlistScreeningHit {
   id: string;
   review_status: WatchlistScreeningHitStatus;
@@ -16715,6 +16976,7 @@ export interface WatchlistScreeningHit {
   sub_programs: WatchlistScreeningHitSubProgramsList;
   analysis?: ScreeningHitAnalysis | undefined;
   data?: ScreeningHitData | undefined;
+  adverse_media?: ScreeningHitAdverseMedia | null | undefined;
   [key: string]: unknown;
 }
 /** List of individual watchlist screening hits */
@@ -16870,7 +17132,7 @@ export interface PaymentInitiationPaymentReverseRequest {
   /** The ID of the payment to reverse */
   payment_id: string;
   idempotency_key: string;
-  /** A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. */
+  /** A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same. */
   reference: string;
   amount?: PaymentAmountToRefund | undefined;
   /** The counterparty's birthdate, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) (YYYY-MM-DD) format. */
@@ -17234,7 +17496,7 @@ export interface ProcessorSignalReturnReportResponse {
 export interface ProtectLinkModelInputs {
   /** A unique identifier for the Link session, used to compute a Trust Index score and fraud attributes. */
   link_session_id: string;
-  /** Controls whether transaction extraction must be complete before scoring. If `false` (default), returns a score whether or not transaction extraction is complete, as long as the link session is finished; if data has been extracted it will still be included in the score computation. If `true`, returns HTTP 400 with `error_type` = `INVALID_REQUEST` and `error_code` = `FAILED_PRECONDITION` if extraction is still in progress; once data is ready a score will be returned normally. */
+  /** Deprecated. For Trust Index Link session models, Plaid ignores this field. */
   require_extracted_data?: boolean | undefined;
 }
 /** Inputs for device Trust Index models. */
@@ -17250,7 +17512,7 @@ export interface ProtectModelInputs {
 export interface ProtectComputeRequest {
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
-  /** The name of the Trust Index model to use for scoring. Examples: `ti-link-session-3` or `ti-link-session-3.0` (link-session fraud), `ti-identity-2.0` (identity fraud), and `cash-advance-ongoing-<client>-1.0` (cash advances). Cash-advance models are client-scoped; use the model name issued for your client. The model specified may require certain fields within `model_inputs`; for example, `ti-link-session-2` requires the `link` field. Cash-advance models do not use `model_inputs`. */
+  /** The name of the Trust Index model to use for scoring. Examples: `ti-link-session-3` or `ti-link-session-3.0` (link-session fraud), `ti-identity-2.0-<client>` (identity fraud), and `cash-advance-ongoing-<client>-1.0` (cash advances). Identity and cash-advance models are client-scoped; use the model name issued for your client. The model specified may require certain fields within `model_inputs`; for example, `ti-link-session-2` requires the `link` field. Cash-advance models do not use `model_inputs`. */
   model: string;
   user: ProtectUser;
   model_inputs?: ProtectModelInputs | null | undefined;
@@ -17698,7 +17960,7 @@ export interface IdentityVerificationRetryResponse {
   completed_at: string | null;
   previous_attempt_id: string | null;
   shareable_url: string | null;
-  template: IdentityVerificationTemplateReference;
+  template: BusinessVerificationTemplateReference;
   user: IdentityVerificationUserData;
   status: IdentityVerificationStatus;
   steps: IdentityVerificationStepSummary;
@@ -17748,7 +18010,7 @@ export interface PaymentInitiationConsentRevokeResponse {
   request_id?: string | undefined;
   [key: string]: unknown;
 }
-/** If set, skip report generation and instead fire a `CRA_REPORT_UPDATED` error webhook carrying this code. The accepted values depend on the `scope` of the subscription being simulated, since a simulation can only fire a webhook that scope would send in Production. A `CLIENT_USER` subscription accepts `USER_NOT_FOUND` and `PRODUCT_GENERATION_FAILED`; a `PLAID_NETWORK` subscription accepts `UNMATCH`, `DATA_UNAVAILABLE`, `NO_ELIGIBLE_ITEMS_ON_PROFILE`, and `PRODUCT_GENERATION_FAILED`. Supplying a code that does not match the subscription's scope returns an `INVALID_FIELD` error. */
+/** If set, skip report generation and instead fire a `CRA_REPORT_UPDATED` error webhook carrying this code. The accepted values depend on the subscription's `scope`. A `CLIENT_USER` subscription accepts `USER_NOT_FOUND` and `PRODUCT_GENERATION_FAILED`. A `PLAID_NETWORK` subscription accepts `USER_NOT_FOUND`, `UNMATCH`, `NO_ELIGIBLE_ITEMS_ON_PROFILE`, and `PRODUCT_GENERATION_FAILED`. Supplying a code the subscription's scope does not accept returns an `INVALID_FIELD` error. */
 export type SandboxCraServicingSimulateErrorWebhookCode =
   | "USER_NOT_FOUND"
   | "PRODUCT_GENERATION_FAILED"
@@ -17776,7 +18038,7 @@ export interface SandboxCraServicingSimulateRequest {
 }
 /** SandboxCraServicingSimulateResponse defines the response schema for `/sandbox/cra/servicing/simulate` */
 export interface SandboxCraServicingSimulateResponse {
-  /** The `cra-report` token for the seeded snapshot. Pin as `report_id` on `/cra/check_report/base_report/get` or `/cra/check_report/income_insights/get`. Omitted when `error_webhook_code` was used. */
+  /** The `cra-report` token for the seeded snapshot. Pass as `report_id` to `/cra/report/get` with `decision_stage` set to `SERVICING`. Omitted when `error_webhook_code` was used. */
   report_id?: string | null | undefined;
   request_id: string;
   [key: string]: unknown;
@@ -17855,6 +18117,7 @@ export type WebhookType =
 /** The webhook codes that can be fired by this test endpoint. */
 export type SandboxItemFireWebhookRequestWebhookCode =
   | "DEFAULT_UPDATE"
+  | "HISTORICAL_UPDATE"
   | "NEW_ACCOUNTS_AVAILABLE"
   | "SMS_MICRODEPOSITS_VERIFICATION"
   | "AUTHORIZATION_GRANTED"
@@ -18526,14 +18789,16 @@ export interface AccountBaseNullable {
   name: string;
   /** The official name of the account as given by the financial institution */
   official_name: string | null;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   type: AccountType;
+  /** Plaid updates this value each time it refreshes the account's data, so it can change after the account is first linked. Read it from each response instead of storing the value from the initial Link session. Plaid doesn't send a webhook when this value changes. */
   subtype: AccountSubtype | null;
   /** Indicates an Item's micro-deposit-based verification or database verification status. This field is only populated when using Auth and falling back to micro-deposit or database verification. Possible values are: `pending_automatic_verification`: The Item is pending automatic verification. `pending_manual_verification`: The Item is pending manual micro-deposit verification. Items remain in this state until the user successfully verifies the code. `automatically_verified`: The Item has successfully been automatically verified. `manually_verified`: The Item has successfully been manually verified. `verification_expired`: Plaid was unable to automatically verify the deposit within 7 calendar days and will no longer attempt to validate the Item. Users may retry by submitting their information again through Link. `verification_failed`: The Item failed manual micro-deposit verification because the user exhausted all 3 verification attempts. Users may retry by submitting their information again through Link. `unsent`: The Item is pending micro-deposit verification, but Plaid has not yet sent the micro-deposit. `database_insights_fail`: The Item's numbers have been verified using Plaid's data sources and have signal for being invalid and/or have no signal for being valid. Typically this indicates that the routing number is invalid, the account number does not match the account number format associated with the routing number, or the account has been reported as closed or frozen. Only returned for Auth Items created via Database Auth. `database_insights_pass`: The Item's numbers have been verified using Plaid's data sources: the routing and account number match a routing and account number of an account recognized on the Plaid network, and the account is not known by Plaid to be frozen or closed. Only returned for Auth Items created via Database Auth. `database_insights_pass_with_caution`: The Item's numbers have been verified using Plaid's data sources and have some signal for being valid: the routing and account number were not recognized on the Plaid network, but the routing number is valid and the account number is a potential valid account number for that routing number. Only returned for Auth Items created via Database Auth. `database_matched`: (deprecated) The Item has successfully been verified using Plaid's data sources. Only returned for Auth Items created via Database Match. Omitted or empty string: Neither micro-deposit-based verification nor database verification are being used for the Item. */
   verification_status?: AccountBaseNullableVerificationStatus | undefined;
   /** The account holder name that was used for micro-deposit and/or database verification. Only returned for Auth Items created via micro-deposit or database verification. This name was manually-entered by the user during Link, unless it was otherwise provided via the `user.legal_name` request field in `/link/token/create` for the Link session that created the Item. */
   verification_name?: string | undefined;
   verification_insights?: AccountVerificationInsights | null | undefined;
-  /** A unique and persistent identifier for accounts that can be used to trace multiple instances of the same account across different Items for depository accounts. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (i.e., Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated for TAN-based institutions (`ins_56`, `ins_13`, `ins_127990`) as well as the OAuth Sandbox institution (`ins_127287`); in Production, it will only be populated for accounts at applicable institutions. */
+  /** A unique and persistent identifier for depository accounts that can be used to trace multiple instances of the same account across different Items. This field is currently supported only for Items at institutions that use Tokenized Account Numbers (Chase, PNC, and US Bank). Because these accounts have a different account number each time they are linked, this field may be used instead of the account number to uniquely identify an account across multiple Items for payments use cases, helping to reduce duplicate Items or attempted fraud. In Sandbox, this field is populated at Chase (`ins_56`), PNC (`ins_13`), US Bank (`ins_127990`), and Platypus OAuth Bank (`ins_127287`). */
   persistent_account_id?: string | undefined;
   /** The annual percentage yield (APY) on an interest-bearing deposit account, expressed as a percentage (e.g. `4.25` means 4.25%). In the event that the APY is not provided by the financial institution, Plaid will return a value of `null`. */
   apy?: number | null | undefined;
@@ -18860,7 +19125,7 @@ export interface TransferLedgerWithdrawRequest {
   amount: string;
   description?: string | null | undefined;
   idempotency_key: string;
-  /** The network or rails used for the withdrawal: `ach` for Standard ACH or `same-day-ach` for Same Day ACH. The limit for a single Standard ACH withdrawal is $10,000,000, and the limit for a single Same Day ACH withdrawal is $1,000,000; withdrawals above the limit for their network will fail. The Same Day ACH cutoff is 3:00 PM Eastern Time and the Standard ACH cutoff is 8:30 PM Eastern Time. If a `same-day-ach` withdrawal is submitted on a banking day after the Same Day ACH cutoff and before the Standard ACH cutoff, it may be downgraded to Standard ACH. Withdrawals submitted after the Standard ACH cutoff, or on a weekend or bank holiday, stay Same Day ACH and are submitted in the first Same Day ACH window of the next banking day. See [ACH processing windows](https://plaid.com/docs/transfer/creating-transfers/#ach-processing-windows). */
+  /** The network or rails used for the withdrawal: `ach` for Standard ACH or `same-day-ach` for Same Day ACH. The limit for a single Standard ACH withdrawal is $10,000,000, and the limit for a single Same Day ACH withdrawal is $1,000,000; withdrawals above the limit for their network will fail. The Same Day ACH cutoff is 3:00 PM Eastern Time and the Standard ACH cutoff is 8:30 PM Eastern Time. If a `same-day-ach` withdrawal is submitted on a banking day after the Same Day ACH cutoff and before the Standard ACH cutoff, it is downgraded to Standard ACH. Withdrawals submitted after the Standard ACH cutoff, or on a weekend or bank holiday, stay Same Day ACH and are submitted in the first Same Day ACH window of the next banking day. See [ACH processing windows](https://plaid.com/docs/transfer/creating-transfers/#ach-processing-windows). */
   network: TransferNetwork | (string & {});
 }
 /** Defines the response schema for `/transfer/ledger/withdraw` */
@@ -18976,10 +19241,10 @@ export interface CraLoansUpdateResponse {
   request_id: string;
   [key: string]: unknown;
 }
-/** The products included in this subscription. If provided, this replaces the subscription's entire product list. */
-export type UpdateCraServicingSubscriptionRequestProductsList = Array<CraSubscriptionProductConfig>;
+/** The products included in this subscription. If provided, this replaces the subscription's entire product list. `options` are not supported for `cra_base_report` on servicing subscriptions. */
+export type UpdateCraServicingSubscriptionRequestProductsList = Array<CraReportProduct>;
 /** The name of a field that can be reset back to its default value. */
-export type CraServicingSubscriptionUpdateRequestResettableField = "webhook";
+export type CraServicingSubscriptionUpdateRequestResettableField = "webhook" | "days_requested";
 /** A list of fields to reset back to their default value. Fields named here take precedence over any value provided for the same field elsewhere in the request. */
 export type CraServicingSubscriptionUpdateRequestResettableFieldList = Array<
   CraServicingSubscriptionUpdateRequestResettableField | (string & {})
@@ -18990,8 +19255,10 @@ export interface UpdateCraServicingSubscriptionRequest {
   subscription_id: string;
   /** The URL to which the webhook should be sent. If provided, this will override the URL set in the dashboard. */
   webhook?: string | undefined;
-  /** The products included in this subscription. If provided, this replaces the subscription's entire product list. */
+  /** The products included in this subscription. If provided, this replaces the subscription's entire product list. `options` are not supported for `cra_base_report` on servicing subscriptions. */
   products?: UpdateCraServicingSubscriptionRequestProductsList | undefined;
+  /** The number of days of history to include in each report the subscription generates. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Resetting it restores the default of 184. Only supported for subscriptions with a `cadence`; must be null or omitted otherwise. */
+  days_requested?: number | null | undefined;
   reset_fields?: CraServicingSubscriptionUpdateRequestResettableFieldList | null | undefined;
 }
 /** CraServicingSubscriptionUpdateResponse defines the response schema for `/cra/servicing/subscription/update`. */
@@ -19125,6 +19392,8 @@ export interface UpdateEntityScreeningRequestSearchTerms {
   phone_number?: string | undefined;
   url?: string | undefined;
 }
+/** The status to set on a screening. */
+export type UpdateWatchlistScreeningStatus = "rejected" | "pending_review" | "cleared";
 /** The name of a field that can be reset back to null */
 export type WatchlistScreeningEntityUpdateRequestResettableField = "assignee";
 /** A list of fields to reset back to null */
@@ -19135,7 +19404,7 @@ export interface UpdateWatchlistScreeningEntityRequest {
   entity_watchlist_screening_id: string;
   search_terms?: UpdateEntityScreeningRequestSearchTerms | null | undefined;
   assignee?: string | undefined;
-  status?: WatchlistScreeningStatus | (string & {}) | undefined;
+  status?: UpdateWatchlistScreeningStatus | (string & {}) | undefined;
   client_user_id?: string | undefined;
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
@@ -19170,7 +19439,7 @@ export interface UpdateWatchlistScreeningIndividualRequest {
   watchlist_screening_id: string;
   search_terms?: UpdateIndividualScreeningRequestSearchTerms | null | undefined;
   assignee?: string | undefined;
-  status?: WatchlistScreeningStatus | (string & {}) | undefined;
+  status?: UpdateWatchlistScreeningStatus | (string & {}) | undefined;
   client_user_id?: string | undefined;
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
@@ -19250,7 +19519,7 @@ export interface VerifyAuthRequest {
 /** AuthVerifyResponse defines the response schema for `/auth/verify` */
 export interface AuthVerifyResponse {
   request_id: string;
-  /** The `item_id` value of the Item created for verification. If numbers data provided is invalid, an Item may not be created. */
+  /** The `item_id` value of the Item created for verification. An Item is created for every successful request, including when `verification_status` is `database_insights_fail`. */
   item_id?: string | null | undefined;
   /** Indicates the Item's database verification status. Possible values are: `database_insights_fail`: The Item's numbers have been verified using Plaid's data sources and have signal for being invalid and/or have no signal for being valid. Typically this indicates that the routing number is invalid, the account number does not match the account number format associated with the routing number, or the account has been reported as closed or frozen. Only returned for Auth Items created via Database Auth. `database_insights_pass`: The Item's numbers have been verified using Plaid's data sources: the routing and account number match a routing and account number of an account recognized on the Plaid network, and the account is not known by Plaid to be frozen or closed. Only returned for Auth Items created via Database Auth. `database_insights_pass_with_caution`: The Item's numbers have been verified using Plaid's data sources and have some signal for being valid: the routing and account number were not recognized on the Plaid network, but the routing number is valid and the account number is a potential valid account number for that routing number. Only returned for Auth Items created via Database Auth. */
   verification_status: string;
@@ -19283,8 +19552,8 @@ export const assetReportAuditCopyGet: API.OperationMethod<
   AssetReportAuditCopyGetError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<AssetReportAuditCopyGetRequest>,
-  output: __S(6019, __c188, 3) as any as S.Schema<AssetReportGetResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<AssetReportAuditCopyGetRequest>,
+  output: __S(5987, __c187, 3) as any as S.Schema<AssetReportGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19337,8 +19606,8 @@ export const assetReportFilter: API.OperationMethod<
   AssetReportFilterError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11200, __c350, 0) as any as S.Schema<AssetReportFilterRequest>,
-  output: __S(11232, __c351, 0) as any as S.Schema<AssetReportFilterResponse>,
+  input: __S(11296, __c353, 0) as any as S.Schema<AssetReportFilterRequest>,
+  output: __S(11328, __c354, 0) as any as S.Schema<AssetReportFilterResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19355,8 +19624,8 @@ export const cancelTransfer: API.OperationMethod<
   CancelTransferError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11648, __c364, 0) as any as S.Schema<CancelTransferRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<TransferCancelResponse>,
+  input: __S(11744, __c367, 0) as any as S.Schema<CancelTransferRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<TransferCancelResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19373,8 +19642,8 @@ export const cancelTransferAuthorization: API.OperationMethod<
   CancelTransferAuthorizationError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12448, __c389, 0) as any as S.Schema<CancelTransferAuthorizationRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<TransferAuthorizationCancelResponse>,
+  input: __S(12544, __c392, 0) as any as S.Schema<CancelTransferAuthorizationRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<TransferAuthorizationCancelResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19391,8 +19660,8 @@ export const cancelTransferRecurring: API.OperationMethod<
   CancelTransferRecurringError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13056, __c408, 0) as any as S.Schema<CancelTransferRecurringRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<TransferRecurringCancelResponse>,
+  input: __S(13152, __c411, 0) as any as S.Schema<CancelTransferRecurringRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<TransferRecurringCancelResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19409,8 +19678,8 @@ export const cancelTransferRefund: API.OperationMethod<
   CancelTransferRefundError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13536, __c423, 0) as any as S.Schema<CancelTransferRefundRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<TransferRefundCancelResponse>,
+  input: __S(13632, __c426, 0) as any as S.Schema<CancelTransferRefundRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<TransferRefundCancelResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19428,7 +19697,7 @@ export const createAssetReport: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(161, __c5, 1) as any as S.Schema<CreateAssetReportRequest>,
-  output: __S(11232, __c351, 0) as any as S.Schema<AssetReportCreateResponse>,
+  output: __S(11328, __c354, 0) as any as S.Schema<AssetReportCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19438,15 +19707,15 @@ export const createAssetReport: API.OperationMethod<
 }));
 
 export type CreateBusinessVerificationError = PlaidOpError;
-/** Create a Business Verification Create a new business verification to check a business's identity and risk profile. */
+/** Create a Business Verification Create a business verification to check a business's identity and risk profile. Provide a published `template_id`, `client_user_id`, business name, and complete US business address. Plaid applies the active published version of the template in the requested environment. The template configures the checks, including optional website analysis and industry classification. The response identifies the applied template and version and includes `requested_checks` for the selected optional checks. Verification processing is asynchronous. A newly created verification initially has `status: active`. Save the returned `id` to look up the verification. If you subscribe to the Business Verification status event, Plaid sends a `BUSINESS_VERIFICATION` webhook with `webhook_code: STATUS_UPDATED` whenever the verification's status changes, including when it moves to `pending_review` and when it reaches `success` or `failed`. Call `/business_verification/get` to retrieve the current status and results. A duplicate create for the same client, `client_user_id`, and logical `template_id` returns HTTP 400 by default, regardless of template version. Set `is_idempotent` to `true` to return the existing verification and its originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when `is_idempotent` is `true`. */
 export const createBusinessVerification: API.OperationMethod<
   CreateBusinessVerificationRequest,
   BusinessVerificationCreateResponse,
   CreateBusinessVerificationError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(931, __c29, 3) as any as S.Schema<CreateBusinessVerificationRequest>,
-  output: __S(1030, __c32, 6) as any as S.Schema<BusinessVerificationCreateResponse>,
+  input: __S(930, __c29, 2) as any as S.Schema<CreateBusinessVerificationRequest>,
+  output: __S(1038, __c32, 14) as any as S.Schema<BusinessVerificationCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19456,7 +19725,7 @@ export const createBusinessVerification: API.OperationMethod<
 }));
 
 export type CreateCraCheckReportError = PlaidOpError;
-/** Refresh or create a Consumer Report Use `/cra/check_report/create` to refresh data in an existing report. A Consumer Report will last for 24 hours before expiring; you should call any `/get` endpoints on the report before it expires. If a report expires, you can call `/cra/check_report/create` again to re-generate it and refresh the data in the report. The report is generated from all Items associated with the user, excluding [duplicate Items](https://plaid.com/docs/check/add-to-app/#duplicate-items) and Items that cannot supply data. Each call to `/cra/check_report/create` creates a new, independent report. `/get` endpoints will retrieve the most recently created report for the requested user. */
+/** Refresh or create a Consumer Report Use `/cra/check_report/create` to refresh data in an existing report. A Consumer Report will last for 24 hours before expiring; you should call any `/get` endpoints on the report before it expires. If a report expires, you can call `/cra/check_report/create` again to re-generate it and refresh the data in the report. The report is generated from all Items associated with the user, excluding [duplicate Items](https://plaid.com/docs/check/add-to-app-legacy/#duplicate-items) and Items that cannot supply data. Each call to `/cra/check_report/create` creates a new, independent report. `/get` endpoints will retrieve the most recently created report for the requested user. */
 export const createCraCheckReport: API.OperationMethod<
   CreateCraCheckReportRequest,
   CraCheckReportCreateResponse,
@@ -19517,8 +19786,8 @@ export const createCreditRelay: API.OperationMethod<
   CreateCreditRelayError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<CreateCreditRelayRequest>,
-  output: __S(3137, __c98, 1) as any as S.Schema<CreditRelayCreateResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<CreateCreditRelayRequest>,
+  output: __S(3073, __c96, 1) as any as S.Schema<CreditRelayCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19535,8 +19804,8 @@ export const createIdentityVerification: API.OperationMethod<
   CreateIdentityVerificationError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3585, __c112, 1) as any as S.Schema<CreateIdentityVerificationRequest>,
-  output: __S(3712, __c116, 0) as any as S.Schema<IdentityVerificationCreateResponse>,
+  input: __S(3553, __c111, 1) as any as S.Schema<CreateIdentityVerificationRequest>,
+  output: __S(3680, __c115, 0) as any as S.Schema<IdentityVerificationCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19553,8 +19822,8 @@ export const createIdentityVerificationAutofill: API.OperationMethod<
   CreateIdentityVerificationAutofillError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<CreateIdentityVerificationAutofillRequest>,
-  output: __S(4323, __c135, 3) as any as S.Schema<IdentityVerificationAutofillCreateResponse>,
+  input: __S(4288, __c134, 0) as any as S.Schema<CreateIdentityVerificationAutofillRequest>,
+  output: __S(4291, __c134, 3) as any as S.Schema<IdentityVerificationAutofillCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19571,8 +19840,8 @@ export const createLinkToken: API.OperationMethod<
   CreateLinkTokenError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4727, __c147, 23) as any as S.Schema<CreateLinkTokenRequest>,
-  output: __S(4728, __c147, 24) as any as S.Schema<LinkTokenCreateResponse>,
+  input: __S(4695, __c146, 23) as any as S.Schema<CreateLinkTokenRequest>,
+  output: __S(4696, __c146, 24) as any as S.Schema<LinkTokenCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19589,8 +19858,8 @@ export const createPartnerCustomer: API.OperationMethod<
   CreatePartnerCustomerError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5284, __c165, 4) as any as S.Schema<CreatePartnerCustomerRequest>,
-  output: __S(5287, __c165, 7) as any as S.Schema<PartnerCustomerCreateResponse>,
+  input: __S(5252, __c164, 4) as any as S.Schema<CreatePartnerCustomerRequest>,
+  output: __S(5255, __c164, 7) as any as S.Schema<PartnerCustomerCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19607,8 +19876,8 @@ export const createPaymentInitiationConsent: API.OperationMethod<
   CreatePaymentInitiationConsentError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6051, __c189, 3) as any as S.Schema<CreatePaymentInitiationConsentRequest>,
-  output: __S(6052, __c189, 4) as any as S.Schema<PaymentInitiationConsentCreateResponse>,
+  input: __S(6019, __c188, 3) as any as S.Schema<CreatePaymentInitiationConsentRequest>,
+  output: __S(6020, __c188, 4) as any as S.Schema<PaymentInitiationConsentCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19625,8 +19894,8 @@ export const createPaymentInitiationPayment: API.OperationMethod<
   CreatePaymentInitiationPaymentError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6530, __c204, 2) as any as S.Schema<CreatePaymentInitiationPaymentRequest>,
-  output: __S(6531, __c204, 3) as any as S.Schema<PaymentInitiationPaymentCreateResponse>,
+  input: __S(6498, __c203, 2) as any as S.Schema<CreatePaymentInitiationPaymentRequest>,
+  output: __S(6499, __c203, 3) as any as S.Schema<PaymentInitiationPaymentCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19643,8 +19912,8 @@ export const createPaymentInitiationRecipient: API.OperationMethod<
   CreatePaymentInitiationRecipientError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<CreatePaymentInitiationRecipientRequest>,
-  output: __S(6945, __c217, 1) as any as S.Schema<PaymentInitiationRecipientCreateResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<CreatePaymentInitiationRecipientRequest>,
+  output: __S(6913, __c216, 1) as any as S.Schema<PaymentInitiationRecipientCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19661,8 +19930,8 @@ export const createProcessorApexProcessorToken: API.OperationMethod<
   CreateProcessorApexProcessorTokenError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<CreateProcessorApexProcessorTokenRequest>,
-  output: __S(7328, __c229, 0) as any as S.Schema<ProcessorTokenCreateResponse>,
+  input: __S(7264, __c227, 0) as any as S.Schema<CreateProcessorApexProcessorTokenRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<ProcessorTokenCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19671,34 +19940,16 @@ export const createProcessorApexProcessorToken: API.OperationMethod<
   span: "CreateProcessorApexProcessorToken",
 }));
 
-export type CreateProcessorStripeBankAccountTokenError = PlaidOpError;
-/** Create Stripe bank account token Used to create a token suitable for sending to Stripe to enable Plaid-Stripe integrations. For a detailed guide on integrating Stripe, see [Add Stripe to your app](https://plaid.com/docs/auth/partnerships/stripe/). Note that the Stripe bank account token is a one-time use token. To store bank account information for later use, you can use a Stripe customer object and create an associated bank account from the token, or you can use a Stripe Custom account and create an associated external bank account from the token. This bank account information should work indefinitely, unless the user's bank account information changes or they revoke Plaid's permissions to access their account. Stripe bank account information cannot be modified once the bank account token has been created. If you ever need to change the bank account details used by Stripe for a specific customer, have the user go through Link again and create a new bank account token from the new `access_token`. To revoke a bank account token, the entire underlying access token must be revoked using `/item/remove`. */
-export const createProcessorStripeBankAccountToken: API.OperationMethod<
-  CreateProcessorStripeBankAccountTokenRequest,
-  ProcessorStripeBankAccountTokenCreateResponse,
-  CreateProcessorStripeBankAccountTokenError,
-  PlaidOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<CreateProcessorStripeBankAccountTokenRequest>,
-  output: __S(7713, __c241, 1) as any as S.Schema<ProcessorStripeBankAccountTokenCreateResponse>,
-  errors: [],
-  serviceErrors: PlaidServiceErrors,
-  protocol: PlaidProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateProcessorStripeBankAccountToken",
-}));
-
 export type CreateProcessorTokenError = PlaidOpError;
-/** Create processor token Used to create a token suitable for sending to one of Plaid's partners to enable integrations. To create a Stripe bank account token (`btok_...`), use `/processor/stripe/bank_account_token/create`. If using multiple processors, multiple different processor tokens can be created for a single access token. Once created, a processor token for a given Item can be modified by calling `/processor/token/permissions/set`. To revoke the processor's access, the entire Item must be deleted by calling `/item/remove`. */
+/** Create processor token Used to create a token suitable for sending to one of Plaid's partners to enable integrations. If using multiple processors, multiple different processor tokens can be created for a single access token. Once created, a processor token for a given Item can be modified by calling `/processor/token/permissions/set`. To revoke the processor's access, the entire Item must be deleted by calling `/item/remove`. */
 export const createProcessorToken: API.OperationMethod<
   CreateProcessorTokenRequest,
   ProcessorTokenCreateResponse,
   CreateProcessorTokenError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<CreateProcessorTokenRequest>,
-  output: __S(7328, __c229, 0) as any as S.Schema<ProcessorTokenCreateResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<CreateProcessorTokenRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<ProcessorTokenCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19715,8 +19966,8 @@ export const createProtectCashAdvanceDecision: API.OperationMethod<
   CreateProtectCashAdvanceDecisionError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8481, __c265, 1) as any as S.Schema<CreateProtectCashAdvanceDecisionRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<ProtectCashAdvanceDecisionCreateResponse>,
+  input: __S(8033, __c251, 1) as any as S.Schema<CreateProtectCashAdvanceDecisionRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<ProtectCashAdvanceDecisionCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19733,8 +19984,8 @@ export const createProtectCashAdvanceRepayment: API.OperationMethod<
   CreateProtectCashAdvanceRepaymentError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8897, __c278, 1) as any as S.Schema<CreateProtectCashAdvanceRepaymentRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<ProtectCashAdvanceRepaymentCreateResponse>,
+  input: __S(8481, __c265, 1) as any as S.Schema<CreateProtectCashAdvanceRepaymentRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<ProtectCashAdvanceRepaymentCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19751,8 +20002,8 @@ export const createProtectReport: API.OperationMethod<
   CreateProtectReportError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9249, __c289, 1) as any as S.Schema<CreateProtectReportRequest>,
-  output: __S(9250, __c289, 2) as any as S.Schema<ProtectReportCreateResponse>,
+  input: __S(8865, __c277, 1) as any as S.Schema<CreateProtectReportRequest>,
+  output: __S(8866, __c277, 2) as any as S.Schema<ProtectReportCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19769,8 +20020,8 @@ export const createSandboxProcessorToken: API.OperationMethod<
   CreateSandboxProcessorTokenError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9537, __c298, 1) as any as S.Schema<CreateSandboxProcessorTokenRequest>,
-  output: __S(7328, __c229, 0) as any as S.Schema<SandboxProcessorTokenCreateResponse>,
+  input: __S(9249, __c289, 1) as any as S.Schema<CreateSandboxProcessorTokenRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<SandboxProcessorTokenCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19787,8 +20038,8 @@ export const createSandboxPublicToken: API.OperationMethod<
   CreateSandboxPublicTokenError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9667, __c302, 3) as any as S.Schema<CreateSandboxPublicTokenRequest>,
-  output: __S(9668, __c302, 4) as any as S.Schema<SandboxPublicTokenCreateResponse>,
+  input: __S(9539, __c298, 3) as any as S.Schema<CreateSandboxPublicTokenRequest>,
+  output: __S(9540, __c298, 4) as any as S.Schema<SandboxPublicTokenCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19798,15 +20049,15 @@ export const createSandboxPublicToken: API.OperationMethod<
 }));
 
 export type CreateSandboxTransactionError = BadRequest | PlaidOpError;
-/** Create sandbox transactions Use the `/sandbox/transactions/create` endpoint to create new transactions for an existing Item. This endpoint can be used to add up to 10 transactions to any Item at a time. This endpoint can be used with any Item created in the Sandbox environment. Added transactions persist across subsequent calls to `/transactions/get` and `/transactions/sync`. Each transaction is added to the account named by its `account_id`. When `account_id` is omitted, the transaction is added to the Item's checking account, or, for a custom Sandbox user, to the first depository account listed in its `override_accounts`, or its first account if it has no depository account. */
+/** Create sandbox transactions Use the `/sandbox/transactions/create` endpoint to create new transactions for an existing Item. This endpoint can be used to add up to 10 transactions to any Item at a time. This endpoint can be used with any Sandbox Item that has Transactions enabled. Added transactions appear in the next `/transactions/sync` response without a call to `/transactions/refresh`, and persist across subsequent calls to `/transactions/get` and `/transactions/sync`. Each transaction is added to the account named by its `account_id`. When `account_id` is omitted, the transaction is added to the Item's checking account, or, for a custom Sandbox user, to the first depository account listed in its `override_accounts`, or its first account if it has no depository account. */
 export const createSandboxTransaction: API.OperationMethod<
   CreateSandboxTransactionRequest,
   SandboxTransactionsCreateResponse,
   CreateSandboxTransactionError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9698, __c303, 2) as any as S.Schema<CreateSandboxTransactionRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SandboxTransactionsCreateResponse>,
+  input: __S(9666, __c302, 2) as any as S.Schema<CreateSandboxTransactionRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SandboxTransactionsCreateResponse>,
   errors: [BadRequest],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19823,8 +20074,8 @@ export const createSandboxTransferTestClock: API.OperationMethod<
   CreateSandboxTransferTestClockError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9728, __c304, 0) as any as S.Schema<CreateSandboxTransferTestClockRequest>,
-  output: __S(9760, __c305, 0) as any as S.Schema<SandboxTransferTestClockCreateResponse>,
+  input: __S(9696, __c303, 0) as any as S.Schema<CreateSandboxTransferTestClockRequest>,
+  output: __S(9728, __c304, 0) as any as S.Schema<SandboxTransferTestClockCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19841,8 +20092,8 @@ export const createSessionToken: API.OperationMethod<
   CreateSessionTokenError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9825, __c307, 1) as any as S.Schema<CreateSessionTokenRequest>,
-  output: __S(9827, __c307, 3) as any as S.Schema<SessionTokenCreateResponse>,
+  input: __S(9793, __c306, 1) as any as S.Schema<CreateSessionTokenRequest>,
+  output: __S(9795, __c306, 3) as any as S.Schema<SessionTokenCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19859,8 +20110,8 @@ export const createTransfer: API.OperationMethod<
   CreateTransferError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9857, __c308, 1) as any as S.Schema<CreateTransferRequest>,
-  output: __S(9888, __c309, 0) as any as S.Schema<TransferCreateResponse>,
+  input: __S(9825, __c307, 1) as any as S.Schema<CreateTransferRequest>,
+  output: __S(9856, __c308, 0) as any as S.Schema<TransferCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19877,8 +20128,8 @@ export const createTransferAuthorization: API.OperationMethod<
   CreateTransferAuthorizationError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10178, __c318, 2) as any as S.Schema<CreateTransferAuthorizationRequest>,
-  output: __S(10185, __c318, 9) as any as S.Schema<TransferAuthorizationCreateResponse>,
+  input: __S(10146, __c317, 2) as any as S.Schema<CreateTransferAuthorizationRequest>,
+  output: __S(10153, __c317, 9) as any as S.Schema<TransferAuthorizationCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19895,8 +20146,8 @@ export const createTransferIntent: API.OperationMethod<
   CreateTransferIntentError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c321, 0) as any as S.Schema<CreateTransferIntentRequest>,
-  output: __S(10274, __c321, 2) as any as S.Schema<TransferIntentCreateResponse>,
+  input: __S(10240, __c320, 0) as any as S.Schema<CreateTransferIntentRequest>,
+  output: __S(10242, __c320, 2) as any as S.Schema<TransferIntentCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19913,8 +20164,8 @@ export const createTransferOriginator: API.OperationMethod<
   CreateTransferOriginatorError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10304, __c322, 0) as any as S.Schema<CreateTransferOriginatorRequest>,
-  output: __S(10305, __c322, 1) as any as S.Schema<TransferOriginatorCreateResponse>,
+  input: __S(10272, __c321, 0) as any as S.Schema<CreateTransferOriginatorRequest>,
+  output: __S(10273, __c321, 1) as any as S.Schema<TransferOriginatorCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19931,8 +20182,8 @@ export const createTransferOriginatorFundingAccount: API.OperationMethod<
   CreateTransferOriginatorFundingAccountError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10337, __c323, 1) as any as S.Schema<CreateTransferOriginatorFundingAccountRequest>,
-  output: __S(10338, __c323, 2) as any as S.Schema<TransferOriginatorFundingAccountCreateResponse>,
+  input: __S(10305, __c322, 1) as any as S.Schema<CreateTransferOriginatorFundingAccountRequest>,
+  output: __S(10306, __c322, 2) as any as S.Schema<TransferOriginatorFundingAccountCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19949,8 +20200,8 @@ export const createTransferPlatformOriginator: API.OperationMethod<
   CreateTransferPlatformOriginatorError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10369, __c324, 1) as any as S.Schema<CreateTransferPlatformOriginatorRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<TransferPlatformOriginatorCreateResponse>,
+  input: __S(10337, __c323, 1) as any as S.Schema<CreateTransferPlatformOriginatorRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<TransferPlatformOriginatorCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19967,8 +20218,8 @@ export const createTransferPlatformPerson: API.OperationMethod<
   CreateTransferPlatformPersonError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10466, __c327, 2) as any as S.Schema<CreateTransferPlatformPersonRequest>,
-  output: __S(10467, __c327, 3) as any as S.Schema<TransferPlatformPersonCreateResponse>,
+  input: __S(10370, __c324, 2) as any as S.Schema<CreateTransferPlatformPersonRequest>,
+  output: __S(10371, __c324, 3) as any as S.Schema<TransferPlatformPersonCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -19985,8 +20236,8 @@ export const createTransferQuestionnaire: API.OperationMethod<
   CreateTransferQuestionnaireError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10496, __c328, 0) as any as S.Schema<CreateTransferQuestionnaireRequest>,
-  output: __S(10497, __c328, 1) as any as S.Schema<TransferQuestionnaireCreateResponse>,
+  input: __S(10464, __c327, 0) as any as S.Schema<CreateTransferQuestionnaireRequest>,
+  output: __S(10465, __c327, 1) as any as S.Schema<TransferQuestionnaireCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20003,8 +20254,8 @@ export const createTransferRecurring: API.OperationMethod<
   CreateTransferRecurringError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10529, __c329, 1) as any as S.Schema<CreateTransferRecurringRequest>,
-  output: __S(10530, __c329, 2) as any as S.Schema<TransferRecurringCreateResponse>,
+  input: __S(10497, __c328, 1) as any as S.Schema<CreateTransferRecurringRequest>,
+  output: __S(10498, __c328, 2) as any as S.Schema<TransferRecurringCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20021,8 +20272,8 @@ export const createTransferRefund: API.OperationMethod<
   CreateTransferRefundError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10592, __c331, 0) as any as S.Schema<CreateTransferRefundRequest>,
-  output: __S(10624, __c332, 0) as any as S.Schema<TransferRefundCreateResponse>,
+  input: __S(10560, __c330, 0) as any as S.Schema<CreateTransferRefundRequest>,
+  output: __S(10592, __c331, 0) as any as S.Schema<TransferRefundCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20039,8 +20290,8 @@ export const createUser: API.OperationMethod<
   CreateUserError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10656, __c333, 0) as any as S.Schema<CreateUserRequest>,
-  output: __S(10657, __c333, 1) as any as S.Schema<UserCreateResponse>,
+  input: __S(10624, __c332, 0) as any as S.Schema<CreateUserRequest>,
+  output: __S(10625, __c332, 1) as any as S.Schema<UserCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20057,8 +20308,8 @@ export const createUserThirdPartyToken: API.OperationMethod<
   CreateUserThirdPartyTokenError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10752, __c336, 0) as any as S.Schema<CreateUserThirdPartyTokenRequest>,
-  output: __S(10753, __c336, 1) as any as S.Schema<UserThirdPartyTokenCreateResponse>,
+  input: __S(10720, __c335, 0) as any as S.Schema<CreateUserThirdPartyTokenRequest>,
+  output: __S(10721, __c335, 1) as any as S.Schema<UserThirdPartyTokenCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20075,14 +20326,32 @@ export const createWallet: API.OperationMethod<
   CreateWalletError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c337, 0) as any as S.Schema<CreateWalletRequest>,
-  output: __S(10848, __c339, 0) as any as S.Schema<CreateWalletResponse>,
+  input: __S(10752, __c336, 0) as any as S.Schema<CreateWalletRequest>,
+  output: __S(10816, __c338, 0) as any as S.Schema<CreateWalletResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateWallet",
+}));
+
+export type CreateWalletPayeeVerificationError = PlaidOpError;
+/** Create a payee verification Check whether the name you have for a payee matches the account holder name at the payee's bank, before you send a payout. Provide the payee's name and either UK account details (account number and sort code) or an IBAN. Plaid runs the check that applies to the account: Confirmation of Payee for UK accounts and Verification of Payee for IBANs. The check does not create a payout or move any funds. To use the result for a later payout, pass the returned `payee_verification_id` to `/wallet/transaction/execute`. */
+export const createWalletPayeeVerification: API.OperationMethod<
+  CreateWalletPayeeVerificationRequest,
+  CreateWalletPayeeVerificationResponse,
+  CreateWalletPayeeVerificationError,
+  PlaidOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(10881, __c340, 1) as any as S.Schema<CreateWalletPayeeVerificationRequest>,
+  output: __S(10912, __c341, 0) as any as S.Schema<CreateWalletPayeeVerificationResponse>,
+  errors: [],
+  serviceErrors: PlaidServiceErrors,
+  protocol: PlaidProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateWalletPayeeVerification",
 }));
 
 export type CreateWatchlistScreeningEntityError = PlaidOpError;
@@ -20093,8 +20362,8 @@ export const createWatchlistScreeningEntity: API.OperationMethod<
   CreateWatchlistScreeningEntityError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10913, __c341, 1) as any as S.Schema<CreateWatchlistScreeningEntityRequest>,
-  output: __S(10976, __c343, 0) as any as S.Schema<WatchlistScreeningEntityCreateResponse>,
+  input: __S(11009, __c344, 1) as any as S.Schema<CreateWatchlistScreeningEntityRequest>,
+  output: __S(11072, __c346, 0) as any as S.Schema<WatchlistScreeningEntityCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20111,8 +20380,8 @@ export const createWatchlistScreeningEntityReview: API.OperationMethod<
   CreateWatchlistScreeningEntityReviewError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11040, __c345, 0) as any as S.Schema<CreateWatchlistScreeningEntityReviewRequest>,
-  output: __S(11072, __c346, 0) as any as S.Schema<WatchlistScreeningEntityReviewCreateResponse>,
+  input: __S(11136, __c348, 0) as any as S.Schema<CreateWatchlistScreeningEntityReviewRequest>,
+  output: __S(11168, __c349, 0) as any as S.Schema<WatchlistScreeningEntityReviewCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20129,8 +20398,8 @@ export const createWatchlistScreeningIndividual: API.OperationMethod<
   CreateWatchlistScreeningIndividualError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11105, __c347, 1) as any as S.Schema<CreateWatchlistScreeningIndividualRequest>,
-  output: __S(11168, __c349, 0) as any as S.Schema<WatchlistScreeningIndividualCreateResponse>,
+  input: __S(11201, __c350, 1) as any as S.Schema<CreateWatchlistScreeningIndividualRequest>,
+  output: __S(11264, __c352, 0) as any as S.Schema<WatchlistScreeningIndividualCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20147,10 +20416,10 @@ export const createWatchlistScreeningIndividualReview: API.OperationMethod<
   CreateWatchlistScreeningIndividualReviewError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11264, __c352, 0) as any as S.Schema<CreateWatchlistScreeningIndividualReviewRequest>,
+  input: __S(11360, __c355, 0) as any as S.Schema<CreateWatchlistScreeningIndividualReviewRequest>,
   output: __S(
-    11072,
-    __c346,
+    11168,
+    __c349,
     0,
   ) as any as S.Schema<WatchlistScreeningIndividualReviewCreateResponse>,
   errors: [],
@@ -20162,14 +20431,14 @@ export const createWatchlistScreeningIndividualReview: API.OperationMethod<
 }));
 
 export type CreditAuditCopyTokenCreateError = PlaidOpError;
-/** Create Asset or Income Report Audit Copy Token Plaid can create an Audit Copy token of an Asset Report and/or Income Report to share with a participating Government-Sponsored Enterprise (GSE) if you participate in Fannie Mae's Day 1 Certainty(TM) program or utilize Freddie Mac's Loan Product Advisor® (LPA®) Asset and Income Modeler (AIM). An Audit Copy token contains the same underlying data as the Asset Report and/or Income Report (result of `/credit/payroll_income/get`). Use the `/credit/audit_copy_token/create` endpoint to create an `audit_copy_token` and then pass that token to the GSE who needs access. */
+/** Create Asset Report Audit Copy Token Plaid can create an Audit Copy token of an Asset Report to share with a participating Government-Sponsored Enterprise (GSE) if you participate in Fannie Mae's Day 1 Certainty(TM) program or utilize Freddie Mac's Loan Product Advisor® (LPA®) Asset and Income Modeler (AIM). An Audit Copy token contains the same underlying data as the Asset Report. Use the `/credit/audit_copy_token/create` endpoint to create an `audit_copy_token` and then pass that token to the GSE who needs access. */
 export const creditAuditCopyTokenCreate: API.OperationMethod<
   CreditAuditCopyTokenCreateRequest,
   CreditAuditCopyTokenCreateResponse,
   CreditAuditCopyTokenCreateError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11296, __c353, 0) as any as S.Schema<CreditAuditCopyTokenCreateRequest>,
+  input: __S(11392, __c356, 0) as any as S.Schema<CreditAuditCopyTokenCreateRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<CreditAuditCopyTokenCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -20187,8 +20456,8 @@ export const creditAuditCopyTokenUpdate: API.OperationMethod<
   CreditAuditCopyTokenUpdateError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11328, __c354, 0) as any as S.Schema<CreditAuditCopyTokenUpdateRequest>,
-  output: __S(11329, __c354, 1) as any as S.Schema<CreditAuditCopyTokenUpdateResponse>,
+  input: __S(11424, __c357, 0) as any as S.Schema<CreditAuditCopyTokenUpdateRequest>,
+  output: __S(11425, __c357, 1) as any as S.Schema<CreditAuditCopyTokenUpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20205,7 +20474,7 @@ export const creditReportAuditCopyRemove: API.OperationMethod<
   CreditReportAuditCopyRemoveError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11360, __c355, 0) as any as S.Schema<CreditReportAuditCopyRemoveRequest>,
+  input: __S(11456, __c358, 0) as any as S.Schema<CreditReportAuditCopyRemoveRequest>,
   output: __S(10432, __c326, 0) as any as S.Schema<CreditAuditCopyTokenRemoveResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -20223,7 +20492,7 @@ export const deleteCraServicingSubscription: API.OperationMethod<
   DeleteCraServicingSubscriptionError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11392, __c356, 0) as any as S.Schema<DeleteCraServicingSubscriptionRequest>,
+  input: __S(11488, __c359, 0) as any as S.Schema<DeleteCraServicingSubscriptionRequest>,
   output: __S(2656, __c83, 0) as any as S.Schema<CraServicingSubscriptionDeleteResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -20241,7 +20510,7 @@ export const downloadStatement: API.OperationMethod<
   DownloadStatementError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11424, __c357, 0) as any as S.Schema<DownloadStatementRequest>,
+  input: __S(11520, __c360, 0) as any as S.Schema<DownloadStatementRequest>,
   output: __S(9600, __c300, 0) as any as S.Schema<DownloadStatementResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -20259,8 +20528,8 @@ export const enablePartnerCustomer: API.OperationMethod<
   EnablePartnerCustomerError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11456, __c358, 0) as any as S.Schema<EnablePartnerCustomerRequest>,
-  output: __S(11457, __c358, 1) as any as S.Schema<PartnerCustomerEnableResponse>,
+  input: __S(11552, __c361, 0) as any as S.Schema<EnablePartnerCustomerRequest>,
+  output: __S(11553, __c361, 1) as any as S.Schema<PartnerCustomerEnableResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20277,8 +20546,8 @@ export const executePaymentInitiationConsentPayment: API.OperationMethod<
   ExecutePaymentInitiationConsentPaymentError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11488, __c359, 0) as any as S.Schema<ExecutePaymentInitiationConsentPaymentRequest>,
-  output: __S(11489, __c359, 1) as any as S.Schema<PaymentInitiationConsentPaymentExecuteResponse>,
+  input: __S(11584, __c362, 0) as any as S.Schema<ExecutePaymentInitiationConsentPaymentRequest>,
+  output: __S(11585, __c362, 1) as any as S.Schema<PaymentInitiationConsentPaymentExecuteResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20295,8 +20564,8 @@ export const executeWalletTransaction: API.OperationMethod<
   ExecuteWalletTransactionError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11523, __c360, 3) as any as S.Schema<ExecuteWalletTransactionRequest>,
-  output: __S(11524, __c360, 4) as any as S.Schema<WalletTransactionExecuteResponse>,
+  input: __S(11618, __c363, 2) as any as S.Schema<ExecuteWalletTransactionRequest>,
+  output: __S(11619, __c363, 3) as any as S.Schema<WalletTransactionExecuteResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20313,7 +20582,7 @@ export const fdxNotifications: API.OperationMethod<
   FdxNotificationsError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11587, __c362, 3) as any as S.Schema<FdxNotificationsRequest>,
+  input: __S(11683, __c365, 3) as any as S.Schema<FdxNotificationsRequest>,
   output: __S(9600, __c300, 0) as any as S.Schema<FdxNotificationsResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -20331,8 +20600,8 @@ export const getAccount: API.OperationMethod<
   GetAccountError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11712, __c366, 0) as any as S.Schema<GetAccountRequest>,
-  output: __S(11744, __c367, 0) as any as S.Schema<AccountsGetResponse>,
+  input: __S(11808, __c369, 0) as any as S.Schema<GetAccountRequest>,
+  output: __S(11840, __c370, 0) as any as S.Schema<AccountsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20349,8 +20618,8 @@ export const getAccountsBalance: API.OperationMethod<
   GetAccountsBalanceError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11969, __c374, 1) as any as S.Schema<GetAccountsBalanceRequest>,
-  output: __S(11744, __c367, 0) as any as S.Schema<AccountsGetResponse>,
+  input: __S(12065, __c377, 1) as any as S.Schema<GetAccountsBalanceRequest>,
+  output: __S(11840, __c370, 0) as any as S.Schema<AccountsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20367,8 +20636,8 @@ export const getApplication: API.OperationMethod<
   GetApplicationError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12000, __c375, 0) as any as S.Schema<GetApplicationRequest>,
-  output: __S(12002, __c375, 2) as any as S.Schema<ApplicationGetResponse>,
+  input: __S(12096, __c378, 0) as any as S.Schema<GetApplicationRequest>,
+  output: __S(12098, __c378, 2) as any as S.Schema<ApplicationGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20385,8 +20654,8 @@ export const getAssetReport: API.OperationMethod<
   GetAssetReportError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12032, __c376, 0) as any as S.Schema<GetAssetReportRequest>,
-  output: __S(6019, __c188, 3) as any as S.Schema<AssetReportGetResponse>,
+  input: __S(12128, __c379, 0) as any as S.Schema<GetAssetReportRequest>,
+  output: __S(5987, __c187, 3) as any as S.Schema<AssetReportGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20403,7 +20672,7 @@ export const getAssetReportPdf: API.OperationMethod<
   GetAssetReportPdfError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12064, __c377, 0) as any as S.Schema<GetAssetReportPdfRequest>,
+  input: __S(12160, __c380, 0) as any as S.Schema<GetAssetReportPdfRequest>,
   output: __S(9600, __c300, 0) as any as S.Schema<GetAssetReportPdfResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -20414,15 +20683,15 @@ export const getAssetReportPdf: API.OperationMethod<
 }));
 
 export type GetAuthError = PlaidOpError;
-/** Retrieve auth data The `/auth/get` endpoint returns the bank account and bank identification numbers (such as routing numbers, for US accounts) associated with an Item's checking, savings, and cash management accounts, along with high-level account data and balances when available. Versioning note: In API version 2017-03-08, the schema of the `numbers` object returned by this endpoint is substantially different. For details, see [Plaid API versioning](https://plaid.com/docs/api/versioning/#version-2018-05-22). */
+/** Retrieve auth data The `/auth/get` endpoint returns the bank account and bank identification numbers (such as routing numbers, for US accounts) associated with an Item's Auth-eligible accounts (by default, checking, savings, and cash management accounts; see [Enabling additional account types for Auth](https://plaid.com/docs/auth/#enabling-additional-account-types-for-auth)), along with high-level account data and balances when available. Versioning note: In API version 2017-03-08, the schema of the `numbers` object returned by this endpoint is substantially different. For details, see [Plaid API versioning](https://plaid.com/docs/api/versioning/#version-2018-05-22). */
 export const getAuth: API.OperationMethod<
   GetAuthRequest,
   AuthGetResponse,
   GetAuthError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12096, __c378, 0) as any as S.Schema<GetAuthRequest>,
-  output: __S(12102, __c378, 6) as any as S.Schema<AuthGetResponse>,
+  input: __S(12192, __c381, 0) as any as S.Schema<GetAuthRequest>,
+  output: __S(12198, __c381, 6) as any as S.Schema<AuthGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20432,15 +20701,15 @@ export const getAuth: API.OperationMethod<
 }));
 
 export type GetBusinessVerificationError = PlaidOpError;
-/** Get a Business Verification Retrieve the current state of a specific business verification. */
+/** Get a Business Verification Retrieve the current status and results of a business verification. After receiving a `BUSINESS_VERIFICATION` webhook with `webhook_code: STATUS_UPDATED`, pass the payload's `business_verification_id` and call this endpoint in the Plaid environment specified in the payload. If you haven't received a webhook with a final status, poll this endpoint in the same environment as `/business_verification/create`, using the `id` from that response as `business_verification_id`. Stop polling when the top-level `status` is `success` or `failed`. A verification in `pending_review` stays there until your team reviews its screening hits in the Plaid Dashboard, so it can remain in that state much longer than automated checks take. Result objects can be `null` while checks are processing or when no result is available. Read the overall `status` and individual check results to determine the outcome. */
 export const getBusinessVerification: API.OperationMethod<
   GetBusinessVerificationRequest,
   BusinessVerificationGetResponse,
   GetBusinessVerificationError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12160, __c380, 0) as any as S.Schema<GetBusinessVerificationRequest>,
-  output: __S(1030, __c32, 6) as any as S.Schema<BusinessVerificationGetResponse>,
+  input: __S(12256, __c383, 0) as any as S.Schema<GetBusinessVerificationRequest>,
+  output: __S(1038, __c32, 14) as any as S.Schema<BusinessVerificationGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20457,8 +20726,8 @@ export const getCashflowReport: API.OperationMethod<
   GetCashflowReportError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12192, __c381, 0) as any as S.Schema<GetCashflowReportRequest>,
-  output: __S(12193, __c381, 1) as any as S.Schema<CashflowReportGetResponse>,
+  input: __S(12288, __c384, 0) as any as S.Schema<GetCashflowReportRequest>,
+  output: __S(12289, __c384, 1) as any as S.Schema<CashflowReportGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20475,8 +20744,8 @@ export const getCashflowReportInsight: API.OperationMethod<
   GetCashflowReportInsightError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12384, __c387, 0) as any as S.Schema<GetCashflowReportInsightRequest>,
-  output: __S(12391, __c387, 7) as any as S.Schema<CashflowReportInsightsGetResponse>,
+  input: __S(12480, __c390, 0) as any as S.Schema<GetCashflowReportInsightRequest>,
+  output: __S(12487, __c390, 7) as any as S.Schema<CashflowReportInsightsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20493,8 +20762,8 @@ export const getCashflowReportTransaction: API.OperationMethod<
   GetCashflowReportTransactionError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12416, __c388, 0) as any as S.Schema<GetCashflowReportTransactionRequest>,
-  output: __S(12417, __c388, 1) as any as S.Schema<CashflowReportTransactionsGetResponse>,
+  input: __S(12512, __c391, 0) as any as S.Schema<GetCashflowReportTransactionRequest>,
+  output: __S(12513, __c391, 1) as any as S.Schema<CashflowReportTransactionsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20511,8 +20780,8 @@ export const getConsentEvent: API.OperationMethod<
   GetConsentEventError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12480, __c390, 0) as any as S.Schema<GetConsentEventRequest>,
-  output: __S(12485, __c390, 5) as any as S.Schema<ConsentEventsGetResponse>,
+  input: __S(12576, __c393, 0) as any as S.Schema<GetConsentEventRequest>,
+  output: __S(12581, __c393, 5) as any as S.Schema<ConsentEventsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20529,7 +20798,7 @@ export const getConsumerReportPdf: API.OperationMethod<
   GetConsumerReportPdfError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12512, __c391, 0) as any as S.Schema<GetConsumerReportPdfRequest>,
+  input: __S(12608, __c394, 0) as any as S.Schema<GetConsumerReportPdfRequest>,
   output: __S(9600, __c300, 0) as any as S.Schema<GetConsumerReportPdfResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -20547,8 +20816,8 @@ export const getCraCheckReportBaseReport: API.OperationMethod<
   GetCraCheckReportBaseReportError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12544, __c392, 0) as any as S.Schema<GetCraCheckReportBaseReportRequest>,
-  output: __S(12563, __c392, 19) as any as S.Schema<CraCheckReportBaseReportGetResponse>,
+  input: __S(12640, __c395, 0) as any as S.Schema<GetCraCheckReportBaseReportRequest>,
+  output: __S(12659, __c395, 19) as any as S.Schema<CraCheckReportBaseReportGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20565,8 +20834,8 @@ export const getCraCheckReportCashflowInsight: API.OperationMethod<
   GetCraCheckReportCashflowInsightError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12672, __c396, 0) as any as S.Schema<GetCraCheckReportCashflowInsightRequest>,
-  output: __S(12674, __c396, 2) as any as S.Schema<CraCheckReportCashflowInsightsGetResponse>,
+  input: __S(12768, __c399, 0) as any as S.Schema<GetCraCheckReportCashflowInsightRequest>,
+  output: __S(12770, __c399, 2) as any as S.Schema<CraCheckReportCashflowInsightsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20583,8 +20852,8 @@ export const getCraCheckReportIncomeInsight: API.OperationMethod<
   GetCraCheckReportIncomeInsightError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12704, __c397, 0) as any as S.Schema<GetCraCheckReportIncomeInsightRequest>,
-  output: __S(12727, __c397, 23) as any as S.Schema<CraCheckReportIncomeInsightsGetResponse>,
+  input: __S(12800, __c400, 0) as any as S.Schema<GetCraCheckReportIncomeInsightRequest>,
+  output: __S(12823, __c400, 23) as any as S.Schema<CraCheckReportIncomeInsightsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20601,8 +20870,8 @@ export const getCraCheckReportLendScore: API.OperationMethod<
   GetCraCheckReportLendScoreError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12864, __c402, 0) as any as S.Schema<GetCraCheckReportLendScoreRequest>,
-  output: __S(12867, __c402, 3) as any as S.Schema<CraCheckReportLendScoreGetResponse>,
+  input: __S(12960, __c405, 0) as any as S.Schema<GetCraCheckReportLendScoreRequest>,
+  output: __S(12963, __c405, 3) as any as S.Schema<CraCheckReportLendScoreGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20619,8 +20888,8 @@ export const getCraCheckReportNetworkInsight: API.OperationMethod<
   GetCraCheckReportNetworkInsightError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12896, __c403, 0) as any as S.Schema<GetCraCheckReportNetworkInsightRequest>,
-  output: __S(12900, __c403, 4) as any as S.Schema<CraCheckReportNetworkInsightsGetResponse>,
+  input: __S(12992, __c406, 0) as any as S.Schema<GetCraCheckReportNetworkInsightRequest>,
+  output: __S(12996, __c406, 4) as any as S.Schema<CraCheckReportNetworkInsightsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20637,8 +20906,8 @@ export const getCraCheckReportPartnerInsight: API.OperationMethod<
   GetCraCheckReportPartnerInsightError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12929, __c404, 1) as any as S.Schema<GetCraCheckReportPartnerInsightRequest>,
-  output: __S(12930, __c404, 2) as any as S.Schema<CraCheckReportPartnerInsightsGetResponse>,
+  input: __S(13025, __c407, 1) as any as S.Schema<GetCraCheckReportPartnerInsightRequest>,
+  output: __S(13026, __c407, 2) as any as S.Schema<CraCheckReportPartnerInsightsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20655,7 +20924,7 @@ export const getCraCheckReportPdf: API.OperationMethod<
   GetCraCheckReportPdfError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12992, __c406, 0) as any as S.Schema<GetCraCheckReportPdfRequest>,
+  input: __S(13088, __c409, 0) as any as S.Schema<GetCraCheckReportPdfRequest>,
   output: __S(9600, __c300, 0) as any as S.Schema<GetCraCheckReportPdfResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -20673,8 +20942,8 @@ export const getCraCheckReportVerification: API.OperationMethod<
   GetCraCheckReportVerificationError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13024, __c407, 0) as any as S.Schema<GetCraCheckReportVerificationRequest>,
-  output: __S(13053, __c407, 29) as any as S.Schema<CraCheckReportVerificationGetResponse>,
+  input: __S(13120, __c410, 0) as any as S.Schema<GetCraCheckReportVerificationRequest>,
+  output: __S(13149, __c410, 29) as any as S.Schema<CraCheckReportVerificationGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20684,14 +20953,14 @@ export const getCraCheckReportVerification: API.OperationMethod<
 }));
 
 export type GetCraCheckReportVerificationPdfError = PlaidOpError;
-/** Retrieve a Consumer Report as a Verification PDF The `/cra/check_report/verification/pdf/get` endpoint retrieves the most recent Consumer Report in PDF format, specifically formatted for Home Lending verification use cases. Before calling this endpoint, ensure that you've created a VOA report through Link or the `/cra/check_report/create` endpoint, and have received a `CHECK_REPORT_READY` or a `USER_CHECK_REPORT_READY` webhook. The response to `/cra/check_report/verification/pdf/get` is the PDF binary data. The `request_id` is returned in the `Plaid-Request-ID` header. */
+/** Retrieve a Consumer Report as a Verification PDF The `/cra/check_report/verification/pdf/get` endpoint retrieves the most recent Consumer Report in PDF format, specifically formatted for Home Lending verification use cases. Before calling this endpoint, ensure that you've created a VOA report through Link or the `/cra/check_report/create` endpoint, and have received a `CHECK_REPORT_READY` or a `USER_CHECK_REPORT_READY` webhook. If the Consumer Report was requested with fewer than 31 days of history, this endpoint returns `INSUFFICIENT_TRANSACTION_DATA` when generating an Employment Refresh PDF. To request a new report, set `cra_options.days_requested` on `/link/token/create` or `days_requested` on `/cra/check_report/create` to at least 31. The response to `/cra/check_report/verification/pdf/get` is the PDF binary data. The `request_id` is returned in the `Plaid-Request-ID` header. */
 export const getCraCheckReportVerificationPdf: API.OperationMethod<
   GetCraCheckReportVerificationPdfRequest,
   GetCraCheckReportVerificationPdfResponse,
   GetCraCheckReportVerificationPdfError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13088, __c409, 0) as any as S.Schema<GetCraCheckReportVerificationPdfRequest>,
+  input: __S(13184, __c412, 0) as any as S.Schema<GetCraCheckReportVerificationPdfRequest>,
   output: __S(9600, __c300, 0) as any as S.Schema<GetCraCheckReportVerificationPdfResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -20709,8 +20978,8 @@ export const getCraCreditProfileReport: API.OperationMethod<
   GetCraCreditProfileReportError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13120, __c410, 0) as any as S.Schema<GetCraCreditProfileReportRequest>,
-  output: __S(13125, __c410, 5) as any as S.Schema<CraCreditProfileReportGetResponse>,
+  input: __S(13216, __c413, 0) as any as S.Schema<GetCraCreditProfileReportRequest>,
+  output: __S(13221, __c413, 5) as any as S.Schema<CraCreditProfileReportGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20727,8 +20996,8 @@ export const getCraPartnerInsight: API.OperationMethod<
   GetCraPartnerInsightError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13152, __c411, 0) as any as S.Schema<GetCraPartnerInsightRequest>,
-  output: __S(13154, __c411, 2) as any as S.Schema<CraPartnerInsightsGetResponse>,
+  input: __S(13248, __c414, 0) as any as S.Schema<GetCraPartnerInsightRequest>,
+  output: __S(13250, __c414, 2) as any as S.Schema<CraPartnerInsightsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20745,8 +21014,8 @@ export const getCraReport: API.OperationMethod<
   GetCraReportError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13185, __c412, 1) as any as S.Schema<GetCraReportRequest>,
-  output: __S(13188, __c412, 4) as any as S.Schema<CraReportGetResponse>,
+  input: __S(13281, __c415, 1) as any as S.Schema<GetCraReportRequest>,
+  output: __S(13284, __c415, 4) as any as S.Schema<CraReportGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20763,8 +21032,8 @@ export const getCraServicingSubscription: API.OperationMethod<
   GetCraServicingSubscriptionError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13216, __c413, 0) as any as S.Schema<GetCraServicingSubscriptionRequest>,
-  output: __S(13217, __c413, 1) as any as S.Schema<CraServicingSubscriptionGetResponse>,
+  input: __S(13312, __c416, 0) as any as S.Schema<GetCraServicingSubscriptionRequest>,
+  output: __S(13313, __c416, 1) as any as S.Schema<CraServicingSubscriptionGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20781,8 +21050,8 @@ export const getCreditAssetReportFreddieMac: API.OperationMethod<
   GetCreditAssetReportFreddieMacError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13280, __c415, 0) as any as S.Schema<GetCreditAssetReportFreddieMacRequest>,
-  output: __S(13301, __c415, 21) as any as S.Schema<AssetReportFreddieGetResponse>,
+  input: __S(13376, __c418, 0) as any as S.Schema<GetCreditAssetReportFreddieMacRequest>,
+  output: __S(13397, __c418, 21) as any as S.Schema<AssetReportFreddieGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20799,8 +21068,8 @@ export const getCreditBankIncome: API.OperationMethod<
   GetCreditBankIncomeError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13345, __c417, 1) as any as S.Schema<GetCreditBankIncomeRequest>,
-  output: __S(13362, __c417, 18) as any as S.Schema<CreditBankIncomeGetResponse>,
+  input: __S(13441, __c420, 1) as any as S.Schema<GetCreditBankIncomeRequest>,
+  output: __S(13458, __c420, 18) as any as S.Schema<CreditBankIncomeGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20817,7 +21086,7 @@ export const getCreditBankIncomePdf: API.OperationMethod<
   GetCreditBankIncomePdfError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13376, __c418, 0) as any as S.Schema<GetCreditBankIncomePdfRequest>,
+  input: __S(13472, __c421, 0) as any as S.Schema<GetCreditBankIncomePdfRequest>,
   output: __S(9600, __c300, 0) as any as S.Schema<GetCreditBankIncomePdfResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -20835,8 +21104,8 @@ export const getCreditBankStatementsUpload: API.OperationMethod<
   GetCreditBankStatementsUploadError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13408, __c419, 0) as any as S.Schema<GetCreditBankStatementsUploadRequest>,
-  output: __S(13420, __c419, 12) as any as S.Schema<CreditBankStatementsUploadsGetResponse>,
+  input: __S(13504, __c422, 0) as any as S.Schema<GetCreditBankStatementsUploadRequest>,
+  output: __S(13516, __c422, 12) as any as S.Schema<CreditBankStatementsUploadsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20853,8 +21122,8 @@ export const getCreditEmployment: API.OperationMethod<
   GetCreditEmploymentError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13504, __c422, 0) as any as S.Schema<GetCreditEmploymentRequest>,
-  output: __S(13510, __c422, 6) as any as S.Schema<CreditEmploymentGetResponse>,
+  input: __S(13600, __c425, 0) as any as S.Schema<GetCreditEmploymentRequest>,
+  output: __S(13606, __c425, 6) as any as S.Schema<CreditEmploymentGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20871,8 +21140,8 @@ export const getCreditFreddieMacReport: API.OperationMethod<
   GetCreditFreddieMacReportError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13568, __c424, 0) as any as S.Schema<GetCreditFreddieMacReportRequest>,
-  output: __S(13594, __c424, 26) as any as S.Schema<CreditFreddieMacReportsGetResponse>,
+  input: __S(13664, __c427, 0) as any as S.Schema<GetCreditFreddieMacReportRequest>,
+  output: __S(13690, __c427, 26) as any as S.Schema<CreditFreddieMacReportsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20889,8 +21158,8 @@ export const getCreditPayrollIncome: API.OperationMethod<
   GetCreditPayrollIncomeError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13600, __c425, 0) as any as S.Schema<GetCreditPayrollIncomeRequest>,
-  output: __S(13638, __c426, 6) as any as S.Schema<CreditPayrollIncomeGetResponse>,
+  input: __S(13696, __c428, 0) as any as S.Schema<GetCreditPayrollIncomeRequest>,
+  output: __S(13734, __c429, 6) as any as S.Schema<CreditPayrollIncomeGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20907,8 +21176,8 @@ export const getCreditPayrollIncomeRiskSignal: API.OperationMethod<
   GetCreditPayrollIncomeRiskSignalError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13664, __c427, 0) as any as S.Schema<GetCreditPayrollIncomeRiskSignalRequest>,
-  output: __S(13679, __c427, 15) as any as S.Schema<CreditPayrollIncomeRiskSignalsGetResponse>,
+  input: __S(13760, __c430, 0) as any as S.Schema<GetCreditPayrollIncomeRiskSignalRequest>,
+  output: __S(13775, __c430, 15) as any as S.Schema<CreditPayrollIncomeRiskSignalsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20925,8 +21194,8 @@ export const getCreditRelay: API.OperationMethod<
   GetCreditRelayError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13696, __c428, 0) as any as S.Schema<GetCreditRelayRequest>,
-  output: __S(6019, __c188, 3) as any as S.Schema<AssetReportGetResponse>,
+  input: __S(13792, __c431, 0) as any as S.Schema<GetCreditRelayRequest>,
+  output: __S(5987, __c187, 3) as any as S.Schema<AssetReportGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20943,7 +21212,7 @@ export const getCreditRelayPdf: API.OperationMethod<
   GetCreditRelayPdfError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13728, __c429, 0) as any as S.Schema<GetCreditRelayPdfRequest>,
+  input: __S(13824, __c432, 0) as any as S.Schema<GetCreditRelayPdfRequest>,
   output: __S(9600, __c300, 0) as any as S.Schema<GetCreditRelayPdfResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -20961,8 +21230,8 @@ export const getCreditSession: API.OperationMethod<
   GetCreditSessionError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13760, __c430, 0) as any as S.Schema<GetCreditSessionRequest>,
-  output: __S(13772, __c430, 12) as any as S.Schema<CreditSessionsGetResponse>,
+  input: __S(13856, __c433, 0) as any as S.Schema<GetCreditSessionRequest>,
+  output: __S(13868, __c433, 12) as any as S.Schema<CreditSessionsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20979,8 +21248,8 @@ export const getDashboardUser: API.OperationMethod<
   GetDashboardUserError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13824, __c432, 0) as any as S.Schema<GetDashboardUserRequest>,
-  output: __S(13825, __c432, 1) as any as S.Schema<DashboardUserGetResponse>,
+  input: __S(13920, __c435, 0) as any as S.Schema<GetDashboardUserRequest>,
+  output: __S(13921, __c435, 1) as any as S.Schema<DashboardUserGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -20997,8 +21266,8 @@ export const getFdxConsent: API.OperationMethod<
   GetFdxConsentError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13856, __c433, 0) as any as S.Schema<GetFdxConsentRequest>,
-  output: __S(13891, __c434, 3) as any as S.Schema<FDXConsentGrant>,
+  input: __S(13952, __c436, 0) as any as S.Schema<GetFdxConsentRequest>,
+  output: __S(13987, __c437, 3) as any as S.Schema<FDXConsentGrant>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21015,8 +21284,8 @@ export const getFdxConsentsRevocation: API.OperationMethod<
   GetFdxConsentsRevocationError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13920, __c435, 0) as any as S.Schema<GetFdxConsentsRevocationRequest>,
-  output: __S(13923, __c435, 3) as any as S.Schema<FDXConsentRevocations>,
+  input: __S(14016, __c438, 0) as any as S.Schema<GetFdxConsentsRevocationRequest>,
+  output: __S(14019, __c438, 3) as any as S.Schema<FDXConsentRevocations>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21033,8 +21302,8 @@ export const getIdentity: API.OperationMethod<
   GetIdentityError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13952, __c436, 0) as any as S.Schema<GetIdentityRequest>,
-  output: __S(13954, __c436, 2) as any as S.Schema<IdentityGetResponse>,
+  input: __S(14048, __c439, 0) as any as S.Schema<GetIdentityRequest>,
+  output: __S(14050, __c439, 2) as any as S.Schema<IdentityGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21070,7 +21339,7 @@ export const getIdentityVerification: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<GetIdentityVerificationRequest>,
-  output: __S(3712, __c116, 0) as any as S.Schema<IdentityVerificationGetResponse>,
+  output: __S(3680, __c115, 0) as any as S.Schema<IdentityVerificationGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21134,7 +21403,7 @@ export const getInvestmentsHolding: API.OperationMethod<
 }));
 
 export type GetInvestmentsTransactionError = PlaidOpError;
-/** Get investment transactions The `/investments/transactions/get` endpoint allows developers to retrieve up to 24 months of user-authorized transaction data for investment accounts. Transactions are returned in reverse-chronological order, and the sequence of transaction ordering is stable and will not shift. Due to the potentially large number of investment transactions associated with an Item, results are paginated. Manipulate the count and offset parameters in conjunction with the `total_investment_transactions` response body field to fetch all available investment transactions. Note that Investments does not have a webhook to indicate when initial transaction data has loaded (unless you use the `async_update` option). Instead, if transactions data is not ready when `/investments/transactions/get` is first called, Plaid will wait for the data. For this reason, calling `/investments/transactions/get` immediately after Link may take up to one to two minutes to return. Data returned by the asynchronous investments extraction flow (when `async_update` is set to true) may not be immediately available to `/investments/transactions/get`. To be alerted when the data is ready to be fetched, listen for the `HISTORICAL_UPDATE` webhook. If no investments history is ready when `/investments/transactions/get` is called, it will return a `PRODUCT_NOT_READY` error. */
+/** Get investment transactions The `/investments/transactions/get` endpoint allows developers to retrieve up to 24 months of user-authorized transaction data for investment accounts. Transactions are returned in reverse-chronological order, and the sequence of transaction ordering is stable and will not shift. Due to the potentially large number of investment transactions associated with an Item, results are paginated. Manipulate the count and offset parameters in conjunction with the `total_investment_transactions` response body field to fetch all available investment transactions. What `/investments/transactions/get` returns right after Investments is added depends on how it was added: - If Investments was in `required_if_supported_products`, or in `products` with `investments.async_update` set to `true`, Plaid fetches the history in the background. Until the `INVESTMENTS_TRANSACTIONS: HISTORICAL_UPDATE` webhook fires, the endpoint returns only a short recent history (typically up to 30 days). `investments.async_update` is always `true` for Plaid teams created on or after November 18, 2026. - If Investments was in `optional_products`, Plaid fetches the history only after Link. For Plaid teams created on or after November 18, 2026, the endpoint returns a `PRODUCT_NOT_READY` error until the `HISTORICAL_UPDATE` webhook fires. For older teams, Plaid waits for the data. - If Investments was in `products` and `investments.async_update` was `false` or omitted, Plaid fetched the full history during Link, so it's available right away. - If Investments was added after Link and `options.async_update` is false, Plaid waits for the data, so the first call may take one to two minutes to return. - If Investments was added after Link and `options.async_update` is true, the endpoint returns a `PRODUCT_NOT_READY` error until the `HISTORICAL_UPDATE` webhook fires. `options.async_update` is always true for Plaid teams created on or after November 18, 2026. For details, see [Investments transactions initialization behavior](https://plaid.com/docs/investments/#investments-transactions-initialization-behavior). */
 export const getInvestmentsTransaction: API.OperationMethod<
   GetInvestmentsTransactionRequest,
   InvestmentsTransactionsGetResponse,
@@ -21350,7 +21619,7 @@ export const getProcessorAccount: API.OperationMethod<
 }));
 
 export type GetProcessorAuthError = PlaidOpError;
-/** Retrieve Auth data The `/processor/auth/get` endpoint returns the bank account and bank identification number (such as the routing number, for US accounts), for a checking, savings, or cash management account that''s associated with a given `processor_token`. The endpoint also returns high-level account data and balances when available. Versioning note: API versions 2019-05-29 and earlier use a different schema for the `numbers` object returned by this endpoint. For details, see [Plaid API versioning](https://plaid.com/docs/api/versioning/#version-2020-09-14). */
+/** Retrieve Auth data The `/processor/auth/get` endpoint returns the bank account and bank identification number (such as the routing number, for US accounts), for an Auth-eligible account (by default, a checking, savings, or cash management account; see [Enabling additional account types for Auth](https://plaid.com/docs/auth/#enabling-additional-account-types-for-auth)) that''s associated with a given `processor_token`. The endpoint also returns high-level account data and balances when available. Versioning note: API versions 2019-05-29 and earlier use a different schema for the `numbers` object returned by this endpoint. For details, see [Plaid API versioning](https://plaid.com/docs/api/versioning/#version-2020-09-14). */
 export const getProcessorAuth: API.OperationMethod<
   GetProcessorAuthRequest,
   ProcessorAuthGetResponse,
@@ -21458,7 +21727,7 @@ export const getProcessorInvestmentsTransaction: API.OperationMethod<
 }));
 
 export type GetProcessorLiabilityError = PlaidOpError;
-/** Retrieve Liabilities data The `/processor/liabilities/get` endpoint returns various details about a loan or credit account. Liabilities data is available primarily for US financial institutions, with some limited coverage of Canadian institutions. Currently supported account types are account type `credit` with account subtype `credit card` or `paypal`, and account type `loan` with account subtype `student` or `mortgage`. The types of information returned by Liabilities can include balances and due dates, loan terms, and account details such as original loan amount and guarantor. Data is refreshed approximately once per day; the latest data can be retrieved by calling `/processor/liabilities/get`. Note: This request may take some time to complete if `liabilities` was not specified as an initial product when creating the processor token. This is because Plaid must communicate directly with the institution to retrieve the additional data. */
+/** Retrieve Liabilities data The `/processor/liabilities/get` endpoint returns various details about a loan or credit account. Liabilities data is available primarily for US financial institutions, with some limited coverage of Canadian institutions. Supported account types are account type `credit` with account subtype `credit card` or `paypal`; and account type `loan` with account subtype `auto`, `commercial`, `commercial line of credit`, `consumer`, `home equity`, `home equity loan`, `line of credit`, `loan`, `mortgage`, or `student`. The types of information returned by Liabilities can include balances and due dates, loan terms, and account details such as original loan amount and guarantor. Data is refreshed approximately once per day; the latest data can be retrieved by calling `/processor/liabilities/get`. Note: This request may take some time to complete if `liabilities` was not specified as an initial product when creating the processor token. This is because Plaid must communicate directly with the institution to retrieve the additional data. */
 export const getProcessorLiability: API.OperationMethod<
   GetProcessorLiabilityRequest,
   ProcessorLiabilitiesGetResponse,
@@ -21610,7 +21879,7 @@ export const getSandboxTransferTestClock: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2336, __c73, 0) as any as S.Schema<GetSandboxTransferTestClockRequest>,
-  output: __S(9760, __c305, 0) as any as S.Schema<SandboxTransferTestClockGetResponse>,
+  output: __S(9728, __c304, 0) as any as S.Schema<SandboxTransferTestClockGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21664,7 +21933,7 @@ export const getTransfer: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2432, __c76, 0) as any as S.Schema<GetTransferRequest>,
-  output: __S(9888, __c309, 0) as any as S.Schema<TransferGetResponse>,
+  output: __S(9856, __c308, 0) as any as S.Schema<TransferGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21771,8 +22040,8 @@ export const getTransferOriginator: API.OperationMethod<
   GetTransferOriginatorError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<GetTransferOriginatorRequest>,
-  output: __S(2724, __c85, 4) as any as S.Schema<TransferOriginatorGetResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<GetTransferOriginatorRequest>,
+  output: __S(2692, __c84, 4) as any as S.Schema<TransferOriginatorGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21789,8 +22058,8 @@ export const getTransferRecurring: API.OperationMethod<
   GetTransferRecurringError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<GetTransferRecurringRequest>,
-  output: __S(2753, __c86, 1) as any as S.Schema<TransferRecurringGetResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<GetTransferRecurringRequest>,
+  output: __S(2721, __c85, 1) as any as S.Schema<TransferRecurringGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21807,8 +22076,8 @@ export const getTransferRefund: API.OperationMethod<
   GetTransferRefundError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<GetTransferRefundRequest>,
-  output: __S(10624, __c332, 0) as any as S.Schema<TransferRefundGetResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<GetTransferRefundRequest>,
+  output: __S(10592, __c331, 0) as any as S.Schema<TransferRefundGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21825,8 +22094,8 @@ export const getTransferSweep: API.OperationMethod<
   GetTransferSweepError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<GetTransferSweepRequest>,
-  output: __S(2880, __c90, 0) as any as S.Schema<TransferSweepGetResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<GetTransferSweepRequest>,
+  output: __S(2848, __c89, 0) as any as S.Schema<TransferSweepGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21843,8 +22112,8 @@ export const getUser: API.OperationMethod<
   GetUserError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(2913, __c91, 1) as any as S.Schema<UserGetResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(2881, __c90, 1) as any as S.Schema<UserGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21861,8 +22130,8 @@ export const getUserAccountSession: API.OperationMethod<
   GetUserAccountSessionError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<GetUserAccountSessionRequest>,
-  output: __S(2953, __c92, 9) as any as S.Schema<UserAccountSessionGetResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<GetUserAccountSessionRequest>,
+  output: __S(2921, __c91, 9) as any as S.Schema<UserAccountSessionGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21879,8 +22148,8 @@ export const getUserItem: API.OperationMethod<
   GetUserItemError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<GetUserItemRequest>,
-  output: __S(2978, __c93, 2) as any as S.Schema<UserItemsGetResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<GetUserItemRequest>,
+  output: __S(2946, __c92, 2) as any as S.Schema<UserItemsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21897,8 +22166,8 @@ export const getUserTransferLimit: API.OperationMethod<
   GetUserTransferLimitError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<GetUserTransferLimitRequest>,
-  output: __S(3011, __c94, 3) as any as S.Schema<UserTransferLimitsGetResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<GetUserTransferLimitRequest>,
+  output: __S(2979, __c93, 3) as any as S.Schema<UserTransferLimitsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21915,14 +22184,32 @@ export const getWallet: API.OperationMethod<
   GetWalletError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<GetWalletRequest>,
-  output: __S(10848, __c339, 0) as any as S.Schema<GetWalletResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<GetWalletRequest>,
+  output: __S(10816, __c338, 0) as any as S.Schema<GetWalletResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWallet",
+}));
+
+export type GetWalletPayeeVerificationError = PlaidOpError;
+/** Fetch a payee verification Fetch a payee verification that was created with `/wallet/payee/verification/create`. This returns the stored check and does not run a new one. */
+export const getWalletPayeeVerification: API.OperationMethod<
+  GetWalletPayeeVerificationRequest,
+  GetWalletPayeeVerificationResponse,
+  GetWalletPayeeVerificationError,
+  PlaidOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3040, __c95, 0) as any as S.Schema<GetWalletPayeeVerificationRequest>,
+  output: __S(10912, __c341, 0) as any as S.Schema<GetWalletPayeeVerificationResponse>,
+  errors: [],
+  serviceErrors: PlaidServiceErrors,
+  protocol: PlaidProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetWalletPayeeVerification",
 }));
 
 export type GetWalletTransactionError = PlaidOpError;
@@ -21933,8 +22220,8 @@ export const getWalletTransaction: API.OperationMethod<
   GetWalletTransactionError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<GetWalletTransactionRequest>,
-  output: __S(3073, __c96, 1) as any as S.Schema<GetWalletTransactionResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<GetWalletTransactionRequest>,
+  output: __S(3105, __c97, 1) as any as S.Schema<GetWalletTransactionResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21952,7 +22239,7 @@ export const getWatchlistScreeningEntity: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3168, __c99, 0) as any as S.Schema<GetWatchlistScreeningEntityRequest>,
-  output: __S(10976, __c343, 0) as any as S.Schema<WatchlistScreeningEntityGetResponse>,
+  output: __S(11072, __c346, 0) as any as S.Schema<WatchlistScreeningEntityGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -21988,7 +22275,7 @@ export const getWatchlistScreeningIndividual: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3264, __c102, 0) as any as S.Schema<GetWatchlistScreeningIndividualRequest>,
-  output: __S(11168, __c349, 0) as any as S.Schema<WatchlistScreeningIndividualGetResponse>,
+  output: __S(11264, __c352, 0) as any as S.Schema<WatchlistScreeningIndividualGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -22113,8 +22400,8 @@ export const itemPublicTokenExchange: API.OperationMethod<
   ItemPublicTokenExchangeError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<ItemPublicTokenExchangeRequest>,
-  output: __S(3553, __c111, 1) as any as S.Schema<ItemPublicTokenExchangeResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<ItemPublicTokenExchangeRequest>,
+  output: __S(3873, __c121, 1) as any as S.Schema<ItemPublicTokenExchangeResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -22293,8 +22580,8 @@ export const listPaymentInitiationPayment: API.OperationMethod<
   ListPaymentInitiationPaymentError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<ListPaymentInitiationPaymentRequest>,
-  output: __S(4291, __c134, 3) as any as S.Schema<PaymentInitiationPaymentListResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<ListPaymentInitiationPaymentRequest>,
+  output: __S(4323, __c135, 3) as any as S.Schema<PaymentInitiationPaymentListResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -22473,8 +22760,8 @@ export const listTransferRepaymentReturn: API.OperationMethod<
   ListTransferRepaymentReturnError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<ListTransferRepaymentReturnRequest>,
-  output: __S(4675, __c146, 3) as any as S.Schema<TransferRepaymentReturnListResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<ListTransferRepaymentReturnRequest>,
+  output: __S(4771, __c149, 3) as any as S.Schema<TransferRepaymentReturnListResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -22653,7 +22940,7 @@ export const listWatchlistScreeningIndividualHistory: API.OperationMethod<
   ListWatchlistScreeningIndividualHistoryError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<ListWatchlistScreeningIndividualHistoryRequest>,
+  input: __S(5280, __c165, 0) as any as S.Schema<ListWatchlistScreeningIndividualHistoryRequest>,
   output: __S(5218, __c163, 2) as any as S.Schema<WatchlistScreeningIndividualHistoryListResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -22798,7 +23085,7 @@ export const processorSignalDecisionReport: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5536, __c173, 0) as any as S.Schema<ProcessorSignalDecisionReportRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<ProcessorSignalDecisionReportResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<ProcessorSignalDecisionReportResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -22833,8 +23120,8 @@ export const processorSignalPrepare: API.OperationMethod<
   ProcessorSignalPrepareError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<ProcessorSignalPrepareRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<ProcessorSignalPrepareResponse>,
+  input: __S(6176, __c193, 0) as any as S.Schema<ProcessorSignalPrepareRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<ProcessorSignalPrepareResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -22852,7 +23139,7 @@ export const processorSignalReturnReport: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6208, __c194, 0) as any as S.Schema<ProcessorSignalReturnReportRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<ProcessorSignalReturnReportResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<ProcessorSignalReturnReportResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -22862,7 +23149,7 @@ export const processorSignalReturnReport: API.OperationMethod<
 }));
 
 export type ProtectComputeError = PlaidOpError;
-/** Compute Protect Trust Index scores and subscores Compute a Protect Trust Index score for a user. The model selected determines what is scored and what additional fields the response contains. For example, `ti-link-session-3-<client>` scores a completed Link session for fraud risk; `cash-advance-ongoing-<client>-1.0` scores repayment risk for a cash advance, additionally populating per-amount-bucket subscores. Cash-advance models require that the user have a Plaid Item with Transactions enabled, or an Assets Report, before scoring. The endpoint returns HTTP 400 with `error_type` = `INVALID_REQUEST` and `error_code` = `FAILED_PRECONDITION` when a required precondition is not met: for link-session models, when the Link session has not completed; for cash-advance models, when the user has not successfully linked any Item. For device-session models, the endpoint may return retryable `error_code` = `SESSION_NOT_READY` until the Protect SDK has delivered device data for the session. */
+/** Compute Protect Trust Index scores and subscores Compute a Protect Trust Index score for a user. The model selected determines what is scored and what additional fields the response contains. For example, `ti-link-session-3-<client>` scores a completed Link session for fraud risk; `cash-advance-ongoing-<client>-1.0` scores repayment risk for a cash advance, additionally populating per-amount-bucket subscores. Cash-advance models require that the user have a Plaid Item with Transactions enabled, or an Assets Report, before scoring. For Trust Index Link session models, wait for the `PROTECT_USER_EVENT` webhook with `event_type` set to `PROTECT_RUN_FINISH`, then pass its `link_session_id` as `model_inputs.link.link_session_id`. If the request returns [`SESSION_NOT_READY`](https://plaid.com/docs/errors/invalid-request/#session_not_ready), even after `PROTECT_RUN_FINISH`, retry with exponential backoff until you get a result or need to make your decision. If it returns [`SESSION_INELIGIBLE`](https://plaid.com/docs/errors/invalid-request/#session_ineligible), the session can't be scored, so don't retry. */
 export const protectCompute: API.OperationMethod<
   ProtectComputeRequest,
   ProtectComputeResponse,
@@ -22880,7 +23167,7 @@ export const protectCompute: API.OperationMethod<
 }));
 
 export type RefreshAssetReportError = PlaidOpError;
-/** Refresh an Asset Report An Asset Report is an immutable snapshot of a user's assets. In order to "refresh" an Asset Report you created previously, you can use the `/asset_report/refresh` endpoint to create a new Asset Report based on the old one, but with the most recent data available. The new Asset Report will contain the same Items as the original Report, as well as the same filters applied by any call to `/asset_report/filter`. By default, the new Asset Report will also use the same parameters you submitted with your original `/asset_report/create` request, but the original `days_requested` value and the values of any parameters in the `options` object can be overridden with new values. To change these arguments, simply supply new values for them in your request to `/asset_report/refresh`. Submit an empty string ("") for any previously-populated fields you would like set as empty. Note: Asset Report refresh is not supported in Canada. */
+/** Refresh an Asset Report An Asset Report is an immutable snapshot of a user's assets. In order to "refresh" an Asset Report you created previously, you can use the `/asset_report/refresh` endpoint to create a new Asset Report based on the old one, but with the most recent data available. The new Asset Report will contain the same Items as the original Report, as well as the same filters applied by any call to `/asset_report/filter`. By default, the new Asset Report will also use the same parameters you submitted with your original `/asset_report/create` request, but the original `days_requested` value and the values of any parameters in the `options` object can be overridden with new values. To change these arguments, simply supply new values for them in your request to `/asset_report/refresh`. Submit an empty string ("") for any previously-populated fields you would like set as empty. You can't clear `options.user.ssn`. Note: Asset Report refresh is not supported in Canada. */
 export const refreshAssetReport: API.OperationMethod<
   RefreshAssetReportRequest,
   AssetReportRefreshResponse,
@@ -22898,7 +23185,7 @@ export const refreshAssetReport: API.OperationMethod<
 }));
 
 export type RefreshCashflowReportError = PlaidOpError;
-/** Refresh transaction data in `cashflow_report` `/cashflow_report/refresh` is an endpoint that initiates an on-demand extraction to fetch the newest transactions for an Item (given an `item_id`). The Item must already have Cashflow Report added as a product in order to call `/cashflow_report/refresh`. After calling `/cashflow_report/refresh`, Plaid will fire a webhook `CASHFLOW_REPORT_READY` alerting clients that new transactions data can then be ingested via `/cashflow_report/get` or the webhook will contain an error code informing there was an error in refreshing transactions data. Note that the `/cashflow_report/refresh` endpoint is not supported for Capital One (`ins_128026`) non-depository accounts and will result in a `PRODUCTS_NOT_SUPPORTED` error if called on an Item that contains only non-depository accounts from that institution. As this endpoint triggers a synchronous request for fresh data, latency may be higher than for other Plaid endpoints (typically less than 10 seconds, but up to 30 seconds or more). If you encounter errors, you may find it necessary to adjust your timeout period for requests. */
+/** Refresh transaction data in `cashflow_report` `/cashflow_report/refresh` is an endpoint that initiates an on-demand extraction to fetch the newest transactions for an Item (given an `item_id`). The Item must already have Cashflow Report added as a product in order to call `/cashflow_report/refresh`. After calling `/cashflow_report/refresh`, Plaid will fire a webhook `CASHFLOW_REPORT_READY` alerting clients that new transactions data can then be ingested via `/cashflow_report/get` or the webhook will contain an error code informing there was an error in refreshing transactions data. As this endpoint triggers a synchronous request for fresh data, latency may be higher than for other Plaid endpoints (typically less than 10 seconds, but up to 30 seconds or more). If you encounter errors, you may find it necessary to adjust your timeout period for requests. */
 export const refreshCashflowReport: API.OperationMethod<
   RefreshCashflowReportRequest,
   CashflowReportRefreshResponse,
@@ -22906,7 +23193,7 @@ export const refreshCashflowReport: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6304, __c197, 0) as any as S.Schema<RefreshCashflowReportRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<CashflowReportRefreshResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<CashflowReportRefreshResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -22960,7 +23247,7 @@ export const refreshIdentity: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6400, __c200, 0) as any as S.Schema<RefreshIdentityRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<IdentityRefreshResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<IdentityRefreshResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -22978,7 +23265,7 @@ export const refreshInvestment: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6432, __c201, 0) as any as S.Schema<RefreshInvestmentRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<InvestmentsRefreshResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<InvestmentsRefreshResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -22988,7 +23275,7 @@ export const refreshInvestment: API.OperationMethod<
 }));
 
 export type RefreshProcessorTransactionError = PlaidOpError;
-/** Refresh transaction data `/processor/transactions/refresh` is an optional endpoint for users of the Transactions product. It initiates an on-demand extraction to fetch the newest transactions for a processor token. This on-demand extraction takes place in addition to the periodic extractions that automatically occur one or more times per day for any Transactions-enabled processor token. If changes to transactions are discovered after calling `/processor/transactions/refresh`, Plaid will fire a webhook: for `/processor/transactions/sync` users, [`SYNC_UPDATES_AVAILABLE`](https://plaid.com/docs/api/products/transactions/#sync_updates_available) will be fired if there are any transactions updated, added, or removed. For users of both `/processor/transactions/sync` and `/processor/transactions/get`, [`TRANSACTIONS_REMOVED`](https://plaid.com/docs/api/products/transactions/#transactions_removed) will be fired if any removed transactions are detected, and [`DEFAULT_UPDATE`](https://plaid.com/docs/api/products/transactions/#default_update) will be fired if any new transactions are detected. New transactions can be fetched by calling `/processor/transactions/get` or `/processor/transactions/sync`. Note that the `/processor/transactions/refresh` endpoint is not supported for Capital One (`ins_128026`) non-depository accounts and will result in a `PRODUCTS_NOT_SUPPORTED` error if called on an Item that contains only non-depository accounts from that institution. As this endpoint triggers a synchronous request for fresh data, latency may be higher than for other Plaid endpoints (typically less than 10 seconds, but occasionally up to 30 seconds or more); if you encounter errors, you may find it necessary to adjust your timeout period when making requests. `/processor/transactions/refresh` is offered as an add-on to Transactions and has a separate [fee model](https://plaid.com/docs/account/billing/#per-request-flat-fee). To request access to this endpoint, submit a [product access request](https://dashboard.plaid.com/team/products) or contact your Plaid account manager. */
+/** Refresh transaction data `/processor/transactions/refresh` is an optional endpoint for users of the Transactions product. It initiates an on-demand extraction to fetch the newest transactions for a processor token. This on-demand extraction takes place in addition to the periodic extractions that automatically occur one or more times per day for any Transactions-enabled processor token. If changes to transactions are discovered after calling `/processor/transactions/refresh`, Plaid will fire a webhook: for `/processor/transactions/sync` users, [`SYNC_UPDATES_AVAILABLE`](https://plaid.com/docs/api/products/transactions/#sync_updates_available) will be fired if there are any transactions updated, added, or removed. For users of both `/processor/transactions/sync` and `/processor/transactions/get`, [`TRANSACTIONS_REMOVED`](https://plaid.com/docs/api/products/transactions/#transactions_removed) will be fired if any removed transactions are detected, and [`DEFAULT_UPDATE`](https://plaid.com/docs/api/products/transactions/#default_update) will be fired if any new transactions are detected. New transactions can be fetched by calling `/processor/transactions/get` or `/processor/transactions/sync`. Note that `/processor/transactions/refresh` returns a `PRODUCTS_NOT_SUPPORTED` error for a Capital One (`ins_128026`) Item that contains only non-depository accounts, if the Item was created before May 18, 2026 and hasn't been through update mode since. As this endpoint triggers a synchronous request for fresh data, latency may be higher than for other Plaid endpoints (typically less than 10 seconds, but occasionally up to 30 seconds or more); if you encounter errors, you may find it necessary to adjust your timeout period when making requests. `/processor/transactions/refresh` is offered as an add-on to Transactions and has a separate [fee model](https://plaid.com/docs/account/billing/#per-request-flat-fee). To request access to this endpoint, submit a [product access request](https://dashboard.plaid.com/team/products) or contact your Plaid account manager. */
 export const refreshProcessorTransaction: API.OperationMethod<
   RefreshProcessorTransactionRequest,
   ProcessorTransactionsRefreshResponse,
@@ -22996,7 +23283,7 @@ export const refreshProcessorTransaction: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6464, __c202, 0) as any as S.Schema<RefreshProcessorTransactionRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<ProcessorTransactionsRefreshResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<ProcessorTransactionsRefreshResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23013,8 +23300,8 @@ export const refreshStatement: API.OperationMethod<
   RefreshStatementError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<RefreshStatementRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<StatementsRefreshResponse>,
+  input: __S(6528, __c204, 0) as any as S.Schema<RefreshStatementRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<StatementsRefreshResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23024,7 +23311,7 @@ export const refreshStatement: API.OperationMethod<
 }));
 
 export type RefreshTransactionError = PlaidOpError;
-/** Refresh transaction data `/transactions/refresh` is an optional endpoint that initiates an on-demand extraction to fetch the newest transactions for an Item. The on-demand extraction takes place in addition to the periodic extractions that automatically occur one or more times per day for any Transactions-enabled Item. The Item must already have Transactions added as a product in order to call `/transactions/refresh`. If changes to transactions are discovered after calling `/transactions/refresh`, Plaid will fire a webhook: for `/transactions/sync` users, [`SYNC_UPDATES_AVAILABLE`](https://plaid.com/docs/api/products/transactions/#sync_updates_available) will be fired if there are any transactions updated, added, or removed. For users of both `/transactions/sync` and `/transactions/get`, [`TRANSACTIONS_REMOVED`](https://plaid.com/docs/api/products/transactions/#transactions_removed) will be fired if any removed transactions are detected, and [`DEFAULT_UPDATE`](https://plaid.com/docs/api/products/transactions/#default_update) will be fired if any new transactions are detected. New transactions can be fetched by calling `/transactions/get` or `/transactions/sync`. Note that the `/transactions/refresh` endpoint is not supported for Capital One (`ins_128026`) non-depository accounts and will result in a `PRODUCTS_NOT_SUPPORTED` error if called on an Item that contains only non-depository accounts from that institution. As this endpoint triggers a synchronous request for fresh data, latency may be higher than for other Plaid endpoints (typically less than 10 seconds, but occasionally up to 30 seconds or more); if you encounter errors, you may find it necessary to adjust your timeout period when making requests. `/transactions/refresh` is offered as an optional add-on to Transactions and has a separate [fee model](https://plaid.com/docs/account/billing/#per-request-flat-fee). To request access to this endpoint, submit a [product access request](https://dashboard.plaid.com/team/products) or contact your Plaid account manager. */
+/** Refresh transaction data `/transactions/refresh` is an optional endpoint that initiates an on-demand extraction to fetch the newest transactions for an Item. The on-demand extraction takes place in addition to the periodic extractions that automatically occur one or more times per day for any Transactions-enabled Item. The Item must already have Transactions added as a product in order to call `/transactions/refresh`. If changes to transactions are discovered after calling `/transactions/refresh`, Plaid will fire a webhook: for `/transactions/sync` users, [`SYNC_UPDATES_AVAILABLE`](https://plaid.com/docs/api/products/transactions/#sync_updates_available) will be fired if there are any transactions updated, added, or removed. For users of both `/transactions/sync` and `/transactions/get`, [`TRANSACTIONS_REMOVED`](https://plaid.com/docs/api/products/transactions/#transactions_removed) will be fired if any removed transactions are detected, and [`DEFAULT_UPDATE`](https://plaid.com/docs/api/products/transactions/#default_update) will be fired if any new transactions are detected. New transactions can be fetched by calling `/transactions/get` or `/transactions/sync`. Note that `/transactions/refresh` returns a `PRODUCTS_NOT_SUPPORTED` error for a Capital One (`ins_128026`) Item that contains only non-depository accounts, if the Item was created before May 18, 2026 and hasn't been through update mode since. As this endpoint triggers a synchronous request for fresh data, latency may be higher than for other Plaid endpoints (typically less than 10 seconds, but occasionally up to 30 seconds or more); if you encounter errors, you may find it necessary to adjust your timeout period when making requests. `/transactions/refresh` is offered as an optional add-on to Transactions and has a separate [fee model](https://plaid.com/docs/account/billing/#per-request-flat-fee). To request access to this endpoint, submit a [product access request](https://dashboard.plaid.com/team/products) or contact your Plaid account manager. */
 export const refreshTransaction: API.OperationMethod<
   RefreshTransactionRequest,
   TransactionsRefreshResponse,
@@ -23032,7 +23319,7 @@ export const refreshTransaction: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6560, __c205, 0) as any as S.Schema<RefreshTransactionRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<TransactionsRefreshResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<TransactionsRefreshResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23086,7 +23373,7 @@ export const registerCraLoan: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6691, __c209, 3) as any as S.Schema<RegisterCraLoanRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<CraLoansRegisterResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<CraLoansRegisterResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23104,7 +23391,7 @@ export const registerCraLoansApplication: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6754, __c211, 2) as any as S.Schema<RegisterCraLoansApplicationRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<CraLoansApplicationsRegisterResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<CraLoansApplicationsRegisterResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23158,7 +23445,7 @@ export const removeItem: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6848, __c214, 0) as any as S.Schema<RemoveItemRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<ItemRemoveResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<ItemRemoveResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23193,8 +23480,8 @@ export const removeUser: API.OperationMethod<
   RemoveUserError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<RemoveUserRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<UserRemoveResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<RemoveUserRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<UserRemoveResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23212,7 +23499,7 @@ export const removeUserIdentity: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6976, __c218, 0) as any as S.Schema<RemoveUserIdentityRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<UserIdentityRemoveResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<UserIdentityRemoveResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23230,7 +23517,7 @@ export const removeUserItem: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7008, __c219, 0) as any as S.Schema<RemoveUserItemRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<UserItemsRemoveResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<UserItemsRemoveResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23266,7 +23553,7 @@ export const retryIdentityVerification: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7074, __c221, 2) as any as S.Schema<RetryIdentityVerificationRequest>,
-  output: __S(3712, __c116, 0) as any as S.Schema<IdentityVerificationRetryResponse>,
+  output: __S(3680, __c115, 0) as any as S.Schema<IdentityVerificationRetryResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23302,7 +23589,7 @@ export const revokeOauth: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7136, __c223, 0) as any as S.Schema<RevokeOauthRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<OAuthRevokeResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<OAuthRevokeResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23330,7 +23617,7 @@ export const revokePaymentInitiationConsent: API.OperationMethod<
 }));
 
 export type SandboxCraServicingSimulateError = PlaidOpError;
-/** Simulate a CRA Servicing report Use the `/sandbox/cra/servicing/simulate` endpoint to synchronously seed a CRA Servicing report in the Sandbox environment and return a `report_id` that can be fetched via `/cra/check_report/base_report/get` or `/cra/check_report/income_insights/get`. This endpoint also fires a `CRA_REPORT_UPDATED` webhook, mirroring the notification a live subscription would emit. */
+/** Simulate a CRA Servicing report Use the `/sandbox/cra/servicing/simulate` endpoint to simulate a report update for a CRA Servicing subscription in the Sandbox environment. The endpoint seeds a report, returns a `report_id` that can be fetched via `/cra/report/get` with `decision_stage` set to `SERVICING`, and fires a `CRA_REPORT_UPDATED` webhook, mirroring the notification a live subscription would emit. */
 export const sandboxCraServicingSimulate: API.OperationMethod<
   SandboxCraServicingSimulateRequest,
   SandboxCraServicingSimulateResponse,
@@ -23373,8 +23660,8 @@ export const sandboxIncomeFireWebhook: API.OperationMethod<
   SandboxIncomeFireWebhookError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<SandboxIncomeFireWebhookRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SandboxIncomeFireWebhookResponse>,
+  input: __S(7328, __c229, 0) as any as S.Schema<SandboxIncomeFireWebhookRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SandboxIncomeFireWebhookResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23402,7 +23689,7 @@ export const sandboxItemApplicationSeed: API.OperationMethod<
 }));
 
 export type SandboxItemFireWebhookError = PlaidOpError;
-/** Fire a test webhook The `/sandbox/item/fire_webhook` endpoint is used to test that code correctly handles webhooks. This endpoint can trigger the following webhooks: `DEFAULT_UPDATE`: Webhook to be fired for a given Sandbox Item simulating a default update event for the respective product as specified with the `webhook_type` in the request body. Valid Sandbox `DEFAULT_UPDATE` webhook types include: `AUTH`, `IDENTITY`, `TRANSACTIONS`, `INVESTMENTS_TRANSACTIONS`, `LIABILITIES`, `HOLDINGS`. If the Item does not support the product, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `NEW_ACCOUNTS_AVAILABLE`: Fired to indicate that a new account is available on the Item and you can launch update mode to request access to it. `SMS_MICRODEPOSITS_VERIFICATION`: Fired when a given Same-Day Micro-deposit Item is verified via SMS verification. `LOGIN_REPAIRED`: Fired when an Item recovers from the `ITEM_LOGIN_REQUIRED` without the user going through update mode in your app. `PENDING_DISCONNECT`: Fired when an Item will stop working in the near future (e.g. due to a planned bank migration) and must be sent through update mode to continue working. `CONSENT_UPDATED`: Fired when the user changes the consent duration at their institution and the Item's `consent_expiration_time` changes. The payload's `consent_expiration_time` is the Item's, or one year from the time the webhook is fired if the Item has none. `PENDING_EXPIRATION`: Fired when an Item's access consent is expiring in 7 days, for Items at institutions in Europe (including the UK). The payload's `consent_expiration_time` is the Item's, or 7 days from the time the webhook is fired if the Item has none. `RECURRING_TRANSACTIONS_UPDATE`: Recurring Transactions webhook to be fired for a given Sandbox Item. If your client is not enabled for Recurring Transactions, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `SYNC_UPDATES_AVAILABLE`: Transactions webhook to be fired for a given Sandbox Item. If your client is not enabled for Transactions, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `PRODUCT_READY`: Assets webhook to be fired when a given asset report has been successfully generated. If the Item does not support Assets, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `ERROR`: Assets webhook to be fired when asset report generation has failed. If the Item does not support Assets, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `USER_PERMISSION_REVOKED`: Indicates an end user has revoked the permission that they previously granted to access an Item. May not always fire upon revocation, as some institutions' consent portals do not trigger this webhook. Upon receiving this webhook, it is recommended to delete any stored data from Plaid associated with the account or Item. `USER_ACCOUNT_REVOKED`: Fired when an end user has revoked access to their account on the Data Provider's portal. This webhook is currently sent only for Chase, PNC, and Truist Items, but may be sent in the future for other financial institutions. Upon receiving this webhook, it is recommended to delete any stored data from Plaid associated with the account or Item. Note that this endpoint is provided for developer ease-of-use and is not required for testing webhooks; webhooks will also fire in Sandbox under the same conditions that they would in Production (except for webhooks of type `TRANSFER`). */
+/** Fire a test webhook The `/sandbox/item/fire_webhook` endpoint is used to test that code correctly handles webhooks. This endpoint can trigger the following webhooks: `DEFAULT_UPDATE`: Webhook to be fired for a given Sandbox Item simulating a default update event for the respective product as specified with the `webhook_type` in the request body. Valid Sandbox `DEFAULT_UPDATE` webhook types include: `AUTH`, `IDENTITY`, `TRANSACTIONS`, `INVESTMENTS_TRANSACTIONS`, `LIABILITIES`, `HOLDINGS`. If the Item does not support the product, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `HISTORICAL_UPDATE`: Investments webhook to be fired for a given Sandbox Item simulating the completion of a background pull of its investment transaction history. `webhook_type` must be `INVESTMENTS_TRANSACTIONS`, and the webhook reports 0 new and 0 cancelled investment transactions. If the Item does not support Investments, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `NEW_ACCOUNTS_AVAILABLE`: Fired to indicate that a new account is available on the Item and you can launch update mode to request access to it. `SMS_MICRODEPOSITS_VERIFICATION`: Fired when a given Same-Day Micro-deposit Item is verified via SMS verification. `LOGIN_REPAIRED`: Fired when an Item recovers from the `ITEM_LOGIN_REQUIRED` without the user going through update mode in your app. `PENDING_DISCONNECT`: Fired when an Item will stop working in the near future (e.g. due to a planned bank migration) and must be sent through update mode to continue working. `CONSENT_UPDATED`: Fired when the user changes the consent duration at their institution and the Item's `consent_expiration_time` changes. The payload's `consent_expiration_time` is the Item's, or one year from the time the webhook is fired if the Item has none. `PENDING_EXPIRATION`: Fired when an Item's access consent is expiring in 7 days, for Items at institutions in Europe (including the UK). The payload's `consent_expiration_time` is the Item's, or 7 days from the time the webhook is fired if the Item has none. `RECURRING_TRANSACTIONS_UPDATE`: Recurring Transactions webhook to be fired for a given Sandbox Item. If your client is not enabled for Recurring Transactions, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `SYNC_UPDATES_AVAILABLE`: Transactions webhook to be fired for a given Sandbox Item. If your client is not enabled for Transactions, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `PRODUCT_READY`: Assets webhook to be fired when a given asset report has been successfully generated. If the Item does not support Assets, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `ERROR`: Assets webhook to be fired when asset report generation has failed. If the Item does not support Assets, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `USER_PERMISSION_REVOKED`: Indicates an end user has revoked the permission that they previously granted to access an Item. May not always fire upon revocation, as some institutions' consent portals do not trigger this webhook. Upon receiving this webhook, it is recommended to delete any stored data from Plaid associated with the account or Item. `USER_ACCOUNT_REVOKED`: Fired when an end user has revoked access to their account on the Data Provider's portal. This webhook is currently sent only for Chase, PNC, and Truist Items, but may be sent in the future for other financial institutions. Upon receiving this webhook, it is recommended to delete any stored data from Plaid associated with the account or Item. Note that this endpoint is provided for developer ease-of-use and is not required for testing webhooks; webhooks will also fire in Sandbox under the same conditions that they would in Production (except for webhooks of type `TRANSFER`). */
 export const sandboxItemFireWebhook: API.OperationMethod<
   SandboxItemFireWebhookRequest,
   SandboxItemFireWebhookResponse,
@@ -23446,7 +23733,7 @@ export const sandboxItemSetVerificationStatus: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7488, __c234, 0) as any as S.Schema<SandboxItemSetVerificationStatusRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SandboxItemSetVerificationStatusResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SandboxItemSetVerificationStatusResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23500,7 +23787,7 @@ export const sandboxTransferFireWebhook: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7584, __c237, 0) as any as S.Schema<SandboxTransferFireWebhookRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SandboxTransferFireWebhookResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SandboxTransferFireWebhookResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23518,7 +23805,7 @@ export const sandboxTransferLedgerDepositSimulate: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7616, __c238, 0) as any as S.Schema<SandboxTransferLedgerDepositSimulateRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SandboxTransferLedgerDepositSimulateResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SandboxTransferLedgerDepositSimulateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23536,7 +23823,7 @@ export const sandboxTransferLedgerSimulateAvailable: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7648, __c239, 0) as any as S.Schema<SandboxTransferLedgerSimulateAvailableRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SandboxTransferLedgerSimulateAvailableResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SandboxTransferLedgerSimulateAvailableResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23553,8 +23840,8 @@ export const sandboxTransferLedgerWithdrawSimulate: API.OperationMethod<
   SandboxTransferLedgerWithdrawSimulateError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<SandboxTransferLedgerWithdrawSimulateRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SandboxTransferLedgerWithdrawSimulateResponse>,
+  input: __S(7712, __c241, 0) as any as S.Schema<SandboxTransferLedgerWithdrawSimulateRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SandboxTransferLedgerWithdrawSimulateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23564,7 +23851,7 @@ export const sandboxTransferLedgerWithdrawSimulate: API.OperationMethod<
 }));
 
 export type SandboxTransferRefundSimulateError = PlaidOpError;
-/** Simulate a refund event in Sandbox Use the `/sandbox/transfer/refund/simulate` endpoint to simulate a refund event in the Sandbox environment. Note that while an event will be simulated and will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, no transactions will actually take place and funds will not move between accounts, even within the Sandbox. */
+/** Simulate a refund event in Sandbox Use the `/sandbox/transfer/refund/simulate` endpoint to simulate a refund event in the Sandbox environment. The event will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user's account will not change, and no transaction will be added to that account. */
 export const sandboxTransferRefundSimulate: API.OperationMethod<
   SandboxTransferRefundSimulateRequest,
   SandboxTransferRefundSimulateResponse,
@@ -23572,7 +23859,7 @@ export const sandboxTransferRefundSimulate: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7744, __c242, 0) as any as S.Schema<SandboxTransferRefundSimulateRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SandboxTransferRefundSimulateResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SandboxTransferRefundSimulateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23582,7 +23869,7 @@ export const sandboxTransferRefundSimulate: API.OperationMethod<
 }));
 
 export type SandboxTransferSimulateError = PlaidOpError;
-/** Simulate a transfer event in Sandbox Use the `/sandbox/transfer/simulate` endpoint to simulate a transfer event in the Sandbox environment. Note that while an event will be simulated and will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, no transactions will actually take place and funds will not move between accounts, even within the Sandbox. */
+/** Simulate a transfer event in Sandbox Use the `/sandbox/transfer/simulate` endpoint to simulate a transfer event in the Sandbox environment. The event will appear when using endpoints such as `/transfer/event/sync` or `/transfer/event/list`, and Plaid Ledger balances will change as they would for the same event in Production. The balance of the end user's account will not change, and no transaction will be added to that account. */
 export const sandboxTransferSimulate: API.OperationMethod<
   SandboxTransferSimulateRequest,
   SandboxTransferSimulateResponse,
@@ -23590,7 +23877,7 @@ export const sandboxTransferSimulate: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7776, __c243, 0) as any as S.Schema<SandboxTransferSimulateRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SandboxTransferSimulateResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SandboxTransferSimulateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23626,7 +23913,7 @@ export const sandboxTransferTestClockAdvance: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7840, __c245, 0) as any as S.Schema<SandboxTransferTestClockAdvanceRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SandboxTransferTestClockAdvanceResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SandboxTransferTestClockAdvanceResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23662,7 +23949,7 @@ export const sandboxUserResetLogin: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7904, __c247, 0) as any as S.Schema<SandboxUserResetLoginRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SandboxUserResetLoginResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SandboxUserResetLoginResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23716,7 +24003,7 @@ export const sendUserAccountSessionEvent: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8001, __c250, 1) as any as S.Schema<SendUserAccountSessionEventRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<UserAccountSessionEventSendResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<UserAccountSessionEventSendResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23733,8 +24020,8 @@ export const setProcessorTokenPermissions: API.OperationMethod<
   SetProcessorTokenPermissionsError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<SetProcessorTokenPermissionsRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<ProcessorTokenPermissionsSetResponse>,
+  input: __S(8128, __c254, 0) as any as S.Schema<SetProcessorTokenPermissionsRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<ProcessorTokenPermissionsSetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23751,8 +24038,8 @@ export const signalDecisionReport: API.OperationMethod<
   SignalDecisionReportError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<SignalDecisionReportRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SignalDecisionReportResponse>,
+  input: __S(8160, __c255, 0) as any as S.Schema<SignalDecisionReportRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SignalDecisionReportResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23769,8 +24056,8 @@ export const signalEvaluate: API.OperationMethod<
   SignalEvaluateError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<SignalEvaluateRequest>,
-  output: __S(8130, __c254, 2) as any as S.Schema<SignalEvaluateResponse>,
+  input: __S(8192, __c256, 0) as any as S.Schema<SignalEvaluateRequest>,
+  output: __S(8194, __c256, 2) as any as S.Schema<SignalEvaluateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23787,8 +24074,8 @@ export const signalPrepare: API.OperationMethod<
   SignalPrepareError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<SignalPrepareRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SignalPrepareResponse>,
+  input: __S(8224, __c257, 0) as any as S.Schema<SignalPrepareRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SignalPrepareResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23805,8 +24092,8 @@ export const signalReturnReport: API.OperationMethod<
   SignalReturnReportError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<SignalReturnReportRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SignalReturnReportResponse>,
+  input: __S(8256, __c258, 0) as any as S.Schema<SignalReturnReportRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SignalReturnReportResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23823,8 +24110,8 @@ export const signalSchedule: API.OperationMethod<
   SignalScheduleError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<SignalScheduleRequest>,
-  output: __S(8227, __c257, 3) as any as S.Schema<SignalScheduleResponse>,
+  input: __S(8288, __c259, 0) as any as S.Schema<SignalScheduleRequest>,
+  output: __S(8291, __c259, 3) as any as S.Schema<SignalScheduleResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23841,8 +24128,8 @@ export const submitTransferDiligence: API.OperationMethod<
   SubmitTransferDiligenceError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8259, __c258, 3) as any as S.Schema<SubmitTransferDiligenceRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<TransferDiligenceSubmitResponse>,
+  input: __S(8323, __c260, 3) as any as S.Schema<SubmitTransferDiligenceRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<TransferDiligenceSubmitResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23859,8 +24146,8 @@ export const submitTransferPlatformRequirement: API.OperationMethod<
   SubmitTransferPlatformRequirementError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8322, __c260, 2) as any as S.Schema<SubmitTransferPlatformRequirementRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<TransferPlatformRequirementSubmitResponse>,
+  input: __S(8386, __c262, 2) as any as S.Schema<SubmitTransferPlatformRequirementRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<TransferPlatformRequirementSubmitResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23877,8 +24164,8 @@ export const subscribeIssue: API.OperationMethod<
   SubscribeIssueError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<SubscribeIssueRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<IssuesSubscribeResponse>,
+  input: __S(8416, __c263, 0) as any as S.Schema<SubscribeIssueRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<IssuesSubscribeResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23895,7 +24182,7 @@ export const syncBankTransferEvent: API.OperationMethod<
   SyncBankTransferEventError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<SyncBankTransferEventRequest>,
+  input: __S(8448, __c264, 0) as any as S.Schema<SyncBankTransferEventRequest>,
   output: __S(3972, __c124, 4) as any as S.Schema<BankTransferEventSyncResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -23913,8 +24200,8 @@ export const syncProcessorTransaction: API.OperationMethod<
   SyncProcessorTransactionError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<SyncProcessorTransactionRequest>,
-  output: __S(8417, __c263, 1) as any as S.Schema<ProcessorTransactionsSyncResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<SyncProcessorTransactionRequest>,
+  output: __S(8513, __c266, 1) as any as S.Schema<ProcessorTransactionsSyncResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23950,7 +24237,7 @@ export const terminateItemProduct: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8608, __c269, 0) as any as S.Schema<TerminateItemProductRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<ItemProductsTerminateResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<ItemProductsTerminateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -23968,7 +24255,7 @@ export const terminateUserProduct: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8640, __c270, 0) as any as S.Schema<TerminateUserProductRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<UserProductsTerminateResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<UserProductsTerminateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24022,7 +24309,7 @@ export const transferLedgerDeposit: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8736, __c273, 0) as any as S.Schema<TransferLedgerDepositRequest>,
-  output: __S(2880, __c90, 0) as any as S.Schema<TransferLedgerDepositResponse>,
+  output: __S(2848, __c89, 0) as any as S.Schema<TransferLedgerDepositResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24040,7 +24327,7 @@ export const transferLedgerDistribute: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8768, __c274, 0) as any as S.Schema<TransferLedgerDistributeRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<TransferLedgerDistributeResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<TransferLedgerDistributeResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24058,7 +24345,7 @@ export const transferLedgerWithdraw: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8800, __c275, 0) as any as S.Schema<TransferLedgerWithdrawRequest>,
-  output: __S(2880, __c90, 0) as any as S.Schema<TransferLedgerWithdrawResponse>,
+  output: __S(2848, __c89, 0) as any as S.Schema<TransferLedgerWithdrawResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24086,15 +24373,15 @@ export const transferMigrateAccount: API.OperationMethod<
 }));
 
 export type TransferReturnRecoverError = PlaidOpError;
-/** Report a return recovery Use the `/transfer/return/recover` endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer. Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer. This endpoint is available only if joint return recovery is enabled for your client. To enable it, contact your account manager. */
+/** Report a return recovery Use the `/transfer/return/recover` endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer. Recovery can be reported in full or in parts. Plaid debits your Ledger for at most the guaranteed amount of the original transfer. If a call would bring the total recovered past the guaranteed amount, only the remaining amount will be debited. If earlier calls already add up to the guaranteed amount, the call succeeds without a debit or a `client_return_recovered` event. This endpoint is available only if joint return recovery is enabled for your client. To enable it, contact your account manager. */
 export const transferReturnRecover: API.OperationMethod<
   TransferReturnRecoverRequest,
   TransferReturnRecoverResponse,
   TransferReturnRecoverError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8864, __c277, 0) as any as S.Schema<TransferReturnRecoverRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<TransferReturnRecoverResponse>,
+  input: __S(8928, __c279, 0) as any as S.Schema<TransferReturnRecoverRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<TransferReturnRecoverResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24111,8 +24398,8 @@ export const unlinkItemApplication: API.OperationMethod<
   UnlinkItemApplicationError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8928, __c279, 0) as any as S.Schema<UnlinkItemApplicationRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<ItemApplicationUnlinkResponse>,
+  input: __S(8960, __c280, 0) as any as S.Schema<UnlinkItemApplicationRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<ItemApplicationUnlinkResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24129,8 +24416,8 @@ export const unregisterCraLoan: API.OperationMethod<
   UnregisterCraLoanError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8962, __c280, 2) as any as S.Schema<UnregisterCraLoanRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<CraLoanUnregisterResponse>,
+  input: __S(8994, __c281, 2) as any as S.Schema<UnregisterCraLoanRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<CraLoanUnregisterResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24147,8 +24434,8 @@ export const updateCraLoan: API.OperationMethod<
   UpdateCraLoanError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8997, __c281, 5) as any as S.Schema<UpdateCraLoanRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<CraLoansUpdateResponse>,
+  input: __S(9029, __c282, 5) as any as S.Schema<UpdateCraLoanRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<CraLoansUpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24165,7 +24452,7 @@ export const updateCraServicingSubscription: API.OperationMethod<
   UpdateCraServicingSubscriptionError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9024, __c282, 0) as any as S.Schema<UpdateCraServicingSubscriptionRequest>,
+  input: __S(9056, __c283, 0) as any as S.Schema<UpdateCraServicingSubscriptionRequest>,
   output: __S(2656, __c83, 0) as any as S.Schema<CraServicingSubscriptionUpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
@@ -24183,8 +24470,8 @@ export const updateCreditPayrollIncomeParsingConfig: API.OperationMethod<
   UpdateCreditPayrollIncomeParsingConfigError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9056, __c283, 0) as any as S.Schema<UpdateCreditPayrollIncomeParsingConfigRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<CreditPayrollIncomeParsingConfigUpdateResponse>,
+  input: __S(9088, __c284, 0) as any as S.Schema<UpdateCreditPayrollIncomeParsingConfigRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<CreditPayrollIncomeParsingConfigUpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24201,8 +24488,8 @@ export const updateItemApplicationScope: API.OperationMethod<
   UpdateItemApplicationScopeError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9089, __c284, 1) as any as S.Schema<UpdateItemApplicationScopeRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<ItemApplicationScopesUpdateResponse>,
+  input: __S(9121, __c285, 1) as any as S.Schema<UpdateItemApplicationScopeRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<ItemApplicationScopesUpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24219,8 +24506,8 @@ export const updateItemWebhook: API.OperationMethod<
   UpdateItemWebhookError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c285, 0) as any as S.Schema<UpdateItemWebhookRequest>,
-  output: __S(9121, __c285, 1) as any as S.Schema<ItemWebhookUpdateResponse>,
+  input: __S(9152, __c286, 0) as any as S.Schema<UpdateItemWebhookRequest>,
+  output: __S(9153, __c286, 1) as any as S.Schema<ItemWebhookUpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24237,8 +24524,8 @@ export const updateProcessorTokenWebhook: API.OperationMethod<
   UpdateProcessorTokenWebhookError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9152, __c286, 0) as any as S.Schema<UpdateProcessorTokenWebhookRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<ProcessorTokenWebhookUpdateResponse>,
+  input: __S(9184, __c287, 0) as any as S.Schema<UpdateProcessorTokenWebhookRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<ProcessorTokenWebhookUpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24255,8 +24542,8 @@ export const updateSandboxCraCashflowUpdate: API.OperationMethod<
   UpdateSandboxCraCashflowUpdateError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<UpdateSandboxCraCashflowUpdateRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<SandboxCraCashflowUpdatesUpdateResponse>,
+  input: __S(9216, __c288, 0) as any as S.Schema<UpdateSandboxCraCashflowUpdateRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<SandboxCraCashflowUpdatesUpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24273,8 +24560,8 @@ export const updateTransferOriginatorFundingAccount: API.OperationMethod<
   UpdateTransferOriginatorFundingAccountError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9216, __c288, 0) as any as S.Schema<UpdateTransferOriginatorFundingAccountRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<TransferOriginatorFundingAccountUpdateResponse>,
+  input: __S(9280, __c290, 0) as any as S.Schema<UpdateTransferOriginatorFundingAccountRequest>,
+  output: __S(11776, __c368, 0) as any as S.Schema<TransferOriginatorFundingAccountUpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24292,7 +24579,7 @@ export const updateUser: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9312, __c291, 0) as any as S.Schema<UpdateUserRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<UserUpdateResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<UserUpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24310,7 +24597,7 @@ export const updateWatchlistScreeningEntity: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9345, __c292, 1) as any as S.Schema<UpdateWatchlistScreeningEntityRequest>,
-  output: __S(10976, __c343, 0) as any as S.Schema<WatchlistScreeningEntityUpdateResponse>,
+  output: __S(11072, __c346, 0) as any as S.Schema<WatchlistScreeningEntityUpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24328,7 +24615,7 @@ export const updateWatchlistScreeningIndividual: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9377, __c293, 1) as any as S.Schema<UpdateWatchlistScreeningIndividualRequest>,
-  output: __S(11168, __c349, 0) as any as S.Schema<WatchlistScreeningIndividualUpdateResponse>,
+  output: __S(11264, __c352, 0) as any as S.Schema<WatchlistScreeningIndividualUpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24338,7 +24625,7 @@ export const updateWatchlistScreeningIndividual: API.OperationMethod<
 }));
 
 export type UploadProtectCashAdvanceFeedbackError = PlaidOpError;
-/** Upload a file of cash advance feedback Upload a CSV file of cash advance decision or repayment feedback. Each row is equivalent to one call to `/protect/cash_advance/decision/create` or `/protect/cash_advance/repayment/create`. Send the request as `multipart/form-data` with `client_id` and `secret` in the `PLAID-CLIENT-ID` and `PLAID-SECRET` headers. The file is accepted for asynchronous processing; the response contains a `request_id` and an `upload_id` that identifies the upload. */
+/** Upload a file of cash advance feedback Upload a CSV file of cash advance decision or repayment feedback. Each row is equivalent to one call to `/protect/cash_advance/decision/create` or `/protect/cash_advance/repayment/create`. Send the request as `multipart/form-data` with `client_id` and `secret` in the `PLAID-CLIENT-ID` and `PLAID-SECRET` headers. The file is accepted for asynchronous processing; the response contains a `request_id` and an `upload_id` that identifies the upload. The file must pass all of the following validations: - The header row has exactly the columns for the file's `feedback_type`. - Every row has the same number of columns as the header row. - At least half of the rows pass validation. - At least one user in the first 50 valid rows has a linked Item. A file that fails any of these validations is rejected with an `INVALID_REQUEST` error. In an accepted file, any rows that fail validation are skipped. For the CSV columns, see [Report advance outcomes](https://plaid.com/docs/protect/cash-advance-index/#report-advance-outcomes). */
 export const uploadProtectCashAdvanceFeedback: API.OperationMethod<
   UploadProtectCashAdvanceFeedbackRequest,
   ProtectCashAdvanceFeedbackUploadResponse,
@@ -24364,7 +24651,7 @@ export const uploadTransferDiligenceDocument: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9440, __c295, 0) as any as S.Schema<UploadTransferDiligenceDocumentRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<TransferDiligenceDocumentUploadResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<TransferDiligenceDocumentUploadResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24382,7 +24669,7 @@ export const userItemsAssociate: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9472, __c296, 0) as any as S.Schema<UserItemsAssociateRequest>,
-  output: __S(11680, __c365, 0) as any as S.Schema<UserItemsAssociateResponse>,
+  output: __S(11776, __c368, 0) as any as S.Schema<UserItemsAssociateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -24392,7 +24679,7 @@ export const userItemsAssociate: API.OperationMethod<
 }));
 
 export type VerifyAuthError = PlaidOpError;
-/** Verify auth data The `/auth/verify` endpoint verifies bank account and routing numbers and (optionally) account owner names against Plaid's database via [Database Auth](https://plaid.com/docs/auth/coverage/database-auth/). It can be used to verify account numbers that were not collected via the Plaid Link flow. This endpoint is currently in Early Availability; contact sales or your Plaid account manager to request access. */
+/** Verify auth data The `/auth/verify` endpoint verifies bank account and routing numbers and (optionally) account owner names against Plaid's database via [Database Auth](https://plaid.com/docs/auth/coverage/database-auth/). It can be used to verify account numbers that were not collected via the Plaid Link flow. `/auth/verify` supports US accounts only. This endpoint is currently in Early Availability; contact sales or your Plaid account manager to request access. */
 export const verifyAuth: API.OperationMethod<
   VerifyAuthRequest,
   AuthVerifyResponse,
@@ -24483,7 +24770,7 @@ function __c5(j: number): any {
           include_fast_report: S.optional(S.NullOr(S.Boolean)),
           products: S.optional(__S(32, __c1, 0)),
           add_ons: S.optional(__S(192, __c6, 0)),
-          user: S.optional(__S(5696, __c178, 0)),
+          user: S.optional(__S(5664, __c177, 0)),
           require_all_items: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "AssetReportCreateRequestOptions" });
@@ -24519,7 +24806,7 @@ function __c8(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           access_token: S.String.pipe(T.SensitiveValue({})),
-          options: S.optional(__S(11936, __c373, 0)),
+          options: S.optional(__S(12032, __c376, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/identity/documents/uploads/get", code: 200 })),
       ).annotate({ identifier: "GetIdentityDocumentsUploadRequest" });
     case 1:
@@ -24563,7 +24850,7 @@ function __c8(j: number): any {
         S.StructWithRest(
           S.Struct({
             risk_summary: S.optional(__S(258, __c8, 2)),
-            risk_signals: S.optional(__S(260, __c8, 4)),
+            risk_signals: S.NullOr(__S(260, __c8, 4)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -24583,7 +24870,7 @@ function __c8(j: number): any {
         S.StructWithRest(
           S.Struct({
             account_id: S.String,
-            balances: __S(11904, __c372, 0),
+            balances: __S(12000, __c375, 0),
             mask: S.NullOr(S.String),
             name: S.String,
             official_name: S.NullOr(S.String),
@@ -24591,13 +24878,13 @@ function __c8(j: number): any {
             subtype: S.NullOr(S.String),
             verification_status: S.optional(S.String),
             verification_name: S.optional(S.String),
-            verification_insights: S.optional(S.NullOr(__S(11842, __c370, 2))),
+            verification_insights: S.optional(S.NullOr(__S(11938, __c373, 2))),
             persistent_account_id: S.optional(S.String),
             apy: S.optional(S.NullOr(S.Number)),
             holder_category: S.optional(S.NullOr(S.String)),
             paired_account_id: S.optional(S.NullOr(S.String)),
-            owners: __S(5765, __c180, 5),
-            documents: S.optional(S.NullOr(__S(263, __c8, 7))),
+            owners: __S(5733, __c179, 5),
+            documents: S.NullOr(__S(263, __c8, 7)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -24609,7 +24896,7 @@ function __c8(j: number): any {
         S.StructWithRest(
           S.Struct({
             accounts: __S(265, __c8, 9),
-            item: __S(11872, __c371, 0),
+            item: __S(11968, __c374, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -24752,7 +25039,7 @@ function __c11(j: number): any {
           S.Struct({
             supports_international_payments: S.Boolean,
             supports_sepa_instant: S.Boolean,
-            maximum_payment_amount: S.optional(__S(9984, __c312, 0)),
+            maximum_payment_amount: S.optional(__S(9952, __c311, 0)),
             supports_refund_details: S.Boolean,
             standing_order_metadata: S.optional(S.NullOr(__S(359, __c11, 7))),
             supports_payment_consents: S.Boolean,
@@ -24820,7 +25107,7 @@ function __c13(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           access_token: S.String.pipe(T.SensitiveValue({})),
-          options: S.optional(__S(11936, __c373, 0)),
+          options: S.optional(__S(12032, __c376, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/investments/auth/get", code: 200 })),
       ).annotate({ identifier: "GetInvestmentsAuthRequest" });
     case 1:
@@ -24834,7 +25121,7 @@ function __c13(j: number): any {
             numbers: __S(616, __c19, 8),
             data_sources: __S(617, __c19, 9),
             account_details_401k: S.optional(__S(621, __c19, 13)),
-            item: __S(11872, __c371, 0),
+            item: __S(11968, __c374, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -24950,7 +25237,7 @@ function __c16(j: number): any {
             subtype: S.NullOr(S.String),
             verification_status: S.optional(S.String),
             verification_name: S.optional(S.String),
-            verification_insights: S.optional(S.NullOr(__S(11842, __c370, 2))),
+            verification_insights: S.optional(S.NullOr(__S(11938, __c373, 2))),
             persistent_account_id: S.optional(S.String),
             apy: S.optional(S.NullOr(S.Number)),
             holder_category: S.optional(S.NullOr(S.String)),
@@ -24979,7 +25266,7 @@ function __c17(j: number): any {
             unofficial_currency_code: S.NullOr(S.String),
             vested_quantity: S.optional(S.NullOr(S.Number)),
             vested_value: S.optional(S.NullOr(S.Number)),
-            tax_lots: __S(5921, __c185, 1),
+            tax_lots: __S(5889, __c184, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -25139,7 +25426,7 @@ function __c20(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           access_token: S.String.pipe(T.SensitiveValue({})),
-          options: S.optional(__S(11936, __c373, 0)),
+          options: S.optional(__S(12032, __c376, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/investments/holdings/get", code: 200 })),
       ).annotate({ identifier: "GetInvestmentsHoldingRequest" });
     case 1:
@@ -25149,7 +25436,7 @@ function __c20(j: number): any {
             accounts: __S(448, __c14, 0),
             holdings: __S(545, __c17, 1),
             securities: __S(484, __c15, 4),
-            item: __S(11872, __c371, 0),
+            item: __S(11968, __c374, 0),
             request_id: S.String,
             is_investments_fallback_item: S.optional(S.Boolean),
           }),
@@ -25175,7 +25462,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            item: __S(11872, __c371, 0),
+            item: __S(11968, __c374, 0),
             accounts: __S(448, __c14, 0),
             securities: __S(484, __c15, 4),
             investment_transactions: __S(577, __c18, 1),
@@ -25328,15 +25615,15 @@ function __c26(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           access_token: S.String.pipe(T.SensitiveValue({})),
-          options: S.optional(__S(11936, __c373, 0)),
+          options: S.optional(__S(12032, __c376, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/liabilities/get", code: 200 })),
       ).annotate({ identifier: "GetLiabilityRequest" });
     case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            accounts: __S(11808, __c369, 0),
-            item: __S(11872, __c371, 0),
+            accounts: __S(11904, __c372, 0),
+            item: __S(11968, __c374, 0),
             liabilities: __S(881, __c27, 17),
             request_id: S.String,
           }),
@@ -25412,7 +25699,7 @@ function __c27(j: number): any {
             origination_date: S.NullOr(S.String),
             origination_principal_amount: S.NullOr(S.Number),
             past_due_amount: S.NullOr(S.Number),
-            property_address: __S(13472, __c421, 0),
+            property_address: __S(13568, __c424, 0),
             ytd_interest_paid: S.NullOr(S.Number),
             ytd_principal_paid: S.NullOr(S.Number),
           }),
@@ -25478,7 +25765,7 @@ function __c27(j: number): any {
             pslf_status: __S(872, __c27, 8),
             repayment_plan: __S(873, __c27, 9),
             sequence_number: S.NullOr(S.String),
-            servicer_address: __S(5728, __c179, 0),
+            servicer_address: __S(5696, __c178, 0),
             ytd_interest_paid: S.NullOr(S.Number),
             ytd_principal_paid: S.NullOr(S.Number),
           }),
@@ -25618,6 +25905,7 @@ function __c28(j: number): any {
         S.Struct({
           requires_questions: S.optional(S.Unknown),
           requires_selections: S.optional(S.Unknown),
+          requires_recaptcha: S.optional(S.Unknown),
           requires_code: S.optional(S.Unknown),
           choose_device: S.optional(S.Unknown),
           requires_credentials: S.optional(S.Unknown),
@@ -25759,7 +26047,7 @@ function __c28(j: number): any {
             cra_update_results: __S(911, __c28, 15),
             bank_income_results: __S(913, __c28, 17),
             payroll_income_results: __S(915, __c28, 19),
-            document_income_results: S.NullOr(__S(13792, __c431, 0)),
+            document_income_results: S.NullOr(__S(13888, __c434, 0)),
             cra_document_upload_results: S.optional(S.NullOr(__S(916, __c28, 20))),
             cra_report_results: S.NullOr(__S(917, __c28, 21)),
           }),
@@ -25788,10 +26076,10 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            depository: S.optional(S.NullOr(__S(4737, __c148, 1))),
-            credit: S.optional(S.NullOr(__S(4738, __c148, 2))),
-            loan: S.optional(S.NullOr(__S(4738, __c148, 2))),
-            investment: S.optional(S.NullOr(__S(4738, __c148, 2))),
+            depository: S.optional(S.NullOr(__S(4705, __c147, 1))),
+            credit: S.optional(S.NullOr(__S(4706, __c147, 2))),
+            loan: S.optional(S.NullOr(__S(4706, __c147, 2))),
+            investment: S.optional(S.NullOr(__S(4706, __c147, 2))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -25804,7 +26092,7 @@ function __c28(j: number): any {
             webhook: S.NullOr(S.String),
             country_codes: __S(192, __c6, 0),
             language: S.NullOr(S.String),
-            institution_data: S.optional(S.NullOr(__S(4736, __c148, 0))),
+            institution_data: S.optional(S.NullOr(__S(4704, __c147, 0))),
             account_filters: S.optional(S.NullOr(__S(921, __c28, 25))),
             redirect_uri: S.NullOr(S.String),
             client_name: S.NullOr(S.String),
@@ -25864,18 +26152,12 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          include_website_analysis: S.optional(S.NullOr(S.Boolean)),
-          include_industry_classification: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "BusinessVerificationCreateRequestOptions" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
+          template_id: S.String,
           client_user_id: S.String,
           business: __S(929, __c29, 1),
-          options: S.optional(S.NullOr(__S(930, __c29, 2))),
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          is_idempotent: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/business_verification/create", code: 200 })),
       ).annotate({ identifier: "CreateBusinessVerificationRequest" });
   }
@@ -25883,6 +26165,16 @@ function __c29(j: number): any {
 function __c30(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            id: S.String,
+            version: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BusinessVerificationTemplateReference" });
+    case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -25927,7 +26219,7 @@ function __c31(j: number): any {
           S.Struct({
             name: S.NullOr(S.String),
             alternative_names: __S(32, __c1, 0),
-            address: __S(960, __c30, 0),
+            address: __S(961, __c30, 1),
             website: S.NullOr(S.String),
             phone_number: S.NullOr(S.String),
             email_address: S.NullOr(S.String),
@@ -26177,6 +26469,102 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
+            domain_created_at: S.NullOr(S.String),
+            domain_updated_at: S.NullOr(S.String),
+            domain_expires_at: S.NullOr(S.String),
+            registrar: S.NullOr(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BusinessWhoisRecord" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            is_valid: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BusinessWebsiteSSL" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            platform: S.String,
+            url: S.NullOr(S.String),
+            username: S.NullOr(S.String),
+            confidence: S.NullOr(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BusinessSocialProfile" });
+    case 2:
+      return S.Array(__S(1025, __c32, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            number: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BusinessReviewPhoneNumber" });
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            full: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BusinessReviewAddress" });
+    case 5:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            source: S.String,
+            url: S.NullOr(S.String),
+            confidence: S.NullOr(S.String),
+            rating: S.NullOr(S.Number),
+            review_count: S.NullOr(S.Number),
+            summary: S.NullOr(S.String),
+            listed_phone_number: S.NullOr(__S(1027, __c32, 3)),
+            listed_address: S.NullOr(__S(1028, __c32, 4)),
+            listed_website: S.NullOr(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BusinessReview" });
+    case 6:
+      return S.Array(__S(1029, __c32, 5));
+    case 7:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            score: S.NullOr(S.Number),
+            address: __S(1056, __c33, 0),
+            phone_number: __S(1056, __c33, 0),
+            email_address: __S(1056, __c33, 0),
+            website: __S(1056, __c33, 0),
+            is_parked: S.String,
+            email_is_deliverable: S.String,
+            website_build_status: S.NullOr(S.String),
+            whois_record: __S(1023, __c31, 31),
+            ssl: __S(1024, __c32, 0),
+            social_profiles: __S(1026, __c32, 2),
+            reviews: __S(1030, __c32, 6),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BusinessDetailsWebsiteAnalysis" });
+    case 8:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
             name: S.NullOr(S.String),
             alternative_names: __S(32, __c1, 0),
             entity_type: S.NullOr(S.String),
@@ -26190,15 +26578,12 @@ function __c31(j: number): any {
             registrations: __S(1016, __c31, 24),
             industry: __S(1020, __c31, 28),
             sec_registrations: __S(1022, __c31, 30),
+            website_analysis: S.NullOr(__S(1031, __c32, 7)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "BusinessDetails" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
+    case 9:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -26206,16 +26591,15 @@ function __c32(j: number): any {
             score: S.NullOr(S.Number),
             name: __S(1056, __c33, 0),
             address: __S(999, __c31, 7),
-            website: __S(1056, __c33, 0),
             tin: __S(1000, __c31, 8),
             officers: __S(1056, __c33, 0),
             registered_agent: __S(1056, __c33, 0),
-            business_details: __S(1023, __c31, 31),
+            business_details: __S(1032, __c32, 8),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "BusinessVerificationCheck" });
-    case 1:
+    case 10:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -26225,60 +26609,33 @@ function __c32(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "BusinessRiskCheck" });
-    case 2:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            domain_created_at: S.NullOr(S.String),
-            domain_updated_at: S.NullOr(S.String),
-            domain_expires_at: S.NullOr(S.String),
-            registrar: S.NullOr(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "BusinessWhoisRecord" });
-    case 3:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            is_valid: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "BusinessWebsiteSSL" });
-    case 4:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            is_parked: S.String,
-            email_is_deliverable: S.String,
-            website_build_status: S.NullOr(S.String),
-            whois_record: __S(1026, __c32, 2),
-            ssl: __S(1027, __c32, 3),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "BusinessWebsiteAnalysis" });
-    case 5:
+    case 11:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             status: S.String,
-            score: S.NullOr(S.Number),
-            address: __S(1056, __c33, 0),
-            phone_number: __S(1056, __c33, 0),
-            email_address: __S(1056, __c33, 0),
-            website: __S(1056, __c33, 0),
-            website_analysis: S.NullOr(__S(1028, __c32, 4)),
+            entity_watchlist_screening_id: S.NullOr(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
-      ).annotate({ identifier: "BusinessDigitalPresenceCheck" });
-    case 6:
+      ).annotate({ identifier: "BusinessWatchlistScreeningCheck" });
+    case 12:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            warning_code: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BusinessVerificationWarning" });
+    case 13:
+      return S.Array(__S(1036, __c32, 12));
+    case 14:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             id: S.String,
+            template: __S(960, __c30, 0),
             client_user_id: S.String,
             created_at: S.String,
             completed_at: S.NullOr(S.String),
@@ -26286,11 +26643,12 @@ function __c32(j: number): any {
             status: S.String,
             requested_checks: __S(994, __c31, 2),
             search_terms: __S(995, __c31, 3),
-            business_verification: S.NullOr(__S(1024, __c32, 0)),
-            risk_check: S.NullOr(__S(1025, __c32, 1)),
-            digital_presence_check: S.NullOr(__S(1029, __c32, 5)),
+            business_verification: S.NullOr(__S(1033, __c32, 9)),
+            risk_check: S.NullOr(__S(1034, __c32, 10)),
+            watchlist_screening: S.NullOr(__S(1035, __c32, 11)),
             request_id: S.String,
             shareable_url: S.NullOr(S.String),
+            warnings: __S(1037, __c32, 13),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -26461,7 +26819,7 @@ function __c38(j: number): any {
           created_at: S.String,
           recipient_id: S.String,
           reference: S.String,
-          constraints: __S(6083, __c190, 3),
+          constraints: __S(6051, __c189, 3),
           scopes: S.optional(__S(192, __c6, 0)),
           type: S.optional(S.String),
           payer_details: S.optional(S.NullOr(__S(1248, __c39, 0))),
@@ -26477,7 +26835,7 @@ function __c39(j: number): any {
         S.Struct({
           name: S.String,
           iban: S.NullOr(S.String),
-          bacs: S.NullOr(__S(10816, __c338, 0)),
+          bacs: S.NullOr(__S(10784, __c337, 0)),
         }),
       ).annotate({ identifier: "ExternalPaymentRefundDetails" });
   }
@@ -26496,7 +26854,7 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           payment_id: S.String,
-          amount: __S(6144, __c192, 0),
+          amount: __S(6112, __c191, 0),
           status: S.String,
           recipient_id: S.String,
           reference: S.String,
@@ -26504,7 +26862,7 @@ function __c40(j: number): any {
           last_status_update: S.String,
           schedule: S.optional(S.NullOr(__S(1312, __c41, 0))),
           refund_details: S.optional(S.NullOr(__S(1248, __c39, 0))),
-          bacs: S.NullOr(__S(10816, __c338, 0)),
+          bacs: S.NullOr(__S(10784, __c337, 0)),
           iban: S.NullOr(S.String),
           refund_ids: S.optional(S.NullOr(__S(32, __c1, 0))),
           amount_refunded: S.optional(__S(1344, __c42, 0)),
@@ -26567,9 +26925,9 @@ function __c43(j: number): any {
         S.Struct({
           recipient_id: S.String,
           name: S.String,
-          address: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          address: S.optional(S.NullOr(__S(6144, __c192, 0))),
           iban: S.optional(S.NullOr(S.String)),
-          bacs: S.optional(S.NullOr(__S(10816, __c338, 0))),
+          bacs: S.optional(S.NullOr(__S(10784, __c337, 0))),
           request_id: S.String,
         }),
       ).annotate({ identifier: "GetPaymentInitiationRecipientResponse" });
@@ -26589,7 +26947,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            account: __S(11776, __c368, 0),
+            account: __S(11872, __c371, 0),
             institution_id: S.String,
             request_id: S.String,
           }),
@@ -26612,10 +26970,10 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ach: S.NullOr(__S(12128, __c379, 0)),
-            eft: S.NullOr(__S(12129, __c379, 1)),
-            international: S.NullOr(__S(12130, __c379, 2)),
-            bacs: S.NullOr(__S(12131, __c379, 3)),
+            ach: S.NullOr(__S(12224, __c382, 0)),
+            eft: S.NullOr(__S(12225, __c382, 1)),
+            international: S.NullOr(__S(12226, __c382, 2)),
+            bacs: S.NullOr(__S(12227, __c382, 3)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -26626,7 +26984,7 @@ function __c45(j: number): any {
           S.Struct({
             request_id: S.String,
             numbers: __S(1441, __c45, 1),
-            account: __S(11776, __c368, 0),
+            account: __S(11872, __c371, 0),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -26654,7 +27012,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            account: __S(11776, __c368, 0),
+            account: __S(11872, __c371, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -26676,7 +27034,7 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            account: __S(13984, __c437, 0),
+            account: __S(14080, __c440, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -26877,7 +27235,7 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            account: __S(11776, __c368, 0),
+            account: __S(11872, __c371, 0),
             holdings: __S(545, __c17, 1),
             securities: __S(484, __c15, 4),
             owners: __S(609, __c19, 1),
@@ -26962,7 +27320,7 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            account: __S(11776, __c368, 0),
+            account: __S(11872, __c371, 0),
             liabilities: __S(881, __c27, 17),
             request_id: S.String,
           }),
@@ -27021,7 +27379,7 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            account: __S(11776, __c368, 0),
+            account: __S(11872, __c371, 0),
             transactions: __S(2017, __c63, 1),
             total_transactions: S.Number,
             request_id: S.String,
@@ -27045,11 +27403,11 @@ function __c63(j: number): any {
             category_id: S.optional(S.NullOr(S.String)),
             check_number: S.optional(S.NullOr(S.String)),
             date: S.String,
-            location: __S(5824, __c182, 0),
+            location: __S(5792, __c181, 0),
             name: S.String,
             merchant_name: S.optional(S.NullOr(S.String)),
             original_description: S.optional(S.NullOr(S.String)),
-            payment_meta: __S(5856, __c183, 0),
+            payment_meta: __S(5824, __c182, 0),
             pending: S.Boolean,
             pending_transaction_id: S.NullOr(S.String),
             account_owner: S.NullOr(S.String),
@@ -27061,11 +27419,11 @@ function __c63(j: number): any {
             authorized_datetime: S.NullOr(S.String),
             datetime: S.NullOr(S.String),
             payment_channel: S.String,
-            personal_finance_category: S.optional(S.NullOr(__S(12352, __c386, 0))),
-            business_finance_category: S.optional(S.NullOr(__S(12288, __c384, 0))),
+            personal_finance_category: S.NullOr(__S(12448, __c389, 0)),
+            business_finance_category: S.optional(S.NullOr(__S(12384, __c387, 0))),
             transaction_code: S.NullOr(S.String),
             personal_finance_category_icon_url: S.optional(S.String),
-            counterparties: S.optional(__S(12290, __c384, 2)),
+            counterparties: __S(12386, __c387, 2),
             merchant_entity_id: S.optional(S.NullOr(S.String)),
             merchant_category_code: S.optional(S.NullOr(S.String)),
             running_balance: S.optional(S.NullOr(S.Number)),
@@ -27145,7 +27503,7 @@ function __c66(j: number): any {
             last_amount: __S(2113, __c66, 1),
             is_active: S.Boolean,
             status: S.String,
-            personal_finance_category: S.optional(S.NullOr(__S(12352, __c386, 0))),
+            personal_finance_category: S.optional(S.NullOr(__S(12448, __c389, 0))),
             is_user_modified: S.Boolean,
             last_user_modified_datetime: S.optional(S.String),
           }),
@@ -27209,8 +27567,8 @@ function __c68(j: number): any {
             event_id: S.String,
             timestamp: S.String,
             event_type: S.optional(S.String),
-            trust_index: S.NullOr(__S(3618, __c113, 2)),
-            fraud_attributes: S.NullOr(__S(3872, __c121, 0)),
+            trust_index: S.NullOr(__S(3586, __c112, 2)),
+            fraud_attributes: S.NullOr(__S(3840, __c120, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -27225,7 +27583,7 @@ function __c68(j: number): any {
             signal_client_transaction_id: S.optional(S.NullOr(S.String)),
             internal_reference: S.optional(S.NullOr(S.String)),
             time: S.optional(S.NullOr(S.String)),
-            amount: S.optional(S.NullOr(__S(9280, __c290, 0))),
+            amount: S.optional(S.NullOr(__S(8896, __c278, 0))),
             item_id: S.optional(S.NullOr(S.String)),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -27240,7 +27598,7 @@ function __c68(j: number): any {
             report_confidence: S.String,
             report_type: S.String,
             report_source: S.String,
-            bank_account: S.NullOr(__S(9281, __c290, 1)),
+            bank_account: S.NullOr(__S(8897, __c278, 1)),
             ach_return_code: S.NullOr(S.String),
             notes: S.NullOr(S.String),
             created_at: S.String,
@@ -27294,7 +27652,7 @@ function __c70(j: number): any {
           products: __S(2272, __c71, 0),
           scope: S.Unknown,
           decision_stage: S.String,
-          consumer_report_permissible_purpose: S.Unknown,
+          consumer_report_permissible_purpose: S.optional(S.Unknown),
           client_report_id: S.optional(S.NullOr(S.String)),
           days_requested: S.optional(S.NullOr(S.Number)),
           days_required: S.optional(S.NullOr(S.Number)),
@@ -27395,10 +27753,10 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            accounts: __S(11808, __c369, 0),
+            accounts: __S(11904, __c372, 0),
             transactions: __S(2017, __c63, 1),
             total_transactions: S.Number,
-            item: __S(11872, __c371, 0),
+            item: __S(11968, __c374, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -27549,7 +27907,7 @@ function __c79(j: number): any {
             transfer_id: S.NullOr(S.String),
             failure_reason: S.NullOr(__S(2529, __c79, 1)),
             authorization_decision: S.NullOr(S.String),
-            authorization_decision_rationale: S.NullOr(__S(10080, __c315, 0)),
+            authorization_decision_rationale: S.NullOr(__S(10048, __c314, 0)),
             account_id: S.optional(S.NullOr(S.String)),
             origination_account_id: S.String,
             funding_account_id: S.String,
@@ -27557,13 +27915,13 @@ function __c79(j: number): any {
             mode: S.String,
             network: S.optional(S.String),
             ach_class: S.optional(S.String),
-            user: __S(10049, __c314, 1),
+            user: __S(10017, __c313, 1),
             description: S.String,
-            metadata: S.optional(S.NullOr(__S(9984, __c312, 0))),
+            metadata: S.optional(S.NullOr(__S(9952, __c311, 0))),
             iso_currency_code: S.String,
             require_guarantee: S.optional(S.NullOr(S.Boolean)),
             guarantee_decision: S.NullOr(S.String),
-            guarantee_decision_rationale: S.NullOr(__S(10080, __c315, 0)),
+            guarantee_decision_rationale: S.NullOr(__S(10048, __c314, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -27688,7 +28046,8 @@ function __c82(j: number): any {
           scope: S.String,
           cadence: S.optional(S.NullOr(S.String)),
           webhook: S.optional(S.String),
-          products: __S(2688, __c84, 0),
+          products: __S(2272, __c71, 0),
+          days_requested: S.optional(S.NullOr(S.Number)),
         }).pipe(T.Http({ method: "POST", uri: "/cra/servicing/subscription/create", code: 200 })),
       ).annotate({ identifier: "CreateCraServicingSubscriptionRequest" });
   }
@@ -27710,12 +28069,6 @@ function __c83(j: number): any {
 function __c84(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           client_id: S.optional(S.String),
@@ -27734,7 +28087,7 @@ function __c85(j: number): any {
         ),
       ).annotate({ identifier: "TransferPlatformRequirement" });
     case 2:
-      return S.Array(__S(2721, __c85, 1));
+      return S.Array(__S(2689, __c84, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -27742,7 +28095,7 @@ function __c85(j: number): any {
             client_id: S.String,
             transfer_diligence_status: S.String,
             company_name: S.String,
-            outstanding_requirements: S.optional(__S(2722, __c85, 2)),
+            outstanding_requirements: S.optional(__S(2690, __c84, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -27751,7 +28104,7 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            originator: __S(2723, __c85, 3),
+            originator: __S(2691, __c84, 3),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -27759,7 +28112,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "TransferOriginatorGetResponse" });
   }
 }
-function __c86(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27773,7 +28126,7 @@ function __c86(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            recurring_transfer: __S(10561, __c330, 1),
+            recurring_transfer: __S(10529, __c329, 1),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -27781,7 +28134,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "TransferRecurringGetResponse" });
   }
 }
-function __c87(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27793,7 +28146,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "GetTransferRefundRequest" });
   }
 }
-function __c88(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27805,7 +28158,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "GetTransferSweepRequest" });
   }
 }
-function __c89(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27833,20 +28186,20 @@ function __c89(j: number): any {
             trigger: S.optional(S.NullOr(S.String)),
             description: S.optional(S.String),
             network_trace_id: S.optional(S.NullOr(S.String)),
-            failure_reason: S.optional(S.NullOr(__S(2848, __c89, 0))),
+            failure_reason: S.optional(S.NullOr(__S(2816, __c88, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "TransferSweep" });
   }
 }
-function __c90(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            sweep: __S(2849, __c89, 1),
+            sweep: __S(2817, __c88, 1),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -27854,7 +28207,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "TransferSweepGetResponse" });
   }
 }
-function __c91(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27873,21 +28226,21 @@ function __c91(j: number): any {
             client_user_id: S.NullOr(S.String),
             created_at: S.String,
             updated_at: S.optional(S.String),
-            identity: S.optional(S.NullOr(__S(10693, __c334, 5))),
+            identity: S.optional(S.NullOr(__S(10661, __c333, 5))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "UserGetResponse" });
   }
 }
-function __c92(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          public_token: S.String,
+          public_token: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/user_account/session/get", code: 200 })),
       ).annotate({ identifier: "GetUserAccountSessionRequest" });
     case 1:
@@ -27918,8 +28271,8 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            name: S.optional(S.NullOr(__S(2945, __c92, 1))),
-            address: S.optional(S.NullOr(__S(2946, __c92, 2))),
+            name: S.optional(S.NullOr(__S(2913, __c91, 1))),
+            address: S.optional(S.NullOr(__S(2914, __c91, 2))),
             phone_number: S.optional(S.String),
             email: S.optional(S.NullOr(S.String)),
             date_of_birth: S.optional(S.NullOr(S.String)),
@@ -27940,7 +28293,7 @@ function __c92(j: number): any {
         ),
       ).annotate({ identifier: "UserAccountItem" });
     case 5:
-      return S.Array(__S(2948, __c92, 4));
+      return S.Array(__S(2916, __c91, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
@@ -27958,7 +28311,7 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ssn: S.optional(__S(2950, __c92, 6)),
+            ssn: S.optional(__S(2918, __c91, 6)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -27967,11 +28320,11 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            name: S.optional(__S(2950, __c92, 6)),
-            address: S.optional(__S(2950, __c92, 6)),
-            email: S.optional(__S(2950, __c92, 6)),
-            date_of_birth: S.optional(__S(2950, __c92, 6)),
-            official_document: S.optional(S.NullOr(__S(2951, __c92, 7))),
+            name: S.optional(__S(2918, __c91, 6)),
+            address: S.optional(__S(2918, __c91, 6)),
+            email: S.optional(__S(2918, __c91, 6)),
+            date_of_birth: S.optional(__S(2918, __c91, 6)),
+            official_document: S.optional(S.NullOr(__S(2919, __c91, 7))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -27982,9 +28335,9 @@ function __c92(j: number): any {
           S.Struct({
             idv_session_status: S.optional(S.String),
             link_session_id: S.NullOr(S.String),
-            identity: S.NullOr(__S(2947, __c92, 3)),
-            items: __S(2949, __c92, 5),
-            identity_edit_history: S.optional(S.NullOr(__S(2952, __c92, 8))),
+            identity: S.NullOr(__S(2915, __c91, 3)),
+            items: __S(2917, __c91, 5),
+            identity_edit_history: S.optional(S.NullOr(__S(2920, __c91, 8))),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -27992,7 +28345,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UserAccountSessionGetResponse" });
   }
 }
-function __c93(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28004,12 +28357,12 @@ function __c93(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/user/items/get", code: 200 })),
       ).annotate({ identifier: "GetUserItemRequest" });
     case 1:
-      return S.Array(__S(11872, __c371, 0));
+      return S.Array(__S(11968, __c374, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            items: __S(2977, __c93, 1),
+            items: __S(2945, __c92, 1),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -28017,7 +28370,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "UserItemsGetResponse" });
   }
 }
-function __c94(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28041,10 +28394,10 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            transaction_limit: __S(3009, __c94, 1),
-            daily_limit: S.NullOr(__S(3009, __c94, 1)),
-            weekly_limit: S.NullOr(__S(3009, __c94, 1)),
-            monthly_limit: S.NullOr(__S(3009, __c94, 1)),
+            transaction_limit: __S(2977, __c93, 1),
+            daily_limit: S.NullOr(__S(2977, __c93, 1)),
+            weekly_limit: S.NullOr(__S(2977, __c93, 1)),
+            monthly_limit: S.NullOr(__S(2977, __c93, 1)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -28053,7 +28406,7 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            guarantee_limits: __S(3010, __c94, 2),
+            guarantee_limits: __S(2978, __c93, 2),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -28061,7 +28414,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "UserTransferLimitsGetResponse" });
   }
 }
-function __c95(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28073,78 +28426,19 @@ function __c95(j: number): any {
       ).annotate({ identifier: "GetWalletRequest" });
   }
 }
-function __c96(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          transaction_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/wallet/transaction/get", code: 200 })),
-      ).annotate({ identifier: "GetWalletTransactionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          transaction_id: S.String,
-          wallet_id: S.String,
-          reference: S.String,
-          type: S.String,
-          scheme: S.optional(S.NullOr(S.String)),
-          amount: __S(11553, __c361, 1),
-          counterparty: __S(3105, __c97, 1),
-          status: S.String,
-          created_at: S.String,
-          last_status_update: S.String,
-          payee_verification_status: S.optional(S.NullOr(S.String)),
-          payment_id: S.optional(S.NullOr(S.String)),
-          failure_reason: S.optional(S.NullOr(S.String)),
-          error: S.optional(S.NullOr(__S(64, __c2, 0))),
-          related_transactions: S.optional(__S(3107, __c97, 3)),
-          request_id: S.String,
-        }),
-      ).annotate({ identifier: "GetWalletTransactionResponse" });
+          payee_verification_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/wallet/payee/verification/get", code: 200 })),
+      ).annotate({ identifier: "GetWalletPayeeVerificationRequest" });
   }
 }
-function __c97(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            bacs: S.optional(__S(10816, __c338, 0)),
-            international: S.optional(S.NullOr(__S(11552, __c361, 0))),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "WalletTransactionCounterpartyNumbersInResponse" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            name: S.String,
-            numbers: __S(3104, __c97, 0),
-            address: S.optional(S.NullOr(__S(6176, __c193, 0))),
-            date_of_birth: S.optional(S.NullOr(S.String)),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "WalletTransactionCounterpartyInResponse" });
-    case 2:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            id: S.optional(S.String),
-            type: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "WalletTransactionRelation" });
-    case 3:
-      return S.Array(__S(3106, __c97, 2));
-  }
-}
-function __c98(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28166,6 +28460,77 @@ function __c98(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CreditRelayCreateResponse" });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          transaction_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/wallet/transaction/get", code: 200 })),
+      ).annotate({ identifier: "GetWalletTransactionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          transaction_id: S.String,
+          wallet_id: S.String,
+          reference: S.String,
+          type: S.String,
+          scheme: S.optional(S.NullOr(S.String)),
+          amount: __S(11648, __c364, 0),
+          counterparty: __S(3137, __c98, 1),
+          status: S.String,
+          created_at: S.String,
+          last_status_update: S.String,
+          payee_verification_status: S.optional(S.NullOr(S.String)),
+          payment_id: S.optional(S.NullOr(S.String)),
+          failure_reason: S.optional(S.NullOr(S.String)),
+          error: S.optional(S.NullOr(__S(64, __c2, 0))),
+          related_transactions: S.optional(__S(3139, __c98, 3)),
+          request_id: S.String,
+        }),
+      ).annotate({ identifier: "GetWalletTransactionResponse" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            bacs: S.optional(__S(10784, __c337, 0)),
+            international: S.optional(S.NullOr(__S(10976, __c343, 0))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "WalletTransactionCounterpartyNumbersInResponse" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            name: S.String,
+            numbers: __S(3136, __c98, 0),
+            address: S.optional(S.NullOr(__S(6144, __c192, 0))),
+            date_of_birth: S.optional(S.NullOr(S.String)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "WalletTransactionCounterpartyInResponse" });
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            id: S.optional(S.String),
+            type: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "WalletTransactionRelation" });
+    case 3:
+      return S.Array(__S(3138, __c98, 2));
   }
 }
 function __c99(j: number): any {
@@ -28206,7 +28571,7 @@ function __c101(j: number): any {
             lists_enabled: __S(192, __c6, 0),
             name: S.String,
             name_sensitivity: S.String,
-            audit_trail: __S(11008, __c344, 0),
+            audit_trail: __S(11104, __c347, 0),
             is_archived: S.Boolean,
             request_id: S.String,
           }),
@@ -28289,7 +28654,7 @@ function __c105(j: number): any {
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           access_token: S.String.pipe(T.SensitiveValue({})),
           user: S.optional(__S(3425, __c107, 1)),
-          options: S.optional(__S(11936, __c373, 0)),
+          options: S.optional(__S(12032, __c376, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/identity/match", code: 200 })),
       ).annotate({ identifier: "IdentityMatchRequest" });
     case 1:
@@ -28299,7 +28664,7 @@ function __c105(j: number): any {
         S.StructWithRest(
           S.Struct({
             accounts: __S(3361, __c105, 1),
-            item: __S(11872, __c371, 0),
+            item: __S(11968, __c374, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -28374,7 +28739,7 @@ function __c107(j: number): any {
         S.StructWithRest(
           S.Struct({
             account_id: S.String,
-            balances: __S(11904, __c372, 0),
+            balances: __S(12000, __c375, 0),
             mask: S.NullOr(S.String),
             name: S.String,
             official_name: S.NullOr(S.String),
@@ -28382,7 +28747,7 @@ function __c107(j: number): any {
             subtype: S.NullOr(S.String),
             verification_status: S.optional(S.String),
             verification_name: S.optional(S.String),
-            verification_insights: S.optional(S.NullOr(__S(11842, __c370, 2))),
+            verification_insights: S.optional(S.NullOr(__S(11938, __c373, 2))),
             persistent_account_id: S.optional(S.String),
             apy: S.optional(S.NullOr(S.Number)),
             holder_category: S.optional(S.NullOr(S.String)),
@@ -28495,35 +28860,12 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          public_token: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/item/public_token/exchange", code: 200 })),
-      ).annotate({ identifier: "ItemPublicTokenExchangeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            access_token: S.String.pipe(T.SensitiveValue({})),
-            item_id: S.String,
-            request_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ItemPublicTokenExchangeResponse" });
-  }
-}
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           email_address: S.optional(S.String),
           phone_number: S.optional(S.NullOr(S.String)),
           date_of_birth: S.optional(S.String),
-          name: S.optional(S.NullOr(__S(3840, __c120, 0))),
-          address: S.optional(S.NullOr(__S(3808, __c119, 0))),
-          id_number: S.optional(S.NullOr(__S(3776, __c118, 0))),
+          name: S.optional(S.NullOr(__S(3808, __c119, 0))),
+          address: S.optional(S.NullOr(__S(3776, __c118, 0))),
+          id_number: S.optional(S.NullOr(__S(3744, __c117, 0))),
           client_user_id: S.optional(S.NullOr(S.String)),
           ip_address: S.optional(S.NullOr(S.String)),
         }),
@@ -28537,7 +28879,7 @@ function __c112(j: number): any {
           template_id: S.String,
           language: S.optional(S.NullOr(S.String)),
           gave_consent: S.Boolean,
-          user: S.optional(S.NullOr(__S(3584, __c112, 0))),
+          user: S.optional(S.NullOr(__S(3552, __c111, 0))),
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           is_idempotent: S.optional(S.NullOr(S.Boolean)),
@@ -28545,7 +28887,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "CreateIdentityVerificationRequest" });
   }
 }
-function __c113(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28560,8 +28902,8 @@ function __c113(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            device_and_connection: S.optional(S.NullOr(__S(3616, __c113, 0))),
-            bank_account_insights: S.optional(S.NullOr(__S(3616, __c113, 0))),
+            device_and_connection: S.optional(S.NullOr(__S(3584, __c112, 0))),
+            bank_account_insights: S.optional(S.NullOr(__S(3584, __c112, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -28572,26 +28914,16 @@ function __c113(j: number): any {
           S.Struct({
             score: S.Number,
             model: S.String,
-            subscores: S.NullOr(__S(3617, __c113, 1)),
+            subscores: S.NullOr(__S(3585, __c112, 1)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "TrustIndex" });
   }
 }
-function __c114(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            id: S.String,
-            version: S.Number,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "IdentityVerificationTemplateReference" });
-    case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28599,14 +28931,14 @@ function __c114(j: number): any {
             date_of_birth: S.NullOr(S.String),
             ip_address: S.NullOr(S.String),
             email_address: S.NullOr(S.String),
-            name: S.NullOr(__S(3744, __c117, 0)),
-            address: S.NullOr(__S(960, __c30, 0)),
-            id_number: S.NullOr(__S(3776, __c118, 0)),
+            name: S.NullOr(__S(3712, __c116, 0)),
+            address: S.NullOr(__S(961, __c30, 1)),
+            id_number: S.NullOr(__S(3744, __c117, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "IdentityVerificationUserData" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28621,7 +28953,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "IdentityVerificationStepSummary" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28634,7 +28966,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PhysicalDocumentImages" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28647,7 +28979,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "IdentityVerificationDocumentAddressResponse" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28658,13 +28990,13 @@ function __c114(j: number): any {
             issuing_country: S.String,
             issuing_region: S.NullOr(S.String),
             date_of_birth: S.NullOr(S.String),
-            address: S.NullOr(__S(3652, __c114, 4)),
-            name: S.optional(S.NullOr(__S(3744, __c117, 0))),
+            address: S.NullOr(__S(3619, __c113, 3)),
+            name: S.optional(S.NullOr(__S(3712, __c116, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PhysicalDocumentExtractedData" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28676,7 +29008,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PhysicalDocumentExtractedDataAnalysis" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28691,7 +29023,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "FraudAnalysisDetails" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28702,7 +29034,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ImageQualityDetails" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28711,7 +29043,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "HumanReview" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28733,48 +29065,48 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "AAMVAAnalysis" });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             authenticity: S.String,
             image_quality: S.String,
-            extracted_data: S.NullOr(__S(3654, __c114, 6)),
-            fraud_analysis_details: S.NullOr(__S(3655, __c114, 7)),
-            image_quality_details: S.NullOr(__S(3656, __c114, 8)),
-            human_review: S.optional(S.NullOr(__S(3657, __c114, 9))),
-            aamva_verification: S.NullOr(__S(3658, __c114, 10)),
+            extracted_data: S.NullOr(__S(3621, __c113, 5)),
+            fraud_analysis_details: S.NullOr(__S(3622, __c113, 6)),
+            image_quality_details: S.NullOr(__S(3623, __c113, 7)),
+            human_review: S.optional(S.NullOr(__S(3624, __c113, 8))),
+            aamva_verification: S.NullOr(__S(3625, __c113, 9)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "DocumentAnalysis" });
-    case 12:
+    case 11:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             status: S.String,
             attempt: S.Number,
-            images: __S(3651, __c114, 3),
-            extracted_data: S.NullOr(__S(3653, __c114, 5)),
-            analysis: __S(3659, __c114, 11),
+            images: __S(3618, __c113, 2),
+            extracted_data: S.NullOr(__S(3620, __c113, 4)),
+            analysis: __S(3626, __c113, 10),
             redacted_at: S.NullOr(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "DocumentaryVerificationDocument" });
+    case 12:
+      return S.Array(__S(3627, __c113, 11));
     case 13:
-      return S.Array(__S(3660, __c114, 12));
-    case 14:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             status: S.String,
-            documents: __S(3661, __c114, 13),
+            documents: __S(3628, __c113, 12),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "DocumentaryVerification" });
-    case 15:
+    case 14:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28784,7 +29116,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SelfieCapture" });
-    case 16:
+    case 15:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28796,7 +29128,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SelfieAgeCheck" });
-    case 17:
+    case 16:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28816,43 +29148,43 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SelfieAnalysisFacialAnalysis" });
-    case 18:
+    case 17:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             document_comparison: S.String,
             liveness_check: S.String,
-            age_check: S.optional(S.NullOr(__S(3664, __c114, 16))),
-            facial_analysis: S.optional(S.NullOr(__S(3665, __c114, 17))),
+            age_check: S.optional(S.NullOr(__S(3631, __c113, 15))),
+            facial_analysis: S.optional(S.NullOr(__S(3632, __c113, 16))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SelfieAnalysis" });
-    case 19:
+    case 18:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             status: S.String,
             attempt: S.Number,
-            capture: __S(3663, __c114, 15),
-            analysis: __S(3666, __c114, 18),
+            capture: __S(3630, __c113, 14),
+            analysis: __S(3633, __c113, 17),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SelfieCheckSelfie" });
+    case 19:
+      return S.Array(__S(3634, __c113, 18));
     case 20:
-      return S.Array(__S(3667, __c114, 19));
-    case 21:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             status: S.String,
-            selfies: __S(3668, __c114, 20),
+            selfies: __S(3635, __c113, 19),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SelfieCheck" });
-    case 22:
+    case 21:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28866,7 +29198,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "KYCCheckDetailsInternationalAddress" });
-    case 23:
+    case 22:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28877,12 +29209,12 @@ function __c114(j: number): any {
             city: S.optional(S.String),
             region: S.optional(S.String),
             postal_code: S.optional(S.String),
-            international_details: S.optional(S.NullOr(__S(3670, __c114, 22))),
+            international_details: S.optional(S.NullOr(__S(3637, __c113, 21))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "KYCCheckAddressSummary" });
-    case 24:
+    case 23:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28893,7 +29225,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "KYCCheckNameSummary" });
-    case 25:
+    case 24:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28905,7 +29237,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "KYCCheckDateOfBirthSummary" });
-    case 26:
+    case 25:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28919,17 +29251,17 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "KYCCheckSSAAnalysis" });
-    case 27:
+    case 26:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             summary: S.String,
-            ssa_verification: S.NullOr(__S(3674, __c114, 26)),
+            ssa_verification: S.NullOr(__S(3641, __c113, 25)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "KYCCheckIDNumberSummary" });
-    case 28:
+    case 27:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28939,21 +29271,21 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "KYCCheckPhoneSummary" });
-    case 29:
+    case 28:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             status: S.String,
-            address: __S(3671, __c114, 23),
-            name: __S(3672, __c114, 24),
-            date_of_birth: __S(3673, __c114, 25),
-            id_number: __S(3675, __c114, 27),
-            phone_number: __S(3676, __c114, 28),
+            address: __S(3638, __c113, 22),
+            name: __S(3639, __c113, 23),
+            date_of_birth: __S(3640, __c113, 24),
+            id_number: __S(3642, __c113, 26),
+            phone_number: __S(3643, __c113, 27),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "KYCCheckDetails" });
-    case 30:
+    case 29:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28965,7 +29297,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RiskCheckBehavior" });
-    case 31:
+    case 30:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -28988,11 +29320,7 @@ function __c114(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RiskCheckEmail" });
-  }
-}
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
+    case 31:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -29003,7 +29331,11 @@ function __c115(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RiskCheckPhone" });
-    case 1:
+  }
+}
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -29016,9 +29348,9 @@ function __c115(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RiskCheckDevice" });
+    case 1:
+      return S.Array(__S(3648, __c114, 0));
     case 2:
-      return S.Array(__S(3681, __c115, 1));
-    case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -29027,19 +29359,19 @@ function __c115(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SyntheticFraud" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             score: S.Number,
             risk_level: S.optional(S.String),
-            first_party_synthetic_fraud: S.optional(S.NullOr(__S(3683, __c115, 3))),
-            third_party_synthetic_fraud: S.optional(S.NullOr(__S(3683, __c115, 3))),
+            first_party_synthetic_fraud: S.optional(S.NullOr(__S(3650, __c114, 2))),
+            third_party_synthetic_fraud: S.optional(S.NullOr(__S(3650, __c114, 2))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RiskCheckSyntheticIdentity" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -29049,17 +29381,17 @@ function __c115(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RiskCheckStolenIdentity" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            synthetic_identity: S.NullOr(__S(3684, __c115, 4)),
-            stolen_identity: S.NullOr(__S(3685, __c115, 5)),
+            synthetic_identity: S.NullOr(__S(3651, __c114, 3)),
+            stolen_identity: S.NullOr(__S(3652, __c114, 4)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RiskCheckIdentityAbuseSignals" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -29069,7 +29401,7 @@ function __c115(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RiskCheckNetwork" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -29080,26 +29412,26 @@ function __c115(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RiskCheckFacialDuplicate" });
+    case 8:
+      return S.Array(__S(3655, __c114, 7));
     case 9:
-      return S.Array(__S(3688, __c115, 8));
-    case 10:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             status: S.String,
-            behavior: S.NullOr(__S(3678, __c114, 30)),
-            email: S.NullOr(__S(3679, __c114, 31)),
-            phone: S.NullOr(__S(3680, __c115, 0)),
-            devices: __S(3682, __c115, 2),
-            identity_abuse_signals: S.NullOr(__S(3686, __c115, 6)),
-            network: S.optional(S.NullOr(__S(3687, __c115, 7))),
-            facial_duplicates: __S(3689, __c115, 9),
+            behavior: S.NullOr(__S(3645, __c113, 29)),
+            email: S.NullOr(__S(3646, __c113, 30)),
+            phone: S.NullOr(__S(3647, __c113, 31)),
+            devices: __S(3649, __c114, 1),
+            identity_abuse_signals: S.NullOr(__S(3653, __c114, 5)),
+            network: S.optional(S.NullOr(__S(3654, __c114, 6))),
+            facial_duplicates: __S(3656, __c114, 8),
             trust_index_score: S.NullOr(S.Number),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RiskCheckDetails" });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -29115,33 +29447,33 @@ function __c115(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SMSVerification" });
+    case 11:
+      return S.Array(__S(3658, __c114, 10));
     case 12:
-      return S.Array(__S(3691, __c115, 11));
-    case 13:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             status: S.String,
-            verifications: __S(3692, __c115, 12),
+            verifications: __S(3659, __c114, 11),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "VerifySMSDetails" });
-    case 14:
+    case 13:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             event_id: S.String,
             timestamp: S.String,
-            trust_index: S.NullOr(__S(3618, __c113, 2)),
-            fraud_attributes: S.NullOr(__S(3872, __c121, 0)),
+            trust_index: S.NullOr(__S(3586, __c112, 2)),
+            fraud_attributes: S.NullOr(__S(3840, __c120, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "IDVProtectEvent" });
   }
 }
-function __c116(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29153,20 +29485,20 @@ function __c116(j: number): any {
             completed_at: S.NullOr(S.String),
             previous_attempt_id: S.NullOr(S.String),
             shareable_url: S.NullOr(S.String),
-            template: __S(3648, __c114, 0),
-            user: __S(3649, __c114, 1),
+            template: __S(960, __c30, 0),
+            user: __S(3616, __c113, 0),
             status: S.String,
-            steps: __S(3650, __c114, 2),
-            documentary_verification: S.NullOr(__S(3662, __c114, 14)),
-            selfie_check: S.NullOr(__S(3669, __c114, 21)),
-            kyc_check: S.NullOr(__S(3677, __c114, 29)),
-            risk_check: S.NullOr(__S(3690, __c115, 10)),
-            verify_sms: S.NullOr(__S(3693, __c115, 13)),
+            steps: __S(3617, __c113, 1),
+            documentary_verification: S.NullOr(__S(3629, __c113, 13)),
+            selfie_check: S.NullOr(__S(3636, __c113, 20)),
+            kyc_check: S.NullOr(__S(3644, __c113, 28)),
+            risk_check: S.NullOr(__S(3657, __c114, 9)),
+            verify_sms: S.NullOr(__S(3660, __c114, 12)),
             watchlist_screening_id: S.NullOr(S.String),
             beacon_user_id: S.NullOr(S.String),
             user_id: S.NullOr(S.String),
             redacted_at: S.NullOr(S.String),
-            latest_scored_protect_event: S.optional(S.NullOr(__S(3694, __c115, 14))),
+            latest_scored_protect_event: S.optional(S.NullOr(__S(3661, __c114, 13))),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -29174,7 +29506,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "IdentityVerificationCreateResponse" });
   }
 }
-function __c117(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29188,7 +29520,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "IdentityVerificationResponseUserName" });
   }
 }
-function __c118(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29202,7 +29534,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "UserIDNumber" });
   }
 }
-function __c119(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29220,7 +29552,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "UserAddress" });
   }
 }
-function __c120(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29231,10 +29563,33 @@ function __c120(j: number): any {
       ).annotate({ identifier: "IdentityVerificationRequestUserName" });
   }
 }
-function __c121(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
+  }
+}
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          public_token: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/item/public_token/exchange", code: 200 })),
+      ).annotate({ identifier: "ItemPublicTokenExchangeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            access_token: S.String.pipe(T.SensitiveValue({})),
+            item_id: S.String,
+            request_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ItemPublicTokenExchangeResponse" });
   }
 }
 function __c122(j: number): any {
@@ -29346,7 +29701,7 @@ function __c125(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/cra/servicing/subscription/list", code: 200 })),
       ).annotate({ identifier: "ListCraServicingSubscriptionRequest" });
     case 1:
-      return S.Array(__S(13248, __c414, 0));
+      return S.Array(__S(13344, __c417, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -29406,7 +29761,7 @@ function __c127(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/fdx/consents", code: 200 })),
       ).annotate({ identifier: "ListFdxConsentsRequest" });
     case 1:
-      return S.Array(__S(13891, __c434, 3));
+      return S.Array(__S(13987, __c437, 3));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -29502,20 +29857,20 @@ function __c129(j: number): any {
             completed_at: S.NullOr(S.String),
             previous_attempt_id: S.NullOr(S.String),
             shareable_url: S.NullOr(S.String),
-            template: __S(3648, __c114, 0),
-            user: __S(3649, __c114, 1),
+            template: __S(960, __c30, 0),
+            user: __S(3616, __c113, 0),
             status: S.String,
-            steps: __S(3650, __c114, 2),
-            documentary_verification: S.NullOr(__S(3662, __c114, 14)),
-            selfie_check: S.NullOr(__S(3669, __c114, 21)),
-            kyc_check: S.NullOr(__S(3677, __c114, 29)),
-            risk_check: S.NullOr(__S(3690, __c115, 10)),
-            verify_sms: S.NullOr(__S(3693, __c115, 13)),
+            steps: __S(3617, __c113, 1),
+            documentary_verification: S.NullOr(__S(3629, __c113, 13)),
+            selfie_check: S.NullOr(__S(3636, __c113, 20)),
+            kyc_check: S.NullOr(__S(3644, __c113, 28)),
+            risk_check: S.NullOr(__S(3657, __c114, 9)),
+            verify_sms: S.NullOr(__S(3660, __c114, 12)),
             watchlist_screening_id: S.NullOr(S.String),
             beacon_user_id: S.NullOr(S.String),
             user_id: S.NullOr(S.String),
             redacted_at: S.NullOr(S.String),
-            latest_scored_protect_event: S.optional(S.NullOr(__S(3694, __c115, 14))),
+            latest_scored_protect_event: S.optional(S.NullOr(__S(3661, __c114, 13))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -29706,61 +30061,6 @@ function __c134(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          count: S.optional(S.NullOr(S.Number)),
-          cursor: S.optional(S.NullOr(S.String)),
-          consent_id: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/payment_initiation/payment/list", code: 200 })),
-      ).annotate({ identifier: "ListPaymentInitiationPaymentRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            payment_id: S.String,
-            amount: __S(6144, __c192, 0),
-            status: S.String,
-            recipient_id: S.String,
-            reference: S.String,
-            adjusted_reference: S.optional(S.NullOr(S.String)),
-            last_status_update: S.String,
-            schedule: S.optional(S.NullOr(__S(1312, __c41, 0))),
-            refund_details: S.optional(S.NullOr(__S(1248, __c39, 0))),
-            bacs: S.NullOr(__S(10816, __c338, 0)),
-            iban: S.NullOr(S.String),
-            refund_ids: S.optional(S.NullOr(__S(32, __c1, 0))),
-            amount_refunded: S.optional(__S(1344, __c42, 0)),
-            wallet_id: S.optional(S.NullOr(S.String)),
-            scheme: S.optional(S.NullOr(S.String)),
-            adjusted_scheme: S.optional(S.NullOr(S.String)),
-            consent_id: S.optional(S.NullOr(S.String)),
-            transaction_id: S.optional(S.NullOr(S.String)),
-            end_to_end_id: S.optional(S.NullOr(S.String)),
-            error: S.optional(S.NullOr(__S(64, __c2, 0))),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "PaymentInitiationPayment" });
-    case 2:
-      return S.Array(__S(4289, __c134, 1));
-    case 3:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            payments: __S(4290, __c134, 2),
-            next_cursor: S.NullOr(S.String),
-            request_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "PaymentInitiationPaymentListResponse" });
-  }
-}
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           identity_verification_id: S.String,
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -29788,9 +30088,9 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            name: S.NullOr(__S(3744, __c117, 0)),
-            address: S.NullOr(__S(4321, __c135, 1)),
-            id_number: S.NullOr(__S(3776, __c118, 0)),
+            name: S.NullOr(__S(3712, __c116, 0)),
+            address: S.NullOr(__S(4289, __c134, 1)),
+            id_number: S.NullOr(__S(3744, __c117, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -29800,12 +30100,67 @@ function __c135(j: number): any {
         S.StructWithRest(
           S.Struct({
             status: S.String,
-            user: S.NullOr(__S(4322, __c135, 2)),
+            user: S.NullOr(__S(4290, __c134, 2)),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "IdentityVerificationAutofillCreateResponse" });
+  }
+}
+function __c135(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          count: S.optional(S.NullOr(S.Number)),
+          cursor: S.optional(S.NullOr(S.String)),
+          consent_id: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/payment_initiation/payment/list", code: 200 })),
+      ).annotate({ identifier: "ListPaymentInitiationPaymentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            payment_id: S.String,
+            amount: __S(6112, __c191, 0),
+            status: S.String,
+            recipient_id: S.String,
+            reference: S.String,
+            adjusted_reference: S.optional(S.NullOr(S.String)),
+            last_status_update: S.String,
+            schedule: S.optional(S.NullOr(__S(1312, __c41, 0))),
+            refund_details: S.optional(S.NullOr(__S(1248, __c39, 0))),
+            bacs: S.NullOr(__S(10784, __c337, 0)),
+            iban: S.NullOr(S.String),
+            refund_ids: S.optional(S.NullOr(__S(32, __c1, 0))),
+            amount_refunded: S.optional(__S(1344, __c42, 0)),
+            wallet_id: S.optional(S.NullOr(S.String)),
+            scheme: S.optional(S.NullOr(S.String)),
+            adjusted_scheme: S.optional(S.NullOr(S.String)),
+            consent_id: S.optional(S.NullOr(S.String)),
+            transaction_id: S.optional(S.NullOr(S.String)),
+            end_to_end_id: S.optional(S.NullOr(S.String)),
+            error: S.optional(S.NullOr(__S(64, __c2, 0))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PaymentInitiationPayment" });
+    case 2:
+      return S.Array(__S(4321, __c135, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            payments: __S(4322, __c135, 2),
+            next_cursor: S.NullOr(S.String),
+            request_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PaymentInitiationPaymentListResponse" });
   }
 }
 function __c136(j: number): any {
@@ -29825,9 +30180,9 @@ function __c136(j: number): any {
           S.Struct({
             recipient_id: S.String,
             name: S.String,
-            address: S.optional(S.NullOr(__S(6176, __c193, 0))),
+            address: S.optional(S.NullOr(__S(6144, __c192, 0))),
             iban: S.optional(S.NullOr(S.String)),
-            bacs: S.optional(S.NullOr(__S(10816, __c338, 0))),
+            bacs: S.optional(S.NullOr(__S(10784, __c337, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -29861,7 +30216,7 @@ function __c137(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/sandbox/transfer/test_clock/list", code: 200 })),
       ).annotate({ identifier: "ListSandboxTransferTestClockRequest" });
     case 1:
-      return S.Array(__S(9792, __c306, 0));
+      return S.Array(__S(9760, __c305, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -29947,7 +30302,7 @@ function __c139(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/transfer/list", code: 200 })),
       ).annotate({ identifier: "ListTransferRequest" });
     case 1:
-      return S.Array(__S(9926, __c310, 6));
+      return S.Array(__S(9894, __c309, 6));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -29999,7 +30354,7 @@ function __c141(j: number): any {
             origination_account_id: S.NullOr(S.String),
             transfer_type: S.optional(S.String),
             transfer_amount: S.optional(S.String),
-            failure_reason: S.NullOr(__S(10144, __c317, 0)),
+            failure_reason: S.NullOr(__S(10112, __c316, 0)),
             sweep_id: S.NullOr(S.String),
             sweep_amount: S.NullOr(S.String),
             event_amount: S.optional(S.NullOr(S.String)),
@@ -30128,7 +30483,7 @@ function __c144(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/transfer/recurring/list", code: 200 })),
       ).annotate({ identifier: "ListTransferRecurringRequest" });
     case 1:
-      return S.Array(__S(10561, __c330, 1));
+      return S.Array(__S(10529, __c329, 1));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -30185,55 +30540,17 @@ function __c146(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          repayment_id: S.String,
-          count: S.optional(S.NullOr(S.Number)),
-          offset: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/transfer/repayment/return/list", code: 200 })),
-      ).annotate({ identifier: "ListTransferRepaymentReturnRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            transfer_id: S.String,
-            event_id: S.Number,
-            amount: S.String,
-            iso_currency_code: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "TransferRepaymentReturn" });
-    case 2:
-      return S.Array(__S(4673, __c146, 1));
-    case 3:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            repayment_returns: __S(4674, __c146, 2),
-            request_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "TransferRepaymentReturnListResponse" });
-  }
-}
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           client_user_id: S.String,
           legal_name: S.optional(S.String),
-          name: S.optional(__S(3840, __c120, 0)),
+          name: S.optional(__S(3808, __c119, 0)),
           phone_number: S.optional(S.String),
           phone_number_verified_time: S.optional(S.NullOr(S.String)),
           email_address: S.optional(S.String),
           email_address_verified_time: S.optional(S.NullOr(S.String)),
           ssn: S.optional(S.String),
           date_of_birth: S.optional(S.NullOr(S.String)),
-          address: S.optional(__S(3808, __c119, 0)),
-          id_number: S.optional(__S(3776, __c118, 0)),
+          address: S.optional(__S(3776, __c118, 0)),
+          id_number: S.optional(__S(3744, __c117, 0)),
         }),
       ).annotate({ identifier: "LinkTokenCreateRequestUser" });
     case 1:
@@ -30246,11 +30563,11 @@ function __c147(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            depository: S.optional(__S(4737, __c148, 1)),
-            credit: S.optional(__S(4738, __c148, 2)),
-            loan: S.optional(__S(4738, __c148, 2)),
-            investment: S.optional(__S(4738, __c148, 2)),
-            other: S.optional(__S(4738, __c148, 2)),
+            depository: S.optional(__S(4705, __c147, 1)),
+            credit: S.optional(__S(4706, __c147, 2)),
+            loan: S.optional(__S(4706, __c147, 2)),
+            investment: S.optional(__S(4706, __c147, 2)),
+            other: S.optional(__S(4706, __c147, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -30310,7 +30627,7 @@ function __c147(j: number): any {
         }),
       ).annotate({ identifier: "LinkTokenCreateRequestUserStatedIncomeSource" });
     case 10:
-      return S.Array(__S(4713, __c147, 9));
+      return S.Array(__S(4681, __c146, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -30318,9 +30635,9 @@ function __c147(j: number): any {
           asset_report_id: S.optional(S.String),
           access_tokens: S.optional(S.NullOr(__S(224, __c7, 0))),
           income_source_types: S.optional(__S(192, __c6, 0)),
-          bank_income: S.optional(__S(4711, __c147, 7)),
-          payroll_income: S.optional(__S(4712, __c147, 8)),
-          stated_income_sources: S.optional(__S(4714, __c147, 10)),
+          bank_income: S.optional(__S(4679, __c146, 7)),
+          payroll_income: S.optional(__S(4680, __c146, 8)),
+          stated_income_sources: S.optional(__S(4682, __c146, 10)),
         }),
       ).annotate({ identifier: "LinkTokenCreateRequestIncomeVerification" });
     case 12:
@@ -30355,6 +30672,7 @@ function __c147(j: number): any {
           days_required: S.optional(S.NullOr(S.Number)),
           include_investments: S.optional(S.NullOr(S.Boolean)),
           include_identity_match: S.optional(S.NullOr(S.Boolean)),
+          is_embedded_cra_consent: S.optional(S.NullOr(S.Boolean)),
           products: S.optional(__S(2272, __c71, 0)),
         }),
       ).annotate({ identifier: "LinkTokenCreateRequestCraReportParameter" });
@@ -30443,7 +30761,7 @@ function __c147(j: number): any {
           client_name: S.String,
           language: S.String,
           country_codes: __S(192, __c6, 0),
-          user: S.optional(__S(4704, __c147, 0)),
+          user: S.optional(__S(4672, __c146, 0)),
           user_id: S.optional(S.String),
           products: S.optional(S.NullOr(__S(192, __c6, 0))),
           required_if_supported_products: S.optional(S.NullOr(__S(192, __c6, 0))),
@@ -30456,34 +30774,35 @@ function __c147(j: number): any {
           appearance_mode: S.optional(S.NullOr(S.String)),
           redirect_uri: S.optional(S.String),
           android_package_name: S.optional(S.String),
-          institution_data: S.optional(__S(4736, __c148, 0)),
-          card_switch: S.optional(__S(4705, __c147, 1)),
-          account_filters: S.optional(__S(4706, __c147, 2)),
-          eu_config: S.optional(__S(4707, __c147, 3)),
+          institution_data: S.optional(__S(4704, __c147, 0)),
+          card_switch: S.optional(__S(4673, __c146, 1)),
+          account_filters: S.optional(__S(4674, __c146, 2)),
+          eu_config: S.optional(__S(4675, __c146, 3)),
           institution_id: S.optional(S.String),
-          payment_configuration: S.optional(__S(4708, __c147, 4)),
-          payment_initiation: S.optional(__S(4709, __c147, 5)),
-          employment: S.optional(__S(4710, __c147, 6)),
-          income_verification: S.optional(__S(4715, __c147, 11)),
-          base_report: S.optional(__S(4716, __c147, 12)),
-          credit_partner_insights: S.optional(__S(4768, __c149, 0)),
-          cra_options: S.optional(__S(4717, __c147, 13)),
-          cra_report_parameter: S.optional(__S(4718, __c147, 14)),
+          payment_configuration: S.optional(__S(4676, __c146, 4)),
+          payment_initiation: S.optional(__S(4677, __c146, 5)),
+          employment: S.optional(__S(4678, __c146, 6)),
+          income_verification: S.optional(__S(4683, __c146, 11)),
+          base_report: S.optional(__S(4684, __c146, 12)),
+          credit_partner_insights: S.optional(__S(4736, __c148, 0)),
+          cra_options: S.optional(__S(4685, __c146, 13)),
+          cra_report_parameter: S.optional(__S(4686, __c146, 14)),
           consumer_report_permissible_purpose: S.optional(S.String),
-          auth: S.optional(__S(4719, __c147, 15)),
-          transfer: S.optional(__S(4720, __c147, 16)),
-          update: S.optional(__S(4721, __c147, 17)),
-          identity_verification: S.optional(__S(4722, __c147, 18)),
-          statements: S.optional(__S(4769, __c149, 1)),
+          auth: S.optional(__S(4687, __c146, 15)),
+          transfer: S.optional(__S(4688, __c146, 16)),
+          update: S.optional(__S(4689, __c146, 17)),
+          identity_verification: S.optional(__S(4690, __c146, 18)),
+          statements: S.optional(__S(4737, __c148, 1)),
           third_party_user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          investments: S.optional(__S(4723, __c147, 19)),
-          investments_auth: S.optional(__S(4724, __c147, 20)),
-          hosted_link: S.optional(__S(4725, __c147, 21)),
-          transactions: S.optional(__S(4768, __c149, 0)),
-          cashflow_report: S.optional(__S(4768, __c149, 0)),
+          investments: S.optional(__S(4691, __c146, 19)),
+          investments_auth: S.optional(__S(4692, __c146, 20)),
+          hosted_link: S.optional(__S(4693, __c146, 21)),
+          transactions: S.optional(__S(4736, __c148, 0)),
+          cashflow_report: S.optional(__S(4736, __c148, 0)),
           cra_enabled: S.optional(S.Boolean),
-          identity: S.optional(__S(4726, __c147, 22)),
+          identity: S.optional(__S(4694, __c146, 22)),
           financekit_supported: S.optional(S.Boolean),
+          native_passkey_supported: S.optional(S.NullOr(S.Boolean)),
           enable_multi_item_link: S.optional(S.Boolean),
           user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/link/token/create", code: 200 })),
@@ -30503,7 +30822,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "LinkTokenCreateResponse" });
   }
 }
-function __c148(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30533,7 +30852,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "CreditFilter" });
   }
 }
-function __c149(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30548,6 +30867,44 @@ function __c149(j: number): any {
           end_date: S.String,
         }),
       ).annotate({ identifier: "LinkTokenCreateRequestStatements" });
+  }
+}
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          repayment_id: S.String,
+          count: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/transfer/repayment/return/list", code: 200 })),
+      ).annotate({ identifier: "ListTransferRepaymentReturnRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            transfer_id: S.String,
+            event_id: S.Number,
+            amount: S.String,
+            iso_currency_code: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "TransferRepaymentReturn" });
+    case 2:
+      return S.Array(__S(4769, __c149, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            repayment_returns: __S(4770, __c149, 2),
+            request_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "TransferRepaymentReturnListResponse" });
   }
 }
 function __c150(j: number): any {
@@ -30570,7 +30927,7 @@ function __c150(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/transfer/sweep/list", code: 200 })),
       ).annotate({ identifier: "ListTransferSweepRequest" });
     case 1:
-      return S.Array(__S(2849, __c89, 1));
+      return S.Array(__S(2817, __c88, 1));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -30600,8 +30957,8 @@ function __c151(j: number): any {
         S.StructWithRest(
           S.Struct({
             wallet_id: S.String,
-            balance: __S(10880, __c340, 0),
-            numbers: __S(10882, __c340, 2),
+            balance: __S(10848, __c339, 0),
+            numbers: __S(10850, __c339, 2),
             recipient_id: S.optional(S.String),
             status: S.String,
           }),
@@ -30652,8 +31009,8 @@ function __c152(j: number): any {
             reference: S.String,
             type: S.String,
             scheme: S.optional(S.NullOr(S.String)),
-            amount: __S(11553, __c361, 1),
-            counterparty: __S(3105, __c97, 1),
+            amount: __S(11648, __c364, 0),
+            counterparty: __S(3137, __c98, 1),
             status: S.String,
             created_at: S.String,
             last_status_update: S.String,
@@ -30661,7 +31018,7 @@ function __c152(j: number): any {
             payment_id: S.optional(S.NullOr(S.String)),
             failure_reason: S.optional(S.NullOr(S.String)),
             error: S.optional(S.NullOr(__S(64, __c2, 0))),
-            related_transactions: S.optional(__S(3107, __c97, 3)),
+            related_transactions: S.optional(__S(3139, __c98, 3)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -30704,11 +31061,11 @@ function __c154(j: number): any {
         S.StructWithRest(
           S.Struct({
             id: S.String,
-            search_terms: __S(10944, __c342, 0),
+            search_terms: __S(11040, __c345, 0),
             assignee: S.NullOr(S.String),
             status: S.String,
             client_user_id: S.NullOr(S.String),
-            audit_trail: __S(11008, __c344, 0),
+            audit_trail: __S(11104, __c347, 0),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -30862,6 +31219,7 @@ function __c156(j: number): any {
             sub_programs: __S(32, __c1, 0),
             analysis: S.optional(__S(4993, __c156, 1)),
             data: S.optional(__S(5003, __c156, 11)),
+            adverse_media: S.optional(S.NullOr(__S(5035, __c157, 11))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -30950,6 +31308,31 @@ function __c157(j: number): any {
       ).annotate({ identifier: "EntityScreeningHitNamesItems" });
     case 8:
       return S.Array(__S(5031, __c157, 7));
+    case 9:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            url: S.String,
+            title: S.NullOr(S.String),
+            published_at: S.NullOr(S.String),
+            snippets: __S(32, __c1, 0),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "AdverseMediaArticle" });
+    case 10:
+      return S.Array(__S(5033, __c157, 9));
+    case 11:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            risk_types: __S(192, __c6, 0),
+            articles: __S(5034, __c157, 10),
+            article_count: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ScreeningHitAdverseMedia" });
   }
 }
 function __c158(j: number): any {
@@ -30989,7 +31372,7 @@ function __c159(j: number): any {
             lists_enabled: __S(192, __c6, 0),
             name: S.String,
             name_sensitivity: S.String,
-            audit_trail: __S(11008, __c344, 0),
+            audit_trail: __S(11104, __c347, 0),
             is_archived: S.Boolean,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -31035,7 +31418,7 @@ function __c161(j: number): any {
             confirmed_hits: __S(32, __c1, 0),
             dismissed_hits: __S(32, __c1, 0),
             comment: S.NullOr(S.String),
-            audit_trail: __S(11008, __c344, 0),
+            audit_trail: __S(11104, __c347, 0),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -31067,11 +31450,11 @@ function __c163(j: number): any {
         S.StructWithRest(
           S.Struct({
             id: S.String,
-            search_terms: __S(11136, __c348, 0),
+            search_terms: __S(11232, __c351, 0),
             assignee: S.NullOr(S.String),
             status: S.String,
             client_user_id: S.NullOr(S.String),
-            audit_trail: __S(11008, __c344, 0),
+            audit_trail: __S(11104, __c347, 0),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -31092,25 +31475,6 @@ function __c163(j: number): any {
   }
 }
 function __c164(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          client_id: S.optional(S.String),
-          watchlist_screening_id: S.String,
-          cursor: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/watchlist_screening/individual/history/list",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListWatchlistScreeningIndividualHistoryRequest" });
-  }
-}
-function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31171,12 +31535,12 @@ function __c165(j: number): any {
           legal_entity_name: S.String,
           website: S.String,
           application_name: S.String,
-          technical_contact: S.optional(__S(5280, __c165, 0)),
-          billing_contact: S.optional(__S(5280, __c165, 0)),
-          customer_support_info: S.optional(__S(5281, __c165, 1)),
-          address: __S(5282, __c165, 2),
+          technical_contact: S.optional(__S(5248, __c164, 0)),
+          billing_contact: S.optional(__S(5248, __c164, 0)),
+          customer_support_info: S.optional(__S(5249, __c164, 1)),
+          address: __S(5250, __c164, 2),
           is_bank_addendum_completed: S.Boolean,
-          assets_under_management: S.optional(__S(5283, __c165, 3)),
+          assets_under_management: S.optional(__S(5251, __c164, 3)),
           redirect_uris: S.optional(__S(32, __c1, 0)),
           registration_number: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/partner/customer/create", code: 200 })),
@@ -31199,7 +31563,7 @@ function __c165(j: number): any {
             client_id: S.optional(S.String),
             company_name: S.optional(S.String),
             status: S.optional(S.String),
-            secrets: S.optional(__S(5285, __c165, 5)),
+            secrets: S.optional(__S(5253, __c164, 5)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -31208,12 +31572,31 @@ function __c165(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            end_customer: S.optional(__S(5286, __c165, 6)),
+            end_customer: S.optional(__S(5254, __c164, 6)),
             request_id: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PartnerCustomerCreateResponse" });
+  }
+}
+function __c165(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          client_id: S.optional(S.String),
+          watchlist_screening_id: S.String,
+          cursor: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/watchlist_screening/individual/history/list",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListWatchlistScreeningIndividualHistoryRequest" });
   }
 }
 function __c166(j: number): any {
@@ -31291,6 +31674,7 @@ function __c166(j: number): any {
             sub_programs: __S(32, __c1, 0),
             analysis: S.optional(__S(5313, __c166, 1)),
             data: S.optional(__S(5317, __c166, 5)),
+            adverse_media: S.optional(S.NullOr(__S(5035, __c157, 11))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -31441,7 +31825,7 @@ function __c171(j: number): any {
           reference: S.String,
           amount: S.optional(__S(1344, __c42, 0)),
           counterparty_date_of_birth: S.optional(S.NullOr(S.String)),
-          counterparty_address: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          counterparty_address: S.optional(S.NullOr(__S(6144, __c192, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/payment_initiation/payment/reverse", code: 200 })),
       ).annotate({ identifier: "PaymentInitiationPaymentReverseRequest" });
     case 1:
@@ -31525,7 +31909,7 @@ function __c174(j: number): any {
             scores: S.NullOr(__S(5605, __c175, 5)),
             core_attributes: S.optional(__S(5606, __c175, 6)),
             ruleset: S.optional(S.NullOr(__S(5608, __c175, 8))),
-            warnings: S.optional(__S(10209, __c319, 1)),
+            warnings: S.optional(__S(10177, __c318, 1)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -31707,24 +32091,12 @@ function __c176(j: number): any {
         S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          processor_token: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "POST", uri: "/processor/signal/prepare", code: 200 })),
-      ).annotate({ identifier: "ProcessorSignalPrepareRequest" });
-  }
-}
-function __c177(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           audit_copy_token: S.String.pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/asset_report/audit_copy/get", code: 200 })),
       ).annotate({ identifier: "AssetReportAuditCopyGetRequest" });
   }
 }
-function __c178(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31743,7 +32115,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "AssetReportUser" });
   }
 }
-function __c179(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31760,7 +32132,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "AddressData" });
   }
 }
-function __c180(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31774,36 +32146,37 @@ function __c180(j: number): any {
         ),
       ).annotate({ identifier: "PhoneNumber" });
     case 1:
-      return S.Array(__S(5760, __c180, 0));
+      return S.Array(__S(5728, __c179, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            data: __S(5728, __c179, 0),
-            primary: S.optional(S.Boolean),
+            data: __S(5696, __c178, 0),
+            primary: S.Boolean,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "Address" });
     case 3:
-      return S.Array(__S(5762, __c180, 2));
+      return S.Array(__S(5730, __c179, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            names: __S(32, __c1, 0),
-            phone_numbers: __S(5761, __c180, 1),
-            emails: __S(5761, __c180, 1),
-            addresses: __S(5763, __c180, 3),
+            names: S.NullOr(__S(32, __c1, 0)),
+            phone_numbers: S.NullOr(__S(5729, __c179, 1)),
+            emails: S.NullOr(__S(5729, __c179, 1)),
+            addresses: S.NullOr(__S(5731, __c179, 3)),
+            document_id: S.optional(S.NullOr(S.String)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "Owner" });
     case 5:
-      return S.Array(__S(5764, __c180, 4));
+      return S.Array(__S(5732, __c179, 4));
   }
 }
-function __c181(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31817,7 +32190,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "CreditCategory" });
   }
 }
-function __c182(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31837,7 +32210,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "Location" });
   }
 }
-function __c183(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31857,7 +32230,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "PaymentMeta" });
   }
 }
-function __c184(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31886,16 +32259,16 @@ function __c184(j: number): any {
           S.Struct({
             warning_type: S.String,
             warning_code: S.String,
-            cause: S.NullOr(__S(5888, __c184, 0)),
+            cause: S.NullOr(__S(5856, __c183, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "Warning" });
     case 2:
-      return S.Array(__S(5889, __c184, 1));
+      return S.Array(__S(5857, __c183, 1));
   }
 }
-function __c185(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31913,10 +32286,10 @@ function __c185(j: number): any {
         ),
       ).annotate({ identifier: "HoldingTaxLot" });
     case 1:
-      return S.Array(__S(5920, __c185, 0));
+      return S.Array(__S(5888, __c184, 0));
   }
 }
-function __c186(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31931,10 +32304,10 @@ function __c186(j: number): any {
         ),
       ).annotate({ identifier: "HistoricalBalance" });
     case 1:
-      return S.Array(__S(5952, __c186, 0));
+      return S.Array(__S(5920, __c185, 0));
   }
 }
-function __c187(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31956,26 +32329,26 @@ function __c187(j: number): any {
             amount: S.optional(S.NullOr(S.Number)),
             iso_currency_code: S.optional(S.NullOr(S.String)),
             unofficial_currency_code: S.optional(S.NullOr(S.String)),
-            monthly_average: S.optional(S.NullOr(__S(5984, __c187, 0))),
+            monthly_average: S.optional(S.NullOr(__S(5952, __c186, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CategoryExpenses" });
     case 2:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(5985, __c187, 1)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(5953, __c186, 1)));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             start_date: S.optional(S.NullOr(S.String)),
             end_date: S.optional(S.NullOr(S.String)),
-            total_amount: S.optional(S.NullOr(__S(5984, __c187, 0))),
+            total_amount: S.optional(S.NullOr(__S(5952, __c186, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "MonthlySummary" });
     case 4:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(5987, __c187, 3)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(5955, __c186, 3)));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
@@ -31983,10 +32356,10 @@ function __c187(j: number): any {
             amount: S.optional(S.NullOr(S.Number)),
             iso_currency_code: S.optional(S.NullOr(S.String)),
             unofficial_currency_code: S.optional(S.NullOr(S.String)),
-            monthly_average: S.optional(S.NullOr(__S(5984, __c187, 0))),
-            category_details: __S(5986, __c187, 2),
+            monthly_average: S.optional(S.NullOr(__S(5952, __c186, 0))),
+            category_details: __S(5954, __c186, 2),
             transactions_count: S.optional(S.NullOr(S.Number)),
-            monthly_summaries: __S(5988, __c187, 4),
+            monthly_summaries: __S(5956, __c186, 4),
             days_since_last_occurrence: S.optional(S.NullOr(S.Number)),
             percentage_of_income: S.optional(S.NullOr(S.Number)),
           }),
@@ -32000,10 +32373,10 @@ function __c187(j: number): any {
             amount: S.optional(S.NullOr(S.Number)),
             iso_currency_code: S.optional(S.NullOr(S.String)),
             unofficial_currency_code: S.optional(S.NullOr(S.String)),
-            monthly_average: S.optional(S.NullOr(__S(5984, __c187, 0))),
+            monthly_average: S.optional(S.NullOr(__S(5952, __c186, 0))),
             top_merchants: __S(32, __c1, 0),
             transactions_count: S.optional(S.NullOr(S.Number)),
-            monthly_summaries: __S(5988, __c187, 4),
+            monthly_summaries: __S(5956, __c186, 4),
             days_since_last_occurrence: S.optional(S.NullOr(S.Number)),
             percentage_of_income: S.optional(S.NullOr(S.Number)),
           }),
@@ -32017,11 +32390,11 @@ function __c187(j: number): any {
             amount: S.optional(S.NullOr(S.Number)),
             iso_currency_code: S.optional(S.NullOr(S.String)),
             unofficial_currency_code: S.optional(S.NullOr(S.String)),
-            category_details: __S(5986, __c187, 2),
-            monthly_average: S.optional(S.NullOr(__S(5984, __c187, 0))),
+            category_details: __S(5954, __c186, 2),
+            monthly_average: S.optional(S.NullOr(__S(5952, __c186, 0))),
             top_providers: __S(32, __c1, 0),
             transactions_count: S.optional(S.NullOr(S.Number)),
-            monthly_summaries: __S(5988, __c187, 4),
+            monthly_summaries: __S(5956, __c186, 4),
             days_since_last_occurrence: S.optional(S.NullOr(S.Number)),
             percentage_of_income: S.optional(S.NullOr(S.Number)),
           }),
@@ -32035,11 +32408,11 @@ function __c187(j: number): any {
             amount: S.optional(S.NullOr(S.Number)),
             iso_currency_code: S.optional(S.NullOr(S.String)),
             unofficial_currency_code: S.optional(S.NullOr(S.String)),
-            monthly_average: S.optional(S.NullOr(__S(5984, __c187, 0))),
-            category_details: __S(5986, __c187, 2),
+            monthly_average: S.optional(S.NullOr(__S(5952, __c186, 0))),
+            category_details: __S(5954, __c186, 2),
             top_providers: __S(32, __c1, 0),
             transactions_count: S.optional(S.NullOr(S.Number)),
-            monthly_summaries: __S(5988, __c187, 4),
+            monthly_summaries: __S(5956, __c186, 4),
             days_since_last_occurrence: S.optional(S.NullOr(S.Number)),
             percentage_of_income: S.optional(S.NullOr(S.Number)),
           }),
@@ -32052,21 +32425,21 @@ function __c187(j: number): any {
           S.Struct({
             start_date: S.optional(S.NullOr(S.String)),
             end_date: S.optional(S.NullOr(S.String)),
-            minimum_balance: S.optional(S.NullOr(__S(5984, __c187, 0))),
+            minimum_balance: S.optional(S.NullOr(__S(5952, __c186, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "NegativeBalanceOccurrence" });
     case 10:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(5993, __c187, 9)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(5961, __c186, 9)));
     case 11:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             days_since_last_occurrence: S.optional(S.NullOr(S.Number)),
             days_with_negative_balance: S.optional(S.NullOr(S.Number)),
-            minimum_balance: S.optional(S.NullOr(__S(5984, __c187, 0))),
-            occurrences: S.optional(__S(5994, __c187, 10)),
+            minimum_balance: S.optional(S.NullOr(__S(5952, __c186, 0))),
+            occurrences: S.optional(__S(5962, __c186, 10)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -32075,11 +32448,11 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            bank_penalties: S.optional(S.NullOr(__S(5989, __c187, 5))),
-            gambling: S.optional(S.NullOr(__S(5990, __c187, 6))),
-            loan_disbursements: S.optional(S.NullOr(__S(5991, __c187, 7))),
-            loan_payments: S.optional(S.NullOr(__S(5992, __c187, 8))),
-            negative_balance: S.optional(S.NullOr(__S(5995, __c187, 11))),
+            bank_penalties: S.optional(S.NullOr(__S(5957, __c186, 5))),
+            gambling: S.optional(S.NullOr(__S(5958, __c186, 6))),
+            loan_disbursements: S.optional(S.NullOr(__S(5959, __c186, 7))),
+            loan_payments: S.optional(S.NullOr(__S(5960, __c186, 8))),
+            negative_balance: S.optional(S.NullOr(__S(5963, __c186, 11))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -32091,7 +32464,7 @@ function __c187(j: number): any {
             amount: S.optional(S.NullOr(S.Number)),
             iso_currency_code: S.optional(S.NullOr(S.String)),
             unofficial_currency_code: S.optional(S.NullOr(S.String)),
-            monthly_average: S.optional(S.NullOr(__S(5984, __c187, 0))),
+            monthly_average: S.optional(S.NullOr(__S(5952, __c186, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -32103,11 +32476,11 @@ function __c187(j: number): any {
             amount: S.optional(S.NullOr(S.Number)),
             iso_currency_code: S.optional(S.NullOr(S.String)),
             unofficial_currency_code: S.optional(S.NullOr(S.String)),
-            monthly_average: S.optional(S.NullOr(__S(5984, __c187, 0))),
+            monthly_average: S.optional(S.NullOr(__S(5952, __c186, 0))),
             transactions_count: S.optional(S.NullOr(S.Number)),
             percentage_of_income: S.optional(S.NullOr(S.Number)),
-            top_categories: __S(5986, __c187, 2),
-            monthly_summaries: __S(5988, __c187, 4),
+            top_categories: __S(5954, __c186, 2),
+            monthly_summaries: __S(5956, __c186, 4),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -32117,8 +32490,8 @@ function __c187(j: number): any {
         S.StructWithRest(
           S.Struct({
             transactions_count: S.optional(S.NullOr(S.Number)),
-            total_amount: S.optional(S.NullOr(__S(5984, __c187, 0))),
-            top_categories: __S(5986, __c187, 2),
+            total_amount: S.optional(S.NullOr(__S(5952, __c186, 0))),
+            top_categories: __S(5954, __c186, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -32127,13 +32500,13 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            cash_flow: S.optional(S.NullOr(__S(5997, __c187, 13))),
-            total_expenditure: S.optional(S.NullOr(__S(5998, __c187, 14))),
-            essential_expenditure: S.optional(S.NullOr(__S(5998, __c187, 14))),
-            non_essential_expenditure: S.optional(S.NullOr(__S(5998, __c187, 14))),
-            other_expenditure: S.optional(S.NullOr(__S(5998, __c187, 14))),
-            transfers_out: S.optional(S.NullOr(__S(5998, __c187, 14))),
-            outlier_transactions: S.optional(S.NullOr(__S(5999, __c187, 15))),
+            cash_flow: S.optional(S.NullOr(__S(5965, __c186, 13))),
+            total_expenditure: S.optional(S.NullOr(__S(5966, __c186, 14))),
+            essential_expenditure: S.optional(S.NullOr(__S(5966, __c186, 14))),
+            non_essential_expenditure: S.optional(S.NullOr(__S(5966, __c186, 14))),
+            other_expenditure: S.optional(S.NullOr(__S(5966, __c186, 14))),
+            transfers_out: S.optional(S.NullOr(__S(5966, __c186, 14))),
+            outlier_transactions: S.optional(S.NullOr(__S(5967, __c186, 15))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -32142,9 +32515,9 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            total_income: S.optional(S.NullOr(__S(5997, __c187, 13))),
-            income_excluding_transfers: S.optional(S.NullOr(__S(5997, __c187, 13))),
-            transfers_in: S.optional(S.NullOr(__S(5997, __c187, 13))),
+            total_income: S.optional(S.NullOr(__S(5965, __c186, 13))),
+            income_excluding_transfers: S.optional(S.NullOr(__S(5965, __c186, 13))),
+            transfers_in: S.optional(S.NullOr(__S(5965, __c186, 13))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -32153,8 +32526,8 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            expenditure: S.optional(S.NullOr(__S(6000, __c187, 16))),
-            income: S.optional(S.NullOr(__S(6001, __c187, 17))),
+            expenditure: S.optional(S.NullOr(__S(5968, __c186, 16))),
+            income: S.optional(S.NullOr(__S(5969, __c186, 17))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -32163,8 +32536,8 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            risk: S.optional(S.NullOr(__S(5996, __c187, 12))),
-            affordability: S.optional(S.NullOr(__S(6002, __c187, 18))),
+            risk: S.optional(S.NullOr(__S(5964, __c186, 12))),
+            affordability: S.optional(S.NullOr(__S(5970, __c186, 18))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -32195,14 +32568,14 @@ function __c187(j: number): any {
             original_description: S.NullOr(S.String),
             category: S.optional(S.NullOr(__S(32, __c1, 0))),
             category_id: S.optional(S.NullOr(S.String)),
-            credit_category: S.optional(S.NullOr(__S(5792, __c181, 0))),
+            credit_category: S.optional(S.NullOr(__S(5760, __c180, 0))),
             check_number: S.optional(S.NullOr(S.String)),
             date: S.String,
             date_transacted: S.optional(S.NullOr(S.String)),
-            location: S.optional(S.NullOr(__S(5824, __c182, 0))),
+            location: S.optional(S.NullOr(__S(5792, __c181, 0))),
             name: S.optional(S.NullOr(S.String)),
             merchant_name: S.optional(S.NullOr(S.String)),
-            payment_meta: S.optional(S.NullOr(__S(5856, __c183, 0))),
+            payment_meta: S.optional(S.NullOr(__S(5824, __c182, 0))),
             pending: S.Boolean,
             pending_transaction_id: S.optional(S.NullOr(S.String)),
             account_owner: S.optional(S.NullOr(S.String)),
@@ -32214,7 +32587,7 @@ function __c187(j: number): any {
         ),
       ).annotate({ identifier: "AssetReportTransaction" });
     case 22:
-      return S.Array(__S(6005, __c187, 21));
+      return S.Array(__S(5973, __c186, 21));
     case 23:
       return S.suspend(() =>
         S.StructWithRest(
@@ -32231,13 +32604,13 @@ function __c187(j: number): any {
             vested_value: S.optional(S.NullOr(S.Number)),
             iso_currency_code: S.NullOr(S.String),
             unofficial_currency_code: S.NullOr(S.String),
-            tax_lots: S.optional(__S(5921, __c185, 1)),
+            tax_lots: S.optional(__S(5889, __c184, 1)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "AssetReportInvestmentHolding" });
     case 24:
-      return S.Array(__S(6007, __c187, 23));
+      return S.Array(__S(5975, __c186, 23));
     case 25:
       return S.suspend(() =>
         S.StructWithRest(
@@ -32251,7 +32624,7 @@ function __c187(j: number): any {
         ),
       ).annotate({ identifier: "AssetReportInvestmentSecurity" });
     case 26:
-      return S.Array(__S(6009, __c187, 25));
+      return S.Array(__S(5977, __c186, 25));
     case 27:
       return S.suspend(() =>
         S.StructWithRest(
@@ -32274,14 +32647,14 @@ function __c187(j: number): any {
         ),
       ).annotate({ identifier: "AssetReportInvestmentTransaction" });
     case 28:
-      return S.Array(__S(6011, __c187, 27));
+      return S.Array(__S(5979, __c186, 27));
     case 29:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            holdings: __S(6008, __c187, 24),
-            securities: __S(6010, __c187, 26),
-            transactions: __S(6012, __c187, 28),
+            holdings: __S(5976, __c186, 24),
+            securities: __S(5978, __c186, 26),
+            transactions: __S(5980, __c186, 28),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -32291,7 +32664,7 @@ function __c187(j: number): any {
         S.StructWithRest(
           S.Struct({
             account_id: S.String,
-            balances: __S(6004, __c187, 20),
+            balances: __S(5972, __c186, 20),
             mask: S.NullOr(S.String),
             name: S.String,
             official_name: S.NullOr(S.String),
@@ -32300,21 +32673,21 @@ function __c187(j: number): any {
             verification_status: S.optional(S.String),
             persistent_account_id: S.optional(S.String),
             days_available: S.Number,
-            transactions: __S(6006, __c187, 22),
-            investments: S.optional(S.NullOr(__S(6013, __c187, 29))),
-            owners: __S(5765, __c180, 5),
+            transactions: __S(5974, __c186, 22),
+            investments: S.optional(S.NullOr(__S(5981, __c186, 29))),
+            owners: __S(5733, __c179, 5),
             ownership_type: S.optional(S.NullOr(S.String)),
-            historical_balances: __S(5953, __c186, 1),
-            account_insights: S.optional(S.NullOr(__S(6003, __c187, 19))),
+            historical_balances: __S(5921, __c185, 1),
+            account_insights: S.optional(S.NullOr(__S(5971, __c186, 19))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "AccountAssets" });
     case 31:
-      return S.Array(__S(6014, __c187, 30));
+      return S.Array(__S(5982, __c186, 30));
   }
 }
-function __c188(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32324,24 +32697,24 @@ function __c188(j: number): any {
             institution_name: S.String,
             institution_id: S.String,
             date_last_updated: S.String,
-            accounts: __S(6015, __c187, 31),
+            accounts: __S(5983, __c186, 31),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "AssetReportItem" });
     case 1:
-      return S.Array(__S(6016, __c188, 0));
+      return S.Array(__S(5984, __c187, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             asset_report_id: S.String,
-            insights: S.optional(S.NullOr(__S(6003, __c187, 19))),
+            insights: S.optional(S.NullOr(__S(5971, __c186, 19))),
             client_report_id: S.NullOr(S.String),
             date_generated: S.String,
             days_requested: S.Number,
-            user: __S(5696, __c178, 0),
-            items: __S(6017, __c188, 1),
+            user: __S(5664, __c177, 0),
+            items: __S(5985, __c187, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -32350,8 +32723,8 @@ function __c188(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            report: __S(6018, __c188, 2),
-            warnings: __S(5890, __c184, 2),
+            report: __S(5986, __c187, 2),
+            warnings: __S(5858, __c183, 2),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -32359,21 +32732,21 @@ function __c188(j: number): any {
       ).annotate({ identifier: "AssetReportGetResponse" });
   }
 }
-function __c189(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           request_refund_details: S.optional(S.NullOr(S.Boolean)),
           iban: S.optional(S.NullOr(S.String)),
-          bacs: S.optional(S.NullOr(__S(6112, __c191, 0))),
+          bacs: S.optional(S.NullOr(__S(6080, __c190, 0))),
         }),
       ).annotate({ identifier: "ExternalPaymentInitiationConsentOptions" });
     case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            bacs: S.optional(S.NullOr(__S(6112, __c191, 0))),
+            bacs: S.optional(S.NullOr(__S(6080, __c190, 0))),
             iban: S.optional(S.NullOr(S.String)),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -32384,8 +32757,8 @@ function __c189(j: number): any {
         S.StructWithRest(
           S.Struct({
             name: S.String,
-            numbers: __S(6049, __c189, 1),
-            address: S.optional(S.NullOr(__S(6176, __c193, 0))),
+            numbers: __S(6017, __c188, 1),
+            address: S.optional(S.NullOr(__S(6144, __c192, 0))),
             date_of_birth: S.optional(S.NullOr(S.String)),
             phone_numbers: S.optional(__S(32, __c1, 0)),
             emails: S.optional(__S(32, __c1, 0)),
@@ -32403,9 +32776,9 @@ function __c189(j: number): any {
           reference: S.String,
           scopes: S.optional(__S(192, __c6, 0)),
           type: S.optional(S.String),
-          constraints: __S(6083, __c190, 3),
-          options: S.optional(S.NullOr(__S(6048, __c189, 0))),
-          payer_details: S.optional(S.NullOr(__S(6050, __c189, 2))),
+          constraints: __S(6051, __c189, 3),
+          options: S.optional(S.NullOr(__S(6016, __c188, 0))),
+          payer_details: S.optional(S.NullOr(__S(6018, __c188, 2))),
         }).pipe(T.Http({ method: "POST", uri: "/payment_initiation/consent/create", code: 200 })),
       ).annotate({ identifier: "CreatePaymentInitiationConsentRequest" });
     case 4:
@@ -32421,7 +32794,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "PaymentInitiationConsentCreateResponse" });
   }
 }
-function __c190(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32433,24 +32806,24 @@ function __c190(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(6144, __c192, 0),
+          amount: __S(6112, __c191, 0),
           interval: S.String,
           alignment: S.String,
         }),
       ).annotate({ identifier: "PaymentConsentPeriodicAmount" });
     case 2:
-      return S.Array(__S(6081, __c190, 1));
+      return S.Array(__S(6049, __c189, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          valid_date_time: S.optional(S.NullOr(__S(6080, __c190, 0))),
-          max_payment_amount: __S(6144, __c192, 0),
-          periodic_amounts: __S(6082, __c190, 2),
+          valid_date_time: S.optional(S.NullOr(__S(6048, __c189, 0))),
+          max_payment_amount: __S(6112, __c191, 0),
+          periodic_amounts: __S(6050, __c189, 2),
         }),
       ).annotate({ identifier: "PaymentInitiationConsentConstraints" });
   }
 }
-function __c191(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32464,7 +32837,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "PaymentInitiationOptionalRestrictionBacs" });
   }
 }
-function __c192(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32475,7 +32848,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "PaymentAmount" });
   }
 }
-function __c193(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -32489,6 +32862,18 @@ function __c193(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PaymentInitiationAddress" });
+  }
+}
+function __c193(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          processor_token: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/processor/signal/prepare", code: 200 })),
+      ).annotate({ identifier: "ProcessorSignalPrepareRequest" });
   }
 }
 function __c194(j: number): any {
@@ -32534,7 +32919,7 @@ function __c195(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           model: S.String,
-          user: __S(8544, __c267, 0),
+          user: __S(8096, __c253, 0),
           model_inputs: S.optional(S.NullOr(__S(6242, __c195, 2))),
         }).pipe(T.Http({ method: "POST", uri: "/protect/compute", code: 200 })),
       ).annotate({ identifier: "ProtectComputeRequest" });
@@ -32559,7 +32944,7 @@ function __c195(j: number): any {
           S.Struct({
             score: S.optional(S.NullOr(S.Number)),
             model: S.optional(S.String),
-            attributes: S.optional(S.NullOr(__S(3872, __c121, 0))),
+            attributes: S.optional(S.NullOr(__S(3840, __c120, 0))),
             subscores: S.optional(S.NullOr(__S(6244, __c195, 4))),
             timestamp: S.optional(S.NullOr(S.String)),
             request_id: S.String,
@@ -32576,7 +32961,7 @@ function __c196(j: number): any {
         S.Struct({
           client_report_id: S.optional(S.NullOr(S.String)),
           webhook: S.optional(S.NullOr(S.String)),
-          user: S.optional(__S(5696, __c178, 0)),
+          user: S.optional(__S(5664, __c177, 0)),
         }),
       ).annotate({ identifier: "AssetReportRefreshRequestOptions" });
     case 1:
@@ -32711,20 +33096,6 @@ function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          access_token: S.String.pipe(T.SensitiveValue({})),
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          start_date: S.String,
-          end_date: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/statements/refresh", code: 200 })),
-      ).annotate({ identifier: "RefreshStatementRequest" });
-  }
-}
-function __c204(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             interval: S.String,
@@ -32741,7 +33112,7 @@ function __c204(j: number): any {
         S.Struct({
           request_refund_details: S.optional(S.NullOr(S.Boolean)),
           iban: S.optional(S.NullOr(S.String)),
-          bacs: S.optional(S.NullOr(__S(6112, __c191, 0))),
+          bacs: S.optional(S.NullOr(__S(6080, __c190, 0))),
           scheme: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ExternalPaymentOptions" });
@@ -32753,9 +33124,9 @@ function __c204(j: number): any {
           recipient_id: S.String,
           user_id: S.optional(S.String),
           reference: S.String,
-          amount: __S(6144, __c192, 0),
-          schedule: S.optional(__S(6528, __c204, 0)),
-          options: S.optional(S.NullOr(__S(6529, __c204, 1))),
+          amount: __S(6112, __c191, 0),
+          schedule: S.optional(__S(6496, __c203, 0)),
+          options: S.optional(S.NullOr(__S(6497, __c203, 1))),
         }).pipe(T.Http({ method: "POST", uri: "/payment_initiation/payment/create", code: 200 })),
       ).annotate({ identifier: "CreatePaymentInitiationPaymentRequest" });
     case 3:
@@ -32769,6 +33140,20 @@ function __c204(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PaymentInitiationPaymentCreateResponse" });
+  }
+}
+function __c204(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          start_date: S.String,
+          end_date: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/statements/refresh", code: 200 })),
+      ).annotate({ identifier: "RefreshStatementRequest" });
   }
 }
 function __c205(j: number): any {
@@ -32974,23 +33359,10 @@ function __c216(j: number): any {
         S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          user_id: S.optional(S.String),
-          user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }).pipe(T.Http({ method: "POST", uri: "/user/remove", code: 200 })),
-      ).annotate({ identifier: "RemoveUserRequest" });
-  }
-}
-function __c217(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           name: S.String,
           iban: S.optional(S.NullOr(S.String)),
-          bacs: S.optional(S.NullOr(__S(6112, __c191, 0))),
-          address: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          bacs: S.optional(S.NullOr(__S(6080, __c190, 0))),
+          address: S.optional(S.NullOr(__S(6144, __c192, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/payment_initiation/recipient/create", code: 200 })),
       ).annotate({ identifier: "CreatePaymentInitiationRecipientRequest" });
     case 1:
@@ -33003,6 +33375,19 @@ function __c217(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PaymentInitiationRecipientCreateResponse" });
+  }
+}
+function __c217(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user_id: S.optional(S.String),
+          user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(T.Http({ method: "POST", uri: "/user/remove", code: 200 })),
+      ).annotate({ identifier: "RemoveUserRequest" });
   }
 }
 function __c218(j: number): any {
@@ -33052,9 +33437,9 @@ function __c221(j: number): any {
             email_address: S.optional(S.String),
             phone_number: S.optional(S.NullOr(S.String)),
             date_of_birth: S.optional(S.String),
-            name: S.optional(S.NullOr(__S(3840, __c120, 0))),
-            address: S.optional(S.NullOr(__S(3808, __c119, 0))),
-            id_number: S.optional(S.NullOr(__S(3776, __c118, 0))),
+            name: S.optional(S.NullOr(__S(3808, __c119, 0))),
+            address: S.optional(S.NullOr(__S(3776, __c118, 0))),
+            id_number: S.optional(S.NullOr(__S(3744, __c117, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -33184,22 +33569,6 @@ function __c227(j: number): any {
         S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          item_id: S.String,
-          user_id: S.optional(S.String),
-          webhook: S.String,
-          verification_status: S.optional(S.String),
-          webhook_code: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/sandbox/income/fire_webhook", code: 200 })),
-      ).annotate({ identifier: "SandboxIncomeFireWebhookRequest" });
-  }
-}
-function __c228(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           access_token: S.String.pipe(T.SensitiveValue({})),
           account_id: S.String,
         }).pipe(
@@ -33208,7 +33577,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "CreateProcessorApexProcessorTokenRequest" });
   }
 }
-function __c229(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33220,6 +33589,22 @@ function __c229(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ProcessorTokenCreateResponse" });
+  }
+}
+function __c229(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          item_id: S.String,
+          user_id: S.optional(S.String),
+          webhook: S.String,
+          verification_status: S.optional(S.String),
+          webhook_code: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/sandbox/income/fire_webhook", code: 200 })),
+      ).annotate({ identifier: "SandboxIncomeFireWebhookRequest" });
   }
 }
 function __c230(j: number): any {
@@ -33328,7 +33713,7 @@ function __c235(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/sandbox/oauth/select_accounts", code: 200 })),
       ).annotate({ identifier: "SandboxOauthSelectAccountsRequest" });
     case 1:
-      return S.suspend(() => __S(3872, __c121, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3840, __c120, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "SandboxOauthSelectAccountsResponse2",
       });
   }
@@ -33379,7 +33764,7 @@ function __c238(j: number): any {
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           sweep_id: S.String,
           event_type: S.String,
-          failure_reason: S.optional(S.NullOr(__S(10144, __c317, 0))),
+          failure_reason: S.optional(S.NullOr(__S(10112, __c316, 0))),
         }).pipe(
           T.Http({ method: "POST", uri: "/sandbox/transfer/ledger/deposit/simulate", code: 200 }),
         ),
@@ -33410,13 +33795,11 @@ function __c240(j: number): any {
         S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          sweep_id: S.String,
-          event_type: S.String,
-          failure_reason: S.optional(S.NullOr(__S(10144, __c317, 0))),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/sandbox/transfer/ledger/withdraw/simulate", code: 200 }),
-        ),
-      ).annotate({ identifier: "SandboxTransferLedgerWithdrawSimulateRequest" });
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          account_id: S.String,
+          processor: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/processor/token/create", code: 200 })),
+      ).annotate({ identifier: "CreateProcessorTokenRequest" });
   }
 }
 function __c241(j: number): any {
@@ -33426,22 +33809,13 @@ function __c241(j: number): any {
         S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          access_token: S.String.pipe(T.SensitiveValue({})),
-          account_id: S.String,
+          sweep_id: S.String,
+          event_type: S.String,
+          failure_reason: S.optional(S.NullOr(__S(10112, __c316, 0))),
         }).pipe(
-          T.Http({ method: "POST", uri: "/processor/stripe/bank_account_token/create", code: 200 }),
+          T.Http({ method: "POST", uri: "/sandbox/transfer/ledger/withdraw/simulate", code: 200 }),
         ),
-      ).annotate({ identifier: "CreateProcessorStripeBankAccountTokenRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            stripe_bank_account_token: S.String.pipe(T.SensitiveValue({})),
-            request_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ProcessorStripeBankAccountTokenCreateResponse" });
+      ).annotate({ identifier: "SandboxTransferLedgerWithdrawSimulateRequest" });
   }
 }
 function __c242(j: number): any {
@@ -33454,7 +33828,7 @@ function __c242(j: number): any {
           refund_id: S.String,
           test_clock_id: S.optional(S.NullOr(S.String)),
           event_type: S.String,
-          failure_reason: S.optional(S.NullOr(__S(10144, __c317, 0))),
+          failure_reason: S.optional(S.NullOr(__S(10112, __c316, 0))),
           webhook: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sandbox/transfer/refund/simulate", code: 200 })),
       ).annotate({ identifier: "SandboxTransferRefundSimulateRequest" });
@@ -33470,7 +33844,7 @@ function __c243(j: number): any {
           transfer_id: S.String,
           test_clock_id: S.optional(S.NullOr(S.String)),
           event_type: S.String,
-          failure_reason: S.optional(S.NullOr(__S(10144, __c317, 0))),
+          failure_reason: S.optional(S.NullOr(__S(10112, __c316, 0))),
           webhook: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sandbox/transfer/simulate", code: 200 })),
       ).annotate({ identifier: "SandboxTransferSimulateRequest" });
@@ -33491,7 +33865,7 @@ function __c244(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            sweep: S.optional(__S(2849, __c89, 1)),
+            sweep: S.optional(__S(2817, __c88, 1)),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -33636,6 +34010,66 @@ function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            amount_approved: __S(8064, __c252, 0),
+            amount_due: S.optional(__S(8064, __c252, 0)),
+            due_date: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CashAdvanceInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user: __S(8096, __c253, 0),
+          client_advance_id: S.optional(S.NullOr(S.String)),
+          advance_type: S.optional(S.String),
+          previous_advance_count: S.optional(S.NullOr(S.Number)),
+          decision_time: S.String,
+          decision: S.String,
+          is_taken: S.optional(S.NullOr(S.Boolean)),
+          cash_advance: S.optional(S.NullOr(__S(8032, __c251, 0))),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/protect/cash_advance/decision/create", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateProtectCashAdvanceDecisionRequest" });
+  }
+}
+function __c252(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            iso_currency_code: S.optional(S.String),
+            value: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "Amount" });
+  }
+}
+function __c253(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            user_id: S.optional(S.String),
+            client_user_id: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProtectUser" });
+  }
+}
+function __c254(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -33645,21 +34079,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "SetProcessorTokenPermissionsRequest" });
   }
 }
-function __c252(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          access_token: S.String.pipe(T.SensitiveValue({})),
-          account_id: S.String,
-          processor: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/processor/token/create", code: 200 })),
-      ).annotate({ identifier: "CreateProcessorTokenRequest" });
-  }
-}
-function __c253(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33677,7 +34097,7 @@ function __c253(j: number): any {
       ).annotate({ identifier: "SignalDecisionReportRequest" });
   }
 }
-function __c254(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33712,16 +34132,16 @@ function __c254(j: number): any {
             request_id: S.String,
             scores: S.NullOr(__S(5605, __c175, 5)),
             core_attributes: S.optional(__S(5606, __c175, 6)),
-            risk_profile: S.optional(S.NullOr(__S(8129, __c254, 1))),
+            risk_profile: S.optional(S.NullOr(__S(8193, __c256, 1))),
             ruleset: S.optional(S.NullOr(__S(5608, __c175, 8))),
-            warnings: __S(10209, __c319, 1),
+            warnings: __S(10177, __c318, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SignalEvaluateResponse" });
   }
 }
-function __c255(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33733,7 +34153,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "SignalPrepareRequest" });
   }
 }
-function __c256(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33747,7 +34167,7 @@ function __c256(j: number): any {
       ).annotate({ identifier: "SignalReturnReportRequest" });
   }
 }
-function __c257(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33773,14 +34193,14 @@ function __c257(j: number): any {
         ),
       ).annotate({ identifier: "SignalScheduleRecommendation" });
     case 2:
-      return S.Array(__S(8225, __c257, 1));
+      return S.Array(__S(8289, __c259, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             optimal_date: S.NullOr(S.String),
-            recommendations: __S(8226, __c257, 2),
-            warnings: __S(10209, __c319, 1),
+            recommendations: __S(8290, __c259, 2),
+            warnings: __S(10177, __c318, 1),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -33788,7 +34208,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "SignalScheduleResponse" });
   }
 }
-function __c258(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33815,12 +34235,12 @@ function __c258(j: number): any {
         S.Struct({
           dba: S.String,
           tax_id: S.String,
-          credit_usage_configuration: S.optional(S.NullOr(__S(8256, __c258, 0))),
-          debit_usage_configuration: S.optional(S.NullOr(__S(8256, __c258, 0))),
-          address: __S(8257, __c258, 1),
+          credit_usage_configuration: S.optional(S.NullOr(__S(8320, __c260, 0))),
+          debit_usage_configuration: S.optional(S.NullOr(__S(8320, __c260, 0))),
+          address: __S(8321, __c260, 1),
           website: S.String,
           naics_code: S.String,
-          funding_account: __S(8288, __c259, 0),
+          funding_account: __S(8352, __c261, 0),
         }),
       ).annotate({ identifier: "TransferOriginatorDiligence" });
     case 3:
@@ -33829,12 +34249,12 @@ function __c258(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           originator_client_id: S.String,
-          originator_diligence: __S(8258, __c258, 2),
+          originator_diligence: __S(8322, __c260, 2),
         }).pipe(T.Http({ method: "POST", uri: "/transfer/diligence/submit", code: 200 })),
       ).annotate({ identifier: "SubmitTransferDiligenceRequest" });
   }
 }
-function __c259(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33845,7 +34265,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "TransferFundingAccount" });
   }
 }
-function __c260(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33856,21 +34276,21 @@ function __c260(j: number): any {
         }),
       ).annotate({ identifier: "TransferPlatformRequirementSubmission" });
     case 1:
-      return S.Array(__S(8320, __c260, 0));
+      return S.Array(__S(8384, __c262, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           originator_client_id: S.String,
-          requirement_submissions: __S(8321, __c260, 1),
+          requirement_submissions: __S(8385, __c262, 1),
         }).pipe(
           T.Http({ method: "POST", uri: "/transfer/platform/requirement/submit", code: 200 }),
         ),
       ).annotate({ identifier: "SubmitTransferPlatformRequirementRequest" });
   }
 }
-function __c261(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33883,7 +34303,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "SubscribeIssueRequest" });
   }
 }
-function __c262(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33896,7 +34316,36 @@ function __c262(j: number): any {
       ).annotate({ identifier: "SyncBankTransferEventRequest" });
   }
 }
-function __c263(j: number): any {
+function __c265(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            amount_paid: S.optional(S.NullOr(__S(8064, __c252, 0))),
+            amount_due: __S(8064, __c252, 0),
+            due_date: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CashAdvanceRepayment" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user: __S(8096, __c253, 0),
+          client_advance_id: S.String,
+          status: S.String,
+          repayment_time: S.optional(S.NullOr(S.String)),
+          repayment: __S(8480, __c265, 0),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/protect/cash_advance/repayment/create", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateProtectCashAdvanceRepaymentRequest" });
+  }
+}
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33906,7 +34355,7 @@ function __c263(j: number): any {
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           cursor: S.optional(S.String),
           count: S.optional(S.Number),
-          options: S.optional(__S(8448, __c264, 0)),
+          options: S.optional(__S(8544, __c267, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/processor/transactions/sync", code: 200 })),
       ).annotate({ identifier: "SyncProcessorTransactionRequest" });
     case 1:
@@ -33914,10 +34363,10 @@ function __c263(j: number): any {
         S.StructWithRest(
           S.Struct({
             transactions_update_status: S.String,
-            account: S.NullOr(__S(11776, __c368, 0)),
+            account: S.NullOr(__S(11872, __c371, 0)),
             added: __S(2017, __c63, 1),
             modified: __S(2017, __c63, 1),
-            removed: __S(8450, __c264, 2),
+            removed: __S(8546, __c267, 2),
             next_cursor: S.String,
             has_more: S.Boolean,
             request_id: S.String,
@@ -33927,7 +34376,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "ProcessorTransactionsSyncResponse" });
   }
 }
-function __c264(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -33951,67 +34400,7 @@ function __c264(j: number): any {
         ),
       ).annotate({ identifier: "RemovedTransaction" });
     case 2:
-      return S.Array(__S(8449, __c264, 1));
-  }
-}
-function __c265(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            amount_approved: __S(8512, __c266, 0),
-            amount_due: S.optional(__S(8512, __c266, 0)),
-            due_date: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "CashAdvanceInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          user: __S(8544, __c267, 0),
-          client_advance_id: S.optional(S.NullOr(S.String)),
-          advance_type: S.optional(S.String),
-          previous_advance_count: S.optional(S.NullOr(S.Number)),
-          decision_time: S.String,
-          decision: S.String,
-          is_taken: S.optional(S.NullOr(S.Boolean)),
-          cash_advance: S.optional(S.NullOr(__S(8480, __c265, 0))),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/protect/cash_advance/decision/create", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateProtectCashAdvanceDecisionRequest" });
-  }
-}
-function __c266(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            iso_currency_code: S.optional(S.String),
-            value: S.Number,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "Amount" });
-  }
-}
-function __c267(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            user_id: S.optional(S.String),
-            client_user_id: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ProtectUser" });
+      return S.Array(__S(8545, __c267, 1));
   }
 }
 function __c268(j: number): any {
@@ -34024,7 +34413,7 @@ function __c268(j: number): any {
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           cursor: S.optional(S.String),
           count: S.optional(S.Number),
-          options: S.optional(__S(8448, __c264, 0)),
+          options: S.optional(__S(8544, __c267, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/transactions/sync", code: 200 })),
       ).annotate({ identifier: "SyncTransactionRequest" });
     case 1:
@@ -34032,10 +34421,10 @@ function __c268(j: number): any {
         S.StructWithRest(
           S.Struct({
             transactions_update_status: S.String,
-            accounts: __S(11808, __c369, 0),
+            accounts: __S(11904, __c372, 0),
             added: __S(2017, __c63, 1),
             modified: __S(2017, __c63, 1),
-            removed: __S(8450, __c264, 2),
+            removed: __S(8546, __c267, 2),
             next_cursor: S.String,
             has_more: S.Boolean,
             request_id: S.String,
@@ -34139,7 +34528,7 @@ function __c271(j: number): any {
             logo_url: S.NullOr(S.String),
             confidence_level: S.optional(S.NullOr(S.String)),
             phone_number: S.NullOr(S.String),
-            account_numbers: S.optional(S.NullOr(__S(12322, __c385, 2))),
+            account_numbers: S.optional(S.NullOr(__S(12418, __c388, 2))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -34155,12 +34544,12 @@ function __c271(j: number): any {
             entity_id: S.optional(S.NullOr(S.String)),
             legacy_category_id: S.optional(S.NullOr(S.String)),
             legacy_category: S.optional(S.NullOr(__S(32, __c1, 0))),
-            location: __S(5824, __c182, 0),
+            location: __S(5792, __c181, 0),
             logo_url: S.NullOr(S.String),
             merchant_name: S.NullOr(S.String),
             payment_channel: S.String,
             phone_number: S.NullOr(S.String),
-            personal_finance_category: S.NullOr(__S(12352, __c386, 0)),
+            personal_finance_category: S.NullOr(__S(12448, __c389, 0)),
             personal_finance_category_icon_url: S.String,
             website: S.NullOr(S.String),
           }),
@@ -34295,253 +34684,6 @@ function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          transfer_id: S.String,
-          amount: S.String,
-          idempotency_key: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/transfer/return/recover", code: 200 })),
-      ).annotate({ identifier: "TransferReturnRecoverRequest" });
-  }
-}
-function __c278(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            amount_paid: S.optional(S.NullOr(__S(8512, __c266, 0))),
-            amount_due: __S(8512, __c266, 0),
-            due_date: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "CashAdvanceRepayment" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          user: __S(8544, __c267, 0),
-          client_advance_id: S.String,
-          status: S.String,
-          repayment_time: S.optional(S.NullOr(S.String)),
-          repayment: __S(8896, __c278, 0),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/protect/cash_advance/repayment/create", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateProtectCashAdvanceRepaymentRequest" });
-  }
-}
-function __c279(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          access_token: S.String.pipe(T.SensitiveValue({})),
-          application_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/item/application/unlink", code: 200 })),
-      ).annotate({ identifier: "UnlinkItemApplicationRequest" });
-  }
-}
-function __c280(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            loan_id: S.String,
-            closed_with_status: __S(6720, __c210, 0),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "CraLoanUnregister" });
-    case 1:
-      return S.Array(__S(8960, __c280, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          loans: __S(8961, __c280, 1),
-        }).pipe(T.Http({ method: "POST", uri: "/cra/loans/unregister", code: 200 })),
-      ).annotate({ identifier: "UnregisterCraLoanRequest" });
-  }
-}
-function __c281(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(6720, __c210, 0));
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            period: S.Number,
-            due_date: S.String,
-            days_past_due: S.Number,
-            amount_past_due: S.optional(S.Number),
-            balance_remaining: S.optional(S.Number),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "CraLoanPaymentHistory" });
-    case 2:
-      return S.Array(__S(8993, __c281, 1));
-    case 3:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            loan_id: S.optional(S.String),
-            status_history: S.optional(__S(8992, __c281, 0)),
-            payment_history: S.optional(__S(8994, __c281, 2)),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "CraLoanUpdate" });
-    case 4:
-      return S.Array(__S(8995, __c281, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          loans: __S(8996, __c281, 4),
-        }).pipe(T.Http({ method: "POST", uri: "/cra/loans/update", code: 200 })),
-      ).annotate({ identifier: "UpdateCraLoanRequest" });
-  }
-}
-function __c282(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          subscription_id: S.String,
-          webhook: S.optional(S.String),
-          products: S.optional(__S(2688, __c84, 0)),
-          reset_fields: S.optional(S.NullOr(__S(192, __c6, 0))),
-        }).pipe(T.Http({ method: "POST", uri: "/cra/servicing/subscription/update", code: 200 })),
-      ).annotate({ identifier: "UpdateCraServicingSubscriptionRequest" });
-  }
-}
-function __c283(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          user_id: S.optional(S.String),
-          item_id: S.optional(S.String),
-          parsing_config: __S(192, __c6, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/credit/payroll_income/parsing_config/update",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateCreditPayrollIncomeParsingConfigRequest" });
-  }
-}
-function __c284(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          product_access: S.optional(__S(4224, __c132, 0)),
-          accounts: S.optional(__S(4227, __c132, 3)),
-          new_accounts: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "Scopes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          access_token: S.String.pipe(T.SensitiveValue({})),
-          application_id: S.String,
-          scopes: __S(9088, __c284, 0),
-          state: S.optional(S.String),
-          context: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/item/application/scopes/update", code: 200 })),
-      ).annotate({ identifier: "UpdateItemApplicationScopeRequest" });
-  }
-}
-function __c285(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          access_token: S.String.pipe(T.SensitiveValue({})),
-          webhook: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/item/webhook/update", code: 200 })),
-      ).annotate({ identifier: "UpdateItemWebhookRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            item: __S(11872, __c371, 0),
-            request_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ItemWebhookUpdateResponse" });
-  }
-}
-function __c286(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          processor_token: S.String.pipe(T.SensitiveValue({})),
-          webhook: S.NullOr(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/processor/token/webhook/update", code: 200 })),
-      ).annotate({ identifier: "UpdateProcessorTokenWebhookRequest" });
-  }
-}
-function __c287(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          webhook_codes: S.optional(S.NullOr(__S(192, __c6, 0))),
-          user_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/sandbox/cra/cashflow_updates/update", code: 200 })),
-      ).annotate({ identifier: "UpdateSandboxCraCashflowUpdateRequest" });
-  }
-}
-function __c288(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          originator_client_id: S.String,
-          funding_account: __S(8288, __c259, 0),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/transfer/originator/funding_account/update", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateTransferOriginatorFundingAccountRequest" });
-  }
-}
-function __c289(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             protect_event_id: S.optional(S.NullOr(S.String)),
@@ -34550,7 +34692,7 @@ function __c289(j: number): any {
             signal_client_transaction_id: S.optional(S.NullOr(S.String)),
             internal_reference: S.optional(S.NullOr(S.String)),
             time: S.optional(S.NullOr(S.String)),
-            amount: S.optional(S.NullOr(__S(9280, __c290, 0))),
+            amount: S.optional(S.NullOr(__S(8896, __c278, 0))),
             access_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
             item_id: S.optional(S.NullOr(S.String)),
           }),
@@ -34564,11 +34706,11 @@ function __c289(j: number): any {
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           user_id: S.optional(S.NullOr(S.String)),
           client_user_id: S.optional(S.NullOr(S.String)),
-          incident_event: S.optional(S.NullOr(__S(9248, __c289, 0))),
+          incident_event: S.optional(S.NullOr(__S(8864, __c277, 0))),
           report_confidence: S.String,
           report_type: S.String,
           report_source: S.String,
-          bank_account: S.optional(S.NullOr(__S(9281, __c290, 1))),
+          bank_account: S.optional(S.NullOr(__S(8897, __c278, 1))),
           ach_return_code: S.optional(S.NullOr(S.String)),
           notes: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/protect/report/create", code: 200 })),
@@ -34585,7 +34727,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "ProtectReportCreateResponse" });
   }
 }
-function __c290(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34610,6 +34752,245 @@ function __c290(j: number): any {
       ).annotate({ identifier: "ProtectBankAccount" });
   }
 }
+function __c279(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          transfer_id: S.String,
+          amount: S.String,
+          idempotency_key: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/transfer/return/recover", code: 200 })),
+      ).annotate({ identifier: "TransferReturnRecoverRequest" });
+  }
+}
+function __c280(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          application_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/item/application/unlink", code: 200 })),
+      ).annotate({ identifier: "UnlinkItemApplicationRequest" });
+  }
+}
+function __c281(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            loan_id: S.String,
+            closed_with_status: __S(6720, __c210, 0),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CraLoanUnregister" });
+    case 1:
+      return S.Array(__S(8992, __c281, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          loans: __S(8993, __c281, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/cra/loans/unregister", code: 200 })),
+      ).annotate({ identifier: "UnregisterCraLoanRequest" });
+  }
+}
+function __c282(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(6720, __c210, 0));
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            period: S.Number,
+            due_date: S.String,
+            days_past_due: S.Number,
+            amount_past_due: S.optional(S.Number),
+            balance_remaining: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CraLoanPaymentHistory" });
+    case 2:
+      return S.Array(__S(9025, __c282, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            loan_id: S.optional(S.String),
+            status_history: S.optional(__S(9024, __c282, 0)),
+            payment_history: S.optional(__S(9026, __c282, 2)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CraLoanUpdate" });
+    case 4:
+      return S.Array(__S(9027, __c282, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          loans: __S(9028, __c282, 4),
+        }).pipe(T.Http({ method: "POST", uri: "/cra/loans/update", code: 200 })),
+      ).annotate({ identifier: "UpdateCraLoanRequest" });
+  }
+}
+function __c283(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          subscription_id: S.String,
+          webhook: S.optional(S.String),
+          products: S.optional(__S(2272, __c71, 0)),
+          days_requested: S.optional(S.NullOr(S.Number)),
+          reset_fields: S.optional(S.NullOr(__S(192, __c6, 0))),
+        }).pipe(T.Http({ method: "POST", uri: "/cra/servicing/subscription/update", code: 200 })),
+      ).annotate({ identifier: "UpdateCraServicingSubscriptionRequest" });
+  }
+}
+function __c284(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user_id: S.optional(S.String),
+          item_id: S.optional(S.String),
+          parsing_config: __S(192, __c6, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/credit/payroll_income/parsing_config/update",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateCreditPayrollIncomeParsingConfigRequest" });
+  }
+}
+function __c285(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          product_access: S.optional(__S(4224, __c132, 0)),
+          accounts: S.optional(__S(4227, __c132, 3)),
+          new_accounts: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "Scopes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          application_id: S.String,
+          scopes: __S(9120, __c285, 0),
+          state: S.optional(S.String),
+          context: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/item/application/scopes/update", code: 200 })),
+      ).annotate({ identifier: "UpdateItemApplicationScopeRequest" });
+  }
+}
+function __c286(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          webhook: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/item/webhook/update", code: 200 })),
+      ).annotate({ identifier: "UpdateItemWebhookRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            item: __S(11968, __c374, 0),
+            request_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ItemWebhookUpdateResponse" });
+  }
+}
+function __c287(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          processor_token: S.String.pipe(T.SensitiveValue({})),
+          webhook: S.NullOr(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/processor/token/webhook/update", code: 200 })),
+      ).annotate({ identifier: "UpdateProcessorTokenWebhookRequest" });
+  }
+}
+function __c288(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          webhook_codes: S.optional(S.NullOr(__S(192, __c6, 0))),
+          user_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/sandbox/cra/cashflow_updates/update", code: 200 })),
+      ).annotate({ identifier: "UpdateSandboxCraCashflowUpdateRequest" });
+  }
+}
+function __c289(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          override_username: S.optional(S.NullOr(S.String)),
+          override_password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "SandboxProcessorTokenCreateRequestOptions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          institution_id: S.String,
+          options: S.optional(__S(9248, __c289, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/sandbox/processor_token/create", code: 200 })),
+      ).annotate({ identifier: "CreateSandboxProcessorTokenRequest" });
+  }
+}
+function __c290(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          originator_client_id: S.String,
+          funding_account: __S(8352, __c261, 0),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/transfer/originator/funding_account/update", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateTransferOriginatorFundingAccountRequest" });
+  }
+}
 function __c291(j: number): any {
   switch (j) {
     case 0:
@@ -34618,9 +34999,9 @@ function __c291(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           user_id: S.optional(S.String),
-          identity: S.optional(S.NullOr(__S(10693, __c334, 5))),
+          identity: S.optional(S.NullOr(__S(10661, __c333, 5))),
           user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          consumer_report_user_identity: S.optional(S.NullOr(__S(10720, __c335, 0))),
+          consumer_report_user_identity: S.optional(S.NullOr(__S(10688, __c334, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/user/update", code: 200 })),
       ).annotate({ identifier: "UpdateUserRequest" });
   }
@@ -34762,7 +35143,7 @@ function __c297(j: number): any {
             request_id: S.String,
             item_id: S.optional(S.NullOr(S.String)),
             verification_status: S.String,
-            verification_insights: __S(11842, __c370, 2),
+            verification_insights: __S(11938, __c373, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -34774,19 +35155,52 @@ function __c298(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          start_date: S.optional(S.String),
+          end_date: S.optional(S.String),
+          days_requested: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SandboxPublicTokenCreateRequestOptionsTransactions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          income_source_types: S.optional(__S(192, __c6, 0)),
+          bank_income: S.optional(__S(4736, __c148, 0)),
+        }),
+      ).annotate({ identifier: "SandboxPublicTokenCreateRequestOptionsIncomeVerification" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          webhook: S.optional(S.String),
           override_username: S.optional(S.NullOr(S.String)),
           override_password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          transactions: S.optional(S.NullOr(__S(9536, __c298, 0))),
+          statements: S.optional(S.NullOr(__S(4737, __c148, 1))),
+          income_verification: S.optional(__S(9537, __c298, 1)),
+          additional_consented_products: S.optional(__S(192, __c6, 0)),
         }),
-      ).annotate({ identifier: "SandboxProcessorTokenCreateRequestOptions" });
-    case 1:
+      ).annotate({ identifier: "SandboxPublicTokenCreateRequestOptions" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           institution_id: S.String,
-          options: S.optional(__S(9536, __c298, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/sandbox/processor_token/create", code: 200 })),
-      ).annotate({ identifier: "CreateSandboxProcessorTokenRequest" });
+          initial_products: __S(192, __c6, 0),
+          options: S.optional(__S(9538, __c298, 2)),
+          user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/sandbox/public_token/create", code: 200 })),
+      ).annotate({ identifier: "CreateSandboxPublicTokenRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            public_token: S.String,
+            request_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "SandboxPublicTokenCreateResponse" });
   }
 }
 function __c299(j: number): any {
@@ -34824,58 +35238,6 @@ function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          start_date: S.optional(S.String),
-          end_date: S.optional(S.String),
-          days_requested: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SandboxPublicTokenCreateRequestOptionsTransactions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          income_source_types: S.optional(__S(192, __c6, 0)),
-          bank_income: S.optional(__S(4768, __c149, 0)),
-        }),
-      ).annotate({ identifier: "SandboxPublicTokenCreateRequestOptionsIncomeVerification" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          webhook: S.optional(S.String),
-          override_username: S.optional(S.NullOr(S.String)),
-          override_password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          transactions: S.optional(S.NullOr(__S(9664, __c302, 0))),
-          statements: S.optional(S.NullOr(__S(4769, __c149, 1))),
-          income_verification: S.optional(__S(9665, __c302, 1)),
-        }),
-      ).annotate({ identifier: "SandboxPublicTokenCreateRequestOptions" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          institution_id: S.String,
-          initial_products: __S(192, __c6, 0),
-          options: S.optional(__S(9666, __c302, 2)),
-          user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          user_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/sandbox/public_token/create", code: 200 })),
-      ).annotate({ identifier: "CreateSandboxPublicTokenRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            public_token: S.String,
-            request_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "SandboxPublicTokenCreateResponse" });
-  }
-}
-function __c303(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             date_transacted: S.String,
@@ -34889,19 +35251,19 @@ function __c303(j: number): any {
         ),
       ).annotate({ identifier: "CustomSandboxTransaction" });
     case 1:
-      return S.Array(__S(9696, __c303, 0));
+      return S.Array(__S(9664, __c302, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           access_token: S.String.pipe(T.SensitiveValue({})),
-          transactions: __S(9697, __c303, 1),
+          transactions: __S(9665, __c302, 1),
         }).pipe(T.Http({ method: "POST", uri: "/sandbox/transactions/create", code: 200 })),
       ).annotate({ identifier: "CreateSandboxTransactionRequest" });
   }
 }
-function __c304(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34913,13 +35275,13 @@ function __c304(j: number): any {
       ).annotate({ identifier: "CreateSandboxTransferTestClockRequest" });
   }
 }
-function __c305(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            test_clock: __S(9792, __c306, 0),
+            test_clock: __S(9760, __c305, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -34927,7 +35289,7 @@ function __c305(j: number): any {
       ).annotate({ identifier: "SandboxTransferTestClockCreateResponse" });
   }
 }
-function __c306(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34941,7 +35303,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "TransferTestClock" });
   }
 }
-function __c307(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34956,7 +35318,7 @@ function __c307(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           template_id: S.String,
-          user: S.optional(__S(9824, __c307, 0)),
+          user: S.optional(__S(9792, __c306, 0)),
           redirect_uri: S.optional(S.String),
           android_package_name: S.optional(S.String),
           webhook: S.optional(S.String),
@@ -34979,14 +35341,14 @@ function __c307(j: number): any {
         S.StructWithRest(
           S.Struct({
             request_id: S.String,
-            link: S.optional(__S(9826, __c307, 2)),
+            link: S.optional(__S(9794, __c306, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SessionTokenCreateResponse" });
   }
 }
-function __c308(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34994,7 +35356,7 @@ function __c308(j: number): any {
           legal_name: S.optional(S.String),
           phone_number: S.optional(S.String),
           email_address: S.optional(S.String),
-          address: S.optional(__S(10016, __c313, 0)),
+          address: S.optional(__S(9984, __c312, 0)),
         }),
       ).annotate({ identifier: "TransferUserInRequestDeprecated" });
     case 1:
@@ -35011,8 +35373,8 @@ function __c308(j: number): any {
           amount: S.optional(S.String),
           description: S.String,
           ach_class: S.optional(S.String),
-          user: S.optional(S.NullOr(__S(9856, __c308, 0))),
-          metadata: S.optional(S.NullOr(__S(9984, __c312, 0))),
+          user: S.optional(S.NullOr(__S(9824, __c307, 0))),
+          metadata: S.optional(S.NullOr(__S(9952, __c311, 0))),
           origination_account_id: S.optional(S.NullOr(S.String)),
           iso_currency_code: S.optional(S.String),
           test_clock_id: S.optional(S.NullOr(S.String)),
@@ -35021,13 +35383,13 @@ function __c308(j: number): any {
       ).annotate({ identifier: "CreateTransferRequest" });
   }
 }
-function __c309(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            transfer: __S(9926, __c310, 6),
+            transfer: __S(9894, __c309, 6),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -35035,7 +35397,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "TransferCreateResponse" });
   }
 }
-function __c310(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35049,19 +35411,19 @@ function __c310(j: number): any {
         ),
       ).annotate({ identifier: "TransferGuaranteeScheduleItem" });
     case 1:
-      return S.Array(__S(9920, __c310, 0));
+      return S.Array(__S(9888, __c309, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             guaranteed_amount: S.String,
-            schedule: __S(9921, __c310, 1),
+            schedule: __S(9889, __c309, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "TransferGuaranteeDetails" });
     case 3:
-      return S.Array(__S(10112, __c316, 0));
+      return S.Array(__S(10080, __c315, 0));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
@@ -35073,7 +35435,7 @@ function __c310(j: number): any {
         ),
       ).annotate({ identifier: "TransferExpectedSweepSettlementScheduleItem" });
     case 5:
-      return S.Array(__S(9924, __c310, 4));
+      return S.Array(__S(9892, __c309, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
@@ -35085,30 +35447,30 @@ function __c310(j: number): any {
             funding_account_id: S.NullOr(S.String),
             ledger_id: S.optional(S.NullOr(S.String)),
             type: S.String,
-            user: __S(10049, __c314, 1),
+            user: __S(10017, __c313, 1),
             amount: S.String,
             description: S.String,
             created: S.String,
             status: S.String,
             sweep_status: S.optional(S.NullOr(S.String)),
             network: S.String,
-            wire_details: S.optional(S.NullOr(__S(9952, __c311, 0))),
+            wire_details: S.optional(S.NullOr(__S(9920, __c310, 0))),
             cancellable: S.Boolean,
-            failure_reason: S.NullOr(__S(10144, __c317, 0)),
-            metadata: S.NullOr(__S(9984, __c312, 0)),
+            failure_reason: S.NullOr(__S(10112, __c316, 0)),
+            metadata: S.NullOr(__S(9952, __c311, 0)),
             origination_account_id: S.String,
             guarantee_decision: S.NullOr(S.String),
-            guarantee_decision_rationale: S.NullOr(__S(10080, __c315, 0)),
-            guarantee_details: S.optional(S.NullOr(__S(9922, __c310, 2))),
+            guarantee_decision_rationale: S.NullOr(__S(10048, __c314, 0)),
+            guarantee_details: S.optional(S.NullOr(__S(9890, __c309, 2))),
             iso_currency_code: S.String,
             standard_return_window: S.NullOr(S.String),
             unauthorized_return_window: S.NullOr(S.String),
             expected_settlement_date: S.NullOr(S.String),
             expected_funds_available_date: S.optional(S.NullOr(S.String)),
             originator_client_id: S.NullOr(S.String),
-            refunds: __S(9923, __c310, 3),
+            refunds: __S(9891, __c309, 3),
             recurring_transfer_id: S.NullOr(S.String),
-            expected_sweep_settlement_schedule: S.optional(__S(9925, __c310, 5)),
+            expected_sweep_settlement_schedule: S.optional(__S(9893, __c309, 5)),
             credit_funds_source: S.NullOr(S.String),
             facilitator_fee: S.optional(S.String),
             network_trace_id: S.optional(S.NullOr(S.String)),
@@ -35118,7 +35480,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "Transfer" });
   }
 }
-function __c311(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35129,13 +35491,13 @@ function __c311(j: number): any {
       ).annotate({ identifier: "TransferWireDetails" });
   }
 }
-function __c312(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c313(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35149,7 +35511,7 @@ function __c313(j: number): any {
       ).annotate({ identifier: "TransferUserAddressInRequest" });
   }
 }
-function __c314(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35171,14 +35533,14 @@ function __c314(j: number): any {
             legal_name: S.String,
             phone_number: S.NullOr(S.String),
             email_address: S.NullOr(S.String),
-            address: S.NullOr(__S(10048, __c314, 0)),
+            address: S.NullOr(__S(10016, __c313, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "TransferUserInResponse" });
   }
 }
-function __c315(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35192,7 +35554,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "TransferAuthorizationGuaranteeDecisionRationale" });
   }
 }
-function __c316(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35202,7 +35564,7 @@ function __c316(j: number): any {
             transfer_id: S.String,
             amount: S.String,
             status: S.String,
-            failure_reason: S.NullOr(__S(10144, __c317, 0)),
+            failure_reason: S.NullOr(__S(10112, __c316, 0)),
             ledger_id: S.optional(S.NullOr(S.String)),
             created: S.String,
             network_trace_id: S.optional(S.NullOr(S.String)),
@@ -35212,7 +35574,7 @@ function __c316(j: number): any {
       ).annotate({ identifier: "TransferRefund" });
   }
 }
-function __c317(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35227,7 +35589,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "TransferFailure" });
   }
 }
-function __c318(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35260,10 +35622,10 @@ function __c318(j: number): any {
           network: S.String,
           amount: S.String,
           ach_class: S.optional(S.String),
-          wire_details: S.optional(S.NullOr(__S(9952, __c311, 0))),
-          user: __S(10240, __c320, 0),
+          wire_details: S.optional(S.NullOr(__S(9920, __c310, 0))),
+          user: __S(10208, __c319, 0),
           user_id: S.optional(S.NullOr(S.String)),
-          device: S.optional(__S(10176, __c318, 0)),
+          device: S.optional(__S(10144, __c317, 0)),
           origination_account_id: S.optional(S.String),
           iso_currency_code: S.optional(S.String),
           idempotency_key: S.optional(S.NullOr(S.String)),
@@ -35275,8 +35637,8 @@ function __c318(j: number): any {
           credit_funds_source: S.optional(S.NullOr(S.String)),
           test_clock_id: S.optional(S.NullOr(S.String)),
           ruleset_key: S.optional(S.NullOr(S.String)),
-          custom_attributes: S.optional(S.NullOr(__S(9984, __c312, 0))),
-          user_attributes: S.optional(S.NullOr(__S(10177, __c318, 1))),
+          custom_attributes: S.optional(S.NullOr(__S(9952, __c311, 0))),
+          user_attributes: S.optional(S.NullOr(__S(10145, __c317, 1))),
         }).pipe(T.Http({ method: "POST", uri: "/transfer/authorization/create", code: 200 })),
       ).annotate({ identifier: "CreateTransferAuthorizationRequest" });
     case 3:
@@ -35290,13 +35652,13 @@ function __c318(j: number): any {
         ),
       ).annotate({ identifier: "AuthorizationGuaranteeScheduleItem" });
     case 4:
-      return S.Array(__S(10179, __c318, 3));
+      return S.Array(__S(10147, __c317, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             outcome: S.String,
-            schedule: __S(10180, __c318, 4),
+            schedule: __S(10148, __c317, 4),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -35308,7 +35670,7 @@ function __c318(j: number): any {
             bank_initiated_return_score: S.NullOr(S.Number),
             customer_initiated_return_score: S.NullOr(S.Number),
             risk_level: S.NullOr(S.String),
-            warnings: __S(10209, __c319, 1),
+            warnings: __S(10177, __c318, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -35322,11 +35684,11 @@ function __c318(j: number): any {
             funding_account_id: S.NullOr(S.String),
             ledger_id: S.optional(S.NullOr(S.String)),
             type: S.String,
-            user: __S(10049, __c314, 1),
+            user: __S(10017, __c313, 1),
             amount: S.String,
             requested_amount: S.String,
             network: S.String,
-            wire_details: S.optional(S.NullOr(__S(9952, __c311, 0))),
+            wire_details: S.optional(S.NullOr(__S(9920, __c310, 0))),
             origination_account_id: S.String,
             iso_currency_code: S.String,
             originator_client_id: S.NullOr(S.String),
@@ -35342,12 +35704,12 @@ function __c318(j: number): any {
             id: S.String,
             created: S.String,
             decision: S.String,
-            decision_rationale: S.NullOr(__S(10080, __c315, 0)),
+            decision_rationale: S.NullOr(__S(10048, __c314, 0)),
             guarantee_decision: S.NullOr(S.String),
-            guarantee_decision_rationale: S.NullOr(__S(10080, __c315, 0)),
-            guarantee_details: S.optional(S.NullOr(__S(10181, __c318, 5))),
-            payment_risk: S.NullOr(__S(10182, __c318, 6)),
-            proposed_transfer: __S(10183, __c318, 7),
+            guarantee_decision_rationale: S.NullOr(__S(10048, __c314, 0)),
+            guarantee_details: S.optional(S.NullOr(__S(10149, __c317, 5))),
+            payment_risk: S.NullOr(__S(10150, __c317, 6)),
+            proposed_transfer: __S(10151, __c317, 7),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -35356,7 +35718,7 @@ function __c318(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            authorization: __S(10184, __c318, 8),
+            authorization: __S(10152, __c317, 8),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -35364,7 +35726,7 @@ function __c318(j: number): any {
       ).annotate({ identifier: "TransferAuthorizationCreateResponse" });
   }
 }
-function __c319(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35375,10 +35737,10 @@ function __c319(j: number): any {
         }),
       ).annotate({ identifier: "SignalWarning" });
     case 1:
-      return S.Array(__S(10208, __c319, 0));
+      return S.Array(__S(10176, __c318, 0));
   }
 }
-function __c320(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35386,12 +35748,12 @@ function __c320(j: number): any {
           legal_name: S.String,
           phone_number: S.optional(S.String),
           email_address: S.optional(S.String),
-          address: S.optional(__S(10016, __c313, 0)),
+          address: S.optional(__S(9984, __c312, 0)),
         }),
       ).annotate({ identifier: "TransferAuthorizationUserInRequest" });
   }
 }
-function __c321(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35406,8 +35768,8 @@ function __c321(j: number): any {
           description: S.String,
           ach_class: S.optional(S.String),
           origination_account_id: S.optional(S.NullOr(S.String)),
-          user: __S(10240, __c320, 0),
-          metadata: S.optional(S.NullOr(__S(9984, __c312, 0))),
+          user: __S(10208, __c319, 0),
+          metadata: S.optional(S.NullOr(__S(9952, __c311, 0))),
           iso_currency_code: S.optional(S.String),
           require_guarantee: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/transfer/intent/create", code: 200 })),
@@ -35426,9 +35788,9 @@ function __c321(j: number): any {
             mode: S.String,
             network: S.optional(S.String),
             ach_class: S.optional(S.String),
-            user: __S(10049, __c314, 1),
+            user: __S(10017, __c313, 1),
             description: S.String,
-            metadata: S.optional(S.NullOr(__S(9984, __c312, 0))),
+            metadata: S.optional(S.NullOr(__S(9952, __c311, 0))),
             iso_currency_code: S.String,
             require_guarantee: S.optional(S.NullOr(S.Boolean)),
           }),
@@ -35439,7 +35801,7 @@ function __c321(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            transfer_intent: __S(10273, __c321, 1),
+            transfer_intent: __S(10241, __c320, 1),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -35447,7 +35809,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "TransferIntentCreateResponse" });
   }
 }
-function __c322(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35470,7 +35832,7 @@ function __c322(j: number): any {
       ).annotate({ identifier: "TransferOriginatorCreateResponse" });
   }
 }
-function __c323(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35486,7 +35848,7 @@ function __c323(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           originator_client_id: S.String,
-          funding_account: __S(10336, __c323, 0),
+          funding_account: __S(10304, __c322, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/transfer/originator/funding_account/create", code: 200 }),
         ),
@@ -35503,7 +35865,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "TransferOriginatorFundingAccountCreateResponse" });
   }
 }
-function __c324(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35519,11 +35881,60 @@ function __c324(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           originator_client_id: S.String,
-          tos_acceptance_metadata: __S(10368, __c324, 0),
+          tos_acceptance_metadata: __S(10336, __c323, 0),
           originator_reviewed_at: S.String,
           webhook: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/transfer/platform/originator/create", code: 200 })),
       ).annotate({ identifier: "CreateTransferPlatformOriginatorRequest" });
+  }
+}
+function __c324(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          city: S.String,
+          country: S.String,
+          postal_code: S.String,
+          region: S.String,
+          street: S.String,
+          street2: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TransferPlatformPersonAddress" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TransferPlatformPersonIDNumber" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          originator_client_id: S.String,
+          name: S.optional(__S(3808, __c119, 0)),
+          email_address: S.optional(S.String),
+          phone_number: S.optional(S.String),
+          address: S.optional(__S(10368, __c324, 0)),
+          id_number: S.optional(__S(10369, __c324, 1)),
+          date_of_birth: S.optional(S.String),
+          relationship_to_originator: S.optional(S.String),
+          ownership_percentage: S.optional(S.Number),
+          title: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/transfer/platform/person/create", code: 200 })),
+      ).annotate({ identifier: "CreateTransferPlatformPersonRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            request_id: S.String,
+            person_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "TransferPlatformPersonCreateResponse" });
   }
 }
 function __c325(j: number): any {
@@ -35557,55 +35968,6 @@ function __c327(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          city: S.String,
-          country: S.String,
-          postal_code: S.String,
-          region: S.String,
-          street: S.String,
-          street2: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TransferPlatformPersonAddress" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "TransferPlatformPersonIDNumber" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          originator_client_id: S.String,
-          name: S.optional(__S(3840, __c120, 0)),
-          email_address: S.optional(S.String),
-          phone_number: S.optional(S.String),
-          address: S.optional(__S(10464, __c327, 0)),
-          id_number: S.optional(__S(10465, __c327, 1)),
-          date_of_birth: S.optional(S.String),
-          relationship_to_originator: S.optional(S.String),
-          ownership_percentage: S.optional(S.Number),
-          title: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/transfer/platform/person/create", code: 200 })),
-      ).annotate({ identifier: "CreateTransferPlatformPersonRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            request_id: S.String,
-            person_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "TransferPlatformPersonCreateResponse" });
-  }
-}
-function __c328(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           originator_client_id: S.String,
@@ -35624,7 +35986,7 @@ function __c328(j: number): any {
       ).annotate({ identifier: "TransferQuestionnaireCreateResponse" });
   }
 }
-function __c329(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35653,18 +36015,18 @@ function __c329(j: number): any {
           iso_currency_code: S.optional(S.String),
           description: S.String,
           test_clock_id: S.optional(S.NullOr(S.String)),
-          schedule: __S(10560, __c330, 0),
-          user: __S(10240, __c320, 0),
-          device: S.optional(__S(10528, __c329, 0)),
+          schedule: __S(10528, __c329, 0),
+          user: __S(10208, __c319, 0),
+          device: S.optional(__S(10496, __c328, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/transfer/recurring/create", code: 200 })),
       ).annotate({ identifier: "CreateTransferRecurringRequest" });
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            recurring_transfer: S.optional(__S(10561, __c330, 1)),
+            recurring_transfer: S.optional(__S(10529, __c329, 1)),
             decision: S.String,
-            decision_rationale: S.optional(S.NullOr(__S(10080, __c315, 0))),
+            decision_rationale: S.optional(S.NullOr(__S(10048, __c314, 0))),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -35672,7 +36034,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "TransferRecurringCreateResponse" });
   }
 }
-function __c330(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35703,15 +36065,15 @@ function __c330(j: number): any {
             iso_currency_code: S.String,
             description: S.String,
             transfer_ids: __S(32, __c1, 0),
-            user: __S(10049, __c314, 1),
-            schedule: __S(10560, __c330, 0),
+            user: __S(10017, __c313, 1),
+            schedule: __S(10528, __c329, 0),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RecurringTransferNullable" });
   }
 }
-function __c331(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35725,13 +36087,13 @@ function __c331(j: number): any {
       ).annotate({ identifier: "CreateTransferRefundRequest" });
   }
 }
-function __c332(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            refund: __S(10112, __c316, 0),
+            refund: __S(10080, __c315, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -35739,7 +36101,7 @@ function __c332(j: number): any {
       ).annotate({ identifier: "TransferRefundCreateResponse" });
   }
 }
-function __c333(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35747,9 +36109,9 @@ function __c333(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           client_user_id: S.String,
-          identity: S.optional(S.NullOr(__S(10693, __c334, 5))),
+          identity: S.optional(S.NullOr(__S(10661, __c333, 5))),
           end_customer: S.optional(S.String),
-          consumer_report_user_identity: S.optional(S.NullOr(__S(10720, __c335, 0))),
+          consumer_report_user_identity: S.optional(S.NullOr(__S(10688, __c334, 0))),
           with_upgraded_user: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/user/create", code: 200 })),
       ).annotate({ identifier: "CreateUserRequest" });
@@ -35766,7 +36128,7 @@ function __c333(j: number): any {
       ).annotate({ identifier: "UserCreateResponse" });
   }
 }
-function __c334(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35776,7 +36138,7 @@ function __c334(j: number): any {
         }),
       ).annotate({ identifier: "ClientUserIdentityEmail" });
     case 1:
-      return S.Array(__S(10688, __c334, 0));
+      return S.Array(__S(10656, __c333, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -35790,26 +36152,26 @@ function __c334(j: number): any {
         }),
       ).annotate({ identifier: "ClientUserIdentityAddress" });
     case 3:
-      return S.Array(__S(10690, __c334, 2));
+      return S.Array(__S(10658, __c333, 2));
     case 4:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(3776, __c118, 0)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(3744, __c117, 0)));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            name: S.optional(S.NullOr(__S(3840, __c120, 0))),
+            name: S.optional(S.NullOr(__S(3808, __c119, 0))),
             date_of_birth: S.optional(S.NullOr(S.String)),
-            emails: S.optional(__S(10689, __c334, 1)),
-            phone_numbers: S.optional(__S(10689, __c334, 1)),
-            addresses: S.optional(__S(10691, __c334, 3)),
-            id_numbers: S.optional(__S(10692, __c334, 4)),
+            emails: S.optional(__S(10657, __c333, 1)),
+            phone_numbers: S.optional(__S(10657, __c333, 1)),
+            addresses: S.optional(__S(10659, __c333, 3)),
+            id_numbers: S.optional(__S(10660, __c333, 4)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ClientUserIdentity" });
   }
 }
-function __c335(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35822,14 +36184,14 @@ function __c335(j: number): any {
             ssn_full: S.optional(S.NullOr(S.String)),
             ssn_last_4: S.optional(S.NullOr(S.String)),
             date_of_birth: S.NullOr(S.String),
-            primary_address: __S(5728, __c179, 0),
+            primary_address: __S(5696, __c178, 0),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ConsumerReportUserIdentity" });
   }
 }
-function __c336(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35854,7 +36216,7 @@ function __c336(j: number): any {
       ).annotate({ identifier: "UserThirdPartyTokenCreateResponse" });
   }
 }
-function __c337(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35866,7 +36228,7 @@ function __c337(j: number): any {
       ).annotate({ identifier: "CreateWalletRequest" });
   }
 }
-function __c338(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35880,14 +36242,14 @@ function __c338(j: number): any {
       ).annotate({ identifier: "RecipientBACSInResponse" });
   }
 }
-function __c339(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           wallet_id: S.String,
-          balance: __S(10880, __c340, 0),
-          numbers: __S(10882, __c340, 2),
+          balance: __S(10848, __c339, 0),
+          numbers: __S(10850, __c339, 2),
           recipient_id: S.optional(S.String),
           status: S.String,
           request_id: S.String,
@@ -35895,7 +36257,7 @@ function __c339(j: number): any {
       ).annotate({ identifier: "CreateWalletResponse" });
   }
 }
-function __c340(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35922,15 +36284,85 @@ function __c340(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            bacs: S.optional(S.NullOr(__S(10816, __c338, 0))),
-            international: S.optional(S.NullOr(__S(10881, __c340, 1))),
+            bacs: S.optional(S.NullOr(__S(10784, __c337, 0))),
+            international: S.optional(S.NullOr(__S(10849, __c339, 1))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "WalletNumbers" });
   }
 }
+function __c340(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            name: S.String,
+            holder_category: S.optional(S.String),
+            numbers: __S(10944, __c342, 0),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "WalletPayeeVerificationCreateCounterparty" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          idempotency_key: S.String,
+          wallet_id: S.String,
+          counterparty: __S(10880, __c340, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/wallet/payee/verification/create", code: 200 })),
+      ).annotate({ identifier: "CreateWalletPayeeVerificationRequest" });
+  }
+}
 function __c341(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          payee_verification_id: S.String,
+          wallet_id: S.String,
+          verification_scheme: S.String,
+          status: S.String,
+          result_code: S.NullOr(S.String),
+          matched_name: S.NullOr(S.String),
+          matched_holder_category: S.NullOr(S.String),
+          created_at: S.String,
+          request_id: S.String,
+        }),
+      ).annotate({ identifier: "CreateWalletPayeeVerificationResponse" });
+  }
+}
+function __c342(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            bacs: S.optional(__S(6080, __c190, 0)),
+            international: S.optional(S.NullOr(__S(10976, __c343, 0))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "WalletTransactionCounterpartyNumbers" });
+  }
+}
+function __c343(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            iban: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "WalletTransactionCounterpartyInternational" });
+  }
+}
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35947,7 +36379,7 @@ function __c341(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          search_terms: __S(10912, __c341, 0),
+          search_terms: __S(11008, __c344, 0),
           client_user_id: S.optional(S.String),
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -35955,7 +36387,7 @@ function __c341(j: number): any {
       ).annotate({ identifier: "CreateWatchlistScreeningEntityRequest" });
   }
 }
-function __c342(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35975,18 +36407,18 @@ function __c342(j: number): any {
       ).annotate({ identifier: "EntityWatchlistScreeningSearchTerms" });
   }
 }
-function __c343(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             id: S.String,
-            search_terms: __S(10944, __c342, 0),
+            search_terms: __S(11040, __c345, 0),
             assignee: S.NullOr(S.String),
             status: S.String,
             client_user_id: S.NullOr(S.String),
-            audit_trail: __S(11008, __c344, 0),
+            audit_trail: __S(11104, __c347, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -35994,7 +36426,7 @@ function __c343(j: number): any {
       ).annotate({ identifier: "WatchlistScreeningEntityCreateResponse" });
   }
 }
-function __c344(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36009,7 +36441,7 @@ function __c344(j: number): any {
       ).annotate({ identifier: "WatchlistScreeningAuditTrail" });
   }
 }
-function __c345(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36026,7 +36458,7 @@ function __c345(j: number): any {
       ).annotate({ identifier: "CreateWatchlistScreeningEntityReviewRequest" });
   }
 }
-function __c346(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36036,7 +36468,7 @@ function __c346(j: number): any {
             confirmed_hits: __S(32, __c1, 0),
             dismissed_hits: __S(32, __c1, 0),
             comment: S.NullOr(S.String),
-            audit_trail: __S(11008, __c344, 0),
+            audit_trail: __S(11104, __c347, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -36044,7 +36476,7 @@ function __c346(j: number): any {
       ).annotate({ identifier: "WatchlistScreeningEntityReviewCreateResponse" });
   }
 }
-function __c347(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36059,7 +36491,7 @@ function __c347(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          search_terms: __S(11104, __c347, 0),
+          search_terms: __S(11200, __c350, 0),
           client_user_id: S.optional(S.String),
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -36069,7 +36501,7 @@ function __c347(j: number): any {
       ).annotate({ identifier: "CreateWatchlistScreeningIndividualRequest" });
   }
 }
-function __c348(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36087,18 +36519,18 @@ function __c348(j: number): any {
       ).annotate({ identifier: "WatchlistScreeningSearchTerms" });
   }
 }
-function __c349(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             id: S.String,
-            search_terms: __S(11136, __c348, 0),
+            search_terms: __S(11232, __c351, 0),
             assignee: S.NullOr(S.String),
             status: S.String,
             client_user_id: S.NullOr(S.String),
-            audit_trail: __S(11008, __c344, 0),
+            audit_trail: __S(11104, __c347, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -36106,7 +36538,7 @@ function __c349(j: number): any {
       ).annotate({ identifier: "WatchlistScreeningIndividualCreateResponse" });
   }
 }
-function __c350(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36119,7 +36551,7 @@ function __c350(j: number): any {
       ).annotate({ identifier: "AssetReportFilterRequest" });
   }
 }
-function __c351(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36134,7 +36566,7 @@ function __c351(j: number): any {
       ).annotate({ identifier: "AssetReportFilterResponse" });
   }
 }
-function __c352(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36155,7 +36587,7 @@ function __c352(j: number): any {
       ).annotate({ identifier: "CreateWatchlistScreeningIndividualReviewRequest" });
   }
 }
-function __c353(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36167,7 +36599,7 @@ function __c353(j: number): any {
       ).annotate({ identifier: "CreditAuditCopyTokenCreateRequest" });
   }
 }
-function __c354(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36190,7 +36622,7 @@ function __c354(j: number): any {
       ).annotate({ identifier: "CreditAuditCopyTokenUpdateResponse" });
   }
 }
-function __c355(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36202,7 +36634,7 @@ function __c355(j: number): any {
       ).annotate({ identifier: "CreditReportAuditCopyRemoveRequest" });
   }
 }
-function __c356(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36214,7 +36646,7 @@ function __c356(j: number): any {
       ).annotate({ identifier: "DeleteCraServicingSubscriptionRequest" });
   }
 }
-function __c357(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36227,7 +36659,7 @@ function __c357(j: number): any {
       ).annotate({ identifier: "DownloadStatementRequest" });
   }
 }
-function __c358(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36249,7 +36681,7 @@ function __c358(j: number): any {
       ).annotate({ identifier: "PartnerCustomerEnableResponse" });
   }
 }
-function __c359(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36257,7 +36689,7 @@ function __c359(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           consent_id: S.String,
-          amount: __S(6144, __c192, 0),
+          amount: __S(6112, __c191, 0),
           idempotency_key: S.String,
           reference: S.optional(S.NullOr(S.String)),
           scope: S.optional(S.Unknown),
@@ -36280,25 +36712,15 @@ function __c359(j: number): any {
       ).annotate({ identifier: "PaymentInitiationConsentPaymentExecuteResponse" });
   }
 }
-function __c360(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            bacs: S.optional(__S(6112, __c191, 0)),
-            international: S.optional(S.NullOr(__S(11552, __c361, 0))),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "WalletTransactionCounterpartyNumbers" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
             name: S.String,
-            numbers: __S(11520, __c360, 0),
-            address: S.optional(S.NullOr(__S(6176, __c193, 0))),
+            numbers: __S(10944, __c342, 0),
+            address: S.optional(S.NullOr(__S(6144, __c192, 0))),
             date_of_birth: S.optional(S.NullOr(S.String)),
             holder_category: S.optional(S.String),
             is_verified: S.optional(S.Boolean),
@@ -36306,30 +36728,31 @@ function __c360(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "WalletTransactionCounterparty" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           full_name: S.String,
-          address: S.NullOr(__S(6176, __c193, 0)),
+          address: S.NullOr(__S(6144, __c192, 0)),
           account_number: S.String,
           bic: S.String,
         }),
       ).annotate({ identifier: "OriginatingFundSource" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           idempotency_key: S.String,
           wallet_id: S.String,
-          counterparty: __S(11521, __c360, 1),
-          amount: __S(11553, __c361, 1),
+          counterparty: __S(11616, __c363, 0),
+          amount: __S(11648, __c364, 0),
           user_id: S.optional(S.String),
           reference: S.String,
-          originating_fund_source: S.optional(S.NullOr(__S(11522, __c360, 2))),
+          originating_fund_source: S.optional(S.NullOr(__S(11617, __c363, 1))),
+          payee_verification_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/wallet/transaction/execute", code: 200 })),
       ).annotate({ identifier: "ExecuteWalletTransactionRequest" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -36342,18 +36765,9 @@ function __c360(j: number): any {
       ).annotate({ identifier: "WalletTransactionExecuteResponse" });
   }
 }
-function __c361(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            iban: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "WalletTransactionCounterpartyInternational" });
-    case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -36365,7 +36779,7 @@ function __c361(j: number): any {
       ).annotate({ identifier: "WalletTransactionAmount" });
   }
 }
-function __c362(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36382,7 +36796,7 @@ function __c362(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           idType: S.optional(S.String),
-          event: S.optional(__S(11584, __c362, 0)),
+          event: S.optional(__S(11680, __c365, 0)),
         }),
       ).annotate({ identifier: "FDXNotificationPayload" });
     case 2:
@@ -36404,15 +36818,15 @@ function __c362(j: number): any {
           category: S.String,
           severity: S.optional(S.String),
           priority: S.optional(S.String),
-          publisher: S.optional(__S(11616, __c363, 0)),
-          subscriber: S.optional(__S(11616, __c363, 0)),
-          notificationPayload: __S(11585, __c362, 1),
-          url: S.optional(__S(11586, __c362, 2)),
+          publisher: S.optional(__S(11712, __c366, 0)),
+          subscriber: S.optional(__S(11712, __c366, 0)),
+          notificationPayload: __S(11681, __c365, 1),
+          url: S.optional(__S(11682, __c365, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/fdx/notifications", code: 200 })),
       ).annotate({ identifier: "FdxNotificationsRequest" });
   }
 }
-function __c363(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36428,7 +36842,7 @@ function __c363(j: number): any {
       ).annotate({ identifier: "FDXParty" });
   }
 }
-function __c364(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36442,7 +36856,7 @@ function __c364(j: number): any {
       ).annotate({ identifier: "CancelTransferRequest" });
   }
 }
-function __c365(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36455,7 +36869,7 @@ function __c365(j: number): any {
       ).annotate({ identifier: "TransferCancelResponse" });
   }
 }
-function __c366(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36463,19 +36877,19 @@ function __c366(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           access_token: S.String.pipe(T.SensitiveValue({})),
-          options: S.optional(__S(11936, __c373, 0)),
+          options: S.optional(__S(12032, __c376, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/accounts/get", code: 200 })),
       ).annotate({ identifier: "GetAccountRequest" });
   }
 }
-function __c367(j: number): any {
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            accounts: __S(11808, __c369, 0),
-            item: __S(11872, __c371, 0),
+            accounts: __S(11904, __c372, 0),
+            item: __S(11968, __c374, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -36483,14 +36897,14 @@ function __c367(j: number): any {
       ).annotate({ identifier: "AccountsGetResponse" });
   }
 }
-function __c368(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             account_id: S.String,
-            balances: __S(11904, __c372, 0),
+            balances: __S(12000, __c375, 0),
             mask: S.NullOr(S.String),
             name: S.String,
             official_name: S.NullOr(S.String),
@@ -36498,7 +36912,7 @@ function __c368(j: number): any {
             subtype: S.NullOr(S.String),
             verification_status: S.optional(S.String),
             verification_name: S.optional(S.String),
-            verification_insights: S.optional(S.NullOr(__S(11842, __c370, 2))),
+            verification_insights: S.optional(S.NullOr(__S(11938, __c373, 2))),
             persistent_account_id: S.optional(S.String),
             apy: S.optional(S.NullOr(S.Number)),
             holder_category: S.optional(S.NullOr(S.String)),
@@ -36509,13 +36923,13 @@ function __c368(j: number): any {
       ).annotate({ identifier: "AccountBase" });
   }
 }
-function __c369(j: number): any {
+function __c372(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(11776, __c368, 0));
+      return S.Array(__S(11872, __c371, 0));
   }
 }
-function __c370(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36541,8 +36955,8 @@ function __c370(j: number): any {
         S.StructWithRest(
           S.Struct({
             name_match_score: S.optional(S.NullOr(S.Number)),
-            network_status: S.optional(S.NullOr(__S(11840, __c370, 0))),
-            previous_returns: S.optional(S.NullOr(__S(11841, __c370, 1))),
+            network_status: S.optional(S.NullOr(__S(11936, __c373, 0))),
+            previous_returns: S.optional(S.NullOr(__S(11937, __c373, 1))),
             account_number_format: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -36550,7 +36964,7 @@ function __c370(j: number): any {
       ).annotate({ identifier: "AccountVerificationInsights" });
   }
 }
-function __c371(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36575,7 +36989,7 @@ function __c371(j: number): any {
       ).annotate({ identifier: "Item" });
   }
 }
-function __c372(j: number): any {
+function __c375(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36593,7 +37007,7 @@ function __c372(j: number): any {
       ).annotate({ identifier: "AccountBalance" });
   }
 }
-function __c373(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36603,7 +37017,7 @@ function __c373(j: number): any {
       ).annotate({ identifier: "AccountsGetRequestOptions" });
   }
 }
-function __c374(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36618,12 +37032,12 @@ function __c374(j: number): any {
           access_token: S.String.pipe(T.SensitiveValue({})),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           client_id: S.optional(S.String),
-          options: S.optional(__S(11968, __c374, 0)),
+          options: S.optional(__S(12064, __c377, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/accounts/balance/get", code: 200 })),
       ).annotate({ identifier: "GetAccountsBalanceRequest" });
   }
 }
-function __c375(j: number): any {
+function __c378(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36656,14 +37070,14 @@ function __c375(j: number): any {
         S.StructWithRest(
           S.Struct({
             request_id: S.String,
-            application: __S(12001, __c375, 1),
+            application: __S(12097, __c378, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ApplicationGetResponse" });
   }
 }
-function __c376(j: number): any {
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36679,7 +37093,7 @@ function __c376(j: number): any {
       ).annotate({ identifier: "GetAssetReportRequest" });
   }
 }
-function __c377(j: number): any {
+function __c380(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36692,7 +37106,7 @@ function __c377(j: number): any {
       ).annotate({ identifier: "GetAssetReportPdfRequest" });
   }
 }
-function __c378(j: number): any {
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36700,25 +37114,25 @@ function __c378(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           access_token: S.String.pipe(T.SensitiveValue({})),
-          options: S.optional(__S(11936, __c373, 0)),
+          options: S.optional(__S(12032, __c376, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/auth/get", code: 200 })),
       ).annotate({ identifier: "GetAuthRequest" });
     case 1:
-      return S.Array(__S(12128, __c379, 0));
+      return S.Array(__S(12224, __c382, 0));
     case 2:
-      return S.Array(__S(12129, __c379, 1));
+      return S.Array(__S(12225, __c382, 1));
     case 3:
-      return S.Array(__S(12130, __c379, 2));
+      return S.Array(__S(12226, __c382, 2));
     case 4:
-      return S.Array(__S(12131, __c379, 3));
+      return S.Array(__S(12227, __c382, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ach: __S(12097, __c378, 1),
-            eft: __S(12098, __c378, 2),
-            international: __S(12099, __c378, 3),
-            bacs: __S(12100, __c378, 4),
+            ach: __S(12193, __c381, 1),
+            eft: __S(12194, __c381, 2),
+            international: __S(12195, __c381, 3),
+            bacs: __S(12196, __c381, 4),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -36727,9 +37141,9 @@ function __c378(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            accounts: __S(11808, __c369, 0),
-            numbers: __S(12101, __c378, 5),
-            item: __S(11872, __c371, 0),
+            accounts: __S(11904, __c372, 0),
+            numbers: __S(12197, __c381, 5),
+            item: __S(11968, __c374, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -36737,7 +37151,7 @@ function __c378(j: number): any {
       ).annotate({ identifier: "AuthGetResponse" });
   }
 }
-function __c379(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36790,7 +37204,7 @@ function __c379(j: number): any {
       ).annotate({ identifier: "NumbersBACS" });
   }
 }
-function __c380(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36802,7 +37216,7 @@ function __c380(j: number): any {
       ).annotate({ identifier: "GetBusinessVerificationRequest" });
   }
 }
-function __c381(j: number): any {
+function __c384(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36813,17 +37227,17 @@ function __c381(j: number): any {
           days_requested: S.Number,
           count: S.optional(S.Number),
           cursor: S.optional(S.String),
-          options: S.optional(__S(11936, __c373, 0)),
+          options: S.optional(__S(12032, __c376, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/cashflow_report/get", code: 200 })),
       ).annotate({ identifier: "GetCashflowReportRequest" });
     case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            accounts: __S(12225, __c382, 1),
-            transactions: __S(12257, __c383, 1),
+            accounts: __S(12321, __c385, 1),
+            transactions: __S(12353, __c386, 1),
             total_transactions: S.Number,
-            item: __S(11872, __c371, 0),
+            item: __S(11968, __c374, 0),
             next_cursor: S.String,
             has_more: S.Boolean,
             last_successful_update_time: S.String,
@@ -36834,14 +37248,14 @@ function __c381(j: number): any {
       ).annotate({ identifier: "CashflowReportGetResponse" });
   }
 }
-function __c382(j: number): any {
+function __c385(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             account_id: S.String,
-            balances: __S(11904, __c372, 0),
+            balances: __S(12000, __c375, 0),
             mask: S.NullOr(S.String),
             name: S.String,
             official_name: S.NullOr(S.String),
@@ -36849,21 +37263,21 @@ function __c382(j: number): any {
             subtype: S.NullOr(S.String),
             verification_status: S.optional(S.String),
             verification_name: S.optional(S.String),
-            verification_insights: S.optional(S.NullOr(__S(11842, __c370, 2))),
+            verification_insights: S.optional(S.NullOr(__S(11938, __c373, 2))),
             persistent_account_id: S.optional(S.String),
             apy: S.optional(S.NullOr(S.Number)),
             holder_category: S.optional(S.NullOr(S.String)),
             paired_account_id: S.optional(S.NullOr(S.String)),
-            owners: S.optional(__S(5765, __c180, 5)),
+            owners: S.optional(__S(5733, __c179, 5)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "BusinessAccount" });
     case 1:
-      return S.Array(__S(12224, __c382, 0));
+      return S.Array(__S(12320, __c385, 0));
   }
 }
-function __c383(j: number): any {
+function __c386(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36875,11 +37289,11 @@ function __c383(j: number): any {
             unofficial_currency_code: S.NullOr(S.String),
             check_number: S.optional(S.NullOr(S.String)),
             date: S.String,
-            location: __S(5824, __c182, 0),
+            location: __S(5792, __c181, 0),
             name: S.NullOr(S.String),
             merchant_name: S.optional(S.NullOr(S.String)),
             original_description: S.optional(S.NullOr(S.String)),
-            payment_meta: __S(5856, __c183, 0),
+            payment_meta: __S(5824, __c182, 0),
             pending: S.NullOr(S.Boolean),
             pending_transaction_id: S.NullOr(S.String),
             account_owner: S.NullOr(S.String),
@@ -36890,22 +37304,22 @@ function __c383(j: number): any {
             authorized_datetime: S.NullOr(S.String),
             datetime: S.NullOr(S.String),
             payment_channel: S.String,
-            personal_finance_category: S.optional(S.NullOr(__S(12352, __c386, 0))),
-            business_finance_category: S.optional(S.NullOr(__S(12288, __c384, 0))),
-            credit_category: S.optional(S.NullOr(__S(5792, __c181, 0))),
+            personal_finance_category: S.optional(S.NullOr(__S(12448, __c389, 0))),
+            business_finance_category: S.optional(S.NullOr(__S(12384, __c387, 0))),
+            credit_category: S.optional(S.NullOr(__S(5760, __c180, 0))),
             transaction_code: S.NullOr(S.String),
             personal_finance_category_icon_url: S.optional(S.NullOr(S.String)),
-            counterparties: S.optional(__S(12290, __c384, 2)),
+            counterparties: S.optional(__S(12386, __c387, 2)),
             merchant_entity_id: S.optional(S.NullOr(S.String)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CashflowReportTransaction" });
     case 1:
-      return S.Array(__S(12256, __c383, 0));
+      return S.Array(__S(12352, __c386, 0));
   }
 }
-function __c384(j: number): any {
+function __c387(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36928,16 +37342,16 @@ function __c384(j: number): any {
             website: S.NullOr(S.String),
             logo_url: S.NullOr(S.String),
             confidence_level: S.optional(S.NullOr(S.String)),
-            account_numbers: S.optional(S.NullOr(__S(12322, __c385, 2))),
+            account_numbers: S.optional(S.NullOr(__S(12418, __c388, 2))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "TransactionCounterparty" });
     case 2:
-      return S.Array(__S(12289, __c384, 1));
+      return S.Array(__S(12385, __c387, 1));
   }
 }
-function __c385(j: number): any {
+function __c388(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36957,22 +37371,22 @@ function __c385(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            bacs: S.optional(S.NullOr(__S(12320, __c385, 0))),
-            international: S.optional(S.NullOr(__S(12321, __c385, 1))),
+            bacs: S.optional(S.NullOr(__S(12416, __c388, 0))),
+            international: S.optional(S.NullOr(__S(12417, __c388, 1))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CounterpartyNumbers" });
   }
 }
-function __c386(j: number): any {
+function __c389(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            primary: S.String,
-            detailed: S.String,
+            primary: S.NullOr(S.String),
+            detailed: S.NullOr(S.String),
             confidence_level: S.optional(S.NullOr(S.String)),
             version: S.optional(S.String),
           }),
@@ -36981,7 +37395,7 @@ function __c386(j: number): any {
       ).annotate({ identifier: "PersonalFinanceCategory" });
   }
 }
-function __c387(j: number): any {
+function __c390(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37004,7 +37418,7 @@ function __c387(j: number): any {
         ),
       ).annotate({ identifier: "CashflowReportHistoricalBalance" });
     case 2:
-      return S.Array(__S(12385, __c387, 1));
+      return S.Array(__S(12481, __c390, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -37019,18 +37433,18 @@ function __c387(j: number): any {
           S.Struct({
             start_date: S.String,
             end_date: S.String,
-            starting_balance: S.NullOr(__S(12387, __c387, 3)),
-            ending_balance: S.NullOr(__S(12387, __c387, 3)),
-            average_daily_ending_balance: __S(12387, __c387, 3),
-            average_daily_inflow_amount: __S(12387, __c387, 3),
-            average_daily_outflow_amount: __S(12387, __c387, 3),
-            average_daily_net_cashflow_amount: __S(12387, __c387, 3),
+            starting_balance: S.NullOr(__S(12483, __c390, 3)),
+            ending_balance: S.NullOr(__S(12483, __c390, 3)),
+            average_daily_ending_balance: __S(12483, __c390, 3),
+            average_daily_inflow_amount: __S(12483, __c390, 3),
+            average_daily_outflow_amount: __S(12483, __c390, 3),
+            average_daily_net_cashflow_amount: __S(12483, __c390, 3),
             average_daily_inflow_transaction_count: S.Number,
             average_daily_outflow_transaction_count: S.Number,
-            total_revenue: __S(12387, __c387, 3),
-            total_loan_payment: __S(12387, __c387, 3),
-            total_variable_expense: __S(12387, __c387, 3),
-            total_payroll: __S(12387, __c387, 3),
+            total_revenue: __S(12483, __c390, 3),
+            total_loan_payment: __S(12483, __c390, 3),
+            total_variable_expense: __S(12483, __c390, 3),
+            total_payroll: __S(12483, __c390, 3),
             nsf_transaction_count: S.Number,
             overdraft_transaction_count: S.Number,
             negative_ending_balance_day_count: S.Number,
@@ -37039,13 +37453,13 @@ function __c387(j: number): any {
         ),
       ).annotate({ identifier: "CashflowReportMonthlySummary" });
     case 5:
-      return S.Array(__S(12388, __c387, 4));
+      return S.Array(__S(12484, __c390, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            historical_balances: __S(12386, __c387, 2),
-            monthly_summaries: __S(12389, __c387, 5),
+            historical_balances: __S(12482, __c390, 2),
+            monthly_summaries: __S(12485, __c390, 5),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -37054,9 +37468,9 @@ function __c387(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            item: __S(11872, __c371, 0),
-            accounts: __S(12225, __c382, 1),
-            account_insights: __S(12390, __c387, 6),
+            item: __S(11968, __c374, 0),
+            accounts: __S(12321, __c385, 1),
+            account_insights: __S(12486, __c390, 6),
             last_generated_time: S.String,
             request_id: S.String,
           }),
@@ -37065,7 +37479,7 @@ function __c387(j: number): any {
       ).annotate({ identifier: "CashflowReportInsightsGetResponse" });
   }
 }
-function __c388(j: number): any {
+function __c391(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37075,17 +37489,17 @@ function __c388(j: number): any {
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           count: S.optional(S.Number),
           cursor: S.optional(S.String),
-          options: S.optional(__S(11936, __c373, 0)),
+          options: S.optional(__S(12032, __c376, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/cashflow_report/transactions/get", code: 200 })),
       ).annotate({ identifier: "GetCashflowReportTransactionRequest" });
     case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            accounts: __S(12225, __c382, 1),
-            transactions: __S(12257, __c383, 1),
+            accounts: __S(12321, __c385, 1),
+            transactions: __S(12353, __c386, 1),
             total_transactions: S.Number,
-            item: __S(11872, __c371, 0),
+            item: __S(11968, __c374, 0),
             next_cursor: S.String,
             has_more: S.Boolean,
             request_id: S.String,
@@ -37095,7 +37509,7 @@ function __c388(j: number): any {
       ).annotate({ identifier: "CashflowReportTransactionsGetResponse" });
   }
 }
-function __c389(j: number): any {
+function __c392(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37107,7 +37521,7 @@ function __c389(j: number): any {
       ).annotate({ identifier: "CancelTransferAuthorizationRequest" });
   }
 }
-function __c390(j: number): any {
+function __c393(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37132,7 +37546,7 @@ function __c390(j: number): any {
         ),
       ).annotate({ identifier: "ConsentedAccount" });
     case 2:
-      return S.Array(__S(12481, __c390, 1));
+      return S.Array(__S(12577, __c393, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -37146,26 +37560,26 @@ function __c390(j: number): any {
             initiator: S.optional(S.String),
             consented_use_cases: S.optional(__S(32, __c1, 0)),
             consented_data_scopes: S.optional(__S(32, __c1, 0)),
-            consented_accounts: S.optional(__S(12482, __c390, 2)),
+            consented_accounts: S.optional(__S(12578, __c393, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ConsentEvent" });
     case 4:
-      return S.Array(__S(12483, __c390, 3));
+      return S.Array(__S(12579, __c393, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             request_id: S.String,
-            consent_events: __S(12484, __c390, 4),
+            consent_events: __S(12580, __c393, 4),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ConsentEventsGetResponse" });
   }
 }
-function __c391(j: number): any {
+function __c394(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37177,7 +37591,7 @@ function __c391(j: number): any {
       ).annotate({ identifier: "GetConsumerReportPdfRequest" });
   }
 }
-function __c392(j: number): any {
+function __c395(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37199,13 +37613,13 @@ function __c392(j: number): any {
           S.Struct({
             start_date: S.String,
             end_date: S.String,
-            average_balance: __S(12608, __c394, 0),
+            average_balance: __S(12704, __c397, 0),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "BaseReportAverageMonthlyBalances" });
     case 2:
-      return S.Array(__S(12545, __c392, 1));
+      return S.Array(__S(12641, __c395, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -37216,7 +37630,7 @@ function __c392(j: number): any {
           unofficial_currency_code: S.NullOr(S.String),
           last_updated_datetime: S.optional(S.NullOr(S.String)),
           average_balance: S.optional(S.NullOr(S.Number)),
-          average_monthly_balances: S.optional(__S(12546, __c392, 2)),
+          average_monthly_balances: S.optional(__S(12642, __c395, 2)),
           most_recent_thirty_day_average_balance: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "BaseReportAccountBalances" });
@@ -37242,7 +37656,7 @@ function __c392(j: number): any {
         ),
       ).annotate({ identifier: "BaseReportLongestGapInsights" });
     case 6:
-      return S.Array(__S(12549, __c392, 5));
+      return S.Array(__S(12645, __c395, 5));
     case 7:
       return S.suspend(() =>
         S.StructWithRest(
@@ -37255,20 +37669,20 @@ function __c392(j: number): any {
         ),
       ).annotate({ identifier: "BaseReportNumberFlowInsights" });
     case 8:
-      return S.Array(__S(12551, __c392, 7));
+      return S.Array(__S(12647, __c395, 7));
     case 9:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             start_date: S.String,
             end_date: S.String,
-            total_amount: __S(12608, __c394, 0),
+            total_amount: __S(12704, __c397, 0),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "BaseReportAverageFlowInsights" });
     case 10:
-      return S.Array(__S(12553, __c392, 9));
+      return S.Array(__S(12649, __c395, 9));
     case 11:
       return S.suspend(() =>
         S.StructWithRest(
@@ -37277,11 +37691,11 @@ function __c392(j: number): any {
             most_recent_transaction_date: S.optional(S.NullOr(S.String)),
             days_available: S.optional(S.Number),
             average_days_between_transactions: S.optional(S.Number),
-            longest_gaps_between_transactions: S.optional(__S(12550, __c392, 6)),
-            number_of_inflows: S.optional(__S(12552, __c392, 8)),
-            average_inflow_amounts: S.optional(__S(12554, __c392, 10)),
-            number_of_outflows: S.optional(__S(12552, __c392, 8)),
-            average_outflow_amounts: S.optional(__S(12554, __c392, 10)),
+            longest_gaps_between_transactions: S.optional(__S(12646, __c395, 6)),
+            number_of_inflows: S.optional(__S(12648, __c395, 8)),
+            average_inflow_amounts: S.optional(__S(12650, __c395, 10)),
+            number_of_outflows: S.optional(__S(12648, __c395, 8)),
+            average_outflow_amounts: S.optional(__S(12650, __c395, 10)),
             number_of_days_no_transactions: S.optional(S.Number),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -37297,14 +37711,14 @@ function __c392(j: number): any {
             nsf_overdraft_transactions_count_30d: S.optional(S.NullOr(S.Number)),
             nsf_overdraft_transactions_count_60d: S.optional(S.NullOr(S.Number)),
             nsf_overdraft_transactions_count_90d: S.optional(S.NullOr(S.Number)),
-            total_inflow_amount: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_inflow_amount_30d: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_inflow_amount_60d: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_inflow_amount_90d: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_outflow_amount: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_outflow_amount_30d: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_outflow_amount_60d: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_outflow_amount_90d: S.optional(S.NullOr(__S(12608, __c394, 0))),
+            total_inflow_amount: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_inflow_amount_30d: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_inflow_amount_60d: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_inflow_amount_90d: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_outflow_amount: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_outflow_amount_30d: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_outflow_amount_60d: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_outflow_amount_90d: S.optional(S.NullOr(__S(12704, __c397, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -37314,29 +37728,29 @@ function __c392(j: number): any {
         S.StructWithRest(
           S.Struct({
             account_id: S.String,
-            balances: __S(12547, __c392, 3),
-            consumer_disputes: __S(12577, __c393, 1),
+            balances: __S(12643, __c395, 3),
+            consumer_disputes: __S(12673, __c396, 1),
             mask: S.NullOr(S.String),
-            metadata: __S(12548, __c392, 4),
+            metadata: __S(12644, __c395, 4),
             name: S.String,
             official_name: S.NullOr(S.String),
             type: S.String,
             subtype: S.NullOr(S.String),
             days_available: S.Number,
-            transactions: __S(12641, __c395, 1),
-            owners: __S(5765, __c180, 5),
+            transactions: __S(12737, __c398, 1),
+            owners: __S(5733, __c179, 5),
             holder_category: S.NullOr(S.Unknown),
             ownership_type: S.NullOr(S.String),
-            investments: S.optional(S.NullOr(__S(12648, __c395, 8))),
-            historical_balances: S.optional(__S(5953, __c186, 1)),
-            account_insights: S.optional(__S(12555, __c392, 11)),
-            attributes: S.optional(__S(12556, __c392, 12)),
+            investments: S.optional(S.NullOr(__S(12744, __c398, 8))),
+            historical_balances: S.optional(__S(5921, __c185, 1)),
+            account_insights: S.optional(__S(12651, __c395, 11)),
+            attributes: S.optional(__S(12652, __c395, 12)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "BaseReportAccount" });
     case 14:
-      return S.Array(__S(12557, __c392, 13));
+      return S.Array(__S(12653, __c395, 13));
     case 15:
       return S.suspend(() =>
         S.StructWithRest(
@@ -37345,13 +37759,13 @@ function __c392(j: number): any {
             institution_id: S.String,
             date_last_updated: S.String,
             item_id: S.String,
-            accounts: __S(12558, __c392, 14),
+            accounts: __S(12654, __c395, 14),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "BaseReportItem" });
     case 16:
-      return S.Array(__S(12559, __c392, 15));
+      return S.Array(__S(12655, __c395, 15));
     case 17:
       return S.suspend(() =>
         S.StructWithRest(
@@ -37360,14 +37774,14 @@ function __c392(j: number): any {
             nsf_overdraft_transactions_count_30d: S.optional(S.NullOr(S.Number)),
             nsf_overdraft_transactions_count_60d: S.optional(S.NullOr(S.Number)),
             nsf_overdraft_transactions_count_90d: S.optional(S.NullOr(S.Number)),
-            total_inflow_amount: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_inflow_amount_30d: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_inflow_amount_60d: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_inflow_amount_90d: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_outflow_amount: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_outflow_amount_30d: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_outflow_amount_60d: S.optional(S.NullOr(__S(12608, __c394, 0))),
-            total_outflow_amount_90d: S.optional(S.NullOr(__S(12608, __c394, 0))),
+            total_inflow_amount: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_inflow_amount_30d: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_inflow_amount_60d: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_inflow_amount_90d: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_outflow_amount: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_outflow_amount_30d: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_outflow_amount_60d: S.optional(S.NullOr(__S(12704, __c397, 0))),
+            total_outflow_amount_90d: S.optional(S.NullOr(__S(12704, __c397, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -37380,8 +37794,8 @@ function __c392(j: number): any {
             date_generated: S.String,
             days_requested: S.Number,
             client_report_id: S.optional(S.NullOr(S.String)),
-            items: __S(12560, __c392, 16),
-            attributes: S.optional(__S(12561, __c392, 17)),
+            items: __S(12656, __c395, 16),
+            attributes: S.optional(__S(12657, __c395, 17)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -37390,8 +37804,8 @@ function __c392(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            report: __S(12562, __c392, 18),
-            warnings: __S(5890, __c184, 2),
+            report: __S(12658, __c395, 18),
+            warnings: __S(5858, __c183, 2),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -37399,7 +37813,7 @@ function __c392(j: number): any {
       ).annotate({ identifier: "CraCheckReportBaseReportGetResponse" });
   }
 }
-function __c393(j: number): any {
+function __c396(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37414,10 +37828,10 @@ function __c393(j: number): any {
         ),
       ).annotate({ identifier: "ConsumerDispute" });
     case 1:
-      return S.Array(__S(12576, __c393, 0));
+      return S.Array(__S(12672, __c396, 0));
   }
 }
-function __c394(j: number): any {
+function __c397(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37432,7 +37846,7 @@ function __c394(j: number): any {
       ).annotate({ identifier: "CreditAmountWithCurrency" });
   }
 }
-function __c395(j: number): any {
+function __c398(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37444,11 +37858,11 @@ function __c395(j: number): any {
             unofficial_currency_code: S.NullOr(S.String),
             name: S.optional(S.NullOr(S.String)),
             original_description: S.NullOr(S.String),
-            credit_category: S.optional(S.NullOr(__S(5792, __c181, 0))),
+            credit_category: S.optional(S.NullOr(__S(5760, __c180, 0))),
             check_number: S.optional(S.NullOr(S.String)),
             date: S.String,
             date_transacted: S.optional(S.NullOr(S.String)),
-            location: S.optional(S.NullOr(__S(5824, __c182, 0))),
+            location: S.optional(S.NullOr(__S(5792, __c181, 0))),
             merchant_name: S.optional(S.NullOr(S.String)),
             pending: S.Boolean,
             account_owner: S.optional(S.NullOr(S.String)),
@@ -37456,13 +37870,13 @@ function __c395(j: number): any {
             transaction_type: S.optional(S.NullOr(S.String)),
             category: S.optional(S.NullOr(__S(32, __c1, 0))),
             category_id: S.optional(S.NullOr(S.String)),
-            personal_finance_category: S.optional(S.NullOr(__S(12352, __c386, 0))),
+            personal_finance_category: S.optional(S.NullOr(__S(12448, __c389, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "BaseReportTransaction" });
     case 1:
-      return S.Array(__S(12640, __c395, 0));
+      return S.Array(__S(12736, __c398, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -37476,13 +37890,13 @@ function __c395(j: number): any {
             quantity: S.Number,
             iso_currency_code: S.NullOr(S.String),
             unofficial_currency_code: S.NullOr(S.String),
-            tax_lots: S.optional(__S(5921, __c185, 1)),
+            tax_lots: S.optional(__S(5889, __c184, 1)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "BaseReportInvestmentHolding" });
     case 3:
-      return S.Array(__S(12642, __c395, 2));
+      return S.Array(__S(12738, __c398, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
@@ -37500,7 +37914,7 @@ function __c395(j: number): any {
         ),
       ).annotate({ identifier: "BaseReportInvestmentSecurity" });
     case 5:
-      return S.Array(__S(12644, __c395, 4));
+      return S.Array(__S(12740, __c398, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
@@ -37523,21 +37937,21 @@ function __c395(j: number): any {
         ),
       ).annotate({ identifier: "BaseReportInvestmentTransaction" });
     case 7:
-      return S.Array(__S(12646, __c395, 6));
+      return S.Array(__S(12742, __c398, 6));
     case 8:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            holdings: __S(12643, __c395, 3),
-            securities: __S(12645, __c395, 5),
-            investment_transactions: __S(12647, __c395, 7),
+            holdings: __S(12739, __c398, 3),
+            securities: __S(12741, __c398, 5),
+            investment_transactions: __S(12743, __c398, 7),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "BaseReportInvestments" });
   }
 }
-function __c396(j: number): any {
+function __c399(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37567,16 +37981,16 @@ function __c396(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            report: __S(12673, __c396, 1),
+            report: __S(12769, __c399, 1),
             request_id: S.String,
-            warnings: S.optional(__S(5890, __c184, 2)),
+            warnings: S.optional(__S(5858, __c183, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraCheckReportCashflowInsightsGetResponse" });
   }
 }
-function __c397(j: number): any {
+function __c400(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37598,17 +38012,17 @@ function __c397(j: number): any {
         S.Struct({
           account_id: S.optional(S.String),
           mask: S.NullOr(S.String),
-          metadata: __S(12736, __c398, 0),
+          metadata: __S(12832, __c401, 0),
           name: S.String,
           official_name: S.NullOr(S.String),
           subtype: S.String,
           type: S.String,
-          owners: __S(5765, __c180, 5),
-          consumer_disputes: __S(12577, __c393, 1),
+          owners: __S(5733, __c179, 5),
+          consumer_disputes: __S(12673, __c396, 1),
         }),
       ).annotate({ identifier: "CraBankIncomeAccount" });
     case 2:
-      return S.Array(__S(12705, __c397, 1));
+      return S.Array(__S(12801, __c400, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -37621,7 +38035,7 @@ function __c397(j: number): any {
         ),
       ).annotate({ identifier: "CraPredictionInterval" });
     case 4:
-      return S.Array(__S(12707, __c397, 3));
+      return S.Array(__S(12803, __c400, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
@@ -37641,21 +38055,21 @@ function __c397(j: number): any {
         ),
       ).annotate({ identifier: "CraBankIncomeTransaction" });
     case 6:
-      return S.Array(__S(12709, __c397, 5));
+      return S.Array(__S(12805, __c400, 5));
     case 7:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            total_amounts: S.optional(__S(12800, __c400, 0)),
+            total_amounts: S.optional(__S(12896, __c403, 0)),
             start_date: S.optional(S.String),
             end_date: S.optional(S.String),
-            transactions: S.optional(__S(12710, __c397, 6)),
+            transactions: S.optional(__S(12806, __c400, 6)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraBankIncomeHistoricalSummary" });
     case 8:
-      return S.Array(__S(12711, __c397, 7));
+      return S.Array(__S(12807, __c400, 7));
     case 9:
       return S.suspend(() =>
         S.StructWithRest(
@@ -37676,36 +38090,36 @@ function __c397(j: number): any {
             historical_average_monthly_gross_income: S.optional(S.NullOr(S.Number)),
             historical_average_monthly_income: S.optional(S.NullOr(S.Number)),
             forecasted_average_monthly_income: S.optional(S.NullOr(S.Number)),
-            forecasted_average_monthly_income_prediction_intervals: __S(12708, __c397, 4),
-            employer: S.optional(__S(12832, __c401, 0)),
-            income_provider: S.NullOr(__S(12768, __c399, 0)),
-            historical_summary: S.optional(__S(12712, __c397, 8)),
+            forecasted_average_monthly_income_prediction_intervals: __S(12804, __c400, 4),
+            employer: S.optional(__S(12928, __c404, 0)),
+            income_provider: S.NullOr(__S(12864, __c402, 0)),
+            historical_summary: S.optional(__S(12808, __c400, 8)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraBankIncomeSource" });
     case 10:
-      return S.Array(__S(12713, __c397, 9));
+      return S.Array(__S(12809, __c400, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           item_id: S.optional(S.String),
-          accounts: S.optional(__S(12706, __c397, 2)),
-          bank_income_accounts: __S(12706, __c397, 2),
-          bank_income_sources: __S(12714, __c397, 10),
+          accounts: S.optional(__S(12802, __c400, 2)),
+          bank_income_accounts: __S(12802, __c400, 2),
+          bank_income_sources: __S(12810, __c400, 10),
           last_updated_time: S.optional(S.String),
           institution_id: S.optional(S.String),
           institution_name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CraBankIncomeItem" });
     case 12:
-      return S.Array(__S(12715, __c397, 11));
+      return S.Array(__S(12811, __c400, 11));
     case 13:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            current: S.NullOr(__S(12770, __c399, 2)),
-            projected: S.NullOr(__S(12770, __c399, 2)),
+            current: S.NullOr(__S(12866, __c402, 2)),
+            projected: S.NullOr(__S(12866, __c402, 2)),
             iso_currency_code: S.NullOr(S.String),
             unofficial_currency_code: S.NullOr(S.String),
           }),
@@ -37713,12 +38127,12 @@ function __c397(j: number): any {
         ),
       ).annotate({ identifier: "CraIncomeMetrics" });
     case 14:
-      return S.Array(__S(12717, __c397, 13));
+      return S.Array(__S(12813, __c400, 13));
     case 15:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            income_metrics: __S(12718, __c397, 14),
+            income_metrics: __S(12814, __c400, 14),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -37731,32 +38145,32 @@ function __c397(j: number): any {
             start_date: S.String,
             end_date: S.String,
             description: S.String,
-            insights: __S(12773, __c399, 5),
-            income_metrics: __S(12717, __c397, 13),
-            transactions: __S(12776, __c399, 8),
+            insights: __S(12869, __c402, 5),
+            income_metrics: __S(12813, __c400, 13),
+            transactions: __S(12872, __c402, 8),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraIncomeStream" });
     case 17:
-      return S.Array(__S(12720, __c397, 16));
+      return S.Array(__S(12816, __c400, 16));
     case 18:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            total_amounts: S.optional(__S(12800, __c400, 0)),
+            total_amounts: S.optional(__S(12896, __c403, 0)),
             start_date: S.optional(S.String),
             end_date: S.optional(S.String),
             income_sources_count: S.optional(S.Number),
             income_categories_count: S.optional(S.Number),
             income_transactions_count: S.optional(S.Number),
-            historical_average_monthly_gross_income: S.optional(__S(12800, __c400, 0)),
-            historical_average_monthly_income: S.optional(__S(12800, __c400, 0)),
-            forecasted_average_monthly_income: S.optional(__S(12800, __c400, 0)),
-            historical_annual_gross_income: S.optional(__S(12800, __c400, 0)),
-            historical_annual_income: S.optional(__S(12800, __c400, 0)),
-            forecasted_annual_income: S.optional(__S(12800, __c400, 0)),
-            historical_summary: S.optional(__S(12712, __c397, 8)),
+            historical_average_monthly_gross_income: S.optional(__S(12896, __c403, 0)),
+            historical_average_monthly_income: S.optional(__S(12896, __c403, 0)),
+            forecasted_average_monthly_income: S.optional(__S(12896, __c403, 0)),
+            historical_annual_gross_income: S.optional(__S(12896, __c403, 0)),
+            historical_annual_income: S.optional(__S(12896, __c403, 0)),
+            forecasted_annual_income: S.optional(__S(12896, __c403, 0)),
+            historical_summary: S.optional(__S(12808, __c400, 8)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -37779,13 +38193,13 @@ function __c397(j: number): any {
           S.Struct({
             warning_type: S.optional(S.String),
             warning_code: S.optional(S.String),
-            cause: S.optional(__S(12723, __c397, 19)),
+            cause: S.optional(__S(12819, __c400, 19)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraBankIncomeWarning" });
     case 21:
-      return S.Array(__S(12724, __c397, 20));
+      return S.Array(__S(12820, __c400, 20));
     case 22:
       return S.suspend(() =>
         S.StructWithRest(
@@ -37794,11 +38208,11 @@ function __c397(j: number): any {
             generated_time: S.optional(S.String),
             days_requested: S.optional(S.Number),
             client_report_id: S.optional(S.NullOr(S.String)),
-            items: S.optional(__S(12716, __c397, 12)),
-            user_summary: S.optional(S.NullOr(__S(12719, __c397, 15))),
-            income_streams: __S(12721, __c397, 17),
-            bank_income_summary: S.optional(__S(12722, __c397, 18)),
-            warnings: S.optional(__S(12725, __c397, 21)),
+            items: S.optional(__S(12812, __c400, 12)),
+            user_summary: S.optional(S.NullOr(__S(12815, __c400, 15))),
+            income_streams: __S(12817, __c400, 17),
+            bank_income_summary: S.optional(__S(12818, __c400, 18)),
+            warnings: S.optional(__S(12821, __c400, 21)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -37807,16 +38221,16 @@ function __c397(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            report: S.optional(__S(12726, __c397, 22)),
+            report: S.optional(__S(12822, __c400, 22)),
             request_id: S.String,
-            warnings: S.optional(__S(5890, __c184, 2)),
+            warnings: S.optional(__S(5858, __c183, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraCheckReportIncomeInsightsGetResponse" });
   }
 }
-function __c398(j: number): any {
+function __c401(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37827,7 +38241,7 @@ function __c398(j: number): any {
       ).annotate({ identifier: "CraBankIncomeAccountMetadata" });
   }
 }
-function __c399(j: number): any {
+function __c402(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37853,8 +38267,8 @@ function __c399(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            monthly: __S(12769, __c399, 1),
-            annual: __S(12769, __c399, 1),
+            monthly: __S(12865, __c402, 1),
+            annual: __S(12865, __c402, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -37882,11 +38296,11 @@ function __c399(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            income_category: __S(12771, __c399, 3),
+            income_category: __S(12867, __c402, 3),
             pay_frequency: S.String,
-            income_provider: S.NullOr(__S(12768, __c399, 0)),
+            income_provider: S.NullOr(__S(12864, __c402, 0)),
             status: S.String,
-            next_payment: S.NullOr(__S(12772, __c399, 4)),
+            next_payment: S.NullOr(__S(12868, __c402, 4)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -37913,22 +38327,22 @@ function __c399(j: number): any {
             original_description: S.String,
             iso_currency_code: S.NullOr(S.String),
             unofficial_currency_code: S.NullOr(S.String),
-            outlier: __S(12774, __c399, 6),
+            outlier: __S(12870, __c402, 6),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraIncomeTransaction" });
     case 8:
-      return S.Array(__S(12775, __c399, 7));
+      return S.Array(__S(12871, __c402, 7));
   }
 }
-function __c400(j: number): any {
+function __c403(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(12608, __c394, 0));
+      return S.Array(__S(12704, __c397, 0));
   }
 }
-function __c401(j: number): any {
+function __c404(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37941,7 +38355,7 @@ function __c401(j: number): any {
       ).annotate({ identifier: "CraBankIncomeEmployer" });
   }
 }
-function __c402(j: number): any {
+function __c405(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37971,7 +38385,7 @@ function __c402(j: number): any {
           S.Struct({
             report_id: S.String,
             generated_time: S.String,
-            lend_score: S.optional(S.NullOr(__S(12865, __c402, 1))),
+            lend_score: S.optional(S.NullOr(__S(12961, __c405, 1))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -37980,16 +38394,16 @@ function __c402(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            report: __S(12866, __c402, 2),
+            report: __S(12962, __c405, 2),
             request_id: S.String,
-            warnings: S.optional(__S(5890, __c184, 2)),
+            warnings: S.optional(__S(5858, __c183, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraCheckReportLendScoreGetResponse" });
   }
 }
-function __c403(j: number): any {
+function __c406(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38013,7 +38427,7 @@ function __c403(j: number): any {
         }),
       ).annotate({ identifier: "CraNetworkInsightsItem" });
     case 2:
-      return S.Array(__S(12897, __c403, 1));
+      return S.Array(__S(12993, __c406, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -38021,7 +38435,7 @@ function __c403(j: number): any {
             report_id: S.String,
             generated_time: S.String,
             network_attributes: S.Unknown,
-            items: __S(12898, __c403, 2),
+            items: __S(12994, __c406, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38030,16 +38444,16 @@ function __c403(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            report: __S(12899, __c403, 3),
+            report: __S(12995, __c406, 3),
             request_id: S.String,
-            warnings: S.optional(__S(5890, __c184, 2)),
+            warnings: S.optional(__S(5858, __c183, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraCheckReportNetworkInsightsGetResponse" });
   }
 }
-function __c404(j: number): any {
+function __c407(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38057,7 +38471,7 @@ function __c404(j: number): any {
           user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           user_tier: S.optional(S.NullOr(S.String)),
           partner_insights: S.optional(__S(1733, __c54, 5)),
-          options: S.optional(S.NullOr(__S(12928, __c404, 0))),
+          options: S.optional(S.NullOr(__S(13024, __c407, 0))),
         }).pipe(
           T.Http({ method: "POST", uri: "/cra/check_report/partner_insights/get", code: 200 }),
         ),
@@ -38066,16 +38480,16 @@ function __c404(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            report: S.optional(__S(12974, __c405, 14)),
+            report: S.optional(__S(13070, __c408, 14)),
             request_id: S.String,
-            warnings: S.optional(__S(5890, __c184, 2)),
+            warnings: S.optional(__S(5858, __c183, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraCheckReportPartnerInsightsGetResponse" });
   }
 }
-function __c405(j: number): any {
+function __c408(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38100,13 +38514,13 @@ function __c405(j: number): any {
         S.Struct({
           request_correlation_id: S.optional(S.String),
           fico_scoring_request_id: S.optional(S.String),
-          ultrafico_score: S.optional(S.NullOr(__S(12960, __c405, 0))),
+          ultrafico_score: S.optional(S.NullOr(__S(13056, __c408, 0))),
           error_reason: S.optional(S.String),
           exclusion_code: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CraPartnerInsightsUltraFicoScoreResult" });
     case 2:
-      return S.Array(__S(12961, __c405, 1));
+      return S.Array(__S(13057, __c408, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -38137,8 +38551,8 @@ function __c405(j: number): any {
       return S.suspend(() =>
         S.Struct({
           lender_application_id: S.String,
-          ultrafico_score_results: __S(12962, __c405, 2),
-          report_characteristics: S.optional(S.NullOr(__S(12963, __c405, 3))),
+          ultrafico_score_results: __S(13058, __c408, 2),
+          report_characteristics: S.optional(S.NullOr(__S(13059, __c408, 3))),
         }),
       ).annotate({ identifier: "CraPartnerInsightsFicoResults" });
     case 5:
@@ -38179,7 +38593,7 @@ function __c405(j: number): any {
             model_version: S.optional(S.String),
             score: S.NullOr(S.Number),
             reason_codes: S.optional(__S(32, __c1, 0)),
-            metadata: S.optional(__S(12966, __c405, 6)),
+            metadata: S.optional(__S(13062, __c408, 6)),
             error_reason: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -38192,7 +38606,7 @@ function __c405(j: number): any {
             model_version: S.String,
             score: S.NullOr(S.Number),
             reason_codes: S.optional(__S(32, __c1, 0)),
-            metadata: S.optional(__S(12966, __c405, 6)),
+            metadata: S.optional(__S(13062, __c408, 6)),
             error_reason: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -38202,11 +38616,11 @@ function __c405(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            insights: S.optional(S.NullOr(__S(12965, __c405, 5))),
-            cash_score: S.optional(S.NullOr(__S(12967, __c405, 7))),
-            extend: S.optional(S.NullOr(__S(12968, __c405, 8))),
-            first_detect: S.optional(S.NullOr(__S(12967, __c405, 7))),
-            detect: S.optional(S.NullOr(__S(12968, __c405, 8))),
+            insights: S.optional(S.NullOr(__S(13061, __c408, 5))),
+            cash_score: S.optional(S.NullOr(__S(13063, __c408, 7))),
+            extend: S.optional(S.NullOr(__S(13064, __c408, 8))),
+            first_detect: S.optional(S.NullOr(__S(13063, __c408, 7))),
+            detect: S.optional(S.NullOr(__S(13064, __c408, 8))),
             status: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -38218,18 +38632,18 @@ function __c405(j: number): any {
           S.Struct({
             account_id: S.optional(S.String),
             mask: S.NullOr(S.String),
-            metadata: __S(12736, __c398, 0),
+            metadata: __S(12832, __c401, 0),
             name: S.String,
             official_name: S.NullOr(S.String),
             subtype: S.String,
             type: S.String,
-            owners: __S(5765, __c180, 5),
+            owners: __S(5733, __c179, 5),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraPartnerInsightsItemAccount" });
     case 11:
-      return S.Array(__S(12970, __c405, 10));
+      return S.Array(__S(13066, __c408, 10));
     case 12:
       return S.suspend(() =>
         S.StructWithRest(
@@ -38237,13 +38651,13 @@ function __c405(j: number): any {
             institution_id: S.optional(S.String),
             institution_name: S.optional(S.String),
             item_id: S.optional(S.String),
-            accounts: S.optional(__S(12971, __c405, 11)),
+            accounts: S.optional(__S(13067, __c408, 11)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraPartnerInsightsItem" });
     case 13:
-      return S.Array(__S(12972, __c405, 12));
+      return S.Array(__S(13068, __c408, 12));
     case 14:
       return S.suspend(() =>
         S.StructWithRest(
@@ -38251,16 +38665,16 @@ function __c405(j: number): any {
             report_id: S.optional(S.String),
             generated_time: S.optional(S.String),
             client_report_id: S.optional(S.NullOr(S.String)),
-            fico: S.optional(S.NullOr(__S(12964, __c405, 4))),
-            prism: S.optional(S.NullOr(__S(12969, __c405, 9))),
-            items: S.optional(__S(12973, __c405, 13)),
+            fico: S.optional(S.NullOr(__S(13060, __c408, 4))),
+            prism: S.optional(S.NullOr(__S(13065, __c408, 9))),
+            items: S.optional(__S(13069, __c408, 13)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraPartnerInsights" });
   }
 }
-function __c406(j: number): any {
+function __c409(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38275,7 +38689,7 @@ function __c406(j: number): any {
       ).annotate({ identifier: "GetCraCheckReportPdfRequest" });
   }
 }
-function __c407(j: number): any {
+function __c410(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38301,7 +38715,7 @@ function __c407(j: number): any {
         ),
       ).annotate({ identifier: "CraVoaReportAccountHistoricalBalance" });
     case 2:
-      return S.Array(__S(13025, __c407, 1));
+      return S.Array(__S(13121, __c410, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -38310,7 +38724,7 @@ function __c407(j: number): any {
             current: S.NullOr(S.Number),
             iso_currency_code: S.NullOr(S.String),
             unofficial_currency_code: S.NullOr(S.String),
-            historical_balances: __S(13026, __c407, 2),
+            historical_balances: __S(13122, __c410, 2),
             average_balance_30_days: S.NullOr(S.Number),
             average_balance_60_days: S.NullOr(S.Number),
             nsf_overdraft_transactions_count: S.Number,
@@ -38322,7 +38736,7 @@ function __c407(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            all_transactions: __S(12641, __c395, 1),
+            all_transactions: __S(12737, __c398, 1),
             end_date: S.NullOr(S.String),
             start_date: S.NullOr(S.String),
           }),
@@ -38334,29 +38748,29 @@ function __c407(j: number): any {
         S.StructWithRest(
           S.Struct({
             account_id: S.String,
-            balances: __S(13027, __c407, 3),
-            consumer_disputes: __S(12577, __c393, 1),
+            balances: __S(13123, __c410, 3),
+            consumer_disputes: __S(12673, __c396, 1),
             mask: S.NullOr(S.String),
             name: S.String,
             official_name: S.NullOr(S.String),
             type: S.String,
             subtype: S.NullOr(S.String),
             days_available: S.Number,
-            transactions_insights: __S(13028, __c407, 4),
-            owners: __S(5765, __c180, 5),
+            transactions_insights: __S(13124, __c410, 4),
+            owners: __S(5733, __c179, 5),
             ownership_type: S.NullOr(S.String),
-            investments: S.optional(S.NullOr(__S(12648, __c395, 8))),
+            investments: S.optional(S.NullOr(__S(12744, __c398, 8))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraVoaReportAccount" });
     case 6:
-      return S.Array(__S(13029, __c407, 5));
+      return S.Array(__S(13125, __c410, 5));
     case 7:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            accounts: __S(13030, __c407, 6),
+            accounts: __S(13126, __c410, 6),
             institution_name: S.String,
             institution_id: S.String,
             item_id: S.String,
@@ -38366,13 +38780,13 @@ function __c407(j: number): any {
         ),
       ).annotate({ identifier: "CraVoaReportItem" });
     case 8:
-      return S.Array(__S(13031, __c407, 7));
+      return S.Array(__S(13127, __c410, 7));
     case 9:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            total_inflow_amount: S.NullOr(__S(12608, __c394, 0)),
-            total_outflow_amount: S.NullOr(__S(12608, __c394, 0)),
+            total_inflow_amount: S.NullOr(__S(12704, __c397, 0)),
+            total_outflow_amount: S.NullOr(__S(12704, __c397, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38383,8 +38797,8 @@ function __c407(j: number): any {
           S.Struct({
             generated_time: S.String,
             days_requested: S.Number,
-            items: __S(13032, __c407, 8),
-            attributes: __S(13033, __c407, 9),
+            items: __S(13128, __c410, 8),
+            attributes: __S(13129, __c410, 9),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38403,7 +38817,7 @@ function __c407(j: number): any {
         ),
       ).annotate({ identifier: "CraEmploymentRefreshReportTransaction" });
     case 12:
-      return S.Array(__S(13035, __c407, 11));
+      return S.Array(__S(13131, __c410, 11));
     case 13:
       return S.suspend(() =>
         S.StructWithRest(
@@ -38413,18 +38827,18 @@ function __c407(j: number): any {
             official_name: S.NullOr(S.String),
             type: S.String,
             subtype: S.NullOr(S.String),
-            transactions: __S(13036, __c407, 12),
+            transactions: __S(13132, __c410, 12),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraEmploymentRefreshReportAccount" });
     case 14:
-      return S.Array(__S(13037, __c407, 13));
+      return S.Array(__S(13133, __c410, 13));
     case 15:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            accounts: __S(13038, __c407, 14),
+            accounts: __S(13134, __c410, 14),
             institution_name: S.String,
             institution_id: S.String,
             item_id: S.String,
@@ -38434,14 +38848,14 @@ function __c407(j: number): any {
         ),
       ).annotate({ identifier: "CraEmploymentRefreshReportItem" });
     case 16:
-      return S.Array(__S(13039, __c407, 15));
+      return S.Array(__S(13135, __c410, 15));
     case 17:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             generated_time: S.String,
             days_requested: S.Number,
-            items: __S(13040, __c407, 16),
+            items: __S(13136, __c410, 16),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38450,7 +38864,7 @@ function __c407(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            current: S.NullOr(__S(12770, __c399, 2)),
+            current: S.NullOr(__S(12866, __c402, 2)),
             iso_currency_code: S.NullOr(S.String),
             unofficial_currency_code: S.NullOr(S.String),
           }),
@@ -38458,12 +38872,12 @@ function __c407(j: number): any {
         ),
       ).annotate({ identifier: "CraVerificationIncomeMetrics" });
     case 19:
-      return S.Array(__S(13042, __c407, 18));
+      return S.Array(__S(13138, __c410, 18));
     case 20:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            income_metrics: __S(13043, __c407, 19),
+            income_metrics: __S(13139, __c410, 19),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38476,22 +38890,22 @@ function __c407(j: number): any {
             start_date: S.String,
             end_date: S.String,
             description: S.String,
-            insights: __S(12773, __c399, 5),
-            income_metrics: __S(13042, __c407, 18),
-            transactions: __S(12776, __c399, 8),
+            insights: __S(12869, __c402, 5),
+            income_metrics: __S(13138, __c410, 18),
+            transactions: __S(12872, __c402, 8),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraVerificationIncomeStream" });
     case 22:
-      return S.Array(__S(13045, __c407, 21));
+      return S.Array(__S(13141, __c410, 21));
     case 23:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             account_id: S.String,
             mask: S.NullOr(S.String),
-            metadata: __S(12736, __c398, 0),
+            metadata: __S(12832, __c401, 0),
             name: S.String,
             official_name: S.NullOr(S.String),
             subtype: S.NullOr(S.String),
@@ -38501,13 +38915,13 @@ function __c407(j: number): any {
         ),
       ).annotate({ identifier: "CraVerificationIncomeAccount" });
     case 24:
-      return S.Array(__S(13047, __c407, 23));
+      return S.Array(__S(13143, __c410, 23));
     case 25:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             item_id: S.String,
-            accounts: __S(13048, __c407, 24),
+            accounts: __S(13144, __c410, 24),
             last_updated_time: S.String,
             institution_id: S.String,
             institution_name: S.String,
@@ -38516,16 +38930,16 @@ function __c407(j: number): any {
         ),
       ).annotate({ identifier: "CraVerificationIncomeItem" });
     case 26:
-      return S.Array(__S(13049, __c407, 25));
+      return S.Array(__S(13145, __c410, 25));
     case 27:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             generated_time: S.String,
             days_requested: S.Number,
-            user_summary: S.NullOr(__S(13044, __c407, 20)),
-            income_streams: __S(13046, __c407, 22),
-            items: __S(13050, __c407, 26),
+            user_summary: S.NullOr(__S(13140, __c410, 20)),
+            income_streams: __S(13142, __c410, 22),
+            items: __S(13146, __c410, 26),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38537,9 +38951,9 @@ function __c407(j: number): any {
             report_id: S.String,
             gse_reference_id: S.optional(S.String),
             client_report_id: S.optional(S.NullOr(S.String)),
-            voa: S.optional(S.NullOr(__S(13034, __c407, 10))),
-            employment_refresh: S.optional(S.NullOr(__S(13041, __c407, 17))),
-            income: S.optional(S.NullOr(__S(13051, __c407, 27))),
+            voa: S.optional(S.NullOr(__S(13130, __c410, 10))),
+            employment_refresh: S.optional(S.NullOr(__S(13137, __c410, 17))),
+            income: S.optional(S.NullOr(__S(13147, __c410, 27))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38548,16 +38962,16 @@ function __c407(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            report: __S(13052, __c407, 28),
+            report: __S(13148, __c410, 28),
             request_id: S.String,
-            warnings: __S(5890, __c184, 2),
+            warnings: __S(5858, __c183, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraCheckReportVerificationGetResponse" });
   }
 }
-function __c408(j: number): any {
+function __c411(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38569,7 +38983,7 @@ function __c408(j: number): any {
       ).annotate({ identifier: "CancelTransferRecurringRequest" });
   }
 }
-function __c409(j: number): any {
+function __c412(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38588,7 +39002,7 @@ function __c409(j: number): any {
       ).annotate({ identifier: "GetCraCheckReportVerificationPdfRequest" });
   }
 }
-function __c410(j: number): any {
+function __c413(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38611,12 +39025,13 @@ function __c410(j: number): any {
             reason_codes: __S(32, __c1, 0),
             variant: S.String,
             error_reason: S.NullOr(S.String),
+            error_code: S.NullOr(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraCreditProfileLendScore" });
     case 2:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(13121, __c410, 1)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(13217, __c413, 1)));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -38644,10 +39059,10 @@ function __c410(j: number): any {
             date_retrieved: S.String,
             inquiry_type: S.String,
             client_report_id: S.String,
-            lend_scores: __S(13122, __c410, 2),
-            cashflow_insights_attributes: S.NullOr(__S(3872, __c121, 0)),
-            network_insights_attributes: S.NullOr(__S(3872, __c121, 0)),
-            metadata: S.NullOr(__S(13123, __c410, 3)),
+            lend_scores: __S(13218, __c413, 2),
+            cashflow_insights_attributes: S.NullOr(__S(3840, __c120, 0)),
+            network_insights_attributes: S.NullOr(__S(3840, __c120, 0)),
+            metadata: S.NullOr(__S(13219, __c413, 3)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38656,17 +39071,17 @@ function __c410(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            report: __S(13124, __c410, 4),
+            report: __S(13220, __c413, 4),
             request_id: S.String,
             user_id: S.optional(S.String),
-            warnings: __S(5890, __c184, 2),
+            warnings: __S(5858, __c183, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraCreditProfileReportGetResponse" });
   }
 }
-function __c411(j: number): any {
+function __c414(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38678,12 +39093,12 @@ function __c411(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/cra/partner_insights/get", code: 200 })),
       ).annotate({ identifier: "GetCraPartnerInsightRequest" });
     case 1:
-      return S.Array(__S(12974, __c405, 14));
+      return S.Array(__S(13070, __c408, 14));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            report: S.optional(__S(13153, __c411, 1)),
+            report: S.optional(__S(13249, __c414, 1)),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -38691,7 +39106,7 @@ function __c411(j: number): any {
       ).annotate({ identifier: "CraPartnerInsightsGetResponse" });
   }
 }
-function __c412(j: number): any {
+function __c415(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -38701,10 +39116,10 @@ function __c412(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           user_id: S.String,
-          products: __S(13184, __c412, 0),
+          products: __S(13280, __c415, 0),
           scope: S.optional(S.String),
-          decision_stage: S.String,
-          consumer_report_permissible_purpose: S.Unknown,
+          decision_stage: S.Unknown,
+          consumer_report_permissible_purpose: S.optional(S.Unknown),
           report_id: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/cra/report/get", code: 200 })),
       ).annotate({ identifier: "GetCraReportRequest" });
@@ -38719,8 +39134,8 @@ function __c412(j: number): any {
             retrieved_time: S.String,
             scope: S.String,
             decision_stage: S.String,
-            consumer_report_permissible_purpose: S.Unknown,
-            products: __S(13186, __c412, 2),
+            consumer_report_permissible_purpose: S.optional(S.Unknown),
+            products: __S(13282, __c415, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38729,18 +39144,18 @@ function __c412(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            report: __S(13187, __c412, 3),
+            report: __S(13283, __c415, 3),
             request_id: S.String,
             user_id: S.String,
             client_user_id: S.NullOr(S.String),
-            warnings: __S(5890, __c184, 2),
+            warnings: __S(5858, __c183, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraReportGetResponse" });
   }
 }
-function __c413(j: number): any {
+function __c416(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38754,7 +39169,7 @@ function __c413(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            subscription: __S(13248, __c414, 0),
+            subscription: __S(13344, __c417, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -38762,7 +39177,7 @@ function __c413(j: number): any {
       ).annotate({ identifier: "CraServicingSubscriptionGetResponse" });
   }
 }
-function __c414(j: number): any {
+function __c417(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38773,14 +39188,15 @@ function __c414(j: number): any {
             scope: S.String,
             cadence: S.optional(S.NullOr(S.String)),
             webhook: S.optional(S.NullOr(S.String)),
-            products: __S(2688, __c84, 0),
+            products: __S(2272, __c71, 0),
+            days_requested: S.optional(S.NullOr(S.Number)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CraServicingSubscription" });
   }
 }
-function __c415(j: number): any {
+function __c418(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38794,7 +39210,7 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            LOAN_IDENTIFIER: __S(13312, __c416, 0),
+            LOAN_IDENTIFIER: __S(13408, __c419, 0),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38803,7 +39219,7 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            LOAN_IDENTIFIERS: __S(13281, __c415, 1),
+            LOAN_IDENTIFIERS: __S(13377, __c418, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38812,7 +39228,7 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            LOAN: __S(13282, __c415, 2),
+            LOAN: __S(13378, __c418, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38831,7 +39247,7 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            NAME: __S(13284, __c415, 4),
+            NAME: __S(13380, __c418, 4),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38840,20 +39256,20 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            INDIVIDUAL: __S(13285, __c415, 5),
-            ROLES: __S(13315, __c416, 3),
-            TAXPAYER_IDENTIFIERS: __S(13317, __c416, 5),
+            INDIVIDUAL: __S(13381, __c418, 5),
+            ROLES: __S(13411, __c419, 3),
+            TAXPAYER_IDENTIFIERS: __S(13413, __c419, 5),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "Party" });
     case 7:
-      return S.Array(__S(13286, __c415, 6));
+      return S.Array(__S(13382, __c418, 6));
     case 8:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            PARTY: __S(13287, __c415, 7),
+            PARTY: __S(13383, __c418, 7),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38871,19 +39287,19 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ASSET_TRANSACTION_DETAIL: __S(13326, __c416, 14),
-            ASSET_TRANSACTION_DESCRIPTON: __S(13328, __c416, 16),
+            ASSET_TRANSACTION_DETAIL: __S(13422, __c419, 14),
+            ASSET_TRANSACTION_DESCRIPTON: __S(13424, __c419, 16),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "AssetTransaction" });
     case 11:
-      return S.Array(__S(13290, __c415, 10));
+      return S.Array(__S(13386, __c418, 10));
     case 12:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ASSET_TRANSACTION: __S(13291, __c415, 11),
+            ASSET_TRANSACTION: __S(13387, __c418, 11),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38892,22 +39308,22 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ASSET_DETAIL: __S(13320, __c416, 8),
-            ASSET_OWNERS: __S(13323, __c416, 11),
-            ASSET_HOLDER: __S(13325, __c416, 13),
-            ASSET_TRANSACTIONS: __S(13292, __c415, 12),
-            VALIDATION_SOURCES: __S(13331, __c416, 19),
+            ASSET_DETAIL: __S(13416, __c419, 8),
+            ASSET_OWNERS: __S(13419, __c419, 11),
+            ASSET_HOLDER: __S(13421, __c419, 13),
+            ASSET_TRANSACTIONS: __S(13388, __c418, 12),
+            VALIDATION_SOURCES: __S(13427, __c419, 19),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "Asset" });
     case 14:
-      return S.Array(__S(13293, __c415, 13));
+      return S.Array(__S(13389, __c418, 13));
     case 15:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ASSET: __S(13294, __c415, 14),
+            ASSET: __S(13390, __c418, 14),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38916,7 +39332,7 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ASSETS: __S(13295, __c415, 15),
+            ASSETS: __S(13391, __c418, 15),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38925,9 +39341,9 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            REPORTING_INFORMATION: __S(13289, __c415, 9),
-            SERVICE_PRODUCT_FULFILLMENT: __S(13319, __c416, 7),
-            VERIFICATION_OF_ASSET_RESPONSE: __S(13296, __c415, 16),
+            REPORTING_INFORMATION: __S(13385, __c418, 9),
+            SERVICE_PRODUCT_FULFILLMENT: __S(13415, __c419, 7),
+            VERIFICATION_OF_ASSET_RESPONSE: __S(13392, __c418, 16),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38936,8 +39352,8 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            VERIFICATION_OF_ASSET: __S(13297, __c415, 17),
-            STATUSES: __S(13333, __c416, 21),
+            VERIFICATION_OF_ASSET: __S(13393, __c418, 17),
+            STATUSES: __S(13429, __c419, 21),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38946,7 +39362,7 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            SERVICE: __S(13298, __c415, 18),
+            SERVICE: __S(13394, __c418, 18),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38955,9 +39371,9 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            LOANS: __S(13283, __c415, 3),
-            PARTIES: __S(13288, __c415, 8),
-            SERVICES: __S(13299, __c415, 19),
+            LOANS: __S(13379, __c418, 3),
+            PARTIES: __S(13384, __c418, 8),
+            SERVICES: __S(13395, __c418, 19),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -38966,7 +39382,7 @@ function __c415(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            DEAL: __S(13300, __c415, 20),
+            DEAL: __S(13396, __c418, 20),
             request_id: S.String,
             SchemaVersion: S.Number,
           }),
@@ -38975,7 +39391,7 @@ function __c415(j: number): any {
       ).annotate({ identifier: "AssetReportFreddieGetResponse" });
   }
 }
-function __c416(j: number): any {
+function __c419(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39000,7 +39416,7 @@ function __c416(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ROLE_DETAIL: __S(13313, __c416, 1),
+            ROLE_DETAIL: __S(13409, __c419, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39009,7 +39425,7 @@ function __c416(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ROLE: __S(13314, __c416, 2),
+            ROLE: __S(13410, __c419, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39028,7 +39444,7 @@ function __c416(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            TAXPAYER_IDENTIFIER: __S(13316, __c416, 4),
+            TAXPAYER_IDENTIFIER: __S(13412, __c419, 4),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39047,7 +39463,7 @@ function __c416(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            SERVICE_PRODUCT_FULFILLMENT_DETAIL: __S(13318, __c416, 6),
+            SERVICE_PRODUCT_FULFILLMENT_DETAIL: __S(13414, __c419, 6),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39091,12 +39507,12 @@ function __c416(j: number): any {
         ),
       ).annotate({ identifier: "AssetOwner" });
     case 10:
-      return S.Array(__S(13321, __c416, 9));
+      return S.Array(__S(13417, __c419, 9));
     case 11:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ASSET_OWNER: __S(13322, __c416, 10),
+            ASSET_OWNER: __S(13418, __c419, 10),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39114,7 +39530,7 @@ function __c416(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            NAME: __S(13324, __c416, 12),
+            NAME: __S(13420, __c419, 12),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39149,7 +39565,7 @@ function __c416(j: number): any {
         ),
       ).annotate({ identifier: "AssetTransactionDescription" });
     case 16:
-      return S.Array(__S(13327, __c416, 15));
+      return S.Array(__S(13423, __c419, 15));
     case 17:
       return S.suspend(() =>
         S.StructWithRest(
@@ -39161,12 +39577,12 @@ function __c416(j: number): any {
         ),
       ).annotate({ identifier: "ValidationSource" });
     case 18:
-      return S.Array(__S(13329, __c416, 17));
+      return S.Array(__S(13425, __c419, 17));
     case 19:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            VALIDATION_SOURCE: __S(13330, __c416, 18),
+            VALIDATION_SOURCE: __S(13426, __c419, 18),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39185,14 +39601,14 @@ function __c416(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            STATUS: __S(13332, __c416, 20),
+            STATUS: __S(13428, __c419, 20),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "Statuses" });
   }
 }
-function __c417(j: number): any {
+function __c420(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39207,7 +39623,7 @@ function __c417(j: number): any {
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           user_id: S.optional(S.String),
-          options: S.optional(__S(13344, __c417, 0)),
+          options: S.optional(__S(13440, __c420, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/credit/bank_income/get", code: 200 })),
       ).annotate({ identifier: "GetCreditBankIncomeRequest" });
     case 2:
@@ -39219,11 +39635,11 @@ function __c417(j: number): any {
           official_name: S.NullOr(S.String),
           subtype: S.String,
           type: S.String,
-          owners: __S(5765, __c180, 5),
+          owners: __S(5733, __c179, 5),
         }),
       ).annotate({ identifier: "CreditBankIncomeAccount" });
     case 3:
-      return S.Array(__S(13346, __c417, 2));
+      return S.Array(__S(13442, __c420, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
@@ -39242,7 +39658,7 @@ function __c417(j: number): any {
         ),
       ).annotate({ identifier: "CreditBankIncomeTransaction" });
     case 5:
-      return S.Array(__S(13348, __c417, 4));
+      return S.Array(__S(13444, __c420, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
@@ -39250,16 +39666,16 @@ function __c417(j: number): any {
             total_amount: S.optional(S.Number),
             iso_currency_code: S.optional(S.NullOr(S.String)),
             unofficial_currency_code: S.optional(S.NullOr(S.String)),
-            total_amounts: S.optional(__S(12800, __c400, 0)),
+            total_amounts: S.optional(__S(12896, __c403, 0)),
             start_date: S.optional(S.String),
             end_date: S.optional(S.String),
-            transactions: S.optional(__S(13349, __c417, 5)),
+            transactions: S.optional(__S(13445, __c420, 5)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CreditBankIncomeHistoricalSummary" });
     case 7:
-      return S.Array(__S(13350, __c417, 6));
+      return S.Array(__S(13446, __c420, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -39272,16 +39688,16 @@ function __c417(j: number): any {
           pay_frequency: S.optional(S.String),
           total_amount: S.optional(S.Number),
           transaction_count: S.optional(S.Number),
-          historical_summary: S.optional(__S(13351, __c417, 7)),
+          historical_summary: S.optional(__S(13447, __c420, 7)),
         }),
       ).annotate({ identifier: "CreditBankIncomeSource" });
     case 9:
-      return S.Array(__S(13352, __c417, 8));
+      return S.Array(__S(13448, __c420, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          bank_income_accounts: S.optional(__S(13347, __c417, 3)),
-          bank_income_sources: S.optional(__S(13353, __c417, 9)),
+          bank_income_accounts: S.optional(__S(13443, __c420, 3)),
+          bank_income_sources: S.optional(__S(13449, __c420, 9)),
           last_updated_time: S.optional(S.String),
           institution_id: S.optional(S.String),
           institution_name: S.optional(S.String),
@@ -39289,7 +39705,7 @@ function __c417(j: number): any {
         }),
       ).annotate({ identifier: "CreditBankIncomeItem" });
     case 11:
-      return S.Array(__S(13354, __c417, 10));
+      return S.Array(__S(13450, __c420, 10));
     case 12:
       return S.suspend(() =>
         S.StructWithRest(
@@ -39297,13 +39713,13 @@ function __c417(j: number): any {
             total_amount: S.optional(S.Number),
             iso_currency_code: S.optional(S.NullOr(S.String)),
             unofficial_currency_code: S.optional(S.NullOr(S.String)),
-            total_amounts: S.optional(__S(12800, __c400, 0)),
+            total_amounts: S.optional(__S(12896, __c403, 0)),
             start_date: S.optional(S.String),
             end_date: S.optional(S.String),
             income_sources_count: S.optional(S.Number),
             income_categories_count: S.optional(S.Number),
             income_transactions_count: S.optional(S.Number),
-            historical_summary: S.optional(__S(13351, __c417, 7)),
+            historical_summary: S.optional(__S(13447, __c420, 7)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39323,29 +39739,29 @@ function __c417(j: number): any {
         S.Struct({
           warning_type: S.optional(S.String),
           warning_code: S.optional(S.String),
-          cause: S.optional(__S(13357, __c417, 13)),
+          cause: S.optional(__S(13453, __c420, 13)),
         }),
       ).annotate({ identifier: "CreditBankIncomeWarning" });
     case 15:
-      return S.Array(__S(13358, __c417, 14));
+      return S.Array(__S(13454, __c420, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           bank_income_id: S.optional(S.String),
           generated_time: S.optional(S.String),
           days_requested: S.optional(S.Number),
-          items: S.optional(__S(13355, __c417, 11)),
-          bank_income_summary: S.optional(__S(13356, __c417, 12)),
-          warnings: S.optional(__S(13359, __c417, 15)),
+          items: S.optional(__S(13451, __c420, 11)),
+          bank_income_summary: S.optional(__S(13452, __c420, 12)),
+          warnings: S.optional(__S(13455, __c420, 15)),
         }),
       ).annotate({ identifier: "CreditBankIncome" });
     case 17:
-      return S.Array(__S(13360, __c417, 16));
+      return S.Array(__S(13456, __c420, 16));
     case 18:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            bank_income: S.optional(__S(13361, __c417, 17)),
+            bank_income: S.optional(__S(13457, __c420, 17)),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -39353,7 +39769,7 @@ function __c417(j: number): any {
       ).annotate({ identifier: "CreditBankIncomeGetResponse" });
   }
 }
-function __c418(j: number): any {
+function __c421(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39366,7 +39782,7 @@ function __c418(j: number): any {
       ).annotate({ identifier: "GetCreditBankIncomePdfRequest" });
   }
 }
-function __c419(j: number): any {
+function __c422(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39375,7 +39791,7 @@ function __c419(j: number): any {
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           user_id: S.optional(S.String),
-          options: S.optional(__S(13440, __c420, 0)),
+          options: S.optional(__S(13536, __c423, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/credit/bank_statements/uploads/get", code: 200 })),
       ).annotate({ identifier: "GetCreditBankStatementsUploadRequest" });
     case 1:
@@ -39388,13 +39804,13 @@ function __c419(j: number): any {
         }),
       ).annotate({ identifier: "CreditBankStatementUploadTransaction" });
     case 2:
-      return S.Array(__S(13409, __c419, 1));
+      return S.Array(__S(13505, __c422, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             name: S.NullOr(S.String),
-            address: __S(13472, __c421, 0),
+            address: __S(13568, __c424, 0),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39409,7 +39825,7 @@ function __c419(j: number): any {
         }),
       ).annotate({ identifier: "CreditBankStatementUploadBankAccountPeriod" });
     case 5:
-      return S.Array(__S(13412, __c419, 4));
+      return S.Array(__S(13508, __c422, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
@@ -39418,45 +39834,45 @@ function __c419(j: number): any {
             bank_name: S.NullOr(S.String),
             account_type: S.NullOr(S.String),
             account_number: S.NullOr(S.String),
-            owner: __S(13411, __c419, 3),
-            periods: __S(13413, __c419, 5),
+            owner: __S(13507, __c422, 3),
+            periods: __S(13509, __c422, 5),
             account_id: S.NullOr(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CreditBankStatementUploadBankAccount" });
     case 7:
-      return S.Array(__S(13414, __c419, 6));
+      return S.Array(__S(13510, __c422, 6));
     case 8:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            transactions: __S(13410, __c419, 2),
-            document_metadata: __S(13441, __c420, 1),
+            transactions: __S(13506, __c422, 2),
+            document_metadata: __S(13537, __c423, 1),
             document_id: S.NullOr(S.String),
-            bank_accounts: __S(13415, __c419, 7),
+            bank_accounts: __S(13511, __c422, 7),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CreditBankStatementUploadObject" });
     case 9:
-      return S.Array(__S(13416, __c419, 8));
+      return S.Array(__S(13512, __c422, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           item_id: S.String,
-          bank_statements: __S(13417, __c419, 9),
-          status: S.NullOr(__S(13442, __c420, 2)),
+          bank_statements: __S(13513, __c422, 9),
+          status: S.NullOr(__S(13538, __c423, 2)),
           updated_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CreditBankStatementUploadItem" });
     case 11:
-      return S.Array(__S(13418, __c419, 10));
+      return S.Array(__S(13514, __c422, 10));
     case 12:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            items: __S(13419, __c419, 11),
+            items: __S(13515, __c422, 11),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -39464,7 +39880,7 @@ function __c419(j: number): any {
       ).annotate({ identifier: "CreditBankStatementsUploadsGetResponse" });
   }
 }
-function __c420(j: number): any {
+function __c423(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39497,7 +39913,7 @@ function __c420(j: number): any {
       ).annotate({ identifier: "PayrollItemStatus" });
   }
 }
-function __c421(j: number): any {
+function __c424(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39514,7 +39930,7 @@ function __c421(j: number): any {
       ).annotate({ identifier: "CreditBankStatementUploadAccountOwnerAddress" });
   }
 }
-function __c422(j: number): any {
+function __c425(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39544,9 +39960,9 @@ function __c422(j: number): any {
             status: S.NullOr(S.String),
             start_date: S.NullOr(S.String),
             end_date: S.NullOr(S.String),
-            employer: __S(12832, __c401, 0),
+            employer: __S(12928, __c404, 0),
             title: S.NullOr(S.String),
-            platform_ids: __S(13505, __c422, 1),
+            platform_ids: __S(13601, __c425, 1),
             employee_type: S.NullOr(S.String),
             last_paystub_date: S.NullOr(S.String),
           }),
@@ -39554,25 +39970,25 @@ function __c422(j: number): any {
         ),
       ).annotate({ identifier: "CreditEmploymentVerification" });
     case 3:
-      return S.Array(__S(13506, __c422, 2));
+      return S.Array(__S(13602, __c425, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             item_id: S.String,
-            employments: __S(13507, __c422, 3),
+            employments: __S(13603, __c425, 3),
             employment_report_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CreditEmploymentItem" });
     case 5:
-      return S.Array(__S(13508, __c422, 4));
+      return S.Array(__S(13604, __c425, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            items: __S(13509, __c422, 5),
+            items: __S(13605, __c425, 5),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -39580,7 +39996,7 @@ function __c422(j: number): any {
       ).annotate({ identifier: "CreditEmploymentGetResponse" });
   }
 }
-function __c423(j: number): any {
+function __c426(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39592,7 +40008,7 @@ function __c423(j: number): any {
       ).annotate({ identifier: "CancelTransferRefundRequest" });
   }
 }
-function __c424(j: number): any {
+function __c427(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39603,12 +40019,12 @@ function __c424(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/credit/freddie_mac/reports/get", code: 200 })),
       ).annotate({ identifier: "GetCreditFreddieMacReportRequest" });
     case 1:
-      return S.Array(__S(13312, __c416, 0));
+      return S.Array(__S(13408, __c419, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            LOAN_IDENTIFIER: __S(13569, __c424, 1),
+            LOAN_IDENTIFIER: __S(13665, __c427, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39617,7 +40033,7 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            LOAN_IDENTIFIERS: __S(13570, __c424, 2),
+            LOAN_IDENTIFIERS: __S(13666, __c427, 2),
             LoanRoleType: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -39627,7 +40043,7 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            LOAN: __S(13571, __c424, 3),
+            LOAN: __S(13667, __c427, 3),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39647,7 +40063,7 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            NAME: __S(13573, __c424, 5),
+            NAME: __S(13669, __c427, 5),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39656,20 +40072,20 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            INDIVIDUAL: __S(13574, __c424, 6),
-            ROLES: __S(13315, __c416, 3),
-            TAXPAYER_IDENTIFIERS: __S(13317, __c416, 5),
+            INDIVIDUAL: __S(13670, __c427, 6),
+            ROLES: __S(13411, __c419, 3),
+            TAXPAYER_IDENTIFIERS: __S(13413, __c419, 5),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CreditFreddieMacParty" });
     case 8:
-      return S.Array(__S(13575, __c424, 7));
+      return S.Array(__S(13671, __c427, 7));
     case 9:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            PARTY: __S(13576, __c424, 8),
+            PARTY: __S(13672, __c427, 8),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39706,12 +40122,12 @@ function __c424(j: number): any {
         ),
       ).annotate({ identifier: "AssetHolding" });
     case 12:
-      return S.Array(__S(13579, __c424, 11));
+      return S.Array(__S(13675, __c427, 11));
     case 13:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ASSET_HOLDING: __S(13580, __c424, 12),
+            ASSET_HOLDING: __S(13676, __c427, 12),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39720,19 +40136,19 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ASSET_TRANSACTION_DETAIL: __S(13326, __c416, 14),
-            ASSET_TRANSACTION_DESCRIPTION: __S(13328, __c416, 16),
+            ASSET_TRANSACTION_DETAIL: __S(13422, __c419, 14),
+            ASSET_TRANSACTION_DESCRIPTION: __S(13424, __c419, 16),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CreditFreddieMacAssetTransaction" });
     case 15:
-      return S.Array(__S(13582, __c424, 14));
+      return S.Array(__S(13678, __c427, 14));
     case 16:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ASSET_TRANSACTION: __S(13583, __c424, 15),
+            ASSET_TRANSACTION: __S(13679, __c427, 15),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39741,23 +40157,23 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ASSET_DETAIL: __S(13320, __c416, 8),
-            ASSET_OWNERS: __S(13323, __c416, 11),
-            ASSET_HOLDER: __S(13325, __c416, 13),
-            ASSET_HOLDINGS: S.optional(__S(13581, __c424, 13)),
-            ASSET_TRANSACTIONS: __S(13584, __c424, 16),
-            VALIDATION_SOURCES: __S(13331, __c416, 19),
+            ASSET_DETAIL: __S(13416, __c419, 8),
+            ASSET_OWNERS: __S(13419, __c419, 11),
+            ASSET_HOLDER: __S(13421, __c419, 13),
+            ASSET_HOLDINGS: S.optional(__S(13677, __c427, 13)),
+            ASSET_TRANSACTIONS: __S(13680, __c427, 16),
+            VALIDATION_SOURCES: __S(13427, __c419, 19),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CreditFreddieMacAsset" });
     case 18:
-      return S.Array(__S(13585, __c424, 17));
+      return S.Array(__S(13681, __c427, 17));
     case 19:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ASSET: __S(13586, __c424, 18),
+            ASSET: __S(13682, __c427, 18),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39766,7 +40182,7 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            ASSETS: __S(13587, __c424, 19),
+            ASSETS: __S(13683, __c427, 19),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39775,21 +40191,21 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            REPORTING_INFORMATION: __S(13578, __c424, 10),
-            SERVICE_PRODUCT_FULFILLMENT: __S(13319, __c416, 7),
-            VERIFICATION_OF_ASSET_RESPONSE: __S(13588, __c424, 20),
+            REPORTING_INFORMATION: __S(13674, __c427, 10),
+            SERVICE_PRODUCT_FULFILLMENT: __S(13415, __c419, 7),
+            VERIFICATION_OF_ASSET_RESPONSE: __S(13684, __c427, 20),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CreditFreddieMacVerificationOfAsset" });
     case 22:
-      return S.Array(__S(13589, __c424, 21));
+      return S.Array(__S(13685, __c427, 21));
     case 23:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            VERIFICATION_OF_ASSET: __S(13590, __c424, 22),
-            STATUSES: __S(13333, __c416, 21),
+            VERIFICATION_OF_ASSET: __S(13686, __c427, 22),
+            STATUSES: __S(13429, __c419, 21),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39798,7 +40214,7 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            SERVICE: __S(13591, __c424, 23),
+            SERVICE: __S(13687, __c427, 23),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39807,9 +40223,9 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            LOANS: __S(13572, __c424, 4),
-            PARTIES: __S(13577, __c424, 9),
-            SERVICES: __S(13592, __c424, 24),
+            LOANS: __S(13668, __c427, 4),
+            PARTIES: __S(13673, __c427, 9),
+            SERVICES: __S(13688, __c427, 24),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39818,7 +40234,7 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            DEAL: __S(13593, __c424, 25),
+            DEAL: __S(13689, __c427, 25),
             request_id: S.String,
             SchemaVersion: S.Number,
           }),
@@ -39827,7 +40243,7 @@ function __c424(j: number): any {
       ).annotate({ identifier: "CreditFreddieMacReportsGetResponse" });
   }
 }
-function __c425(j: number): any {
+function __c428(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39836,7 +40252,7 @@ function __c425(j: number): any {
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           user_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           user_id: S.optional(S.String),
-          options: S.optional(__S(13440, __c420, 0)),
+          options: S.optional(__S(13536, __c423, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/credit/payroll_income/get", code: 200 })),
       ).annotate({ identifier: "GetCreditPayrollIncomeRequest" });
     case 1:
@@ -39854,14 +40270,14 @@ function __c425(j: number): any {
         S.StructWithRest(
           S.Struct({
             account_id: S.NullOr(S.String),
-            rate_of_pay: __S(13601, __c425, 1),
+            rate_of_pay: __S(13697, __c428, 1),
             pay_frequency: S.NullOr(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PayrollIncomeAccountData" });
     case 3:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(13602, __c425, 2)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(13698, __c428, 2)));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
@@ -39876,7 +40292,7 @@ function __c425(j: number): any {
         ),
       ).annotate({ identifier: "PayStubDeductionsBreakdown" });
     case 5:
-      return S.Array(__S(13604, __c425, 4));
+      return S.Array(__S(13700, __c428, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
@@ -39893,8 +40309,8 @@ function __c425(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            breakdown: __S(13605, __c425, 5),
-            total: __S(13606, __c425, 6),
+            breakdown: __S(13701, __c428, 5),
+            total: __S(13702, __c428, 6),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39916,7 +40332,7 @@ function __c425(j: number): any {
         ),
       ).annotate({ identifier: "PayStubEarningsBreakdown" });
     case 9:
-      return S.Array(__S(13608, __c425, 8));
+      return S.Array(__S(13704, __c428, 8));
     case 10:
       return S.suspend(() =>
         S.StructWithRest(
@@ -39934,8 +40350,8 @@ function __c425(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            breakdown: __S(13609, __c425, 9),
-            total: __S(13610, __c425, 10),
+            breakdown: __S(13705, __c428, 9),
+            total: __S(13706, __c428, 10),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39954,10 +40370,10 @@ function __c425(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            address: __S(13472, __c421, 0),
+            address: __S(13568, __c424, 0),
             name: S.NullOr(S.String),
             marital_status: S.NullOr(S.String),
-            taxpayer_id: __S(13612, __c425, 12),
+            taxpayer_id: __S(13708, __c428, 12),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -39966,7 +40382,7 @@ function __c425(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            address: __S(13472, __c421, 0),
+            address: __S(13568, __c424, 0),
             name: S.NullOr(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -39988,13 +40404,13 @@ function __c425(j: number): any {
         ),
       ).annotate({ identifier: "PayStubDistributionBreakdown" });
     case 16:
-      return S.Array(__S(13615, __c425, 15));
+      return S.Array(__S(13711, __c428, 15));
     case 17:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             pay_amount: S.NullOr(S.Number),
-            distribution_breakdown: __S(13616, __c425, 16),
+            distribution_breakdown: __S(13712, __c428, 16),
             end_date: S.NullOr(S.String),
             gross_earnings: S.NullOr(S.Number),
             iso_currency_code: S.NullOr(S.String),
@@ -40011,20 +40427,20 @@ function __c425(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            deductions: __S(13607, __c425, 7),
+            deductions: __S(13703, __c428, 7),
             document_id: S.NullOr(S.String),
-            document_metadata: __S(13441, __c420, 1),
-            earnings: __S(13611, __c425, 11),
-            employee: __S(13613, __c425, 13),
-            employer: __S(13614, __c425, 14),
-            net_pay: __S(13604, __c425, 4),
-            pay_period_details: __S(13617, __c425, 17),
+            document_metadata: __S(13537, __c423, 1),
+            earnings: __S(13707, __c428, 11),
+            employee: __S(13709, __c428, 13),
+            employer: __S(13710, __c428, 14),
+            net_pay: __S(13700, __c428, 4),
+            pay_period_details: __S(13713, __c428, 17),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CreditPayStub" });
     case 19:
-      return S.Array(__S(13618, __c425, 18));
+      return S.Array(__S(13714, __c428, 18));
     case 20:
       return S.suspend(() =>
         S.StructWithRest(
@@ -40036,7 +40452,7 @@ function __c425(j: number): any {
         ),
       ).annotate({ identifier: "W2Box12" });
     case 21:
-      return S.Array(__S(13620, __c425, 20));
+      return S.Array(__S(13716, __c428, 20));
     case 22:
       return S.suspend(() =>
         S.StructWithRest(
@@ -40053,15 +40469,15 @@ function __c425(j: number): any {
         ),
       ).annotate({ identifier: "W2StateAndLocalWages" });
     case 23:
-      return S.Array(__S(13622, __c425, 22));
+      return S.Array(__S(13718, __c428, 22));
     case 24:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            document_metadata: __S(13441, __c420, 1),
+            document_metadata: __S(13537, __c423, 1),
             document_id: S.String,
-            employer: __S(13614, __c425, 14),
-            employee: __S(13613, __c425, 13),
+            employer: __S(13710, __c428, 14),
+            employee: __S(13709, __c428, 13),
             tax_year: S.NullOr(S.String),
             employer_id_number: S.NullOr(S.String),
             wages_tips_other_comp: S.NullOr(S.String),
@@ -40075,23 +40491,23 @@ function __c425(j: number): any {
             box_9: S.NullOr(S.String),
             dependent_care_benefits: S.NullOr(S.String),
             nonqualified_plans: S.NullOr(S.String),
-            box_12: __S(13621, __c425, 21),
+            box_12: __S(13717, __c428, 21),
             statutory_employee: S.NullOr(S.String),
             retirement_plan: S.NullOr(S.String),
             third_party_sick_pay: S.NullOr(S.String),
             other: S.NullOr(S.String),
-            state_and_local_wages: __S(13623, __c425, 23),
+            state_and_local_wages: __S(13719, __c428, 23),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CreditW2" });
     case 25:
-      return S.Array(__S(13624, __c425, 24));
+      return S.Array(__S(13720, __c428, 24));
     case 26:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            address: S.optional(__S(13472, __c421, 0)),
+            address: S.optional(__S(13568, __c424, 0)),
             name: S.optional(S.NullOr(S.String)),
             tin: S.optional(S.NullOr(S.String)),
             account_number: S.optional(S.NullOr(S.String)),
@@ -40105,7 +40521,7 @@ function __c425(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            address: S.optional(__S(13472, __c421, 0)),
+            address: S.optional(__S(13568, __c424, 0)),
             name: S.optional(S.NullOr(S.String)),
             tin: S.optional(S.NullOr(S.String)),
             telephone_number: S.optional(S.NullOr(S.String)),
@@ -40117,7 +40533,7 @@ function __c425(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            address: S.optional(__S(13472, __c421, 0)),
+            address: S.optional(__S(13568, __c424, 0)),
             name: S.optional(S.NullOr(S.String)),
             tin: S.optional(S.NullOr(S.String)),
             type: S.optional(S.NullOr(S.String)),
@@ -40130,11 +40546,11 @@ function __c425(j: number): any {
         S.StructWithRest(
           S.Struct({
             document_id: S.NullOr(S.String),
-            document_metadata: S.optional(__S(13441, __c420, 1)),
+            document_metadata: S.optional(__S(13537, __c423, 1)),
             form_1099_type: S.optional(S.String),
-            recipient: S.optional(__S(13626, __c425, 26)),
-            payer: S.optional(__S(13627, __c425, 27)),
-            filer: S.optional(__S(13628, __c425, 28)),
+            recipient: S.optional(__S(13722, __c428, 26)),
+            payer: S.optional(__S(13723, __c428, 27)),
+            filer: S.optional(__S(13724, __c428, 28)),
             tax_year: S.optional(S.NullOr(S.String)),
             rents: S.optional(S.NullOr(S.Number)),
             royalties: S.optional(S.NullOr(S.Number)),
@@ -40188,7 +40604,7 @@ function __c425(j: number): any {
         ),
       ).annotate({ identifier: "Credit1099" });
     case 30:
-      return S.Array(__S(13629, __c425, 29));
+      return S.Array(__S(13725, __c428, 29));
     case 31:
       return S.suspend(() =>
         S.StructWithRest(
@@ -40206,15 +40622,15 @@ function __c425(j: number): any {
       ).annotate({ identifier: "CreditI20Student" });
   }
 }
-function __c426(j: number): any {
+function __c429(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             document_id: S.optional(S.NullOr(S.String)),
-            document_metadata: S.optional(__S(13441, __c420, 1)),
-            student: S.optional(__S(13631, __c425, 31)),
+            document_metadata: S.optional(__S(13537, __c423, 1)),
+            student: S.optional(__S(13727, __c428, 31)),
             personal_funds: S.optional(S.NullOr(S.Number)),
             on_campus_employment: S.optional(S.NullOr(S.Number)),
             funds_from_this_school: S.optional(S.NullOr(S.Number)),
@@ -40229,41 +40645,41 @@ function __c426(j: number): any {
         ),
       ).annotate({ identifier: "CreditI20" });
     case 1:
-      return S.Array(__S(13632, __c426, 0));
+      return S.Array(__S(13728, __c429, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             account_id: S.NullOr(S.String),
-            pay_stubs: __S(13619, __c425, 19),
-            w2s: __S(13625, __c425, 25),
-            form1099s: __S(13630, __c425, 30),
-            i20s: __S(13633, __c426, 1),
+            pay_stubs: __S(13715, __c428, 19),
+            w2s: __S(13721, __c428, 25),
+            form1099s: __S(13726, __c428, 30),
+            i20s: __S(13729, __c429, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PayrollIncomeObject" });
     case 3:
-      return S.Array(__S(13634, __c426, 2));
+      return S.Array(__S(13730, __c429, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           item_id: S.String,
           institution_id: S.String,
           institution_name: S.String,
-          accounts: __S(13603, __c425, 3),
-          payroll_income: __S(13635, __c426, 3),
-          status: S.NullOr(__S(13442, __c420, 2)),
+          accounts: __S(13699, __c428, 3),
+          payroll_income: __S(13731, __c429, 3),
+          status: S.NullOr(__S(13538, __c423, 2)),
           updated_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PayrollItem" });
     case 5:
-      return S.Array(__S(13636, __c426, 4));
+      return S.Array(__S(13732, __c429, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            items: __S(13637, __c426, 5),
+            items: __S(13733, __c429, 5),
             error: S.optional(S.NullOr(__S(64, __c2, 0))),
             request_id: S.String,
           }),
@@ -40272,7 +40688,7 @@ function __c426(j: number): any {
       ).annotate({ identifier: "CreditPayrollIncomeGetResponse" });
   }
 }
-function __c427(j: number): any {
+function __c430(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40314,7 +40730,7 @@ function __c427(j: number): any {
             type: S.NullOr(S.String),
             field: S.NullOr(S.String),
             has_fraud_risk: S.NullOr(S.Boolean),
-            institution_metadata: S.NullOr(__S(13666, __c427, 2)),
+            institution_metadata: S.NullOr(__S(13762, __c430, 2)),
             expected_value: S.NullOr(S.String),
             actual_value: S.NullOr(S.String),
             signal_description: S.NullOr(S.String),
@@ -40324,7 +40740,7 @@ function __c427(j: number): any {
         ),
       ).annotate({ identifier: "DocumentRiskSignal" });
     case 4:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(13667, __c427, 3)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(13763, __c430, 3)));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
@@ -40338,59 +40754,59 @@ function __c427(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            document_reference: __S(13665, __c427, 1),
-            risk_signals: __S(13668, __c427, 4),
-            risk_summary: __S(13669, __c427, 5),
+            document_reference: __S(13761, __c430, 1),
+            risk_signals: __S(13764, __c430, 4),
+            risk_summary: __S(13765, __c430, 5),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SingleDocumentRiskSignal" });
     case 7:
-      return S.Array(__S(13670, __c427, 6));
+      return S.Array(__S(13766, __c430, 6));
     case 8:
-      return S.Array(__S(13665, __c427, 1));
+      return S.Array(__S(13761, __c430, 1));
     case 9:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            document_references: __S(13672, __c427, 8),
-            risk_signals: __S(13668, __c427, 4),
+            document_references: __S(13768, __c430, 8),
+            risk_signals: __S(13764, __c430, 4),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "MultiDocumentRiskSignal" });
     case 10:
-      return S.Array(__S(13673, __c427, 9));
+      return S.Array(__S(13769, __c430, 9));
     case 11:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             account_id: S.NullOr(S.String),
-            single_document_risk_signals: __S(13671, __c427, 7),
-            multi_document_risk_signals: __S(13674, __c427, 10),
+            single_document_risk_signals: __S(13767, __c430, 7),
+            multi_document_risk_signals: __S(13770, __c430, 10),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "DocumentRiskSignalsObject" });
     case 12:
-      return S.Array(__S(13675, __c427, 11));
+      return S.Array(__S(13771, __c430, 11));
     case 13:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             item_id: S.String,
-            verification_risk_signals: __S(13676, __c427, 12),
+            verification_risk_signals: __S(13772, __c430, 12),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PayrollRiskSignalsItem" });
     case 14:
-      return S.Array(__S(13677, __c427, 13));
+      return S.Array(__S(13773, __c430, 13));
     case 15:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            items: __S(13678, __c427, 14),
+            items: __S(13774, __c430, 14),
             error: S.optional(S.NullOr(__S(64, __c2, 0))),
             request_id: S.String,
           }),
@@ -40399,7 +40815,7 @@ function __c427(j: number): any {
       ).annotate({ identifier: "CreditPayrollIncomeRiskSignalsGetResponse" });
   }
 }
-function __c428(j: number): any {
+function __c431(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40413,7 +40829,7 @@ function __c428(j: number): any {
       ).annotate({ identifier: "GetCreditRelayRequest" });
   }
 }
-function __c429(j: number): any {
+function __c432(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40426,7 +40842,7 @@ function __c429(j: number): any {
       ).annotate({ identifier: "GetCreditRelayPdfRequest" });
   }
 }
-function __c430(j: number): any {
+function __c433(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40446,7 +40862,7 @@ function __c430(j: number): any {
         }),
       ).annotate({ identifier: "CreditSessionItemAddResult" });
     case 2:
-      return S.Array(__S(13761, __c430, 1));
+      return S.Array(__S(13857, __c433, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -40456,7 +40872,7 @@ function __c430(j: number): any {
         }),
       ).annotate({ identifier: "CreditSessionBankIncomeResult" });
     case 4:
-      return S.Array(__S(13763, __c430, 3));
+      return S.Array(__S(13859, __c433, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -40467,15 +40883,15 @@ function __c430(j: number): any {
         }),
       ).annotate({ identifier: "CreditSessionPayrollIncomeResult" });
     case 6:
-      return S.Array(__S(13765, __c430, 5));
+      return S.Array(__S(13861, __c433, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          item_add_results: S.optional(__S(13762, __c430, 2)),
-          bank_income_results: S.optional(__S(13764, __c430, 4)),
-          bank_employment_results: S.optional(__S(13764, __c430, 4)),
-          payroll_income_results: S.optional(__S(13766, __c430, 6)),
-          document_income_results: S.optional(S.NullOr(__S(13792, __c431, 0))),
+          item_add_results: S.optional(__S(13858, __c433, 2)),
+          bank_income_results: S.optional(__S(13860, __c433, 4)),
+          bank_employment_results: S.optional(__S(13860, __c433, 4)),
+          payroll_income_results: S.optional(__S(13862, __c433, 6)),
+          document_income_results: S.optional(S.NullOr(__S(13888, __c434, 0))),
         }),
       ).annotate({ identifier: "CreditSessionResults" });
     case 8:
@@ -40488,23 +40904,23 @@ function __c430(j: number): any {
         }),
       ).annotate({ identifier: "CreditSessionError" });
     case 9:
-      return S.Array(__S(13768, __c430, 8));
+      return S.Array(__S(13864, __c433, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           link_session_id: S.optional(S.String),
           session_start_time: S.optional(S.String),
-          results: S.optional(__S(13767, __c430, 7)),
-          errors: S.optional(__S(13769, __c430, 9)),
+          results: S.optional(__S(13863, __c433, 7)),
+          errors: S.optional(__S(13865, __c433, 9)),
         }),
       ).annotate({ identifier: "CreditSession" });
     case 11:
-      return S.Array(__S(13770, __c430, 10));
+      return S.Array(__S(13866, __c433, 10));
     case 12:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            sessions: S.optional(__S(13771, __c430, 11)),
+            sessions: S.optional(__S(13867, __c433, 11)),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -40512,7 +40928,7 @@ function __c430(j: number): any {
       ).annotate({ identifier: "CreditSessionsGetResponse" });
   }
 }
-function __c431(j: number): any {
+function __c434(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40526,7 +40942,7 @@ function __c431(j: number): any {
       ).annotate({ identifier: "CreditSessionDocumentIncomeResult" });
   }
 }
-function __c432(j: number): any {
+function __c435(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40551,7 +40967,7 @@ function __c432(j: number): any {
       ).annotate({ identifier: "DashboardUserGetResponse" });
   }
 }
-function __c433(j: number): any {
+function __c436(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40561,10 +40977,10 @@ function __c433(j: number): any {
       ).annotate({ identifier: "GetFdxConsentRequest" });
   }
 }
-function __c434(j: number): any {
+function __c437(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(11616, __c363, 0));
+      return S.Array(__S(11712, __c366, 0));
     case 1:
       return S.suspend(() =>
         S.StructWithRest(
@@ -40577,7 +40993,7 @@ function __c434(j: number): any {
         ),
       ).annotate({ identifier: "FDXConsentGrantResource" });
     case 2:
-      return S.Array(__S(13889, __c434, 1));
+      return S.Array(__S(13985, __c437, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -40587,15 +41003,15 @@ function __c434(j: number): any {
             createdTime: S.String,
             updatedTime: S.String,
             expirationTime: S.optional(S.String),
-            parties: __S(13888, __c434, 0),
-            resources: S.optional(__S(13890, __c434, 2)),
+            parties: __S(13984, __c437, 0),
+            resources: S.optional(__S(13986, __c437, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "FDXConsentGrant" });
   }
 }
-function __c435(j: number): any {
+function __c438(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40616,19 +41032,19 @@ function __c435(j: number): any {
         ),
       ).annotate({ identifier: "FDXConsentRevocationRecord" });
     case 2:
-      return S.Array(__S(13921, __c435, 1));
+      return S.Array(__S(14017, __c438, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            revocations: __S(13922, __c435, 2),
+            revocations: __S(14018, __c438, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "FDXConsentRevocations" });
   }
 }
-function __c436(j: number): any {
+function __c439(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40636,17 +41052,17 @@ function __c436(j: number): any {
           client_id: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           access_token: S.String.pipe(T.SensitiveValue({})),
-          options: S.optional(__S(11936, __c373, 0)),
+          options: S.optional(__S(12032, __c376, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/identity/get", code: 200 })),
       ).annotate({ identifier: "GetIdentityRequest" });
     case 1:
-      return S.Array(__S(13984, __c437, 0));
+      return S.Array(__S(14080, __c440, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            accounts: __S(13953, __c436, 1),
-            item: __S(11872, __c371, 0),
+            accounts: __S(14049, __c439, 1),
+            item: __S(11968, __c374, 0),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -40654,14 +41070,14 @@ function __c436(j: number): any {
       ).annotate({ identifier: "IdentityGetResponse" });
   }
 }
-function __c437(j: number): any {
+function __c440(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             account_id: S.String,
-            balances: __S(11904, __c372, 0),
+            balances: __S(12000, __c375, 0),
             mask: S.NullOr(S.String),
             name: S.String,
             official_name: S.NullOr(S.String),
@@ -40669,12 +41085,12 @@ function __c437(j: number): any {
             subtype: S.NullOr(S.String),
             verification_status: S.optional(S.String),
             verification_name: S.optional(S.String),
-            verification_insights: S.optional(S.NullOr(__S(11842, __c370, 2))),
+            verification_insights: S.optional(S.NullOr(__S(11938, __c373, 2))),
             persistent_account_id: S.optional(S.String),
             apy: S.optional(S.NullOr(S.Number)),
             holder_category: S.optional(S.NullOr(S.String)),
             paired_account_id: S.optional(S.NullOr(S.String)),
-            owners: __S(5765, __c180, 5),
+            owners: __S(5733, __c179, 5),
           }),
           [S.Record(S.String, S.Unknown)],
         ),

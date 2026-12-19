@@ -889,18 +889,18 @@ export interface ExplorationPopulationCase0 {
   /** Identifier type that defines population membership. Every metric's unit must match it, and the population must support it. */
   unit: string;
 }
-/** Limit members to these variations. Omit to include all */
-export type ExplorationPopulationCase1StepsItemSourceVariationIdsList = Array<string>;
 export interface ExplorationPopulationCase1StepsItemSource {
   type: string;
   experimentId: string;
+}
+/** Limit members to these variations. Omit to include all */
+export type ExplorationPopulationCase1StepsItemVariationIdsList = Array<string>;
+export interface ExplorationPopulationCase1StepsItem {
+  source: ExplorationPopulationCase1StepsItemSource;
   /** Index of the experiment phase. Omit to follow the latest phase */
   phase?: number | undefined;
   /** Limit members to these variations. Omit to include all */
-  variationIds?: ExplorationPopulationCase1StepsItemSourceVariationIdsList | undefined;
-}
-export interface ExplorationPopulationCase1StepsItem {
-  source: ExplorationPopulationCase1StepsItemSource;
+  variationIds?: ExplorationPopulationCase1StepsItemVariationIdsList | undefined;
 }
 /** An ad-hoc population definition. Currently limited to one experiment exposure step. */
 export type ExplorationPopulationCase1StepsList = Array<ExplorationPopulationCase1StepsItem>;
@@ -12559,8 +12559,10 @@ export interface CreateHoldoutRequest {
   tags?: CreateHoldoutRequestTagsList | undefined;
   /** When true, this Holdout is not selected automatically when creating Feature Flags or Experiments in Projects assigned to the Holdout. */
   skipAsDefaultHoldout?: boolean | undefined;
-  /** Proportion of traffic held out, expressed as a decimal (e.g. 0.05 for 5%). An equally-sized control group is bucketed alongside it. Defaults to 0.05. Maximum 0.5. */
+  /** Proportion of traffic held out, expressed as a decimal (e.g. 0.05 for 5%). Defaults to 0.05. Maximum 0.5. */
   holdoutSize?: number | undefined;
+  /** Proportion of traffic sampled from outside the holdout group to compare against it, expressed as a decimal (e.g. 0.05 for 5%). Defaults to `holdoutSize`. Together with `holdoutSize`, at most 1. */
+  measurementSize?: number | undefined;
   hashAttribute?: string | undefined;
   /** Targeting condition as a JSON string. */
   targetingCondition?: string | undefined;
@@ -12650,15 +12652,17 @@ export interface Holdout {
   experimentId: string;
   /** When true, this Holdout is not selected automatically when creating Feature Flags or experiments in Projects assigned to the Holdout. */
   skipAsDefaultHoldout: boolean;
-  /** Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). An equally sized comparison group is sampled from the remaining traffic for measurement, so 2× this value enters the holdout experiment in total. Must be greater than 0 and at most 0.5. */
+  /** Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). Must be greater than 0 and at most 0.5. */
   holdoutSize: number;
+  /** Proportion of traffic sampled from outside the holdout group to compare against it (e.g. 0.05 for 5%). Together with `holdoutSize`, at most 1. */
+  measurementSize: number;
   /** Attribute used to assign users to the Holdout. */
   hashAttribute: string;
   /** Seed for the hash function. Defaults to the tracking key. */
   seed: string;
   /** Hash algorithm version for bucketing. */
   hashVersion: number;
-  /** Proportion of traffic included in the Holdout experiment: the holdout group plus the equally sized comparison group, so 2× `holdoutSize`. */
+  /** Proportion of traffic included in the Holdout experiment: `holdoutSize` plus `measurementSize`. */
   coverage: number;
   /** Per-variation weights, in the same order as `variations`. The first variation is the holdout group. */
   trafficSplit: HoldoutTrafficSplitList;
@@ -35124,8 +35128,10 @@ export interface UpdateHoldoutRequest {
   archived?: boolean | undefined;
   /** When true, this Holdout is not selected automatically when creating Feature Flags or Experiments in Projects assigned to the Holdout. */
   skipAsDefaultHoldout?: boolean | undefined;
-  /** Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). An equally sized comparison group is sampled from the remaining traffic for measurement, so 2× this value enters the holdout experiment in total. Must be greater than 0 and at most 0.5. */
+  /** Proportion of traffic placed in the holdout group (e.g. 0.05 for 5%). Must be greater than 0 and at most 0.5. To change it, send it together with `measurementSize`. */
   holdoutSize?: number | undefined;
+  /** Proportion of traffic sampled from outside the holdout group to compare against it (e.g. 0.05 for 5%). Together with `holdoutSize`, at most 1. To change it, send it together with `holdoutSize`. */
+  measurementSize?: number | undefined;
   hashAttribute?: string | undefined;
   targetingCondition?: string | undefined;
   savedGroupTargeting?: UpdateHoldoutRequestSavedGroupTargetingList | undefined;
@@ -57335,6 +57341,7 @@ function __c528(j: number): any {
           archived: S.optional(S.Boolean),
           skipAsDefaultHoldout: S.optional(S.Boolean),
           holdoutSize: S.optional(S.Number),
+          measurementSize: S.optional(S.Number),
           hashAttribute: S.optional(S.String),
           targetingCondition: S.optional(S.String),
           savedGroupTargeting: S.optional(__S(17857, __c558, 1)),
@@ -59606,6 +59613,7 @@ function __c617(j: number): any {
           tags: S.optional(__S(32, __c1, 0)),
           skipAsDefaultHoldout: S.optional(S.Boolean),
           holdoutSize: S.optional(S.Number),
+          measurementSize: S.optional(S.Number),
           hashAttribute: S.optional(S.String),
           targetingCondition: S.optional(S.String),
           savedGroupTargeting: S.optional(__S(17857, __c558, 1)),
@@ -59669,6 +59677,7 @@ function __c618(j: number): any {
           experimentId: S.String,
           skipAsDefaultHoldout: S.Boolean,
           holdoutSize: S.Number,
+          measurementSize: S.Number,
           hashAttribute: S.String,
           seed: S.String,
           hashVersion: S.Number,

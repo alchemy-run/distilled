@@ -1,0 +1,659 @@
+{
+  "description": "Turn routes. POST /sessions/{name}/turns validates the body (invalidTurn) and answers the turn report, { request_id, status: \"steered\" } for a steer, 202 { status: \"queued\" } when queued, or an event stream when the request accepts text/event-stream (nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/internal/AppRunner.ts:4321-4372, 4641, 4990-5017); its 409s are \"no running turn takes steering; submit the message as a turn\" (nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/internal/AppRunner.ts:4358) and \"runner lease moved; retry request\" or { code: \"lease_moved\" } (nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/internal/AppRunner.ts:4416, 4535-4542). GET /sessions/{name}/turns/{request_id} reads the report (5467); POST .../cancel answers the report, 200 when cancelled and 202 while cancelling (5767-5816). Routes: nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/App.ts:3749-3755.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#RunnerLeaseMoved",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "code": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {}
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "Another runner took the session. Submit the turn again with the same `request_id` to resume it.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "runner lease moved"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/code": "lease_moved"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#SteeringUnavailable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "code": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {}
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "No running turn takes the steering message. Submit it as a new turn.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "no running turn takes steering"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#CreateTurn"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CreateTurnRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Caller-chosen ID of the turn. Submitting the same ID again resumes it and repeats no side effect."
+            }
+          },
+          "prompt": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The user message."
+            }
+          },
+          "provider": {
+            "target": "xyz.nanocode.api#Provider",
+            "traits": {
+              "smithy.api#documentation": "Model harness."
+            }
+          },
+          "model": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Model ID, e.g. `claude-opus-5-5`."
+            }
+          },
+          "thinking": {
+            "target": "xyz.nanocode.api#Thinking",
+            "traits": {
+              "smithy.api#documentation": "Reasoning effort."
+            }
+          },
+          "payer": {
+            "target": "xyz.nanocode.api#Payer",
+            "traits": {
+              "smithy.api#documentation": "Who pays for the model calls, from the payers the runner offers."
+            }
+          },
+          "hand": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Name of an attached hand that runs the turn's Code Mode cells and tools."
+            }
+          },
+          "web_search": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Let the model search the web."
+            }
+          },
+          "images": {
+            "target": "xyz.nanocode.api#ImagePathList",
+            "traits": {
+              "smithy.api#documentation": "Workspace paths of uploaded images (from `uploadFile`) to attach, at most 8."
+            }
+          },
+          "steer": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Deliver the prompt to the running turn instead of starting a new one; fails with `SteeringUnavailable` when no turn takes it."
+            }
+          },
+          "project_instructions": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Instructions added to the system prompt."
+            }
+          },
+          "claude_orchestration": {
+            "target": "xyz.nanocode.api#ClaudeOrchestration",
+            "traits": {
+              "smithy.api#documentation": "How the Claude harness runs tools."
+            }
+          },
+          "codex_orchestration": {
+            "target": "xyz.nanocode.api#CodexOrchestration",
+            "traits": {
+              "smithy.api#documentation": "How the Codex harness runs tools."
+            }
+          },
+          "subagents": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Let the model spawn subagents."
+            }
+          },
+          "deadline": {
+            "target": "xyz.nanocode.api#Deadline",
+            "traits": {
+              "smithy.api#documentation": "Wall-clock deadline of the turn."
+            }
+          },
+          "refusal_fallback": {
+            "target": "xyz.nanocode.api#RefusalFallback",
+            "traits": {
+              "smithy.api#documentation": "What to do when the model refuses."
+            }
+          },
+          "executor": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "ID of the executor that runs the turn's code."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CreateTurnResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "status": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "`queued`, `running`, `steered`, `cancelling`, `cancelled`, `completed`, `failed` or another state the runner reports."
+            }
+          },
+          "ok": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "The turn's result once it completes: its final message and usage.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "error": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "Why the turn failed.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CreateTurn",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#CreateTurnRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#CreateTurnResponse"
+        },
+        "errors": [
+          {
+            "target": "xyz.nanocode.api#RunnerLeaseMoved"
+          },
+          {
+            "target": "xyz.nanocode.api#SteeringUnavailable"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/sessions/{session}/turns",
+            "code": 200
+          },
+          "smithy.api#documentation": "Submit a turn, or steer the running one, and wait for its report. Keep `request_id` stable across retries; the SDK never retries a submission."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#StreamTurn"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#StreamTurnRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "accept": {
+            "target": "xyz.nanocode.api#EventStreamMediaType",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Must be `text/event-stream`; the runner streams only when asked.",
+              "smithy.api#httpHeader": "Accept"
+            }
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Caller-chosen ID of the turn. Submitting the same ID again resumes it and repeats no side effect."
+            }
+          },
+          "prompt": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The user message."
+            }
+          },
+          "provider": {
+            "target": "xyz.nanocode.api#Provider",
+            "traits": {
+              "smithy.api#documentation": "Model harness."
+            }
+          },
+          "model": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Model ID, e.g. `claude-opus-5-5`."
+            }
+          },
+          "thinking": {
+            "target": "xyz.nanocode.api#Thinking",
+            "traits": {
+              "smithy.api#documentation": "Reasoning effort."
+            }
+          },
+          "payer": {
+            "target": "xyz.nanocode.api#Payer",
+            "traits": {
+              "smithy.api#documentation": "Who pays for the model calls, from the payers the runner offers."
+            }
+          },
+          "hand": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Name of an attached hand that runs the turn's Code Mode cells and tools."
+            }
+          },
+          "web_search": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Let the model search the web."
+            }
+          },
+          "images": {
+            "target": "xyz.nanocode.api#ImagePathList",
+            "traits": {
+              "smithy.api#documentation": "Workspace paths of uploaded images (from `uploadFile`) to attach, at most 8."
+            }
+          },
+          "steer": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Deliver the prompt to the running turn instead of starting a new one; fails with `SteeringUnavailable` when no turn takes it."
+            }
+          },
+          "project_instructions": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Instructions added to the system prompt."
+            }
+          },
+          "claude_orchestration": {
+            "target": "xyz.nanocode.api#ClaudeOrchestration",
+            "traits": {
+              "smithy.api#documentation": "How the Claude harness runs tools."
+            }
+          },
+          "codex_orchestration": {
+            "target": "xyz.nanocode.api#CodexOrchestration",
+            "traits": {
+              "smithy.api#documentation": "How the Codex harness runs tools."
+            }
+          },
+          "subagents": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Let the model spawn subagents."
+            }
+          },
+          "deadline": {
+            "target": "xyz.nanocode.api#Deadline",
+            "traits": {
+              "smithy.api#documentation": "Wall-clock deadline of the turn."
+            }
+          },
+          "refusal_fallback": {
+            "target": "xyz.nanocode.api#RefusalFallback",
+            "traits": {
+              "smithy.api#documentation": "What to do when the model refuses."
+            }
+          },
+          "executor": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "ID of the executor that runs the turn's code."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#StreamTurnResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "xyz.nanocode.api#EventFrameList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Every event of the turn, in order."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#StreamTurn",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#StreamTurnRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#StreamTurnResponse"
+        },
+        "errors": [
+          {
+            "target": "xyz.nanocode.api#RunnerLeaseMoved"
+          },
+          {
+            "target": "xyz.nanocode.api#SteeringUnavailable"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/sessions/{session}/turns",
+            "code": 200
+          },
+          "smithy.api#documentation": "Submit a turn and stream its events until it ends. A failure during the turn arrives as an `error` event and fails the stream.",
+          "com.distilled.grpc#serverStreaming": {
+            "mediaType": "text/event-stream",
+            "envelope": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#GetTurn"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetTurnRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The turn's `request_id`.",
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetTurnResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "status": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "`queued`, `running`, `steered`, `cancelling`, `cancelled`, `completed`, `failed` or another state the runner reports."
+            }
+          },
+          "ok": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "The turn's result once it completes: its final message and usage.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "error": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "Why the turn failed.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetTurn",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#GetTurnRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#GetTurnResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/sessions/{session}/turns/{request_id}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Read a turn's report."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#CancelTurn"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CancelTurnRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The turn's `request_id`.",
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CancelTurnResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "request_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "status": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "`queued`, `running`, `steered`, `cancelling`, `cancelled`, `completed`, `failed` or another state the runner reports."
+            }
+          },
+          "ok": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "The turn's result once it completes: its final message and usage.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "error": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "Why the turn failed.",
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CancelTurn",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#CancelTurnRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#CancelTurnResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/sessions/{session}/turns/{request_id}/cancel",
+            "code": 200
+          },
+          "smithy.api#documentation": "Cancel a queued or running turn. The report's status is `cancelled`, or `cancelling` while the turn stops."
+        }
+      }
+    }
+  ]
+}

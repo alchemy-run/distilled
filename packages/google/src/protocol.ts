@@ -25,10 +25,13 @@
  *             reads their declared `status` and `details` under `error`)
  *             then core's class for the HTTP status, which the service
  *             declares (`GcpServiceErrors`); every error carries the body
- *             and headers. Unmatched statuses -> `UnknownGCPError`.
+ *             and headers. Unmatched statuses -> `UnknownGCPError`. A 2xx
+ *             long-running operation that finished with an `error` fails
+ *             the same way, with the HTTP status its code maps to.
  */
 
 import { InternalServerError } from "@distilled.cloud/core/errors";
+import { GRPC_HTTP_STATUS, GRPC_STATUS_NAMES } from "@distilled.cloud/core/grpc-status";
 import type {
   DecodeArgs,
   EncodeArgs,
@@ -148,6 +151,47 @@ const extractGCPErrorEnvelope = (
     status: typeof e.status === "string" ? e.status : undefined,
     details: Array.isArray(e.details) ? e.details : undefined,
   };
+};
+
+interface FailedOperation {
+  readonly status: number | undefined;
+  readonly code: string | undefined;
+  readonly message: string | undefined;
+}
+
+/**
+ * Read a finished, failed long-running operation from a 2xx body: a
+ * `google.longrunning.Operation` (`done` with a `google.rpc.Status` error),
+ * or a Compute-style operation (`status: "DONE"`, `error.errors[]`, and
+ * `httpErrorStatusCode`).
+ */
+const failedOperation = (body: unknown): FailedOperation | undefined => {
+  if (typeof body !== "object" || body === null) return undefined;
+  const op = body as {
+    done?: unknown;
+    status?: unknown;
+    httpErrorStatusCode?: unknown;
+    error?: unknown;
+  };
+  if (typeof op.error !== "object" || op.error === null) return undefined;
+  const error = op.error as { code?: unknown; message?: unknown; errors?: unknown };
+  if (op.done === true && typeof error.code === "number" && error.code !== 0) {
+    return {
+      status: GRPC_HTTP_STATUS[error.code] ?? 500,
+      code: GRPC_STATUS_NAMES[error.code],
+      message: typeof error.message === "string" ? error.message : undefined,
+    };
+  }
+  if (op.status === "DONE" && Array.isArray(error.errors) && error.errors.length > 0) {
+    const first = (error.errors[0] ?? {}) as { code?: unknown; message?: unknown };
+    const status = op.httpErrorStatusCode;
+    return {
+      status: typeof status === "number" && status >= 400 ? status : undefined,
+      code: typeof first.code === "string" ? first.code : undefined,
+      message: typeof first.message === "string" ? first.message : undefined,
+    };
+  }
+  return undefined;
 };
 
 /** A call's first request, and what a resumable upload sends after it. */
@@ -388,12 +432,14 @@ export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
         nonJson = true;
       }
     }
-    const status = response.status;
+    const operation = response.status < 400 && !nonJson ? failedOperation(json) : undefined;
+    const status = operation?.status ?? response.status;
 
-    if (status >= 400) {
+    if (response.status >= 400 || operation !== undefined) {
       const headers = response.headers as Record<string, string | undefined>;
       const envelope = extractGCPErrorEnvelope(json);
-      const message = envelope.message ?? (nonJson && text ? text : String(status));
+      const message =
+        operation?.message ?? envelope.message ?? (nonJson && text ? text : String(status));
 
       // 1. Per-operation typed error (matcher metadata on the class). A
       //    message-or-status matcher (e.g. IAM ServiceAccountQuotaExceeded)
@@ -402,7 +448,8 @@ export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
       // The envelope's fields sit under `error`; core reads a typed error's
       // declared `status` and `details` there.
       const failure = { body: nonJson ? text : json, headers, fieldsAt: "/error" };
-      const typed = matchTypedError(errors, status, [{ code: envelope.code, message }], failure);
+      const code = operation === undefined ? envelope.code : undefined;
+      const typed = matchTypedError(errors, status, [{ code, message }], failure);
       if (typed !== undefined) return yield* Effect.fail(typed);
 
       // 2. Status dispatch: core's class for the status, which the service
@@ -435,7 +482,7 @@ export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
       return yield* Effect.fail(
         new UnknownGCPError({
           status,
-          code: envelope.status,
+          code: operation?.code ?? envelope.status,
           message,
           details: envelope.details,
           body: json ?? text,

@@ -1,0 +1,40 @@
+{
+  "description": "bunny.net refuses a rate limit created while another one is being created on the same Shield zone, with a 400 that asks for a retry. Live, 2026-12-19 14:36 UTC, Shield zone 247605 (Basic, created seconds before, no rate limits), two requests sent at the same moment: `POST /shield/rate-limit` `{\"shieldZoneId\":247605,\"ruleName\":\"probe a\",\"ruleDescription\":\"\",\"ruleConfiguration\":{\"actionType\":1,\"variableTypes\":{\"REQUEST_URI\":\"\"},\"operatorType\":0,\"value\":\"/a\",\"isNegated\":false,\"severityType\":0,\"transformationTypes\":[],\"chainedRuleConditions\":[],\"requestCount\":10,\"counterKeyType\":0,\"timeframe\":10,\"blockTime\":30}}` -> 400 `{\"id\":0,\"shieldZoneId\":0,\"userId\":null,\"ruleName\":null,\"ruleDescription\":null,\"ruleJson\":null,\"ruleConfiguration\":null,\"errorResponse\":{\"statusCode\":400,\"success\":false,\"message\":\"Unexpected error, please try again.\",\"errorKey\":\"unknown.error\"}}`, while the same body with `probe b` and `/b` -> 200 with rate limit 81645. The refused rule was not created (`GET /shield/rate-limits/247605` listed 81645 only), and the same `probe a` request sent a second later -> 200 with rate limit 81647. It is the concurrency, not the zone's age or the account: on the same zone minutes later, 3 of 3 concurrent pairs had one 400 and one 200; 3 of 3 concurrent pairs on two different zones, 3 concurrent pairs of `PATCH /shield/rate-limit/{id}` on one zone and a concurrent pair of `DELETE` all succeeded. Type the response on the create and mark it retryable, so a retry policy sends the request again.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#RateLimitCreateInterrupted",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#retryable": {},
+          "smithy.api#documentation": "bunny.net could not create the rate limit because another one was being created on the same Shield zone: `unknown.error` \"Unexpected error, please try again.\", answered with HTTP 400. Nothing was created; the same request succeeds when sent again.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "please try again"
+              },
+              "body": {
+                "/errorResponse/errorKey": "unknown.error"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#CreateRateLimit/errors/-",
+      "value": {
+        "target": "net.bunny.shield#RateLimitCreateInterrupted"
+      }
+    }
+  ]
+}

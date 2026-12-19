@@ -12,6 +12,7 @@ import {
   scalarField,
   type ErrorSpec,
   type FieldWithArgs,
+  type OpaqueScalar,
   type Query,
   type TypeMeta,
 } from "@distilled.cloud/core/graphql";
@@ -3342,7 +3343,7 @@ export interface DNSRecords {
 export interface DatabasePasswordResetResponse {
   readonly newPassword: Redacted.Redacted<string>;
   readonly rotationInProgress: boolean | null;
-  readonly updatedVariables: Redacted.Redacted<unknown>;
+  readonly updatedVariables: Redacted.Redacted<Readonly<Record<string, string>>>;
 }
 
 export interface DatabasePasswordRotationProgress {
@@ -3649,7 +3650,7 @@ export interface Environment {
   readonly deletedAt: string | null;
   readonly deployments: ReadonlyArray<Deployment>;
   readonly deploymentTriggers: ReadonlyArray<DeploymentTrigger>;
-  readonly iacPartials: unknown | null;
+  readonly iacPartials: OpaqueScalar<Readonly<Record<string, string>>> | null;
   readonly id: string;
   readonly isEphemeral: boolean;
   readonly meta: EnvironmentMeta | null;
@@ -3958,7 +3959,7 @@ export interface HttpMetricsSample {
 
 export interface IacPartialOwnershipResult {
   readonly affectedResources: ReadonlyArray<string>;
-  readonly iacPartials: unknown;
+  readonly iacPartials: OpaqueScalar<Readonly<Record<string, string>>>;
 }
 
 export interface Incident {
@@ -10045,7 +10046,10 @@ const DNSRecordsFields: TypeMeta["fields"] = {
 const DatabasePasswordResetResponseFields: TypeMeta["fields"] = {
   newPassword: scalarField("newPassword", { sensitive: true, type: "String!" }),
   rotationInProgress: scalarField("rotationInProgress", { type: "Boolean" }),
-  updatedVariables: scalarField("updatedVariables", { sensitive: true, type: "JSON!" }),
+  updatedVariables: scalarField("updatedVariables", {
+    sensitive: true,
+    type: "DatabasePasswordResetVariables!",
+  }),
 };
 
 const DatabasePasswordRotationProgressFields: TypeMeta["fields"] = {
@@ -10322,7 +10326,7 @@ const EnvironmentFields: TypeMeta["fields"] = {
     { after: "String", before: "String", first: "Int", last: "Int" },
     "EnvironmentDeploymentTriggersConnection!",
   ),
-  iacPartials: scalarField("iacPartials", { type: "JSON" }),
+  iacPartials: scalarField("iacPartials", { type: "IacPartials" }),
   id: scalarField("id", { type: "ID!" }),
   isEphemeral: scalarField("isEphemeral", { type: "Boolean!" }),
   meta: objectField("meta", EnvironmentMeta, undefined, "EnvironmentMeta"),
@@ -10657,7 +10661,7 @@ const HttpMetricsSampleFields: TypeMeta["fields"] = {
 
 const IacPartialOwnershipResultFields: TypeMeta["fields"] = {
   affectedResources: scalarField("affectedResources", { type: "[String!]!" }),
-  iacPartials: scalarField("iacPartials", { type: "JSON!" }),
+  iacPartials: scalarField("iacPartials", { type: "IacPartials!" }),
 };
 
 const IncidentFields: TypeMeta["fields"] = {

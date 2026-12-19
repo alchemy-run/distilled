@@ -262,7 +262,7 @@ export interface AddEdgeScriptRequest {
   Integration?: SourceCodeIntegrationModel | null | undefined;
 }
 export interface EdgeScriptVariableModel {
-  Id?: number | undefined;
+  Id: number;
   Name?: string | null | undefined;
   Required?: boolean | undefined;
   DefaultValue?: string | null | undefined;
@@ -275,8 +275,8 @@ export interface LinkedPullZone {
 }
 export type EdgeScriptModelLinkedPullZonesList = Array<LinkedPullZone>;
 export interface EdgeScriptModel {
-  Id?: number | undefined;
-  Name?: string | null | undefined;
+  Id: number;
+  Name: string;
   LastModified?: string | undefined;
   /** 0 = DNS 1 = Standalone 2 = Middleware */
   ScriptType?: EdgeScriptTypes | undefined;
@@ -287,7 +287,7 @@ export interface EdgeScriptModel {
   Integration?: SourceCodeIntegrationModel | null | undefined;
   DefaultHostname?: string | null | undefined;
   SystemHostname?: string | null | undefined;
-  DeploymentKey?: Redacted.Redacted<string> | null | undefined;
+  DeploymentKey: Redacted.Redacted<string>;
   RepositoryId?: number | null | undefined;
   IntegrationId?: number | null | undefined;
   MonthlyCost?: number | undefined;
@@ -301,7 +301,7 @@ export interface AddEdgeScriptSecretRequest {
   Secret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface EdgeScriptSecretModel {
-  Id?: number | undefined;
+  Id: number;
   Name?: string | null | undefined;
   LastModified?: string | undefined;
 }
@@ -1142,7 +1142,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Id: S.optional(S.Number),
+          Id: S.Number,
           Name: S.optional(S.NullOr(S.String)),
           Required: S.optional(S.Boolean),
           DefaultValue: S.optional(S.NullOr(S.String)),
@@ -1194,8 +1194,8 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Id: S.optional(S.Number),
-          Name: S.optional(S.NullOr(S.String)),
+          Id: S.Number,
+          Name: S.String,
           LastModified: S.optional(S.String),
           ScriptType: S.optional(S.Number),
           CurrentReleaseId: S.optional(S.Number),
@@ -1205,7 +1205,7 @@ function __c3(j: number): any {
           Integration: S.optional(S.NullOr(__S(26, __c3, 2))),
           DefaultHostname: S.optional(S.NullOr(S.String)),
           SystemHostname: S.optional(S.NullOr(S.String)),
-          DeploymentKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          DeploymentKey: S.String.pipe(T.SensitiveValue({})),
           RepositoryId: S.optional(S.NullOr(S.Number)),
           IntegrationId: S.optional(S.NullOr(S.Number)),
           MonthlyCost: S.optional(S.Number),
@@ -1232,7 +1232,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Id: S.optional(S.Number),
+          Id: S.Number,
           Name: S.optional(S.NullOr(S.String)),
           LastModified: S.optional(S.String),
         }),
