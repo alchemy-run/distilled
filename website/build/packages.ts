@@ -55,6 +55,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "azure",
       "gcp",
       "cloudflare",
+      "bunny",
       "digitalocean",
       "hetzner",
       "ovh",
@@ -310,6 +311,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   azure: "microsoft arm",
   tencentcloud: "tencent qcloud cvm vpc tke lighthouse dnspod",
   cloudflare: "workers r2 kv d1",
+  bunny:
+    "bunny.net bunnycdn cdn pull zones edge storage dns stream video edge scripting magic containers database shield waf",
   github: "git repos actions",
   gitlab: "git repos merge requests pipelines ci cd runners issues",
   bitbucket: "git repos pull requests pipelines atlassian",

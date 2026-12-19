@@ -63,6 +63,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "boxd" },
   { package: "braintrust" },
   { package: "browserbase" },
+  { package: "bunny" },
   // celld publishes no API description: its models are hand-written in
   // spec-repos/celld/models/ and shipped by the mirror.
   { package: "celld" },

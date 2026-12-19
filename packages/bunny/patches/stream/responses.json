@@ -1,0 +1,70 @@
+{
+  "description": "Three 200 bodies differ from the spec; each failed strict response validation live on video.bunnycdn.com, 2026-12-18/19. (1) `POST /library/{libraryId}/videos/{videoId}` (update video) is declared to return `StatusModel`, but answers `{\"data\":{...the updated VideoModel...},\"success\":true,\"message\":\"OK\",\"statusCode\":200}`: give it its own `StatusModelOfVideoModel`, next to the spec's `StatusModelOfCaptionValidationModel`. (2) `VideoModel.outputCodecs` is declared a required string, but `GET /library/{libraryId}/videos` listed a video that was still processing (`\"status\":2`) with `\"outputCodecs\":null`, while `GET .../videos/{videoId}` gave `\"x264\"` for the same video: the member is nullable. (3) `GET /library/{libraryId}/videos/{videoId}/play` returns a `featureFlags` member the spec's `VideoPlayDataModel` lacks; it was `[]` on a new library, so its elements are left untyped.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#StatusModelOfVideoModel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Determines if the request was successful"
+            }
+          },
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Human-readable message describing the result, typically populated with error details when Success is false.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "statusCode": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The HTTP status code corresponding to the result of the request."
+            }
+          },
+          "data": {
+            "target": "net.bunny.stream#VideoModel",
+            "traits": {
+              "smithy.api#documentation": "The video after the update."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.stream#VideoUpdateVideo/output/target",
+      "value": "net.bunny.stream#StatusModelOfVideoModel"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoModel/members/outputCodecs/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoPlayDataModelFeatureFlagsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoPlayDataModel/members/featureFlags",
+      "value": {
+        "target": "net.bunny.stream#VideoPlayDataModelFeatureFlagsList",
+        "traits": {
+          "smithy.api#documentation": "Player feature flags enabled for the video library. Undocumented; only an empty list has been observed."
+        }
+      }
+    }
+  ]
+}
