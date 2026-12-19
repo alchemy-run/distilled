@@ -1211,6 +1211,533 @@ export type WorkspacePolicyName =
 
 export type XAgentClaimStatus = "CLAIMABLE" | "CLAIMED" | "UNAVAILABLE" | "UNDER_REVIEW";
 
+/** 
+EnvironmentConfig is a custom scalar type that represents the serializedConfig for an environment.
+JSON Schema: https://backboard.railway.com/schema/environment.schema.json
+ */
+export type EnvironmentConfig = {
+  readonly services?:
+    | {
+        readonly [key: string]: {
+          readonly source?:
+            | {
+                /** The Docker image to use for the service */
+                readonly image?: string | null | undefined;
+                /** The full repository (owner/repo) to use for the service */
+                readonly repo?: string | null | undefined;
+                /** The branch to use for the service */
+                readonly branch?: string | null | undefined;
+                /** The commit SHA to use for the service */
+                readonly commitSha?: string | null | undefined;
+                /** The upstream URL to use for the service */
+                readonly upstreamUrl?: string | null | undefined;
+                /** The root directory to use for the service. This is akin to Docker's build context. */
+                readonly rootDirectory?: string | null | undefined;
+                /** Whether to enable check suites for the service */
+                readonly checkSuites?: boolean | null | undefined;
+                /** The Docker image auto-updates configuration for the service */
+                readonly autoUpdates?:
+                  | {
+                      readonly type?: "disabled" | "patch" | "minor" | "vuln" | null | undefined;
+                      readonly schedule?:
+                        | ReadonlyArray<{
+                            readonly day: number;
+                            readonly startHour: number;
+                            readonly endHour: number;
+                          }>
+                        | null
+                        | undefined;
+                      readonly tagMode?: "semver" | "sha" | null | undefined;
+                      readonly remediationNotice?:
+                        | {
+                            readonly cveId?: string | null | undefined;
+                            readonly armedAt: string;
+                            readonly targetImage?: string | null | undefined;
+                            readonly severity?: string | null | undefined;
+                            readonly currentVersion?: string | null | undefined;
+                            readonly targetVersion?: string | null | undefined;
+                          }
+                        | null
+                        | undefined;
+                      readonly snoozedUntil?: string | null | undefined;
+                      readonly fire?:
+                        | {
+                            readonly attempts: number;
+                            readonly lastDispatchedAt?: string | null | undefined;
+                            readonly lastDeploymentId?: string | null | undefined;
+                            readonly lastCountedDeploymentId?: string | null | undefined;
+                            readonly escalatedDeploymentId?: string | null | undefined;
+                            readonly holdUntil?: string | null | undefined;
+                            readonly holdReason?: string | null | undefined;
+                            readonly lastFailureKind?:
+                              | "platform"
+                              | "customer"
+                              | "unknown"
+                              | null
+                              | undefined;
+                            readonly lastFailureStep?: string | null | undefined;
+                            readonly holdDetail?: string | null | undefined;
+                            readonly schemaPreflightClearUntil?: string | null | undefined;
+                            readonly rollbackRetryOf?: string | null | undefined;
+                          }
+                        | null
+                        | undefined;
+                    }
+                  | null
+                  | undefined;
+              }
+            | null
+            | undefined;
+          readonly networking?:
+            | {
+                /** Make the service publicly accessible over HTTP */
+                readonly serviceDomains?:
+                  | {
+                      readonly [key: string]: {
+                        readonly port?: number | null | undefined;
+                      } | null;
+                    }
+                  | null
+                  | undefined;
+                /** Add custom domains to the service */
+                readonly customDomains?:
+                  | {
+                      readonly [key: string]: {
+                        readonly port?: number | null | undefined;
+                      } | null;
+                    }
+                  | null
+                  | undefined;
+                /** Configure a TCP proxy to make the service (e.g. a database) reachable over the public internet on a raw TCP port. This is a record keyed by the application port the proxy forwards to (as a string), with an empty object `{}` as the value -- the port is the key, not a field inside the value. A service may have at most one TCP proxy. To add a proxy, set `{ "<port>": {} }`. To remove it, set `{ "<port>": null }`. To CHANGE the port of an existing proxy, do both in a single patch: null out the old port key and add the new port key, e.g. `{ "5432": null, "6432": {} }`. This deletes the old proxy and creates a new one on the new port (there is no in-place port update). */
+                readonly tcpProxies?:
+                  | {
+                      readonly [key: string]: Readonly<Record<string, never>> | null;
+                    }
+                  | null
+                  | undefined;
+                readonly privateNetworkEndpoint?: string | null | undefined;
+              }
+            | null
+            | undefined;
+          readonly exposure?:
+            | {
+                readonly [key: string]: {
+                  readonly variables?:
+                    | {
+                        readonly [key: string]: {
+                          readonly value: string;
+                        } | null;
+                      }
+                    | null
+                    | undefined;
+                } | null;
+              }
+            | null
+            | undefined;
+          readonly variables?:
+            | {
+                readonly [key: string]: {
+                  readonly description?: string | null | undefined;
+                  readonly defaultValue?: string | null | undefined;
+                  readonly isOptional?: boolean | null | undefined;
+                  /** If a variable is sealed it cannot be viewed after deployment */
+                  readonly isSealed?: boolean | null | undefined;
+                  /** The value of the variable */
+                  readonly value?: string | null | undefined;
+                  readonly generator?: string | null | undefined;
+                  /** If true, skip this variable when deploying to an existing service that already has it */
+                  readonly preserveExisting?: boolean | null | undefined;
+                  /** When a template revert deletes the service declaring this variable (an edge) and migrates its references to the surviving service, rename the variable part of those references to this name. `null` clears the reference entirely; absent keeps the name unchanged (plain namespace swap). Lets a template declare fallbacks for edge-only aliases instead of the revert workflow hardcoding per-engine tables. */
+                  readonly revertRemapTo?: string | null | undefined;
+                } | null;
+              }
+            | null
+            | undefined;
+          readonly build?:
+            | {
+                readonly builder?:
+                  | "NIXPACKS"
+                  | "DOCKERFILE"
+                  | "RAILPACK"
+                  | "HEROKU"
+                  | "PAKETO"
+                  | null
+                  | undefined;
+                readonly watchPatterns?: ReadonlyArray<string> | null | undefined;
+                readonly buildCommand?: string | null | undefined;
+                readonly buildEnvironment?: "V2" | "V3" | null | undefined;
+                readonly dockerfilePath?: string | null | undefined;
+                readonly nixpacksConfigPath?: string | null | undefined;
+                readonly nixpacksPlan?:
+                  | {
+                      readonly providers?: ReadonlyArray<string> | undefined;
+                      readonly phases?:
+                        | {
+                            readonly [key: string]: {
+                              readonly name?: string | undefined;
+                              readonly dependsOn?: ReadonlyArray<string> | undefined;
+                              readonly cmds?: ReadonlyArray<string> | undefined;
+                              readonly nixPkgs?: ReadonlyArray<string> | undefined;
+                              readonly nixLibs?: ReadonlyArray<string> | undefined;
+                              readonly aptPkgs?: ReadonlyArray<string> | undefined;
+                              readonly nixOverlays?: ReadonlyArray<string> | undefined;
+                              readonly nixPkgsArchive?: string | undefined;
+                              readonly includedFiles?: ReadonlyArray<string> | undefined;
+                              readonly cacheDirectories?: ReadonlyArray<string> | undefined;
+                              readonly paths?: ReadonlyArray<string> | undefined;
+                            };
+                          }
+                        | undefined;
+                      readonly [key: string]: unknown;
+                    }
+                  | null
+                  | undefined;
+                readonly nixpacksVersion?: string | null | undefined;
+                readonly railpackVersion?: string | null | undefined;
+              }
+            | null
+            | undefined;
+          readonly deploy?:
+            | {
+                readonly startCommand?: string | null | undefined;
+                readonly preDeployCommand?: string | ReadonlyArray<string> | null | undefined;
+                readonly preDeployTimeoutSeconds?: number | null | undefined;
+                readonly healthcheckPath?: string | null | undefined;
+                readonly healthcheckTimeout?: number | null | undefined;
+                readonly sleepApplication?: boolean | null | undefined;
+                readonly registryCredentials?:
+                  | {
+                      readonly username?: string | undefined;
+                      readonly password?: string | undefined;
+                    }
+                  | null
+                  | undefined;
+                readonly restartPolicyType?: "ON_FAILURE" | "ALWAYS" | "NEVER" | null | undefined;
+                readonly restartPolicyMaxRetries?: number | null | undefined;
+                readonly cronSchedule?: string | null | undefined;
+                readonly multiRegionConfig?:
+                  | {
+                      readonly [key: string]: {
+                        readonly numReplicas?: number | null | undefined;
+                      } | null;
+                    }
+                  | null
+                  | undefined;
+                readonly limitOverride?:
+                  | {
+                      readonly containers?:
+                        | {
+                            readonly cpu?: number | null | undefined;
+                            readonly memoryBytes?: number | null | undefined;
+                            readonly diskBytes?: number | null | undefined;
+                          }
+                        | null
+                        | undefined;
+                    }
+                  | null
+                  | undefined;
+                readonly requiredMountPath?: string | null | undefined;
+                readonly overlapSeconds?: number | null | undefined;
+                readonly drainingSeconds?: number | null | undefined;
+                readonly ipv6EgressEnabled?: boolean | null | undefined;
+                readonly healthcheckType?: "HTTP" | "TCP" | "EXEC" | null | undefined;
+                readonly healthcheckCommand?: string | null | undefined;
+                readonly healthcheckPort?: number | null | undefined;
+                readonly restartOnLivenessFailure?: boolean | null | undefined;
+                readonly hideUnhealthyReplicas?: boolean | null | undefined;
+              }
+            | null
+            | undefined;
+          readonly configFile?: string | null | undefined;
+          readonly tracing?:
+            | {
+                /** Trace requests to the service: the edge records a span per client-facing request to its domains and the next deploy provides the OpenTelemetry exporter variables. */
+                readonly enabled?: boolean | null | undefined;
+                /** Instrument the service's processes with eBPF (OBI) for supported runtimes, no code changes. Only takes effect while enabled is true. */
+                readonly autoInstrumentation?: boolean | null | undefined;
+              }
+            | null
+            | undefined;
+          readonly cdn?:
+            | {
+                /** Cache responses from the service's public domains at Railway's edge. Needs a public domain; cannot be combined with Railway Authentication. */
+                readonly enabled?: boolean | null | undefined;
+                /** How long the edge keeps a cacheable response without Cache-Control headers of its own, in seconds. Defaults to 7200. */
+                readonly defaultTtlSeconds?: number | null | undefined;
+                /** Whether HTML documents are cached: auto follows the response headers, force caches them regardless, never leaves them uncached. Defaults to auto. */
+                readonly htmlCaching?: "auto" | "force" | "never" | null | undefined;
+                /** Honour stale-while-revalidate Cache-Control directives, serving a stale copy while the edge refreshes it. Defaults to true. */
+                readonly staleWhileRevalidate?: boolean | null | undefined;
+                /** What a successful deploy purges from the cache: html keeps immutable assets warm, all clears everything, off purges nothing. Defaults to html. */
+                readonly purgeOnDeploy?: "off" | "html" | "all" | null | undefined;
+              }
+            | null
+            | undefined;
+          readonly website?:
+            | {
+                /** The directory the Website's files are served from, relative to the app, or false to run a server. Detected by the build when unset. */
+                readonly static?: string | false | null | undefined;
+                /** The file in the output directory served for paths that match no file, such as index.html for a single-page app, or false for none, so those paths get the 404 page. Detected by the build when unset. */
+                readonly fallback?: string | false | null | undefined;
+              }
+            | null
+            | undefined;
+          readonly volumeMounts?:
+            | {
+                readonly [key: string]: {
+                  readonly mountPath?: string | null | undefined;
+                  readonly sizeMB?: number | null | undefined;
+                  readonly backupSchedules?:
+                    | ReadonlyArray<"DAILY" | "WEEKLY" | "MONTHLY">
+                    | null
+                    | undefined;
+                };
+              }
+            | null
+            | undefined;
+          readonly isDeleted?: boolean | null | undefined;
+          readonly isCreated?: boolean | null | undefined;
+          readonly parentServiceId?: string | null | undefined;
+          readonly groupId?: string | null | undefined;
+          readonly clusterRole?: "root" | "replica" | "internal" | "edge" | null | undefined;
+          readonly haTemplateCode?: string | null | undefined;
+          readonly revertsToTemplateCode?: string | null | undefined;
+          readonly haConversionConfig?:
+            | {
+                readonly description?: string | null | undefined;
+                readonly replica?:
+                  | {
+                      readonly label: string;
+                      readonly description?: string | null | undefined;
+                      readonly nodeLabel?: string | null | undefined;
+                      readonly options?: ReadonlyArray<number> | null | undefined;
+                      readonly defaultValue?: number | null | undefined;
+                    }
+                  | null
+                  | undefined;
+                readonly internal?:
+                  | {
+                      readonly label: string;
+                      readonly description?: string | null | undefined;
+                      readonly nodeLabel?: string | null | undefined;
+                      readonly options?: ReadonlyArray<number> | null | undefined;
+                      readonly defaultValue?: number | null | undefined;
+                    }
+                  | null
+                  | undefined;
+                readonly edge?:
+                  | {
+                      readonly label: string;
+                      readonly description?: string | null | undefined;
+                      readonly nodeLabel?: string | null | undefined;
+                      readonly options?: ReadonlyArray<number> | null | undefined;
+                      readonly defaultValue?: number | null | undefined;
+                    }
+                  | null
+                  | undefined;
+                readonly supportedImageMajorVersions?: ReadonlyArray<number> | null | undefined;
+                readonly pinToMinorVersion?: boolean | null | undefined;
+                readonly upgradableImageMajorVersions?: ReadonlyArray<number> | null | undefined;
+                readonly minimumImageMinorVersion?: string | null | undefined;
+                readonly edgeHttpPort?: number | null | undefined;
+                readonly [key: string]: unknown;
+              }
+            | null
+            | undefined;
+          readonly haActiveVariable?: string | null | undefined;
+          readonly clusterWiring?:
+            | {
+                readonly internalNodeNameVariable?: string | null | undefined;
+                readonly coordinatorHostsVariable?: string | null | undefined;
+                readonly coordinatorPort?: number | null | undefined;
+                readonly replicaNodeNameVariable?: string | null | undefined;
+                readonly dataNodesVariable?: string | null | undefined;
+                readonly dataNodesEntryFormat?: string | null | undefined;
+                readonly quorumVariable?: string | null | undefined;
+                readonly dataNodesAreQuorumVoters?: boolean | null | undefined;
+                readonly peerHostsVariable?: string | null | undefined;
+                readonly peerHostsEntryFormat?: string | null | undefined;
+                readonly edgeHealthCheck?:
+                  | {
+                      readonly port: number;
+                      readonly path: string;
+                    }
+                  | null
+                  | undefined;
+                readonly dataNodeHealthCheck?:
+                  | {
+                      readonly port: number;
+                      readonly path: string;
+                    }
+                  | null
+                  | undefined;
+                readonly internalNodeHealthCheck?:
+                  | {
+                      readonly port: number;
+                      readonly path: string;
+                    }
+                  | null
+                  | undefined;
+                readonly dataNodeRoleCheck?:
+                  | {
+                      readonly port: number;
+                      readonly path: string;
+                    }
+                  | null
+                  | undefined;
+                readonly dataNodesAllWritable?: boolean | null | undefined;
+                readonly memberStatusApi?:
+                  | {
+                      readonly protocol: string;
+                      readonly port: number;
+                    }
+                  | null
+                  | undefined;
+                readonly dataNodeSwitchover?:
+                  | {
+                      readonly port: number;
+                      readonly path: string;
+                    }
+                  | null
+                  | undefined;
+                readonly [key: string]: unknown;
+              }
+            | null
+            | undefined;
+          readonly databaseSpec?:
+            | {
+                readonly protocol: "postgres" | "mysql" | "mongo" | "redis" | "clickhouse";
+                readonly credentials: {
+                  readonly user?: string | null | undefined;
+                  readonly password: string;
+                  readonly database?: string | null | undefined;
+                  readonly passwordReset?: string | null | undefined;
+                  readonly [key: string]: unknown;
+                };
+                readonly backup?:
+                  | {
+                      readonly templateCode: string;
+                      readonly archiveVarPrefix: string;
+                      readonly recoverVarPrefix?: string | null | undefined;
+                      readonly recoveryTargetTimeVariable?: string | null | undefined;
+                      readonly restoreStripVarPrefixes?: ReadonlyArray<string> | null | undefined;
+                      readonly [key: string]: unknown;
+                    }
+                  | null
+                  | undefined;
+                readonly [key: string]: unknown;
+              }
+            | null
+            | undefined;
+          readonly replicaConfig?: unknown | undefined;
+          readonly clusterDisplay?: unknown | undefined;
+        };
+      }
+    | null
+    | undefined;
+  readonly sharedVariables?:
+    | {
+        readonly [key: string]: {
+          readonly description?: string | null | undefined;
+          readonly defaultValue?: string | null | undefined;
+          readonly isOptional?: boolean | null | undefined;
+          /** If a variable is sealed it cannot be viewed after deployment */
+          readonly isSealed?: boolean | null | undefined;
+          /** The value of the variable */
+          readonly value?: string | null | undefined;
+          readonly generator?: string | null | undefined;
+          /** Should only be used on the backend when storing the patch */
+          readonly encryptedValue?: string | null | undefined;
+          /** If true, skip this variable when deploying to an existing service that already has it */
+          readonly preserveExisting?: boolean | null | undefined;
+          /** When a template revert deletes the service declaring this variable (an edge) and migrates its references to the surviving service, rename the variable part of those references to this name. `null` clears the reference entirely; absent keeps the name unchanged (plain namespace swap). Lets a template declare fallbacks for edge-only aliases instead of the revert workflow hardcoding per-engine tables. */
+          readonly revertRemapTo?: string | null | undefined;
+        } | null;
+      }
+    | null
+    | undefined;
+  readonly volumes?:
+    | {
+        readonly [key: string]: {
+          readonly sizeMB?: number | null | undefined;
+          readonly region?: string | null | undefined;
+          readonly stackerIP?: string | null | undefined;
+          readonly alerts?:
+            | {
+                readonly usage?:
+                  | {
+                      readonly [key: string]: Readonly<Record<string, never>> | null;
+                    }
+                  | null
+                  | undefined;
+              }
+            | null
+            | undefined;
+          readonly isDeleted?: boolean | null | undefined;
+          readonly isCreated?: boolean | null | undefined;
+          readonly allowOnlineResize?: boolean | null | undefined;
+          readonly forkFromBaseEnvironment?: boolean | null | undefined;
+        };
+      }
+    | null
+    | undefined;
+  readonly buckets?:
+    | {
+        readonly [key: string]: {
+          readonly region?: string | null | undefined;
+          readonly isDeleted?: boolean | null | undefined;
+          readonly isCreated?: boolean | null | undefined;
+          /** The rules that let pages on other websites call the bucket from a browser. A patch replaces all of them when it is applied; an empty list removes them, and leaving the field out leaves them as they are. A config read lists the rules last set this way: rules written straight through the S3 API are not listed. */
+          readonly corsRules?:
+            | ReadonlyArray<{
+                /** The rule's name in the storage API. Optional. */
+                readonly id?: string | null | undefined;
+                /** Websites allowed to call the bucket, each as an exact origin such as "https://app.example.com", or "*" for any website. */
+                readonly origins: ReadonlyArray<string>;
+                readonly methods: ReadonlyArray<"GET" | "HEAD" | "PUT" | "POST" | "DELETE">;
+                /** Request headers a page may send. "*" allows any. */
+                readonly allowedHeaders?: ReadonlyArray<string> | null | undefined;
+                /** Response headers a page may read. */
+                readonly exposedHeaders?: ReadonlyArray<string> | null | undefined;
+                /** How long a browser may cache the answer to a preflight. Bucket storage refuses a rule without it. */
+                readonly maxAgeSeconds: number;
+              }>
+            | null
+            | undefined;
+          /** The rules that delete files a number of days after they were last changed. A patch replaces all of them when it is applied; an empty list removes them, and leaving the field out leaves them as they are. Other lifecycle rules set through the S3 API are kept. Files a rule deletes cannot be recovered. A config read lists the rules last set this way: rules written straight through the S3 API are not listed. */
+          readonly expiryRules?:
+            | ReadonlyArray<{
+                /** The rule's name in the storage API. Optional. */
+                readonly id?: string | null | undefined;
+                /** What the path of a file starts with, such as "uploads/tmp/". An empty string covers every file in the bucket. */
+                readonly prefix: string;
+                /** Days after a file was last changed until it is deleted. */
+                readonly days: number;
+              }>
+            | null
+            | undefined;
+        };
+      }
+    | null
+    | undefined;
+  readonly groups?:
+    | {
+        readonly [key: string]: {
+          readonly name?: string | null | undefined;
+          readonly color?: string | null | undefined;
+          readonly icon?: string | null | undefined;
+          readonly isCollapsed?: boolean | null | undefined;
+          readonly isDeleted?: boolean | null | undefined;
+          readonly isCreated?: boolean | null | undefined;
+        };
+      }
+    | null
+    | undefined;
+  readonly privateNetworkDisabled?: boolean | null | undefined;
+  readonly degraded?: ReadonlyArray<string> | null | undefined;
+  readonly stopServices?: ReadonlyArray<string> | null | undefined;
+};
+
 export interface AccessGroupCreateInput {
   readonly name: string;
   readonly role: "ADMIN" | "MEMBER" | "VIEWER";
@@ -3514,7 +4041,7 @@ export interface DnsQueryLog {
 
 export interface DockerComposeImport {
   readonly errors: ReadonlyArray<string>;
-  readonly patch: unknown | null;
+  readonly patch: OpaqueScalar<EnvironmentConfig> | null;
 }
 
 export interface Domain {
@@ -3641,7 +4168,7 @@ export interface Environment {
   readonly clearancePropagationError: string | null;
   readonly clearanceServiceCounts: EnvironmentClearanceServiceCounts;
   readonly config: FieldWithArgs<
-    unknown,
+    OpaqueScalar<EnvironmentConfig>,
     { readonly decryptVariables?: boolean | null | undefined },
     false
   >;
@@ -3717,7 +4244,7 @@ export interface EnvironmentPatch {
   readonly lastAppliedError: string | null;
   readonly message: string | null;
   readonly patch: FieldWithArgs<
-    unknown,
+    OpaqueScalar<EnvironmentConfig>,
     { readonly decryptVariables?: boolean | null | undefined },
     false
   >;
@@ -17206,7 +17733,7 @@ export const Railway = {
   environmentPatchCommit: (args: {
     readonly environmentId: string;
     readonly commitMessage?: string | null | undefined;
-    readonly patch?: unknown | null | undefined;
+    readonly patch?: EnvironmentConfig | null | undefined;
     readonly skipDeploys?: boolean | null | undefined;
   }): Query<string, RailwayNotFound | RailwayGlobalError> =>
     rootLeaf(
@@ -17289,7 +17816,7 @@ export const Railway = {
     ),
   environmentStageChanges: (args: {
     readonly environmentId: string;
-    readonly input: unknown;
+    readonly input: EnvironmentConfig;
     readonly merge?: boolean | null | undefined;
   }): Query<EnvironmentPatch, RailwayNotFound | RailwayGlobalError> =>
     root(

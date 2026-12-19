@@ -456,6 +456,52 @@ describe("GraphQL Query SDK generator", () => {
     );
   });
 
+  test("types a scalar from a JSON Schema given to convert or added by a patch", () => {
+    const withScalars = {
+      ...fixture,
+      types: [
+        ...fixture.types,
+        { kind: "SCALAR", name: "Config", description: "Service config." },
+        { kind: "SCALAR", name: "Labels" },
+        {
+          kind: "OBJECT",
+          name: "Service",
+          fields: [field("config", named("Config", "SCALAR")), field("labels", named("Labels"))],
+        },
+      ],
+    };
+    const model = convertGraphQLClient(withScalars, {
+      scalarSchemas: {
+        Config: { type: "object", properties: { replicas: { type: "integer" } } },
+      },
+    });
+    applyOperation(model, {
+      op: "add",
+      path: "/types/Labels/schema",
+      value: { type: "object", additionalProperties: { type: "string" } },
+    });
+    applyOperation(model, {
+      op: "add",
+      path: "/types/Query/fields/project/args/config",
+      value: { type: "Config!" },
+    });
+    const output = generateGraphQLClient(model, options);
+    expect(output).toContain(
+      "/** Service config. */\nexport type Config = {\n  readonly replicas?: number | undefined;\n};",
+    );
+    expect(output).toContain("export type Labels = {\n  readonly [key: string]: string;\n};");
+    expect(output).toContain("readonly config: OpaqueScalar<Config> | null;");
+    expect(output).toContain("readonly labels: OpaqueScalar<Labels> | null;");
+    expect(output).toContain("readonly config: Config }");
+    expect(() => stripTypeScriptTypes(output)).not.toThrow();
+
+    expect(() =>
+      convertGraphQLClient(fixture, { scalarSchemas: { Project: { type: "object" } } }),
+    ).toThrow("scalarSchemas: Project is not a GraphQL scalar");
+    applyOperation(model, { op: "add", path: "/types/Project/schema", value: { type: "object" } });
+    expect(() => validateGraphQLModel(model)).toThrow("Project: only scalars can have a schema");
+  });
+
   test("imports only the runtime helpers the module uses", () => {
     const output = generateGraphQLClient(convertGraphQLClient(fixture), options);
     expect(output).not.toContain("rootLeaf,");
