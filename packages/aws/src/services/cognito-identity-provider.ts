@@ -4804,7 +4804,7 @@ export const associateSoftwareToken: API.OperationMethod<
   AssociateSoftwareTokenRequest & RegionInput,
   AssociateSoftwareTokenResponse,
   AssociateSoftwareTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6240, __c195, 0) as any as S.Schema<AssociateSoftwareTokenRequest>,
   output: __S(6241, __c195, 1) as any as S.Schema<AssociateSoftwareTokenResponse>,
@@ -4911,7 +4911,7 @@ export const changePassword: API.OperationMethod<
   ChangePasswordRequest & RegionInput,
   ChangePasswordResponse,
   ChangePasswordError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6336, __c198, 0) as any as S.Schema<ChangePasswordRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<ChangePasswordResponse>,
@@ -4964,7 +4964,7 @@ export const completeWebAuthnRegistration: API.OperationMethod<
   CompleteWebAuthnRegistrationRequest & RegionInput,
   CompleteWebAuthnRegistrationResponse,
   CompleteWebAuthnRegistrationError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6368, __c199, 0) as any as S.Schema<CompleteWebAuthnRegistrationRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<CompleteWebAuthnRegistrationResponse>,
@@ -5026,7 +5026,7 @@ export const confirmDevice: API.OperationMethod<
   ConfirmDeviceRequest & RegionInput,
   ConfirmDeviceResponse,
   ConfirmDeviceError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6401, __c200, 1) as any as S.Schema<ConfirmDeviceRequest>,
   output: __S(6402, __c200, 2) as any as S.Schema<ConfirmDeviceResponse>,
@@ -5088,7 +5088,7 @@ export const confirmForgotPassword: API.OperationMethod<
   ConfirmForgotPasswordRequest & RegionInput,
   ConfirmForgotPasswordResponse,
   ConfirmForgotPasswordError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6432, __c201, 0) as any as S.Schema<ConfirmForgotPasswordRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<ConfirmForgotPasswordResponse>,
@@ -5159,7 +5159,7 @@ export const confirmSignUp: API.OperationMethod<
   ConfirmSignUpRequest & RegionInput,
   ConfirmSignUpResponse,
   ConfirmSignUpError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6496, __c203, 0) as any as S.Schema<ConfirmSignUpRequest>,
   output: __S(6497, __c203, 1) as any as S.Schema<ConfirmSignUpResponse>,
@@ -6138,7 +6138,7 @@ export const deleteUser: API.OperationMethod<
   DeleteUserRequest & RegionInput,
   DeleteUserResponse,
   DeleteUserError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<DeleteUserRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<DeleteUserResponse>,
@@ -6190,7 +6190,7 @@ export const deleteUserAttributes: API.OperationMethod<
   DeleteUserAttributesRequest & RegionInput,
   DeleteUserAttributesResponse,
   DeleteUserAttributesError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<DeleteUserAttributesRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<DeleteUserAttributesResponse>,
@@ -6441,7 +6441,7 @@ export const deleteWebAuthnCredential: API.OperationMethod<
   DeleteWebAuthnCredentialRequest & RegionInput,
   DeleteWebAuthnCredentialResponse,
   DeleteWebAuthnCredentialError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<DeleteWebAuthnCredentialRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<DeleteWebAuthnCredentialResponse>,
@@ -7044,7 +7044,7 @@ export const forgetDevice: API.OperationMethod<
   ForgetDeviceRequest & RegionInput,
   ForgetDeviceResponse,
   ForgetDeviceError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<ForgetDeviceRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<ForgetDeviceResponse>,
@@ -7127,7 +7127,7 @@ export const forgotPassword: API.OperationMethod<
   ForgotPasswordRequest & RegionInput,
   ForgotPasswordResponse,
   ForgotPasswordError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1792, __c56, 0) as any as S.Schema<ForgotPasswordRequest>,
   output: __S(1824, __c57, 0) as any as S.Schema<ForgotPasswordResponse>,
@@ -7352,7 +7352,7 @@ export const getDevice: API.OperationMethod<
   GetDeviceRequest & RegionInput,
   GetDeviceResponse,
   GetDeviceError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1984, __c62, 0) as any as S.Schema<GetDeviceRequest>,
   output: __S(5216, __c163, 0) as any as S.Schema<GetDeviceResponse>,
@@ -7620,7 +7620,7 @@ export const getTokensFromRefreshToken: API.OperationMethod<
   GetTokensFromRefreshTokenRequest & RegionInput,
   GetTokensFromRefreshTokenResponse,
   GetTokensFromRefreshTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<GetTokensFromRefreshTokenRequest>,
   output: __S(2241, __c70, 1) as any as S.Schema<GetTokensFromRefreshTokenResponse>,
@@ -7711,7 +7711,7 @@ export const getUser: API.OperationMethod<
   GetUserRequest & RegionInput,
   GetUserResponse,
   GetUserError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2336, __c73, 0) as any as S.Schema<GetUserRequest>,
   output: __S(2337, __c73, 1) as any as S.Schema<GetUserResponse>,
@@ -7787,7 +7787,7 @@ export const getUserAttributeVerificationCode: API.OperationMethod<
   GetUserAttributeVerificationCodeRequest & RegionInput,
   GetUserAttributeVerificationCodeResponse,
   GetUserAttributeVerificationCodeError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2368, __c74, 0) as any as S.Schema<GetUserAttributeVerificationCodeRequest>,
   output: __S(1824, __c57, 0) as any as S.Schema<GetUserAttributeVerificationCodeResponse>,
@@ -7851,7 +7851,7 @@ export const getUserAuthFactors: API.OperationMethod<
   GetUserAuthFactorsRequest & RegionInput,
   GetUserAuthFactorsResponse,
   GetUserAuthFactorsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2400, __c75, 0) as any as S.Schema<GetUserAuthFactorsRequest>,
   output: __S(5344, __c167, 0) as any as S.Schema<GetUserAuthFactorsResponse>,
@@ -8055,7 +8055,7 @@ export const globalSignOut: API.OperationMethod<
   GlobalSignOutRequest & RegionInput,
   GlobalSignOutResponse,
   GlobalSignOutError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2624, __c82, 0) as any as S.Schema<GlobalSignOutRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<GlobalSignOutResponse>,
@@ -8132,7 +8132,7 @@ export const initiateAuth: API.OperationMethod<
   InitiateAuthRequest & RegionInput,
   InitiateAuthResponse,
   InitiateAuthError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<InitiateAuthRequest>,
   output: __S(5472, __c171, 0) as any as S.Schema<InitiateAuthResponse>,
@@ -8428,7 +8428,7 @@ export const listDevices: API.OperationMethod<
   ListDevicesRequest & RegionInput,
   ListDevicesResponse,
   ListDevicesError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2784, __c87, 0) as any as S.Schema<ListDevicesRequest>,
   output: __S(5601, __c175, 1) as any as S.Schema<ListDevicesResponse>,
@@ -9049,7 +9049,7 @@ export const listUserSessions: API.OperationMethod<
   ListUserSessionsRequest & RegionInput,
   ListUserSessionsResponse,
   ListUserSessionsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3232, __c101, 0) as any as S.Schema<ListUserSessionsRequest>,
   output: __S(5795, __c181, 3) as any as S.Schema<ListUserSessionsResponse>,
@@ -9151,7 +9151,7 @@ export const listWebAuthnCredentials: API.OperationMethod<
   ListWebAuthnCredentialsRequest & RegionInput,
   ListWebAuthnCredentialsResponse,
   ListWebAuthnCredentialsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3296, __c103, 0) as any as S.Schema<ListWebAuthnCredentialsRequest>,
   output: __S(3299, __c103, 3) as any as S.Schema<ListWebAuthnCredentialsResponse>,
@@ -9224,7 +9224,7 @@ export const resendConfirmationCode: API.OperationMethod<
   ResendConfirmationCodeRequest & RegionInput,
   ResendConfirmationCodeResponse,
   ResendConfirmationCodeError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3328, __c104, 0) as any as S.Schema<ResendConfirmationCodeRequest>,
   output: __S(1824, __c57, 0) as any as S.Schema<ResendConfirmationCodeResponse>,
@@ -9316,7 +9316,7 @@ export const respondToAuthChallenge: API.OperationMethod<
   RespondToAuthChallengeRequest & RegionInput,
   RespondToAuthChallengeResponse,
   RespondToAuthChallengeError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3360, __c105, 0) as any as S.Schema<RespondToAuthChallengeRequest>,
   output: __S(5472, __c171, 0) as any as S.Schema<RespondToAuthChallengeResponse>,
@@ -9378,7 +9378,7 @@ export const revokeToken: API.OperationMethod<
   RevokeTokenRequest & RegionInput,
   RevokeTokenResponse,
   RevokeTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3392, __c106, 0) as any as S.Schema<RevokeTokenRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<RevokeTokenResponse>,
@@ -9422,7 +9422,7 @@ export const revokeUserSession: API.OperationMethod<
   RevokeUserSessionRequest & RegionInput,
   RevokeUserSessionResponse,
   RevokeUserSessionError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3424, __c107, 0) as any as S.Schema<RevokeUserSessionRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<RevokeUserSessionResponse>,
@@ -9633,7 +9633,7 @@ export const setUserMFAPreference: API.OperationMethod<
   SetUserMFAPreferenceRequest & RegionInput,
   SetUserMFAPreferenceResponse,
   SetUserMFAPreferenceError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3552, __c111, 0) as any as S.Schema<SetUserMFAPreferenceRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<SetUserMFAPreferenceResponse>,
@@ -9831,7 +9831,7 @@ export const setUserSettings: API.OperationMethod<
   SetUserSettingsRequest & RegionInput,
   SetUserSettingsResponse,
   SetUserSettingsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3680, __c115, 0) as any as S.Schema<SetUserSettingsRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<SetUserSettingsResponse>,
@@ -9909,7 +9909,7 @@ export const signUp: API.OperationMethod<
   SignUpRequest & RegionInput,
   SignUpResponse,
   SignUpError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3712, __c116, 0) as any as S.Schema<SignUpRequest>,
   output: __S(3713, __c116, 1) as any as S.Schema<SignUpResponse>,
@@ -10062,7 +10062,7 @@ export const startWebAuthnRegistration: API.OperationMethod<
   StartWebAuthnRegistrationRequest & RegionInput,
   StartWebAuthnRegistrationResponse,
   StartWebAuthnRegistrationError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3808, __c119, 0) as any as S.Schema<StartWebAuthnRegistrationRequest>,
   output: __S(3809, __c119, 1) as any as S.Schema<StartWebAuthnRegistrationResponse>,
@@ -10246,7 +10246,7 @@ export const updateAuthEventFeedback: API.OperationMethod<
   UpdateAuthEventFeedbackRequest & RegionInput,
   UpdateAuthEventFeedbackResponse,
   UpdateAuthEventFeedbackError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3936, __c123, 0) as any as S.Schema<UpdateAuthEventFeedbackRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<UpdateAuthEventFeedbackResponse>,
@@ -10402,7 +10402,7 @@ export const updateDeviceStatus: API.OperationMethod<
   UpdateDeviceStatusRequest & RegionInput,
   UpdateDeviceStatusResponse,
   UpdateDeviceStatusError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4032, __c126, 0) as any as S.Schema<UpdateDeviceStatusRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<UpdateDeviceStatusResponse>,
@@ -10798,7 +10798,7 @@ export const updateUserAttributes: API.OperationMethod<
   UpdateUserAttributesRequest & RegionInput,
   UpdateUserAttributesResponse,
   UpdateUserAttributesError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4256, __c133, 0) as any as S.Schema<UpdateUserAttributesRequest>,
   output: __S(4258, __c133, 2) as any as S.Schema<UpdateUserAttributesResponse>,
@@ -11129,7 +11129,7 @@ export const verifySoftwareToken: API.OperationMethod<
   VerifySoftwareTokenRequest & RegionInput,
   VerifySoftwareTokenResponse,
   VerifySoftwareTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4416, __c138, 0) as any as S.Schema<VerifySoftwareTokenRequest>,
   output: __S(4417, __c138, 1) as any as S.Schema<VerifySoftwareTokenResponse>,
@@ -11193,7 +11193,7 @@ export const verifyUserAttribute: API.OperationMethod<
   VerifyUserAttributeRequest & RegionInput,
   VerifyUserAttributeResponse,
   VerifyUserAttributeError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4448, __c139, 0) as any as S.Schema<VerifyUserAttributeRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<VerifyUserAttributeResponse>,

@@ -2,17 +2,15 @@
  * The Amazon Cognito Identity calls the two Cognito providers share.
  *
  * `GetId` and `GetCredentialsForIdentity` are public -- Cognito ignores the
- * `Authorization` header on them -- but the generated operation still
- * requires a `Credentials` service, so a placeholder identity is supplied;
- * only its region is used. The generated `cognito-identity` service is
- * imported on first use.
+ * `Authorization` header on them. The generated `cognito-identity` service
+ * is imported on first use.
  */
 
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
-import { Credentials, fromAwsCredentialIdentity, isBlankSecret } from "../credentials-service.ts";
+import { isBlankSecret } from "../credentials-service.ts";
 import * as Region from "../region.ts";
 import {
   type CredentialSource,
@@ -20,7 +18,7 @@ import {
   resolveSecret,
   type Secret,
 } from "./credential-source.ts";
-import { withHttpClient } from "./http-client.ts";
+import { withDefaultRegion, withHttpClient } from "./http-client.ts";
 
 /**
  * A login token per provider, e.g.
@@ -78,17 +76,6 @@ export const cognitoFailure = (cause: unknown) =>
     tryNextLink: false,
   });
 
-export const unsigned =
-  (region: Region.RegionName) =>
-  <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-    Effect.provideService(
-      effect,
-      Credentials,
-      Effect.succeed(
-        fromAwsCredentialIdentity({ accessKeyId: "", secretAccessKey: Redacted.make("") }, region),
-      ),
-    );
-
 /** `cognito-identity:GetCredentialsForIdentity` for a known identity id. */
 export const getCredentialsForIdentity = (
   identityId: string,
@@ -113,7 +100,7 @@ export const getCredentialsForIdentity = (
       IdentityId: identityId,
       ...(logins && { Logins: logins }),
       ...(options.customRoleArn && { CustomRoleArn: options.customRoleArn }),
-    }).pipe(unsigned(region), withHttpClient, Effect.mapError(cognitoFailure));
+    }).pipe(withDefaultRegion(region), withHttpClient, Effect.mapError(cognitoFailure));
     const credentials = response.Credentials;
     if (
       !credentials?.AccessKeyId ||

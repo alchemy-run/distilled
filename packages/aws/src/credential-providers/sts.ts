@@ -16,7 +16,7 @@ import { Credentials, fromAwsCredentialIdentity, isBlankSecret } from "../creden
 import * as Region from "../region.ts";
 import type { AssumeRoleRequest, AssumeRoleWithWebIdentityRequest } from "../services/sts.ts";
 import { type CredentialSource, CredentialSourceError } from "./credential-source.ts";
-import { withHttpClient } from "./http-client.ts";
+import { withDefaultRegion, withHttpClient } from "./http-client.ts";
 
 /**
  * The region STS is called in: the explicit one, else the environment, else
@@ -124,11 +124,7 @@ export const assumeRole = (
 
 export type AssumeRoleWithWebIdentityParams = AssumeRoleWithWebIdentityRequest;
 
-/**
- * `sts:AssumeRoleWithWebIdentity`. The call is unsigned, but the generated
- * operation still requires a `Credentials` service, so a placeholder
- * identity is supplied; only its region is used.
- */
+/** `sts:AssumeRoleWithWebIdentity`, an unsigned call. */
 export const assumeRoleWithWebIdentity = (
   params: AssumeRoleWithWebIdentityParams,
   region: Region.RegionName,
@@ -144,15 +140,7 @@ export const assumeRoleWithWebIdentity = (
       ),
     );
     const response = yield* STS.assumeRoleWithWebIdentity(params).pipe(
-      Effect.provideService(
-        Credentials,
-        Effect.succeed(
-          fromAwsCredentialIdentity(
-            { accessKeyId: "", secretAccessKey: Redacted.make("") },
-            region,
-          ),
-        ),
-      ),
+      withDefaultRegion(region),
       withHttpClient,
       Effect.mapError(stsFailure),
     );
