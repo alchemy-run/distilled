@@ -577,6 +577,43 @@ export interface GetWarehouseSavedQueriesRunHistoryRequest {
   /** A UUID string identifying this data warehouse saved query. */
   id: string;
 }
+/** * `Cancelled` - Cancelled * `Completed` - Completed * `Failed` - Failed * `Running` - Running * `Skipped` - Skipped */
+export type DataModelingJobStatusEnum =
+  | "Cancelled"
+  | "Completed"
+  | "Failed"
+  | "Running"
+  | "Skipped";
+/** Boundaries between completed windows as fractions of the planned range, at least 1% apart. */
+export type MaterializationWindowProgressDividersList = Array<number>;
+export interface MaterializationWindowProgress {
+  /** Boundaries between completed windows as fractions of the planned range, at least 1% apart. */
+  dividers: MaterializationWindowProgressDividersList;
+  /** Latest window start as a fraction of the planned key range. */
+  start_fraction: number;
+  /** Latest window end as a fraction of the planned key range. */
+  end_fraction: number;
+  /** Windows finished this attempt, excluding retries and gap probes. */
+  completed: number;
+  /** Whether the latest window has no upper bound. */
+  final: boolean;
+  /** Whether the latest window finished. Check job status separately. */
+  finished: boolean;
+}
+export interface SavedQueryRunHistoryEntry {
+  /** Run status. * `Cancelled` - Cancelled * `Completed` - Completed * `Failed` - Failed * `Running` - Running * `Skipped` - Skipped */
+  status: DataModelingJobStatusEnum;
+  /** When the run started. */
+  timestamp: string;
+  /** Window progress when available. */
+  window_progress: MaterializationWindowProgress | null;
+}
+/** Up to five runs, newest first. */
+export type SavedQueryRunHistoryRunHistoryList = Array<SavedQueryRunHistoryEntry>;
+export interface SavedQueryRunHistory {
+  /** Up to five runs, newest first. */
+  run_history: SavedQueryRunHistoryRunHistoryList;
+}
 export interface GetWarehouseSavedQueriesVersionRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1144,12 +1181,12 @@ export type GetWarehouseSavedQueriesRunHistoryError = Forbidden | NotFound | Pos
 /** Return the recent run history (up to 5 most recent) for this materialized view. */
 export const getWarehouseSavedQueriesRunHistory: API.OperationMethod<
   GetWarehouseSavedQueriesRunHistoryRequest,
-  DataWarehouseSavedQueryOutput,
+  SavedQueryRunHistory,
   GetWarehouseSavedQueriesRunHistoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetWarehouseSavedQueriesRunHistoryRequest>,
-  output: __S(443, __c27, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(69, __c4, 5) as any as S.Schema<SavedQueryRunHistory>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1524,6 +1561,35 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetWarehouseSavedQueriesRunHistoryRequest" });
+    case 1:
+      return S.Array(S.Number);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          dividers: __S(65, __c4, 1),
+          start_fraction: S.Number,
+          end_fraction: S.Number,
+          completed: S.Number,
+          final: S.Boolean,
+          finished: S.Boolean,
+        }),
+      ).annotate({ identifier: "MaterializationWindowProgress" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          timestamp: S.String,
+          window_progress: S.NullOr(__S(66, __c4, 2)),
+        }),
+      ).annotate({ identifier: "SavedQueryRunHistoryEntry" });
+    case 4:
+      return S.Array(__S(67, __c4, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          run_history: __S(68, __c4, 4),
+        }),
+      ).annotate({ identifier: "SavedQueryRunHistory" });
   }
 }
 function __c5(j: number): any {

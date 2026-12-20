@@ -149,6 +149,7 @@ export * as sdk_health from "./sdk_health.ts";
 export * as secret_requests from "./secret_requests.ts";
 export * as session_recordings from "./session_recordings.ts";
 export * as sessions from "./sessions.ts";
+export * as shared_artifacts from "./shared_artifacts.ts";
 export * as signals from "./signals.ts";
 export * as slack_app_settings from "./slack_app_settings.ts";
 export * as slack_app_workspace_setup from "./slack_app_workspace_setup.ts";

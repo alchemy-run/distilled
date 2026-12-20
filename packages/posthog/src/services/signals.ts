@@ -994,7 +994,7 @@ export interface ReportRelationship {
   direction: RelationshipDirectionEnum;
   /** The report at the other end of the link. */
   report: RelatedReportRef;
-  /** For `part_of` only: the step's position in its plan, counted from 1 among the plan's live steps in the order `plan.steps` uses. Outgoing, it is this report's position in the other report's plan. Incoming, it is the other report's position in this plan. Null for other kinds. */
+  /** For `part_of` only: the step's position in its plan, counted from 1 among the plan's live steps in the order `plan.steps` uses. Outgoing, it is this report's position in the other report's plan. Incoming, it is the other report's position in this plan. Null for other kinds, and when the report the link names has one live step, because that report is not a plan. */
   step_position: number | null;
   /** The one-line note the link was written with, if any. */
   reason: string | null;
@@ -1108,7 +1108,7 @@ export interface SignalReport {
   channel_id: string | null;
   /** The served ranking model's predictions from the latest ranking score artefact. Its status says whether the report is scored, stale or unscored, or that the user cannot see the ranking model. */
   ranking: ReportRanking;
-  /** The plan this report leads or is a step of, with every step in it. A report that other reports link to with `part_of` is a plan. Null when the report is in no plan, and always null in list responses, because finding a plan's steps costs several queries per report. */
+  /** The plan this report leads or is a step of, with every step in it. A report that two or more live reports link to with `part_of` is a plan. A report with one linked step is not a plan: it and its step get null here, and the link shows in `relationships`. Null when the report is in no plan, and always null in list responses, because finding a plan's steps costs several queries per report. */
   plan: ReportPlan | null;
   /** Follow-up checks that will test whether this report's fix worked, and have no verdict yet, newest first. Empty when there are none. Always null in list responses. */
   open_checks: SignalReportOpenChecksList | null;
@@ -1855,7 +1855,7 @@ export type CreateSignalsReportRequestMetricsList = Array<ReportMetricWrite>;
 export type CreateSignalsReportRequestSuggestedPromptsList = Array<string>;
 /** One typed, directed link to write on the report being emitted or edited. */
 export interface ReportLinkWrite {
-  /** How this report relates to `report_id`. `depends_on` for work that cannot land until the other report's fix does, `part_of` for one piece of a larger report, `follow_up_of` for work the other report left behind, `duplicate_of` for the same problem filed twice, and `recurrence_of` for a problem a resolved report already covered. * `depends_on` - Depends on * `part_of` - Part of * `follow_up_of` - Follow-up of * `duplicate_of` - Duplicate of * `recurrence_of` - Recurrence of */
+  /** How this report relates to `report_id`. `depends_on` for work that cannot land until the other report's fix does, `part_of` for one of two or more pieces that a larger report splits into (a report is a plan only once two reports are `part_of` it, so for one carved-off piece use `follow_up_of` or `depends_on`), `follow_up_of` for work the other report left behind, `duplicate_of` for the same problem filed twice, and `recurrence_of` for a problem a resolved report already covered. * `depends_on` - Depends on * `part_of` - Part of * `follow_up_of` - Follow-up of * `duplicate_of` - Duplicate of * `recurrence_of` - Recurrence of */
   kind: ReportLinkKindEnum | (string & {});
   /** Id of the report to link to. Must be another report in this project. */
   report_id: string;
@@ -7458,11 +7458,11 @@ export interface OtherReportLink {
 /** This report's other outgoing links to live reports, oldest first. Links inside the same plan are left out, and so is a `follow_up_of` to the report a `recurrence_of` strip names. */
 export type ReportLinkSummaryOtherLinksList = Array<OtherReportLink>;
 export interface ReportLinkSummary {
-  /** The link the inbox row shows. `part_of`: this report is a step of `plan`. `plan`: this report is the plan, and `plan` lists its steps. Other values name an outgoing link to `report`. The order of preference is plan, `recurrence_of`, `duplicate_of`, `depends_on`, `follow_up_of`. * `part_of` - Part of * `plan` - Plan * `recurrence_of` - Recurrence of * `duplicate_of` - Duplicate of * `depends_on` - Depends on * `follow_up_of` - Follow-up of */
+  /** The link the inbox row shows. `part_of` with `plan`: this report is a step of `plan`. `plan`: this report is the plan, and `plan` lists its steps. Other values, and `part_of` to a report with one linked step, name an outgoing link to `report`. A report is a plan when two or more live reports are `part_of` it. The order of preference is plan, `part_of` a plan, `recurrence_of`, `duplicate_of`, `part_of`, `depends_on`, `follow_up_of`. * `part_of` - Part of * `plan` - Plan * `recurrence_of` - Recurrence of * `duplicate_of` - Duplicate of * `depends_on` - Depends on * `follow_up_of` - Follow-up of */
   kind: LinkStripKindEnum;
-  /** The report the link points at. For `part_of` this is the plan. Null when `kind` is `plan`. */
+  /** The report the link points at. For `part_of` a plan, this is the plan. Null when `kind` is `plan`. */
   report: LinkedReportRef | null;
-  /** The plan, when `kind` is `part_of` or `plan`. Null otherwise. */
+  /** The plan, when `kind` is `plan` or `part_of` a plan. Null otherwise, which includes a report with one linked step and that step. */
   plan: LinkPlanSummary | null;
   /** This report's other outgoing links to live reports, oldest first. Links inside the same plan are left out, and so is a `follow_up_of` to the report a `recurrence_of` strip names. */
   other_links: ReportLinkSummaryOtherLinksList;
@@ -7476,7 +7476,7 @@ export interface ReportRelationshipPreview {
   direction: RelationshipDirectionEnum;
   /** The report at the other end of the link. */
   report: RelatedReportRef;
-  /** For `part_of` only: the step's position in its plan, counted from 1 among the plan's live steps in the order `plan.steps` uses. Outgoing, it is this report's position in the other report's plan. Incoming, it is the other report's position in this plan. Null for other kinds. */
+  /** For `part_of` only: the step's position in its plan, counted from 1 among the plan's live steps in the order `plan.steps` uses. Outgoing, it is this report's position in the other report's plan. Incoming, it is the other report's position in this plan. Null for other kinds, and when the report the link names has one live step, because that report is not a plan. */
   step_position: number | null;
 }
 /** Up to 5 links: the first of each kind, then one from each kind and direction in turn. Ordered by kind (`recurrence_of`, `duplicate_of`, `part_of`, `depends_on`, `follow_up_of`), outgoing before incoming, then oldest first, with plan steps in plan order. */
@@ -7588,7 +7588,7 @@ export interface SignalReportList {
   channel_id: string | null;
   /** The served ranking model's predictions from the latest ranking score artefact. Its status says whether the report is scored, stale or unscored, or that the user cannot see the ranking model. */
   ranking: ReportRanking;
-  /** The plan this report leads or is a step of, with every step in it. A report that other reports link to with `part_of` is a plan. Null when the report is in no plan, and always null in list responses, because finding a plan's steps costs several queries per report. */
+  /** The plan this report leads or is a step of, with every step in it. A report that two or more live reports link to with `part_of` is a plan. A report with one linked step is not a plan: it and its step get null here, and the link shows in `relationships`. Null when the report is in no plan, and always null in list responses, because finding a plan's steps costs several queries per report. */
   plan: ReportPlan | null;
   /** Follow-up checks that will test whether this report's fix worked, and have no verdict yet, newest first. Empty when there are none. Always null in list responses. */
   open_checks: SignalReportListOpenChecksList | null;
@@ -10742,7 +10742,7 @@ export const createSignalsReportsMerge: API.OperationMethod<
 }));
 
 export type CreateSignalsReportsPlanStepError = BadRequest | NotFound | Conflict | PosthogOpError;
-/** Add a step to this plan Link an existing report to this report as a plan step, with `part_of`. A report becomes a plan when it gets its first step. The step goes last in plan order. When the step is already resolved or archived and every other step is too, the plan closes the same way a plan closes when its last step does. */
+/** Add a step to this plan Link an existing report to this report as a plan step, with `part_of`. A report becomes a plan when it has two live steps, so until the second step is added `plan` is null and the first step shows only in `relationships`. The step goes last in plan order. When the step is already resolved or archived and every other step is too, the plan closes the same way a plan closes when its last step does. */
 export const createSignalsReportsPlanStep: API.OperationMethod<
   CreateSignalsReportsPlanStepRequest,
   SignalReport,
