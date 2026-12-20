@@ -72,6 +72,7 @@ const grafanaCloudSpec: SdkSpec = {
     commonErrorType: "GrafanaCloudOpError",
     serviceErrors: "GrafanaCloudServiceErrors",
     protocol: "GrafanaCloudProtocol",
+    noAuth: { protocol: "GrafanaCloudPublicProtocol", contextType: "GrafanaCloudPublicOpContext" },
     retry: "Retry.Retry",
   },
 

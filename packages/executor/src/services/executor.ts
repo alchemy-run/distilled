@@ -6,7 +6,13 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Duration from "effect/Duration";
 import type * as Redacted from "effect/Redacted";
 import { ExecutorServiceErrors } from "../errors.ts";
-import { ExecutorProtocol, type ExecutorOpError, type ExecutorOpContext } from "../protocol.ts";
+import {
+  ExecutorProtocol,
+  ExecutorPublicProtocol,
+  type ExecutorPublicOpContext,
+  type ExecutorOpError,
+  type ExecutorOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -27098,13 +27104,13 @@ export const getHealth: API.OperationMethod<
   GetHealthRequest,
   GetHealthResponse,
   GetHealthError,
-  ExecutorOpContext
+  ExecutorPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2880, __c90, 0) as any as S.Schema<GetHealthRequest>,
   output: __S(2912, __c91, 0) as any as S.Schema<GetHealthResponse>,
   errors: [RequestInvalid],
   serviceErrors: ExecutorServiceErrors,
-  protocol: ExecutorProtocol,
+  protocol: ExecutorPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHealth",

@@ -26,10 +26,12 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   E2BProtocol,
+  E2BPublicProtocol,
   EnvdProtocol,
   VolumeContentProtocol,
   type E2BOpError,
   type E2BOpContext,
+  type E2BPublicOpContext,
   type EnvdOpContext,
   type VolumeContentOpContext,
 } from "./protocol.ts";
