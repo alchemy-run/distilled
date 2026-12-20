@@ -710,6 +710,15 @@
       "path": "./packages/ticketco/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/tiktok/tsconfig.json"
+    },
+    {
+      "path": "./packages/tiktok/tsconfig.test.json"
+    },
+    {
+      "path": "./packages/tiktok/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/tiktok-business/tsconfig.json"
     },
     {
