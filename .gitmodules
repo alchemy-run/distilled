@@ -838,6 +838,11 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-dropbox.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/tiktok/specs/spec-mirror-tiktok"]
+	path = packages/tiktok/specs/spec-mirror-tiktok
+	url = https://github.com/distilled-mirror/spec-mirror-tiktok.git
+	ignore = dirty
+	shallow = true
 [submodule "packages/x-ads/specs/spec-mirror-x-ads"]
 	path = packages/x-ads/specs/spec-mirror-x-ads
 	url = https://github.com/distilled-mirror/spec-mirror-x-ads.git

@@ -196,6 +196,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "x",
       "meta-threads",
       "linkedin",
+      "tiktok",
       "pinterest",
       "snapchat",
       "line",
@@ -287,6 +288,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   "meta-threads": "threads social posts replies publishing graph api instagram",
   linkedin:
     "social posts pages organizations community management marketing ads campaigns analytics rest.li",
+  tiktok:
+    "tiktok open api v2 content posting video photo upload display api user info oauth login kit data portability research commercial content",
   "tiktok-business":
     "tiktok marketing api ads campaigns reporting business center audiences pixels catalogs",
   reddit:
