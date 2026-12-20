@@ -238,6 +238,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "whop" },
   { package: "workos" },
   { package: "x" },
+  // Markdown twins of the docs.x.com/x-ads-api pages.
+  { package: "x-ads" },
   { package: "xata" },
   { package: "yandex-cloud" },
   { package: "zendesk" },
