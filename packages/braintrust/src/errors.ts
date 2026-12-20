@@ -60,16 +60,26 @@ export class DataPlaneRedirectError
   ) {}
 
 /**
- * HTTP 404 from the AI gateway when the requested model has no accessible
- * upstream AI provider. Observed on live Function Invoke and Proxy Chat
- * Completions calls on 2026-12-10; adding an AI provider key is required.
+ * The AI gateway found no upstream AI provider the caller can use for the
+ * requested model; adding an AI provider key is required. Observed live as
+ * 404 `No provider found for '<model>'` on Function Invoke and Proxy Chat
+ * Completions (2026-12-10), and as 401 text/plain `Braintrust gateway error:
+ * no provider credentials available` on `POST /v1/proxy/completions` and
+ * `POST /v1/proxy/embeddings` (2026-12-20), which a provider's own 401 (a bad
+ * key) would otherwise share as `Unauthorized`.
  */
 export class AIProviderNotConfigured
   extends /*@__PURE__*/ applyErrorMatchers(
     /*@__PURE__*/ Schema.TaggedError<AIProviderNotConfigured>()("AIProviderNotConfigured", {
       message: Schema.String,
     }).pipe(Category.withBadRequestError),
-    [{ status: 404, message: { includes: "No provider found for" } }],
+    [
+      { status: 404, message: { includes: "No provider found for" } },
+      {
+        status: 401,
+        message: { includes: "Braintrust gateway error: no provider credentials available" },
+      },
+    ],
   ) {}
 
 /**
