@@ -5,9 +5,9 @@ import { describe, expect, test } from "vitest";
 import {
   Credentials,
   CredentialsFromEnv,
-  CredentialsFromToken,
+  CredentialsFromApiToken,
+  CredentialsFromProjectToken,
   DEFAULT_API_BASE_URL,
-  toConfig,
 } from "../src/credentials.ts";
 
 const resolveWithProvider = (provider: ConfigProvider.ConfigProvider) =>
@@ -22,9 +22,17 @@ const resolveWithProvider = (provider: ConfigProvider.ConfigProvider) =>
 const resolveEnv = (env: Record<string, string>) =>
   resolveWithProvider(ConfigProvider.fromEnv({ env }));
 
+const resolveLayer = (layer: ReturnType<typeof CredentialsFromApiToken>) =>
+  Effect.runPromise(
+    Effect.gen(function* () {
+      const resolve = yield* Credentials;
+      return yield* resolve;
+    }).pipe(Effect.provide(layer)),
+  );
+
 describe("CredentialsFromEnv", () => {
   test("reads RAILWAY_API_TOKEN as an account token", async () => {
-    const config = await Effect.runPromise(resolveEnv({ RAILWAY_API_TOKEN: "  acct-token  " }));
+    const config = await Effect.runPromise(resolveEnv({ RAILWAY_API_TOKEN: "acct-token" }));
     expect(Redacted.value(config.token)).toBe("acct-token");
     expect(config.tokenKind).toBe("account");
     expect(config.apiBaseUrl).toBe(DEFAULT_API_BASE_URL);
@@ -38,63 +46,35 @@ describe("CredentialsFromEnv", () => {
 
   test("prefers RAILWAY_TOKEN over RAILWAY_API_TOKEN when both are set", async () => {
     const config = await Effect.runPromise(
-      resolveEnv({
-        RAILWAY_API_TOKEN: "acct-token",
-        RAILWAY_TOKEN: "proj-token",
-      }),
+      resolveEnv({ RAILWAY_API_TOKEN: "acct-token", RAILWAY_TOKEN: "proj-token" }),
     );
     expect(Redacted.value(config.token)).toBe("proj-token");
     expect(config.tokenKind).toBe("project");
   });
 
-  test("fails with MOVED_PROJECT_TOKEN when RAILWAY_PROJECT_TOKEN is set without RAILWAY_TOKEN", async () => {
-    const error = await Effect.runPromise(
-      resolveEnv({
-        RAILWAY_PROJECT_TOKEN: "old-proj-token",
-        RAILWAY_API_TOKEN: "acct-token",
-      }).pipe(Effect.flip),
-    );
-    expect(error._tag).toBe("ConfigError");
-    expect(error.message).toBe(
-      "RAILWAY_PROJECT_TOKEN is no longer read; put the project token in RAILWAY_TOKEN.",
-    );
-  });
-
-  test("allows RAILWAY_TOKEN even when RAILWAY_PROJECT_TOKEN is also set", async () => {
+  test("ignores RAILWAY_PROJECT_TOKEN", async () => {
     const config = await Effect.runPromise(
-      resolveEnv({
-        RAILWAY_TOKEN: "proj-token",
-        RAILWAY_PROJECT_TOKEN: "old-proj-token",
-      }),
-    );
-    expect(Redacted.value(config.token)).toBe("proj-token");
-    expect(config.tokenKind).toBe("project");
-  });
-
-  test("treats empty and whitespace-only variables as unset", async () => {
-    const config = await Effect.runPromise(
-      resolveEnv({
-        RAILWAY_TOKEN: "   ",
-        RAILWAY_PROJECT_TOKEN: "\t",
-        RAILWAY_API_TOKEN: "acct-token",
-        RAILWAY_API_URL: "  ",
-      }),
+      resolveEnv({ RAILWAY_PROJECT_TOKEN: "old-proj-token", RAILWAY_API_TOKEN: "acct-token" }),
     );
     expect(Redacted.value(config.token)).toBe("acct-token");
     expect(config.tokenKind).toBe("account");
-    expect(config.apiBaseUrl).toBe(DEFAULT_API_BASE_URL);
+  });
 
-    const customUrl = await Effect.runPromise(
-      resolveEnv({
-        RAILWAY_API_TOKEN: "acct-token",
-        RAILWAY_API_URL: "  https://custom.railway.example  ",
-      }),
+  test("uses RAILWAY_API_URL, and the default host when it is blank", async () => {
+    const blank = await Effect.runPromise(
+      resolveEnv({ RAILWAY_API_TOKEN: "acct-token", RAILWAY_API_URL: "  " }),
     );
-    expect(customUrl.apiBaseUrl).toBe("https://custom.railway.example");
+    expect(blank.apiBaseUrl).toBe(DEFAULT_API_BASE_URL);
+    const custom = await Effect.runPromise(
+      resolveEnv({ RAILWAY_API_TOKEN: "acct-token", RAILWAY_API_URL: "https://custom.example" }),
+    );
+    expect(custom.apiBaseUrl).toBe("https://custom.example");
   });
 
   test("fails with ConfigError when neither token variable is set", async () => {
-    const error = await Effect.runPromise(resolveEnv({ RAILWAY_TOKEN: "  " }).pipe(Effect.flip));
+    const error = await Effect.runPromise(
+      resolveEnv({ RAILWAY_PROJECT_TOKEN: "old" }).pipe(Effect.flip),
+    );
     expect(error._tag).toBe("ConfigError");
     expect(error.message).toContain("RAILWAY_API_TOKEN");
     expect(error.message).toContain("RAILWAY_TOKEN");
@@ -111,33 +91,23 @@ describe("CredentialsFromEnv", () => {
   });
 });
 
-describe("CredentialsFromToken / toConfig", () => {
-  test("trims the token and defaults blank apiBaseUrl", async () => {
-    const config = toConfig({
-      token: Redacted.make("  my-token  "),
-      tokenKind: "account",
-      apiBaseUrl: "   ",
-    });
-    expect(Redacted.value(config.token)).toBe("my-token");
+describe("CredentialsFromProjectToken / CredentialsFromApiToken", () => {
+  test("CredentialsFromProjectToken sends a project token", async () => {
+    const config = await resolveLayer(
+      CredentialsFromProjectToken({
+        token: Redacted.make("proj"),
+        apiBaseUrl: "https://api.example",
+      }),
+    );
+    expect(Redacted.value(config.token)).toBe("proj");
+    expect(config.tokenKind).toBe("project");
+    expect(config.apiBaseUrl).toBe("https://api.example");
+  });
+
+  test("CredentialsFromApiToken sends an account token on the default host", async () => {
+    const config = await resolveLayer(CredentialsFromApiToken({ token: Redacted.make("acct") }));
+    expect(Redacted.value(config.token)).toBe("acct");
     expect(config.tokenKind).toBe("account");
     expect(config.apiBaseUrl).toBe(DEFAULT_API_BASE_URL);
-
-    const resolved = await Effect.runPromise(
-      Effect.gen(function* () {
-        const resolve = yield* Credentials;
-        return yield* resolve;
-      }).pipe(
-        Effect.provide(
-          CredentialsFromToken({
-            token: Redacted.make("proj"),
-            tokenKind: "project",
-            apiBaseUrl: "https://api.example",
-          }),
-        ),
-      ),
-    );
-    expect(Redacted.value(resolved.token)).toBe("proj");
-    expect(resolved.tokenKind).toBe("project");
-    expect(resolved.apiBaseUrl).toBe("https://api.example");
   });
 });
