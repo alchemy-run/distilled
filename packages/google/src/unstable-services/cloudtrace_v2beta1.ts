@@ -124,10 +124,10 @@ export interface OutputConfig {
 export interface TraceSink {
   /** Output only. A service account name for exporting the data. This field is set by sinks.create and sinks.update. The service account will need to be granted write access to the destination specified in the output configuration, see [Granting access for a resource](/iam/docs/granting-roles-to-service-accounts#granting_access_to_a_service_account_for_a_resource). To create tables and to write data, this account needs the `dataEditor` role. Read more about roles in the [BigQuery documentation](https://cloud.google.com/bigquery/docs/access-control). E.g.: "service-00000001@00000002.iam.gserviceaccount.com" */
   writerIdentity?: string | undefined;
-  /** Identifier. The canonical sink resource name, unique within the project. Must be of the form: projects/[PROJECT_NUMBER]/traceSinks/[SINK_ID]. E.g.: `"projects/12345/traceSinks/my-project-trace-sink"`. Sink identifiers are limited to 256 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, and periods. */
-  name?: string | undefined;
   /** Required. The export destination. */
   outputConfig?: OutputConfig | undefined;
+  /** Identifier. The canonical sink resource name, unique within the project. Must be of the form: projects/[PROJECT_NUMBER]/traceSinks/[SINK_ID]. E.g.: `"projects/12345/traceSinks/my-project-trace-sink"`. Sink identifiers are limited to 256 characters and can include only the following characters: upper and lower-case alphanumeric characters, underscores, hyphens, and periods. */
+  name?: string | undefined;
 }
 export interface CreateProjectsTraceSinksRequest extends TraceSink {
   /** Selector specifying which fields to include in a partial response. */
@@ -170,10 +170,10 @@ export interface ListTraceSinksResponse {
 export interface PatchProjectsTraceSinksRequest extends Omit<TraceSink, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The full resource name of the sink to update, including the parent resource and the sink identifier: "projects/[PROJECT_NUMBER]/traceSinks/[SINK_ID]" Example: `"projects/12345/traceSinks/my-sink-id"`. */
-  name: string;
   /** Required. Field mask that specifies the fields in `trace_sink` that are to be updated. A sink field is overwritten if, and only if, it is in the update mask. `name` and `writer_identity` fields cannot be updated. An empty `update_mask` is considered an error. For a detailed `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask Example: `updateMask=output_config`. */
   updateMask?: string | undefined;
+  /** Required. The full resource name of the sink to update, including the parent resource and the sink identifier: "projects/[PROJECT_NUMBER]/traceSinks/[SINK_ID]" Example: `"projects/12345/traceSinks/my-sink-id"`. */
+  name: string;
 }
 export type CreateProjectsTraceSinksError =
   | NotFound
@@ -315,8 +315,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           writerIdentity: S.optional(S.String),
-          name: S.optional(S.String),
           outputConfig: S.optional(__S(4, __c1, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "TraceSink" });
   }
@@ -393,8 +393,8 @@ function __c5(j: number): any {
           __S(5, __c1, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({

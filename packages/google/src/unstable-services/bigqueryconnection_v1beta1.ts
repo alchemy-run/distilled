@@ -119,40 +119,40 @@ export class NotFound
 export type CloudSqlPropertiesTypeEnum = "DATABASE_TYPE_UNSPECIFIED" | "POSTGRES" | "MYSQL";
 /** Credential info for the Cloud SQL. */
 export interface CloudSqlCredential {
-  /** The username for the credential. */
-  username?: string | undefined;
   /** The password for the credential. */
   password?: Redacted.Redacted<string> | undefined;
+  /** The username for the credential. */
+  username?: string | undefined;
 }
 /** Connection properties specific to the Cloud SQL. */
 export interface CloudSqlProperties {
   /** Type of the Cloud SQL database. */
   type?: CloudSqlPropertiesTypeEnum | (string & {}) | undefined;
-  /** Input only. Cloud SQL credential. */
-  credential?: CloudSqlCredential | undefined;
   /** Cloud SQL instance ID in the form `project:location:instance`. */
   instanceId?: string | undefined;
-  /** Output only. The account ID of the service used for the purpose of this connection. When the connection is used in the context of an operation in BigQuery, this service account will serve as the identity being used for connecting to the CloudSQL instance specified in this connection. */
-  serviceAccountId?: string | undefined;
   /** Database name. */
   database?: string | undefined;
+  /** Output only. The account ID of the service used for the purpose of this connection. When the connection is used in the context of an operation in BigQuery, this service account will serve as the identity being used for connecting to the CloudSQL instance specified in this connection. */
+  serviceAccountId?: string | undefined;
+  /** Input only. Cloud SQL credential. */
+  credential?: CloudSqlCredential | undefined;
 }
 /** Configuration parameters to establish connection with an external data source, except the credential attributes. */
 export interface Connection {
-  /** Cloud SQL properties. */
-  cloudSql?: CloudSqlProperties | undefined;
-  /** User provided description. */
-  description?: string | undefined;
-  /** Output only. The creation timestamp of the connection. */
-  creationTime?: string | undefined;
-  /** The resource name of the connection in the form of: `projects/{project_id}/locations/{location_id}/connections/{connection_id}` */
-  name?: string | undefined;
-  /** Output only. True, if credential is configured for this connection. */
-  hasCredential?: boolean | undefined;
-  /** User provided display name for the connection. */
-  friendlyName?: string | undefined;
   /** Output only. The last update timestamp of the connection. */
   lastModifiedTime?: string | undefined;
+  /** Output only. True, if credential is configured for this connection. */
+  hasCredential?: boolean | undefined;
+  /** Output only. The creation timestamp of the connection. */
+  creationTime?: string | undefined;
+  /** Cloud SQL properties. */
+  cloudSql?: CloudSqlProperties | undefined;
+  /** The resource name of the connection in the form of: `projects/{project_id}/locations/{location_id}/connections/{connection_id}` */
+  name?: string | undefined;
+  /** User provided description. */
+  description?: string | undefined;
+  /** User provided display name for the connection. */
+  friendlyName?: string | undefined;
 }
 export interface CreateProjectsLocationsConnectionsRequest extends Connection {
   /** Selector specifying which fields to include in a partial response. */
@@ -186,18 +186,18 @@ export interface GetIamPolicyProjectsLocationsConnectionsRequest extends GetIamP
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
-export type StringList = Array<string>;
 export type AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
   | "DATA_WRITE"
   | "DATA_READ";
+export type StringList = Array<string>;
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
-  exemptedMembers?: StringList | undefined;
   /** The log type that this config enables. */
   logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
+  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
+  exemptedMembers?: StringList | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
@@ -214,10 +214,10 @@ export interface Expr {
   expression?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
@@ -233,12 +233,12 @@ export type BindingList = Array<Binding>;
 export interface Policy {
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
 }
 export interface GetProjectsLocationsConnectionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -249,20 +249,20 @@ export interface GetProjectsLocationsConnectionsRequest {
 export interface ListProjectsLocationsConnectionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Page token. */
-  pageToken?: string | undefined;
   /** Required. Maximum number of results per page. */
   maxResults?: number | undefined;
+  /** Page token. */
+  pageToken?: string | undefined;
   /** Required. Parent resource name. Must be in the form: `projects/{project_id}/locations/{location_id}` */
   parent: string;
 }
 export type ConnectionList = Array<Connection>;
 /** The response for ConnectionService.ListConnections. */
 export interface ListConnectionsResponse {
-  /** Next page token. */
-  nextPageToken?: string | undefined;
   /** List of connections. */
   connections?: ConnectionList | undefined;
+  /** Next page token. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsConnectionsRequest extends Omit<Connection, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -624,22 +624,22 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          credential: S.optional(__S(40, __c5, 0)),
           instanceId: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
           database: S.optional(S.String),
+          serviceAccountId: S.optional(S.String),
+          credential: S.optional(__S(40, __c5, 0)),
         }),
       ).annotate({ identifier: "CloudSqlProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cloudSql: S.optional(__S(32, __c4, 0)),
-          description: S.optional(S.String),
-          creationTime: S.optional(S.String),
-          name: S.optional(S.String),
-          hasCredential: S.optional(S.Boolean),
-          friendlyName: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
+          hasCredential: S.optional(S.Boolean),
+          creationTime: S.optional(S.String),
+          cloudSql: S.optional(__S(32, __c4, 0)),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          friendlyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Connection" });
   }
@@ -649,8 +649,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          username: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudSqlCredential" });
   }
@@ -715,8 +715,8 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          exemptedMembers: S.optional(__S(80, __c10, 0)),
           logType: S.optional(S.String),
+          exemptedMembers: S.optional(__S(80, __c10, 0)),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 1:
@@ -735,8 +735,8 @@ function __c9(j: number): any {
         S.Struct({
           expression: S.optional(S.String),
           title: S.optional(S.String),
-          description: S.optional(S.String),
           location: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 5:
@@ -753,9 +753,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           auditConfigs: S.optional(__S(75, __c9, 3)),
-          version: S.optional(S.Number),
-          etag: S.optional(S.String),
           bindings: S.optional(__S(78, __c9, 6)),
+          etag: S.optional(S.String),
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -789,8 +789,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -805,8 +805,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           connections: S.optional(__S(97, __c12, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConnectionsResponse" });
   }

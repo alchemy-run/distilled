@@ -129,21 +129,14 @@ export interface GetLocationsReviewsRequest {
   /** Required. The name of the review to fetch. */
   name: string;
 }
-/** Represents the author of the review. */
-export interface Reviewer {
-  /** Output only. The name of the reviewer. */
-  displayName?: string | undefined;
-  /** Output only. The profile photo link of the reviewer. */
-  profilePhotoUri?: string | undefined;
-}
 /** Represents a media item (photo or video) associated with a review. */
 export interface ReviewMediaItem {
-  /** Output only. FIFE url for the photo, or video thumbnail if `video_url` is present. */
-  thumbnailUrl?: string | undefined;
-  /** Output only. Author-provided label for the `thumbnail_url`. */
-  thumbnailLabel?: string | undefined;
   /** Output only. Playable video url. */
   videoUrl?: string | undefined;
+  /** Output only. Author-provided label for the `thumbnail_url`. */
+  thumbnailLabel?: string | undefined;
+  /** Output only. FIFE url for the photo, or video thumbnail if `video_url` is present. */
+  thumbnailUrl?: string | undefined;
 }
 export type ReviewMediaItemList = Array<ReviewMediaItem>;
 export type ReviewReplyReviewReplyStateEnum =
@@ -197,39 +190,46 @@ export type ReviewReplyPolicyViolationEnum =
   | "GEOGRAPHIC_LOCATION_CHANGE";
 /** Represents the location owner/manager's reply to a review. */
 export interface ReviewReply {
-  /** Output only. The state of the review reply. */
-  reviewReplyState?: ReviewReplyReviewReplyStateEnum | (string & {}) | undefined;
-  /** Required. The body of the reply as plain text with markups in its original language. */
-  comment?: string | undefined;
   /** Identifier. The resource name of the review reply. Format: locations/{location}/reviews/{review}/reply */
   name?: string | undefined;
+  /** Required. The body of the reply as plain text with markups in its original language. */
+  comment?: string | undefined;
+  /** Output only. The state of the review reply. */
+  reviewReplyState?: ReviewReplyReviewReplyStateEnum | (string & {}) | undefined;
   /** Output only. The policy violation that resulted in rejection. Only populated if review_reply_state is REJECTED. */
   policyViolation?: ReviewReplyPolicyViolationEnum | (string & {}) | undefined;
   /** Output only. The timestamp for when the reply was last modified. */
   updateTime?: string | undefined;
 }
+/** Represents the author of the review. */
+export interface Reviewer {
+  /** Output only. The name of the reviewer. */
+  displayName?: string | undefined;
+  /** Output only. The profile photo link of the reviewer. */
+  profilePhotoUri?: string | undefined;
+}
 /** Represents a review for a listing. */
 export interface Review {
-  /** Output only. The star rating of the review. */
-  starRating?: number | undefined;
-  /** Output only. The author of the review. */
-  reviewer?: Reviewer | undefined;
-  /** Output only. The timestamp for when the review was last modified. */
-  updateTime?: string | undefined;
-  /** Output only. The media items associated with the review. */
-  reviewMediaItems?: ReviewMediaItemList | undefined;
   /** Output only. URL for replying to the review. */
   reviewReplyUrl?: string | undefined;
   /** Output only. The encrypted unique identifier. */
   reviewId?: string | undefined;
-  /** Identifier. The resource name. `locations/{location}/reviews/{review}` The unique name for the review locations/*\/reviews/* */
-  name?: string | undefined;
+  /** Output only. The star rating of the review. */
+  starRating?: number | undefined;
   /** Output only. The body of the review as plain text with markups (in the original language of the review). */
   comment?: string | undefined;
-  /** Output only. The timestamp for when the review was written. */
-  createTime?: string | undefined;
+  /** Output only. The media items associated with the review. */
+  reviewMediaItems?: ReviewMediaItemList | undefined;
   /** Output only. The owner/manager of this location's reply to this review. */
   reviewReply?: ReviewReply | undefined;
+  /** Output only. The author of the review. */
+  reviewer?: Reviewer | undefined;
+  /** Identifier. The resource name. `locations/{location}/reviews/{review}` The unique name for the review locations/*\/reviews/* */
+  name?: string | undefined;
+  /** Output only. The timestamp for when the review was written. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp for when the review was last modified. */
+  updateTime?: string | undefined;
 }
 export interface GetReviewSummaryLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -249,14 +249,14 @@ export interface ReviewSummary {
 export interface ListLocationsReviewsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. How many reviews to fetch per page. The maximum `page_size` is 50. */
-  pageSize?: number | undefined;
-  /** Optional. Specifies the field to sort reviews by. If unspecified, the order of reviews returned will default to `update_time desc`. Valid orders to sort by are `rating`, `rating desc` and `update_time desc`. */
-  orderBy?: string | undefined;
   /** Required. The name of the location to fetch reviews for. */
   parent: string;
+  /** Optional. How many reviews to fetch per page. The maximum `page_size` is 50. */
+  pageSize?: number | undefined;
   /** Optional. If specified, it fetches the next page of reviews. */
   pageToken?: string | undefined;
+  /** Optional. Specifies the field to sort reviews by. If unspecified, the order of reviews returned will default to `update_time desc`. Valid orders to sort by are `rating`, `rating desc` and `update_time desc`. */
+  orderBy?: string | undefined;
 }
 export type ReviewList = Array<Review>;
 /** Response message for Reviews.ListReviews. */
@@ -272,31 +272,31 @@ export type StringList = Array<string>;
 export interface SearchReviewsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. How many reviews to fetch per page. The default value is 50. */
-  pageSize?: number | undefined;
   /** Optional. If specified, it fetches the next page of reviews. */
   pageToken?: string | undefined;
-  /** Required. A collection of locations to fetch reviews for, specified by their names. */
-  locationNames?: StringList | undefined;
   /** Required. The name of the account from which to retrieve a list of reviews across multiple locations. */
   account?: string | undefined;
+  /** Optional. How many reviews to fetch per page. The default value is 50. */
+  pageSize?: number | undefined;
+  /** Required. A collection of locations to fetch reviews for, specified by their names. */
+  locationNames?: StringList | undefined;
   /** Optional. Specifies the field to sort reviews by. If unspecified, the order of reviews returned will default to `update_time desc`. Valid orders to sort by are `rating`, `rating desc` and `update_time desc`. `rating` will return reviews in ascending order. `update_time` (i.e. ascending order) is not supported. */
   orderBy?: string | undefined;
 }
 /** Response for the search reviews request. */
 export interface SearchReviewsResponse {
-  /** Reviews with location information. */
-  reviews?: ReviewList | undefined;
   /** If the number of reviews exceeded the requested page size, this field is populated with a token to fetch the next page of reviews on a subsequent calls. If there are no more reviews, this field will not be present in the response. */
   nextPageToken?: string | undefined;
+  /** Reviews with location information. */
+  reviews?: ReviewList | undefined;
 }
 export interface UpdateReplyLocationsReviewsRequest extends Omit<ReviewReply, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. The resource name of the review reply. Format: locations/{location}/reviews/{review}/reply */
-  name: string;
   /** Optional. Update mask. */
   updateMask?: string | undefined;
+  /** Identifier. The resource name of the review reply. Format: locations/{location}/reviews/{review}/reply */
+  name: string;
 }
 export type DeleteReplyLocationsReviewsError =
   | NotFound
@@ -462,33 +462,33 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          videoUrl: S.optional(S.String),
+          thumbnailLabel: S.optional(S.String),
+          thumbnailUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReviewMediaItem" });
+    case 1:
+      return S.Array(__S(8, __c2, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           displayName: S.optional(S.String),
           profilePhotoUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Reviewer" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          thumbnailUrl: S.optional(S.String),
-          thumbnailLabel: S.optional(S.String),
-          videoUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReviewMediaItem" });
-    case 2:
-      return S.Array(__S(9, __c2, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          starRating: S.optional(S.Number),
-          reviewer: S.optional(__S(8, __c2, 0)),
-          updateTime: S.optional(S.String),
-          reviewMediaItems: S.optional(__S(10, __c2, 2)),
           reviewReplyUrl: S.optional(S.String),
           reviewId: S.optional(S.String),
-          name: S.optional(S.String),
+          starRating: S.optional(S.Number),
           comment: S.optional(S.String),
-          createTime: S.optional(S.String),
+          reviewMediaItems: S.optional(__S(9, __c2, 1)),
           reviewReply: S.optional(__S(12, __c3, 0)),
+          reviewer: S.optional(__S(10, __c2, 2)),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Review" });
   }
@@ -498,9 +498,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reviewReplyState: S.optional(S.String),
-          comment: S.optional(S.String),
           name: S.optional(S.String),
+          comment: S.optional(S.String),
+          reviewReplyState: S.optional(S.String),
           policyViolation: S.optional(S.String),
           updateTime: S.optional(S.String),
         }),
@@ -538,10 +538,10 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -574,10 +574,10 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          locationNames: S.optional(__S(28, __c7, 0).pipe(T.Query())),
           account: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          locationNames: S.optional(__S(28, __c7, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -590,8 +590,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          reviews: S.optional(__S(24, __c6, 0)),
           nextPageToken: S.optional(S.String),
+          reviews: S.optional(__S(24, __c6, 0)),
         }),
       ).annotate({ identifier: "SearchReviewsResponse" });
   }
@@ -604,8 +604,8 @@ function __c8(j: number): any {
           __S(12, __c3, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({

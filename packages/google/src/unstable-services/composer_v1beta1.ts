@@ -139,91 +139,116 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
-/** Configuration for resources used by Airflow web server. */
-export interface WebServerResource {
-  /** Optional. CPU request and limit for Airflow web server. */
-  cpu?: number | undefined;
-  /** Optional. Memory (GB) request and limit for Airflow web server. */
-  memoryGb?: number | undefined;
-  /** Optional. Storage (GB) request and limit for Airflow web server. */
-  storageGb?: number | undefined;
+export type StringMap = { [key: string]: string | undefined };
+export type SoftwareConfigAuditLogsReplicationModeEnum =
+  | "AUDIT_LOGS_REPLICATION_MODE_UNSPECIFIED"
+  | "AUDIT_LOGS_REPLICATION_DISABLED"
+  | "AUDIT_LOGS_REPLICATION_ENABLED";
+export type StringList = Array<string>;
+/** A binding for identities to a specific Airflow role. */
+export interface AirflowRbacBinding {
+  /** Required. Specifies the identities to which the role is granted. Each identity has one of the following forms: * `user:{email}`: the email address of a user account. For example, `user:alice@example.com`. * `group:{email}`: the email address of a group. For example, `group:admins@example.com`. * `serviceAccount:{email}`: the email address of a service account. For example, `serviceAccount:my-sa@my-project.iam.gserviceaccount.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: a single identity in a workforce identity pool. Each `user:`, `group:`, or `serviceAccount:` identity must exist when it is added, and its prefix must match its type. All bindings together can list at most 1000 members, counting repetitions, and at most 50 distinct groups. */
+  members?: StringList | undefined;
+  /** Required. Specifies the name of the Airflow role. */
+  role?: string | undefined;
 }
-/** Configuration for resources used by Airflow DAG processors. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
-export interface DagProcessorResource {
-  /** Optional. CPU request and limit for a single Airflow DAG processor replica. */
-  cpu?: number | undefined;
-  /** Optional. Storage (GB) request and limit for a single Airflow DAG processor replica. */
-  storageGb?: number | undefined;
-  /** Optional. Memory (GB) request and limit for a single Airflow DAG processor replica. */
-  memoryGb?: number | undefined;
-  /** Optional. The number of DAG processors. If not provided or set to 0, a single DAG processor instance will be created. */
-  count?: number | undefined;
+export type AirflowRbacBindingList = Array<AirflowRbacBinding>;
+/** Declarative configuration for Airflow RBAC. The following example: ``` { "bindings": [ { "role":"Admin", "members": ["group:example-group@example.com"] }, { "role":"Viewer", "members": ["user:example-user@example.com", "group:example-group@example.com"] } ] } ``` would define an Airflow RBAC configuration with 2 bindings. */
+export interface AirflowRbacConfig {
+  /** Required. Binds the identities (users, groups, service accounts, and workforce identity pool principals) to the Airflow roles. Must contain at least one binding. */
+  bindings?: AirflowRbacBindingList | undefined;
 }
-/** Configuration for resources used by Airflow schedulers. */
-export interface SchedulerResource {
-  /** Optional. The number of schedulers. */
-  count?: number | undefined;
-  /** Optional. CPU request and limit for a single Airflow scheduler replica. */
-  cpu?: number | undefined;
-  /** Optional. Storage (GB) request and limit for a single Airflow scheduler replica. */
-  storageGb?: number | undefined;
-  /** Optional. Memory (GB) request and limit for a single Airflow scheduler replica. */
-  memoryGb?: number | undefined;
+/** The image version an environment can be rolled back to. */
+export interface ImageVersionRollbackTarget {
+  /** Output only. The image version the environment can be rolled back to. */
+  imageVersion?: string | undefined;
+  /** Output only. The last time when the environment was running this image version. */
+  lastActiveTime?: string | undefined;
 }
-/** Configuration for resources used by Airflow workers. */
-export interface WorkerResource {
-  /** Optional. CPU request and limit for a single Airflow worker replica. */
-  cpu?: number | undefined;
-  /** Optional. Memory (GB) request and limit for a single Airflow worker replica. */
-  memoryGb?: number | undefined;
-  /** Optional. Minimum number of workers for autoscaling. */
-  minCount?: number | undefined;
-  /** Optional. Maximum number of workers for autoscaling. */
-  maxCount?: number | undefined;
-  /** Optional. Storage (GB) request and limit for a single Airflow worker replica. */
-  storageGb?: number | undefined;
+export type ImageVersionRollbackTargetList = Array<ImageVersionRollbackTarget>;
+/** Configuration for Cloud Data Lineage integration. */
+export interface CloudDataLineageIntegration {
+  /** Optional. Whether or not Cloud Data Lineage integration is enabled. */
+  enabled?: boolean | undefined;
 }
-/** Configuration for resources used by Airflow triggerers. */
-export interface TriggererResource {
-  /** Optional. The number of triggerers. */
-  count?: number | undefined;
-  /** Optional. Memory (GB) request and limit for a single Airflow triggerer replica. */
-  memoryGb?: number | undefined;
-  /** Optional. CPU request and limit for a single Airflow triggerer replica. */
-  cpu?: number | undefined;
+export type SoftwareConfigWebServerPluginsModeEnum =
+  | "WEB_SERVER_PLUGINS_MODE_UNSPECIFIED"
+  | "PLUGINS_DISABLED"
+  | "PLUGINS_ENABLED";
+/** Specifies the selection and configuration of software inside the environment. */
+export interface SoftwareConfig {
+  /** Optional. The number of schedulers for Airflow. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-2.*.*. */
+  schedulerCount?: number | undefined;
+  /** Optional. The selected mode of audit logs replication. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
+  auditLogsReplicationMode?: SoftwareConfigAuditLogsReplicationModeEnum | (string & {}) | undefined;
+  /** Optional. The version of the software running in the environment. This encapsulates both the version of Cloud Composer functionality and the version of Apache Airflow. It must match the regular expression `composer-([0-9]+(\.[0-9]+\.[0-9]+(-preview\.[0-9]+)?)?|latest)-airflow-([0-9]+(\.[0-9]+(\.[0-9]+)?)?)`. When used as input, the server also checks if the provided version is supported and denies the request for an unsupported version. The Cloud Composer portion of the image version is a full [semantic version](https://semver.org), or an alias in the form of major version number or `latest`. When an alias is provided, the server replaces it with the current Cloud Composer version that satisfies the alias. The Apache Airflow portion of the image version is a full semantic version that points to one of the supported Apache Airflow versions, or an alias in the form of only major or major.minor versions specified. When an alias is provided, the server replaces it with the latest Apache Airflow version that satisfies the alias and is supported in the given Cloud Composer version. In all cases, the resolved image version is stored in the same field. See also [version list](/composer/docs/concepts/versioning/composer-versions) and [versioning overview](/composer/docs/concepts/versioning/composer-versioning-overview). */
+  imageVersion?: string | undefined;
+  /** Optional. Additional environment variables to provide to the Apache Airflow scheduler, worker, and webserver processes. Environment variable names must match the regular expression `a-zA-Z_*`. They cannot specify Apache Airflow software configuration overrides (they cannot match the regular expression `AIRFLOW__[A-Z0-9_]+__[A-Z0-9_]+`), and they cannot match any of the following reserved names: * `AIRFLOW_HOME` * `C_FORCE_ROOT` * `CONTAINER_NAME` * `DAGS_FOLDER` * `GCP_PROJECT` * `GCS_BUCKET` * `GKE_CLUSTER_NAME` * `SQL_DATABASE` * `SQL_INSTANCE` * `SQL_PASSWORD` * `SQL_PROJECT` * `SQL_REGION` * `SQL_USER` */
+  envVariables?: StringMap | undefined;
+  /** Optional. The Airflow Role-Based Access Control (RBAC) configuration. */
+  airflowRbacConfig?: AirflowRbacConfig | undefined;
+  /** Optional. Apache Airflow configuration properties to override. Property keys contain the section and property names, separated by a hyphen, for example "core-dags_are_paused_at_creation". Section names must not contain hyphens ("-"), opening square brackets ("["), or closing square brackets ("]"). The property name must not be empty and must not contain an equals sign ("=") or semicolon (";"). Section and property names must not contain a period ("."). Apache Airflow configuration property names must be written in [snake_case](https://en.wikipedia.org/wiki/Snake_case). Property values can contain any character, and can be written in any lower/upper case format. Certain Apache Airflow configuration property values are [blocked](/composer/docs/concepts/airflow-configurations), and cannot be overridden. */
+  airflowConfigOverrides?: StringMap | undefined;
+  /** Optional. Custom Python Package Index (PyPI) packages to be installed in the environment. Keys refer to the lowercase package name such as "numpy" and values are the lowercase extras and version specifier such as "==1.12.0", "[devel,gcp_api]", or "[devel]>=1.8.2, <1.9.2". To specify a package without pinning it to a version specifier, use the empty string as the value. */
+  pypiPackages?: StringMap | undefined;
+  /** Output only. The list of image versions the environment can be rolled back to, sorted by last_active_time in descending order (most recent first). This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
+  imageVersionRollbackTargets?: ImageVersionRollbackTargetList | undefined;
+  /** Optional. The major version of Python used to run the Apache Airflow scheduler, worker, and webserver processes. Can be set to '2' or '3'. If not specified, the default is '3'. Cannot be updated. This field is only supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. Environments in newer versions always use Python major version 3. */
+  pythonVersion?: string | undefined;
+  /** Optional. The configuration for Cloud Data Lineage integration. */
+  cloudDataLineageIntegration?: CloudDataLineageIntegration | undefined;
+  /** Optional. Whether or not the web server uses custom plugins. If unspecified, the field defaults to `PLUGINS_ENABLED`. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
+  webServerPluginsMode?: SoftwareConfigWebServerPluginsModeEnum | (string & {}) | undefined;
 }
-/** The Kubernetes workloads configuration for GKE cluster associated with the Cloud Composer environment. Supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
-export interface WorkloadsConfig {
-  /** Optional. Resources used by Airflow web server. */
-  webServer?: WebServerResource | undefined;
-  /** Optional. Resources used by Airflow DAG processors. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
-  dagProcessor?: DagProcessorResource | undefined;
-  /** Optional. Resources used by Airflow schedulers. */
-  scheduler?: SchedulerResource | undefined;
-  /** Optional. Resources used by Airflow workers. */
-  worker?: WorkerResource | undefined;
-  /** Optional. Resources used by Airflow triggerers. */
-  triggerer?: TriggererResource | undefined;
+/** Describes a Kubernetes Service Account and its corresponding Google Service Account. */
+export interface UserWorkloadsServiceAccount {
+  /** Required. The name of the Kubernetes Service Account to be created in the Kubernetes cluster. */
+  kubernetesServiceAccount?: string | undefined;
+  /** Required. The email address of the Google Service Account that will be used by the Kubernetes Service Account. */
+  googleServiceAccount?: string | undefined;
 }
-/** The configuration settings for Cloud Composer maintenance window. The following example: ``` { "startTime":"2019-08-01T01:00:00Z" "endTime":"2019-08-01T07:00:00Z" "recurrence":"FREQ=WEEKLY;BYDAY=TU,WE" } ``` would define a maintenance window between 01 and 07 hours UTC during each Tuesday and Wednesday. */
-export interface MaintenanceWindow {
-  /** Required. Start time of the first recurrence of the maintenance window. */
-  startTime?: string | undefined;
-  /** Required. Maintenance window recurrence. Format is a subset of [RFC-5545](https://tools.ietf.org/html/rfc5545) `RRULE`. The only allowed values for `FREQ` field are `FREQ=DAILY` and `FREQ=WEEKLY;BYDAY=...` Example values: `FREQ=WEEKLY;BYDAY=TU,WE`, `FREQ=DAILY`. */
-  recurrence?: string | undefined;
-  /** Required. Maintenance window end time. It is used only to calculate the duration of the maintenance window. The value for end_time must be in the future, relative to `start_time`. */
-  endTime?: string | undefined;
+export type UserWorkloadsServiceAccountList = Array<UserWorkloadsServiceAccount>;
+/** Configuration for user workloads in a Composer environment. */
+export interface UserWorkloadsConfig {
+  /** Optional. A list of service accounts used by user workloads. Currently, only KubernetesPodOperator workloads support usage of custom service accounts different from the environment service account. There is a limit of 100 user workloads service accounts per Composer environment. Only used in Composer 3. */
+  serviceAccounts?: UserWorkloadsServiceAccountList | undefined;
+}
+/** CIDR block with an optional name. */
+export interface CidrBlock {
+  /** User-defined name that identifies the CIDR block. */
+  displayName?: string | undefined;
+  /** CIDR block that must be specified in CIDR notation. */
+  cidrBlock?: string | undefined;
+}
+export type CidrBlockList = Array<CidrBlock>;
+/** Configuration options for the master authorized networks feature. Enabled master authorized networks will disallow all external traffic to access Kubernetes master through HTTPS except traffic from the given CIDR blocks, Google Compute Engine Public IPs and Google Prod IPs. */
+export interface MasterAuthorizedNetworksConfig {
+  /** Optional. Whether or not master authorized networks feature is enabled. */
+  enabled?: boolean | undefined;
+  /** Up to 50 external networks that could access Kubernetes master through HTTPS. */
+  cidrBlocks?: CidrBlockList | undefined;
+}
+export type AirflowMetadataRetentionPolicyConfigRetentionModeEnum =
+  | "RETENTION_MODE_UNSPECIFIED"
+  | "RETENTION_MODE_ENABLED"
+  | "RETENTION_MODE_DISABLED";
+/** The policy for airflow metadata database retention. */
+export interface AirflowMetadataRetentionPolicyConfig {
+  /** Optional. Retention can be either enabled or disabled. */
+  retentionMode?: AirflowMetadataRetentionPolicyConfigRetentionModeEnum | (string & {}) | undefined;
+  /** Optional. How many days data should be retained for. */
+  retentionDays?: number | undefined;
 }
 export type TaskLogsRetentionConfigStorageModeEnum =
   | "TASK_LOGS_STORAGE_MODE_UNSPECIFIED"
@@ -234,86 +259,30 @@ export interface TaskLogsRetentionConfig {
   /** Optional. The mode of storage for Airflow workers task logs. */
   storageMode?: TaskLogsRetentionConfigStorageModeEnum | (string & {}) | undefined;
 }
-export type AirflowMetadataRetentionPolicyConfigRetentionModeEnum =
-  | "RETENTION_MODE_UNSPECIFIED"
-  | "RETENTION_MODE_ENABLED"
-  | "RETENTION_MODE_DISABLED";
-/** The policy for airflow metadata database retention. */
-export interface AirflowMetadataRetentionPolicyConfig {
-  /** Optional. How many days data should be retained for. */
-  retentionDays?: number | undefined;
-  /** Optional. Retention can be either enabled or disabled. */
-  retentionMode?: AirflowMetadataRetentionPolicyConfigRetentionModeEnum | (string & {}) | undefined;
-}
 /** The configuration setting for Airflow database data retention mechanism. */
 export interface DataRetentionConfig {
-  /** Optional. The number of days describing for how long to store event-based records in airflow database. If the retention mechanism is enabled this value must be a positive integer otherwise, value should be set to 0. */
-  airflowDatabaseRetentionDays?: number | undefined;
-  /** Optional. The configuration settings for task logs retention */
-  taskLogsRetentionConfig?: TaskLogsRetentionConfig | undefined;
   /** Optional. The retention policy for airflow metadata database. */
   airflowMetadataRetentionConfig?: AirflowMetadataRetentionPolicyConfig | undefined;
+  /** Optional. The configuration settings for task logs retention */
+  taskLogsRetentionConfig?: TaskLogsRetentionConfig | undefined;
+  /** Optional. The number of days describing for how long to store event-based records in airflow database. If the retention mechanism is enabled this value must be a positive integer otherwise, value should be set to 0. */
+  airflowDatabaseRetentionDays?: number | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
-/** The image version an environment can be rolled back to. */
-export interface ImageVersionRollbackTarget {
-  /** Output only. The image version the environment can be rolled back to. */
-  imageVersion?: string | undefined;
-  /** Output only. The last time when the environment was running this image version. */
-  lastActiveTime?: string | undefined;
+/** The encryption options for the Cloud Composer environment and its dependencies. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
+export interface EncryptionConfig {
+  /** Optional. Customer-managed Encryption Key available through Google's Key Management Service. Cannot be updated. If not specified, Google-managed key will be used. */
+  kmsKeyName?: string | undefined;
 }
-export type ImageVersionRollbackTargetList = Array<ImageVersionRollbackTarget>;
-export type SoftwareConfigWebServerPluginsModeEnum =
-  | "WEB_SERVER_PLUGINS_MODE_UNSPECIFIED"
-  | "PLUGINS_DISABLED"
-  | "PLUGINS_ENABLED";
-export type SoftwareConfigAuditLogsReplicationModeEnum =
-  | "AUDIT_LOGS_REPLICATION_MODE_UNSPECIFIED"
-  | "AUDIT_LOGS_REPLICATION_DISABLED"
-  | "AUDIT_LOGS_REPLICATION_ENABLED";
-/** Configuration for Cloud Data Lineage integration. */
-export interface CloudDataLineageIntegration {
-  /** Optional. Whether or not Cloud Data Lineage integration is enabled. */
+/** The configuration for hibernating and resuming the environment on a schedule. Supported for environments in the development mode. */
+export interface ScheduledHibernationConfig {
+  /** Optional. The cron expressions representing the times when the environment will automatically resume, entering the RUNNING state. */
+  resumptionSchedules?: StringList | undefined;
+  /** Optional. Whether hibernating and resuming the environment on a schedule is enabled. */
   enabled?: boolean | undefined;
-}
-export type StringList = Array<string>;
-/** A binding for identities to a specific Airflow role. */
-export interface AirflowRbacBinding {
-  /** Required. Specifies the name of the Airflow role. */
-  role?: string | undefined;
-  /** Required. Specifies the identities to which the role is granted. Each identity has one of the following forms: * `user:{email}`: the email address of a user account. For example, `user:alice@example.com`. * `group:{email}`: the email address of a group. For example, `group:admins@example.com`. * `serviceAccount:{email}`: the email address of a service account. For example, `serviceAccount:my-sa@my-project.iam.gserviceaccount.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: a single identity in a workforce identity pool. Each `user:`, `group:`, or `serviceAccount:` identity must exist when it is added, and its prefix must match its type. All bindings together can list at most 1000 members, counting repetitions, and at most 50 distinct groups. */
-  members?: StringList | undefined;
-}
-export type AirflowRbacBindingList = Array<AirflowRbacBinding>;
-/** Declarative configuration for Airflow RBAC. The following example: ``` { "bindings": [ { "role":"Admin", "members": ["group:example-group@example.com"] }, { "role":"Viewer", "members": ["user:example-user@example.com", "group:example-group@example.com"] } ] } ``` would define an Airflow RBAC configuration with 2 bindings. */
-export interface AirflowRbacConfig {
-  /** Required. Binds the identities (users, groups, service accounts, and workforce identity pool principals) to the Airflow roles. Must contain at least one binding. */
-  bindings?: AirflowRbacBindingList | undefined;
-}
-/** Specifies the selection and configuration of software inside the environment. */
-export interface SoftwareConfig {
-  /** Optional. The number of schedulers for Airflow. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-2.*.*. */
-  schedulerCount?: number | undefined;
-  /** Optional. The version of the software running in the environment. This encapsulates both the version of Cloud Composer functionality and the version of Apache Airflow. It must match the regular expression `composer-([0-9]+(\.[0-9]+\.[0-9]+(-preview\.[0-9]+)?)?|latest)-airflow-([0-9]+(\.[0-9]+(\.[0-9]+)?)?)`. When used as input, the server also checks if the provided version is supported and denies the request for an unsupported version. The Cloud Composer portion of the image version is a full [semantic version](https://semver.org), or an alias in the form of major version number or `latest`. When an alias is provided, the server replaces it with the current Cloud Composer version that satisfies the alias. The Apache Airflow portion of the image version is a full semantic version that points to one of the supported Apache Airflow versions, or an alias in the form of only major or major.minor versions specified. When an alias is provided, the server replaces it with the latest Apache Airflow version that satisfies the alias and is supported in the given Cloud Composer version. In all cases, the resolved image version is stored in the same field. See also [version list](/composer/docs/concepts/versioning/composer-versions) and [versioning overview](/composer/docs/concepts/versioning/composer-versioning-overview). */
-  imageVersion?: string | undefined;
-  /** Optional. Custom Python Package Index (PyPI) packages to be installed in the environment. Keys refer to the lowercase package name such as "numpy" and values are the lowercase extras and version specifier such as "==1.12.0", "[devel,gcp_api]", or "[devel]>=1.8.2, <1.9.2". To specify a package without pinning it to a version specifier, use the empty string as the value. */
-  pypiPackages?: StringMap | undefined;
-  /** Optional. Additional environment variables to provide to the Apache Airflow scheduler, worker, and webserver processes. Environment variable names must match the regular expression `a-zA-Z_*`. They cannot specify Apache Airflow software configuration overrides (they cannot match the regular expression `AIRFLOW__[A-Z0-9_]+__[A-Z0-9_]+`), and they cannot match any of the following reserved names: * `AIRFLOW_HOME` * `C_FORCE_ROOT` * `CONTAINER_NAME` * `DAGS_FOLDER` * `GCP_PROJECT` * `GCS_BUCKET` * `GKE_CLUSTER_NAME` * `SQL_DATABASE` * `SQL_INSTANCE` * `SQL_PASSWORD` * `SQL_PROJECT` * `SQL_REGION` * `SQL_USER` */
-  envVariables?: StringMap | undefined;
-  /** Output only. The list of image versions the environment can be rolled back to, sorted by last_active_time in descending order (most recent first). This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
-  imageVersionRollbackTargets?: ImageVersionRollbackTargetList | undefined;
-  /** Optional. Whether or not the web server uses custom plugins. If unspecified, the field defaults to `PLUGINS_ENABLED`. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
-  webServerPluginsMode?: SoftwareConfigWebServerPluginsModeEnum | (string & {}) | undefined;
-  /** Optional. The major version of Python used to run the Apache Airflow scheduler, worker, and webserver processes. Can be set to '2' or '3'. If not specified, the default is '3'. Cannot be updated. This field is only supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. Environments in newer versions always use Python major version 3. */
-  pythonVersion?: string | undefined;
-  /** Optional. The selected mode of audit logs replication. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
-  auditLogsReplicationMode?: SoftwareConfigAuditLogsReplicationModeEnum | (string & {}) | undefined;
-  /** Optional. Apache Airflow configuration properties to override. Property keys contain the section and property names, separated by a hyphen, for example "core-dags_are_paused_at_creation". Section names must not contain hyphens ("-"), opening square brackets ("["), or closing square brackets ("]"). The property name must not be empty and must not contain an equals sign ("=") or semicolon (";"). Section and property names must not contain a period ("."). Apache Airflow configuration property names must be written in [snake_case](https://en.wikipedia.org/wiki/Snake_case). Property values can contain any character, and can be written in any lower/upper case format. Certain Apache Airflow configuration property values are [blocked](/composer/docs/concepts/airflow-configurations), and cannot be overridden. */
-  airflowConfigOverrides?: StringMap | undefined;
-  /** Optional. The configuration for Cloud Data Lineage integration. */
-  cloudDataLineageIntegration?: CloudDataLineageIntegration | undefined;
-  /** Optional. The Airflow Role-Based Access Control (RBAC) configuration. */
-  airflowRbacConfig?: AirflowRbacConfig | undefined;
+  /** Optional. The cron expressions representing the times when the environment will automatically hibernate, entering the HIBERNATED state. */
+  hibernationSchedules?: StringList | undefined;
+  /** Optional. Time zone that sets the context to interpret the schedule expressions. Expected format is "UTC+05", "UTC-03", etc. */
+  timeZone?: string | undefined;
 }
 export type EnvironmentConfigEnvironmentSizeEnum =
   | "ENVIRONMENT_SIZE_UNSPECIFIED"
@@ -322,43 +291,19 @@ export type EnvironmentConfigEnvironmentSizeEnum =
   | "ENVIRONMENT_SIZE_LARGE"
   | "ENVIRONMENT_SIZE_EXTRA_LARGE"
   | "ENVIRONMENT_SIZE_X_EXTRA_LARGE";
-/** The configuration for hibernating and resuming the environment on a schedule. Supported for environments in the development mode. */
-export interface ScheduledHibernationConfig {
-  /** Optional. Whether hibernating and resuming the environment on a schedule is enabled. */
-  enabled?: boolean | undefined;
-  /** Optional. Time zone that sets the context to interpret the schedule expressions. Expected format is "UTC+05", "UTC-03", etc. */
-  timeZone?: string | undefined;
-  /** Optional. The cron expressions representing the times when the environment will automatically resume, entering the RUNNING state. */
-  resumptionSchedules?: StringList | undefined;
-  /** Optional. The cron expressions representing the times when the environment will automatically hibernate, entering the HIBERNATED state. */
-  hibernationSchedules?: StringList | undefined;
-}
-/** Describes a Kubernetes Service Account and its corresponding Google Service Account. */
-export interface UserWorkloadsServiceAccount {
-  /** Required. The email address of the Google Service Account that will be used by the Kubernetes Service Account. */
-  googleServiceAccount?: string | undefined;
-  /** Required. The name of the Kubernetes Service Account to be created in the Kubernetes cluster. */
-  kubernetesServiceAccount?: string | undefined;
-}
-export type UserWorkloadsServiceAccountList = Array<UserWorkloadsServiceAccount>;
-/** Configuration for user workloads in a Composer environment. */
-export interface UserWorkloadsConfig {
-  /** Optional. A list of service accounts used by user workloads. Currently, only KubernetesPodOperator workloads support usage of custom service accounts different from the environment service account. There is a limit of 100 user workloads service accounts per Composer environment. Only used in Composer 3. */
-  serviceAccounts?: UserWorkloadsServiceAccountList | undefined;
+/** Configuration options for the private GKE cluster in a Cloud Composer environment. */
+export interface PrivateClusterConfig {
+  /** Output only. The IP range in CIDR notation to use for the hosted master network. This range is used for assigning internal IP addresses to the cluster master or set of masters and to the internal load balancer virtual IP. This range must not overlap with any other ranges in use within the cluster's network. */
+  masterIpv4ReservedRange?: string | undefined;
+  /** Optional. If `true`, access to the public endpoint of the GKE cluster is denied. */
+  enablePrivateEndpoint?: boolean | undefined;
+  /** Optional. The CIDR block from which IPv4 range for GKE master will be reserved. If left blank, the default value of '172.16.0.0/23' is used. */
+  masterIpv4CidrBlock?: string | undefined;
 }
 export type PrivateEnvironmentConfigNetworkingTypeEnum =
   | "NETWORKING_TYPE_UNSPECIFIED"
   | "PRIVATE"
   | "PUBLIC";
-/** Configuration options for the private GKE cluster in a Cloud Composer environment. */
-export interface PrivateClusterConfig {
-  /** Optional. If `true`, access to the public endpoint of the GKE cluster is denied. */
-  enablePrivateEndpoint?: boolean | undefined;
-  /** Optional. The CIDR block from which IPv4 range for GKE master will be reserved. If left blank, the default value of '172.16.0.0/23' is used. */
-  masterIpv4CidrBlock?: string | undefined;
-  /** Output only. The IP range in CIDR notation to use for the hosted master network. This range is used for assigning internal IP addresses to the cluster master or set of masters and to the internal load balancer virtual IP. This range must not overlap with any other ranges in use within the cluster's network. */
-  masterIpv4ReservedRange?: string | undefined;
-}
 export type NetworkingConfigConnectionTypeEnum =
   | "CONNECTION_TYPE_UNSPECIFIED"
   | "VPC_PEERING"
@@ -370,30 +315,142 @@ export interface NetworkingConfig {
 }
 /** The configuration information for configuring a Private IP Cloud Composer environment. */
 export interface PrivateEnvironmentConfig {
-  /** Optional. The CIDR block from which IP range for Cloud Composer Network in tenant project will be reserved. Needs to be disjoint from private_cluster_config.master_ipv4_cidr_block and cloud_sql_ipv4_cidr_block. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
-  cloudComposerNetworkIpv4CidrBlock?: string | undefined;
-  /** Optional. When enabled, IPs from public (non-RFC1918) ranges can be used for `IPAllocationPolicy.cluster_ipv4_cidr_block` and `IPAllocationPolicy.service_ipv4_cidr_block`. */
-  enablePrivatelyUsedPublicIps?: boolean | undefined;
-  /** Optional. Networking type for the environment, either private or public. */
-  networkingType?: PrivateEnvironmentConfigNetworkingTypeEnum | (string & {}) | undefined;
-  /** Output only. The IP range reserved for the tenant project's App Engine VMs. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
-  webServerIpv4ReservedRange?: string | undefined;
-  /** Optional. The CIDR block from which IP range in tenant project will be reserved for Cloud SQL. Needs to be disjoint from web_server_ipv4_cidr_block */
-  cloudSqlIpv4CidrBlock?: string | undefined;
   /** Optional. When specified, the environment will use Private Service Connect instead of VPC peerings to connect to Cloud SQL in the Tenant Project, and the PSC endpoint in the Customer Project will use an IP address from this subnetwork. */
   cloudComposerConnectionSubnetwork?: string | undefined;
-  /** Optional. If `true`, builds performed during operations that install Python packages have only private connectivity to Google services (including Artifact Registry) and VPC network (if either `NodeConfig.network` and `NodeConfig.subnetwork` fields or `NodeConfig.composer_network_attachment` field are specified). If `false`, the builds also have access to the internet. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
-  enablePrivateBuildsOnly?: boolean | undefined;
-  /** Optional. If `true`, a Private IP Cloud Composer environment is created. If this field is set to true, `IPAllocationPolicy.use_ip_aliases` must be set to true for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. This field is going to be deprecated. Use `networking_type` instead. */
-  enablePrivateEnvironment?: boolean | undefined;
-  /** Output only. The IP range reserved for the tenant project's Cloud Composer network. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
-  cloudComposerNetworkIpv4ReservedRange?: string | undefined;
+  /** Optional. When enabled, IPs from public (non-RFC1918) ranges can be used for `IPAllocationPolicy.cluster_ipv4_cidr_block` and `IPAllocationPolicy.service_ipv4_cidr_block`. */
+  enablePrivatelyUsedPublicIps?: boolean | undefined;
+  /** Optional. The CIDR block from which IP range for Cloud Composer Network in tenant project will be reserved. Needs to be disjoint from private_cluster_config.master_ipv4_cidr_block and cloud_sql_ipv4_cidr_block. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
+  cloudComposerNetworkIpv4CidrBlock?: string | undefined;
   /** Optional. Configuration for the private GKE cluster for a Private IP Cloud Composer environment. */
   privateClusterConfig?: PrivateClusterConfig | undefined;
-  /** Optional. Configuration for the network connections configuration in the environment. */
-  networkingConfig?: NetworkingConfig | undefined;
+  /** Optional. If `true`, a Private IP Cloud Composer environment is created. If this field is set to true, `IPAllocationPolicy.use_ip_aliases` must be set to true for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. This field is going to be deprecated. Use `networking_type` instead. */
+  enablePrivateEnvironment?: boolean | undefined;
+  /** Optional. If `true`, builds performed during operations that install Python packages have only private connectivity to Google services (including Artifact Registry) and VPC network (if either `NodeConfig.network` and `NodeConfig.subnetwork` fields or `NodeConfig.composer_network_attachment` field are specified). If `false`, the builds also have access to the internet. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
+  enablePrivateBuildsOnly?: boolean | undefined;
+  /** Optional. The CIDR block from which IP range in tenant project will be reserved for Cloud SQL. Needs to be disjoint from web_server_ipv4_cidr_block */
+  cloudSqlIpv4CidrBlock?: string | undefined;
+  /** Optional. Networking type for the environment, either private or public. */
+  networkingType?: PrivateEnvironmentConfigNetworkingTypeEnum | (string & {}) | undefined;
   /** Optional. The CIDR block from which IP range for web server will be reserved. Needs to be disjoint from private_cluster_config.master_ipv4_cidr_block and cloud_sql_ipv4_cidr_block. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
   webServerIpv4CidrBlock?: string | undefined;
+  /** Optional. Configuration for the network connections configuration in the environment. */
+  networkingConfig?: NetworkingConfig | undefined;
+  /** Output only. The IP range reserved for the tenant project's Cloud Composer network. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
+  cloudComposerNetworkIpv4ReservedRange?: string | undefined;
+  /** Output only. The IP range reserved for the tenant project's App Engine VMs. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
+  webServerIpv4ReservedRange?: string | undefined;
+}
+/** The configuration settings for Cloud Composer maintenance window. The following example: ``` { "startTime":"2019-08-01T01:00:00Z" "endTime":"2019-08-01T07:00:00Z" "recurrence":"FREQ=WEEKLY;BYDAY=TU,WE" } ``` would define a maintenance window between 01 and 07 hours UTC during each Tuesday and Wednesday. */
+export interface MaintenanceWindow {
+  /** Required. Maintenance window recurrence. Format is a subset of [RFC-5545](https://tools.ietf.org/html/rfc5545) `RRULE`. The only allowed values for `FREQ` field are `FREQ=DAILY` and `FREQ=WEEKLY;BYDAY=...` Example values: `FREQ=WEEKLY;BYDAY=TU,WE`, `FREQ=DAILY`. */
+  recurrence?: string | undefined;
+  /** Required. Start time of the first recurrence of the maintenance window. */
+  startTime?: string | undefined;
+  /** Required. Maintenance window end time. It is used only to calculate the duration of the maintenance window. The value for end_time must be in the future, relative to `start_time`. */
+  endTime?: string | undefined;
+}
+/** The configuration for scheduled snapshot creation mechanism. */
+export interface ScheduledSnapshotsConfig {
+  /** Optional. Time zone that sets the context to interpret snapshot_creation_schedule. */
+  timeZone?: string | undefined;
+  /** Optional. Whether scheduled snapshots creation is enabled. */
+  enabled?: boolean | undefined;
+  /** Optional. The Cloud Storage location for storing automatically created snapshots. */
+  snapshotLocation?: string | undefined;
+  /** Optional. The cron expression representing the time when snapshots creation mechanism runs. This field is subject to additional validation around frequency of execution. */
+  snapshotCreationSchedule?: string | undefined;
+}
+/** The Recovery settings of an environment. */
+export interface RecoveryConfig {
+  /** Optional. The configuration for scheduled snapshot creation mechanism. */
+  scheduledSnapshotsConfig?: ScheduledSnapshotsConfig | undefined;
+}
+export type EnvironmentConfigResilienceModeEnum = "RESILIENCE_MODE_UNSPECIFIED" | "HIGH_RESILIENCE";
+/** The configuration of Cloud SQL instance that is used by the Apache Airflow software. */
+export interface DatabaseConfig {
+  /** Optional. The Compute Engine zone where the Airflow database is created. If zone is provided, it must be in the region selected for the environment. If zone is not provided, a zone is automatically selected. The zone can only be set during environment creation. Supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.*. */
+  zone?: string | undefined;
+  /** Optional. Cloud SQL machine type used by Airflow database. It has to be one of: db-n1-standard-2, db-n1-standard-4, db-n1-standard-8 or db-n1-standard-16. If not specified, db-n1-standard-2 will be used. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
+  machineType?: string | undefined;
+}
+/** Allowed IP range with user-provided description. */
+export interface AllowedIpRange {
+  /** IP address or range, defined using CIDR notation, of requests that this rule applies to. Examples: `192.168.1.1` or `192.168.0.0/16` or `2001:db8::/32` or `2001:0db8:0000:0042:0000:8a2e:0370:7334`. IP range prefixes should be properly truncated. For example, `1.2.3.4/24` should be truncated to `1.2.3.0/24`. Similarly, for IPv6, `2001:db8::1/32` should be truncated to `2001:db8::/32`. */
+  value?: string | undefined;
+  /** Optional. User-provided description. It must contain at most 300 characters. */
+  description?: string | undefined;
+}
+export type AllowedIpRangeList = Array<AllowedIpRange>;
+/** Network-level access control policy for the Airflow web server. */
+export interface WebServerNetworkAccessControl {
+  /** A collection of allowed IP ranges with descriptions. */
+  allowedIpRanges?: AllowedIpRangeList | undefined;
+}
+/** Configuration for resources used by Airflow workers. */
+export interface WorkerResource {
+  /** Optional. Storage (GB) request and limit for a single Airflow worker replica. */
+  storageGb?: number | undefined;
+  /** Optional. CPU request and limit for a single Airflow worker replica. */
+  cpu?: number | undefined;
+  /** Optional. Memory (GB) request and limit for a single Airflow worker replica. */
+  memoryGb?: number | undefined;
+  /** Optional. Maximum number of workers for autoscaling. */
+  maxCount?: number | undefined;
+  /** Optional. Minimum number of workers for autoscaling. */
+  minCount?: number | undefined;
+}
+/** Configuration for resources used by Airflow triggerers. */
+export interface TriggererResource {
+  /** Optional. Memory (GB) request and limit for a single Airflow triggerer replica. */
+  memoryGb?: number | undefined;
+  /** Optional. The number of triggerers. */
+  count?: number | undefined;
+  /** Optional. CPU request and limit for a single Airflow triggerer replica. */
+  cpu?: number | undefined;
+}
+/** Configuration for resources used by Airflow schedulers. */
+export interface SchedulerResource {
+  /** Optional. The number of schedulers. */
+  count?: number | undefined;
+  /** Optional. Memory (GB) request and limit for a single Airflow scheduler replica. */
+  memoryGb?: number | undefined;
+  /** Optional. Storage (GB) request and limit for a single Airflow scheduler replica. */
+  storageGb?: number | undefined;
+  /** Optional. CPU request and limit for a single Airflow scheduler replica. */
+  cpu?: number | undefined;
+}
+/** Configuration for resources used by Airflow web server. */
+export interface WebServerResource {
+  /** Optional. Memory (GB) request and limit for Airflow web server. */
+  memoryGb?: number | undefined;
+  /** Optional. CPU request and limit for Airflow web server. */
+  cpu?: number | undefined;
+  /** Optional. Storage (GB) request and limit for Airflow web server. */
+  storageGb?: number | undefined;
+}
+/** Configuration for resources used by Airflow DAG processors. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
+export interface DagProcessorResource {
+  /** Optional. CPU request and limit for a single Airflow DAG processor replica. */
+  cpu?: number | undefined;
+  /** Optional. The number of DAG processors. If not provided or set to 0, a single DAG processor instance will be created. */
+  count?: number | undefined;
+  /** Optional. Memory (GB) request and limit for a single Airflow DAG processor replica. */
+  memoryGb?: number | undefined;
+  /** Optional. Storage (GB) request and limit for a single Airflow DAG processor replica. */
+  storageGb?: number | undefined;
+}
+/** The Kubernetes workloads configuration for GKE cluster associated with the Cloud Composer environment. Supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
+export interface WorkloadsConfig {
+  /** Optional. Resources used by Airflow workers. */
+  worker?: WorkerResource | undefined;
+  /** Optional. Resources used by Airflow triggerers. */
+  triggerer?: TriggererResource | undefined;
+  /** Optional. Resources used by Airflow schedulers. */
+  scheduler?: SchedulerResource | undefined;
+  /** Optional. Resources used by Airflow web server. */
+  webServer?: WebServerResource | undefined;
+  /** Optional. Resources used by Airflow DAG processors. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
+  dagProcessor?: DagProcessorResource | undefined;
 }
 export type TrafficRoutingConfigCloudRunFunctionsRoutingEnum =
   | "ROUTING_MODE_UNSPECIFIED"
@@ -409,156 +466,98 @@ export interface TrafficRoutingConfig {
 }
 /** Configuration for controlling how IPs are allocated in the GKE cluster. */
 export interface IPAllocationPolicy {
-  /** Optional. The name of the cluster's secondary range used to allocate IP addresses to pods. Specify either `cluster_secondary_range_name` or `cluster_ipv4_cidr_block` but not both. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when `use_ip_aliases` is true. */
-  clusterSecondaryRangeName?: string | undefined;
   /** Optional. The IP address range of the services IP addresses in this cluster. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when `use_ip_aliases` is true. Set to blank to have GKE choose a range with the default size. Set to /netmask (e.g. `/14`) to have GKE choose a range with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) from the RFC-1918 private networks (e.g. `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) to pick a specific range to use. Specify `services_secondary_range_name` or `services_ipv4_cidr_block` but not both. */
   servicesIpv4CidrBlock?: string | undefined;
-  /** Optional. The IP address range used to allocate IP addresses to pods in the cluster. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when `use_ip_aliases` is true. Set to blank to have GKE choose a range with the default size. Set to /netmask (e.g. `/14`) to have GKE choose a range with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) from the RFC-1918 private networks (e.g. `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) to pick a specific range to use. Specify `cluster_secondary_range_name` or `cluster_ipv4_cidr_block` but not both. */
-  clusterIpv4CidrBlock?: string | undefined;
   /** Optional. The name of the services' secondary range used to allocate IP addresses to the cluster. Specify either `services_secondary_range_name` or `services_ipv4_cidr_block` but not both. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when `use_ip_aliases` is true. */
   servicesSecondaryRangeName?: string | undefined;
   /** Optional. Whether or not to enable Alias IPs in the GKE cluster. If `true`, a VPC-native cluster is created. This field is only supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. Environments in newer versions always use VPC-native GKE clusters. */
   useIpAliases?: boolean | undefined;
+  /** Optional. The name of the cluster's secondary range used to allocate IP addresses to pods. Specify either `cluster_secondary_range_name` or `cluster_ipv4_cidr_block` but not both. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when `use_ip_aliases` is true. */
+  clusterSecondaryRangeName?: string | undefined;
+  /** Optional. The IP address range used to allocate IP addresses to pods in the cluster. For Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*, this field is applicable only when `use_ip_aliases` is true. Set to blank to have GKE choose a range with the default size. Set to /netmask (e.g. `/14`) to have GKE choose a range with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) from the RFC-1918 private networks (e.g. `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) to pick a specific range to use. Specify `cluster_secondary_range_name` or `cluster_ipv4_cidr_block` but not both. */
+  clusterIpv4CidrBlock?: string | undefined;
 }
 /** The configuration information for the Kubernetes Engine nodes running the Apache Airflow software. */
 export interface NodeConfig {
-  /** Optional. Deploys 'ip-masq-agent' daemon set in the GKE cluster and defines nonMasqueradeCIDRs equals to pod IP range so IP masquerading is used for all destination addresses, except between pods traffic. See: https://cloud.google.com/kubernetes-engine/docs/how-to/ip-masquerade-agent */
-  enableIpMasqAgent?: boolean | undefined;
+  /** Optional. The Compute Engine [zone](/compute/docs/regions-zones) in which to deploy the VMs used to run the Apache Airflow software, specified as a [relative resource name](/apis/design/resource_names#relative_resource_name). For example: "projects/{projectId}/zones/{zoneId}". This `location` must belong to the enclosing environment's project and location. If both this field and `nodeConfig.machineType` are specified, `nodeConfig.machineType` must belong to this `location`; if both are unspecified, the service will pick a zone in the Compute Engine region corresponding to the Cloud Composer location, and propagate that choice to both fields. If only one field (`location` or `nodeConfig.machineType`) is specified, the location information from the specified field will be propagated to the unspecified field. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
+  location?: string | undefined;
+  /** Optional. The Compute Engine network to be used for machine communications, specified as a [relative resource name](/apis/design/resource_names#relative_resource_name). For example: "projects/{projectId}/global/networks/{networkId}". If unspecified, the default network in the environment's project is used. If a [Custom Subnet Network](/vpc/docs/vpc#vpc_networks_and_subnets) is provided, `nodeConfig.subnetwork` must also be provided. For [Shared VPC](/vpc/docs/shared-vpc) subnetwork requirements, see `nodeConfig.subnetwork`. */
+  network?: string | undefined;
   /** Optional. The IP range in CIDR notation to use internally by Cloud Composer. IP addresses are not reserved - and the same range can be used by multiple Cloud Composer environments. In case of overlap, IPs from this range will not be accessible in the user's VPC network. Cannot be updated. If not specified, the default value of '100.64.128.0/20' is used. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
   composerInternalIpv4CidrBlock?: string | undefined;
-  /** Optional. The Compute Engine [machine type](/compute/docs/machine-types) used for cluster instances, specified as a [relative resource name](/apis/design/resource_names#relative_resource_name). For example: "projects/{projectId}/zones/{zoneId}/machineTypes/{machineTypeId}". The `machineType` must belong to the enclosing environment's project and location. If both this field and `nodeConfig.location` are specified, this `machineType` must belong to the `nodeConfig.location`; if both are unspecified, the service will pick a zone in the Compute Engine region corresponding to the Cloud Composer location, and propagate that choice to both fields. If exactly one of this field and `nodeConfig.location` is specified, the location information from the specified field will be propagated to the unspecified field. The `machineTypeId` must not be a [shared-core machine type](/compute/docs/machine-types#sharedcore). If this field is unspecified, the `machineTypeId` defaults to "n1-standard-1". This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
-  machineType?: string | undefined;
+  /** Optional. The set of Google API scopes to be made available on all node VMs. If `oauth_scopes` is empty, defaults to ["https://www.googleapis.com/auth/cloud-platform"]. Cannot be updated. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
+  oauthScopes?: StringList | undefined;
+  /** Optional. Network Attachment that Cloud Composer environment is connected to, which provides connectivity with a user's VPC network. Takes precedence over network and subnetwork settings. If not provided, but network and subnetwork are defined during environment, it will be provisioned. If not provided and network and subnetwork are also empty, then connectivity to user's VPC network is disabled. Network attachment must be provided in format projects/{project}/regions/{region}/networkAttachments/{networkAttachment}. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
+  composerNetworkAttachment?: string | undefined;
+  /** Optional. The list of instance tags applied to all node VMs. Tags are used to identify valid sources or targets for network firewalls. Each tag within the list must comply with [RFC1035](https://www.ietf.org/rfc/rfc1035.txt). Cannot be updated. */
+  tags?: StringList | undefined;
   /** Optional. Configures how the environment routes traffic to other services. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
   trafficRoutingConfig?: TrafficRoutingConfig | undefined;
   /** Optional. The Google Cloud Platform Service Account to be used by the workloads. If a service account is not specified, the "default" Compute Engine service account is used. Cannot be updated. */
   serviceAccount?: string | undefined;
-  /** Optional. Network Attachment that Cloud Composer environment is connected to, which provides connectivity with a user's VPC network. Takes precedence over network and subnetwork settings. If not provided, but network and subnetwork are defined during environment, it will be provisioned. If not provided and network and subnetwork are also empty, then connectivity to user's VPC network is disabled. Network attachment must be provided in format projects/{project}/regions/{region}/networkAttachments/{networkAttachment}. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer. */
-  composerNetworkAttachment?: string | undefined;
-  /** Optional. The Compute Engine network to be used for machine communications, specified as a [relative resource name](/apis/design/resource_names#relative_resource_name). For example: "projects/{projectId}/global/networks/{networkId}". If unspecified, the default network in the environment's project is used. If a [Custom Subnet Network](/vpc/docs/vpc#vpc_networks_and_subnets) is provided, `nodeConfig.subnetwork` must also be provided. For [Shared VPC](/vpc/docs/shared-vpc) subnetwork requirements, see `nodeConfig.subnetwork`. */
-  network?: string | undefined;
-  /** Optional. The maximum number of pods per node in the Cloud Composer GKE cluster. The value must be between 8 and 110 and it can be set only if the environment is VPC-native. The default value is 32. Values of this field will be propagated both to the `default-pool` node pool of the newly created GKE cluster, and to the default "Maximum Pods per Node" value which is used for newly created node pools if their value is not explicitly set during node pool creation. For more information, see [Optimizing IP address allocation] (https://cloud.google.com/kubernetes-engine/docs/how-to/flexible-pod-cidr). Cannot be updated. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
-  maxPodsPerNode?: number | undefined;
-  /** Optional. The Compute Engine [zone](/compute/docs/regions-zones) in which to deploy the VMs used to run the Apache Airflow software, specified as a [relative resource name](/apis/design/resource_names#relative_resource_name). For example: "projects/{projectId}/zones/{zoneId}". This `location` must belong to the enclosing environment's project and location. If both this field and `nodeConfig.machineType` are specified, `nodeConfig.machineType` must belong to this `location`; if both are unspecified, the service will pick a zone in the Compute Engine region corresponding to the Cloud Composer location, and propagate that choice to both fields. If only one field (`location` or `nodeConfig.machineType`) is specified, the location information from the specified field will be propagated to the unspecified field. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
-  location?: string | undefined;
-  /** Optional. The disk size in GB used for node VMs. Minimum size is 30GB. If unspecified, defaults to 100GB. Cannot be updated. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
-  diskSizeGb?: number | undefined;
-  /** Optional. The set of Google API scopes to be made available on all node VMs. If `oauth_scopes` is empty, defaults to ["https://www.googleapis.com/auth/cloud-platform"]. Cannot be updated. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
-  oauthScopes?: StringList | undefined;
-  /** Optional. The Compute Engine subnetwork to be used for machine communications, specified as a [relative resource name](/apis/design/resource_names#relative_resource_name). For example: "projects/{projectId}/regions/{regionId}/subnetworks/{subnetworkId}" If a subnetwork is provided, `nodeConfig.network` must also be provided, and the subnetwork must belong to the enclosing environment's project and location. */
-  subnetwork?: string | undefined;
+  /** Optional. Deploys 'ip-masq-agent' daemon set in the GKE cluster and defines nonMasqueradeCIDRs equals to pod IP range so IP masquerading is used for all destination addresses, except between pods traffic. See: https://cloud.google.com/kubernetes-engine/docs/how-to/ip-masquerade-agent */
+  enableIpMasqAgent?: boolean | undefined;
   /** Optional. The IPAllocationPolicy fields for the GKE cluster. */
   ipAllocationPolicy?: IPAllocationPolicy | undefined;
-  /** Optional. The list of instance tags applied to all node VMs. Tags are used to identify valid sources or targets for network firewalls. Each tag within the list must comply with [RFC1035](https://www.ietf.org/rfc/rfc1035.txt). Cannot be updated. */
-  tags?: StringList | undefined;
-}
-/** The configuration of Cloud SQL instance that is used by the Apache Airflow software. */
-export interface DatabaseConfig {
-  /** Optional. Cloud SQL machine type used by Airflow database. It has to be one of: db-n1-standard-2, db-n1-standard-4, db-n1-standard-8 or db-n1-standard-16. If not specified, db-n1-standard-2 will be used. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
+  /** Optional. The maximum number of pods per node in the Cloud Composer GKE cluster. The value must be between 8 and 110 and it can be set only if the environment is VPC-native. The default value is 32. Values of this field will be propagated both to the `default-pool` node pool of the newly created GKE cluster, and to the default "Maximum Pods per Node" value which is used for newly created node pools if their value is not explicitly set during node pool creation. For more information, see [Optimizing IP address allocation] (https://cloud.google.com/kubernetes-engine/docs/how-to/flexible-pod-cidr). Cannot be updated. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
+  maxPodsPerNode?: number | undefined;
+  /** Optional. The disk size in GB used for node VMs. Minimum size is 30GB. If unspecified, defaults to 100GB. Cannot be updated. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
+  diskSizeGb?: number | undefined;
+  /** Optional. The Compute Engine subnetwork to be used for machine communications, specified as a [relative resource name](/apis/design/resource_names#relative_resource_name). For example: "projects/{projectId}/regions/{regionId}/subnetworks/{subnetworkId}" If a subnetwork is provided, `nodeConfig.network` must also be provided, and the subnetwork must belong to the enclosing environment's project and location. */
+  subnetwork?: string | undefined;
+  /** Optional. The Compute Engine [machine type](/compute/docs/machine-types) used for cluster instances, specified as a [relative resource name](/apis/design/resource_names#relative_resource_name). For example: "projects/{projectId}/zones/{zoneId}/machineTypes/{machineTypeId}". The `machineType` must belong to the enclosing environment's project and location. If both this field and `nodeConfig.location` are specified, this `machineType` must belong to the `nodeConfig.location`; if both are unspecified, the service will pick a zone in the Compute Engine region corresponding to the Cloud Composer location, and propagate that choice to both fields. If exactly one of this field and `nodeConfig.location` is specified, the location information from the specified field will be propagated to the unspecified field. The `machineTypeId` must not be a [shared-core machine type](/compute/docs/machine-types#sharedcore). If this field is unspecified, the `machineTypeId` defaults to "n1-standard-1". This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
   machineType?: string | undefined;
-  /** Optional. The Compute Engine zone where the Airflow database is created. If zone is provided, it must be in the region selected for the environment. If zone is not provided, a zone is automatically selected. The zone can only be set during environment creation. Supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.*. */
-  zone?: string | undefined;
-}
-/** The configuration for scheduled snapshot creation mechanism. */
-export interface ScheduledSnapshotsConfig {
-  /** Optional. Time zone that sets the context to interpret snapshot_creation_schedule. */
-  timeZone?: string | undefined;
-  /** Optional. The Cloud Storage location for storing automatically created snapshots. */
-  snapshotLocation?: string | undefined;
-  /** Optional. The cron expression representing the time when snapshots creation mechanism runs. This field is subject to additional validation around frequency of execution. */
-  snapshotCreationSchedule?: string | undefined;
-  /** Optional. Whether scheduled snapshots creation is enabled. */
-  enabled?: boolean | undefined;
-}
-/** The Recovery settings of an environment. */
-export interface RecoveryConfig {
-  /** Optional. The configuration for scheduled snapshot creation mechanism. */
-  scheduledSnapshotsConfig?: ScheduledSnapshotsConfig | undefined;
-}
-export type EnvironmentConfigResilienceModeEnum = "RESILIENCE_MODE_UNSPECIFIED" | "HIGH_RESILIENCE";
-/** The encryption options for the Cloud Composer environment and its dependencies. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
-export interface EncryptionConfig {
-  /** Optional. Customer-managed Encryption Key available through Google's Key Management Service. Cannot be updated. If not specified, Google-managed key will be used. */
-  kmsKeyName?: string | undefined;
 }
 /** The configuration settings for the Airflow web server App Engine instance. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
 export interface WebServerConfig {
   /** Optional. Machine type on which Airflow web server is running. It has to be one of: composer-n1-webserver-2, composer-n1-webserver-4 or composer-n1-webserver-8. If not specified, composer-n1-webserver-2 will be used. Value custom is returned only in response, if Airflow web server parameters were manually changed to a non-standard values. */
   machineType?: string | undefined;
 }
-/** CIDR block with an optional name. */
-export interface CidrBlock {
-  /** User-defined name that identifies the CIDR block. */
-  displayName?: string | undefined;
-  /** CIDR block that must be specified in CIDR notation. */
-  cidrBlock?: string | undefined;
-}
-export type CidrBlockList = Array<CidrBlock>;
-/** Configuration options for the master authorized networks feature. Enabled master authorized networks will disallow all external traffic to access Kubernetes master through HTTPS except traffic from the given CIDR blocks, Google Compute Engine Public IPs and Google Prod IPs. */
-export interface MasterAuthorizedNetworksConfig {
-  /** Up to 50 external networks that could access Kubernetes master through HTTPS. */
-  cidrBlocks?: CidrBlockList | undefined;
-  /** Optional. Whether or not master authorized networks feature is enabled. */
-  enabled?: boolean | undefined;
-}
-/** Allowed IP range with user-provided description. */
-export interface AllowedIpRange {
-  /** Optional. User-provided description. It must contain at most 300 characters. */
-  description?: string | undefined;
-  /** IP address or range, defined using CIDR notation, of requests that this rule applies to. Examples: `192.168.1.1` or `192.168.0.0/16` or `2001:db8::/32` or `2001:0db8:0000:0042:0000:8a2e:0370:7334`. IP range prefixes should be properly truncated. For example, `1.2.3.4/24` should be truncated to `1.2.3.0/24`. Similarly, for IPv6, `2001:db8::1/32` should be truncated to `2001:db8::/32`. */
-  value?: string | undefined;
-}
-export type AllowedIpRangeList = Array<AllowedIpRange>;
-/** Network-level access control policy for the Airflow web server. */
-export interface WebServerNetworkAccessControl {
-  /** A collection of allowed IP ranges with descriptions. */
-  allowedIpRanges?: AllowedIpRangeList | undefined;
-}
 /** Configuration information for an environment. */
 export interface EnvironmentConfig {
-  /** Optional. The workloads configuration settings for the GKE cluster associated with the Cloud Composer environment. The GKE cluster runs Airflow scheduler, web server and workers workloads. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
-  workloadsConfig?: WorkloadsConfig | undefined;
-  /** Optional. The maintenance window is the period when Cloud Composer components may undergo maintenance. It is defined so that maintenance is not executed during peak hours or critical time periods. The system will not be under maintenance for every occurrence of this window, but when maintenance is planned, it will be scheduled during the window. The maintenance window period must encompass at least 12 hours per week. This may be split into multiple chunks, each with a size of at least 4 hours. If this value is omitted, the default value for maintenance window is applied. By default, maintenance windows are from 00:00:00 to 04:00:00 (GMT) on Friday, Saturday, and Sunday every week. */
-  maintenanceWindow?: MaintenanceWindow | undefined;
-  /** Optional. The configuration setting for Airflow database data retention mechanism. */
-  dataRetentionConfig?: DataRetentionConfig | undefined;
   /** Optional. The configuration settings for software inside the environment. */
   softwareConfig?: SoftwareConfig | undefined;
-  /** Optional. The size of the Cloud Composer environment. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
-  environmentSize?: EnvironmentConfigEnvironmentSizeEnum | (string & {}) | undefined;
-  /** Output only. The Cloud Storage prefix of the DAGs for this environment. Although Cloud Storage objects reside in a flat namespace, a hierarchical file tree can be simulated using "/"-delimited object name prefixes. DAG objects for this environment reside in a simulated directory with the given prefix. */
-  dagGcsPrefix?: string | undefined;
-  /** Output only. The 'bring your own identity' variant of the URI of the Apache Airflow Web UI hosted within this environment, to be accessed with external identities using workforce identity federation (see [Access environments with workforce identity federation](/composer/docs/composer-2/access-environments-with-workforce-identity-federation)). */
-  airflowByoidUri?: string | undefined;
-  /** Optional. The configuration for hibernating and resuming the environment on a schedule. Supported for environments that have `mode` set to `DEVELOPMENT`. */
-  scheduledHibernationConfig?: ScheduledHibernationConfig | undefined;
-  /** Optional. The configuration for the user workloads (Kubernetes pods started using KubernetesPodOperator) running in the composer-user-workloads namespace. This field is supported for Cloud Composer environments in versions `composer-3-airflow-*.*.*` and newer. */
-  userWorkloadsConfig?: UserWorkloadsConfig | undefined;
-  /** Optional. The configuration used for the Private IP Cloud Composer environment. */
-  privateEnvironmentConfig?: PrivateEnvironmentConfig | undefined;
-  /** Optional. The configuration used for the Kubernetes Engine cluster. */
-  nodeConfig?: NodeConfig | undefined;
   /** Output only. The URI of the Apache Airflow Web UI hosted within this environment (see [Airflow web interface](/composer/docs/how-to/accessing/airflow-web-interface)). */
   airflowUri?: string | undefined;
-  /** Optional. The configuration settings for Cloud SQL instance used internally by Apache Airflow software. */
-  databaseConfig?: DatabaseConfig | undefined;
-  /** Optional. The Recovery settings configuration of an environment. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
-  recoveryConfig?: RecoveryConfig | undefined;
-  /** The number of nodes in the Kubernetes Engine cluster that will be used to run this environment. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
-  nodeCount?: number | undefined;
-  /** Optional. Resilience mode of the Cloud Composer Environment. This field is supported for Cloud Composer environments in versions composer-2.2.0-airflow-*.*.* and newer. */
-  resilienceMode?: EnvironmentConfigResilienceModeEnum | (string & {}) | undefined;
-  /** Optional. The encryption options for the Cloud Composer environment and its dependencies. Cannot be updated. */
-  encryptionConfig?: EncryptionConfig | undefined;
+  /** Optional. The configuration for the user workloads (Kubernetes pods started using KubernetesPodOperator) running in the composer-user-workloads namespace. This field is supported for Cloud Composer environments in versions `composer-3-airflow-*.*.*` and newer. */
+  userWorkloadsConfig?: UserWorkloadsConfig | undefined;
   /** Output only. The Kubernetes Engine cluster used to run this environment. */
   gkeCluster?: string | undefined;
-  /** Optional. The configuration settings for the Airflow web server App Engine instance. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
-  webServerConfig?: WebServerConfig | undefined;
   /** Optional. The configuration options for GKE cluster master authorized networks. By default master authorized networks feature is: - in case of private environment: enabled with no external networks allowlisted. - in case of public environment: disabled. */
   masterAuthorizedNetworksConfig?: MasterAuthorizedNetworksConfig | undefined;
+  /** Optional. The configuration setting for Airflow database data retention mechanism. */
+  dataRetentionConfig?: DataRetentionConfig | undefined;
+  /** Optional. The encryption options for the Cloud Composer environment and its dependencies. Cannot be updated. */
+  encryptionConfig?: EncryptionConfig | undefined;
+  /** Optional. The configuration for hibernating and resuming the environment on a schedule. Supported for environments that have `mode` set to `DEVELOPMENT`. */
+  scheduledHibernationConfig?: ScheduledHibernationConfig | undefined;
+  /** Output only. The Cloud Storage prefix of the DAGs for this environment. Although Cloud Storage objects reside in a flat namespace, a hierarchical file tree can be simulated using "/"-delimited object name prefixes. DAG objects for this environment reside in a simulated directory with the given prefix. */
+  dagGcsPrefix?: string | undefined;
+  /** The number of nodes in the Kubernetes Engine cluster that will be used to run this environment. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
+  nodeCount?: number | undefined;
+  /** Optional. The size of the Cloud Composer environment. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
+  environmentSize?: EnvironmentConfigEnvironmentSizeEnum | (string & {}) | undefined;
+  /** Output only. The 'bring your own identity' variant of the URI of the Apache Airflow Web UI hosted within this environment, to be accessed with external identities using workforce identity federation (see [Access environments with workforce identity federation](/composer/docs/composer-2/access-environments-with-workforce-identity-federation)). */
+  airflowByoidUri?: string | undefined;
+  /** Optional. The configuration used for the Private IP Cloud Composer environment. */
+  privateEnvironmentConfig?: PrivateEnvironmentConfig | undefined;
+  /** Optional. The maintenance window is the period when Cloud Composer components may undergo maintenance. It is defined so that maintenance is not executed during peak hours or critical time periods. The system will not be under maintenance for every occurrence of this window, but when maintenance is planned, it will be scheduled during the window. The maintenance window period must encompass at least 12 hours per week. This may be split into multiple chunks, each with a size of at least 4 hours. If this value is omitted, the default value for maintenance window is applied. By default, maintenance windows are from 00:00:00 to 04:00:00 (GMT) on Friday, Saturday, and Sunday every week. */
+  maintenanceWindow?: MaintenanceWindow | undefined;
+  /** Optional. The Recovery settings configuration of an environment. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
+  recoveryConfig?: RecoveryConfig | undefined;
+  /** Optional. Resilience mode of the Cloud Composer Environment. This field is supported for Cloud Composer environments in versions composer-2.2.0-airflow-*.*.* and newer. */
+  resilienceMode?: EnvironmentConfigResilienceModeEnum | (string & {}) | undefined;
+  /** Optional. The configuration settings for Cloud SQL instance used internally by Apache Airflow software. */
+  databaseConfig?: DatabaseConfig | undefined;
   /** Optional. The network-level access control policy for the Airflow web server. If unspecified, no network-level access restrictions will be applied. */
   webServerNetworkAccessControl?: WebServerNetworkAccessControl | undefined;
+  /** Optional. The workloads configuration settings for the GKE cluster associated with the Cloud Composer environment. The GKE cluster runs Airflow scheduler, web server and workers workloads. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
+  workloadsConfig?: WorkloadsConfig | undefined;
+  /** Optional. The configuration used for the Kubernetes Engine cluster. */
+  nodeConfig?: NodeConfig | undefined;
+  /** Optional. The configuration settings for the Airflow web server App Engine instance. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. */
+  webServerConfig?: WebServerConfig | undefined;
 }
-export type EnvironmentModeEnum = "MODE_UNSPECIFIED" | "DEVELOPMENT";
 /** The configuration for data storage in the environment. */
 export interface StorageConfig {
   /** Optional. The name of the Cloud Storage bucket used by the environment. No `gs://` prefix. */
@@ -572,30 +571,31 @@ export type EnvironmentStateEnum =
   | "HIBERNATED"
   | "DELETING"
   | "ERROR";
+export type EnvironmentModeEnum = "MODE_UNSPECIFIED" | "DEVELOPMENT";
 /** An environment for running orchestration tasks. */
 export interface Environment {
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Optional. Configuration parameters for this environment. */
-  config?: EnvironmentConfig | undefined;
-  /** Identifier. The resource name of the environment, in the form: "projects/{projectId}/locations/{locationId}/environments/{environmentId}" EnvironmentId must start with a lowercase letter followed by up to 63 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. */
-  name?: string | undefined;
-  /** Output only. The UUID (Universally Unique IDentifier) associated with this environment. This value is generated when the environment is created. */
-  uuid?: string | undefined;
-  /** Optional. Selects the environment mode that determines what settings are customizable and what features are available in the environment. */
-  mode?: EnvironmentModeEnum | (string & {}) | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Optional. Storage configuration for this environment. */
-  storageConfig?: StorageConfig | undefined;
   /** Output only. The time at which this environment was created. */
   createTime?: string | undefined;
-  /** The current state of the environment. */
-  state?: EnvironmentStateEnum | (string & {}) | undefined;
+  /** Output only. The UUID (Universally Unique IDentifier) associated with this environment. This value is generated when the environment is created. */
+  uuid?: string | undefined;
   /** Optional. User-defined labels for this environment. The labels map can contain no more than 64 entries. Entries of the labels map are UTF8 strings that comply with the following restrictions: * Keys must conform to regexp: \p{Ll}\p{Lo}{0,62} * Values must conform to regexp: [\p{Ll}\p{Lo}\p{N}_-]{0,63} * Both keys and values are additionally constrained to be <= 128 bytes in size. */
   labels?: StringMap | undefined;
   /** Output only. The time at which this environment was last modified. */
   updateTime?: string | undefined;
+  /** Identifier. The resource name of the environment, in the form: "projects/{projectId}/locations/{locationId}/environments/{environmentId}" EnvironmentId must start with a lowercase letter followed by up to 63 lowercase letters, numbers, or hyphens, and cannot end with a hyphen. */
+  name?: string | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Optional. Configuration parameters for this environment. */
+  config?: EnvironmentConfig | undefined;
+  /** Optional. Storage configuration for this environment. */
+  storageConfig?: StorageConfig | undefined;
+  /** The current state of the environment. */
+  state?: EnvironmentStateEnum | (string & {}) | undefined;
+  /** Optional. Selects the environment mode that determines what settings are customizable and what features are available in the environment. */
+  mode?: EnvironmentModeEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsEnvironmentsRequest extends Environment {
   /** Selector specifying which fields to include in a partial response. */
@@ -605,10 +605,10 @@ export interface CreateProjectsLocationsEnvironmentsRequest extends Environment 
 }
 /** User workloads ConfigMap used by Airflow tasks that run with Kubernetes executor or KubernetesPodOperator. */
 export interface UserWorkloadsConfigMap {
-  /** Optional. The "data" field of Kubernetes ConfigMap, organized in key-value pairs. For details see: https://kubernetes.io/docs/concepts/configuration/configmap/ Example: { "example_key": "example_value", "another_key": "another_value" } */
-  data?: StringMap | undefined;
   /** Identifier. The resource name of the ConfigMap, in the form: "projects/{projectId}/locations/{locationId}/environments/{environmentId}/userWorkloadsConfigMaps/{userWorkloadsConfigMapId}" */
   name?: string | undefined;
+  /** Optional. The "data" field of Kubernetes ConfigMap, organized in key-value pairs. For details see: https://kubernetes.io/docs/concepts/configuration/configmap/ Example: { "example_key": "example_value", "another_key": "another_value" } */
+  data?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsEnvironmentsUserWorkloadsConfigMapsRequest extends UserWorkloadsConfigMap {
   /** Selector specifying which fields to include in a partial response. */
@@ -620,10 +620,10 @@ export interface CreateProjectsLocationsEnvironmentsUserWorkloadsConfigMapsReque
 export interface UserWorkloadsSecret {
   /** Optional. The "type" field of Kubernetes Secret. For details see: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types */
   type?: string | undefined;
-  /** Optional. The "data" field of Kubernetes Secret, organized in key-value pairs, which can contain sensitive values such as a password, a token, or a key. The values for all keys have to be base64-encoded strings. For details see: https://kubernetes.io/docs/concepts/configuration/secret/ Example: { "example": "ZXhhbXBsZV92YWx1ZQ==", "another-example": "YW5vdGhlcl9leGFtcGxlX3ZhbHVl" } */
-  data?: StringMap | undefined;
   /** Identifier. The resource name of the Secret, in the form: "projects/{projectId}/locations/{locationId}/environments/{environmentId}/userWorkloadsSecrets/{userWorkloadsSecretId}" */
   name?: string | undefined;
+  /** Optional. The "data" field of Kubernetes Secret, organized in key-value pairs, which can contain sensitive values such as a password, a token, or a key. The values for all keys have to be base64-encoded strings. For details see: https://kubernetes.io/docs/concepts/configuration/secret/ Example: { "example": "ZXhhbXBsZV92YWx1ZQ==", "another-example": "YW5vdGhlcl9leGFtcGxlX3ZhbHVl" } */
+  data?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsEnvironmentsUserWorkloadsSecretsRequest extends UserWorkloadsSecret {
   /** Selector specifying which fields to include in a partial response. */
@@ -671,10 +671,10 @@ export interface DeleteProjectsLocationsOperationsRequest {
 export interface ExecuteAirflowCommandRequest {
   /** Airflow command. */
   command?: string | undefined;
-  /** Airflow subcommand. */
-  subcommand?: string | undefined;
   /** Parameters for the Airflow command/subcommand as an array of arguments. It may contain positional arguments like `["my-dag-id"]`, key-value parameters like `["--foo=bar"]` or `["--foo","bar"]`, or other flags like `["-f"]`. */
   parameters?: StringList | undefined;
+  /** Airflow subcommand. */
+  subcommand?: string | undefined;
 }
 export interface ExecuteAirflowCommandProjectsLocationsEnvironmentsRequest extends ExecuteAirflowCommandRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -688,10 +688,10 @@ export interface ExecuteAirflowCommandResponse {
   executionId?: string | undefined;
   /** Error message. Empty if there was no error. */
   error?: string | undefined;
-  /** The name of the pod where the command is executed. */
-  pod?: string | undefined;
   /** The namespace of the pod where the command is executed. */
   podNamespace?: string | undefined;
+  /** The name of the pod where the command is executed. */
+  pod?: string | undefined;
 }
 export interface FetchDatabasePropertiesProjectsLocationsEnvironmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -701,12 +701,12 @@ export interface FetchDatabasePropertiesProjectsLocationsEnvironmentsRequest {
 }
 /** Response for FetchDatabasePropertiesRequest. */
 export interface FetchDatabasePropertiesResponse {
-  /** The availability status of the failover replica. A false status indicates that the failover replica is out of sync. The primary instance can only fail over to the failover replica when the status is true. */
-  isFailoverReplicaAvailable?: boolean | undefined;
   /** The Compute Engine zone that the instance is currently serving from. */
   primaryGceZone?: string | undefined;
   /** The Compute Engine zone that the failover instance is currently serving from for a regional Cloud SQL instance. */
   secondaryGceZone?: string | undefined;
+  /** The availability status of the failover replica. A false status indicates that the failover replica is out of sync. The primary instance can only fail over to the failover replica when the status is true. */
+  isFailoverReplicaAvailable?: boolean | undefined;
 }
 export interface GetProjectsLocationsEnvironmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -745,48 +745,48 @@ export interface HibernateProjectsLocationsEnvironmentsRequest {
 export interface ListProjectsLocationsEnvironmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of environments to return. */
-  pageSize?: number | undefined;
-  /** The next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
   /** List environments in the given project and location, in the form: "projects/{projectId}/locations/{locationId}" */
   parent: string;
+  /** The next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
+  /** The maximum number of environments to return. */
+  pageSize?: number | undefined;
 }
 export type EnvironmentList = Array<Environment>;
 /** The environments in a project and location. */
 export interface ListEnvironmentsResponse {
-  /** The page token used to query for the next page if one exists. */
-  nextPageToken?: string | undefined;
   /** The list of environments returned by a ListEnvironmentsRequest. */
   environments?: EnvironmentList | undefined;
+  /** The page token used to query for the next page if one exists. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsEnvironmentsUserWorkloadsConfigMapsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of ConfigMaps to return. */
   pageSize?: number | undefined;
+  /** Optional. The next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
   /** Required. List ConfigMaps in the given environment, in the form: "projects/{projectId}/locations/{locationId}/environments/{environmentId}" */
   parent: string;
 }
 export type UserWorkloadsConfigMapList = Array<UserWorkloadsConfigMap>;
 /** The user workloads ConfigMaps for a given environment. */
 export interface ListUserWorkloadsConfigMapsResponse {
-  /** The list of ConfigMaps returned by a ListUserWorkloadsConfigMapsRequest. */
-  userWorkloadsConfigMaps?: UserWorkloadsConfigMapList | undefined;
   /** The page token used to query for the next page if one exists. */
   nextPageToken?: string | undefined;
+  /** The list of ConfigMaps returned by a ListUserWorkloadsConfigMapsRequest. */
+  userWorkloadsConfigMaps?: UserWorkloadsConfigMapList | undefined;
 }
 export interface ListProjectsLocationsEnvironmentsUserWorkloadsSecretsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. List Secrets in the given environment, in the form: "projects/{projectId}/locations/{locationId}/environments/{environmentId}" */
-  parent: string;
-  /** Optional. The next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of Secrets to return. */
   pageSize?: number | undefined;
+  /** Optional. The next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
+  /** Required. List Secrets in the given environment, in the form: "projects/{projectId}/locations/{locationId}/environments/{environmentId}" */
+  parent: string;
 }
 export type UserWorkloadsSecretList = Array<UserWorkloadsSecret>;
 /** The user workloads Secrets for a given environment. */
@@ -838,12 +838,12 @@ export type ComposerWorkloadTypeEnum =
   | "REDIS";
 /** Information about a single workload. */
 export interface ComposerWorkload {
-  /** Name of a workload. */
-  name?: string | undefined;
   /** Output only. Status of a workload. */
   status?: ComposerWorkloadStatus | undefined;
   /** Type of a workload. */
   type?: ComposerWorkloadTypeEnum | undefined;
+  /** Name of a workload. */
+  name?: string | undefined;
 }
 export type ComposerWorkloadList = Array<ComposerWorkload>;
 /** Response to ListWorkloadsRequest. */
@@ -856,38 +856,38 @@ export interface ListWorkloadsResponse {
 export interface ListProjectsLocationsImageVersionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Whether or not image versions from old releases should be included. */
+  includePastReleases?: boolean | undefined;
   /** List ImageVersions in the given project and location, in the form: "projects/{projectId}/locations/{locationId}" */
   parent: string;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
   /** The maximum number of image_versions to return. */
   pageSize?: number | undefined;
-  /** Whether or not image versions from old releases should be included. */
-  includePastReleases?: boolean | undefined;
 }
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Composer_Date {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
 }
 /** Image Version information */
 export interface ImageVersion {
-  /** Whether this is the default ImageVersion used by Composer during environment creation if no input ImageVersion is specified. */
-  isDefault?: boolean | undefined;
-  /** Whether it is possible to create an environment in the `DEVELOPMENT` mode with the image version. */
-  devModeSupported?: boolean | undefined;
-  /** Whether it is impossible to upgrade an environment running with the image version. */
-  upgradeDisabled?: boolean | undefined;
-  /** Whether it is impossible to create an environment with the image version. */
-  creationDisabled?: boolean | undefined;
-  /** supported python versions */
-  supportedPythonVersions?: StringList | undefined;
   /** The string identifier of the ImageVersion, in the form: "composer-x.y.z-airflow-a.b.c" */
   imageVersionId?: string | undefined;
+  /** supported python versions */
+  supportedPythonVersions?: StringList | undefined;
+  /** Whether it is impossible to create an environment with the image version. */
+  creationDisabled?: boolean | undefined;
+  /** Whether it is impossible to upgrade an environment running with the image version. */
+  upgradeDisabled?: boolean | undefined;
+  /** Whether it is possible to create an environment in the `DEVELOPMENT` mode with the image version. */
+  devModeSupported?: boolean | undefined;
+  /** Whether this is the default ImageVersion used by Composer during environment creation if no input ImageVersion is specified. */
+  isDefault?: boolean | undefined;
   /** The date of the version release. */
   releaseDate?: Composer_Date | undefined;
 }
@@ -902,41 +902,41 @@ export interface ListImageVersionsResponse {
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 /** Request to load a snapshot into a Cloud Composer environment. */
 export interface LoadSnapshotRequest {
+  /** Whether or not to skip setting Airflow overrides when loading the environment's state. */
+  skipAirflowOverridesSetting?: boolean | undefined;
+  /** Whether or not to skip setting environment variables when loading the environment's state. */
+  skipEnvironmentVariablesSetting?: boolean | undefined;
+  /** Optional. Whether or not to skip setting Airflow RBAC configuration when loading the environment's state. */
+  skipAirflowRbacConfigSetting?: boolean | undefined;
   /** Whether or not to skip copying Cloud Storage data when loading the environment's state. */
   skipGcsDataCopying?: boolean | undefined;
   /** Whether or not to skip installing Pypi packages when loading the environment's state. */
   skipPypiPackagesInstallation?: boolean | undefined;
   /** A Cloud Storage path to a snapshot to load, e.g.: "gs://my-bucket/snapshots/project_location_environment_timestamp". */
   snapshotPath?: string | undefined;
-  /** Whether or not to skip setting environment variables when loading the environment's state. */
-  skipEnvironmentVariablesSetting?: boolean | undefined;
-  /** Optional. Whether or not to skip setting Airflow RBAC configuration when loading the environment's state. */
-  skipAirflowRbacConfigSetting?: boolean | undefined;
-  /** Whether or not to skip setting Airflow overrides when loading the environment's state. */
-  skipAirflowOverridesSetting?: boolean | undefined;
 }
 export interface LoadSnapshotProjectsLocationsEnvironmentsRequest extends LoadSnapshotRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -947,21 +947,21 @@ export interface LoadSnapshotProjectsLocationsEnvironmentsRequest extends LoadSn
 export interface PatchProjectsLocationsEnvironmentsRequest extends Omit<Environment, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. A comma-separated list of paths, relative to `Environment`, of fields to update. For example, to set the version of scikit-learn to install in the environment to 0.19.0 and to remove an existing installation of argparse, the `updateMask` parameter would include the following two `paths` values: "config.softwareConfig.pypiPackages.scikit-learn" and "config.softwareConfig.pypiPackages.argparse". The included patch environment would specify the scikit-learn version as follows: { "config":{ "softwareConfig":{ "pypiPackages":{ "scikit-learn":"==0.19.0" } } } } Note that in the above example, any existing PyPI packages other than scikit-learn and argparse will be unaffected. Only one update type may be included in a single request's `updateMask`. For example, one cannot update both the PyPI packages and labels in the same request. However, it is possible to update multiple members of a map field simultaneously in the same request. For example, to set the labels "label1" and "label2" while clearing "label3" (assuming it already exists), one can provide the paths "labels.label1", "labels.label2", and "labels.label3" and populate the patch environment as follows: { "labels":{ "label1":"new-label1-value" "label2":"new-label2-value" } } Note that in the above example, any existing labels that are not included in the `updateMask` will be unaffected. It is also possible to replace an entire map field by providing the map field's path in the `updateMask`. The new value of the field will be that which is provided in the patch environment. For example, to delete all pre-existing user-specified PyPI packages and install botocore at version 1.7.14, the `updateMask` would contain the path "config.softwareConfig.pypiPackages", and the patch environment would be the following: { "config":{ "softwareConfig":{ "pypiPackages":{ "botocore":"==1.7.14" } } } } **Note:** Only the following fields can be updated: * `config.softwareConfig.pypiPackages` * Replace all custom custom PyPI packages. If a replacement package map is not included in `environment`, all custom PyPI packages are cleared. It is an error to provide both this mask and a mask specifying an individual package. * `config.softwareConfig.pypiPackages.`packagename * Update the custom PyPI package *packagename*, preserving other packages. To delete the package, include it in `updateMask`, and omit the mapping for it in `environment.config.softwareConfig.pypiPackages`. It is an error to provide both a mask of this form and the `config.softwareConfig.pypiPackages` mask. * `labels` * Replace all environment labels. If a replacement labels map is not included in `environment`, all labels are cleared. It is an error to provide both this mask and a mask specifying one or more individual labels. * `labels.`labelName * Set the label named *labelName*, while preserving other labels. To delete the label, include it in `updateMask` and omit its mapping in `environment.labels`. It is an error to provide both a mask of this form and the `labels` mask. * `config.nodeCount` * Horizontally scale the number of nodes in the environment. An integer greater than or equal to 3 must be provided in the `config.nodeCount` field. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. * `config.webServerNetworkAccessControl` * Replace the environment's current WebServerNetworkAccessControl. * `config.softwareConfig.airflowConfigOverrides` * Replace all Apache Airflow config overrides. If a replacement config overrides map is not included in `environment`, all config overrides are cleared. It is an error to provide both this mask and a mask specifying one or more individual config overrides. * `config.softwareConfig.airflowConfigOverrides.`section-name * Override the Apache Airflow config property *name* in the section named *section*, preserving other properties. To delete the property override, include it in `updateMask` and omit its mapping in `environment.config.softwareConfig.airflowConfigOverrides`. It is an error to provide both a mask of this form and the `config.softwareConfig.airflowConfigOverrides` mask. * `config.softwareConfig.envVariables` * Replace all environment variables. If a replacement environment variable map is not included in `environment`, all custom environment variables are cleared. * `config.softwareConfig.imageVersion` * Upgrade the version of the environment in-place. Refer to `SoftwareConfig.image_version` for information on how to format the new image version. Additionally, the new image version cannot effect a version downgrade, and must match the current image version's Composer and Airflow major versions. Consult the [Cloud Composer version list](/composer/docs/concepts/versioning/composer-versions) for valid values. * `config.softwareConfig.schedulerCount` * Horizontally scale the number of schedulers in Airflow. A positive integer not greater than the number of nodes must be provided in the `config.softwareConfig.schedulerCount` field. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-2.*.*. * `config.softwareConfig.cloudDataLineageIntegration` * Configuration for Cloud Data Lineage integration. * `config.databaseConfig.machineType` * Cloud SQL machine type used by Airflow database. It has to be one of: db-n1-standard-2, db-n1-standard-4, db-n1-standard-8 or db-n1-standard-16. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. * `config.webServerConfig.machineType` * Machine type on which Airflow web server is running. It has to be one of: composer-n1-webserver-2, composer-n1-webserver-4 or composer-n1-webserver-8. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. * `config.maintenanceWindow` * Maintenance window during which Cloud Composer components may be under maintenance. * `config.workloadsConfig` * The workloads configuration settings for the GKE cluster associated with the Cloud Composer environment. Supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. * `config.environmentSize` * The size of the Cloud Composer environment. Supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
-  updateMask?: string | undefined;
   /** The relative resource name of the environment to update, in the form: "projects/{projectId}/locations/{locationId}/environments/{environmentId}" */
   name: string;
+  /** Required. A comma-separated list of paths, relative to `Environment`, of fields to update. For example, to set the version of scikit-learn to install in the environment to 0.19.0 and to remove an existing installation of argparse, the `updateMask` parameter would include the following two `paths` values: "config.softwareConfig.pypiPackages.scikit-learn" and "config.softwareConfig.pypiPackages.argparse". The included patch environment would specify the scikit-learn version as follows: { "config":{ "softwareConfig":{ "pypiPackages":{ "scikit-learn":"==0.19.0" } } } } Note that in the above example, any existing PyPI packages other than scikit-learn and argparse will be unaffected. Only one update type may be included in a single request's `updateMask`. For example, one cannot update both the PyPI packages and labels in the same request. However, it is possible to update multiple members of a map field simultaneously in the same request. For example, to set the labels "label1" and "label2" while clearing "label3" (assuming it already exists), one can provide the paths "labels.label1", "labels.label2", and "labels.label3" and populate the patch environment as follows: { "labels":{ "label1":"new-label1-value" "label2":"new-label2-value" } } Note that in the above example, any existing labels that are not included in the `updateMask` will be unaffected. It is also possible to replace an entire map field by providing the map field's path in the `updateMask`. The new value of the field will be that which is provided in the patch environment. For example, to delete all pre-existing user-specified PyPI packages and install botocore at version 1.7.14, the `updateMask` would contain the path "config.softwareConfig.pypiPackages", and the patch environment would be the following: { "config":{ "softwareConfig":{ "pypiPackages":{ "botocore":"==1.7.14" } } } } **Note:** Only the following fields can be updated: * `config.softwareConfig.pypiPackages` * Replace all custom custom PyPI packages. If a replacement package map is not included in `environment`, all custom PyPI packages are cleared. It is an error to provide both this mask and a mask specifying an individual package. * `config.softwareConfig.pypiPackages.`packagename * Update the custom PyPI package *packagename*, preserving other packages. To delete the package, include it in `updateMask`, and omit the mapping for it in `environment.config.softwareConfig.pypiPackages`. It is an error to provide both a mask of this form and the `config.softwareConfig.pypiPackages` mask. * `labels` * Replace all environment labels. If a replacement labels map is not included in `environment`, all labels are cleared. It is an error to provide both this mask and a mask specifying one or more individual labels. * `labels.`labelName * Set the label named *labelName*, while preserving other labels. To delete the label, include it in `updateMask` and omit its mapping in `environment.labels`. It is an error to provide both a mask of this form and the `labels` mask. * `config.nodeCount` * Horizontally scale the number of nodes in the environment. An integer greater than or equal to 3 must be provided in the `config.nodeCount` field. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. * `config.webServerNetworkAccessControl` * Replace the environment's current WebServerNetworkAccessControl. * `config.softwareConfig.airflowConfigOverrides` * Replace all Apache Airflow config overrides. If a replacement config overrides map is not included in `environment`, all config overrides are cleared. It is an error to provide both this mask and a mask specifying one or more individual config overrides. * `config.softwareConfig.airflowConfigOverrides.`section-name * Override the Apache Airflow config property *name* in the section named *section*, preserving other properties. To delete the property override, include it in `updateMask` and omit its mapping in `environment.config.softwareConfig.airflowConfigOverrides`. It is an error to provide both a mask of this form and the `config.softwareConfig.airflowConfigOverrides` mask. * `config.softwareConfig.envVariables` * Replace all environment variables. If a replacement environment variable map is not included in `environment`, all custom environment variables are cleared. * `config.softwareConfig.imageVersion` * Upgrade the version of the environment in-place. Refer to `SoftwareConfig.image_version` for information on how to format the new image version. Additionally, the new image version cannot effect a version downgrade, and must match the current image version's Composer and Airflow major versions. Consult the [Cloud Composer version list](/composer/docs/concepts/versioning/composer-versions) for valid values. * `config.softwareConfig.schedulerCount` * Horizontally scale the number of schedulers in Airflow. A positive integer not greater than the number of nodes must be provided in the `config.softwareConfig.schedulerCount` field. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-2.*.*. * `config.softwareConfig.cloudDataLineageIntegration` * Configuration for Cloud Data Lineage integration. * `config.databaseConfig.machineType` * Cloud SQL machine type used by Airflow database. It has to be one of: db-n1-standard-2, db-n1-standard-4, db-n1-standard-8 or db-n1-standard-16. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. * `config.webServerConfig.machineType` * Machine type on which Airflow web server is running. It has to be one of: composer-n1-webserver-2, composer-n1-webserver-4 or composer-n1-webserver-8. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*. * `config.maintenanceWindow` * Maintenance window during which Cloud Composer components may be under maintenance. * `config.workloadsConfig` * The workloads configuration settings for the GKE cluster associated with the Cloud Composer environment. Supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. * `config.environmentSize` * The size of the Cloud Composer environment. Supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer. */
+  updateMask?: string | undefined;
 }
 /** Poll Airflow Command request. */
 export interface PollAirflowCommandRequest {
-  /** The unique ID of the command execution. */
-  executionId?: string | undefined;
   /** The name of the pod where the command is executed. */
   pod?: string | undefined;
-  /** The namespace of the pod where the command is executed. */
-  podNamespace?: string | undefined;
   /** Line number from which new logs should be fetched. */
   nextLineNumber?: number | undefined;
+  /** The namespace of the pod where the command is executed. */
+  podNamespace?: string | undefined;
+  /** The unique ID of the command execution. */
+  executionId?: string | undefined;
 }
 export interface PollAirflowCommandProjectsLocationsEnvironmentsRequest extends PollAirflowCommandRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1030,10 +1030,10 @@ export interface StopAirflowCommandRequest {
   executionId?: string | undefined;
   /** The namespace of the pod where the command is executed. */
   podNamespace?: string | undefined;
-  /** If true, the execution is terminated forcefully (SIGKILL). If false, the execution is stopped gracefully, giving it time for cleanup. */
-  force?: boolean | undefined;
   /** The name of the pod where the command is executed. */
   pod?: string | undefined;
+  /** If true, the execution is terminated forcefully (SIGKILL). If false, the execution is stopped gracefully, giving it time for cleanup. */
+  force?: boolean | undefined;
 }
 export interface StopAirflowCommandProjectsLocationsEnvironmentsRequest extends StopAirflowCommandRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1043,10 +1043,10 @@ export interface StopAirflowCommandProjectsLocationsEnvironmentsRequest extends 
 }
 /** Response to StopAirflowCommandRequest. */
 export interface StopAirflowCommandResponse {
-  /** Whether the execution is still running. */
-  isDone?: boolean | undefined;
   /** Output message from stopping execution request. */
   output?: StringList | undefined;
+  /** Whether the execution is still running. */
+  isDone?: boolean | undefined;
 }
 export interface UpdateProjectsLocationsEnvironmentsUserWorkloadsConfigMapsRequest extends Omit<
   UserWorkloadsConfigMap,
@@ -1875,8 +1875,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           command: S.optional(S.String),
-          subcommand: S.optional(S.String),
           parameters: S.optional(__S(896, __c28, 0)),
+          subcommand: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecuteAirflowCommandRequest" });
     case 1:
@@ -1900,8 +1900,8 @@ function __c3(j: number): any {
         S.Struct({
           executionId: S.optional(S.String),
           error: S.optional(S.String),
-          pod: S.optional(S.String),
           podNamespace: S.optional(S.String),
+          pod: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecuteAirflowCommandResponse" });
   }
@@ -1924,9 +1924,9 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          isFailoverReplicaAvailable: S.optional(S.Boolean),
           primaryGceZone: S.optional(S.String),
           secondaryGceZone: S.optional(S.String),
+          isFailoverReplicaAvailable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "FetchDatabasePropertiesResponse" });
   }
@@ -2023,9 +2023,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2039,8 +2039,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           environments: S.optional(__S(321, __c10, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEnvironmentsResponse" });
   }
@@ -2051,8 +2051,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2067,8 +2067,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          userWorkloadsConfigMaps: S.optional(__S(353, __c11, 1)),
           nextPageToken: S.optional(S.String),
+          userWorkloadsConfigMaps: S.optional(__S(353, __c11, 1)),
         }),
       ).annotate({ identifier: "ListUserWorkloadsConfigMapsResponse" });
   }
@@ -2079,9 +2079,9 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2130,9 +2130,9 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           status: S.optional(__S(417, __c13, 1)),
           type: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ComposerWorkload" });
     case 3:
@@ -2152,10 +2152,10 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          includePastReleases: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          includePastReleases: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2167,20 +2167,20 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          year: S.optional(S.Number),
-          month: S.optional(S.Number),
           day: S.optional(S.Number),
+          month: S.optional(S.Number),
+          year: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Composer_Date" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          isDefault: S.optional(S.Boolean),
-          devModeSupported: S.optional(S.Boolean),
-          upgradeDisabled: S.optional(S.Boolean),
-          creationDisabled: S.optional(S.Boolean),
-          supportedPythonVersions: S.optional(__S(896, __c28, 0)),
           imageVersionId: S.optional(S.String),
+          supportedPythonVersions: S.optional(__S(896, __c28, 0)),
+          creationDisabled: S.optional(S.Boolean),
+          upgradeDisabled: S.optional(S.Boolean),
+          devModeSupported: S.optional(S.Boolean),
+          isDefault: S.optional(S.Boolean),
           releaseDate: S.optional(__S(449, __c14, 1)),
         }),
       ).annotate({ identifier: "ImageVersion" });
@@ -2201,11 +2201,11 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2219,9 +2219,9 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(896, __c28, 0)),
           nextPageToken: S.optional(S.String),
           operations: S.optional(__S(481, __c15, 1)),
+          unreachable: S.optional(__S(896, __c28, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2231,12 +2231,12 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          skipAirflowOverridesSetting: S.optional(S.Boolean),
+          skipEnvironmentVariablesSetting: S.optional(S.Boolean),
+          skipAirflowRbacConfigSetting: S.optional(S.Boolean),
           skipGcsDataCopying: S.optional(S.Boolean),
           skipPypiPackagesInstallation: S.optional(S.Boolean),
           snapshotPath: S.optional(S.String),
-          skipEnvironmentVariablesSetting: S.optional(S.Boolean),
-          skipAirflowRbacConfigSetting: S.optional(S.Boolean),
-          skipAirflowOverridesSetting: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LoadSnapshotRequest" });
     case 1:
@@ -2265,8 +2265,8 @@ function __c17(j: number): any {
           __S(968, __c30, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2283,10 +2283,10 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          executionId: S.optional(S.String),
           pod: S.optional(S.String),
-          podNamespace: S.optional(S.String),
           nextLineNumber: S.optional(S.Number),
+          podNamespace: S.optional(S.String),
+          executionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PollAirflowCommandRequest" });
     case 1:
@@ -2400,8 +2400,8 @@ function __c22(j: number): any {
         S.Struct({
           executionId: S.optional(S.String),
           podNamespace: S.optional(S.String),
-          force: S.optional(S.Boolean),
           pod: S.optional(S.String),
+          force: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "StopAirflowCommandRequest" });
     case 1:
@@ -2423,8 +2423,8 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          isDone: S.optional(S.Boolean),
           output: S.optional(__S(896, __c28, 0)),
+          isDone: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "StopAirflowCommandResponse" });
   }
@@ -2514,11 +2514,11 @@ function __c26(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           error: S.optional(__S(834, __c26, 2)),
           metadata: S.optional(__S(832, __c26, 0)),
-          response: S.optional(__S(832, __c26, 0)),
-          name: S.optional(S.String),
           done: S.optional(S.Boolean),
+          response: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2554,256 +2554,227 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cpu: S.optional(S.Number),
-          memoryGb: S.optional(S.Number),
-          storageGb: S.optional(S.Number),
+          members: S.optional(__S(896, __c28, 0)),
+          role: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WebServerResource" });
+      ).annotate({ identifier: "AirflowRbacBinding" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cpu: S.optional(S.Number),
-          storageGb: S.optional(S.Number),
-          memoryGb: S.optional(S.Number),
-          count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DagProcessorResource" });
+      return S.Array(__S(928, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.Number),
-          cpu: S.optional(S.Number),
-          storageGb: S.optional(S.Number),
-          memoryGb: S.optional(S.Number),
+          bindings: S.optional(__S(929, __c29, 1)),
         }),
-      ).annotate({ identifier: "SchedulerResource" });
+      ).annotate({ identifier: "AirflowRbacConfig" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          cpu: S.optional(S.Number),
-          memoryGb: S.optional(S.Number),
-          minCount: S.optional(S.Number),
-          maxCount: S.optional(S.Number),
-          storageGb: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "WorkerResource" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-          memoryGb: S.optional(S.Number),
-          cpu: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "TriggererResource" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          webServer: S.optional(__S(928, __c29, 0)),
-          dagProcessor: S.optional(__S(929, __c29, 1)),
-          scheduler: S.optional(__S(930, __c29, 2)),
-          worker: S.optional(__S(931, __c29, 3)),
-          triggerer: S.optional(__S(932, __c29, 4)),
-        }),
-      ).annotate({ identifier: "WorkloadsConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(S.String),
-          recurrence: S.optional(S.String),
-          endTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MaintenanceWindow" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          storageMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TaskLogsRetentionConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          retentionDays: S.optional(S.Number),
-          retentionMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AirflowMetadataRetentionPolicyConfig" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          airflowDatabaseRetentionDays: S.optional(S.Number),
-          taskLogsRetentionConfig: S.optional(__S(935, __c29, 7)),
-          airflowMetadataRetentionConfig: S.optional(__S(936, __c29, 8)),
-        }),
-      ).annotate({ identifier: "DataRetentionConfig" });
-    case 10:
       return S.suspend(() =>
         S.Struct({
           imageVersion: S.optional(S.String),
           lastActiveTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImageVersionRollbackTarget" });
+    case 4:
+      return S.Array(__S(931, __c29, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CloudDataLineageIntegration" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          schedulerCount: S.optional(S.Number),
+          auditLogsReplicationMode: S.optional(S.String),
+          imageVersion: S.optional(S.String),
+          envVariables: S.optional(__S(992, __c31, 0)),
+          airflowRbacConfig: S.optional(__S(930, __c29, 2)),
+          airflowConfigOverrides: S.optional(__S(992, __c31, 0)),
+          pypiPackages: S.optional(__S(992, __c31, 0)),
+          imageVersionRollbackTargets: S.optional(__S(932, __c29, 4)),
+          pythonVersion: S.optional(S.String),
+          cloudDataLineageIntegration: S.optional(__S(933, __c29, 5)),
+          webServerPluginsMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SoftwareConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          kubernetesServiceAccount: S.optional(S.String),
+          googleServiceAccount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserWorkloadsServiceAccount" });
+    case 8:
+      return S.Array(__S(935, __c29, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccounts: S.optional(__S(936, __c29, 8)),
+        }),
+      ).annotate({ identifier: "UserWorkloadsConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          cidrBlock: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CidrBlock" });
     case 11:
       return S.Array(__S(938, __c29, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
+          cidrBlocks: S.optional(__S(939, __c29, 11)),
         }),
-      ).annotate({ identifier: "CloudDataLineageIntegration" });
+      ).annotate({ identifier: "MasterAuthorizedNetworksConfig" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(S.String),
-          members: S.optional(__S(896, __c28, 0)),
+          retentionMode: S.optional(S.String),
+          retentionDays: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "AirflowRbacBinding" });
+      ).annotate({ identifier: "AirflowMetadataRetentionPolicyConfig" });
     case 14:
-      return S.Array(__S(941, __c29, 13));
+      return S.suspend(() =>
+        S.Struct({
+          storageMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TaskLogsRetentionConfig" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(942, __c29, 14)),
+          airflowMetadataRetentionConfig: S.optional(__S(941, __c29, 13)),
+          taskLogsRetentionConfig: S.optional(__S(942, __c29, 14)),
+          airflowDatabaseRetentionDays: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "AirflowRbacConfig" });
+      ).annotate({ identifier: "DataRetentionConfig" });
     case 16:
-      return S.suspend(() =>
-        S.Struct({
-          schedulerCount: S.optional(S.Number),
-          imageVersion: S.optional(S.String),
-          pypiPackages: S.optional(__S(992, __c31, 0)),
-          envVariables: S.optional(__S(992, __c31, 0)),
-          imageVersionRollbackTargets: S.optional(__S(939, __c29, 11)),
-          webServerPluginsMode: S.optional(S.String),
-          pythonVersion: S.optional(S.String),
-          auditLogsReplicationMode: S.optional(S.String),
-          airflowConfigOverrides: S.optional(__S(992, __c31, 0)),
-          cloudDataLineageIntegration: S.optional(__S(940, __c29, 12)),
-          airflowRbacConfig: S.optional(__S(943, __c29, 15)),
-        }),
-      ).annotate({ identifier: "SoftwareConfig" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          timeZone: S.optional(S.String),
-          resumptionSchedules: S.optional(__S(896, __c28, 0)),
-          hibernationSchedules: S.optional(__S(896, __c28, 0)),
-        }),
-      ).annotate({ identifier: "ScheduledHibernationConfig" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          googleServiceAccount: S.optional(S.String),
-          kubernetesServiceAccount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserWorkloadsServiceAccount" });
-    case 19:
-      return S.Array(__S(946, __c29, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          serviceAccounts: S.optional(__S(947, __c29, 19)),
-        }),
-      ).annotate({ identifier: "UserWorkloadsConfig" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          enablePrivateEndpoint: S.optional(S.Boolean),
-          masterIpv4CidrBlock: S.optional(S.String),
-          masterIpv4ReservedRange: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PrivateClusterConfig" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          connectionType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NetworkingConfig" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          cloudComposerNetworkIpv4CidrBlock: S.optional(S.String),
-          enablePrivatelyUsedPublicIps: S.optional(S.Boolean),
-          networkingType: S.optional(S.String),
-          webServerIpv4ReservedRange: S.optional(S.String),
-          cloudSqlIpv4CidrBlock: S.optional(S.String),
-          cloudComposerConnectionSubnetwork: S.optional(S.String),
-          enablePrivateBuildsOnly: S.optional(S.Boolean),
-          enablePrivateEnvironment: S.optional(S.Boolean),
-          cloudComposerNetworkIpv4ReservedRange: S.optional(S.String),
-          privateClusterConfig: S.optional(__S(949, __c29, 21)),
-          networkingConfig: S.optional(__S(950, __c29, 22)),
-          webServerIpv4CidrBlock: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PrivateEnvironmentConfig" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          cloudRunFunctionsRouting: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TrafficRoutingConfig" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          clusterSecondaryRangeName: S.optional(S.String),
-          servicesIpv4CidrBlock: S.optional(S.String),
-          clusterIpv4CidrBlock: S.optional(S.String),
-          servicesSecondaryRangeName: S.optional(S.String),
-          useIpAliases: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "IPAllocationPolicy" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          enableIpMasqAgent: S.optional(S.Boolean),
-          composerInternalIpv4CidrBlock: S.optional(S.String),
-          machineType: S.optional(S.String),
-          trafficRoutingConfig: S.optional(__S(952, __c29, 24)),
-          serviceAccount: S.optional(S.String),
-          composerNetworkAttachment: S.optional(S.String),
-          network: S.optional(S.String),
-          maxPodsPerNode: S.optional(S.Number),
-          location: S.optional(S.String),
-          diskSizeGb: S.optional(S.Number),
-          oauthScopes: S.optional(__S(896, __c28, 0)),
-          subnetwork: S.optional(S.String),
-          ipAllocationPolicy: S.optional(__S(953, __c29, 25)),
-          tags: S.optional(__S(896, __c28, 0)),
-        }),
-      ).annotate({ identifier: "NodeConfig" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          machineType: S.optional(S.String),
-          zone: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DatabaseConfig" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          timeZone: S.optional(S.String),
-          snapshotLocation: S.optional(S.String),
-          snapshotCreationSchedule: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ScheduledSnapshotsConfig" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          scheduledSnapshotsConfig: S.optional(__S(956, __c29, 28)),
-        }),
-      ).annotate({ identifier: "RecoveryConfig" });
-    case 30:
       return S.suspend(() =>
         S.Struct({
           kmsKeyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "EncryptionConfig" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          resumptionSchedules: S.optional(__S(896, __c28, 0)),
+          enabled: S.optional(S.Boolean),
+          hibernationSchedules: S.optional(__S(896, __c28, 0)),
+          timeZone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScheduledHibernationConfig" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          masterIpv4ReservedRange: S.optional(S.String),
+          enablePrivateEndpoint: S.optional(S.Boolean),
+          masterIpv4CidrBlock: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PrivateClusterConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          connectionType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetworkingConfig" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          cloudComposerConnectionSubnetwork: S.optional(S.String),
+          enablePrivatelyUsedPublicIps: S.optional(S.Boolean),
+          cloudComposerNetworkIpv4CidrBlock: S.optional(S.String),
+          privateClusterConfig: S.optional(__S(946, __c29, 18)),
+          enablePrivateEnvironment: S.optional(S.Boolean),
+          enablePrivateBuildsOnly: S.optional(S.Boolean),
+          cloudSqlIpv4CidrBlock: S.optional(S.String),
+          networkingType: S.optional(S.String),
+          webServerIpv4CidrBlock: S.optional(S.String),
+          networkingConfig: S.optional(__S(947, __c29, 19)),
+          cloudComposerNetworkIpv4ReservedRange: S.optional(S.String),
+          webServerIpv4ReservedRange: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PrivateEnvironmentConfig" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          recurrence: S.optional(S.String),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MaintenanceWindow" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          timeZone: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          snapshotLocation: S.optional(S.String),
+          snapshotCreationSchedule: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScheduledSnapshotsConfig" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          scheduledSnapshotsConfig: S.optional(__S(950, __c29, 22)),
+        }),
+      ).annotate({ identifier: "RecoveryConfig" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String),
+          machineType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DatabaseConfig" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AllowedIpRange" });
+    case 26:
+      return S.Array(__S(953, __c29, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          allowedIpRanges: S.optional(__S(954, __c29, 26)),
+        }),
+      ).annotate({ identifier: "WebServerNetworkAccessControl" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          storageGb: S.optional(S.Number),
+          cpu: S.optional(S.Number),
+          memoryGb: S.optional(S.Number),
+          maxCount: S.optional(S.Number),
+          minCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "WorkerResource" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          memoryGb: S.optional(S.Number),
+          count: S.optional(S.Number),
+          cpu: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TriggererResource" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          memoryGb: S.optional(S.Number),
+          storageGb: S.optional(S.Number),
+          cpu: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SchedulerResource" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          machineType: S.optional(S.String),
+          memoryGb: S.optional(S.Number),
+          cpu: S.optional(S.Number),
+          storageGb: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "WebServerConfig" });
+      ).annotate({ identifier: "WebServerResource" });
   }
 }
 function __c30(j: number): any {
@@ -2811,58 +2782,87 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          cidrBlock: S.optional(S.String),
+          cpu: S.optional(S.Number),
+          count: S.optional(S.Number),
+          memoryGb: S.optional(S.Number),
+          storageGb: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "CidrBlock" });
+      ).annotate({ identifier: "DagProcessorResource" });
     case 1:
-      return S.Array(__S(960, __c30, 0));
+      return S.suspend(() =>
+        S.Struct({
+          worker: S.optional(__S(956, __c29, 28)),
+          triggerer: S.optional(__S(957, __c29, 29)),
+          scheduler: S.optional(__S(958, __c29, 30)),
+          webServer: S.optional(__S(959, __c29, 31)),
+          dagProcessor: S.optional(__S(960, __c30, 0)),
+        }),
+      ).annotate({ identifier: "WorkloadsConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cidrBlocks: S.optional(__S(961, __c30, 1)),
-          enabled: S.optional(S.Boolean),
+          cloudRunFunctionsRouting: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MasterAuthorizedNetworksConfig" });
+      ).annotate({ identifier: "TrafficRoutingConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          value: S.optional(S.String),
+          servicesIpv4CidrBlock: S.optional(S.String),
+          servicesSecondaryRangeName: S.optional(S.String),
+          useIpAliases: S.optional(S.Boolean),
+          clusterSecondaryRangeName: S.optional(S.String),
+          clusterIpv4CidrBlock: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AllowedIpRange" });
+      ).annotate({ identifier: "IPAllocationPolicy" });
     case 4:
-      return S.Array(__S(963, __c30, 3));
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(S.String),
+          network: S.optional(S.String),
+          composerInternalIpv4CidrBlock: S.optional(S.String),
+          oauthScopes: S.optional(__S(896, __c28, 0)),
+          composerNetworkAttachment: S.optional(S.String),
+          tags: S.optional(__S(896, __c28, 0)),
+          trafficRoutingConfig: S.optional(__S(962, __c30, 2)),
+          serviceAccount: S.optional(S.String),
+          enableIpMasqAgent: S.optional(S.Boolean),
+          ipAllocationPolicy: S.optional(__S(963, __c30, 3)),
+          maxPodsPerNode: S.optional(S.Number),
+          diskSizeGb: S.optional(S.Number),
+          subnetwork: S.optional(S.String),
+          machineType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NodeConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          allowedIpRanges: S.optional(__S(964, __c30, 4)),
+          machineType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WebServerNetworkAccessControl" });
+      ).annotate({ identifier: "WebServerConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          workloadsConfig: S.optional(__S(933, __c29, 5)),
-          maintenanceWindow: S.optional(__S(934, __c29, 6)),
-          dataRetentionConfig: S.optional(__S(937, __c29, 9)),
-          softwareConfig: S.optional(__S(944, __c29, 16)),
-          environmentSize: S.optional(S.String),
-          dagGcsPrefix: S.optional(S.String),
-          airflowByoidUri: S.optional(S.String),
-          scheduledHibernationConfig: S.optional(__S(945, __c29, 17)),
-          userWorkloadsConfig: S.optional(__S(948, __c29, 20)),
-          privateEnvironmentConfig: S.optional(__S(951, __c29, 23)),
-          nodeConfig: S.optional(__S(954, __c29, 26)),
+          softwareConfig: S.optional(__S(934, __c29, 6)),
           airflowUri: S.optional(S.String),
-          databaseConfig: S.optional(__S(955, __c29, 27)),
-          recoveryConfig: S.optional(__S(957, __c29, 29)),
-          nodeCount: S.optional(S.Number),
-          resilienceMode: S.optional(S.String),
-          encryptionConfig: S.optional(__S(958, __c29, 30)),
+          userWorkloadsConfig: S.optional(__S(937, __c29, 9)),
           gkeCluster: S.optional(S.String),
-          webServerConfig: S.optional(__S(959, __c29, 31)),
-          masterAuthorizedNetworksConfig: S.optional(__S(962, __c30, 2)),
-          webServerNetworkAccessControl: S.optional(__S(965, __c30, 5)),
+          masterAuthorizedNetworksConfig: S.optional(__S(940, __c29, 12)),
+          dataRetentionConfig: S.optional(__S(943, __c29, 15)),
+          encryptionConfig: S.optional(__S(944, __c29, 16)),
+          scheduledHibernationConfig: S.optional(__S(945, __c29, 17)),
+          dagGcsPrefix: S.optional(S.String),
+          nodeCount: S.optional(S.Number),
+          environmentSize: S.optional(S.String),
+          airflowByoidUri: S.optional(S.String),
+          privateEnvironmentConfig: S.optional(__S(948, __c29, 20)),
+          maintenanceWindow: S.optional(__S(949, __c29, 21)),
+          recoveryConfig: S.optional(__S(951, __c29, 23)),
+          resilienceMode: S.optional(S.String),
+          databaseConfig: S.optional(__S(952, __c29, 24)),
+          webServerNetworkAccessControl: S.optional(__S(955, __c29, 27)),
+          workloadsConfig: S.optional(__S(961, __c30, 1)),
+          nodeConfig: S.optional(__S(964, __c30, 4)),
+          webServerConfig: S.optional(__S(965, __c30, 5)),
         }),
       ).annotate({ identifier: "EnvironmentConfig" });
     case 7:
@@ -2874,17 +2874,17 @@ function __c30(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          satisfiesPzi: S.optional(S.Boolean),
-          config: S.optional(__S(966, __c30, 6)),
-          name: S.optional(S.String),
-          uuid: S.optional(S.String),
-          mode: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          storageConfig: S.optional(__S(967, __c30, 7)),
           createTime: S.optional(S.String),
-          state: S.optional(S.String),
+          uuid: S.optional(S.String),
           labels: S.optional(__S(992, __c31, 0)),
           updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
+          satisfiesPzi: S.optional(S.Boolean),
+          config: S.optional(__S(966, __c30, 6)),
+          storageConfig: S.optional(__S(967, __c30, 7)),
+          state: S.optional(S.String),
+          mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Environment" });
   }
@@ -2922,8 +2922,8 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(992, __c31, 0)),
           name: S.optional(S.String),
+          data: S.optional(__S(992, __c31, 0)),
         }),
       ).annotate({ identifier: "UserWorkloadsConfigMap" });
   }
@@ -2954,8 +2954,8 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          data: S.optional(__S(992, __c31, 0)),
           name: S.optional(S.String),
+          data: S.optional(__S(992, __c31, 0)),
         }),
       ).annotate({ identifier: "UserWorkloadsSecret" });
   }
