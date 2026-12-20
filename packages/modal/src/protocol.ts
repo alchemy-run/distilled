@@ -15,12 +15,16 @@
 
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import { grpcProtocol } from "@distilled.cloud/core/protocol-grpc";
-import type { RestErrorEnvelope } from "@distilled.cloud/core/protocol-rest";
-import { unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
+import {
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import { descriptors } from "./descriptors.ts";
 import { UnknownModalError, ModalParseError, type ModalServiceError } from "./errors.ts";
 
@@ -53,10 +57,15 @@ export const LIBMODAL_JS_VERSION = "0.11.1";
  * `API.OperationMethod<I, O, ModalOpError, ModalOpContext>` explicitly so
  * the compiler never infers these back out of the schema generics.
  */
-export type ModalOpError = ModalServiceError | ErrorOf<typeof ModalProtocol>;
+export type ModalOpError =
+  | ModalServiceError
+  | ErrorOf<typeof ModalProtocol | typeof ModalPublicProtocol>;
 
-/** Context (requirements) shared by every generated Modal operation. */
+/** Context (requirements) of every Modal operation that sends credentials. */
 export type ModalOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the browser token flow, which sends no credentials. */
+export type ModalPublicOpContext = HttpClient.HttpClient;
 
 const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   if (body === null || typeof body !== "object") return undefined;
@@ -69,6 +78,21 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
         : undefined;
   const code = typeof b.code === "string" || typeof b.code === "number" ? b.code : undefined;
   return { code, message };
+};
+
+const clientHeaders = (clientType: string) => ({
+  "x-modal-client-type": clientType,
+  "x-modal-client-version": CLIENT_VERSION,
+  "x-modal-libmodal-version": `modal-js/${LIBMODAL_JS_VERSION}`,
+});
+
+const failures = {
+  errorEnvelope,
+  // Modal's own client accepts messages up to 100 MiB (libmodal
+  // `grpc.max_receive_message_length`).
+  maxMessageBytes: 100 * 1024 * 1024,
+  unknownError: (info: RestErrorInfo) => new UnknownModalError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new ModalParseError({ body, cause }),
 };
 
 export const ModalProtocol = /*@__PURE__*/ grpcProtocol({
@@ -85,24 +109,22 @@ export const ModalProtocol = /*@__PURE__*/ grpcProtocol({
           creds.authToken !== undefined
           ? { "x-modal-auth-token": Redacted.value(creds.authToken) }
           : {}
-        : Redacted.value(creds.tokenId) === ""
-          ? // Anonymous (see `anonymous`): the token flow runs before a token exists.
-            {}
-          : {
-              "x-modal-token-id": Redacted.value(creds.tokenId),
-              "x-modal-token-secret": Redacted.value(creds.tokenSecret),
-              ...(creds.authToken !== undefined
-                ? { "x-modal-auth-token": Redacted.value(creds.authToken) }
-                : {}),
-            }),
-    "x-modal-client-type": creds.container ? CLIENT_TYPE_CONTAINER : CLIENT_TYPE_LIBMODAL_JS,
-    "x-modal-client-version": CLIENT_VERSION,
-    "x-modal-libmodal-version": `modal-js/${LIBMODAL_JS_VERSION}`,
+        : {
+            "x-modal-token-id": Redacted.value(creds.tokenId),
+            "x-modal-token-secret": Redacted.value(creds.tokenSecret),
+            ...(creds.authToken !== undefined
+              ? { "x-modal-auth-token": Redacted.value(creds.authToken) }
+              : {}),
+          }),
+    ...clientHeaders(creds.container ? CLIENT_TYPE_CONTAINER : CLIENT_TYPE_LIBMODAL_JS),
   }),
-  errorEnvelope,
-  // Modal's own client accepts messages up to 100 MiB (libmodal
-  // `grpc.max_receive_message_length`).
-  maxMessageBytes: 100 * 1024 * 1024,
-  unknownError: (info) => new UnknownModalError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new ModalParseError({ body, cause }),
+  ...failures,
+});
+
+export const ModalPublicProtocol = /*@__PURE__*/ grpcProtocol({
+  descriptors,
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => clientHeaders(CLIENT_TYPE_LIBMODAL_JS),
+  ...failures,
 });
