@@ -30,28 +30,28 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 
 ## Folders, dashboards, playlists and preferences
 
-Grafana has moved these from `/api` to versioned `/apis` groups. Each stable group version is its own module:
+Grafana has moved these from `/api` to versioned `/apis` groups. Each stable group version is its own module, named after the group when it has one stable version:
 
 | Module | Group |
 | --- | --- |
-| `@distilled.cloud/grafana/folder_v1` | `folder.grafana.app/v1` |
+| `@distilled.cloud/grafana/folder` | `folder.grafana.app/v1` |
 | `@distilled.cloud/grafana/dashboard_v1` | `dashboard.grafana.app/v1` |
 | `@distilled.cloud/grafana/dashboard_v2` | `dashboard.grafana.app/v2` |
-| `@distilled.cloud/grafana/playlist_v1` | `playlist.grafana.app/v1` |
-| `@distilled.cloud/grafana/preferences_v1` | `preferences.grafana.app/v1` |
+| `@distilled.cloud/grafana/playlist` | `playlist.grafana.app/v1` |
+| `@distilled.cloud/grafana/preferences` | `preferences.grafana.app/v1` |
 
 Every call takes the `namespace` it goes to: `default` for organization 1, `org-<id>` for another organization, `stacks-<stack id>` on Grafana Cloud.
 
 ```ts
-import * as FolderV1 from "@distilled.cloud/grafana/folder_v1";
+import * as Folder from "@distilled.cloud/grafana/folder";
 
-const folder = yield* FolderV1.createFolder({
+const folder = yield* Folder.createFolder({
   namespace: "default",
   metadata: { name: "team-a" },
   spec: { title: "Team A" },
 });
 
-yield* FolderV1.replaceFolder({
+yield* Folder.replaceFolder({
   namespace: "default",
   name: "team-a",
   metadata: { name: "team-a", resourceVersion: folder.metadata.resourceVersion },
@@ -62,7 +62,7 @@ yield* FolderV1.replaceFolder({
 An `update*` operation takes its patch type as `contentType`. For a merge patch, set the fields to change; `null` removes one. A JSON patch goes in `patch`:
 
 ```ts
-yield* FolderV1.updateFolder({
+yield* Folder.updateFolder({
   namespace: "default",
   name: "team-a",
   contentType: "application/merge-patch+json",
@@ -76,7 +76,7 @@ yield* FolderV1.updateFolder({
 
 Grafana marks an `/apis` group version alpha (`v0alpha1`) or beta (`v1beta1`) while it may still change. Those modules are under `unstable/`, named the same way, such as `@distilled.cloud/grafana/unstable/alerting_rules_v1beta1` (`rules.alerting.grafana.app/v1beta1`) and `@distilled.cloud/grafana/unstable/dashboard_v2beta1`.
 
-The search and trash operations of the stable groups are under `unstable/` too, because they take and return the alpha `search.grafana.app/v0alpha1` types. For example, `@distilled.cloud/grafana/unstable/folder_v1` has `searchFolders`. A search needs `apiVersion: "search.grafana.app/v0alpha1"` and `kind: "SearchQuery"`.
+The search and trash operations of the stable groups are under `unstable/` too, because they take and return the alpha `search.grafana.app/v0alpha1` types. For example, `@distilled.cloud/grafana/unstable/folder` has `searchFolders`. A search needs `apiVersion: "search.grafana.app/v0alpha1"` and `kind: "SearchQuery"`.
 
 ## Auth
 

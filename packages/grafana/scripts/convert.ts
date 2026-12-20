@@ -8,8 +8,8 @@
  *         `/apis` groups, one document per group version)
  *         patches/<model>/*.patch.json  (RFC-6902 patches to the models)
  * Output: .generated-specs/grafana.json
- *         .generated-specs/<module>_<version>.json  (`folder_v1`,
- *         `alerting_rules_v1beta1`)
+ *         .generated-specs/<module>[_<version>].json  (`folder`,
+ *         `dashboard_v1`, `alerting_rules_v1beta1`)
  *
  * The OpenAPI→Smithy converter lives in
  * `@distilled.cloud/dev/codegen/openapi`; this script is Grafana's pipeline
@@ -68,17 +68,17 @@ const NAMES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
     "DELETE variables": "deleteVariableCollection",
     "POST variables/search": "searchVariables",
   },
-  folder_v1: {
+  folder: {
     "GET folders": "listFolders",
     "POST folders/search": "searchFolders",
     "POST folders/search/hybrid": "hybridSearchFolders",
   },
-  playlist_v1: {
+  playlist: {
     "GET playlists": "listPlaylists",
     "DELETE playlists": "deletePlaylistCollection",
     "POST playlists/search": "searchPlaylists",
   },
-  preferences_v1: {
+  preferences: {
     "GET preferences/merged": "getMergedPreferences",
   },
   alerting_notifications_v1beta1: {
@@ -128,7 +128,7 @@ interface Api {
   readonly file: string;
   /** The module of the group, `alerting_rules` (see {@link moduleOf}). */
   readonly module: string;
-  /** The model and module name, `alerting_rules_v1beta1`. */
+  /** The model and module name, `folder` or `alerting_rules_v1beta1`. */
   readonly name: string;
   /** The group without `.grafana.app`, `rules.alerting`. */
   readonly short: string;
@@ -154,25 +154,30 @@ if (!fs.existsSync(apisDir)) {
 }
 
 /** Every `/apis` group version the mirror holds. */
-const APIS: readonly Api[] = fs
+const SPEC_FILES = fs
   .readdirSync(apisDir)
   .sort()
-  .flatMap((file): Api[] => {
+  .flatMap((file) => {
     const [, group, version] = SPEC_FILE.exec(file) ?? [];
-    if (group === undefined || version === undefined) return [];
-    const short = group.replace(/\.grafana\.app$/, "");
-    const module = moduleOf(short);
-    return [
-      {
-        group,
-        version,
-        file,
-        module,
-        name: `${module}_${version}`,
-        short: short.replace(/[^a-z0-9.]/g, "_"),
-      },
-    ];
+    return group === undefined || version === undefined ? [] : [{ file, group, version }];
   });
+
+const stableVersions = (group: string): number =>
+  SPEC_FILES.filter((f) => f.group === group && !PREVIEW_VERSION.test(f.version)).length;
+
+const APIS: readonly Api[] = SPEC_FILES.map(({ file, group, version }): Api => {
+  const short = group.replace(/\.grafana\.app$/, "");
+  const module = moduleOf(short);
+  const versioned = PREVIEW_VERSION.test(version) || stableVersions(group) > 1;
+  return {
+    group,
+    version,
+    file,
+    module,
+    name: versioned ? `${module}_${version}` : module,
+    short: short.replace(/[^a-z0-9.]/g, "_"),
+  };
+});
 
 const pascal = (name: string): string =>
   name
