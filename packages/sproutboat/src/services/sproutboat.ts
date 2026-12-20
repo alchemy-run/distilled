@@ -44,7 +44,7 @@ export class AgentError
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
-    }).pipe(C.withServerError),
+    }).pipe(C.withServerError, C.withRetryableError),
     [{ status: 502, body: { "/reason": "agent-error" } }],
   )
 {
