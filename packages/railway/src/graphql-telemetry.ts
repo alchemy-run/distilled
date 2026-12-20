@@ -38,6 +38,10 @@ export const TELEMETRY: GraphQLTelemetry = {
     "query.cloudAgentCheckpoint": { id: [{ name: "railway.cloud_agent_checkpoint_id" }] },
     "query.cloudAgentCheckpoints": { environmentId: [{ name: "railway.environment_id" }] },
     "query.cloudAgentConsoleSessions": { cloudAgentId: [{ name: "railway.cloud_agent_id" }] },
+    "query.cloudAgentOutputNames": {
+      cloudAgentId: [{ name: "railway.cloud_agent_id" }],
+      sessionId: [{ name: "railway.session_id" }],
+    },
     "query.cloudAgents": { environmentId: [{ name: "railway.environment_id" }] },
     "query.cloudAgentTask": {
       cloudAgentId: [{ name: "railway.cloud_agent_id" }],
@@ -260,6 +264,10 @@ export const TELEMETRY: GraphQLTelemetry = {
       environmentId: [{ name: "railway.environment_id" }],
       serviceId: [{ name: "railway.service_id" }],
     },
+    "query.signalRollout": {
+      projectId: [{ name: "railway.project_id" }],
+      rolloutId: [{ name: "railway.rollout_id" }],
+    },
     "query.sshPublicKeys": { workspaceId: [{ name: "railway.workspace_id" }] },
     "query.tcpProxies": {
       environmentId: [{ name: "railway.environment_id" }],
@@ -357,6 +365,10 @@ export const TELEMETRY: GraphQLTelemetry = {
       cloudAgentId: [{ name: "railway.cloud_agent_id" }],
       sessionId: [{ name: "railway.session_id" }],
     },
+    "mutation.cloudAgentOutputName": {
+      cloudAgentId: [{ name: "railway.cloud_agent_id" }],
+      sessionId: [{ name: "railway.session_id" }],
+    },
     "mutation.cloudAgentScratchpadPromote": { id: [{ name: "railway.cloud_agent_id" }] },
     "mutation.cloudAgentSessionRename": {
       cloudAgentId: [{ name: "railway.cloud_agent_id" }],
@@ -385,6 +397,7 @@ export const TELEMETRY: GraphQLTelemetry = {
     "mutation.deploymentRemove": { id: [{ name: "railway.boolean_id" }] },
     "mutation.deploymentRestart": { id: [{ name: "railway.boolean_id" }] },
     "mutation.deploymentRollback": { id: [{ name: "railway.boolean_id" }] },
+    "mutation.deploymentSleep": { id: [{ name: "railway.boolean_id" }] },
     "mutation.deploymentStop": { id: [{ name: "railway.boolean_id" }] },
     "mutation.deploymentTriggerDelete": { id: [{ name: "railway.boolean_id" }] },
     "mutation.deploymentTriggerUpdate": { id: [{ name: "railway.deployment_trigger_id" }] },

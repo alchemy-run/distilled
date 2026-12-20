@@ -14,6 +14,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
@@ -24,6 +25,17 @@ const SENSITIVE_TRAIT = "smithy.api#sensitive";
 const coolifySpec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
+
+  // Multipart file parts (`Blob` members) take the byte forms the multipart
+  // encoder sends as a file part; a `File` also sends its file name.
+  prelude: {
+    ...JSON_PRELUDE,
+    Blob: "S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)])",
+  },
+  tsPrelude: {
+    ...TS_JSON_PRELUDE,
+    Blob: "Blob | Uint8Array | ArrayBuffer",
+  },
 
   extraBindings: [
     {

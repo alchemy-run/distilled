@@ -19,11 +19,13 @@ import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import {
   restProtocol,
   type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import { Credentials, formatHeaders } from "./credentials.ts";
+import { ApiBaseUrl, Credentials, formatHeaders } from "./credentials.ts";
 import { UnknownOktaError, OktaParseError, type OktaServiceError } from "./errors.ts";
 
 /**
@@ -33,10 +35,15 @@ import { UnknownOktaError, OktaParseError, type OktaServiceError } from "./error
  * `API.OperationMethod<I, O, OktaOpError, OktaOpContext>` explicitly so the
  * compiler never infers these back out of the schema generics.
  */
-export type OktaOpError = OktaServiceError | ErrorOf<typeof OktaProtocol>;
+export type OktaOpError =
+  | OktaServiceError
+  | ErrorOf<typeof OktaProtocol | typeof OktaPublicProtocol>;
 
 /** Context (requirements) shared by every generated Okta operation. */
 export type OktaOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type OktaPublicOpContext = HttpClient.HttpClient;
 
 /**
  * Okta error bodies are `{ errorCode, errorSummary, errorLink?, errorId?,
@@ -58,13 +65,24 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownOktaError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new OktaParseError({ body, cause }),
+};
+
 export const OktaProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => formatHeaders(creds),
-  errorEnvelope,
-  unknownError: (info) => new UnknownOktaError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new OktaParseError({ body, cause }),
+  ...failures,
+});
+
+export const OktaPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({ Accept: "application/json" }),
+  ...failures,
 });

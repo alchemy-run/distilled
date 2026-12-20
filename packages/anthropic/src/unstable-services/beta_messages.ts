@@ -27,7 +27,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -74,26 +75,16 @@ export type AnthropicBetaCase1 =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
   | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** Optional header to specify the beta version(s) you want to use. */
 export type CancelMessageBatchRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface CancelMessageBatchRequest {
@@ -794,7 +785,19 @@ export interface BetaRequestMCPToolUseBlock {
   server_name: string;
   type: string;
 }
-export type BetaRequestMCPToolResultBlockContentCase1List = Array<BetaRequestTextBlock>;
+/** An image from an MCP tool's result, sent back from an earlier response. */
+export interface BetaRequestMCPImageBlock {
+  /** The image's media type and base64 data. */
+  source: BetaBase64ImageSource;
+  /** Configures the transformations the server applies to this image before the model observes it. */
+  transformations?: BetaRequestImageTransformations | null | undefined;
+  type: string;
+}
+export type BetaRequestMCPToolResultBlockContentCase1Item =
+  | BetaRequestTextBlock
+  | BetaRequestMCPImageBlock;
+export type BetaRequestMCPToolResultBlockContentCase1List =
+  Array<BetaRequestMCPToolResultBlockContentCase1Item>;
 export type BetaRequestMCPToolResultBlockContent =
   | string
   | BetaRequestMCPToolResultBlockContentCase1List;
@@ -1544,7 +1547,27 @@ export interface BetaWebFetchTool20260318 {
 }
 export type BetaAdvisorTool20260301AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 /** The model that will complete your prompt. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
-export type Model = unknown | string;
+export type Model =
+  | "claude-fable-5-2"
+  | "claude-mythos-5-2"
+  | "claude-haiku-5-5"
+  | "claude-sonnet-5-5"
+  | "claude-fable-5-1"
+  | "claude-opus-5-5"
+  | "claude-mythos-5-1"
+  | "claude-sonnet-5"
+  | "claude-fable-5"
+  | "claude-mythos-5"
+  | "claude-opus-5"
+  | "claude-opus-4-8"
+  | "claude-opus-4-7"
+  | "claude-opus-4-6"
+  | "claude-sonnet-4-6"
+  | "claude-haiku-4-5"
+  | "claude-haiku-4-5-20251001"
+  | "claude-opus-4-5"
+  | "claude-opus-4-5-20251101"
+  | (string & {});
 export interface BetaAdvisorTool20260301 {
   allowed_callers?: BetaAdvisorTool20260301AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1674,7 +1697,7 @@ export type BetaToolUnion =
   | BetaToolSearchToolRegex20251119
   | BetaMCPToolset
   | BetaWaitTool20261101;
-/** A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset included). An `mcp_toolset` given here also requires the `mcp-client-2026-09-15` beta. */
+/** A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset included). An `mcp_toolset` given here also requires `mcp-client-2026-09-15` or a later MCP beta. */
 export interface BetaToolChangeToolDefinition {
   definition: BetaToolUnion;
   type: string;
@@ -1684,7 +1707,7 @@ export type BetaRequestToolAdditionBlockTool =
   | BetaToolChangeMCPToolReference
   | BetaToolChangeMCPToolsetReference
   | BetaToolChangeToolDefinition;
-/** Mid-conversation directive to make a tool available. ``tool`` is a reference to a tool (or MCP toolset) declared in the request's ``tools``. Under the ``inline-tools-2026-09-15`` beta it may instead be a reference to a tool defined earlier in ``messages``, or a ``tool_definition`` object that carries an inline tool definition in ``definition`` (the same object a ``tools`` entry holds). An ``mcp_toolset`` definition also requires the ``mcp-client-2026-09-15`` beta. The tool is offered to the model from this point in the conversation onward. */
+/** Mid-conversation directive to make a tool available. ``tool`` is a reference to a tool (or MCP toolset) declared in the request's ``tools``. Under the ``inline-tools-2026-09-15`` beta it may instead be a reference to a tool defined earlier in ``messages``, or a ``tool_definition`` object that carries an inline tool definition in ``definition`` (the same object a ``tools`` entry holds). An ``mcp_toolset`` definition also requires ``mcp-client-2026-09-15`` or a later MCP beta. The tool is offered to the model from this point in the conversation onward. */
 export interface BetaRequestToolAdditionBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
@@ -2412,7 +2435,17 @@ export interface BetaResponseMCPToolUseBlock {
   server_name: string;
   type: string;
 }
-export type BetaResponseMCPToolResultBlockContentCase1List = Array<BetaResponseTextBlock>;
+/** An image that an MCP tool returned. A `text` block takes the place of an image that is left out. */
+export interface BetaResponseMCPImageBlock {
+  /** The image's media type and base64 data. */
+  source: BetaBase64ImageSource;
+  type: string;
+}
+export type BetaResponseMCPToolResultBlockContentCase1Item =
+  | BetaResponseTextBlock
+  | BetaResponseMCPImageBlock;
+export type BetaResponseMCPToolResultBlockContentCase1List =
+  Array<BetaResponseMCPToolResultBlockContentCase1Item>;
 export type BetaResponseMCPToolResultBlockContent =
   | string
   | BetaResponseMCPToolResultBlockContentCase1List;
@@ -2523,15 +2556,15 @@ export type BetaResponseCompactionBlockToolChangesItem =
   | BetaResponseToolRemovalBlock;
 export type BetaResponseCompactionBlockToolChangesList =
   Array<BetaResponseCompactionBlockToolChangesItem>;
-/** A compaction block returned when autocompact is triggered. When content is None, it indicates the compaction failed to produce a valid summary (e.g., malformed output from the model). Clients may round-trip compaction blocks with null content; the server treats them as no-ops. */
+/** A summary that stands in for the messages it summarizes. A block that carries a `signature` (the compact-2026-09-04 beta) never has null content. A block without a `signature` has null content when no summary was produced. A block with null content can be sent back as returned, and the server ignores it. */
 export interface BetaResponseCompactionBlock {
-  /** Summary of compacted content, or null if compaction failed */
+  /** The summary text, or null when no summary was produced. Never null on a block that carries a `signature`. */
   content: string | null;
   /** Opaque metadata from prior compaction, to be round-tripped verbatim */
   encrypted_content: string | null;
   /** Signature over the summary, to be sent back with the block verbatim */
   signature?: string | null | undefined;
-  /** The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged. */
+  /** Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent. */
   tool_changes?: BetaResponseCompactionBlockToolChangesList | null | undefined;
   type: string;
 }
@@ -2997,6 +3030,8 @@ export interface DeleteMessageBatchRequest {
 export interface BetaDeleteMessageBatchResponse {
   /** ID of the Message Batch. */
   id: string;
+  /** ID of the Message Batch. */
+  message_batch_id: string;
   /** Deleted object type. For Message Batches, this is always `"message_batch_deleted"`. */
   type: string;
 }
@@ -3234,7 +3269,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c2(j: number): any {
@@ -3283,7 +3318,7 @@ function __c3(j: number): any {
           context_management: S.optional(S.NullOr(__S(133, __c4, 5))),
           mcp_servers: S.optional(__S(136, __c4, 8)),
           messages: __S(138, __c4, 10),
-          model: S.Unknown,
+          model: S.String,
           output_config: S.optional(__S(141, __c4, 13)),
           output_format: S.optional(S.NullOr(__S(139, __c4, 11))),
           speed: S.optional(S.NullOr(S.String)),
@@ -3398,7 +3433,7 @@ function __c5(j: number): any {
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicUserProfileId: S.optional(S.String.pipe(T.Header("anthropic-user-profile-id"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          model: S.Unknown,
+          model: S.String,
           messages: __S(138, __c4, 10),
           billing_policy: S.optional(S.NullOr(__S(128, __c4, 0))),
           cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
@@ -3524,7 +3559,7 @@ function __c5(j: number): any {
           type: S.String,
           role: S.String,
           content: __S(161, __c5, 1),
-          model: S.Unknown,
+          model: S.String,
           stop_reason: S.NullOr(S.String),
           stop_sequence: S.NullOr(S.String),
           stop_details: S.NullOr(__S(162, __c5, 2)),
@@ -3560,7 +3595,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          model: S.Unknown,
+          model: S.String,
           messages: __S(138, __c4, 10),
           billing_policy: S.optional(S.NullOr(__S(128, __c4, 0))),
           cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
@@ -3625,6 +3660,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          message_batch_id: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "BetaDeleteMessageBatchResponse" });

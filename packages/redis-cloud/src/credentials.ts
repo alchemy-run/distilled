@@ -15,6 +15,7 @@
  * on the calling fiber).
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -79,8 +80,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.REDIS_CLOUD_API_KEY;
-      const apiSecretKey = process.env.REDIS_CLOUD_API_SECRET_KEY;
+      const apiKey = yield* EffectConfig.get("REDIS_CLOUD_API_KEY");
+      const apiSecretKey = yield* EffectConfig.get("REDIS_CLOUD_API_SECRET_KEY");
 
       if (!apiKey || !apiSecretKey) {
         return yield* new ConfigError({
@@ -89,12 +90,12 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         });
       }
 
-      const authToken = process.env.REDIS_CLOUD_AUTH_TOKEN;
+      const authToken = yield* EffectConfig.get("REDIS_CLOUD_AUTH_TOKEN");
       return {
         apiKey: Redacted.make(apiKey),
         apiSecretKey: Redacted.make(apiSecretKey),
         authToken: authToken !== undefined ? Redacted.make(authToken) : undefined,
-        apiBaseUrl: process.env.REDIS_CLOUD_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: (yield* EffectConfig.get("REDIS_CLOUD_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
       };
     }),
     (config) => Effect.succeed(config),

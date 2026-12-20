@@ -3265,6 +3265,8 @@ export interface DataEngineInfo {
   NodeNum?: number | undefined;
   SizeWithElastic?: number | undefined;
   MaxElasticSize?: number | undefined;
+  EngineTenantType?: number | undefined;
+  SupportTccMultiTenant?: boolean | undefined;
 }
 export interface DescribeDataEngineResponse {
   DataEngine?: DataEngineInfo | undefined;
@@ -3479,6 +3481,8 @@ export interface DatasourceConnectionInfo {
   ConnectivityTips?: string | undefined;
   CustomConfig?: CustomConfigList | undefined;
   AllowRollback?: boolean | undefined;
+  CatalogTenantType?: number | undefined;
+  SupportTccMultiTenant?: boolean | undefined;
 }
 export type DatasourceConnectionInfoList = Array<DatasourceConnectionInfo>;
 export interface DescribeDatasourceConnectionResponse {
@@ -5734,6 +5738,8 @@ export interface UserInfo {
   UserType?: string | undefined;
   UserAlias?: string | undefined;
   AccountType?: string | undefined;
+  PolicySetLength?: number | undefined;
+  WorkGroupSetLength?: number | undefined;
 }
 export type UserInfoList = Array<UserInfo>;
 export interface DescribeUsersResponse {
@@ -17176,6 +17182,8 @@ function __c47(j: number): any {
           NodeNum: S.optional(S.Number),
           SizeWithElastic: S.optional(S.Number),
           MaxElasticSize: S.optional(S.Number),
+          EngineTenantType: S.optional(S.Number),
+          SupportTccMultiTenant: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DataEngineInfo" });
   }
@@ -17641,6 +17649,8 @@ function __c61(j: number): any {
           ConnectivityTips: S.optional(S.String),
           CustomConfig: S.optional(__S(12545, __c392, 1)),
           AllowRollback: S.optional(S.Boolean),
+          CatalogTenantType: S.optional(S.Number),
+          SupportTccMultiTenant: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DatasourceConnectionInfo" });
     case 2:
@@ -21605,6 +21615,8 @@ function __c185(j: number): any {
           UserType: S.optional(S.String),
           UserAlias: S.optional(S.String),
           AccountType: S.optional(S.String),
+          PolicySetLength: S.optional(S.Number),
+          WorkGroupSetLength: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UserInfo" });
     case 2:

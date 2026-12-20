@@ -141,7 +141,8 @@ export type TestRunStatus =
   | "TEST_RUN_STATUS_IN_PROGRESS"
   | "TEST_RUN_STATUS_COMPLETED"
   | "TEST_RUN_STATUS_FAILED"
-  | "TEST_RUN_STATUS_CANCELLED";
+  | "TEST_RUN_STATUS_CANCELLED"
+  | (string & {});
 export interface TestRunSummary {
   totalTargets?: number | undefined;
   passedTargets?: number | undefined;
@@ -158,7 +159,7 @@ export interface CompleteTestRunRequest {
   /** The run ID to mark as complete. */
   runId?: string | undefined;
   /** Overall status of the test run. */
-  status?: TestRunStatus | (string & {}) | undefined;
+  status?: TestRunStatus | undefined;
   /** Optional summary information. */
   summary?: TestRunSummary | undefined;
   /** Optional completed timestamp. If not provided, defaults to now. */

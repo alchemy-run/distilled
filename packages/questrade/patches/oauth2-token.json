@@ -1,0 +1,96 @@
+{
+  "description": "Adds `POST /oauth2/token`, which redeems a refresh token for an access token, the next refresh token and the API server to call (\"Obtaining an access token\", https://www.questrade.com/api/documentation/security). The page documents it with a request and a response table and a sample, outside the REST operation pages the docs converter reads. The call goes to the login server (`https://login.questrade.com`, or `https://practicelogin.questrade.com` for practice accounts), so the operation carries no `/v1` prefix. The sample request sends the parameters as a form body, `grant_type=refresh_token&refresh_token=...`; the revoke sample on the same page names `Content-Type: application/x-www-form-urlencoded`. The response table leaves out `refresh_token`, which the sample response carries: each refresh token redeems once, and the answer holds the next one. The refresh token and the access token are credentials, so they are sensitive. The operation takes no API credentials (`smithy.api#auth: []`): the refresh token in the body is the credential, and the sample request sends no `Authorization` header.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.questrade.api#Questrade/operations/-",
+      "value": { "target": "com.questrade.api#CreateAccessToken" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.questrade.api#CreateAccessToken",
+      "value": {
+        "type": "operation",
+        "input": { "target": "com.questrade.api#CreateAccessTokenRequest" },
+        "output": { "target": "com.questrade.api#CreateAccessTokenResponse" },
+        "traits": {
+          "smithy.api#auth": [],
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/oauth2/token",
+            "code": 200,
+            "contentType": "form-urlencoded"
+          },
+          "smithy.api#documentation": "Redeems a refresh token for an access token at the login server. The answer carries the next refresh token; the one redeemed no longer works.\n\nDocumentation: https://www.questrade.com/api/documentation/security"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.questrade.api#CreateAccessTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Always set to “refresh_token”."
+            }
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Refresh token you receive from the security centre.",
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": { "smithy.api#input": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.questrade.api#CreateAccessTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Access token for making authenticated calls.",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Type of token (always set to “Bearer”)."
+            }
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Duration of the time token in which it became active (in seconds)."
+            }
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The refresh token to redeem next.",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "api_server": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "URL of the API server that the client application should contact."
+            }
+          }
+        },
+        "traits": { "smithy.api#output": {} }
+      }
+    }
+  ]
+}

@@ -301,8 +301,11 @@ export interface CohortPropertyFilter {
   type?: string | undefined;
   value?: number | undefined;
 }
-export type DurationType = "duration" | "active_seconds" | "inactive_seconds";
-export type RecordingPropertyFilterKey = DurationType | string;
+export type RecordingPropertyFilterKey =
+  | "duration"
+  | "active_seconds"
+  | "inactive_seconds"
+  | (string & {});
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -1797,7 +1800,7 @@ export type ExperimentOutputPrimaryMetricsOrderedUuidsList = Array<string>;
 /** Display order of the secondary metrics, as metric uuids. This is a display hint only: a metric not in the list renders after the listed ones in stored order, and an entry that matches no metric is ignored. Send it only to reorder metrics. Adding or removing metrics does not need it. */
 export type ExperimentOutputSecondaryMetricsOrderedUuidsList = Array<string>;
 export type ExperimentStatusEnum = "draft" | "running" | "paused" | "exposure_frozen" | "stopped";
-/** * `flag_off_while_running` - Flag Off While Running * `variant_shipped_while_running` - Variant Shipped While Running * `flag_live_after_end` - Flag Live After End * `flag_live_before_launch` - Flag Live Before Launch * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filter_on_dynamic_cohort` - Exposure Filter On Dynamic Cohort * `srm` - Sample Ratio Mismatch * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `unserved_variant_exposures` - Unserved Variant Exposures * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `forced_variant_release_condition` - Forced Variant Release Condition * `flag_variants_mismatch` - Flag Variants Mismatch * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `new_flag_no_traffic` - New Flag No Traffic * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `secondary_significance` - Secondary Significance * `flag_shared` - Flag Shared * `stale_experiment` - Stale Experiment * `exposure_rows_left_out` - Exposure Rows Left Out * `pre_exposure_difference` - Pre Exposure Difference */
+/** * `flag_off_while_running` - Flag Off While Running * `variant_shipped_while_running` - Variant Shipped While Running * `flag_live_after_end` - Flag Live After End * `flag_live_before_launch` - Flag Live Before Launch * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filter_on_dynamic_cohort` - Exposure Filter On Dynamic Cohort * `srm` - Sample Ratio Mismatch * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `unserved_variant_exposures` - Unserved Variant Exposures * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `forced_variant_release_condition` - Forced Variant Release Condition * `flag_variants_mismatch` - Flag Variants Mismatch * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `new_flag_no_traffic` - New Flag No Traffic * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `secondary_significance` - Secondary Significance * `flag_shared` - Flag Shared * `stale_experiment` - Stale Experiment * `exposure_rows_left_out` - Exposure Rows Left Out * `pre_exposure_difference` - Pre Exposure Difference * `rule_changed_since_launch` - Rule Changed Since Launch */
 export type ExperimentHealthFindingCodeEnum =
   | "flag_off_while_running"
   | "variant_shipped_while_running"
@@ -1832,7 +1835,8 @@ export type ExperimentHealthFindingCodeEnum =
   | "flag_shared"
   | "stale_experiment"
   | "exposure_rows_left_out"
-  | "pre_exposure_difference";
+  | "pre_exposure_difference"
+  | "rule_changed_since_launch";
 /** * `critical` - Critical severity * `warning` - Warning severity * `info` - Info severity */
 export type ExperimentHealthFindingSeverityEnum = "critical" | "warning" | "info";
 export type ExperimentHealthFindingEvidenceValue = string | number | boolean;
@@ -1856,7 +1860,7 @@ export type ExperimentHealthFindingActionKindEnum =
   | "show_setup_code";
 /** The actions that fix the problem, in order of preference, for example 'open_feature_flag' or 'add_primary_metric'. */
 export type ExperimentHealthFindingActionsList = Array<ExperimentHealthFindingActionKindEnum>;
-/** * `flag_state` - Flag State * `flag_shared` - Flag Shared * `flag_history` - Flag History * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `flag_variants_mismatch` - Flag Variants Mismatch * `forced_variant_release_condition` - Forced Variant Release Condition * `new_flag_no_traffic` - New Flag No Traffic * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filters` - Exposure Filters * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `secondary_significance` - Secondary Significance * `stale_experiment` - Stale Experiment * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `srm` - Srm * `unserved_variant_exposures` - Unserved Variant Exposures * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `exposure_rows_left_out` - Exposure Rows Left Out * `pre_exposure_difference` - Pre Exposure Difference */
+/** * `flag_state` - Flag State * `flag_shared` - Flag Shared * `flag_history` - Flag History * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `flag_variants_mismatch` - Flag Variants Mismatch * `forced_variant_release_condition` - Forced Variant Release Condition * `new_flag_no_traffic` - New Flag No Traffic * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filters` - Exposure Filters * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `secondary_significance` - Secondary Significance * `stale_experiment` - Stale Experiment * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `srm` - Srm * `unserved_variant_exposures` - Unserved Variant Exposures * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `exposure_rows_left_out` - Exposure Rows Left Out * `pre_exposure_difference` - Pre Exposure Difference * `rule_changed_since_launch` - Rule Changed Since Launch */
 export type ExperimentHealthCheckKeyEnum =
   | "flag_state"
   | "flag_shared"
@@ -1889,9 +1893,10 @@ export type ExperimentHealthCheckKeyEnum =
   | "events_billing_limit"
   | "feature_flags_billing_limit"
   | "exposure_rows_left_out"
-  | "pre_exposure_difference";
+  | "pre_exposure_difference"
+  | "rule_changed_since_launch";
 export interface ExperimentHealthFinding {
-  /** Stable identifier of the problem. Each code has one meaning across every surface that reports it. * `flag_off_while_running` - Flag Off While Running * `variant_shipped_while_running` - Variant Shipped While Running * `flag_live_after_end` - Flag Live After End * `flag_live_before_launch` - Flag Live Before Launch * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filter_on_dynamic_cohort` - Exposure Filter On Dynamic Cohort * `srm` - Sample Ratio Mismatch * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `unserved_variant_exposures` - Unserved Variant Exposures * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `forced_variant_release_condition` - Forced Variant Release Condition * `flag_variants_mismatch` - Flag Variants Mismatch * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `new_flag_no_traffic` - New Flag No Traffic * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `secondary_significance` - Secondary Significance * `flag_shared` - Flag Shared * `stale_experiment` - Stale Experiment * `exposure_rows_left_out` - Exposure Rows Left Out * `pre_exposure_difference` - Pre Exposure Difference */
+  /** Stable identifier of the problem. Each code has one meaning across every surface that reports it. * `flag_off_while_running` - Flag Off While Running * `variant_shipped_while_running` - Variant Shipped While Running * `flag_live_after_end` - Flag Live After End * `flag_live_before_launch` - Flag Live Before Launch * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filter_on_dynamic_cohort` - Exposure Filter On Dynamic Cohort * `srm` - Sample Ratio Mismatch * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `unserved_variant_exposures` - Unserved Variant Exposures * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `forced_variant_release_condition` - Forced Variant Release Condition * `flag_variants_mismatch` - Flag Variants Mismatch * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `new_flag_no_traffic` - New Flag No Traffic * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `secondary_significance` - Secondary Significance * `flag_shared` - Flag Shared * `stale_experiment` - Stale Experiment * `exposure_rows_left_out` - Exposure Rows Left Out * `pre_exposure_difference` - Pre Exposure Difference * `rule_changed_since_launch` - Rule Changed Since Launch */
   code: ExperimentHealthFindingCodeEnum;
   /** The case within the code, when a code covers several, for example 'running_but_no_rollout' within 'flag_off_while_running'. Null when the code has one case. */
   subcode: string | null;
@@ -1909,7 +1914,7 @@ export interface ExperimentHealthFinding {
   actions: ExperimentHealthFindingActionsList;
   /** The id of the matching diagnostic in the diagnosing-experiment-health skill, for example 'A5'. Null when the skill has none. */
   diagnostic_ref: string | null;
-  /** The key of the check in `checks` that reported the finding. A check can report several codes, so the code doesn't name the check. * `flag_state` - Flag State * `flag_shared` - Flag Shared * `flag_history` - Flag History * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `flag_variants_mismatch` - Flag Variants Mismatch * `forced_variant_release_condition` - Forced Variant Release Condition * `new_flag_no_traffic` - New Flag No Traffic * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filters` - Exposure Filters * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `secondary_significance` - Secondary Significance * `stale_experiment` - Stale Experiment * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `srm` - Srm * `unserved_variant_exposures` - Unserved Variant Exposures * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `exposure_rows_left_out` - Exposure Rows Left Out * `pre_exposure_difference` - Pre Exposure Difference */
+  /** The key of the check in `checks` that reported the finding. A check can report several codes, so the code doesn't name the check. * `flag_state` - Flag State * `flag_shared` - Flag Shared * `flag_history` - Flag History * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `flag_variants_mismatch` - Flag Variants Mismatch * `forced_variant_release_condition` - Forced Variant Release Condition * `new_flag_no_traffic` - New Flag No Traffic * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filters` - Exposure Filters * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `secondary_significance` - Secondary Significance * `stale_experiment` - Stale Experiment * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `srm` - Srm * `unserved_variant_exposures` - Unserved Variant Exposures * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `exposure_rows_left_out` - Exposure Rows Left Out * `pre_exposure_difference` - Pre Exposure Difference * `rule_changed_since_launch` - Rule Changed Since Launch */
   check: ExperimentHealthCheckKeyEnum;
 }
 /** Problems that the health checks found in the experiment's configuration and its feature flag. Empty when no check found a problem. An empty list does not mean that every check ran: read `checks`. */
@@ -1925,7 +1930,7 @@ export type ExperimentHealthCheckResultValuesValue = string | number | boolean;
 export type ExperimentHealthCheckResultValuesMap = {
   [key: string]: ExperimentHealthCheckResultValuesValue | null | undefined;
 };
-/** * `exposed_count` - Users or groups exposed since launch, as the exposure criteria count them, including those exposed to multiple variants * `compared_count` - Exposed users or groups in the variants that the sample ratio test compares, without those exposed to multiple variants * `multiple_variant_count` - Users or groups exposed to more than one variant * `multiple_variant_percentage` - multiple_variant_count as a share of exposed_count * `multiple_variant_handling` - What the results do with users exposed to more than one variant: exclude or first_seen * `p_value` - P-value of the sample ratio test * `since_launch_hours` - Hours since launch * `exposed_without_test_account_filter_count` - Users or groups that the exposure criteria count without the test account filters * `kept_by_test_account_filter_percentage` - exposed_count as a share of exposed_without_test_account_filter_count * `unserved_exposed_count` - Users or groups first exposed after the day of the feature flag's last save, in a variant that the flag doesn't serve since that save * `unserved_exposed_percentage` - unserved_exposed_count as a share of the users or groups first exposed after that day * `only_count_matured_users` - Whether "Require completed conversion or retention window" is on * `primary_metric_count` - Primary metrics of the experiment * `secondary_metric_count` - Secondary metrics of the experiment * `significant_secondary_metric_count` - Of the secondary metrics, those that show a variant as significant * `stats_method` - The statistics method of the results: bayesian or frequentist * `confidence_level_percentage` - The confidence level of the results * `waiting_metric_count` - Of the primary metrics, those whose conversion or retention window hasn't passed for any user yet * `metric_count` - Metrics that the calculation computes * `completed_metric_count` - Metrics whose result of the latest calculation the page shows * `failed_metric_count` - Metrics whose latest calculation failed * `calculated_at` - When the latest calculation of the metrics finished * `flag_active` - Whether the feature flag is enabled * `flag_deleted` - Whether the feature flag is deleted * `flag_rolled_out` - Whether a release condition of the feature flag rolls out to more than 0% * `shipped_variant` - The key of the variant that the feature flag serves to everyone, or null when it serves more than one * `flag_last_called_at` - When PostHog last recorded a call of the feature flag * `flag_called` - Whether PostHog has recorded a call of the feature flag * `since_start_hours` - Hours since the experiment's start date, which can be earlier than the launch * `daily_calculation_ends_at` - When the daily calculation stops covering the experiment, a fixed number of days after its start date * `events_billing_limit_reached` - Whether the organization reached its billing limit for product analytics, so that PostHog drops the project's product analytics events * `events_billing_limit_ends_at` - When PostHog stops dropping the project's product analytics events, unless the limit lifts earlier * `feature_flags_billing_limit_reached` - Whether the organization reached its billing limit for feature flags, so that PostHog returns no flags to the project's flag requests * `feature_flags_billing_limit_ends_at` - When PostHog returns flags to the project's flag requests again, unless the limit lifts earlier * `metric_name` - The name of a metric * `metric_role` - Whether a metric is primary or secondary * `ratio_side` - The side of a ratio metric, numerator or denominator, or null for the other metric types * `sample_count` - Users or groups in a metric's results, across the variants * `planned_sample_count` - Users or groups that the running time estimate needs to detect its minimum detectable effect * `data_hours` - Hours of data that a metric's latest calculation holds since launch, within the metric's conversion window * `variant` - The key of a variant * `difference_percentage` - A variant's difference from the control on the primary metric, relative to the control, with its sign * `detectable_difference_percentage` - The smallest difference from the control that the variant's sample can reliably detect, relative to the control * `significant` - Whether a variant's difference from the control is significant * `significant_since_at` - Since when every result of the primary metric, up to the current one, shows a variant as significant. With more than one significant variant, the earliest date * `forced_condition_count` - Release conditions of the feature flag that serve a fixed variant through a variant override * `matched_count` - Users or groups that a release condition served since traffic_since_at, without those forced to a variant that has 0% in the split * `variant_matched_count` - Of matched_count, the users or groups who got the variant. Estimated from the split for those assigned at random * `forced_count` - Users or groups that a release condition with a variant override served * `forced_percentage` - forced_count as a share of variant_matched_count * `traffic_since_at` - The start of the window that matched_count counts: 7 days ago, or the launch or the flag's last save if later * `history_since_at` - The start of the feature flag's history that the check reads: the experiment's start date, which can be earlier than the launch * `change_count` - Changes of the feature flag since history_since_at of the kind that the check looks for, such as split changes * `changed_at` - When a change of the feature flag was saved * `before_exposure` - Whether a change of the feature flag was saved before anyone was exposed, so it moved nobody. Null when unknown * `changed_setting` - The flag setting that a change of the bucketing changed, as the flag page names it * `before` - What a change of the feature flag changed, as it was before the change, in words * `after` - What a change of the feature flag changed, as it was after the change, in words * `before_filters` - The feature flag's release conditions before a change, as the flag stores them: an object with the groups and the aggregation_group_type_index of its filters. Null when they don't fit the size limit of the check's rows. The flag's history shows them in full * `after_filters` - The feature flag's release conditions after a change, as the flag stores them, like before_filters * `flag_service_call_percentage` - Of the feature flag's calls since traffic_since_at that returned a variant, the share that the flag service evaluated. Only these calls name the release condition that served them, so local evaluation and bootstrapped values count in no condition * `cohort_count` - Cohorts that the exposure criteria filter on * `dynamic_cohort_count` - Of cohort_count, the dynamic cohorts, whose members the results read at the time of the calculation * `event` - The name of an event that the check looked up * `event_received` - Whether the project has received the event. Null when PostHog keeps no record of the event name * `invalid_metric_count` - Metrics whose query doesn't compile, so every calculation fails * `unchecked_metric_count` - Metrics whose query the check couldn't compile, because they read data that the reader can't query or the compile failed for a reason other than the metric * `flag_split` - The feature flag's variants with their rollout percentages, in words * `baseline_variant` - The key of the variant that the analysis compares the others with, or null when the analysis picks one * `other_running_experiment_count` - Other experiments that run on the same feature flag and are not archived * `assigned_outside_count` - Users or groups who got a variant from a call that the flag service didn't evaluate and that is no local evaluation, such as a bootstrapped value. Read only while a running experiment's feature flag has a 0% rollout * `other_draft_experiment_count` - Other draft experiments on the same feature flag that are not archived * `filters_test_accounts` - Whether the counts leave out internal and test users, because the experiment applies the test account filters * `left_out_row_count` - Rows of the warehouse-native exposure query that the exposures leave out, for any reason * `unknown_variant_row_count` - Rows of the warehouse-native exposure query whose variant is none of the experiment's variants * `empty_id_row_count` - Rows of the warehouse-native exposure query whose entity_id is empty * `pre_exposure_days` - Days before each user's first exposure that the CUPED adjustment reads the primary metric in * `pre_exposure_difference_percentage` - A variant's difference from the control on the primary metric in the pre_exposure_days before each user's first exposure, relative to the control, with its sign * `pre_exposure_p_value` - P-value of Welch's test that a variant and the control had the same mean of the primary metric before exposure. In the check's values, the smallest across the variants * `cuped_shift_percentage` - Percentage points that the CUPED adjustment adds to a variant's difference from the control on the primary metric, with its sign */
+/** * `exposed_count` - Users or groups exposed since launch, as the exposure criteria count them, including those exposed to multiple variants * `compared_count` - Exposed users or groups in the variants that the sample ratio test compares, without those exposed to multiple variants * `multiple_variant_count` - Users or groups exposed to more than one variant * `multiple_variant_percentage` - multiple_variant_count as a share of exposed_count * `multiple_variant_handling` - What the results do with users exposed to more than one variant: exclude or first_seen * `p_value` - P-value of the sample ratio test * `since_launch_hours` - Hours since launch * `exposed_without_test_account_filter_count` - Users or groups that the exposure criteria count without the test account filters * `kept_by_test_account_filter_percentage` - exposed_count as a share of exposed_without_test_account_filter_count * `unserved_exposed_count` - Users or groups first exposed after the day of the feature flag's last save, in a variant that the flag doesn't serve since that save * `unserved_exposed_percentage` - unserved_exposed_count as a share of the users or groups first exposed after that day * `only_count_matured_users` - Whether "Require completed conversion or retention window" is on * `primary_metric_count` - Primary metrics of the experiment * `secondary_metric_count` - Secondary metrics of the experiment * `significant_secondary_metric_count` - Of the secondary metrics, those that show a variant as significant * `stats_method` - The statistics method of the results: bayesian or frequentist * `confidence_level_percentage` - The confidence level of the results * `waiting_metric_count` - Of the primary metrics, those whose conversion or retention window hasn't passed for any user yet * `metric_count` - Metrics that the calculation computes * `completed_metric_count` - Metrics whose result of the latest calculation the page shows * `failed_metric_count` - Metrics whose latest calculation failed * `calculated_at` - When the latest calculation of the metrics finished * `flag_active` - Whether the feature flag is enabled * `flag_deleted` - Whether the feature flag is deleted * `flag_rolled_out` - Whether a release condition of the feature flag rolls out to more than 0% * `shipped_variant` - The key of the variant that the feature flag serves to everyone, or null when it serves more than one * `flag_last_called_at` - When PostHog last recorded a call of the feature flag * `flag_called` - Whether PostHog has recorded a call of the feature flag * `since_start_hours` - Hours since the experiment's start date, which can be earlier than the launch * `daily_calculation_ends_at` - When the daily calculation stops covering the experiment, a fixed number of days after its start date * `events_billing_limit_reached` - Whether the organization reached its billing limit for product analytics, so that PostHog drops the project's product analytics events * `feature_flags_billing_limit_reached` - Whether the organization reached its billing limit for feature flags, so that PostHog returns no flags to the project's flag requests * `metric_name` - The name of a metric * `metric_role` - Whether a metric is primary or secondary * `ratio_side` - The side of a ratio metric, numerator or denominator, or null for the other metric types * `sample_count` - Users or groups in a metric's results, across the variants * `planned_sample_count` - Users or groups that the running time estimate needs to detect its minimum detectable effect * `data_hours` - Hours of data that a metric's latest calculation holds since launch, within the metric's conversion window * `variant` - The key of a variant * `difference_percentage` - A variant's difference from the control on the primary metric, relative to the control, with its sign * `detectable_difference_percentage` - The smallest difference from the control that the variant's sample can reliably detect, relative to the control * `significant` - Whether a variant's difference from the control is significant * `significant_since_at` - Since when every result of the primary metric, up to the current one, shows a variant as significant. With more than one significant variant, the earliest date * `forced_condition_count` - Release conditions of the feature flag that serve a fixed variant through a variant override * `matched_count` - Users or groups that a release condition served since traffic_since_at, without those forced to a variant that has 0% in the split * `variant_matched_count` - Of matched_count, the users or groups who got the variant. Estimated from the split for those assigned at random * `forced_count` - Users or groups that a release condition with a variant override served * `forced_percentage` - forced_count as a share of variant_matched_count * `traffic_since_at` - The start of the window that matched_count counts: 7 days ago, or the launch or the flag's last save if later * `history_since_at` - The start of the feature flag's history that the check reads: the experiment's start date, which can be earlier than the launch * `change_count` - Changes of the feature flag since history_since_at of the kind that the check looks for, such as split changes * `changed_at` - When a change of the feature flag was saved * `before_exposure` - Whether a change of the feature flag was saved before anyone was exposed, so it moved nobody. Null when unknown * `changed_setting` - The flag setting that a change of the bucketing changed, as the flag page names it * `before` - What a change of the feature flag changed, as it was before the change, in words * `after` - What a change of the feature flag changed, as it was after the change, in words * `before_filters` - The feature flag's release conditions before a change, as the flag stores them: an object with the groups and the aggregation_group_type_index of its filters. Null when they don't fit the size limit of the check's rows. The flag's history shows them in full * `after_filters` - The feature flag's release conditions after a change, as the flag stores them, like before_filters * `flag_service_call_percentage` - Of the feature flag's calls since traffic_since_at that returned a variant, the share that the flag service evaluated. Only these calls name the release condition that served them, so local evaluation and bootstrapped values count in no condition * `cohort_count` - Cohorts that the exposure criteria filter on * `dynamic_cohort_count` - Of cohort_count, the dynamic cohorts, whose members the results read at the time of the calculation * `event` - The name of an event that the check looked up * `event_received` - Whether the project has received the event. Null when PostHog keeps no record of the event name * `invalid_metric_count` - Metrics whose query doesn't compile, so every calculation fails * `unchecked_metric_count` - Metrics whose query the check couldn't compile, because they read data that the reader can't query or the compile failed for a reason other than the metric * `flag_split` - The feature flag's variants with their rollout percentages, in words * `flag_key` - The feature flag's key * `flag_key_at_launch` - The feature flag's key when the experiment launched * `rule_split` - The variants of the experiment's feature flag rule with their rollout percentages, in words. Null when the flag no longer has the rule as an experiment rule * `rule_split_at_launch` - The variants of the experiment's feature flag rule when the experiment launched, like rule_split * `rule_rollout_percentage` - The share of the users or groups that the experiment's feature flag rule targets that it enrolls * `rule_rollout_at_launch_percentage` - rule_rollout_percentage when the experiment launched * `rule_holdout_percentage` - The share of the enrolled users or groups that the experiment's feature flag rule holds out. Null when the rule has no holdout * `rule_holdout_at_launch_percentage` - rule_holdout_percentage when the experiment launched * `baseline_variant` - The key of the variant that the analysis compares the others with, or null when the analysis picks one * `other_running_experiment_count` - Other experiments that run on the same feature flag and are not archived * `assigned_outside_count` - Users or groups who got a variant from a call that the flag service didn't evaluate and that is no local evaluation, such as a bootstrapped value. Read only while a running experiment's feature flag has a 0% rollout * `other_draft_experiment_count` - Other draft experiments on the same feature flag that are not archived * `filters_test_accounts` - Whether the counts leave out internal and test users, because the experiment applies the test account filters * `left_out_row_count` - Rows of the warehouse-native exposure query that the exposures leave out, for any reason * `unknown_variant_row_count` - Rows of the warehouse-native exposure query whose variant is none of the experiment's variants * `empty_id_row_count` - Rows of the warehouse-native exposure query whose entity_id is empty * `pre_exposure_days` - Days before each user's first exposure that the CUPED adjustment reads the primary metric in * `pre_exposure_difference_percentage` - A variant's difference from the control on the primary metric in the pre_exposure_days before each user's first exposure, relative to the control, with its sign * `pre_exposure_p_value` - P-value of Welch's test that a variant and the control had the same mean of the primary metric before exposure. In the check's values, the smallest across the variants * `cuped_shift_percentage` - Percentage points that the CUPED adjustment adds to a variant's difference from the control on the primary metric, with its sign */
 export type ExperimentHealthValueKeyEnum =
   | "exposed_count"
   | "compared_count"
@@ -1958,9 +1963,7 @@ export type ExperimentHealthValueKeyEnum =
   | "since_start_hours"
   | "daily_calculation_ends_at"
   | "events_billing_limit_reached"
-  | "events_billing_limit_ends_at"
   | "feature_flags_billing_limit_reached"
-  | "feature_flags_billing_limit_ends_at"
   | "metric_name"
   | "metric_role"
   | "ratio_side"
@@ -1995,6 +1998,14 @@ export type ExperimentHealthValueKeyEnum =
   | "invalid_metric_count"
   | "unchecked_metric_count"
   | "flag_split"
+  | "flag_key"
+  | "flag_key_at_launch"
+  | "rule_split"
+  | "rule_split_at_launch"
+  | "rule_rollout_percentage"
+  | "rule_rollout_at_launch_percentage"
+  | "rule_holdout_percentage"
+  | "rule_holdout_at_launch_percentage"
   | "baseline_variant"
   | "other_running_experiment_count"
   | "assigned_outside_count"
@@ -2012,13 +2023,13 @@ export type ExperimentHealthRuleSideEnum = "above" | "below";
 /** * `chi_squared` - Chi-squared goodness-of-fit test * `welch` - Welch's test of two means */
 export type ExperimentHealthRuleTestEnum = "chi_squared" | "welch";
 export interface ExperimentHealthRuleMinimum {
-  /** The key in `values` that must reach the threshold before the check judges. * `exposed_count` - Users or groups exposed since launch, as the exposure criteria count them, including those exposed to multiple variants * `compared_count` - Exposed users or groups in the variants that the sample ratio test compares, without those exposed to multiple variants * `multiple_variant_count` - Users or groups exposed to more than one variant * `multiple_variant_percentage` - multiple_variant_count as a share of exposed_count * `multiple_variant_handling` - What the results do with users exposed to more than one variant: exclude or first_seen * `p_value` - P-value of the sample ratio test * `since_launch_hours` - Hours since launch * `exposed_without_test_account_filter_count` - Users or groups that the exposure criteria count without the test account filters * `kept_by_test_account_filter_percentage` - exposed_count as a share of exposed_without_test_account_filter_count * `unserved_exposed_count` - Users or groups first exposed after the day of the feature flag's last save, in a variant that the flag doesn't serve since that save * `unserved_exposed_percentage` - unserved_exposed_count as a share of the users or groups first exposed after that day * `only_count_matured_users` - Whether "Require completed conversion or retention window" is on * `primary_metric_count` - Primary metrics of the experiment * `secondary_metric_count` - Secondary metrics of the experiment * `significant_secondary_metric_count` - Of the secondary metrics, those that show a variant as significant * `stats_method` - The statistics method of the results: bayesian or frequentist * `confidence_level_percentage` - The confidence level of the results * `waiting_metric_count` - Of the primary metrics, those whose conversion or retention window hasn't passed for any user yet * `metric_count` - Metrics that the calculation computes * `completed_metric_count` - Metrics whose result of the latest calculation the page shows * `failed_metric_count` - Metrics whose latest calculation failed * `calculated_at` - When the latest calculation of the metrics finished * `flag_active` - Whether the feature flag is enabled * `flag_deleted` - Whether the feature flag is deleted * `flag_rolled_out` - Whether a release condition of the feature flag rolls out to more than 0% * `shipped_variant` - The key of the variant that the feature flag serves to everyone, or null when it serves more than one * `flag_last_called_at` - When PostHog last recorded a call of the feature flag * `flag_called` - Whether PostHog has recorded a call of the feature flag * `since_start_hours` - Hours since the experiment's start date, which can be earlier than the launch * `daily_calculation_ends_at` - When the daily calculation stops covering the experiment, a fixed number of days after its start date * `events_billing_limit_reached` - Whether the organization reached its billing limit for product analytics, so that PostHog drops the project's product analytics events * `events_billing_limit_ends_at` - When PostHog stops dropping the project's product analytics events, unless the limit lifts earlier * `feature_flags_billing_limit_reached` - Whether the organization reached its billing limit for feature flags, so that PostHog returns no flags to the project's flag requests * `feature_flags_billing_limit_ends_at` - When PostHog returns flags to the project's flag requests again, unless the limit lifts earlier * `metric_name` - The name of a metric * `metric_role` - Whether a metric is primary or secondary * `ratio_side` - The side of a ratio metric, numerator or denominator, or null for the other metric types * `sample_count` - Users or groups in a metric's results, across the variants * `planned_sample_count` - Users or groups that the running time estimate needs to detect its minimum detectable effect * `data_hours` - Hours of data that a metric's latest calculation holds since launch, within the metric's conversion window * `variant` - The key of a variant * `difference_percentage` - A variant's difference from the control on the primary metric, relative to the control, with its sign * `detectable_difference_percentage` - The smallest difference from the control that the variant's sample can reliably detect, relative to the control * `significant` - Whether a variant's difference from the control is significant * `significant_since_at` - Since when every result of the primary metric, up to the current one, shows a variant as significant. With more than one significant variant, the earliest date * `forced_condition_count` - Release conditions of the feature flag that serve a fixed variant through a variant override * `matched_count` - Users or groups that a release condition served since traffic_since_at, without those forced to a variant that has 0% in the split * `variant_matched_count` - Of matched_count, the users or groups who got the variant. Estimated from the split for those assigned at random * `forced_count` - Users or groups that a release condition with a variant override served * `forced_percentage` - forced_count as a share of variant_matched_count * `traffic_since_at` - The start of the window that matched_count counts: 7 days ago, or the launch or the flag's last save if later * `history_since_at` - The start of the feature flag's history that the check reads: the experiment's start date, which can be earlier than the launch * `change_count` - Changes of the feature flag since history_since_at of the kind that the check looks for, such as split changes * `changed_at` - When a change of the feature flag was saved * `before_exposure` - Whether a change of the feature flag was saved before anyone was exposed, so it moved nobody. Null when unknown * `changed_setting` - The flag setting that a change of the bucketing changed, as the flag page names it * `before` - What a change of the feature flag changed, as it was before the change, in words * `after` - What a change of the feature flag changed, as it was after the change, in words * `before_filters` - The feature flag's release conditions before a change, as the flag stores them: an object with the groups and the aggregation_group_type_index of its filters. Null when they don't fit the size limit of the check's rows. The flag's history shows them in full * `after_filters` - The feature flag's release conditions after a change, as the flag stores them, like before_filters * `flag_service_call_percentage` - Of the feature flag's calls since traffic_since_at that returned a variant, the share that the flag service evaluated. Only these calls name the release condition that served them, so local evaluation and bootstrapped values count in no condition * `cohort_count` - Cohorts that the exposure criteria filter on * `dynamic_cohort_count` - Of cohort_count, the dynamic cohorts, whose members the results read at the time of the calculation * `event` - The name of an event that the check looked up * `event_received` - Whether the project has received the event. Null when PostHog keeps no record of the event name * `invalid_metric_count` - Metrics whose query doesn't compile, so every calculation fails * `unchecked_metric_count` - Metrics whose query the check couldn't compile, because they read data that the reader can't query or the compile failed for a reason other than the metric * `flag_split` - The feature flag's variants with their rollout percentages, in words * `baseline_variant` - The key of the variant that the analysis compares the others with, or null when the analysis picks one * `other_running_experiment_count` - Other experiments that run on the same feature flag and are not archived * `assigned_outside_count` - Users or groups who got a variant from a call that the flag service didn't evaluate and that is no local evaluation, such as a bootstrapped value. Read only while a running experiment's feature flag has a 0% rollout * `other_draft_experiment_count` - Other draft experiments on the same feature flag that are not archived * `filters_test_accounts` - Whether the counts leave out internal and test users, because the experiment applies the test account filters * `left_out_row_count` - Rows of the warehouse-native exposure query that the exposures leave out, for any reason * `unknown_variant_row_count` - Rows of the warehouse-native exposure query whose variant is none of the experiment's variants * `empty_id_row_count` - Rows of the warehouse-native exposure query whose entity_id is empty * `pre_exposure_days` - Days before each user's first exposure that the CUPED adjustment reads the primary metric in * `pre_exposure_difference_percentage` - A variant's difference from the control on the primary metric in the pre_exposure_days before each user's first exposure, relative to the control, with its sign * `pre_exposure_p_value` - P-value of Welch's test that a variant and the control had the same mean of the primary metric before exposure. In the check's values, the smallest across the variants * `cuped_shift_percentage` - Percentage points that the CUPED adjustment adds to a variant's difference from the control on the primary metric, with its sign */
+  /** The key in `values` that must reach the threshold before the check judges. * `exposed_count` - Users or groups exposed since launch, as the exposure criteria count them, including those exposed to multiple variants * `compared_count` - Exposed users or groups in the variants that the sample ratio test compares, without those exposed to multiple variants * `multiple_variant_count` - Users or groups exposed to more than one variant * `multiple_variant_percentage` - multiple_variant_count as a share of exposed_count * `multiple_variant_handling` - What the results do with users exposed to more than one variant: exclude or first_seen * `p_value` - P-value of the sample ratio test * `since_launch_hours` - Hours since launch * `exposed_without_test_account_filter_count` - Users or groups that the exposure criteria count without the test account filters * `kept_by_test_account_filter_percentage` - exposed_count as a share of exposed_without_test_account_filter_count * `unserved_exposed_count` - Users or groups first exposed after the day of the feature flag's last save, in a variant that the flag doesn't serve since that save * `unserved_exposed_percentage` - unserved_exposed_count as a share of the users or groups first exposed after that day * `only_count_matured_users` - Whether "Require completed conversion or retention window" is on * `primary_metric_count` - Primary metrics of the experiment * `secondary_metric_count` - Secondary metrics of the experiment * `significant_secondary_metric_count` - Of the secondary metrics, those that show a variant as significant * `stats_method` - The statistics method of the results: bayesian or frequentist * `confidence_level_percentage` - The confidence level of the results * `waiting_metric_count` - Of the primary metrics, those whose conversion or retention window hasn't passed for any user yet * `metric_count` - Metrics that the calculation computes * `completed_metric_count` - Metrics whose result of the latest calculation the page shows * `failed_metric_count` - Metrics whose latest calculation failed * `calculated_at` - When the latest calculation of the metrics finished * `flag_active` - Whether the feature flag is enabled * `flag_deleted` - Whether the feature flag is deleted * `flag_rolled_out` - Whether a release condition of the feature flag rolls out to more than 0% * `shipped_variant` - The key of the variant that the feature flag serves to everyone, or null when it serves more than one * `flag_last_called_at` - When PostHog last recorded a call of the feature flag * `flag_called` - Whether PostHog has recorded a call of the feature flag * `since_start_hours` - Hours since the experiment's start date, which can be earlier than the launch * `daily_calculation_ends_at` - When the daily calculation stops covering the experiment, a fixed number of days after its start date * `events_billing_limit_reached` - Whether the organization reached its billing limit for product analytics, so that PostHog drops the project's product analytics events * `feature_flags_billing_limit_reached` - Whether the organization reached its billing limit for feature flags, so that PostHog returns no flags to the project's flag requests * `metric_name` - The name of a metric * `metric_role` - Whether a metric is primary or secondary * `ratio_side` - The side of a ratio metric, numerator or denominator, or null for the other metric types * `sample_count` - Users or groups in a metric's results, across the variants * `planned_sample_count` - Users or groups that the running time estimate needs to detect its minimum detectable effect * `data_hours` - Hours of data that a metric's latest calculation holds since launch, within the metric's conversion window * `variant` - The key of a variant * `difference_percentage` - A variant's difference from the control on the primary metric, relative to the control, with its sign * `detectable_difference_percentage` - The smallest difference from the control that the variant's sample can reliably detect, relative to the control * `significant` - Whether a variant's difference from the control is significant * `significant_since_at` - Since when every result of the primary metric, up to the current one, shows a variant as significant. With more than one significant variant, the earliest date * `forced_condition_count` - Release conditions of the feature flag that serve a fixed variant through a variant override * `matched_count` - Users or groups that a release condition served since traffic_since_at, without those forced to a variant that has 0% in the split * `variant_matched_count` - Of matched_count, the users or groups who got the variant. Estimated from the split for those assigned at random * `forced_count` - Users or groups that a release condition with a variant override served * `forced_percentage` - forced_count as a share of variant_matched_count * `traffic_since_at` - The start of the window that matched_count counts: 7 days ago, or the launch or the flag's last save if later * `history_since_at` - The start of the feature flag's history that the check reads: the experiment's start date, which can be earlier than the launch * `change_count` - Changes of the feature flag since history_since_at of the kind that the check looks for, such as split changes * `changed_at` - When a change of the feature flag was saved * `before_exposure` - Whether a change of the feature flag was saved before anyone was exposed, so it moved nobody. Null when unknown * `changed_setting` - The flag setting that a change of the bucketing changed, as the flag page names it * `before` - What a change of the feature flag changed, as it was before the change, in words * `after` - What a change of the feature flag changed, as it was after the change, in words * `before_filters` - The feature flag's release conditions before a change, as the flag stores them: an object with the groups and the aggregation_group_type_index of its filters. Null when they don't fit the size limit of the check's rows. The flag's history shows them in full * `after_filters` - The feature flag's release conditions after a change, as the flag stores them, like before_filters * `flag_service_call_percentage` - Of the feature flag's calls since traffic_since_at that returned a variant, the share that the flag service evaluated. Only these calls name the release condition that served them, so local evaluation and bootstrapped values count in no condition * `cohort_count` - Cohorts that the exposure criteria filter on * `dynamic_cohort_count` - Of cohort_count, the dynamic cohorts, whose members the results read at the time of the calculation * `event` - The name of an event that the check looked up * `event_received` - Whether the project has received the event. Null when PostHog keeps no record of the event name * `invalid_metric_count` - Metrics whose query doesn't compile, so every calculation fails * `unchecked_metric_count` - Metrics whose query the check couldn't compile, because they read data that the reader can't query or the compile failed for a reason other than the metric * `flag_split` - The feature flag's variants with their rollout percentages, in words * `flag_key` - The feature flag's key * `flag_key_at_launch` - The feature flag's key when the experiment launched * `rule_split` - The variants of the experiment's feature flag rule with their rollout percentages, in words. Null when the flag no longer has the rule as an experiment rule * `rule_split_at_launch` - The variants of the experiment's feature flag rule when the experiment launched, like rule_split * `rule_rollout_percentage` - The share of the users or groups that the experiment's feature flag rule targets that it enrolls * `rule_rollout_at_launch_percentage` - rule_rollout_percentage when the experiment launched * `rule_holdout_percentage` - The share of the enrolled users or groups that the experiment's feature flag rule holds out. Null when the rule has no holdout * `rule_holdout_at_launch_percentage` - rule_holdout_percentage when the experiment launched * `baseline_variant` - The key of the variant that the analysis compares the others with, or null when the analysis picks one * `other_running_experiment_count` - Other experiments that run on the same feature flag and are not archived * `assigned_outside_count` - Users or groups who got a variant from a call that the flag service didn't evaluate and that is no local evaluation, such as a bootstrapped value. Read only while a running experiment's feature flag has a 0% rollout * `other_draft_experiment_count` - Other draft experiments on the same feature flag that are not archived * `filters_test_accounts` - Whether the counts leave out internal and test users, because the experiment applies the test account filters * `left_out_row_count` - Rows of the warehouse-native exposure query that the exposures leave out, for any reason * `unknown_variant_row_count` - Rows of the warehouse-native exposure query whose variant is none of the experiment's variants * `empty_id_row_count` - Rows of the warehouse-native exposure query whose entity_id is empty * `pre_exposure_days` - Days before each user's first exposure that the CUPED adjustment reads the primary metric in * `pre_exposure_difference_percentage` - A variant's difference from the control on the primary metric in the pre_exposure_days before each user's first exposure, relative to the control, with its sign * `pre_exposure_p_value` - P-value of Welch's test that a variant and the control had the same mean of the primary metric before exposure. In the check's values, the smallest across the variants * `cuped_shift_percentage` - Percentage points that the CUPED adjustment adds to a variant's difference from the control on the primary metric, with its sign */
   value: ExperimentHealthValueKeyEnum;
   /** The value that the key must reach. Below it, the check reports no finding. */
   threshold: number;
 }
 export interface ExperimentHealthCheckRule {
-  /** The key in `values` that the check compares with the threshold. * `exposed_count` - Users or groups exposed since launch, as the exposure criteria count them, including those exposed to multiple variants * `compared_count` - Exposed users or groups in the variants that the sample ratio test compares, without those exposed to multiple variants * `multiple_variant_count` - Users or groups exposed to more than one variant * `multiple_variant_percentage` - multiple_variant_count as a share of exposed_count * `multiple_variant_handling` - What the results do with users exposed to more than one variant: exclude or first_seen * `p_value` - P-value of the sample ratio test * `since_launch_hours` - Hours since launch * `exposed_without_test_account_filter_count` - Users or groups that the exposure criteria count without the test account filters * `kept_by_test_account_filter_percentage` - exposed_count as a share of exposed_without_test_account_filter_count * `unserved_exposed_count` - Users or groups first exposed after the day of the feature flag's last save, in a variant that the flag doesn't serve since that save * `unserved_exposed_percentage` - unserved_exposed_count as a share of the users or groups first exposed after that day * `only_count_matured_users` - Whether "Require completed conversion or retention window" is on * `primary_metric_count` - Primary metrics of the experiment * `secondary_metric_count` - Secondary metrics of the experiment * `significant_secondary_metric_count` - Of the secondary metrics, those that show a variant as significant * `stats_method` - The statistics method of the results: bayesian or frequentist * `confidence_level_percentage` - The confidence level of the results * `waiting_metric_count` - Of the primary metrics, those whose conversion or retention window hasn't passed for any user yet * `metric_count` - Metrics that the calculation computes * `completed_metric_count` - Metrics whose result of the latest calculation the page shows * `failed_metric_count` - Metrics whose latest calculation failed * `calculated_at` - When the latest calculation of the metrics finished * `flag_active` - Whether the feature flag is enabled * `flag_deleted` - Whether the feature flag is deleted * `flag_rolled_out` - Whether a release condition of the feature flag rolls out to more than 0% * `shipped_variant` - The key of the variant that the feature flag serves to everyone, or null when it serves more than one * `flag_last_called_at` - When PostHog last recorded a call of the feature flag * `flag_called` - Whether PostHog has recorded a call of the feature flag * `since_start_hours` - Hours since the experiment's start date, which can be earlier than the launch * `daily_calculation_ends_at` - When the daily calculation stops covering the experiment, a fixed number of days after its start date * `events_billing_limit_reached` - Whether the organization reached its billing limit for product analytics, so that PostHog drops the project's product analytics events * `events_billing_limit_ends_at` - When PostHog stops dropping the project's product analytics events, unless the limit lifts earlier * `feature_flags_billing_limit_reached` - Whether the organization reached its billing limit for feature flags, so that PostHog returns no flags to the project's flag requests * `feature_flags_billing_limit_ends_at` - When PostHog returns flags to the project's flag requests again, unless the limit lifts earlier * `metric_name` - The name of a metric * `metric_role` - Whether a metric is primary or secondary * `ratio_side` - The side of a ratio metric, numerator or denominator, or null for the other metric types * `sample_count` - Users or groups in a metric's results, across the variants * `planned_sample_count` - Users or groups that the running time estimate needs to detect its minimum detectable effect * `data_hours` - Hours of data that a metric's latest calculation holds since launch, within the metric's conversion window * `variant` - The key of a variant * `difference_percentage` - A variant's difference from the control on the primary metric, relative to the control, with its sign * `detectable_difference_percentage` - The smallest difference from the control that the variant's sample can reliably detect, relative to the control * `significant` - Whether a variant's difference from the control is significant * `significant_since_at` - Since when every result of the primary metric, up to the current one, shows a variant as significant. With more than one significant variant, the earliest date * `forced_condition_count` - Release conditions of the feature flag that serve a fixed variant through a variant override * `matched_count` - Users or groups that a release condition served since traffic_since_at, without those forced to a variant that has 0% in the split * `variant_matched_count` - Of matched_count, the users or groups who got the variant. Estimated from the split for those assigned at random * `forced_count` - Users or groups that a release condition with a variant override served * `forced_percentage` - forced_count as a share of variant_matched_count * `traffic_since_at` - The start of the window that matched_count counts: 7 days ago, or the launch or the flag's last save if later * `history_since_at` - The start of the feature flag's history that the check reads: the experiment's start date, which can be earlier than the launch * `change_count` - Changes of the feature flag since history_since_at of the kind that the check looks for, such as split changes * `changed_at` - When a change of the feature flag was saved * `before_exposure` - Whether a change of the feature flag was saved before anyone was exposed, so it moved nobody. Null when unknown * `changed_setting` - The flag setting that a change of the bucketing changed, as the flag page names it * `before` - What a change of the feature flag changed, as it was before the change, in words * `after` - What a change of the feature flag changed, as it was after the change, in words * `before_filters` - The feature flag's release conditions before a change, as the flag stores them: an object with the groups and the aggregation_group_type_index of its filters. Null when they don't fit the size limit of the check's rows. The flag's history shows them in full * `after_filters` - The feature flag's release conditions after a change, as the flag stores them, like before_filters * `flag_service_call_percentage` - Of the feature flag's calls since traffic_since_at that returned a variant, the share that the flag service evaluated. Only these calls name the release condition that served them, so local evaluation and bootstrapped values count in no condition * `cohort_count` - Cohorts that the exposure criteria filter on * `dynamic_cohort_count` - Of cohort_count, the dynamic cohorts, whose members the results read at the time of the calculation * `event` - The name of an event that the check looked up * `event_received` - Whether the project has received the event. Null when PostHog keeps no record of the event name * `invalid_metric_count` - Metrics whose query doesn't compile, so every calculation fails * `unchecked_metric_count` - Metrics whose query the check couldn't compile, because they read data that the reader can't query or the compile failed for a reason other than the metric * `flag_split` - The feature flag's variants with their rollout percentages, in words * `baseline_variant` - The key of the variant that the analysis compares the others with, or null when the analysis picks one * `other_running_experiment_count` - Other experiments that run on the same feature flag and are not archived * `assigned_outside_count` - Users or groups who got a variant from a call that the flag service didn't evaluate and that is no local evaluation, such as a bootstrapped value. Read only while a running experiment's feature flag has a 0% rollout * `other_draft_experiment_count` - Other draft experiments on the same feature flag that are not archived * `filters_test_accounts` - Whether the counts leave out internal and test users, because the experiment applies the test account filters * `left_out_row_count` - Rows of the warehouse-native exposure query that the exposures leave out, for any reason * `unknown_variant_row_count` - Rows of the warehouse-native exposure query whose variant is none of the experiment's variants * `empty_id_row_count` - Rows of the warehouse-native exposure query whose entity_id is empty * `pre_exposure_days` - Days before each user's first exposure that the CUPED adjustment reads the primary metric in * `pre_exposure_difference_percentage` - A variant's difference from the control on the primary metric in the pre_exposure_days before each user's first exposure, relative to the control, with its sign * `pre_exposure_p_value` - P-value of Welch's test that a variant and the control had the same mean of the primary metric before exposure. In the check's values, the smallest across the variants * `cuped_shift_percentage` - Percentage points that the CUPED adjustment adds to a variant's difference from the control on the primary metric, with its sign */
+  /** The key in `values` that the check compares with the threshold. * `exposed_count` - Users or groups exposed since launch, as the exposure criteria count them, including those exposed to multiple variants * `compared_count` - Exposed users or groups in the variants that the sample ratio test compares, without those exposed to multiple variants * `multiple_variant_count` - Users or groups exposed to more than one variant * `multiple_variant_percentage` - multiple_variant_count as a share of exposed_count * `multiple_variant_handling` - What the results do with users exposed to more than one variant: exclude or first_seen * `p_value` - P-value of the sample ratio test * `since_launch_hours` - Hours since launch * `exposed_without_test_account_filter_count` - Users or groups that the exposure criteria count without the test account filters * `kept_by_test_account_filter_percentage` - exposed_count as a share of exposed_without_test_account_filter_count * `unserved_exposed_count` - Users or groups first exposed after the day of the feature flag's last save, in a variant that the flag doesn't serve since that save * `unserved_exposed_percentage` - unserved_exposed_count as a share of the users or groups first exposed after that day * `only_count_matured_users` - Whether "Require completed conversion or retention window" is on * `primary_metric_count` - Primary metrics of the experiment * `secondary_metric_count` - Secondary metrics of the experiment * `significant_secondary_metric_count` - Of the secondary metrics, those that show a variant as significant * `stats_method` - The statistics method of the results: bayesian or frequentist * `confidence_level_percentage` - The confidence level of the results * `waiting_metric_count` - Of the primary metrics, those whose conversion or retention window hasn't passed for any user yet * `metric_count` - Metrics that the calculation computes * `completed_metric_count` - Metrics whose result of the latest calculation the page shows * `failed_metric_count` - Metrics whose latest calculation failed * `calculated_at` - When the latest calculation of the metrics finished * `flag_active` - Whether the feature flag is enabled * `flag_deleted` - Whether the feature flag is deleted * `flag_rolled_out` - Whether a release condition of the feature flag rolls out to more than 0% * `shipped_variant` - The key of the variant that the feature flag serves to everyone, or null when it serves more than one * `flag_last_called_at` - When PostHog last recorded a call of the feature flag * `flag_called` - Whether PostHog has recorded a call of the feature flag * `since_start_hours` - Hours since the experiment's start date, which can be earlier than the launch * `daily_calculation_ends_at` - When the daily calculation stops covering the experiment, a fixed number of days after its start date * `events_billing_limit_reached` - Whether the organization reached its billing limit for product analytics, so that PostHog drops the project's product analytics events * `feature_flags_billing_limit_reached` - Whether the organization reached its billing limit for feature flags, so that PostHog returns no flags to the project's flag requests * `metric_name` - The name of a metric * `metric_role` - Whether a metric is primary or secondary * `ratio_side` - The side of a ratio metric, numerator or denominator, or null for the other metric types * `sample_count` - Users or groups in a metric's results, across the variants * `planned_sample_count` - Users or groups that the running time estimate needs to detect its minimum detectable effect * `data_hours` - Hours of data that a metric's latest calculation holds since launch, within the metric's conversion window * `variant` - The key of a variant * `difference_percentage` - A variant's difference from the control on the primary metric, relative to the control, with its sign * `detectable_difference_percentage` - The smallest difference from the control that the variant's sample can reliably detect, relative to the control * `significant` - Whether a variant's difference from the control is significant * `significant_since_at` - Since when every result of the primary metric, up to the current one, shows a variant as significant. With more than one significant variant, the earliest date * `forced_condition_count` - Release conditions of the feature flag that serve a fixed variant through a variant override * `matched_count` - Users or groups that a release condition served since traffic_since_at, without those forced to a variant that has 0% in the split * `variant_matched_count` - Of matched_count, the users or groups who got the variant. Estimated from the split for those assigned at random * `forced_count` - Users or groups that a release condition with a variant override served * `forced_percentage` - forced_count as a share of variant_matched_count * `traffic_since_at` - The start of the window that matched_count counts: 7 days ago, or the launch or the flag's last save if later * `history_since_at` - The start of the feature flag's history that the check reads: the experiment's start date, which can be earlier than the launch * `change_count` - Changes of the feature flag since history_since_at of the kind that the check looks for, such as split changes * `changed_at` - When a change of the feature flag was saved * `before_exposure` - Whether a change of the feature flag was saved before anyone was exposed, so it moved nobody. Null when unknown * `changed_setting` - The flag setting that a change of the bucketing changed, as the flag page names it * `before` - What a change of the feature flag changed, as it was before the change, in words * `after` - What a change of the feature flag changed, as it was after the change, in words * `before_filters` - The feature flag's release conditions before a change, as the flag stores them: an object with the groups and the aggregation_group_type_index of its filters. Null when they don't fit the size limit of the check's rows. The flag's history shows them in full * `after_filters` - The feature flag's release conditions after a change, as the flag stores them, like before_filters * `flag_service_call_percentage` - Of the feature flag's calls since traffic_since_at that returned a variant, the share that the flag service evaluated. Only these calls name the release condition that served them, so local evaluation and bootstrapped values count in no condition * `cohort_count` - Cohorts that the exposure criteria filter on * `dynamic_cohort_count` - Of cohort_count, the dynamic cohorts, whose members the results read at the time of the calculation * `event` - The name of an event that the check looked up * `event_received` - Whether the project has received the event. Null when PostHog keeps no record of the event name * `invalid_metric_count` - Metrics whose query doesn't compile, so every calculation fails * `unchecked_metric_count` - Metrics whose query the check couldn't compile, because they read data that the reader can't query or the compile failed for a reason other than the metric * `flag_split` - The feature flag's variants with their rollout percentages, in words * `flag_key` - The feature flag's key * `flag_key_at_launch` - The feature flag's key when the experiment launched * `rule_split` - The variants of the experiment's feature flag rule with their rollout percentages, in words. Null when the flag no longer has the rule as an experiment rule * `rule_split_at_launch` - The variants of the experiment's feature flag rule when the experiment launched, like rule_split * `rule_rollout_percentage` - The share of the users or groups that the experiment's feature flag rule targets that it enrolls * `rule_rollout_at_launch_percentage` - rule_rollout_percentage when the experiment launched * `rule_holdout_percentage` - The share of the enrolled users or groups that the experiment's feature flag rule holds out. Null when the rule has no holdout * `rule_holdout_at_launch_percentage` - rule_holdout_percentage when the experiment launched * `baseline_variant` - The key of the variant that the analysis compares the others with, or null when the analysis picks one * `other_running_experiment_count` - Other experiments that run on the same feature flag and are not archived * `assigned_outside_count` - Users or groups who got a variant from a call that the flag service didn't evaluate and that is no local evaluation, such as a bootstrapped value. Read only while a running experiment's feature flag has a 0% rollout * `other_draft_experiment_count` - Other draft experiments on the same feature flag that are not archived * `filters_test_accounts` - Whether the counts leave out internal and test users, because the experiment applies the test account filters * `left_out_row_count` - Rows of the warehouse-native exposure query that the exposures leave out, for any reason * `unknown_variant_row_count` - Rows of the warehouse-native exposure query whose variant is none of the experiment's variants * `empty_id_row_count` - Rows of the warehouse-native exposure query whose entity_id is empty * `pre_exposure_days` - Days before each user's first exposure that the CUPED adjustment reads the primary metric in * `pre_exposure_difference_percentage` - A variant's difference from the control on the primary metric in the pre_exposure_days before each user's first exposure, relative to the control, with its sign * `pre_exposure_p_value` - P-value of Welch's test that a variant and the control had the same mean of the primary metric before exposure. In the check's values, the smallest across the variants * `cuped_shift_percentage` - Percentage points that the CUPED adjustment adds to a variant's difference from the control on the primary metric, with its sign */
   value: ExperimentHealthValueKeyEnum;
   /** The threshold, in the unit that the suffix of the key gives. */
   threshold: number;
@@ -2050,7 +2061,7 @@ export type ExperimentHealthCheckResultRowsItemMap = {
 /** What the check read per variant, metric or feature flag change, one object each, with the keys and units of `values`. For example, the significance check gives each variant's difference and the smallest difference its sample can detect. A release condition change also gives the conditions as the flag stores them, in before_filters and after_filters. Empty when the check reads no such list. */
 export type ExperimentHealthCheckResultRowsList = Array<ExperimentHealthCheckResultRowsItemMap>;
 export interface ExperimentHealthCheckResult {
-  /** Stable identifier of the check. A check can report several finding codes, so the key is not a finding code. * `flag_state` - Flag State * `flag_shared` - Flag Shared * `flag_history` - Flag History * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `flag_variants_mismatch` - Flag Variants Mismatch * `forced_variant_release_condition` - Forced Variant Release Condition * `new_flag_no_traffic` - New Flag No Traffic * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filters` - Exposure Filters * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `secondary_significance` - Secondary Significance * `stale_experiment` - Stale Experiment * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `srm` - Srm * `unserved_variant_exposures` - Unserved Variant Exposures * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `exposure_rows_left_out` - Exposure Rows Left Out * `pre_exposure_difference` - Pre Exposure Difference */
+  /** Stable identifier of the check. A check can report several finding codes, so the key is not a finding code. * `flag_state` - Flag State * `flag_shared` - Flag Shared * `flag_history` - Flag History * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `flag_variants_mismatch` - Flag Variants Mismatch * `forced_variant_release_condition` - Forced Variant Release Condition * `new_flag_no_traffic` - New Flag No Traffic * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filters` - Exposure Filters * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `secondary_significance` - Secondary Significance * `stale_experiment` - Stale Experiment * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `srm` - Srm * `unserved_variant_exposures` - Unserved Variant Exposures * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `exposure_rows_left_out` - Exposure Rows Left Out * `pre_exposure_difference` - Pre Exposure Difference * `rule_changed_since_launch` - Rule Changed Since Launch */
   key: ExperimentHealthCheckKeyEnum;
   /** The problem the check looks for, for example 'Metrics not set up'. */
   name: string;
@@ -2630,104 +2641,6 @@ export interface ExperimentSessionContextsResponse {
   /** Per-session experiment context, in the order the session IDs were requested. Sessions whose recording metadata doesn't exist yet (still ingesting, or unknown to this project) are omitted, as are recordings you don't have access to and sessions beyond the batch's recording-day budget (only the most recent days are computed). Fetch omitted sessions individually via the single-session endpoint. */
   results: ExperimentSessionContextsResponseResultsList;
 }
-export interface CreateExperimentsSessionEventDeltasRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** A unique integer value identifying this experiment. */
-  id: number;
-}
-/** * `behavior` - behavior * `friction` - friction * `variant_only` - variant_only * `metric` - metric */
-export type ExperimentWatchCardKindEnum = "behavior" | "friction" | "variant_only" | "metric";
-/** * `only` - only * `far_more` - far_more * `more` - more * `slightly_more` - slightly_more */
-export type ExperimentWatchCardStrengthEnum = "only" | "far_more" | "more" | "slightly_more";
-/** The recordings themselves, most recent first, ready to hand to the recordings list as-is. */
-export type ExperimentWatchCardSessionIdsList = Array<string>;
-/** One recording a card names first, and the phrase that says why. */
-export interface ExperimentWatchHighlight {
-  /** The recording to open. Always one of the card's own session_ids. */
-  session_id: string;
-  /** Everything this recording carries that earned it the place, ready to render as-is, for example '6 rage clicks, 6 errors' or '1 error, did this 4 times'. Every signal the session shows is listed, so the phrase is the whole picture rather than the single strongest part of it. Friction counts run from the moment the person was exposed to the end of the session, so friction before they met the variant is left out; 'did this N times' counts the card's own event. Not a comparison and not a reason the card exists. */
-  reason: string;
-}
-/** Which of the card's recordings to open first, at most 3, ranked by how much each one carries: recordings showing several kinds of signal at once come before recordings showing more of a single kind. Offer these before the full list: the recordings list orders by its own sort, so session_ids order never reaches the viewer, and twenty recordings that share an event are otherwise indistinguishable in it. Empty when no recording the viewer can open carries a signal, which is worth saying rather than hiding. */
-export type ExperimentWatchCardHighlightsList = Array<ExperimentWatchHighlight>;
-/** One group of recordings worth opening, and the sentence that justifies it. Deliberately no rate, no ratio and no person count: a precise number next to an event name is an effect size, and the experiment's results publish those for everything it measures, computed over a different window and a different unit. The only number here is how many recordings the card can actually show. */
-export interface ExperimentWatchCard {
-  /** What the card is: 'behavior' for an event this variant did clearly more than the other variants together, 'friction' for the same finding on an error or rage signal, 'variant_only' for an event no other variant fired at all, and 'metric' for a shortcut to recordings around one of the experiment's own metric events. A 'variant_only' card shows the variant rendering its own change rather than a behavior difference, so present it as confirmation the change is live and never as a finding. Metric cards claim nothing about how the metric moved: that is the experiment results' answer. * `behavior` - behavior * `friction` - friction * `variant_only` - variant_only * `metric` - metric */
-  kind: ExperimentWatchCardKindEnum;
-  /** The event behind the card. */
-  event: string;
-  /** The variant whose recordings these are: for comparison cards, the one that did the event more. */
-  variant: string;
-  /** How far apart this variant and the rest are, as a band rather than a number: 'only' when nobody in the other variants did it at all among the people compared, then 'far_more', 'more' and 'slightly_more'. Read off the conservative end of the difference, so a card that clears the bar only because the sample is large reports as slight. Null on metric cards, which compare nothing. Present a band as a comparison ('far more common in test'), never convert it into a multiple. * `only` - only * `far_more` - far_more * `more` - more * `slightly_more` - slightly_more */
-  strength: ExperimentWatchCardStrengthEnum | null;
-  /** The metric this card's event belongs to, on a comparison card as well as on a shortcut card. When set, the experiment's results measure this event over the whole run window with the statistics that go with a result, so say the card points there and never present the card as a second answer about that metric. Null when no metric counts the event. */
-  metric_name: string | null;
-  /** How many recordings the card carries, at most max_card_recordings (20). Every card is backed by recordings that actually exist: a finding whose sessions were never recorded is dropped rather than promised. A count sitting on the ceiling means at least that many, so say 'at least' and never compare two such counts: how often the event happened is the experiment's results, and this only counts what replay kept. */
-  recording_count: number;
-  /** The recordings themselves, most recent first, ready to hand to the recordings list as-is. */
-  session_ids: ExperimentWatchCardSessionIdsList;
-  /** Which of the card's recordings to open first, at most 3, ranked by how much each one carries: recordings showing several kinds of signal at once come before recordings showing more of a single kind. Offer these before the full list: the recordings list orders by its own sort, so session_ids order never reaches the viewer, and twenty recordings that share an event are otherwise indistinguishable in it. Empty when no recording the viewer can open carries a signal, which is worth saying rather than hiding. */
-  highlights: ExperimentWatchCardHighlightsList;
-}
-/** The shelf, strongest comparison first, then the variant's own rendering, then metric shortcuts. Events the variants can't be told apart on get no card at all rather than a weak one, so an empty shelf means no difference was big enough to be sure of, not that nothing was measured. Empty also takes the metric shortcuts with it: a shelf of shortcuts and no finding restates what the experiment's results already answer while reading as a finding, so it is withheld. Read empty_reason and say what it reports instead of presenting an empty shelf. Group by kind before presenting: a 'variant_only' card outranks every real difference by construction, and reading the shelf in order would report it as the headline. */
-export type ExperimentSessionEventDeltaResponseCardsList = Array<ExperimentWatchCard>;
-/** One variant's compared population. */
-export interface ExperimentWatchVariant {
-  /** The variant key. */
-  key: string;
-  /** Exposed people the comparison read for this variant: the most recently exposed people, each read from their first session after being exposed. Someone selected who had no session in that horizon is not counted here, so this sits at or below the variant's enrollment between date_from and date_to. People rather than sessions because a variant can change how often the flag is evaluated again later, which moves a variant's session count without anyone behaving differently. One session each, from the moment of exposure on, so every variant gets the same amount of behavior per person. */
-  persons: number;
-  /** Sessions those people had within 24 hours of being exposed, and before the experiment ended or this request was made, which is more than the comparison reads: it says how much recorded material sits behind the variant. */
-  sessions: number;
-}
-/** Every variant the analysis compares, with its population, in the flag's variant order. A variant the experiment excludes never appears here, because the analysis does not count it either, so read a missing key as excluded rather than as zero people. */
-export type ExperimentSessionEventDeltaResponseVariantsList = Array<ExperimentWatchVariant>;
-/** * `exclude` - exclude * `first_seen` - first_seen */
-export type ExperimentWatchMultipleVariantHandlingEnum = "exclude" | "first_seen";
-/** The events the experiment's own metrics count. A card on one of these carries metric_name and must be read as pointing at the experiment's results, which measure the same event over the whole run window with the statistics that go with a result. Cards state no magnitude for exactly this reason, so never turn one into a claim about how the metric moved. */
-export type ExperimentSessionEventDeltaResponseMetricEventsList = Array<string>;
-/** * `too_early` - too_early * `no_separation` - no_separation * `no_recordings` - no_recordings * `no_session_linked_exposures` - no_session_linked_exposures */
-export type ExperimentWatchEmptyReasonEnum =
-  | "too_early"
-  | "no_separation"
-  | "no_recordings"
-  | "no_session_linked_exposures";
-/** The recordings worth watching for this experiment, grouped into cards. Descriptive, never a result: cards say where behavior visibly differed and hand over the recordings, while the experiment's results measure its metrics over the whole run window and state the magnitudes. Nothing here says a variant is winning. */
-export interface ExperimentSessionEventDeltaResponse {
-  /** The shelf, strongest comparison first, then the variant's own rendering, then metric shortcuts. Events the variants can't be told apart on get no card at all rather than a weak one, so an empty shelf means no difference was big enough to be sure of, not that nothing was measured. Empty also takes the metric shortcuts with it: a shelf of shortcuts and no finding restates what the experiment's results already answer while reading as a finding, so it is withheld. Read empty_reason and say what it reports instead of presenting an empty shelf. Group by kind before presenting: a 'variant_only' card outranks every real difference by construction, and reading the shelf in order would report it as the headline. */
-  cards: ExperimentSessionEventDeltaResponseCardsList;
-  /** Every variant the analysis compares, with its population, in the flag's variant order. A variant the experiment excludes never appears here, because the analysis does not count it either, so read a missing key as excluded rather than as zero people. */
-  variants: ExperimentSessionEventDeltaResponseVariantsList;
-  /** People who saw more than one variant and were left out of every card. Always 0 when the experiment attributes such users to the variant they saw first. */
-  multiple_variant_persons: number;
-  /** How the experiment handles someone who saw more than one variant, followed here so the cards split their people the same way the analysis does. * `exclude` - exclude * `first_seen` - first_seen */
-  multiple_variant_handling: ExperimentWatchMultipleVariantHandlingEnum;
-  /** The events the experiment's own metrics count. A card on one of these carries metric_name and must be read as pointing at the experiment's results, which measure the same event over the whole run window with the statistics that go with a result. Cards state no magnitude for exactly this reason, so never turn one into a claim about how the metric moved. */
-  metric_events: ExperimentSessionEventDeltaResponseMetricEventsList;
-  /** When the earliest compared person was first exposed. The comparison takes the most recently exposed people, newest first, until it has as many as one comparison covers or their first sessions span 14 days of events, so on a busy experiment this is hours rather than days before date_to, and on an experiment that stopped enrolling it can be long before the experiment's end. Display this, not the experiment's own dates. Equal to date_to when nobody has been exposed yet. */
-  date_from: string;
-  /** One minute past the newest compared person's first exposure. Nobody first exposed between date_from and date_to was passed over, so the pair is a stretch of enrollment rather than a hull around scattered people. It bounds who was selected, not who was read: variants[].persons counts only those who then had a session. While an experiment runs this sits about an hour before now, because the newest hour of enrollment is held back until those people's first sessions have finished rather than read half-way through. Sessions reach past it, up to 24 hours after each person's own exposure, so this is not the end of the events that were read. */
-  date_to: string;
-  /** Whether the project's test-account filters were applied, following the experiment's exposure criteria, the same rule the experiment's recordings list uses. */
-  filter_test_accounts: boolean;
-  /** Always false. The compared population is the exposed population the experiment's results count, matched to sessions by person, so no stamped-property fallback exists any more. The field stays for compatibility with existing readers. */
-  used_exposure_fallback: boolean;
-  /** True when more people were exposed than one comparison covers, so the most recently exposed were used and people exposed before date_from were left out. Every variant is still covered over the same stretch of enrollment. Named for the session ceiling it used to report; the name is kept for existing readers. */
-  sessions_truncated: boolean;
-  /** True when the project has more distinct event names in the window than one comparison can rank, so some were never considered. */
-  events_truncated: boolean;
-  /** How many exposed people a variant needs before it can be compared at all. Below it a variant's cards would be noise whatever the evidence bar allows. */
-  min_variant_persons: number;
-  /** The most recordings one card can carry. A card whose recording_count equals this hit the ceiling, so report it as 'at least this many' rather than as a count. */
-  max_card_recordings: number;
-  /** How many cards were removed because their recordings were already another card's on the same shelf. Nothing was lost: the recordings are all reachable through the cards that stayed. */
-  dropped_duplicate_cards: number;
-  /** True when fewer than two variants have min_variant_persons exposed people, so no comparison exists and cards is empty. Show the variants' counts alongside it: an empty shelf presented without them would read as 'the variants behaved identically'. Read empty_reason and sessions_truncated before telling anyone to check back: this is also true when the variants are empty because the people exposed have no sessions we can see, which empty_reason reports as 'no_session_linked_exposures' and which more time fixes only while those people were exposed less than a day ago. And when sessions_truncated is true, only people exposed between date_from and date_to were compared, so more time helps only if more people are exposed within a stretch that long. */
-  too_early: boolean;
-  /** Why cards is empty, and null whenever cards is not empty. Report which of the four happened rather than reporting an empty shelf, because they ask different things of the reader. 'too_early': fewer than two variants have min_variant_persons exposed people, so nothing was compared yet. The answer can still change unless sessions_truncated is true, in which case only the people exposed between date_from and date_to were compared and more time helps only if more people are exposed within a stretch that long; a rollout split that changed during the run lands here too, and the experiment's exposure chart is where that shows. 'no_separation': the variants were compared and no event told them apart, which is a result rather than a failure. 'no_recordings': events did tell the variants apart, but no recording behind them can be opened, so the project's session replay sampling and retention are what decide whether this surface can ever show anything. 'no_session_linked_exposures': the people exposed between date_from and date_to had no session we can see since being exposed, looking up to 24 hours after each exposure, so there was nothing to compare. Two things reach this state, and they ask for different answers: no browser or mobile SDK is capturing events, because sessions exist nowhere else, or the exposed people have not come back. While the experiment runs the read stops at the time of the request, so people exposed less than a day ago are judged on less than a day and can still return. Check which one before telling anyone to check back, because more exposures captured the same way yield more of the same. Never fill an empty shelf with the experiment's metrics: shortcut cards to those metrics' events are withheld here for exactly that reason. * `too_early` - too_early * `no_separation` - no_separation * `no_recordings` - no_recordings * `no_session_linked_exposures` - no_session_linked_exposures */
-  empty_reason: ExperimentWatchEmptyReasonEnum | null;
-}
 export type ExperimentSetupPropertyFilterListItem = EventPropertyFilter | PersonPropertyFilter;
 /** Event or person property filters that narrow which events are counted. */
 export type ExperimentSetupPropertyFilterList = Array<ExperimentSetupPropertyFilterListItem>;
@@ -2952,6 +2865,8 @@ export type PreviousExperimentStateEnum =
   | "paused"
   | "exposure_frozen"
   | "stopped";
+/** * `exclude` - exclude * `first_seen` - first_seen */
+export type ExperimentSetupPreviousExperimentMultipleVariantHandlingEnum = "exclude" | "first_seen";
 export type ExperimentSetupStoredPropertyFilterListItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -3028,7 +2943,7 @@ export interface ExperimentSetupPreviousExperiment {
   /** Rollout percentage of the flag's first release condition, read from the flag as it stands now. */
   rollout_percentage: number | null;
   /** How users seen in several variants are analyzed, with the default resolved. * `exclude` - exclude * `first_seen` - first_seen */
-  multiple_variant_handling: ExperimentWatchMultipleVariantHandlingEnum;
+  multiple_variant_handling: ExperimentSetupPreviousExperimentMultipleVariantHandlingEnum;
   /** Whether the experiment sets multiple_variant_handling itself instead of using the default. */
   multiple_variant_handling_set: boolean;
   /** Whether the flag keeps a user's variant across authentication steps, read from the flag as it stands now. */
@@ -3531,6 +3446,8 @@ export interface Detail {
   name?: string | undefined;
   short_id?: string | undefined;
   type?: string | undefined;
+  /** Scope-specific facts about the change, such as the summary of a feature flag configuration change. Absent when the change has none. */
+  context?: unknown | undefined;
 }
 export interface ActivityLogEntry {
   id?: string | undefined;
@@ -4203,7 +4120,7 @@ export const createExperimentsEnd: API.OperationMethod<
   CreateExperimentsEndError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<CreateExperimentsEndRequest>,
+  input: __S(1536, __c48, 0) as any as S.Schema<CreateExperimentsEndRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4221,7 +4138,7 @@ export const createExperimentsFreezeExposure: API.OperationMethod<
   CreateExperimentsFreezeExposureError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<CreateExperimentsFreezeExposureRequest>,
+  input: __S(1568, __c49, 0) as any as S.Schema<CreateExperimentsFreezeExposureRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -4239,7 +4156,7 @@ export const createExperimentsLaunch: API.OperationMethod<
   CreateExperimentsLaunchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<CreateExperimentsLaunchRequest>,
+  input: __S(1600, __c50, 0) as any as S.Schema<CreateExperimentsLaunchRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4257,8 +4174,8 @@ export const createExperimentsMetricsRecalculation: API.OperationMethod<
   CreateExperimentsMetricsRecalculationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<CreateExperimentsMetricsRecalculationRequest>,
-  output: __S(1665, __c52, 1) as any as S.Schema<ExperimentMetricsRecalculationJob>,
+  input: __S(1632, __c51, 0) as any as S.Schema<CreateExperimentsMetricsRecalculationRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<ExperimentMetricsRecalculationJob>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4275,7 +4192,7 @@ export const createExperimentsPause: API.OperationMethod<
   CreateExperimentsPauseError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<CreateExperimentsPauseRequest>,
+  input: __S(1664, __c52, 0) as any as S.Schema<CreateExperimentsPauseRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4343,24 +4260,6 @@ export const createExperimentsSessionContext: API.OperationMethod<
   span: "CreateExperimentsSessionContext",
 }));
 
-export type CreateExperimentsSessionEventDeltasError = PosthogOpError;
-/** The recordings worth watching for this experiment, grouped into cards. Each card is one sentence and the recordings that back it: an event one variant did clearly more than the others, an error signal concentrated in one variant, or a shortcut to a metric event happening on screen. Every card's count is a count of recordings that actually exist, so handing its session ids to the recordings list can't come back empty. POST to take the same throttle and cache posture as the other reads in this family rather than because it carries a body: it takes no parameters, and it only reads. It reports no effect size. Cards carry a direction and a band rather than a rate, a ratio or a person count: the experiment's results already state magnitudes, computed per person over the whole run window, and this reads one session per person over a clamped one. Two numbers for the same event would read as a contradiction, so this surface states none. That is what lets a card sit on one of the experiment's own metric events, which it names, so a reader is sent to the results rather than given a second answer. */
-export const createExperimentsSessionEventDeltas: API.OperationMethod<
-  CreateExperimentsSessionEventDeltasRequest,
-  ExperimentSessionEventDeltaResponse,
-  CreateExperimentsSessionEventDeltasError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<CreateExperimentsSessionEventDeltasRequest>,
-  output: __S(167, __c5, 7) as any as S.Schema<ExperimentSessionEventDeltaResponse>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateExperimentsSessionEventDeltas",
-}));
-
 export type CreateExperimentsSetupContextError = PosthogOpError;
 /** Facts about this project that decide how to configure a new experiment. Returns the team's experiment defaults, which SDKs call feature flags, traffic on a target surface, the baseline of a candidate metric, how recent experiments were set up, and the most reused shared metrics. Each section has its own status, so a slow or failed read leaves the others valid. POST because the inputs describe a plan rather than a resource; the endpoint only reads. */
 export const createExperimentsSetupContext: API.OperationMethod<
@@ -4369,8 +4268,8 @@ export const createExperimentsSetupContext: API.OperationMethod<
   CreateExperimentsSetupContextError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(193, __c6, 1) as any as S.Schema<CreateExperimentsSetupContextRequest>,
-  output: __S(221, __c6, 29) as any as S.Schema<ExperimentSetupContextResponse>,
+  input: __S(161, __c5, 1) as any as S.Schema<CreateExperimentsSetupContextRequest>,
+  output: __S(189, __c5, 29) as any as S.Schema<ExperimentSetupContextResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4387,7 +4286,7 @@ export const createExperimentsShipVariant: API.OperationMethod<
   CreateExperimentsShipVariantError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<CreateExperimentsShipVariantRequest>,
+  input: __S(192, __c6, 0) as any as S.Schema<CreateExperimentsShipVariantRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4405,7 +4304,7 @@ export const createExperimentsUnfreezeExposure: API.OperationMethod<
   CreateExperimentsUnfreezeExposureError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<CreateExperimentsUnfreezeExposureRequest>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateExperimentsUnfreezeExposureRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -4423,7 +4322,7 @@ export const experimentsArchiveCreate: API.OperationMethod<
   ExperimentsArchiveCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<ExperimentsArchiveCreateRequest>,
+  input: __S(256, __c8, 0) as any as S.Schema<ExperimentsArchiveCreateRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4441,8 +4340,8 @@ export const experimentsBulkUpdateTagsCreate: API.OperationMethod<
   ExperimentsBulkUpdateTagsCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ExperimentsBulkUpdateTagsCreateRequest>,
-  output: __S(325, __c10, 5) as any as S.Schema<BulkUpdateTagsResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<ExperimentsBulkUpdateTagsCreateRequest>,
+  output: __S(293, __c9, 5) as any as S.Schema<BulkUpdateTagsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4463,7 +4362,7 @@ export const experimentsCopyToProjectCreate: API.OperationMethod<
   ExperimentsCopyToProjectCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<ExperimentsCopyToProjectCreateRequest>,
+  input: __S(320, __c10, 0) as any as S.Schema<ExperimentsCopyToProjectCreateRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4486,8 +4385,8 @@ export const experimentsCreateExposureCohortForExperimentCreate: API.OperationMe
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    384,
-    __c12,
+    352,
+    __c11,
     0,
   ) as any as S.Schema<ExperimentsCreateExposureCohortForExperimentCreateRequest>,
   output: __S(
@@ -4511,7 +4410,7 @@ export const experimentsCreateFromPromptCreate: API.OperationMethod<
   ExperimentsCreateFromPromptCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<ExperimentsCreateFromPromptCreateRequest>,
+  input: __S(384, __c12, 0) as any as S.Schema<ExperimentsCreateFromPromptCreateRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -4529,7 +4428,7 @@ export const experimentsDestroy: API.OperationMethod<
   ExperimentsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<ExperimentsDestroyRequest>,
+  input: __S(416, __c13, 0) as any as S.Schema<ExperimentsDestroyRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ExperimentsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4547,7 +4446,7 @@ export const experimentsDuplicateCreate: API.OperationMethod<
   ExperimentsDuplicateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<ExperimentsDuplicateCreateRequest>,
+  input: __S(448, __c14, 0) as any as S.Schema<ExperimentsDuplicateCreateRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ExperimentsDuplicateCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4565,7 +4464,7 @@ export const experimentsMigrateCreate: API.OperationMethod<
   ExperimentsMigrateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<ExperimentsMigrateCreateRequest>,
+  input: __S(480, __c15, 0) as any as S.Schema<ExperimentsMigrateCreateRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -4583,7 +4482,7 @@ export const experimentsResetCreate: API.OperationMethod<
   ExperimentsResetCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<ExperimentsResetCreateRequest>,
+  input: __S(512, __c16, 0) as any as S.Schema<ExperimentsResetCreateRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4601,7 +4500,7 @@ export const experimentsResumeCreate: API.OperationMethod<
   ExperimentsResumeCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<ExperimentsResumeCreateRequest>,
+  input: __S(544, __c17, 0) as any as S.Schema<ExperimentsResumeCreateRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4619,7 +4518,7 @@ export const experimentsUnarchiveCreate: API.OperationMethod<
   ExperimentsUnarchiveCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<ExperimentsUnarchiveCreateRequest>,
+  input: __S(576, __c18, 0) as any as S.Schema<ExperimentsUnarchiveCreateRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -4637,7 +4536,7 @@ export const getExperiment: API.OperationMethod<
   GetExperimentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetExperimentRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<GetExperimentRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4655,8 +4554,8 @@ export const getExperimentsActivity: API.OperationMethod<
   GetExperimentsActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetExperimentsActivityRequest>,
-  output: __S(680, __c21, 8) as any as S.Schema<ActivityLogPaginatedResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetExperimentsActivityRequest>,
+  output: __S(648, __c20, 8) as any as S.Schema<ActivityLogPaginatedResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4673,8 +4572,8 @@ export const getExperimentsFlagCleanupTarget: API.OperationMethod<
   GetExperimentsFlagCleanupTargetError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetExperimentsFlagCleanupTargetRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<ExperimentFlagCleanupTarget>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetExperimentsFlagCleanupTargetRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<ExperimentFlagCleanupTarget>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4691,8 +4590,8 @@ export const getExperimentsFlagCleanupTask: API.OperationMethod<
   GetExperimentsFlagCleanupTaskError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<GetExperimentsFlagCleanupTaskRequest>,
-  output: __S(1025, __c32, 1) as any as S.Schema<ExperimentFlagCleanupTask>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetExperimentsFlagCleanupTaskRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<ExperimentFlagCleanupTask>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4702,14 +4601,14 @@ export const getExperimentsFlagCleanupTask: API.OperationMethod<
 }));
 
 export type GetExperimentsHealthError = PosthogOpError;
-/** Health check findings for this experiment: problems in its configuration and its feature flag that keep it from producing trustworthy results, each with a fix. `checks` gives the result of each check, so a check that found no problem can be told from one that did not apply or could not read an input. Each check's `as_of` is the end of the data it read. `metric_calculation_failed` and `metric_all_zero` read the latest calculation. `early_significance`, `pre_exposure_difference` and `result_ready` read the primary metric's current result, and `split_changed_mid_run` reads the people that this result counts when the split changed. The `as_of` of these checks can be a day or more before the request when the results are out of date. A check that reads the flag's calls by release condition reads a scan that is cached for up to a day. A check that reads only settings gives the time of the request. A check here or in the exposure query whose `as_of` is earlier than `stale_before` is out of date. The checks here read the experiment, its flag, its linked metrics, the project's event and property definitions, the cohorts of the exposure criteria, and the changes of the flag's variant split since launch. The checks that read exposure counts come with the exposure query. The split-change check compares the split changes with the exposures only for exposure criteria that name an event without property filters. When the split changed after launch and the criteria have filters or an action, or an API key lacks `query:read`, it returns an info finding with the subcode `not_checked` and the cause in `reason`. A caller who can't view the linked flag's history (viewer access to the flag and, with an API key, `activity_log:read`) gets that finding for every running experiment, because the changes are not read. A finding that tells the reader to move the start date offers `move_start_date`, and `evidence.suggested_start_date` holds that date in UTC: set the experiment's `start_date` to it. When one variant was set to 100% of the split, the finding offers `end_experiment` instead. Two checks read whether the project received an event from its event definitions: a definition without `last_seen_at`, such as one Wizard wrote for a planned event, counts as not received. A name whose definition was deleted since launch, or in the last day for a draft, is not checked, because ingestion writes the definition again only when the event arrives. No missing definition is checked when ingestion saw none of the experiment's events in the last day, because ingestion can be set to skip a team. `metric_event_not_ingested` names each metric that reads an event the project never received, in the `evidence` keys `metric_N`, `metric_N_role` and `metric_N_events`. `exposure_criteria_cannot_match` reports a custom exposure event the project never received (`exposure_event_not_ingested`), a `$feature_flag` filter on the flag call events that requires another flag (`filter_on_another_flag`), and a filter on an event or person property that the project has no definition of, with an operator that a missing property fails (`filter_on_property_not_ingested`, the keys in `evidence.properties`). A property whose definition was ever deleted is not checked, and neither is an event property filter on an action or on `$groupidentify`, whose properties ingestion keeps no definitions of. An event or property not received is info before launch, in the first 24 hours after launch, and when only secondary metrics read it, and a warning otherwise. `filter_on_another_flag` is a warning in every state, `filter_on_property_not_ingested` also reports after the end, and the other findings stop at the end. `exposure_filters` reads the cohort filters of the exposure criteria and of the activation, not the test account filters. `exposure_filter_on_dynamic_cohort` is a warning in every state: the results use the members of a dynamic cohort at the calculation, not at exposure. Its subcode is `cohort_forces_variant` when a release condition of the flag that matches the cohort's members gives one variant, `cohort_in_release_conditions` when the release conditions match its members otherwise, and `evidence.cohort_ids` names the cohorts. Both subcodes need the exposure criteria to keep the members too, not to leave them out. `metric_cannot_compile` builds and compiles the query of each metric without running it, as the caller, so a metric that every calculation fails on shows before launch. A metric that reads a warehouse table or view the caller may not query is not checked for them. The finding names each failing metric in the `evidence` keys `metric_N`, `metric_N_role`, `metric_N_error` (the error class, which is also the subcode of the first metric) and `metric_N_message` (the compiler's message). It is a warning when a primary metric fails, also after the end, because the calculation after the fix reads the events up to the end. It is info otherwise. A failure inside ClickHouse, such as a type that the data holds, isn't found. A failing metric compiles again on every request. A metric that compiles is cached per caller for a day, so a cohort or table that is deleted after a compile can take up to a day to show. `metric_calculation_failed` reports each metric whose latest calculation failed, from the latest finished calculation that the results page shows. It leaves out a metric that `metric_cannot_compile` reports. The subcode is the kind of the first failure: `busy`, `query_limit` (the query reached the read, memory, time or length limit), `settings` (a setting of the metric or the experiment), `not_enough_data`, `experiment_too_old` (the experiment started too long ago to calculate again) or `unexpected_error`. Each metric is in the `evidence` keys `metric_N`, `metric_N_role`, `metric_N_failure` (the kind), `metric_N_error` (the limit, or the family of a setting) and `metric_N_message` (only a message that PostHog wrote for users), and `calculated_at` is when the calculation finished. It is a warning when a primary metric fails for a kind that a change fixes (`query_limit`, `settings`, `experiment_too_old`), also after the end, because the calculation after the fix reads the events up to the end. It is info otherwise. When the first failure reached the read, memory or time limit, `reason` names the cause that the calculation shows: `metric` when another metric of the same calculation completed the same read of the exposures, or `exposure_criteria` when every metric reached a limit and an exposure or test account filter makes each query read all the properties of an event, person or group. `evidence.properties` then names the filters. A query that read precomputed exposures doesn't apply those filters, so it can't get `exposure_criteria`. It is null otherwise. `metric_all_zero` reports a metric that reads zero in every variant, from the same latest finished calculation, so the results page shows "Not enough data yet" at any sample size. Each side of a ratio that is zero in every variant counts on its own. It reads the stored result and the project's event definitions, and no events. A primary metric needs 1,000 exposures in the result and 72 hours of data, because most zeros before that are outcomes that take time. A retention metric counts those hours from the start of its retention window. The subcode is the cause of the first metric: `blank_event` (an event with an empty name), `event_stopped` (the project last received the event before launch, while ingestion still records the project), `outlier_bound` (an upper outlier bound that is 0 while some exposures have a value) or null when none shows a cause. `blank_event` and `outlier_bound` also report a secondary metric, and need only 100 exposures and 12 hours of data, because they read 0 at any traffic. A bound on the largest value of the exposures can't be 0 while one has a value, so it is no cause. Neither is a bound on a metric with breakdowns, which gets one bound per breakdown group. Until the end, the check leaves out a metric that uses an event `metric_event_not_ingested` reports. Each metric, or side of a ratio, is in the `evidence` keys `metric_N`, `metric_N_role`, `metric_N_side`, `metric_N_exposures` and `metric_N_cause`. It is a warning for a primary metric. After the end it stays a warning only for a cause that a setting fixes, because the calculation after the fix reads the events up to the end. It is info otherwise. `metric_uses_feature_flag_called` names each metric that reads `$feature_flag_called` events, in the `evidence` keys `metric_N` and `metric_N_role`. PostHog is reducing how long it keeps these events, so the fix is to read `$experiment_exposure` instead. It is a warning when a primary metric reads them and info otherwise. It runs only on PostHog Cloud, and not after the end or on an archived experiment. A metric that matches the event through an action step isn't found. A launched experiment that has not ended gets the info `stale_experiment` more than 60 days after its start date, when the daily calculation leaves it out, with `days_running` from the start date in `evidence`. It offers `freeze_exposure` next to `end_experiment` when the experiment can freeze exposure. The severity of the `some_conditions_pinned` finding follows the largest share that the users of the pinned release conditions make up among the users who got one variant from the flag, in the last 7 days, or since launch or the flag's last save if later. It reads the flag's calls that name the matched condition, not the experiment's exposure criteria. When the experiment applies the filter for internal and test users, the counts leave out the calls that the filter excludes, so pinned users that the filter excludes add nothing. The severity is info up to 5%, warning above, and no finding under 1% when at least half of the calls that returned a variant name a condition. The finding is info when the share is unknown, and `reason` says why: `not_measured` (for example an API key without `query:read`, or a caller denied a flag call property), `too_few_people` (under 100), or `evaluated_outside_flag_service` (most calls come from local evaluation, a bootstrap or the caller's own assignment). A pin to a variant with 0% in the split adds an info, because that variant's results show only the pinned users, unless the experiment excludes the variant from the analysis. Two findings say that the variants are assigned outside PostHog, as info. A running experiment whose flag has a 0% rollout gets `assigned_outside_flag_service` instead of `running_but_no_rollout` when 10 or more people got a variant from flag calls without a flag version that are no local evaluation, from an hour after the window starts. The count leaves out the calls that the filter for internal and test users excludes, when the experiment applies it. When every condition that includes users pins the variant whose key one property holds, `assigned_by_property` replaces `all_conditions_pinned`. When none of them includes everyone, so that every other user gets no variant, `closed_to_matched_users` replaces it, as a warning. A condition without filters, or with only filters that leave users out, includes everyone. A draft whose flag has no recorded call gets the info `new_flag_no_traffic`. The record is the flag's `last_called_at`, which a periodic task updates, so it trails a call. The check reports `not_checked` when the organization's flag calls skip the events table, and when the project has no active flag, because the web SDK then requests no flags. A running experiment whose flag is disabled gets `paused_from_experiment`, as info, when its latest pause or resume since launch is a pause of the experiment. Otherwise it gets `running_but_flag_disabled`, as a warning. A caller who can't view the linked flag's history gets the warning, because the pause is not read. A draft whose flag is already active with multiple variants gets `not_started_but_multiple_variants_rolled_out` as info. An ended experiment whose flag is still active with multiple variants gets no finding when another experiment on the flag is running or launched after the end. Otherwise it gets `ended_flag_shared_with_draft` as info when a draft experiment uses the flag, `ended_but_multiple_variants_rolled_out` as a warning when the flag's `last_called_at` is after the end and within the last 3 days, and `ended_flag_not_called` as info when it is not, from 3 days and an hour after the end, because `last_called_at` trails a call. Until then without such a call, or when the organization's flag calls can't be read, it gets `ended_flag_calls_unknown` as info. A running experiment whose first primary metric is a funnel gets the info `early_significance` (subcode `below_detectable_effect`) when a significant variant's difference is smaller than the smallest difference its sample can detect, while that sample is below the one the running time estimate plans for the minimum detectable effect. It reads the metric's current stored result, the one the results page shows after its last calculation, and the running time calculator's formula. A running experiment gets the info `result_ready` when its first primary metric has an answer, with `end_experiment`. Subcode `stayed_significant`: every stored result for 3 days or more shows a variant as significant, named in `evidence` with `significant_since` and `days_significant`. The results count from the earliest result in that unbroken run up to the current one, both daily points and recalculations, so an edit of the metric starts over. Subcode `target_reached_not_significant`: the current result counts at least the sample that the running time estimate plans for, and shows every variant as not significant. Neither fires while `early_significance` reports the experiment. A running experiment gets the info `secondary_significance` (subcode `within_chance`) when its first primary metric shows every variant as not significant, at least one secondary metric shows a variant as significant in either direction, and none of those results would stay significant at the confidence level divided by the number of comparisons. `evidence` holds `significant_metric_count`, `secondary_metric_count`, `comparison_count` (secondary metrics times variants), `confidence_level` and `adjusted_confidence_level`: the confidence level divided across those comparisons, which no significant result passed. It needs a current result for every secondary metric. A launched experiment whose first primary metric ran with CUPED gets the warning `pre_exposure_difference` when a variant's mean of that metric in the CUPED lookback before each user's first exposure differs from the control's (Welch's test, p below 0.001, at least 100 users in each). It reads the CUPED covariate of the metric's current stored result, and `evidence` names the variant, both means and the percentage points that the CUPED adjustment adds to the variant's difference. With no CUPED covariate, or when no user had a value before exposure, the check doesn't apply. A running experiment with `only_count_matured_users` on gets the info `metrics_not_matured` while it is younger than the conversion or retention window of every primary metric, because no user can count for those metrics until a window passes. With `at_launch=true`, a draft is checked as it will be when its launch succeeds: a check that runs only after launch, such as `no_metric`, also runs as if the experiment launched now. A check that needs exposures, a calculation or a flag change keeps the reason "Runs after launch". */
+/** Health check findings for this experiment: problems in its configuration and its feature flag that keep it from producing trustworthy results, each with a fix. `checks` gives the result of each check, so a check that found no problem can be told from one that did not apply or could not read an input. Each check's `as_of` is the end of the data it read. `metric_calculation_failed` and `metric_all_zero` read the latest calculation. `early_significance`, `pre_exposure_difference` and `result_ready` read the primary metric's current result, and `split_changed_mid_run` reads the people that this result counts when the split changed. The `as_of` of these checks can be a day or more before the request when the results are out of date. A check that reads the flag's calls by release condition reads a scan that is cached for up to a day. A check that reads only settings gives the time of the request. A check here or in the exposure query whose `as_of` is earlier than `stale_before` is out of date. The checks here read the experiment, its flag, its linked metrics, the project's event and property definitions, the cohorts of the exposure criteria, and the changes of the flag's variant split since launch. The checks that read exposure counts come with the exposure query. The split-change check compares the split changes with the exposures only for exposure criteria that name an event without property filters. When the split changed after launch and the criteria have filters or an action, or an API key lacks `query:read`, it returns an info finding with the subcode `not_checked` and the cause in `reason`. A caller who can't view the linked flag's history (viewer access to the flag and, with an API key, `activity_log:read`) gets that finding for every running experiment, because the changes are not read. A finding that tells the reader to move the start date offers `move_start_date`, and `evidence.suggested_start_date` holds that date in UTC: set the experiment's `start_date` to it. When one variant was set to 100% of the split, the finding offers `end_experiment` instead. Two checks read whether the project received an event from its event definitions: a definition without `last_seen_at`, such as one Wizard wrote for a planned event, counts as not received. A name whose definition was deleted since launch, or in the last day for a draft, is not checked, because ingestion writes the definition again only when the event arrives. No missing definition is checked when ingestion saw none of the experiment's events in the last day, because ingestion can be set to skip a team. `metric_event_not_ingested` names each metric that reads an event the project never received, in the `evidence` keys `metric_N`, `metric_N_role` and `metric_N_events`. `exposure_criteria_cannot_match` reports a custom exposure event the project never received (`exposure_event_not_ingested`), a `$feature_flag` filter on the flag call events that requires another flag (`filter_on_another_flag`), and a filter on an event or person property that the project has no definition of, with an operator that a missing property fails (`filter_on_property_not_ingested`, the keys in `evidence.properties`). A property whose definition was ever deleted is not checked, and neither is an event property filter on an action or on `$groupidentify`, whose properties ingestion keeps no definitions of. An event or property not received is info before launch, in the first 24 hours after launch, and when only secondary metrics read it, and a warning otherwise. `filter_on_another_flag` is a warning in every state, `filter_on_property_not_ingested` also reports after the end, and the other findings stop at the end. `exposure_filters` reads the cohort filters of the exposure criteria and of the activation, not the test account filters. `exposure_filter_on_dynamic_cohort` is a warning in every state: the results use the members of a dynamic cohort at the calculation, not at exposure. Its subcode is `cohort_forces_variant` when a release condition of the flag that matches the cohort's members gives one variant, `cohort_in_release_conditions` when the release conditions match its members otherwise, and `evidence.cohort_ids` names the cohorts. Both subcodes need the exposure criteria to keep the members too, not to leave them out. `metric_cannot_compile` builds and compiles the query of each metric without running it, as the caller, so a metric that every calculation fails on shows before launch. A metric that reads a warehouse table or view the caller may not query is not checked for them. The finding names each failing metric in the `evidence` keys `metric_N`, `metric_N_role`, `metric_N_error` (the error class, which is also the subcode of the first metric) and `metric_N_message` (the compiler's message). It is a warning when a primary metric fails, also after the end, because the calculation after the fix reads the events up to the end. It is info otherwise. A failure inside ClickHouse, such as a type that the data holds, isn't found. A failing metric compiles again on every request. A metric that compiles is cached per caller for a day, so a cohort or table that is deleted after a compile can take up to a day to show. `metric_calculation_failed` reports each metric whose latest calculation failed, from the latest finished calculation that the results page shows. It leaves out a metric that `metric_cannot_compile` reports. The subcode is the kind of the first failure: `busy`, `query_limit` (the query reached the read, memory, time or length limit), `settings` (a setting of the metric or the experiment), `not_enough_data`, `experiment_too_old` (the experiment started too long ago to calculate again) or `unexpected_error`. Each metric is in the `evidence` keys `metric_N`, `metric_N_role`, `metric_N_failure` (the kind), `metric_N_error` (the limit, or the family of a setting) and `metric_N_message` (only a message that PostHog wrote for users), and `calculated_at` is when the calculation finished. It is a warning when a primary metric fails for a kind that a change fixes (`query_limit`, `settings`, `experiment_too_old`), also after the end, because the calculation after the fix reads the events up to the end. It is info otherwise. When the first failure reached the read, memory or time limit, `reason` names the cause that the calculation shows: `metric` when another metric of the same calculation completed the same read of the exposures, or `exposure_criteria` when every metric reached a limit and an exposure or test account filter makes each query read all the properties of an event, person or group. `evidence.properties` then names the filters. A query that read precomputed exposures doesn't apply those filters, so it can't get `exposure_criteria`. It is null otherwise. `metric_all_zero` reports a metric that reads zero in every variant, from the same latest finished calculation, so the results page shows "Not enough data yet" at any sample size. Each side of a ratio that is zero in every variant counts on its own. It reads the stored result and the project's event definitions, and no events. A primary metric needs 1,000 exposures in the result and 72 hours of data, because most zeros before that are outcomes that take time. A retention metric counts those hours from the start of its retention window. The subcode is the cause of the first metric: `blank_event` (an event with an empty name), `event_stopped` (the project last received the event before launch, while ingestion still records the project), `outlier_bound` (an upper outlier bound that is 0 while some exposures have a value) or null when none shows a cause. `blank_event` and `outlier_bound` also report a secondary metric, and need only 100 exposures and 12 hours of data, because they read 0 at any traffic. A bound on the largest value of the exposures can't be 0 while one has a value, so it is no cause. Neither is a bound on a metric with breakdowns, which gets one bound per breakdown group. Until the end, the check leaves out a metric that uses an event `metric_event_not_ingested` reports. Each metric, or side of a ratio, is in the `evidence` keys `metric_N`, `metric_N_role`, `metric_N_side`, `metric_N_exposures` and `metric_N_cause`. It is a warning for a primary metric. After the end it stays a warning only for a cause that a setting fixes, because the calculation after the fix reads the events up to the end. It is info otherwise. `metric_uses_feature_flag_called` names each metric that reads `$feature_flag_called` events, in the `evidence` keys `metric_N` and `metric_N_role`. PostHog is reducing how long it keeps these events, so the fix is to read `$experiment_exposure` instead. It is a warning when a primary metric reads them and info otherwise. It runs only on PostHog Cloud, and not after the end or on an archived experiment. A metric that matches the event through an action step isn't found. A launched experiment that has not ended gets the info `stale_experiment` more than 60 days after its start date, when the daily calculation leaves it out, with `days_running` from the start date in `evidence`. It offers `freeze_exposure` next to `end_experiment` when the experiment can freeze exposure. The severity of the `some_conditions_pinned` finding follows the largest share that the users of the pinned release conditions make up among the users who got one variant from the flag, in the last 7 days, or since launch or the flag's last save if later. It reads the flag's calls that name the matched condition, not the experiment's exposure criteria. When the experiment applies the filter for internal and test users, the counts leave out the calls that the filter excludes, so pinned users that the filter excludes add nothing. The severity is info up to 5%, warning above, and no finding under 1% when at least half of the calls that returned a variant name a condition. The finding is info when the share is unknown, and `reason` says why: `not_measured` (for example an API key without `query:read`, or a caller denied a flag call property), `too_few_people` (under 100), or `evaluated_outside_flag_service` (most calls come from local evaluation, a bootstrap or the caller's own assignment). A pin to a variant with 0% in the split adds an info, because that variant's results show only the pinned users, unless the experiment excludes the variant from the analysis. Two findings say that the variants are assigned outside PostHog, as info. A running experiment whose flag has a 0% rollout gets `assigned_outside_flag_service` instead of `running_but_no_rollout` when 10 or more people got a variant from flag calls without a flag version that are no local evaluation, from an hour after the window starts. The count leaves out the calls that the filter for internal and test users excludes, when the experiment applies it. When every condition that includes users pins the variant whose key one property holds, `assigned_by_property` replaces `all_conditions_pinned`. It also replaces `closed_to_matched_users` when each of them serves its variant to a list of emails, distinct ids or group keys, and the lists give every variant that the analysis includes 20 or more of them, and no one is on the lists of two variants. When none of them includes everyone, so that every other user gets no variant, `closed_to_matched_users` replaces `all_conditions_pinned`, as a warning. On a draft it is info when every pinned condition matches only listed emails, distinct ids or group keys, emails at a domain, or the members of a cohort, because that is how a draft is tested before launch. A condition without filters, or with only filters that leave users out, includes everyone. A draft whose flag has no recorded call gets the info `new_flag_no_traffic`. The record is the flag's `last_called_at`, which a periodic task updates, so it trails a call. The check reports `not_checked` when the organization's flag calls skip the events table, and when the project has no active flag, because the web SDK then requests no flags. A running experiment whose flag is disabled gets `paused_from_experiment`, as info, when its latest pause or resume since launch is a pause of the experiment. Otherwise it gets `running_but_flag_disabled`, as a warning. A caller who can't view the linked flag's history gets the warning, because the pause is not read. A draft whose flag is already active with multiple variants gets `not_started_but_multiple_variants_rolled_out` as info. An ended experiment whose flag is still active with multiple variants gets no finding when another experiment on the flag is running or launched after the end. Otherwise it gets `ended_flag_shared_with_draft` as info when a draft experiment uses the flag, `ended_but_multiple_variants_rolled_out` as a warning when the flag's `last_called_at` is after the end and within the last 3 days, and `ended_flag_not_called` as info when it is not, from 3 days and an hour after the end, because `last_called_at` trails a call. Until then without such a call, or when the organization's flag calls can't be read, it gets `ended_flag_calls_unknown` as info. A running experiment whose first primary metric is a funnel gets the info `early_significance` (subcode `below_detectable_effect`) when a significant variant's difference is smaller than the smallest difference its sample can detect, while that sample is below the one the running time estimate plans for the minimum detectable effect. It reads the metric's current stored result, the one the results page shows after its last calculation, and the running time calculator's formula. A running experiment gets the info `result_ready` when its first primary metric has an answer, with `end_experiment`. Subcode `stayed_significant`: every stored result for 3 days or more shows a variant as significant, named in `evidence` with `significant_since` and `days_significant`. The results count from the earliest result in that unbroken run up to the current one, both daily points and recalculations, so an edit of the metric starts over. Subcode `target_reached_not_significant`: the current result counts at least the sample that the running time estimate plans for, and shows every variant as not significant. Neither fires while `early_significance` reports the experiment. A running experiment gets the info `secondary_significance` (subcode `within_chance`) when its first primary metric shows every variant as not significant, at least one secondary metric shows a variant as significant in either direction, and none of those results would stay significant at the confidence level divided by the number of comparisons. `evidence` holds `significant_metric_count`, `secondary_metric_count`, `comparison_count` (secondary metrics times variants), `confidence_level` and `adjusted_confidence_level`: the confidence level divided across those comparisons, which no significant result passed. It needs a current result for every secondary metric. A launched experiment whose first primary metric ran with CUPED gets the warning `pre_exposure_difference` when a variant's mean of that metric in the CUPED lookback before each user's first exposure differs from the control's (Welch's test, p below 0.001, at least 100 users in each). It reads the CUPED covariate of the metric's current stored result, and `evidence` names the variant, both means and the percentage points that the CUPED adjustment adds to the variant's difference. With no CUPED covariate, or when no user had a value before exposure, the check doesn't apply. A running experiment with `only_count_matured_users` on gets the info `metrics_not_matured` while it is younger than the conversion or retention window of every primary metric, because no user can count for those metrics until a window passes. With `at_launch=true`, a draft is checked as it will be when its launch succeeds: a check that runs only after launch, such as `no_metric`, also runs as if the experiment launched now. A check that needs exposures, a calculation or a flag change keeps the reason "Runs after launch". */
 export const getExperimentsHealth: API.OperationMethod<
   GetExperimentsHealthRequest,
   ExperimentHealth,
   GetExperimentsHealthError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetExperimentsHealthRequest>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetExperimentsHealthRequest>,
   output: __S(912, __c28, 16) as any as S.Schema<ExperimentHealth>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -4727,8 +4626,8 @@ export const getExperimentsInSessionExposure: API.OperationMethod<
   GetExperimentsInSessionExposureError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetExperimentsInSessionExposureRequest>,
-  output: __S(1089, __c34, 1) as any as S.Schema<ExperimentInSessionExposure>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetExperimentsInSessionExposureRequest>,
+  output: __S(1057, __c33, 1) as any as S.Schema<ExperimentInSessionExposure>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4745,8 +4644,8 @@ export const getExperimentsMatchingIds: API.OperationMethod<
   GetExperimentsMatchingIdsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetExperimentsMatchingIdsRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<ExperimentMatchingIdsResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetExperimentsMatchingIdsRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<ExperimentMatchingIdsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4763,8 +4662,8 @@ export const getExperimentsMetricsRecalculation: API.OperationMethod<
   GetExperimentsMetricsRecalculationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetExperimentsMetricsRecalculationRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<ExperimentMetricsRecalculationRun>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetExperimentsMetricsRecalculationRequest>,
+  output: __S(1121, __c35, 1) as any as S.Schema<ExperimentMetricsRecalculationRun>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4781,8 +4680,8 @@ export const getExperimentsMetricsRecalculationLatest: API.OperationMethod<
   GetExperimentsMetricsRecalculationLatestError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetExperimentsMetricsRecalculationLatestRequest>,
-  output: __S(1218, __c38, 2) as any as S.Schema<ExperimentMetricsRecalculationLatest>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetExperimentsMetricsRecalculationLatestRequest>,
+  output: __S(1186, __c37, 2) as any as S.Schema<ExperimentMetricsRecalculationLatest>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4799,8 +4698,8 @@ export const getExperimentsPromptTemplate: API.OperationMethod<
   GetExperimentsPromptTemplateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetExperimentsPromptTemplateRequest>,
-  output: __S(1251, __c39, 3) as any as S.Schema<GetExperimentsPromptTemplateResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetExperimentsPromptTemplateRequest>,
+  output: __S(1219, __c38, 3) as any as S.Schema<GetExperimentsPromptTemplateResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4817,8 +4716,8 @@ export const getExperimentsRunningTimeTarget: API.OperationMethod<
   GetExperimentsRunningTimeTargetError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetExperimentsRunningTimeTargetRequest>,
-  output: __S(1284, __c40, 4) as any as S.Schema<RunningTimeTarget>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GetExperimentsRunningTimeTargetRequest>,
+  output: __S(1252, __c39, 4) as any as S.Schema<RunningTimeTarget>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4835,7 +4734,7 @@ export const getExperimentsSessionContext: API.OperationMethod<
   GetExperimentsSessionContextError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<GetExperimentsSessionContextRequest>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetExperimentsSessionContextRequest>,
   output: __S(134, __c4, 6) as any as S.Schema<ExperimentSessionContextResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -4853,7 +4752,7 @@ export const getExperimentsStat: API.OperationMethod<
   GetExperimentsStatError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<GetExperimentsStatRequest>,
+  input: __S(1312, __c41, 0) as any as S.Schema<GetExperimentsStatRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<GetExperimentsStatResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4875,8 +4774,8 @@ export const getExperimentsTimeseriesResult: API.OperationMethod<
   GetExperimentsTimeseriesResultError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetExperimentsTimeseriesResultRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<ExperimentTimeseriesResults>,
+  input: __S(1408, __c44, 0) as any as S.Schema<GetExperimentsTimeseriesResultRequest>,
+  output: __S(1410, __c44, 2) as any as S.Schema<ExperimentTimeseriesResults>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4893,8 +4792,8 @@ export const listExperiments: API.OperationMethod<
   ListExperimentsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<ListExperimentsRequest>,
-  output: __S(1475, __c46, 3) as any as S.Schema<PaginatedExperimentBasicList>,
+  input: __S(1440, __c45, 0) as any as S.Schema<ListExperimentsRequest>,
+  output: __S(1443, __c45, 3) as any as S.Schema<PaginatedExperimentBasicList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4911,7 +4810,7 @@ export const updateExperiment: API.OperationMethod<
   UpdateExperimentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<UpdateExperimentRequest>,
+  input: __S(1472, __c46, 0) as any as S.Schema<UpdateExperimentRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4929,7 +4828,7 @@ export const updateExperimentsPartial: API.OperationMethod<
   UpdateExperimentsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<UpdateExperimentsPartialRequest>,
+  input: __S(1504, __c47, 0) as any as S.Schema<UpdateExperimentsPartialRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ExperimentOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -5134,78 +5033,6 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/experiments/{id}/session_event_deltas/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateExperimentsSessionEventDeltasRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String,
-          reason: S.String,
-        }),
-      ).annotate({ identifier: "ExperimentWatchHighlight" });
-    case 2:
-      return S.Array(__S(161, __c5, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          event: S.String,
-          variant: S.String,
-          strength: S.NullOr(S.String),
-          metric_name: S.NullOr(S.String),
-          recording_count: S.Number,
-          session_ids: __S(768, __c24, 0),
-          highlights: __S(162, __c5, 2),
-        }),
-      ).annotate({ identifier: "ExperimentWatchCard" });
-    case 4:
-      return S.Array(__S(163, __c5, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          persons: S.Number,
-          sessions: S.Number,
-        }),
-      ).annotate({ identifier: "ExperimentWatchVariant" });
-    case 6:
-      return S.Array(__S(165, __c5, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          cards: __S(164, __c5, 4),
-          variants: __S(166, __c5, 6),
-          multiple_variant_persons: S.Number,
-          multiple_variant_handling: S.String,
-          metric_events: __S(768, __c24, 0),
-          date_from: S.String,
-          date_to: S.String,
-          filter_test_accounts: S.Boolean,
-          used_exposure_fallback: S.Boolean,
-          sessions_truncated: S.Boolean,
-          events_truncated: S.Boolean,
-          min_variant_persons: S.Number,
-          max_card_recordings: S.Number,
-          dropped_duplicate_cards: S.Number,
-          too_early: S.Boolean,
-          empty_reason: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ExperimentSessionEventDeltaResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
@@ -5213,9 +5040,9 @@ function __c6(j: number): any {
           project_id: S.String.pipe(T.Label()),
           target_event: S.optional(S.NullOr(S.String)),
           target_url_contains: S.optional(S.NullOr(S.String)),
-          target_properties: S.optional(S.NullOr(__S(192, __c6, 0))),
+          target_properties: S.optional(S.NullOr(__S(160, __c5, 0))),
           metric_event: S.optional(S.NullOr(S.String)),
-          metric_properties: S.optional(S.NullOr(__S(192, __c6, 0))),
+          metric_properties: S.optional(S.NullOr(__S(160, __c5, 0))),
           previous_experiments_limit: S.optional(S.Number),
           shared_metrics_limit: S.optional(S.Number),
         }).pipe(
@@ -5248,7 +5075,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          data: S.NullOr(__S(194, __c6, 2)),
+          data: S.NullOr(__S(162, __c5, 2)),
         }),
       ).annotate({ identifier: "ExperimentSetupTeamDefaultsSection" });
     case 4:
@@ -5264,7 +5091,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentSetupSdkLib" });
     case 5:
-      return S.Array(__S(196, __c6, 4));
+      return S.Array(__S(164, __c5, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -5275,19 +5102,19 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentSetupLibActivity" });
     case 7:
-      return S.Array(__S(198, __c6, 6));
+      return S.Array(__S(166, __c5, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           window_days: S.Number,
           source_event: S.String,
           computed_at: S.String,
-          libs: __S(197, __c6, 5),
+          libs: __S(165, __c5, 5),
           libs_truncated: S.Boolean,
           flags_seen: S.Number,
           flags_evaluated_on_server_and_web: S.Number,
           evaluated_on_server_and_web: S.Boolean,
-          libs_on_any_event: S.NullOr(__S(199, __c6, 7)),
+          libs_on_any_event: S.NullOr(__S(167, __c5, 7)),
           libs_on_any_event_truncated: S.Boolean,
         }),
       ).annotate({ identifier: "ExperimentSetupSdkProfile" });
@@ -5295,7 +5122,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          data: S.NullOr(__S(200, __c6, 8)),
+          data: S.NullOr(__S(168, __c5, 8)),
         }),
       ).annotate({ identifier: "ExperimentSetupSdkProfileSection" });
     case 10:
@@ -5309,19 +5136,19 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentSetupLibReach" });
     case 11:
-      return S.Array(__S(202, __c6, 10));
+      return S.Array(__S(170, __c5, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           window_days: S.Number,
           source_event: S.String,
           target_url_contains: S.NullOr(S.String),
-          target_properties: __S(192, __c6, 0),
+          target_properties: __S(160, __c5, 0),
           computed_at: S.String,
           test_accounts_filtered: S.Boolean,
           unique_persons: S.Number,
           exposures_per_day_estimate: S.Number,
-          libs: __S(203, __c6, 11),
+          libs: __S(171, __c5, 11),
           libs_truncated: S.Boolean,
           anonymous_share: S.NullOr(S.Number),
           device_id_share: S.NullOr(S.Number),
@@ -5331,7 +5158,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          data: S.NullOr(__S(204, __c6, 12)),
+          data: S.NullOr(__S(172, __c5, 12)),
         }),
       ).annotate({ identifier: "ExperimentSetupTargetSurfaceSection" });
     case 14:
@@ -5355,15 +5182,15 @@ function __c6(j: number): any {
         S.Struct({
           window_days: S.Number,
           source_event: S.String,
-          metric_properties: __S(192, __c6, 0),
+          metric_properties: __S(160, __c5, 0),
           target_event: S.NullOr(S.String),
           computed_at: S.String,
           test_accounts_filtered: S.Boolean,
           persons_reached: S.NullOr(S.Number),
           persons_converted: S.NullOr(S.Number),
           conversion_rate: S.NullOr(S.Number),
-          funnel_baseline_stats: S.NullOr(__S(206, __c6, 14)),
-          mean_count_baseline_stats: S.NullOr(__S(207, __c6, 15)),
+          funnel_baseline_stats: S.NullOr(__S(174, __c5, 14)),
+          mean_count_baseline_stats: S.NullOr(__S(175, __c5, 15)),
           note: S.NullOr(S.String),
           event_volume: S.NullOr(S.Number),
           unique_persons: S.NullOr(S.Number),
@@ -5373,7 +5200,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          data: S.NullOr(__S(208, __c6, 16)),
+          data: S.NullOr(__S(176, __c5, 16)),
         }),
       ).annotate({ identifier: "ExperimentSetupCandidateMetricSection" });
     case 18:
@@ -5413,7 +5240,7 @@ function __c6(j: number): any {
           group_aggregation: S.Boolean,
           custom_exposure_event: S.NullOr(S.String),
           custom_exposure_action_id: S.NullOr(S.Number),
-          exposure_property_filters: __S(210, __c6, 18),
+          exposure_property_filters: __S(178, __c5, 18),
           activation_event: S.NullOr(S.String),
           activation_action_id: S.NullOr(S.Number),
           filter_test_accounts: S.Boolean,
@@ -5426,11 +5253,11 @@ function __c6(j: number): any {
           minimum_detectable_effect: S.NullOr(S.Number),
           stats_method: S.String,
           has_holdout: S.Boolean,
-          outcome: S.NullOr(__S(211, __c6, 19)),
+          outcome: S.NullOr(__S(179, __c5, 19)),
         }),
       ).annotate({ identifier: "ExperimentSetupPreviousExperiment" });
     case 21:
-      return S.Array(__S(212, __c6, 20));
+      return S.Array(__S(180, __c5, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
@@ -5452,15 +5279,15 @@ function __c6(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          experiments: __S(213, __c6, 21),
-          summary: __S(214, __c6, 22),
+          experiments: __S(181, __c5, 21),
+          summary: __S(182, __c5, 22),
         }),
       ).annotate({ identifier: "ExperimentSetupPreviousExperiments" });
     case 24:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          data: S.NullOr(__S(215, __c6, 23)),
+          data: S.NullOr(__S(183, __c5, 23)),
         }),
       ).annotate({ identifier: "ExperimentSetupPreviousExperimentsSection" });
     case 25:
@@ -5479,36 +5306,36 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentSetupSharedMetric" });
     case 26:
-      return S.Array(__S(217, __c6, 25));
+      return S.Array(__S(185, __c5, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
           metric_event: S.NullOr(S.String),
           metric_event_match_truncated: S.Boolean,
-          metrics: __S(218, __c6, 26),
+          metrics: __S(186, __c5, 26),
         }),
       ).annotate({ identifier: "ExperimentSetupSharedMetrics" });
     case 28:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          data: S.NullOr(__S(219, __c6, 27)),
+          data: S.NullOr(__S(187, __c5, 27)),
         }),
       ).annotate({ identifier: "ExperimentSetupSharedMetricsSection" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          team_defaults: __S(195, __c6, 3),
-          sdk_profile: __S(201, __c6, 9),
-          target_surface: __S(205, __c6, 13),
-          candidate_metric: __S(209, __c6, 17),
-          previous_experiments: __S(216, __c6, 24),
-          shared_metrics: __S(220, __c6, 28),
+          team_defaults: __S(163, __c5, 3),
+          sdk_profile: __S(169, __c5, 9),
+          target_surface: __S(173, __c5, 13),
+          candidate_metric: __S(177, __c5, 17),
+          previous_experiments: __S(184, __c5, 24),
+          shared_metrics: __S(188, __c5, 28),
         }),
       ).annotate({ identifier: "ExperimentSetupContextResponse" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5532,7 +5359,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateExperimentsShipVariantRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5549,7 +5376,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateExperimentsUnfreezeExposureRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5567,7 +5394,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ExperimentsArchiveCreateRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5592,7 +5419,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "BulkUpdateTagsItem" });
     case 2:
-      return S.Array(__S(321, __c10, 1));
+      return S.Array(__S(289, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5601,17 +5428,17 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "BulkUpdateTagsError" });
     case 4:
-      return S.Array(__S(323, __c10, 3));
+      return S.Array(__S(291, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          updated: S.optional(__S(322, __c10, 2)),
-          skipped: S.optional(__S(324, __c10, 4)),
+          updated: S.optional(__S(290, __c9, 2)),
+          skipped: S.optional(__S(292, __c9, 4)),
         }),
       ).annotate({ identifier: "BulkUpdateTagsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5631,7 +5458,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ExperimentsCopyToProjectCreateRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5681,7 +5508,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "ExperimentsCreateExposureCohortForExperimentCreateRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5703,7 +5530,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ExperimentsCreateFromPromptCreateRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5720,7 +5547,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ExperimentsDestroyRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5770,7 +5597,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ExperimentsDuplicateCreateRequest" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5787,7 +5614,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ExperimentsMigrateCreateRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5804,7 +5631,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ExperimentsResetCreateRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5821,7 +5648,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ExperimentsResumeCreateRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5838,7 +5665,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ExperimentsUnarchiveCreateRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5851,7 +5678,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetExperimentRequest" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5879,7 +5706,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "Change" });
     case 2:
-      return S.Array(__S(673, __c21, 1));
+      return S.Array(__S(641, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5900,12 +5727,13 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          changes: S.optional(__S(674, __c21, 2)),
-          merge: S.optional(__S(675, __c21, 3)),
-          trigger: S.optional(__S(676, __c21, 4)),
+          changes: S.optional(__S(642, __c20, 2)),
+          merge: S.optional(__S(643, __c20, 3)),
+          trigger: S.optional(__S(644, __c20, 4)),
           name: S.optional(S.String),
           short_id: S.optional(S.String),
           type: S.optional(S.String),
+          context: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Detail" });
     case 6:
@@ -5916,7 +5744,7 @@ function __c21(j: number): any {
           activity: S.optional(S.String),
           scope: S.optional(S.String),
           item_id: S.optional(S.String),
-          detail: S.optional(__S(677, __c21, 5)),
+          detail: S.optional(__S(645, __c20, 5)),
           created_at: S.optional(S.String),
           is_system: S.optional(S.Boolean),
           was_impersonated: S.optional(S.Boolean),
@@ -5924,16 +5752,41 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "ActivityLogEntry" });
     case 7:
-      return S.Array(__S(678, __c21, 6));
+      return S.Array(__S(646, __c20, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(679, __c21, 7)),
+          results: S.optional(__S(647, __c20, 7)),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ActivityLogPaginatedResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/experiments/{id}/flag_cleanup_target/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetExperimentsFlagCleanupTargetRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          repository: S.NullOr(S.String),
+          source: S.String,
+          candidates: __S(768, __c24, 0),
+        }),
+      ).annotate({ identifier: "ExperimentFlagCleanupTarget" });
   }
 }
 function __c22(j: number): any {
@@ -6463,31 +6316,6 @@ function __c31(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/api/projects/{project_id}/experiments/{id}/flag_cleanup_target/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetExperimentsFlagCleanupTargetRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          repository: S.NullOr(S.String),
-          source: S.String,
-          candidates: __S(768, __c24, 0),
-        }),
-      ).annotate({ identifier: "ExperimentFlagCleanupTarget" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
             uri: "/api/projects/{project_id}/experiments/{id}/flag_cleanup_task/",
             code: 200,
           }),
@@ -6505,7 +6333,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ExperimentFlagCleanupTask" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6523,7 +6351,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetExperimentsHealthRequest" });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6548,7 +6376,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ExperimentInSessionExposure" });
   }
 }
-function __c35(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6582,7 +6410,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ExperimentMatchingIdsResponse" });
   }
 }
-function __c36(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6613,14 +6441,14 @@ function __c36(j: number): any {
           completed_at: S.NullOr(S.String),
           query_to: S.NullOr(S.String),
           metric_retries: S.Unknown,
-          results: __S(1185, __c37, 1),
+          results: __S(1153, __c36, 1),
           rows_read: S.optional(S.NullOr(S.Number)),
           estimated_rows_total: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ExperimentMetricsRecalculationRun" });
   }
 }
-function __c37(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6633,10 +6461,10 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "MetricRecalculationResult" });
     case 1:
-      return S.Array(__S(1184, __c37, 0));
+      return S.Array(__S(1152, __c36, 0));
   }
 }
-function __c38(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6673,17 +6501,17 @@ function __c38(j: number): any {
           completed_at: S.NullOr(S.String),
           query_to: S.NullOr(S.String),
           metric_retries: S.Unknown,
-          results: __S(1185, __c37, 1),
+          results: __S(1153, __c36, 1),
           rows_read: S.optional(S.NullOr(S.Number)),
           estimated_rows_total: S.optional(S.NullOr(S.Number)),
-          active_run: S.NullOr(__S(1217, __c38, 1)),
+          active_run: S.NullOr(__S(1185, __c37, 1)),
           result_source: S.String,
           exceeds_recalculation_age_limit: S.Boolean,
         }),
       ).annotate({ identifier: "ExperimentMetricsRecalculationLatest" });
   }
 }
-function __c39(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6706,14 +6534,14 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "GetExperimentsPromptTemplateResponseBodyItem" });
     case 2:
-      return S.Array(__S(1249, __c39, 1));
+      return S.Array(__S(1217, __c38, 1));
     case 3:
-      return S.suspend(() => __S(1250, __c39, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1218, __c38, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetExperimentsPromptTemplateResponse",
       });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6737,14 +6565,14 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "DetectableEffectCheckpoint" });
     case 2:
-      return S.Array(__S(1281, __c40, 1));
+      return S.Array(__S(1249, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           days_since_launch: S.Number,
           exposures_per_day: S.Number,
           detectable_effect_now: S.Number,
-          upcoming_checkpoints: __S(1282, __c40, 2),
+          upcoming_checkpoints: __S(1250, __c39, 2),
           reachable_effect: S.Number,
         }),
       ).annotate({ identifier: "RunningTimeOutlook" });
@@ -6754,12 +6582,12 @@ function __c40(j: number): any {
           minimum_detectable_effect: S.Number,
           recommended_sample_size: S.NullOr(S.Number),
           current_sample_size: S.NullOr(S.Number),
-          outlook: S.NullOr(__S(1283, __c40, 3)),
+          outlook: S.NullOr(__S(1251, __c39, 3)),
         }),
       ).annotate({ identifier: "RunningTimeTarget" });
   }
 }
-function __c41(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6774,6 +6602,22 @@ function __c41(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetExperimentsSessionContextRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/experiments/stats/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetExperimentsStatRequest" });
   }
 }
 function __c42(j: number): any {
@@ -6832,22 +6676,6 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/experiments/stats/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetExperimentsStatRequest" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
           id: S.Number.pipe(T.Label()),
           fingerprint: S.optional(S.String.pipe(T.Query())),
           metric_uuid: S.String.pipe(T.Query()),
@@ -6868,7 +6696,7 @@ function __c45(j: number): any {
           metric_uuid: S.String,
           status: S.String,
           timeseries: __S(801, __c25, 1),
-          configuration_by_day: __S(1441, __c45, 1),
+          configuration_by_day: __S(1409, __c44, 1),
           computed_at: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.String,
@@ -6880,7 +6708,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ExperimentTimeseriesResults" });
   }
 }
-function __c46(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6933,19 +6761,19 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentBasic" });
     case 2:
-      return S.Array(__S(1473, __c46, 1));
+      return S.Array(__S(1441, __c45, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(1474, __c46, 2),
+          results: __S(1442, __c45, 2),
         }),
       ).annotate({ identifier: "PaginatedExperimentBasicList" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6992,7 +6820,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UpdateExperimentRequest" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7043,7 +6871,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "UpdateExperimentsPartialRequest" });
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7065,7 +6893,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CreateExperimentsEndRequest" });
   }
 }
-function __c50(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7082,7 +6910,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "CreateExperimentsFreezeExposureRequest" });
   }
 }
-function __c51(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7099,7 +6927,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "CreateExperimentsLaunchRequest" });
   }
 }
-function __c52(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7134,7 +6962,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "ExperimentMetricsRecalculationJob" });
   }
 }
-function __c53(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

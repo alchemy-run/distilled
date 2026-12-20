@@ -19,7 +19,6 @@ const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
-const COMMA_DELIMITED_TRAIT = "com.distilled.resend#commaDelimited";
 
 /** Resend's provider spec for the shared smithy→SDK compiler. */
 const resendSpec: SdkSpec = {
@@ -42,9 +41,6 @@ const resendSpec: SdkSpec = {
   // values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
-    // Query lists sent as one comma-separated value (`explode: false`);
-    // patches/comma-delimited-queries.json stamps them.
-    [COMMA_DELIMITED_TRAIT]: "T.CommaDelimited",
   },
 
   // Unions surface as TS type unions over an opaque schema — the REST

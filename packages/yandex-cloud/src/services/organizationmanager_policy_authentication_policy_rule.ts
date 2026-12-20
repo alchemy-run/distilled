@@ -63,7 +63,7 @@ export interface ActivateRuleResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type Effect = "EFFECT_UNSPECIFIED" | "ALLOW_WITH_OBLIGATIONS" | "DENY";
+export type Effect = "EFFECT_UNSPECIFIED" | "ALLOW_WITH_OBLIGATIONS" | "DENY" | (string & {});
 export interface StepUpRequired {
   /** ACR ID required to satisfy this obligation. */
   acrId?: string | undefined;
@@ -97,7 +97,7 @@ export interface CreateRuleRequest {
   /** Description of the authentication policy rule to create. 0-256 characters long. */
   description?: string | undefined;
   /** Effect to apply when the rule matches. */
-  effect?: Effect | (string & {}) | undefined;
+  effect?: Effect | undefined;
   /** Obligations to satisfy when the effect is ALLOW_WITH_OBLIGATIONS. */
   obligations?: ObligationList | undefined;
   /** List of IDs of subjects to be affected by the authentication policy rule to create. Empty list will match all subjects and is functionally equal to ["allUsers"]. */
@@ -193,7 +193,8 @@ export type Status =
   | "ACTIVE"
   | "INACTIVE"
   | "UPDATING"
-  | "DELETING";
+  | "DELETING"
+  | (string & {});
 export interface GetRuleResponse {
   /** ID of the authentication policy rule. */
   id: string;
@@ -289,7 +290,7 @@ export interface UpdateRuleRequest {
   /** Updated description of the authentication policy rule. */
   description?: string | undefined;
   /** Effect to apply when the rule matches. */
-  effect?: Effect | (string & {}) | undefined;
+  effect?: Effect | undefined;
   /** Obligations to satisfy when the effect is ALLOW_WITH_OBLIGATIONS. */
   obligations?: ObligationList | undefined;
   /** List of IDs of subjects to be affected by the authentication policy rule. Empty list will match all subjects and is functionally equal to ["allUsers"]. */

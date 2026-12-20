@@ -57,6 +57,7 @@ const netbirdSpec: SdkSpec = {
     commonErrorType: "NetBirdOpError",
     serviceErrors: "NetBirdServiceErrors",
     protocol: "NetBirdProtocol",
+    noAuth: { protocol: "NetBirdPublicProtocol", contextType: "NetBirdPublicOpContext" },
     retry: "Retry.Retry",
   },
 

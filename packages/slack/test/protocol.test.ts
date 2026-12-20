@@ -27,7 +27,7 @@ import { bulkArchive, getFile } from "../src/services/admin.ts";
 import { postMessage } from "../src/services/chat.ts";
 import { addRemote } from "../src/services/files.ts";
 import { migrationExchange } from "../src/services/migration.ts";
-import { v2Exchange } from "../src/services/oauth.ts";
+import { v2Access, v2Exchange } from "../src/services/oauth.ts";
 
 interface Reply {
   readonly status?: number;
@@ -160,11 +160,10 @@ describe("request encoding", () => {
     expect(url.searchParams.get("to_old")).toBe("true");
   });
 
-  test("an empty token omits Authorization; Redacted inputs are sent unwrapped", async () => {
+  test("an operation that takes no credentials omits Authorization; Redacted inputs are sent unwrapped", async () => {
     const { requests, promise } = run(
-      v2Exchange({ client_id: "cid", client_secret: Redacted.make("shh") }),
+      v2Access({ client_id: "cid", client_secret: Redacted.make("shh") }),
       { body: ok(exchanged) },
-      credentials({ token: Redacted.make("") }),
     );
     await promise;
     const request = requests[0]!;

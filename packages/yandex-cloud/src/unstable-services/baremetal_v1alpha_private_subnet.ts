@@ -143,7 +143,8 @@ export type PrivateSubnetStatus =
   | "READY"
   | "UPDATING"
   | "DELETING"
-  | "ERROR";
+  | "ERROR"
+  | (string & {});
 /** DHCP options for a subnet. */
 export interface DhcpOptions {
   /** Start IP address of the DHCP range (inclusive). */

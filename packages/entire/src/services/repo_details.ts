@@ -59,10 +59,18 @@ export interface BatchReposRequest {
 /** Default-branch commits, oldest first. By default, 52 weeks starting Monday UTC. With activity_interval=day, 30 UTC days ending today. Present only when include has activity. */
 export type RepoListItemActivityList = Array<number>;
 export interface RepoListItemCapabilities {
-  /** Whether the caller can manage who has access to the repository. Always false for a repository mirrored from GitHub, whose access GitHub controls. */
-  can_manage_access: boolean;
+  /** Whether the caller can invite people to the repository. Present only on the single-repository read. */
+  can_invite_members?: boolean | undefined;
+  /** Whether the caller can manage who has access to the repository: true when any of can_manage_members, can_invite_members, can_manage_teams, or can_manage_service_accounts is. Core decides it, for mirrored repositories too. Present only on the single-repository read, where it is false for a caller who cannot manage settings. */
+  can_manage_access?: boolean | undefined;
+  /** Whether the caller can add, change, and remove the repository's members. Present only on the single-repository read. */
+  can_manage_members?: boolean | undefined;
+  /** Whether the caller can manage the service accounts that have access to the repository. Present only on the single-repository read. */
+  can_manage_service_accounts?: boolean | undefined;
   /** Whether the caller can change the repository's settings. */
   can_manage_settings: boolean;
+  /** Whether the caller can manage the teams that have access to the repository. Present only on the single-repository read. */
+  can_manage_teams?: boolean | undefined;
   /** The caller's git access: read or write. Independent of can_manage_settings. */
   data_role: string;
 }
@@ -321,6 +329,26 @@ export interface ContributorsOutputBody {
   meta: Meta;
   timeframe: string;
 }
+/** Code repo ids to look up, as repo_ ids; duplicates are merged. */
+export type ResolveRepoCheckpointStorageRequestRepoIdsList = Array<string>;
+export interface ResolveRepoCheckpointStorageRequest {
+  /** Code repo ids to look up, as repo_ ids; duplicates are merged. */
+  repo_ids: ResolveRepoCheckpointStorageRequestRepoIdsList | null;
+}
+export interface RepoCheckpointStorage {
+  /** repo_ id of the repo that holds this repo's sessions and checkpoints; the repo itself when it stores them itself. */
+  storage_repo_id: string;
+}
+/** Answers keyed by canonical repo_ id of each requested code repo. A repo the caller cannot read, whose separate storage repo the caller cannot read, or that this cell does not serve as processing primary is absent. */
+export type RepoCheckpointStorageOutputBodyReposMap = {
+  [key: string]: RepoCheckpointStorage | undefined;
+};
+export interface RepoCheckpointStorageOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** Answers keyed by canonical repo_ id of each requested code repo. A repo the caller cannot read, whose separate storage repo the caller cannot read, or that this cell does not serve as processing primary is absent. */
+  repos: RepoCheckpointStorageOutputBodyReposMap;
+}
 export interface CheckRunWrite {
   completed_at?: string | undefined;
   conclusion?: string | undefined;
@@ -404,8 +432,8 @@ export const getRepoActivity: API.OperationMethod<
   GetRepoActivityError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetRepoActivityRequest>,
-  output: __S(51, __c3, 3) as any as S.Schema<ActivityBucketsOutputBody>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetRepoActivityRequest>,
+  output: __S(67, __c4, 3) as any as S.Schema<ActivityBucketsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -422,7 +450,7 @@ export const getRepoMeta: API.OperationMethod<
   GetRepoMetaError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetRepoMetaRequest>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetRepoMetaRequest>,
   output: __S(34, __c2, 2) as any as S.Schema<RepoListItem>,
   errors: [RepoNotInRegion],
   serviceErrors: EntireServiceErrors,
@@ -440,8 +468,8 @@ export const getRepoSummary: API.OperationMethod<
   GetRepoSummaryError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetRepoSummaryRequest>,
-  output: __S(98, __c6, 2) as any as S.Schema<RepoSummaryOutputBody>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetRepoSummaryRequest>,
+  output: __S(114, __c7, 2) as any as S.Schema<RepoSummaryOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -458,8 +486,8 @@ export const listCheckRuns: API.OperationMethod<
   ListCheckRunsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ListCheckRunsRequest>,
-  output: __S(115, __c7, 3) as any as S.Schema<CheckRunsResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<ListCheckRunsRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<CheckRunsResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -476,8 +504,8 @@ export const listCheckSuites: API.OperationMethod<
   ListCheckSuitesError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ListCheckSuitesRequest>,
-  output: __S(147, __c9, 3) as any as S.Schema<CheckSuitesResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<ListCheckSuitesRequest>,
+  output: __S(163, __c10, 3) as any as S.Schema<CheckSuitesResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -496,8 +524,8 @@ export const listRepoCollaborators: API.PaginatedOperationMethod<
   RepoCollaboratorItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c10, 0) as any as S.Schema<ListRepoCollaboratorsRequest>,
-    output: __S(163, __c10, 3) as any as S.Schema<RepoCollaboratorsBody>,
+    input: __S(176, __c11, 0) as any as S.Schema<ListRepoCollaboratorsRequest>,
+    output: __S(179, __c11, 3) as any as S.Schema<RepoCollaboratorsBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -522,14 +550,32 @@ export const listRepoContributors: API.OperationMethod<
   ListRepoContributorsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ListRepoContributorsRequest>,
-  output: __S(179, __c11, 3) as any as S.Schema<ContributorsOutputBody>,
+  input: __S(192, __c12, 0) as any as S.Schema<ListRepoContributorsRequest>,
+  output: __S(195, __c12, 3) as any as S.Schema<ContributorsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRepoContributors",
+}));
+
+export type ResolveRepoCheckpointStorageError = EntireOpError;
+/** Look up where code repos store their sessions and checkpoints For each code repo, the repo that holds its sessions and checkpoints: a separate checkpoint-storage repo when the code repo configures a checkpoint remote, otherwise the repo itself. Repos are named by repo_ id; the response is keyed by each requested repo's canonical repo_ id. Built for search, which calls it after its own access checks to learn which repos to search. A repo the caller cannot read, whose separate storage repo the caller cannot read, or that this cell does not serve as processing primary is absent from the response, and must be treated as unanswered. One storage repo can serve several code repos; to keep only one code repo's sessions, resolve them with sessions:resolve-names under that code repo's id with sharedStorage:"exclude". */
+export const resolveRepoCheckpointStorage: API.OperationMethod<
+  ResolveRepoCheckpointStorageRequest,
+  RepoCheckpointStorageOutputBody,
+  ResolveRepoCheckpointStorageError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c13, 0) as any as S.Schema<ResolveRepoCheckpointStorageRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<RepoCheckpointStorageOutputBody>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ResolveRepoCheckpointStorage",
 }));
 
 export type WriteCheckRunsError = EntireOpError;
@@ -540,8 +586,8 @@ export const writeCheckRuns: API.OperationMethod<
   WriteCheckRunsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(195, __c12, 3) as any as S.Schema<WriteCheckRunsRequest>,
-  output: __S(200, __c12, 8) as any as S.Schema<CheckRunsWriteResult>,
+  input: __S(51, __c3, 3) as any as S.Schema<WriteCheckRunsRequest>,
+  output: __S(56, __c3, 8) as any as S.Schema<CheckRunsWriteResult>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -589,8 +635,12 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          can_manage_access: S.Boolean,
+          can_invite_members: S.optional(S.Boolean),
+          can_manage_access: S.optional(S.Boolean),
+          can_manage_members: S.optional(S.Boolean),
+          can_manage_service_accounts: S.optional(S.Boolean),
           can_manage_settings: S.Boolean,
+          can_manage_teams: S.optional(S.Boolean),
           data_role: S.String,
         }),
       ).annotate({ identifier: "RepoListItemCapabilities" });
@@ -632,6 +682,92 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          completed_at: S.optional(S.String),
+          conclusion: S.optional(S.String),
+          deadline_at: S.optional(S.String),
+          details_url: S.optional(S.String),
+          external_id: S.String,
+          external_updated_at: S.String,
+          key: S.String,
+          name: S.String,
+          output: S.optional(__S(144, __c9, 0)),
+          started_at: S.optional(S.String),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "CheckRunWrite" });
+    case 1:
+      return S.Array(__S(48, __c3, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          completed_at: S.optional(S.String),
+          conclusion: S.optional(S.String),
+          details_url: S.optional(S.String),
+          external_id: S.String,
+          external_updated_at: S.optional(S.String),
+          key: S.String,
+          name: S.String,
+          started_at: S.optional(S.String),
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CheckSuiteWrite" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          repo_id: S.String.pipe(T.Label()),
+          sha: S.String.pipe(T.Label()),
+          branch: S.String,
+          check_runs: S.optional(S.NullOr(__S(49, __c3, 1))),
+          check_suite: __S(50, __c3, 2),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/repos/{repo_id}/commits/{sha}/check-runs",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "WriteCheckRunsRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          external_id: S.String,
+          id: S.String,
+          key: S.String,
+        }),
+      ).annotate({ identifier: "CheckRunsWriteResultCheckSuiteStruct" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          conclusion: S.NullOr(S.String),
+          id: S.String,
+          key: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "CheckRunResultValue" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          check_run: __S(53, __c3, 5),
+          outcome: S.String,
+        }),
+      ).annotate({ identifier: "CheckRunResult" });
+    case 7:
+      return S.Array(__S(54, __c3, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          check_suite: __S(52, __c3, 4),
+          results: S.NullOr(__S(55, __c3, 7)),
+        }),
+      ).annotate({ identifier: "CheckRunsWriteResult" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           repo_id: S.String.pipe(T.Label()),
           granularity: S.optional(S.String.pipe(T.Query())),
           timeframe: S.optional(S.String.pipe(T.Query())),
@@ -653,19 +789,19 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "BucketItem" });
     case 2:
-      return S.Array(__S(49, __c3, 1));
+      return S.Array(__S(65, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          buckets: S.NullOr(__S(50, __c3, 2)),
-          meta: __S(64, __c4, 0),
+          buckets: S.NullOr(__S(66, __c4, 2)),
+          meta: __S(80, __c5, 0),
           timeframe: S.String,
         }),
       ).annotate({ identifier: "ActivityBucketsOutputBody" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -677,7 +813,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "Meta" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -687,7 +823,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetRepoMetaRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -723,15 +859,15 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          meta: __S(64, __c4, 0),
+          meta: __S(80, __c5, 0),
           repo_id: S.String,
-          summary: __S(97, __c6, 1),
+          summary: __S(113, __c7, 1),
           timeframe: S.String,
         }),
       ).annotate({ identifier: "RepoSummaryOutputBody" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -759,7 +895,7 @@ function __c7(j: number): any {
           id: S.String,
           key: S.String,
           name: S.String,
-          output: __S(128, __c8, 0),
+          output: __S(144, __c9, 0),
           started_at: S.NullOr(S.String),
           status: S.String,
           suite_id: S.String,
@@ -767,17 +903,17 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "CurrentCheckRun" });
     case 2:
-      return S.Array(__S(113, __c7, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          check_runs: S.NullOr(__S(114, __c7, 2)),
+          check_runs: S.NullOr(__S(130, __c8, 2)),
         }),
       ).annotate({ identifier: "CheckRunsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -788,7 +924,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CheckRunOutput" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -816,17 +952,17 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "CurrentCheckSuite" });
     case 2:
-      return S.Array(__S(145, __c9, 1));
+      return S.Array(__S(161, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          check_suites: S.NullOr(__S(146, __c9, 2)),
+          check_suites: S.NullOr(__S(162, __c10, 2)),
         }),
       ).annotate({ identifier: "CheckSuitesResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -846,18 +982,18 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "RepoCollaboratorItem" });
     case 2:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(177, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(162, __c10, 2)),
+          items: S.NullOr(__S(178, __c11, 2)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "RepoCollaboratorsBody" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -888,102 +1024,43 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "ContributorItem" });
     case 2:
-      return S.Array(__S(177, __c11, 1));
+      return S.Array(__S(193, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          contributors: S.NullOr(__S(178, __c11, 2)),
-          meta: __S(64, __c4, 0),
+          contributors: S.NullOr(__S(194, __c12, 2)),
+          meta: __S(80, __c5, 0),
           timeframe: S.String,
         }),
       ).annotate({ identifier: "ContributorsOutputBody" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          completed_at: S.optional(S.String),
-          conclusion: S.optional(S.String),
-          deadline_at: S.optional(S.String),
-          details_url: S.optional(S.String),
-          external_id: S.String,
-          external_updated_at: S.String,
-          key: S.String,
-          name: S.String,
-          output: S.optional(__S(128, __c8, 0)),
-          started_at: S.optional(S.String),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "CheckRunWrite" });
+          repo_ids: S.NullOr(__S(16, __c1, 0)),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/v1/repos/checkpoint-storage/resolve", code: 200 }),
+        ),
+      ).annotate({ identifier: "ResolveRepoCheckpointStorageRequest" });
     case 1:
-      return S.Array(__S(192, __c12, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          completed_at: S.optional(S.String),
-          conclusion: S.optional(S.String),
-          details_url: S.optional(S.String),
-          external_id: S.String,
-          external_updated_at: S.optional(S.String),
-          key: S.String,
-          name: S.String,
-          started_at: S.optional(S.String),
-          status: S.optional(S.String),
+          storage_repo_id: S.String,
         }),
-      ).annotate({ identifier: "CheckSuiteWrite" });
+      ).annotate({ identifier: "RepoCheckpointStorage" });
+    case 2:
+      return S.Record(S.String, __S(209, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          repo_id: S.String.pipe(T.Label()),
-          sha: S.String.pipe(T.Label()),
-          branch: S.String,
-          check_runs: S.optional(S.NullOr(__S(193, __c12, 1))),
-          check_suite: __S(194, __c12, 2),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/v1/repos/{repo_id}/commits/{sha}/check-runs",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "WriteCheckRunsRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          external_id: S.String,
-          id: S.String,
-          key: S.String,
-        }),
-      ).annotate({ identifier: "CheckRunsWriteResultCheckSuiteStruct" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          conclusion: S.NullOr(S.String),
-          id: S.String,
-          key: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "CheckRunResultValue" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          check_run: __S(197, __c12, 5),
-          outcome: S.String,
-        }),
-      ).annotate({ identifier: "CheckRunResult" });
-    case 7:
-      return S.Array(__S(198, __c12, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          check_suite: __S(196, __c12, 4),
-          results: S.NullOr(__S(199, __c12, 7)),
+          repos: __S(210, __c13, 2),
         }),
-      ).annotate({ identifier: "CheckRunsWriteResult" });
+      ).annotate({ identifier: "RepoCheckpointStorageOutputBody" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

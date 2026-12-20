@@ -30,7 +30,11 @@ const TELEMETRY = {
 } as const;
 
 /** Widget position relative to the player. */
-export type StylePresetWidgetLocation = "WIDGET_LOCATION_UNSPECIFIED" | "RIGHT" | "BOTTOM";
+export type StylePresetWidgetLocation =
+  | "WIDGET_LOCATION_UNSPECIFIED"
+  | "RIGHT"
+  | "BOTTOM"
+  | (string & {});
 /** Widget that presents an automatically generated summary of the video content. This helps viewers quickly understand the main points without watching the entire video. */
 export interface WidgetSummarization {}
 /** Widget that displays the full description text for the video. This can include details about the content, creators, and other relevant information. */
@@ -71,7 +75,7 @@ export interface CreateStylePresetRequest {
   /** Gap between videos in playlist. */
   playlistItemGap?: string | undefined;
   /** Playlist widget location. */
-  playlistLocation?: StylePresetWidgetLocation | (string & {}) | undefined;
+  playlistLocation?: StylePresetWidgetLocation | undefined;
   /** List of widgets to display to the right of the player. */
   rightWidgets?: WidgetList | undefined;
   /** List of widgets to display below the player. */
@@ -265,7 +269,7 @@ export interface UpdateStylePresetRequest {
   /** Gap between videos in playlist. */
   playlistItemGap?: string | undefined;
   /** Playlist widget location. */
-  playlistLocation?: StylePresetWidgetLocation | (string & {}) | undefined;
+  playlistLocation?: StylePresetWidgetLocation | undefined;
   /** List of widgets to display to the right of the player. */
   rightWidgets?: WidgetList | undefined;
   /** List of widgets to display below the player. */

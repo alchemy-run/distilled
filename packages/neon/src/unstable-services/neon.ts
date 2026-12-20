@@ -332,7 +332,7 @@ export interface Bucket {
 export interface BucketResponse {
   bucket: Bucket;
 }
-/** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403. */
+/** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403 with code `function_runtime_unavailable`. */
 export type CreateProjectBranchFunctionDeploymentRequestRuntime = "nodejs24" | "python314";
 export interface CreateProjectBranchFunctionDeploymentRequest {
   /** The Neon project ID */
@@ -343,12 +343,14 @@ export interface CreateProjectBranchFunctionDeploymentRequest {
   slug: string;
   /** Optional ZIP archive of the function source code. Omit to reuse the latest successful deployment's bundle (a config-only change). Required for the first deployment of a function. Place `index.mjs` or `index.js` at the archive root, without a containing directory. If both exist, `index.mjs` is loaded. Export a request handler function or an object with a `fetch` method. Use `export default` for ESM or `module.exports` for CommonJS; prefer `index.mjs` for ESM. Upload JavaScript ready to run on Node.js 24. Compile TypeScript before uploading. Bundle dependencies into the entry module, or include the required modules and assets in the archive with their relative paths preserved (including `node_modules` for external packages). Node.js built-in modules do not need to be bundled. The API does not transpile, bundle, or install dependencies. The ZIP is limited to 256 MiB compressed and 1 GiB extracted, with at most 262,144 entries and 262,144 directories (counting those its file paths imply). A single file may be as large as the whole 1 GiB. Archives with more than 65,535 entries need ZIP64, which standard zip tools write automatically. Bundle large dependency trees to keep the archive small. ZIPs larger than 256 MiB are rejected with HTTP 413 before creating a deployment. The extracted-size, entry and directory limits are enforced during the asynchronous build; an accepted upload that exceeds them fails the build. The build also repackages the files into a compressed image that must fit in the build's 256 MiB of scratch space, so a little under 256 MiB in practice. The image is usually no larger than the ZIP, but large, highly compressible files (such as big source maps or generated JavaScript) can make it a few percent larger, so a ZIP close to 256 MiB made mostly of such files can fail the build with an `image_too_large` error. Remove files the function does not need, or split the code across several functions. For example, a self-contained ESM bundle needs only `index.mjs` at the ZIP root. The Neon CLI bundles source into this layout by default; `neon function deploy --no-bundle` packages a prebuilt directory or an entry file named `index.mjs` or `index.js`. */
   zip?: Blob | Uint8Array | ArrayBuffer | undefined;
-  /** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403. */
+  /** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403 with code `function_runtime_unavailable`. */
   runtime?: CreateProjectBranchFunctionDeploymentRequestRuntime | (string & {}) | undefined;
   /** Optional JSON object (a string-to-string map) patching the deployment's SECRET variables, e.g. {"KEY":"VALUE"}: a non-empty value upserts, an empty string deletes, and names absent from the patch are inherited from the latest successful deployment. Carried as a JSON-encoded string because multipart form data does not support typed object parts. Secret values are write-only: they are encrypted at rest, and responses carry only their names (the `secrets` array and the `environment` union), never the values. Setting a value here for a name that is currently config moves it to the secret set. A name given in both `environment` and `config` is rejected (400). */
   environment?: Redacted.Redacted<string> | undefined;
   /** Optional JSON object (a string-to-string map) patching the deployment's CONFIG variables, with the same patch semantics as `environment`. Config values are encrypted at rest but ARE returned by the API (the `config` map), so use it only for values that may be read back. Setting a value for a name that is currently a secret is rejected (409, `secret_reclassified`): a secret never becomes readable. Delete the secret first, then set the config variable in a later deployment. While config variables are not yet available for the project, a deployment that supplies `config` is rejected (400, `function_config_variables_unavailable`). */
   config?: string | undefined;
+  /** Maximum number of WebSocket connections one instance of the function holds at the same time. A WebSocket stays on the instance that accepted it until it closes, so this bounds how many sessions share one instance's CPU, memory and failures. HTTP requests do not count toward it; Neon sets HTTP concurrency per instance. If you omit it, Neon keeps the value you last set on a successful deployment, or applies its default. Supplying it is rejected with 400 where it is not available for your project, and so are values above the limit currently allowed for your project. */
+  concurrency?: number | undefined;
 }
 /** Build lifecycle status of the deployment. */
 export type NeonFunctionDeploymentStatus = "pending" | "building" | "completed" | "failed";
@@ -364,6 +366,8 @@ export interface NeonFunctionDeployment {
   /** Build lifecycle status of the deployment. */
   status: NeonFunctionDeploymentStatus;
   memory_mib: number;
+  /** The ceiling set for this deployment, the most WebSocket connections one instance holds at once. Absent means Neon's default applies. */
+  concurrency?: number | undefined;
   runtime: string;
   created_at: string;
   /** The NAMES of ALL the deployment's environment variables, secrets and config alike, sorted. Omitted when there are none. `secrets` and `config` split the same names by class. */
@@ -1093,10 +1097,10 @@ export interface ListProjectBranchLogFieldsRequest {
   /** The Neon branch ID */
   branch_id: string;
 }
-/** Log field names observed on this branch, each usable as `field_name` on the log field-values endpoint. Computed per branch rather than fixed by this specification, so clients should not assume a particular set. */
+/** The low-cardinality stream-label names currently returned for value discovery include `service_name`, `severity_text`, `scope_name`, and `entity_type`. Read this array to discover names available for value lookup; it does not enumerate every stored log attribute. */
 export type ProjectBranchLogFieldsResponseFieldsList = Array<string>;
 export interface ProjectBranchLogFieldsResponse {
-  /** Log field names observed on this branch, each usable as `field_name` on the log field-values endpoint. Computed per branch rather than fixed by this specification, so clients should not assume a particular set. */
+  /** The low-cardinality stream-label names currently returned for value discovery include `service_name`, `severity_text`, `scope_name`, and `entity_type`. Read this array to discover names available for value lookup; it does not enumerate every stored log attribute. */
   fields: ProjectBranchLogFieldsResponseFieldsList;
 }
 /** The Neon service that emitted the log record. */
@@ -1111,7 +1115,7 @@ export interface ListProjectBranchLogFieldValuesRequest {
   project_id: string;
   /** The Neon branch ID */
   branch_id: string;
-  /** The log field whose distinct values should be returned. Must be one of the names returned by the log fields endpoint for this branch. */
+  /** The log field whose distinct values should be returned. Must be one of the names returned by the log fields endpoint. */
   field_name: string;
   /** Length of the lookup window, ending at `end_time` or at the current time when `end_time` is omitted. Mutually exclusive with `start_time`. Defaults to six hours. */
   since?: string | undefined;
@@ -1203,7 +1207,7 @@ export interface QueryProjectBranchLogsRequest {
   body_contains?: string | undefined;
   /** Match records associated with this OpenTelemetry trace ID. W3C Trace Context defines a trace ID as 32 lowercase hex digits, and that is what is stored, so an uppercase value is rejected rather than silently matching nothing. */
   trace_id?: string | undefined;
-  /** Escape hatch for selections the structured filters cannot express: a raw LogQL expression, evaluated against this branch's log stream. Supported forms include one stream selector with `=`, `!=`, `=~`, and `!~` matchers, followed by optional line filters using `|=`, `!=`, `|~`, and `!~`. Matcher and filter values must be quoted strings. For example, `{service_name="postgres"} |= "ERROR"` selects matching log lines containing `ERROR`. Parser stages such as `| json` and `| logfmt`, aggregations, formatting stages such as `label_format`, `unwrap`, binary expressions, and multiple stream selectors are not supported. Unsupported expressions return `invalid_logql`. Supplying this alongside any structured filter is rejected with `conflicting_filters`. `limit`, `sort_order`, and the time window still apply. The supported query-language subset may evolve; prefer structured filters where they suffice. */
+  /** LogQL over this branch's logs: one selector with `=`, `!=`, `=~`, or `!~` matchers, optional string metadata predicates (`| name="value"`), and line filters (`|=`, `!=`, `|~`, `!~`). Quote matcher/filter values. Metadata uses normalized scalar attribute names, for example `{entity_type="pg_endpoint"} | log_source="postgres"`. Parser/formatting stages (`json`, `logfmt`, `label_format`, `unwrap`), aggregations, binary expressions and multiple selectors return `invalid_logql`. Combining LogQL with structured filters returns `conflicting_filters`; time, `limit`, and `sort_order` still apply. The subset may evolve; prefer structured filters when sufficient. */
   logql?: string | undefined;
 }
 /** Original OpenTelemetry log and resource attributes when available from the backend, preserving their keys and JSON types. Empty when no attributes are available. */
@@ -1637,7 +1641,19 @@ export type OperationAction =
   | "mark_migration_prepared"
   | "update_catalog"
   | "epc_sync"
-  | "epc_endpoint_intent";
+  | "epc_endpoint_intent"
+  | "upgrade_pg_version_precheck"
+  | "upgrade_pg_version_fence"
+  | "upgrade_pg_version_prepare"
+  | "upgrade_pg_version_run"
+  | "upgrade_pg_version_delete_worker"
+  | "upgrade_pg_version_create_target"
+  | "upgrade_pg_version_validate_target"
+  | "upgrade_pg_version_cutover"
+  | "upgrade_pg_version_restore"
+  | "upgrade_pg_version_restart_compute"
+  | "upgrade_pg_version_rollback"
+  | "upgrade_pg_version_cleanup";
 /** Lifecycle state of the operation. `scheduling`: queued, not yet started. `running`: actively executing. `finished`: completed successfully. `failed`: ended with a failure. `error`: ended with a terminal error. `cancelling`: cancellation requested but not yet complete. `cancelled`: stopped before completion. `skipped`: bypassed without executing. */
 export type OperationStatus =
   | "scheduling"
@@ -1881,9 +1897,10 @@ export interface UpdateProjectBranchFunctionRequest {
 }
 /** Use oidc for token authentication or password for a new password. */
 export type UpdateProjectBranchRoleRequestRoleType = "password" | "oidc";
+/** Properties of the role to update. Omitted attributes and membership_roles remain unchanged. Attributes can only be set without neon_superuser membership; send membership_roles: [] to remove that membership in the same request. */
 export interface UpdateProjectBranchRoleRequestRole {
   /** Use oidc for token authentication or password for a new password. */
-  type: UpdateProjectBranchRoleRequestRoleType | (string & {});
+  type?: UpdateProjectBranchRoleRequestRoleType | (string & {}) | undefined;
 }
 export interface UpdateProjectBranchRoleRequest {
   /** The Neon project ID */
@@ -1892,6 +1909,7 @@ export interface UpdateProjectBranchRoleRequest {
   branch_id: string;
   /** The role name */
   role_name: string;
+  /** Properties of the role to update. Omitted attributes and membership_roles remain unchanged. Attributes can only be set without neon_superuser membership; send membership_roles: [] to remove that membership in the same request. */
   role: UpdateProjectBranchRoleRequestRole;
 }
 export interface Role {
@@ -1955,7 +1973,7 @@ export interface UpdateProjectBranchTriggerRequest {
   trigger_id: string;
   body: TriggerUpdateRequest;
 }
-/** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields endpoint reports for this branch. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
+/** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the names the log fields endpoint returns. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
 export type ProjectBranchLogsInvalidQueryReason =
   | "time_range_too_large"
   | "invalid_time_range"
@@ -1968,7 +1986,7 @@ export type ProjectBranchLogsInvalidQueryReason =
 export interface ProjectBranchLogsInvalidQuery {
   code: string;
   message: string;
-  /** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields endpoint reports for this branch. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
+  /** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the names the log fields endpoint returns. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
   reason: ProjectBranchLogsInvalidQueryReason;
 }
 export interface GeneralError {
@@ -2015,8 +2033,8 @@ export const addBranchNeonAuthOauthProvider: API.OperationMethod<
   AddBranchNeonAuthOauthProviderError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Codec<AddBranchNeonAuthOauthProviderRequest>,
-  output: __S(720, __c45, 0) as any as S.Codec<NeonAuthOauthProvider>,
+  input: __S(704, __c44, 0) as any as S.Schema<AddBranchNeonAuthOauthProviderRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<NeonAuthOauthProvider>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2033,8 +2051,8 @@ export const addBranchNeonAuthTrustedDomain: API.OperationMethod<
   AddBranchNeonAuthTrustedDomainError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Codec<AddBranchNeonAuthTrustedDomainRequest>,
-  output: __S(944, __c59, 0) as any as S.Codec<AddBranchNeonAuthTrustedDomainResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<AddBranchNeonAuthTrustedDomainRequest>,
+  output: __S(944, __c59, 0) as any as S.Schema<AddBranchNeonAuthTrustedDomainResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2051,8 +2069,8 @@ export const countProjects: API.OperationMethod<
   CountProjectsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Codec<CountProjectsRequest>,
-  output: __S(1153, __c72, 1) as any as S.Codec<ProjectsCountResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<CountProjectsRequest>,
+  output: __S(1153, __c72, 1) as any as S.Schema<ProjectsCountResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2069,8 +2087,8 @@ export const createBranchNeonAuthNewUser: API.OperationMethod<
   CreateBranchNeonAuthNewUserError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Codec<CreateBranchNeonAuthNewUserRequest>,
-  output: __S(1329, __c83, 1) as any as S.Codec<NeonAuthCreateNewUserResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<CreateBranchNeonAuthNewUserRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<NeonAuthCreateNewUserResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2087,8 +2105,8 @@ export const createCredential: API.OperationMethod<
   CreateCredentialError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Codec<CreateCredentialRequest>,
-  output: __S(1377, __c86, 1) as any as S.Codec<CreateCredentialResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<CreateCredentialRequest>,
+  output: __S(1377, __c86, 1) as any as S.Schema<CreateCredentialResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2105,8 +2123,8 @@ export const createNeonAuth: API.OperationMethod<
   CreateNeonAuthError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Codec<CreateNeonAuthRequest>,
-  output: __S(1409, __c88, 1) as any as S.Codec<NeonAuthCreateIntegrationResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<CreateNeonAuthRequest>,
+  output: __S(1409, __c88, 1) as any as S.Schema<NeonAuthCreateIntegrationResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2123,8 +2141,8 @@ export const createNeonAuthOAuthClient: API.OperationMethod<
   CreateNeonAuthOAuthClientError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Codec<CreateNeonAuthOAuthClientRequest>,
-  output: __S(33, __c2, 1) as any as S.Codec<CreateNeonAuthOAuthClientResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<CreateNeonAuthOAuthClientRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<CreateNeonAuthOAuthClientResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2141,8 +2159,8 @@ export const createProjectBranchBucket: API.OperationMethod<
   CreateProjectBranchBucketError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Codec<CreateProjectBranchBucketRequest>,
-  output: __S(65, __c4, 1) as any as S.Codec<BucketResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<CreateProjectBranchBucketRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<BucketResponse>,
   errors: [Forbidden],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2152,15 +2170,15 @@ export const createProjectBranchBucket: API.OperationMethod<
 }));
 
 export type CreateProjectBranchFunctionDeploymentError = NeonOpError;
-/** Deploy code to a function Creates a deployment for the function. Supply any subset of zip, environment, config, and runtime; omitted fields inherit the function's latest successful deployment. A deployment whose build failed is never inherited from, so resend its changes with the next deployment. At least one field must be supplied. The first deployment of a function must include zip. The newest deployment becomes active. Environment variables are classified per name as either a **secret** (write-only; set through `environment`) or **config** (readable; set through `config`). A name is in exactly one class. A secret can never be reclassified as config (`409`); a config variable can be made a secret by setting it through `environment`. **Note**: This endpoint is currently in Beta. */
+/** Deploy code to a function Creates a deployment for the function. Supply any subset of zip, environment, config, runtime, and concurrency; omitted fields inherit the function's latest successful deployment. A deployment whose build failed is never inherited from, so resend its changes with the next deployment. At least one field must be supplied. The first deployment of a function must include zip. The newest deployment becomes active. A deployment that changes only concurrency reuses the latest successful deployment's bundle. Environment variables are classified per name as either a **secret** (write-only; set through `environment`) or **config** (readable; set through `config`). A name is in exactly one class. A secret can never be reclassified as config (`409`); a config variable can be made a secret by setting it through `environment`. **Note**: This endpoint is currently in Beta. */
 export const createProjectBranchFunctionDeployment: API.OperationMethod<
   CreateProjectBranchFunctionDeploymentRequest,
   NeonFunctionDeploymentResponse,
   CreateProjectBranchFunctionDeploymentError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Codec<CreateProjectBranchFunctionDeploymentRequest>,
-  output: __S(97, __c6, 1) as any as S.Codec<NeonFunctionDeploymentResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<CreateProjectBranchFunctionDeploymentRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<NeonFunctionDeploymentResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2177,8 +2195,8 @@ export const createProjectBranchTrigger: API.OperationMethod<
   CreateProjectBranchTriggerError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(147, __c9, 3) as any as S.Codec<CreateProjectBranchTriggerRequest>,
-  output: __S(176, __c11, 0) as any as S.Codec<TriggerResponse>,
+  input: __S(147, __c9, 3) as any as S.Schema<CreateProjectBranchTriggerRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<TriggerResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2195,7 +2213,7 @@ export const deleteBranchNeonAuthOauthProvider: API.OperationMethod<
   DeleteBranchNeonAuthOauthProviderError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Codec<DeleteBranchNeonAuthOauthProviderRequest>,
+  input: __S(192, __c12, 0) as any as S.Schema<DeleteBranchNeonAuthOauthProviderRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteBranchNeonAuthOauthProviderResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2213,7 +2231,7 @@ export const deleteBranchNeonAuthTrustedDomain: API.OperationMethod<
   DeleteBranchNeonAuthTrustedDomainError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(210, __c13, 2) as any as S.Codec<DeleteBranchNeonAuthTrustedDomainRequest>,
+  input: __S(210, __c13, 2) as any as S.Schema<DeleteBranchNeonAuthTrustedDomainRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteBranchNeonAuthTrustedDomainResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2231,7 +2249,7 @@ export const deleteBranchNeonAuthUser: API.OperationMethod<
   DeleteBranchNeonAuthUserError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Codec<DeleteBranchNeonAuthUserRequest>,
+  input: __S(224, __c14, 0) as any as S.Schema<DeleteBranchNeonAuthUserRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteBranchNeonAuthUserResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2249,7 +2267,7 @@ export const deleteNeonAuthOAuthClient: API.OperationMethod<
   DeleteNeonAuthOAuthClientError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Codec<DeleteNeonAuthOAuthClientRequest>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteNeonAuthOAuthClientRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteNeonAuthOAuthClientResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2267,8 +2285,8 @@ export const deleteOrganizationSpendingLimit: API.OperationMethod<
   DeleteOrganizationSpendingLimitError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Codec<DeleteOrganizationSpendingLimitRequest>,
-  output: __S(257, __c16, 1) as any as S.Codec<DeleteOrganizationSpendingLimitResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<DeleteOrganizationSpendingLimitRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<DeleteOrganizationSpendingLimitResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2285,7 +2303,7 @@ export const deleteProjectBranchBucket: API.OperationMethod<
   DeleteProjectBranchBucketError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Codec<DeleteProjectBranchBucketRequest>,
+  input: __S(272, __c17, 0) as any as S.Schema<DeleteProjectBranchBucketRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchBucketResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
@@ -2303,7 +2321,7 @@ export const deleteProjectBranchBucketObject: API.OperationMethod<
   DeleteProjectBranchBucketObjectError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Codec<DeleteProjectBranchBucketObjectRequest>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteProjectBranchBucketObjectRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchBucketObjectResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
@@ -2321,8 +2339,8 @@ export const deleteProjectBranchBucketObjectsByPrefix: API.OperationMethod<
   DeleteProjectBranchBucketObjectsByPrefixError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Codec<DeleteProjectBranchBucketObjectsByPrefixRequest>,
-  output: __S(305, __c19, 1) as any as S.Codec<BucketObjectsDeletePrefixResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<DeleteProjectBranchBucketObjectsByPrefixRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<BucketObjectsDeletePrefixResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2339,7 +2357,7 @@ export const deleteProjectBranchCustomDomain: API.OperationMethod<
   DeleteProjectBranchCustomDomainError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Codec<DeleteProjectBranchCustomDomainRequest>,
+  input: __S(320, __c20, 0) as any as S.Schema<DeleteProjectBranchCustomDomainRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchCustomDomainResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2357,7 +2375,7 @@ export const deleteProjectBranchFunction: API.OperationMethod<
   DeleteProjectBranchFunctionError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Codec<DeleteProjectBranchFunctionRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<DeleteProjectBranchFunctionRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchFunctionResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2375,7 +2393,7 @@ export const deleteProjectBranchTrigger: API.OperationMethod<
   DeleteProjectBranchTriggerError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Codec<DeleteProjectBranchTriggerRequest>,
+  input: __S(352, __c22, 0) as any as S.Schema<DeleteProjectBranchTriggerRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchTriggerResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2393,7 +2411,7 @@ export const disableNeonAuth: API.OperationMethod<
   DisableNeonAuthError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Codec<DisableNeonAuthRequest>,
+  input: __S(368, __c23, 0) as any as S.Schema<DisableNeonAuthRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DisableNeonAuthResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2411,8 +2429,8 @@ export const disableOrganizationSpendingLimit: API.OperationMethod<
   DisableOrganizationSpendingLimitError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Codec<DisableOrganizationSpendingLimitRequest>,
-  output: __S(400, __c25, 0) as any as S.Codec<SpendingLimitResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<DisableOrganizationSpendingLimitRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<SpendingLimitResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2429,7 +2447,7 @@ export const disableProjectBranchRealtime: API.OperationMethod<
   DisableProjectBranchRealtimeError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Codec<DisableProjectBranchRealtimeRequest>,
+  input: __S(416, __c26, 0) as any as S.Schema<DisableProjectBranchRealtimeRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DisableProjectBranchRealtimeResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2447,7 +2465,7 @@ export const enableProjectBranchRealtime: API.OperationMethod<
   EnableProjectBranchRealtimeError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Codec<EnableProjectBranchRealtimeRequest>,
+  input: __S(432, __c27, 0) as any as S.Schema<EnableProjectBranchRealtimeRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<EnableProjectBranchRealtimeResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2465,8 +2483,8 @@ export const getNeonAuth: API.OperationMethod<
   GetNeonAuthError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Codec<GetNeonAuthRequest>,
-  output: __S(449, __c28, 1) as any as S.Codec<NeonAuthIntegration>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetNeonAuthRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<NeonAuthIntegration>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2483,8 +2501,8 @@ export const getNeonAuthOAuthClient: API.OperationMethod<
   GetNeonAuthOAuthClientError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Codec<GetNeonAuthOAuthClientRequest>,
-  output: __S(480, __c30, 0) as any as S.Codec<NeonAuthOAuthClient>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetNeonAuthOAuthClientRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<NeonAuthOAuthClient>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2501,8 +2519,8 @@ export const getNeonAuthOAuthProviderPlugin: API.OperationMethod<
   GetNeonAuthOAuthProviderPluginError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Codec<GetNeonAuthOAuthProviderPluginRequest>,
-  output: __S(515, __c32, 3) as any as S.Codec<NeonAuthOAuthProviderConfig>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetNeonAuthOAuthProviderPluginRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<NeonAuthOAuthProviderConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2519,8 +2537,8 @@ export const getOrganizationSpendingLimit: API.OperationMethod<
   GetOrganizationSpendingLimitError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Codec<GetOrganizationSpendingLimitRequest>,
-  output: __S(400, __c25, 0) as any as S.Codec<SpendingLimitResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetOrganizationSpendingLimitRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<SpendingLimitResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2537,8 +2555,8 @@ export const getProjectAdvisorSecurityIssues: API.OperationMethod<
   GetProjectAdvisorSecurityIssuesError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Codec<GetProjectAdvisorSecurityIssuesRequest>,
-  output: __S(547, __c34, 3) as any as S.Codec<GetProjectAdvisorSecurityIssuesResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetProjectAdvisorSecurityIssuesRequest>,
+  output: __S(547, __c34, 3) as any as S.Schema<GetProjectAdvisorSecurityIssuesResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2555,8 +2573,8 @@ export const getProjectBranchAiGateway: API.OperationMethod<
   GetProjectBranchAiGatewayError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Codec<GetProjectBranchAiGatewayRequest>,
-  output: __S(577, __c36, 1) as any as S.Codec<BranchAiGateway>,
+  input: __S(576, __c36, 0) as any as S.Schema<GetProjectBranchAiGatewayRequest>,
+  output: __S(577, __c36, 1) as any as S.Schema<BranchAiGateway>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2573,8 +2591,8 @@ export const getProjectBranchBucketObject: API.OperationMethod<
   GetProjectBranchBucketObjectError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Codec<GetProjectBranchBucketObjectRequest>,
-  output: __S(593, __c37, 1) as any as S.Codec<GetProjectBranchBucketObjectResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetProjectBranchBucketObjectRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<GetProjectBranchBucketObjectResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2591,8 +2609,8 @@ export const getProjectBranchFunction: API.OperationMethod<
   GetProjectBranchFunctionError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Codec<GetProjectBranchFunctionRequest>,
-  output: __S(640, __c40, 0) as any as S.Codec<NeonFunctionResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<GetProjectBranchFunctionRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<NeonFunctionResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2609,8 +2627,8 @@ export const getProjectBranchRealtime: API.OperationMethod<
   GetProjectBranchRealtimeError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Codec<GetProjectBranchRealtimeRequest>,
-  output: __S(657, __c41, 1) as any as S.Codec<Realtime>,
+  input: __S(656, __c41, 0) as any as S.Schema<GetProjectBranchRealtimeRequest>,
+  output: __S(657, __c41, 1) as any as S.Schema<Realtime>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2627,8 +2645,8 @@ export const getProjectBranchRealtimeSecret: API.OperationMethod<
   GetProjectBranchRealtimeSecretError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Codec<GetProjectBranchRealtimeSecretRequest>,
-  output: __S(673, __c42, 1) as any as S.Codec<RealtimeSecret>,
+  input: __S(672, __c42, 0) as any as S.Schema<GetProjectBranchRealtimeSecretRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<RealtimeSecret>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2645,8 +2663,8 @@ export const getProjectBranchStorage: API.OperationMethod<
   GetProjectBranchStorageError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Codec<GetProjectBranchStorageRequest>,
-  output: __S(689, __c43, 1) as any as S.Codec<BranchStorage>,
+  input: __S(688, __c43, 0) as any as S.Schema<GetProjectBranchStorageRequest>,
+  output: __S(689, __c43, 1) as any as S.Schema<BranchStorage>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2663,8 +2681,8 @@ export const getProjectBranchTrigger: API.OperationMethod<
   GetProjectBranchTriggerError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Codec<GetProjectBranchTriggerRequest>,
-  output: __S(176, __c11, 0) as any as S.Codec<TriggerResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<GetProjectBranchTriggerRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<TriggerResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2681,8 +2699,8 @@ export const getRegionVPCEndpointServices: API.OperationMethod<
   GetRegionVPCEndpointServicesError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Codec<GetRegionVPCEndpointServicesRequest>,
-  output: __S(753, __c47, 1) as any as S.Codec<RegionVPCEndpointServicesResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<GetRegionVPCEndpointServicesRequest>,
+  output: __S(753, __c47, 1) as any as S.Schema<RegionVPCEndpointServicesResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2699,8 +2717,8 @@ export const listBranchNeonAuthOauthProviders: API.OperationMethod<
   ListBranchNeonAuthOauthProvidersError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Codec<ListBranchNeonAuthOauthProvidersRequest>,
-  output: __S(770, __c48, 2) as any as S.Codec<ListNeonAuthOauthProvidersResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<ListBranchNeonAuthOauthProvidersRequest>,
+  output: __S(770, __c48, 2) as any as S.Schema<ListNeonAuthOauthProvidersResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2717,8 +2735,8 @@ export const listBranchNeonAuthTrustedDomains: API.OperationMethod<
   ListBranchNeonAuthTrustedDomainsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Codec<ListBranchNeonAuthTrustedDomainsRequest>,
-  output: __S(787, __c49, 3) as any as S.Codec<NeonAuthRedirectURIWhitelistResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<ListBranchNeonAuthTrustedDomainsRequest>,
+  output: __S(787, __c49, 3) as any as S.Schema<NeonAuthRedirectURIWhitelistResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2735,8 +2753,8 @@ export const listCredentials: API.OperationMethod<
   ListCredentialsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Codec<ListCredentialsRequest>,
-  output: __S(803, __c50, 3) as any as S.Codec<ListCredentialsResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<ListCredentialsRequest>,
+  output: __S(803, __c50, 3) as any as S.Schema<ListCredentialsResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2753,8 +2771,8 @@ export const listNeonAuthOAuthClients: API.OperationMethod<
   ListNeonAuthOAuthClientsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Codec<ListNeonAuthOAuthClientsRequest>,
-  output: __S(818, __c51, 2) as any as S.Codec<ListNeonAuthOAuthClientsResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<ListNeonAuthOAuthClientsRequest>,
+  output: __S(818, __c51, 2) as any as S.Schema<ListNeonAuthOAuthClientsResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2771,8 +2789,8 @@ export const listProjectBranchBucketObjects: API.OperationMethod<
   ListProjectBranchBucketObjectsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Codec<ListProjectBranchBucketObjectsRequest>,
-  output: __S(835, __c52, 3) as any as S.Codec<BucketObjectsListResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<ListProjectBranchBucketObjectsRequest>,
+  output: __S(835, __c52, 3) as any as S.Schema<BucketObjectsListResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2789,8 +2807,8 @@ export const listProjectBranchBuckets: API.OperationMethod<
   ListProjectBranchBucketsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Codec<ListProjectBranchBucketsRequest>,
-  output: __S(850, __c53, 2) as any as S.Codec<BucketsListResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<ListProjectBranchBucketsRequest>,
+  output: __S(850, __c53, 2) as any as S.Schema<BucketsListResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2809,8 +2827,8 @@ export const listProjectBranchCustomDomains: API.PaginatedOperationMethod<
   CustomDomain
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(864, __c54, 0) as any as S.Codec<ListProjectBranchCustomDomainsRequest>,
-    output: __S(866, __c54, 2) as any as S.Codec<ListProjectBranchCustomDomainsResponse>,
+    input: __S(864, __c54, 0) as any as S.Schema<ListProjectBranchCustomDomainsRequest>,
+    output: __S(866, __c54, 2) as any as S.Schema<ListProjectBranchCustomDomainsResponse>,
     errors: [],
     serviceErrors: NeonServiceErrors,
     protocol: NeonProtocol,
@@ -2837,8 +2855,8 @@ export const listProjectBranchFunctions: API.PaginatedOperationMethod<
   NeonFunction
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(912, __c57, 0) as any as S.Codec<ListProjectBranchFunctionsRequest>,
-    output: __S(914, __c57, 2) as any as S.Codec<ListProjectBranchFunctionsResponse>,
+    input: __S(912, __c57, 0) as any as S.Schema<ListProjectBranchFunctionsRequest>,
+    output: __S(914, __c57, 2) as any as S.Schema<ListProjectBranchFunctionsResponse>,
     errors: [],
     serviceErrors: NeonServiceErrors,
     protocol: NeonProtocol,
@@ -2856,15 +2874,15 @@ export const listProjectBranchFunctions: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListProjectBranchLogFieldsError = NotFound | NeonOpError;
-/** List branch log fields Lists the low-cardinality log fields observed on this branch whose distinct values can be discovered with the log field-values endpoint. The set is computed per branch and grows as new fields are observed, so treat it as data rather than a fixed list: discover a field here, then pass it as `field_name` to the field-values endpoint. **Note**: This endpoint is currently in Private Beta. */
+/** List branch log fields Read `fields` to discover names accepted for value lookup, such as `service_name` and `entity_type`; it does not list every stored attribute. Discover Loki names separately with `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels`. Its sibling `/label/{name}/values` returns `status`/`data`, with optional `warnings` when capped; API v2 returns `values`/`is_truncated`. Neither paginates. API v2 rejects unadvertised names with `unknown_field`; Loki returns empty `data` for unsupported names. **Note**: This endpoint is currently in Private Beta. */
 export const listProjectBranchLogFields: API.OperationMethod<
   ListProjectBranchLogFieldsRequest,
   ProjectBranchLogFieldsResponse,
   ListProjectBranchLogFieldsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Codec<ListProjectBranchLogFieldsRequest>,
-  output: __S(961, __c60, 1) as any as S.Codec<ProjectBranchLogFieldsResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<ListProjectBranchLogFieldsRequest>,
+  output: __S(961, __c60, 1) as any as S.Schema<ProjectBranchLogFieldsResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2874,15 +2892,15 @@ export const listProjectBranchLogFields: API.OperationMethod<
 }));
 
 export type ListProjectBranchLogFieldValuesError = BadRequest | NotFound | NeonOpError;
-/** List branch log field values Lists the distinct values observed for a low-cardinality log field in the requested time range. Call the log fields endpoint first to learn which `field_name` values this branch supports; a field that branch has never emitted is rejected with `unknown_field`. Give the window either as `since` or as an explicit `start_time`; supplying both is rejected. If neither is given, the previous six hours are used. The maximum supported time range is seven days. **Note**: This endpoint is currently in Private Beta. */
+/** List branch log field values Lists distinct values of a field advertised by the log fields endpoint in the requested window. Other names return `unknown_field`; an advertised field with no values in the window returns an empty list. Choose `since` or `start_time`, never both. The default window is the previous six hours; the maximum is seven days. **Note**: This endpoint is currently in Private Beta. */
 export const listProjectBranchLogFieldValues: API.OperationMethod<
   ListProjectBranchLogFieldValuesRequest,
   ProjectBranchLogFieldValuesResponse,
   ListProjectBranchLogFieldValuesError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Codec<ListProjectBranchLogFieldValuesRequest>,
-  output: __S(977, __c61, 1) as any as S.Codec<ProjectBranchLogFieldValuesResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<ListProjectBranchLogFieldValuesRequest>,
+  output: __S(977, __c61, 1) as any as S.Schema<ProjectBranchLogFieldValuesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2899,8 +2917,8 @@ export const listProjectBranchTriggers: API.OperationMethod<
   ListProjectBranchTriggersError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Codec<ListProjectBranchTriggersRequest>,
-  output: __S(994, __c62, 2) as any as S.Codec<TriggersListResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<ListProjectBranchTriggersRequest>,
+  output: __S(994, __c62, 2) as any as S.Schema<TriggersListResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2917,8 +2935,8 @@ export const presignProjectBranchBucketObject: API.OperationMethod<
   PresignProjectBranchBucketObjectError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Codec<PresignProjectBranchBucketObjectRequest>,
-  output: __S(1009, __c63, 1) as any as S.Codec<PresignResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<PresignProjectBranchBucketObjectRequest>,
+  output: __S(1009, __c63, 1) as any as S.Schema<PresignResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2928,15 +2946,15 @@ export const presignProjectBranchBucketObject: API.OperationMethod<
 }));
 
 export type QueryProjectBranchLogsError = BadRequest | NotFound | NeonOpError;
-/** Query branch logs Returns logs emitted by services running on the specified branch, ordered by timestamp according to `sort_order`. All supplied filters are combined with `AND`: a record is returned only when it matches every filter. `minimum_severity` and `severity_text` are independent filters, so setting both requires a record to clear the severity floor *and* match the exact severity text. Supply `logql` instead of the structured filters to run a raw LogQL expression. Combining it with any structured filter is rejected rather than silently ignored; `limit`, `sort_order`, and the time window still apply, because those bound the query rather than form part of the expression. `source=neon_auth` returns a 404 `telemetry_not_enabled` response when Neon Auth logs are not enabled for this project. `source=ai_gateway` returns a 404 `telemetry_not_enabled` response when AI Gateway logs are not enabled for this project. Give the window either as `since` -- a duration ending at `end_time`, or at the current time when `end_time` is omitted -- or as an explicit `start_time`. Supplying both is rejected. A response can exceed the requested `limit` to keep a timestamp group whole, up to a maximum of 2,000 records. When `next_cursor` is present, pass it back as `cursor` to fetch the next page, repeating the time range and every filter unchanged. A truncated response can have no `next_cursor` when a timestamp group exceeds 2,000 records or a read budget. That cursor sequence then cannot resume the remaining group or later records. A smaller page or time window cannot split records at the same timestamp. If no time range is supplied, the query covers the previous hour. The maximum supported time range is seven days. `end_time` is exclusive. **Note**: This endpoint is currently in Private Beta. */
+/** Query branch logs Returns logs emitted by services running on the specified branch, ordered by timestamp according to `sort_order`. All supplied filters are combined with `AND`: a record is returned only when it matches every filter. `minimum_severity` and `severity_text` are independent filters, so setting both requires a record to clear the severity floor *and* match the exact severity text. Supply `logql` instead of the structured filters to run a raw LogQL expression. Combining it with any structured filter is rejected rather than silently ignored; `limit`, `sort_order`, and the time window still apply, because those bound the query rather than form part of the expression. `source=neon_auth` returns a 404 `telemetry_not_enabled` response when Neon Auth logs are not enabled for this project. `source=ai_gateway` returns a 404 `telemetry_not_enabled` response when AI Gateway logs are not enabled for this project. Give the window either as `since` -- a duration ending at `end_time`, or at the current time when `end_time` is omitted -- or as an explicit `start_time`. Supplying both is rejected. A response can exceed the requested `limit` to keep a timestamp group whole, up to a maximum of 2,000 records. When `next_cursor` is present, pass it back as `cursor` to fetch the next page, repeating the time range and every filter unchanged. A truncated response can have no `next_cursor` when a timestamp group exceeds 2,000 records or a read budget. That cursor sequence then cannot resume the remaining group or later records. A smaller page or time window cannot split records at the same timestamp. If no time range is supplied, the query covers the previous hour. The maximum supported time range is seven days. `end_time` is exclusive. Use this operation when you want API v2's JSON `logs` records: it accepts structured filters or a `logql` expression and provides `next_cursor` when page continuation is safe. For example, a structured request body can be `{"since":"15m","service_name":"postgres","limit":100}`. If your client expects Loki's `streams` envelope, use the Console telemetry route `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/query_range` with a supported LogQL `query`, for example `{service_name="postgres"} |= "ERROR"`, and a time window such as `since=15m`. A row-capped result can include a `warnings` entry. This route has no cursor field; the two surfaces have different request and response contracts. **Note**: This endpoint is currently in Private Beta. */
 export const queryProjectBranchLogs: API.OperationMethod<
   QueryProjectBranchLogsRequest,
   ProjectBranchLogsQueryResponse,
   QueryProjectBranchLogsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Codec<QueryProjectBranchLogsRequest>,
-  output: __S(1027, __c64, 3) as any as S.Codec<ProjectBranchLogsQueryResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<QueryProjectBranchLogsRequest>,
+  output: __S(1027, __c64, 3) as any as S.Schema<ProjectBranchLogsQueryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2953,8 +2971,8 @@ export const recoverProject: API.OperationMethod<
   RecoverProjectError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Codec<RecoverProjectRequest>,
-  output: __S(1050, __c65, 10) as any as S.Codec<RecoverProjectResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<RecoverProjectRequest>,
+  output: __S(1050, __c65, 10) as any as S.Schema<RecoverProjectResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2971,8 +2989,8 @@ export const registerProjectBranchCustomDomain: API.OperationMethod<
   RegisterProjectBranchCustomDomainError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Codec<RegisterProjectBranchCustomDomainRequest>,
-  output: __S(896, __c56, 0) as any as S.Codec<CustomDomain>,
+  input: __S(1072, __c67, 0) as any as S.Schema<RegisterProjectBranchCustomDomainRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<CustomDomain>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2989,8 +3007,8 @@ export const restoreSnapshot: API.OperationMethod<
   RestoreSnapshotError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Codec<RestoreSnapshotRequest>,
-  output: __S(1092, __c68, 4) as any as S.Codec<RestoreSnapshotResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<RestoreSnapshotRequest>,
+  output: __S(1092, __c68, 4) as any as S.Schema<RestoreSnapshotResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3007,8 +3025,8 @@ export const revealCredential: API.OperationMethod<
   RevealCredentialError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Codec<RevealCredentialRequest>,
-  output: __S(1121, __c70, 1) as any as S.Codec<CredentialSecret>,
+  input: __S(1120, __c70, 0) as any as S.Schema<RevealCredentialRequest>,
+  output: __S(1121, __c70, 1) as any as S.Schema<CredentialSecret>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3025,7 +3043,7 @@ export const revokeCredential: API.OperationMethod<
   RevokeCredentialError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Codec<RevokeCredentialRequest>,
+  input: __S(1136, __c71, 0) as any as S.Schema<RevokeCredentialRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<RevokeCredentialResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
@@ -3043,8 +3061,8 @@ export const rotateCredential: API.OperationMethod<
   RotateCredentialError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Codec<RotateCredentialRequest>,
-  output: __S(1169, __c73, 1) as any as S.Codec<RotateCredentialResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<RotateCredentialRequest>,
+  output: __S(1169, __c73, 1) as any as S.Schema<RotateCredentialResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3061,8 +3079,8 @@ export const rotateNeonAuthOAuthClientSecret: API.OperationMethod<
   RotateNeonAuthOAuthClientSecretError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Codec<RotateNeonAuthOAuthClientSecretRequest>,
-  output: __S(1185, __c74, 1) as any as S.Codec<NeonAuthOAuthClientSecret>,
+  input: __S(1184, __c74, 0) as any as S.Schema<RotateNeonAuthOAuthClientSecretRequest>,
+  output: __S(1185, __c74, 1) as any as S.Schema<NeonAuthOAuthClientSecret>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3079,7 +3097,7 @@ export const rotateProjectBranchRealtimeSecret: API.OperationMethod<
   RotateProjectBranchRealtimeSecretError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Codec<RotateProjectBranchRealtimeSecretRequest>,
+  input: __S(1200, __c75, 0) as any as S.Schema<RotateProjectBranchRealtimeSecretRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<RotateProjectBranchRealtimeSecretResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -3097,8 +3115,8 @@ export const sendNeonAuthEmailProviderTest: API.OperationMethod<
   SendNeonAuthEmailProviderTestError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Codec<SendNeonAuthEmailProviderTestRequest>,
-  output: __S(1217, __c76, 1) as any as S.Codec<SendNeonAuthTestEmailResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<SendNeonAuthEmailProviderTestRequest>,
+  output: __S(1217, __c76, 1) as any as S.Schema<SendNeonAuthTestEmailResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3115,8 +3133,8 @@ export const setOrganizationSpendingLimit: API.OperationMethod<
   SetOrganizationSpendingLimitError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Codec<SetOrganizationSpendingLimitRequest>,
-  output: __S(400, __c25, 0) as any as S.Codec<SpendingLimitResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<SetOrganizationSpendingLimitRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<SpendingLimitResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3133,8 +3151,8 @@ export const updateBranchNeonAuthOauthProvider: API.OperationMethod<
   UpdateBranchNeonAuthOauthProviderError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Codec<UpdateBranchNeonAuthOauthProviderRequest>,
-  output: __S(720, __c45, 0) as any as S.Codec<NeonAuthOauthProvider>,
+  input: __S(1248, __c78, 0) as any as S.Schema<UpdateBranchNeonAuthOauthProviderRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<NeonAuthOauthProvider>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3151,8 +3169,8 @@ export const updateNeonAuthLogsExport: API.OperationMethod<
   UpdateNeonAuthLogsExportError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Codec<UpdateNeonAuthLogsExportRequest>,
-  output: __S(1265, __c79, 1) as any as S.Codec<NeonAuthLogsExportConfig>,
+  input: __S(1264, __c79, 0) as any as S.Schema<UpdateNeonAuthLogsExportRequest>,
+  output: __S(1265, __c79, 1) as any as S.Schema<NeonAuthLogsExportConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3169,8 +3187,8 @@ export const updateNeonAuthOAuthClient: API.OperationMethod<
   UpdateNeonAuthOAuthClientError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Codec<UpdateNeonAuthOAuthClientRequest>,
-  output: __S(480, __c30, 0) as any as S.Codec<NeonAuthOAuthClient>,
+  input: __S(1280, __c80, 0) as any as S.Schema<UpdateNeonAuthOAuthClientRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<NeonAuthOAuthClient>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3187,8 +3205,8 @@ export const updateNeonAuthOAuthProviderPlugin: API.OperationMethod<
   UpdateNeonAuthOAuthProviderPluginError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1297, __c81, 1) as any as S.Codec<UpdateNeonAuthOAuthProviderPluginRequest>,
-  output: __S(515, __c32, 3) as any as S.Codec<NeonAuthOAuthProviderConfig>,
+  input: __S(1297, __c81, 1) as any as S.Schema<UpdateNeonAuthOAuthProviderPluginRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<NeonAuthOAuthProviderConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3205,8 +3223,8 @@ export const updateProjectBranchFunction: API.OperationMethod<
   UpdateProjectBranchFunctionError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Codec<UpdateProjectBranchFunctionRequest>,
-  output: __S(640, __c40, 0) as any as S.Codec<NeonFunctionResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<UpdateProjectBranchFunctionRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<NeonFunctionResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3223,8 +3241,8 @@ export const updateProjectBranchRole: API.OperationMethod<
   UpdateProjectBranchRoleError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1345, __c84, 1) as any as S.Codec<UpdateProjectBranchRoleRequest>,
-  output: __S(1347, __c84, 3) as any as S.Codec<UpdateProjectBranchRoleResponse>,
+  input: __S(1345, __c84, 1) as any as S.Schema<UpdateProjectBranchRoleRequest>,
+  output: __S(1347, __c84, 3) as any as S.Schema<UpdateProjectBranchRoleResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3241,8 +3259,8 @@ export const updateProjectBranchTrigger: API.OperationMethod<
   UpdateProjectBranchTriggerError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1363, __c85, 3) as any as S.Codec<UpdateProjectBranchTriggerRequest>,
-  output: __S(176, __c11, 0) as any as S.Codec<TriggerResponse>,
+  input: __S(1363, __c85, 3) as any as S.Schema<UpdateProjectBranchTriggerRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<TriggerResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3377,6 +3395,7 @@ function __c6(j: number): any {
             ),
           ),
           config: S.optional(S.String),
+          concurrency: S.optional(S.Number),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3408,6 +3427,7 @@ function __c8(j: number): any {
           id: S.Number,
           status: S.String,
           memory_mib: S.Number,
+          concurrency: S.optional(S.Number),
           runtime: S.String,
           created_at: S.String,
           environment: S.optional(S.NullOr(__S(48, __c3, 0))),
@@ -5375,7 +5395,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateProjectBranchRoleRequestRole" });
     case 1:

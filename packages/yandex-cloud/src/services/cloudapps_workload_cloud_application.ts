@@ -28,11 +28,17 @@ const TELEMETRY = {
 } as const;
 
 export interface GetCloudApplicationRequest {}
-export type CloudApplicationStatus = "STATUS_UNSPECIFIED" | "PROCESSING" | "DEPLOYED" | "FAILED";
+export type CloudApplicationStatus =
+  | "STATUS_UNSPECIFIED"
+  | "PROCESSING"
+  | "DEPLOYED"
+  | "FAILED"
+  | (string & {});
 export type CloudApplicationBillingBillingType =
   | "BILLING_TYPE_UNSPECIFIED"
   | "PAY_AS_YOU_GO"
-  | "SUBSCRIPTION";
+  | "SUBSCRIPTION"
+  | (string & {});
 export interface CloudApplicationBillingSubscription {
   /** Identifier of subscription instance */
   instanceId: string;
@@ -54,10 +60,13 @@ export interface GetCloudApplicationResponse {
   /** Application billing info */
   billing?: CloudApplicationBilling | undefined;
 }
-export type ResolveByWorkloadRequestWorkloadType = "WORKLOAD_TYPE_UNSPECIFIED" | "COMPUTE_INSTANCE";
+export type ResolveByWorkloadRequestWorkloadType =
+  | "WORKLOAD_TYPE_UNSPECIFIED"
+  | "COMPUTE_INSTANCE"
+  | (string & {});
 export interface ResolveByWorkloadRequest {
   /** Type of workload. See WorkloadType. */
-  workloadType?: ResolveByWorkloadRequestWorkloadType | (string & {}) | undefined;
+  workloadType?: ResolveByWorkloadRequestWorkloadType | undefined;
   /** Identifier of workload */
   workloadId?: string | undefined;
 }

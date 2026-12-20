@@ -266,7 +266,7 @@ export const OVERRIDES: Record<string, Partial<Target> & { module?: string; op?:
     env: {},
     pinned: true,
   },
-  gcp: {
+  google: {
     module: "services/storage_v1",
     op: "listBuckets",
     imports: { Credentials: "pkg:credentials" },
@@ -310,7 +310,7 @@ export const OVERRIDES: Record<string, Partial<Target> & { module?: string; op?:
     auth: `Credentials.fromAccessToken({ accessToken: Redacted.make("bench-token") })`,
     env: {},
   },
-  "expo-eas": {
+  expo: {
     label: "Eas.me().username",
     imports: {
       Credentials: "pkg:credentials",

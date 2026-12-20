@@ -382,6 +382,42 @@ export interface V1VendorDecisionCreatedRequest {
   vendor: V1VendorDecisionCreatedRequestVendor;
 }
 export interface V1VendorDecisionCreatedResponse {}
+export type V2TrustCenterAccessRequestReceivedRequestTrustCenter =
+  V1TrustCenterAccessRequestApprovedRequestTrustCenter;
+/** IDs of the resources the requester asked to access. */
+export type V2TrustCenterAccessRequestReceivedRequestAccessRequestRequestedResourcesList =
+  Array<string>;
+/** Access level the requester asked for. */
+export type V2TrustCenterAccessRequestReceivedRequestAccessRequestAccessLevel =
+  | "FULL_ACCESS"
+  | "PARTIAL_ACCESS";
+export interface V2TrustCenterAccessRequestReceivedRequestAccessRequest {
+  /** The access request ID. */
+  id: string;
+  /** Email of the requester. */
+  email: string;
+  /** Name of the requester. */
+  name: string;
+  /** Name of the requester's company. */
+  companyName: string;
+  /** Reason for the access request. */
+  reason: string;
+  /** IDs of the resources the requester asked to access. */
+  requestedResources: V2TrustCenterAccessRequestReceivedRequestAccessRequestRequestedResourcesList | null;
+  /** Access level the requester asked for. */
+  accessLevel: V2TrustCenterAccessRequestReceivedRequestAccessRequestAccessLevel | (string & {});
+  /** When the access request was created. */
+  creationDate: string;
+  /** When the access request was last updated. */
+  updatedDate: string;
+}
+export interface V2TrustCenterAccessRequestReceivedRequest {
+  /** When the access request was received. */
+  occurredAt: string;
+  trustCenter: V1TrustCenterAccessRequestApprovedRequestTrustCenter;
+  accessRequest: V2TrustCenterAccessRequestReceivedRequestAccessRequest;
+}
+export interface V2TrustCenterAccessRequestReceivedResponse {}
 export type V1AuditDeletedError = VantaOpError;
 /** Audit deleted Fires when an audit accessible to your audit firm is deleted. This event is delivered only to [Audit Partner](/reference/audits/overview) accounts and is an early-access feature. Reach out to your Vanta contact to enable it. Remove the audit and all its mirrored resources from your system using the audit ID in this event. Deleting an audit does not produce separate deletion events for its information requests, evidence, or comments. */
 export const v1AuditDeleted: API.OperationMethod<
@@ -444,7 +480,7 @@ export const v1ControlCommentUpdated: API.OperationMethod<
   V1ControlCommentUpdatedError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<V1ControlCommentUpdatedRequest>,
+  input: __S(104, __c26, 0) as any as S.Schema<V1ControlCommentUpdatedRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<V1ControlCommentUpdatedResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -462,7 +498,7 @@ export const v1EvidenceCommentCreated: API.OperationMethod<
   V1EvidenceCommentCreatedError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<V1EvidenceCommentCreatedRequest>,
+  input: __S(108, __c27, 0) as any as S.Schema<V1EvidenceCommentCreatedRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<V1EvidenceCommentCreatedResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -480,7 +516,7 @@ export const v1EvidenceCommentDeleted: API.OperationMethod<
   V1EvidenceCommentDeletedError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<V1EvidenceCommentDeletedRequest>,
+  input: __S(112, __c28, 0) as any as S.Schema<V1EvidenceCommentDeletedRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<V1EvidenceCommentDeletedResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -498,7 +534,7 @@ export const v1EvidenceCommentUpdated: API.OperationMethod<
   V1EvidenceCommentUpdatedError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<V1EvidenceCommentUpdatedRequest>,
+  input: __S(116, __c29, 0) as any as S.Schema<V1EvidenceCommentUpdatedRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<V1EvidenceCommentUpdatedResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -516,7 +552,7 @@ export const v1EvidenceCreated: API.OperationMethod<
   V1EvidenceCreatedError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<V1EvidenceCreatedRequest>,
+  input: __S(120, __c30, 0) as any as S.Schema<V1EvidenceCreatedRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<V1EvidenceCreatedResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -534,7 +570,7 @@ export const v1EvidenceDeleted: API.OperationMethod<
   V1EvidenceDeletedError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<V1EvidenceDeletedRequest>,
+  input: __S(124, __c31, 0) as any as S.Schema<V1EvidenceDeletedRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<V1EvidenceDeletedResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -552,7 +588,7 @@ export const v1EvidenceStatusChanged: API.OperationMethod<
   V1EvidenceStatusChangedError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<V1EvidenceStatusChangedRequest>,
+  input: __S(128, __c32, 0) as any as S.Schema<V1EvidenceStatusChangedRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<V1EvidenceStatusChangedResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -886,6 +922,24 @@ export const v1VendorDecisionCreated: API.OperationMethod<
   span: "V1VendorDecisionCreated",
 }));
 
+export type V2TrustCenterAccessRequestReceivedError = VantaOpError;
+/** Trust Center access request received (v2) A Trust Center access request was received. Unlike [`v1.trust-center.access-request.received`](/api-reference/trust-center/trust-center-access-request-received), which only carries IDs, this event includes the requester and what they requested. The `accessRequest` object has the same fields that [Get a Trust Center access request](/api-reference/trust-centers/get-trust-center-access-request) returns. This event is an early-access feature. Reach out to your Vanta contact to enable it. Only users who can view Trust Center access requests in Vanta can see and subscribe to this event. **When it is sent:** - Only when an enabled endpoint subscribes to this event by name. - Not at all while any enabled endpoint has no event filter (receives all events). To receive this event, select event types on every enabled endpoint. - Not if the requester's details were deleted before delivery. Vanta continues to send `v1.trust-center.access-request.received` for every request, so existing subscribers are unaffected. */
+export const v2TrustCenterAccessRequestReceived: API.OperationMethod<
+  V2TrustCenterAccessRequestReceivedRequest,
+  V2TrustCenterAccessRequestReceivedResponse,
+  V2TrustCenterAccessRequestReceivedError,
+  VantaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(102, __c25, 2) as any as S.Schema<V2TrustCenterAccessRequestReceivedRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<V2TrustCenterAccessRequestReceivedResponse>,
+  errors: [],
+  serviceErrors: VantaServiceErrors,
+  protocol: VantaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "V2TrustCenterAccessRequestReceived",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
@@ -1025,7 +1079,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          informationRequest: __S(128, __c32, 0),
+          informationRequest: __S(132, __c33, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1.information-request.status-changed", code: 200 }),
         ),
@@ -1209,6 +1263,36 @@ function __c24(j: number): any {
 function __c25(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          email: S.String,
+          name: S.String,
+          companyName: S.String,
+          reason: S.String,
+          requestedResources: S.NullOr(__S(100, __c25, 0)),
+          accessLevel: S.String,
+          creationDate: S.String,
+          updatedDate: S.String,
+        }),
+      ).annotate({ identifier: "V2TrustCenterAccessRequestReceivedRequestAccessRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          occurredAt: S.String,
+          trustCenter: __S(84, __c21, 0),
+          accessRequest: __S(101, __c25, 1),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2.trust-center.access-request.received", code: 200 }),
+        ),
+      ).annotate({ identifier: "V2TrustCenterAccessRequestReceivedRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           control: __S(16, __c4, 0),
@@ -1217,7 +1301,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "V1ControlCommentUpdatedRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1228,7 +1312,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "V1EvidenceCommentCreatedRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1239,7 +1323,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "V1EvidenceCommentDeletedRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1250,7 +1334,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "V1EvidenceCommentUpdatedRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1260,7 +1344,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "V1EvidenceCreatedRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1270,17 +1354,17 @@ function __c30(j: number): any {
       ).annotate({ identifier: "V1EvidenceDeletedRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          evidence: __S(128, __c32, 0),
+          evidence: __S(132, __c33, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1.evidence.status-changed", code: 200 })),
       ).annotate({ identifier: "V1EvidenceStatusChangedRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

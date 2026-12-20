@@ -858,9 +858,9 @@
       }
     }
   },
-  "expo-eas": {
+  "expo": {
     "graphql": {
-      "pkg": "expo-eas",
+      "pkg": "expo",
       "imports": {
         "Credentials": "pkg:credentials",
         "Eas": "pkg:index",
@@ -995,29 +995,6 @@
       }
     }
   },
-  "gcp": {
-    "GcpProtocol": {
-      "pkg": "gcp",
-      "imports": {
-        "Credentials": "pkg:credentials",
-        "Op": "pkg:services/storage_v1"
-      },
-      "auth": "Credentials.fromAccessToken({ accessToken: Redacted.make(\"bench-token\"), project: \"bench-project\" })",
-      "call": "Op.listBuckets({\"project\":\"bench\"})",
-      "label": "storage_v1.listBuckets",
-      "env": {},
-      "response": {
-        "status": 200,
-        "headers": {
-          "content-type": "application/json"
-        },
-        "body": "{\"kind\":\"storage#buckets\",\"items\":[]}"
-      },
-      "pinned": true,
-      "protocol": "GcpProtocol",
-      "primary": true
-    }
-  },
   "github": {
     "GithubProtocol": {
       "pkg": "github",
@@ -1048,6 +1025,29 @@
         },
         "body": "[]"
       }
+    }
+  },
+  "google": {
+    "GcpProtocol": {
+      "pkg": "google",
+      "imports": {
+        "Credentials": "pkg:credentials",
+        "Op": "pkg:services/storage_v1"
+      },
+      "auth": "Credentials.fromAccessToken({ accessToken: Redacted.make(\"bench-token\"), project: \"bench-project\" })",
+      "call": "Op.listBuckets({\"project\":\"bench\"})",
+      "label": "storage_v1.listBuckets",
+      "env": {},
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"kind\":\"storage#buckets\",\"items\":[]}"
+      },
+      "pinned": true,
+      "protocol": "GcpProtocol",
+      "primary": true
     }
   },
   "grafana": {

@@ -3,7 +3,12 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { EntireServiceErrors } from "../errors.ts";
-import { EntireCellProtocol, type EntireOpError, type EntireOpContext } from "../protocol.ts";
+import {
+  EntireCellPublicProtocol,
+  type EntirePublicOpContext,
+  type EntireOpError,
+  type EntireOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -185,13 +190,13 @@ export const getRunnerIssuerDiscovery: API.OperationMethod<
   GetRunnerIssuerDiscoveryRequest,
   DiscoveryDocument,
   GetRunnerIssuerDiscoveryError,
-  EntireOpContext
+  EntirePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetRunnerIssuerDiscoveryRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<DiscoveryDocument>,
   errors: [],
   serviceErrors: EntireServiceErrors,
-  protocol: EntireCellProtocol,
+  protocol: EntireCellPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRunnerIssuerDiscovery",
@@ -203,13 +208,13 @@ export const getRunnerIssuerJWKS: API.OperationMethod<
   GetRunnerIssuerJWKSRequest,
   JSONWebKeySet,
   GetRunnerIssuerJWKSError,
-  EntireOpContext
+  EntirePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<GetRunnerIssuerJWKSRequest>,
   output: __S(81, __c2, 17) as any as S.Schema<JSONWebKeySet>,
   errors: [],
   serviceErrors: EntireServiceErrors,
-  protocol: EntireCellProtocol,
+  protocol: EntireCellPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRunnerIssuerJWKS",

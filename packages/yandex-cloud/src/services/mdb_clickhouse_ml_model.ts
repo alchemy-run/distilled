@@ -29,14 +29,14 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type MlModelType = "ML_MODEL_TYPE_UNSPECIFIED" | "ML_MODEL_TYPE_CATBOOST";
+export type MlModelType = "ML_MODEL_TYPE_UNSPECIFIED" | "ML_MODEL_TYPE_CATBOOST" | (string & {});
 export interface CreateMlModelRequest {
   /** ID of the cluster to create a model in. To get a cluster ID make a [ClusterService.List] request. */
   clusterId: string;
   /** Model name. The model name is one of the arguments of the modelEvaluate() function, which is used to call the model in ClickHouse. */
   mlModelName?: string | undefined;
   /** Type of the model. */
-  type?: MlModelType | (string & {}) | undefined;
+  type?: MlModelType | undefined;
   /** Model file URL. You can only use models stored in Object Storage. */
   uri?: string | undefined;
 }

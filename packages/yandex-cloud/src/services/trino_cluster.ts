@@ -308,7 +308,11 @@ export interface WorkerConfig {
   /** Configuration for scaling policy for worker instances. */
   scalePolicy?: WorkerConfigWorkerScalePolicy | undefined;
 }
-export type RetryPolicyConfigRetryPolicy = "RETRY_POLICY_UNSPECIFIED" | "QUERY" | "TASK";
+export type RetryPolicyConfigRetryPolicy =
+  | "RETRY_POLICY_UNSPECIFIED"
+  | "QUERY"
+  | "TASK"
+  | (string & {});
 export type ExchangeManagerStorageServiceS3 = MetastoreHiveMetastoreProtocolThrift;
 export interface ExchangeManagerStorageS3 {
   /** Name of the bucket to be used as the spool destination for exchange manager. */
@@ -328,7 +332,7 @@ export interface ExchangeManagerConfig {
 }
 export interface RetryPolicyConfig {
   /** Retry policy level. */
-  policy?: RetryPolicyConfigRetryPolicy | (string & {}) | undefined;
+  policy?: RetryPolicyConfigRetryPolicy | undefined;
   /** Configuration for exchange manager. */
   exchangeManager?: ExchangeManagerConfig | undefined;
   /** Additional properties. */
@@ -351,7 +355,12 @@ export interface CatalogAccessRuleMatcher {
   /** Catalog names rule is applied to. */
   names?: CatalogAccessRuleMatcherCatalogNames | undefined;
 }
-export type CatalogAccessRulePermission = "PERMISSION_UNSPECIFIED" | "NONE" | "ALL" | "READ_ONLY";
+export type CatalogAccessRulePermission =
+  | "PERMISSION_UNSPECIFIED"
+  | "NONE"
+  | "ALL"
+  | "READ_ONLY"
+  | (string & {});
 export interface CatalogAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -360,7 +369,7 @@ export interface CatalogAccessRule {
   /** Catalog matcher specifying what catalogs the rule is applied to. */
   catalog?: CatalogAccessRuleMatcher | undefined;
   /** Permission granted by the rule. */
-  permission?: CatalogAccessRulePermission | (string & {}) | undefined;
+  permission?: CatalogAccessRulePermission | undefined;
   /** Rule description. */
   description?: string | undefined;
 }
@@ -375,7 +384,7 @@ export interface SchemaAccessRuleMatcher {
   /** Schema names the rule is applied to. */
   names?: SchemaAccessRuleMatcherSchemaNames | undefined;
 }
-export type SchemaAccessRuleOwner = "OWNER_UNSPECIFIED" | "NO" | "YES";
+export type SchemaAccessRuleOwner = "OWNER_UNSPECIFIED" | "NO" | "YES" | (string & {});
 export interface SchemaAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -386,7 +395,7 @@ export interface SchemaAccessRule {
   /** Schema matcher specifying what schemas the rule is applied to. */
   schema?: SchemaAccessRuleMatcher | undefined;
   /** Ownership granted by the rule. */
-  owner?: SchemaAccessRuleOwner | (string & {}) | undefined;
+  owner?: SchemaAccessRuleOwner | undefined;
   /** Rule description. */
   description?: string | undefined;
 }
@@ -405,14 +414,19 @@ export type TableAccessRulePrivilege =
   | "DELETE"
   | "UPDATE"
   | "OWNERSHIP"
-  | "GRANT_SELECT";
-export type TableAccessRulePrivilegeList = Array<TableAccessRulePrivilege | (string & {})>;
-export type TableAccessRuleColumnAccessMode = "ACCESS_MODE_UNSPECIFIED" | "NONE" | "ALL";
+  | "GRANT_SELECT"
+  | (string & {});
+export type TableAccessRulePrivilegeList = Array<TableAccessRulePrivilege>;
+export type TableAccessRuleColumnAccessMode =
+  | "ACCESS_MODE_UNSPECIFIED"
+  | "NONE"
+  | "ALL"
+  | (string & {});
 export interface TableAccessRuleColumn {
   /** Column name. */
   name?: string | undefined;
   /** Column access mode. */
-  access?: TableAccessRuleColumnAccessMode | (string & {}) | undefined;
+  access?: TableAccessRuleColumnAccessMode | undefined;
   /** SQL expression mask to evaluate instead of original column values. Mask should have the same type as original column. */
   mask?: string | undefined;
 }
@@ -452,8 +466,9 @@ export type FunctionAccessRulePrivilege =
   | "PRIVILEGE_UNSPECIFIED"
   | "EXECUTE"
   | "GRANT_EXECUTE"
-  | "OWNERSHIP";
-export type FunctionAccessRulePrivilegeList = Array<FunctionAccessRulePrivilege | (string & {})>;
+  | "OWNERSHIP"
+  | (string & {});
+export type FunctionAccessRulePrivilegeList = Array<FunctionAccessRulePrivilege>;
 export interface FunctionAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -481,8 +496,8 @@ export interface ProcedureAccessRuleMatcher {
   /** Procedure names the rule is applied to. */
   names?: ProcedureAccessRuleMatcherProcedureNames | undefined;
 }
-export type ProcedureAccessRulePrivilege = "PRIVILEGE_UNSPECIFIED" | "EXECUTE";
-export type ProcedureAccessRulePrivilegeList = Array<ProcedureAccessRulePrivilege | (string & {})>;
+export type ProcedureAccessRulePrivilege = "PRIVILEGE_UNSPECIFIED" | "EXECUTE" | (string & {});
+export type ProcedureAccessRulePrivilegeList = Array<ProcedureAccessRulePrivilege>;
 export interface ProcedureAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -500,8 +515,13 @@ export interface ProcedureAccessRule {
   description?: string | undefined;
 }
 export type ProcedureAccessRuleList = Array<ProcedureAccessRule>;
-export type QueryAccessRulePrivilege = "PRIVILEGE_UNSPECIFIED" | "VIEW" | "EXECUTE" | "KILL";
-export type QueryAccessRulePrivilegeList = Array<QueryAccessRulePrivilege | (string & {})>;
+export type QueryAccessRulePrivilege =
+  | "PRIVILEGE_UNSPECIFIED"
+  | "VIEW"
+  | "EXECUTE"
+  | "KILL"
+  | (string & {});
+export type QueryAccessRulePrivilegeList = Array<QueryAccessRulePrivilege>;
 export interface QueryAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -525,7 +545,11 @@ export interface PropertyAccessRuleMatcher {
   /** Property names the rule is applied to. */
   names?: PropertyAccessRuleMatcherPropertyNames | undefined;
 }
-export type SystemSessionPropertyAccessRuleAllow = "ALLOW_UNSPECIFIED" | "NO" | "YES";
+export type SystemSessionPropertyAccessRuleAllow =
+  | "ALLOW_UNSPECIFIED"
+  | "NO"
+  | "YES"
+  | (string & {});
 export interface SystemSessionPropertyAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -534,12 +558,16 @@ export interface SystemSessionPropertyAccessRule {
   /** Property matcher specifying what properties the rule is applied to. */
   property?: PropertyAccessRuleMatcher | undefined;
   /** Whether the rule allows setting the property. */
-  allow?: SystemSessionPropertyAccessRuleAllow | (string & {}) | undefined;
+  allow?: SystemSessionPropertyAccessRuleAllow | undefined;
   /** Rule description. */
   description?: string | undefined;
 }
 export type SystemSessionPropertyAccessRuleList = Array<SystemSessionPropertyAccessRule>;
-export type CatalogSessionPropertyAccessRuleAllow = "ALLOW_UNSPECIFIED" | "NO" | "YES";
+export type CatalogSessionPropertyAccessRuleAllow =
+  | "ALLOW_UNSPECIFIED"
+  | "NO"
+  | "YES"
+  | (string & {});
 export interface CatalogSessionPropertyAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -550,7 +578,7 @@ export interface CatalogSessionPropertyAccessRule {
   /** Property matcher specifying what properties the rule is applied to. */
   property?: PropertyAccessRuleMatcher | undefined;
   /** Whether the rule allows setting the property. */
-  allow?: CatalogSessionPropertyAccessRuleAllow | (string & {}) | undefined;
+  allow?: CatalogSessionPropertyAccessRuleAllow | undefined;
   /** Rule description. */
   description?: string | undefined;
 }
@@ -578,7 +606,8 @@ export type ResourceGroupConfigSchedulingPolicy =
   | "FAIR"
   | "WEIGHTED"
   | "WEIGHTED_FAIR"
-  | "QUERY_PRIORITY";
+  | "QUERY_PRIORITY"
+  | (string & {});
 export interface ResourceGroupConfig {
   /** Resource group name. */
   name?: string | undefined;
@@ -595,7 +624,7 @@ export interface ResourceGroupConfig {
   /** Maximum CPU time per period this group can use. */
   hardCpuLimit?: string | undefined;
   /** Policy for selecting queued queries and sub-group eligibility. */
-  schedulingPolicy?: ResourceGroupConfigSchedulingPolicy | (string & {}) | undefined;
+  schedulingPolicy?: ResourceGroupConfigSchedulingPolicy | undefined;
   /** Weight for weighted and weighted_fair scheduling policies. */
   schedulingWeight?: string | undefined;
   /** List of sub-groups. */
@@ -613,7 +642,8 @@ export type SelectorRuleConfigQueryType =
   | "DELETE"
   | "ANALYZE"
   | "DATA_DEFINITION"
-  | "ALTER_TABLE_EXECUTE";
+  | "ALTER_TABLE_EXECUTE"
+  | (string & {});
 export interface SelectorRuleConfig {
   /** Regex to match against username. */
   user?: string | undefined;
@@ -622,7 +652,7 @@ export interface SelectorRuleConfig {
   /** Regex to match against query source. */
   source?: string | undefined;
   /** Type of query to match. */
-  queryType?: SelectorRuleConfigQueryType | (string & {}) | undefined;
+  queryType?: SelectorRuleConfigQueryType | undefined;
   /** Tags that must all be present in the query's client tags. */
   clientTags?: StringList | undefined;
   /** Target resource group name. */
@@ -698,7 +728,8 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
+  | "FATAL"
+  | (string & {});
 export interface LoggingConfig {
   /** Logs should be written to default log group for specified folder. */
   folderId?: string | undefined;
@@ -707,7 +738,7 @@ export interface LoggingConfig {
   /** Logs generated by the Trino components are delivered to Cloud Logging. */
   enabled?: boolean | undefined;
   /** Minimum log entry level. See [LogLevel.Level] for details. */
-  minLevel?: LogLevelLevel | (string & {}) | undefined;
+  minLevel?: LogLevelLevel | undefined;
 }
 export type AnytimeMaintenanceWindow = MetastoreHiveMetastoreProtocolThrift;
 export type WeeklyMaintenanceWindowWeekDay =
@@ -718,10 +749,11 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 export interface WeeklyMaintenanceWindow {
   /** Day of the week when maintenance can occur. */
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC when the maintenance window starts. */
   hour?: string | undefined;
 }
@@ -741,7 +773,8 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are [google.type.Date](https://github.com/googleapis/googleapis/blob/master/google/type/date.proto) and [google.protobuf.Timestamp](https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/timestamp.proto). */
 export interface TimeOfDay {
   /** Hours of day in 24 hour format. Should be from 0 to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
@@ -755,7 +788,7 @@ export interface TimeOfDay {
 }
 export interface MaintenanceWindowSlot {
   /** Day of the week. */
-  day?: DayOfWeek | (string & {}) | undefined;
+  day?: DayOfWeek | undefined;
   /** Start time in UTC. */
   startTime?: TimeOfDay | undefined;
   /** Slot duration. */
@@ -888,7 +921,7 @@ export interface TrinoConfig {
   /** Additional properties. */
   additionalProperties: StringMap;
 }
-export type Health = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type Health = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
   | "CREATING"
@@ -897,7 +930,8 @@ export type ClusterStatus =
   | "STOPPING"
   | "STOPPED"
   | "STARTING"
-  | "UPDATING";
+  | "UPDATING"
+  | (string & {});
 export interface MaintenanceOperation {
   /** Information about the maintenance operation. */
   info: string;
@@ -1142,10 +1176,14 @@ export interface StopClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

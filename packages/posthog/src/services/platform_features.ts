@@ -731,7 +731,7 @@ function __c14(j: number): any {
           requester: S.optional(S.Number.pipe(T.Query())),
           resource_id: S.optional(S.String.pipe(T.Query())),
           resource_type: S.optional(S.String.pipe(T.Query())),
-          state: S.optional(__S(36, __c9, 0).pipe(T.Query())),
+          state: S.optional(__S(36, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/change_requests/", code: 200 }),
         ),

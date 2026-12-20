@@ -36,10 +36,9 @@ const SENSITIVE_TRAIT = "smithy.api#sensitive";
 /** Data-plane traits written by convert.ts (see its "Data planes" section). */
 const HOST_LABEL_TRAIT = "com.azure.protocols#hostLabel";
 const DATA_PLANE_PROTOCOL = "AzureDataPlaneProtocol";
-const COMMA_DELIMITED_TRAIT = "com.azure.protocols#commaDelimited";
+const PUBLIC_DATA_PLANE_PROTOCOL = "AzurePublicDataPlaneProtocol";
 const AUDIENCE_TRAIT = "com.azure.protocols#audience";
 const TOKEN_EXCHANGE_TRAIT = "com.azure.protocols#tokenExchange";
-const ANONYMOUS_TRAIT = "com.azure.protocols#anonymous";
 const AUDIENCE_BY_HOST_TRAIT = "com.azure.protocols#audienceByHost";
 const HEADERS_TRAIT = "com.azure.protocols#headers";
 /** Storage XML / header-collection traits written by convert.ts (stampStorageOp). */
@@ -47,6 +46,11 @@ const XML_TEXT_TRAIT = "com.azure.protocols#xmlText";
 const XML_ITEM_NAME_TRAIT = "com.azure.protocols#xmlItemName";
 /** Hand-authored models (manual-specs): a member sent as one JSON-encoded header. */
 const JSON_HEADER_TRAIT = "com.azure.protocols#jsonHeader";
+
+const takesNoCredentials = (op: any): boolean => {
+  const auth = op.def.traits?.["smithy.api#auth"];
+  return Array.isArray(auth) && auth.length === 0;
+};
 
 /** Azure's provider spec for the shared smithy→SDK compiler. */
 const azureSpec: SdkSpec = {
@@ -85,8 +89,6 @@ const azureSpec: SdkSpec = {
   // Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
-    // A list query member sent as one comma-separated value (`collectionFormat: csv`).
-    [COMMA_DELIMITED_TRAIT]: "T.CommaDelimited",
     // Storage: XML element/attribute naming and `x-ms-meta-*` header maps.
     "smithy.api#xmlName": "T.XmlName",
     "smithy.api#xmlAttribute": "T.XmlAttribute",
@@ -121,9 +123,10 @@ const azureSpec: SdkSpec = {
     // data-plane protocol, so ARM-only programs never bundle Storage XML or
     // the Container Registry token exchange.
     overrides: ({ op }) =>
-      op.def.traits?.["smithy.api#http"]?.host !== undefined
+      op.def.traits?.["smithy.api#http"]?.host !== undefined && !takesNoCredentials(op)
         ? { protocol: DATA_PLANE_PROTOCOL }
         : undefined,
+    noAuth: { protocol: PUBLIC_DATA_PLANE_PROTOCOL, contextType: "AzurePublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/azure-rest-api-specs)",
@@ -137,12 +140,18 @@ const azureSpec: SdkSpec = {
         `import * as S from "@distilled.cloud/core/schema-lite";\nimport * as Redacted from "effect/Redacted";\n`,
       );
     }
-    // The header imports only `AzureProtocol`; add the data-plane one.
-    if (out.includes(`protocol: ${DATA_PLANE_PROTOCOL},`)) {
-      out = out.replace(
-        `import * as T from "../traits.ts";\n`,
-        `import * as T from "../traits.ts";\nimport { ${DATA_PLANE_PROTOCOL} } from "../data-plane-protocol.ts";\n`,
-      );
+    // The header imports protocols from `../protocol.ts`; the data-plane
+    // ones live in `../data-plane-protocol.ts`.
+    const dataPlane = [DATA_PLANE_PROTOCOL, PUBLIC_DATA_PLANE_PROTOCOL].filter((name) =>
+      out.includes(`protocol: ${name},`),
+    );
+    if (dataPlane.length > 0) {
+      out = out
+        .replace(`  ${PUBLIC_DATA_PLANE_PROTOCOL},\n`, "")
+        .replace(
+          `import * as T from "../traits.ts";\n`,
+          `import * as T from "../traits.ts";\nimport { ${dataPlane.join(", ")} } from "../data-plane-protocol.ts";\n`,
+        );
     }
     return out;
   },
@@ -176,7 +185,6 @@ const foldServiceAuth = (model: any): void => {
   const traits = service?.traits ?? {};
   const audience = traits[AUDIENCE_TRAIT];
   const tokenExchange = traits[TOKEN_EXCHANGE_TRAIT];
-  const anonymous = traits[ANONYMOUS_TRAIT];
   const audienceByHost = traits[AUDIENCE_BY_HOST_TRAIT];
   const headers = traits[HEADERS_TRAIT];
   for (const shape of Object.values<any>(model.shapes ?? {})) {
@@ -184,7 +192,6 @@ const foldServiceAuth = (model: any): void => {
     if (!http) continue;
     if (typeof audience === "string") http.audience = audience;
     if (typeof tokenExchange === "string") http.tokenExchange = tokenExchange;
-    if (anonymous === true) http.anonymous = true;
     if (audienceByHost !== undefined) http.audienceByHost = audienceByHost;
     if (headers !== undefined) http.headers = { ...http.headers, ...headers };
   }

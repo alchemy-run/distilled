@@ -1091,7 +1091,7 @@ export interface CreateSessionRequestStealthCase1 {
   /** Apply no fingerprint, and launch without stealth instead of in the Stealth browser. Default false. */
   skipFingerprintInjection?: boolean | undefined;
 }
-/** Stealth for the session. `true` uses the Stealth browser with human-like input and automatic CAPTCHA solving. `false` turns all three off and applies no fingerprint. An object changes only the settings it names and keeps the rest of `true`, e.g. `{ autoCaptchaSolving: false }`. When omitted, verified organizations get `true`, except that a reused profile keeps the browser it was saved with. */
+/** Stealth for the session. `true` uses the Stealth browser with human-like input and `autoCaptchaSolving` on; `false` turns these off and applies no fingerprint. An object changes only the settings it names and keeps the rest of `true`, e.g. `{ autoCaptchaSolving: false }`. Stealth does not turn on the CAPTCHA solver, which runs only when `solveCaptcha` is `true`. When omitted, verified organizations get `true`, except that a reused profile keeps the browser it was saved with. */
 export type CreateSessionRequestStealth = boolean | CreateSessionRequestStealthCase1;
 /** Deprecated. Use `stealth` instead; this stops working on 2027-03-09. Until then, a request that sets any of these fields keeps the browser it got before and `stealth` is ignored. `humanizeInteractions` is on unless set to false. */
 export interface CreateSessionRequestStealthConfig {
@@ -2512,11 +2512,11 @@ export interface CreateSessionRequest {
   region?: unknown | undefined;
   /** Session context data to be used in the created session. Sessions will start with an empty context by default. */
   sessionContext?: CreateSessionRequestSessionContext | undefined;
-  /** Deprecated. A session ID of your choice. Steel will reject it in a future release, because the ID that Steel generates records where the session runs. Omit it, use the `id` in the response, and put your own ID in `metadata`. */
+  /** Deprecated. A session ID of your choice. Steel will reject it in a future release, because the ID that Steel generates records where the session runs. Omit it and use the `id` in the response. To map sessions to your own records, put your ID in `metadata`. To retry a create without making a duplicate session, send an Idempotency-Key header instead. */
   sessionId?: string | undefined;
-  /** Enable automatic captcha solving. Default is false. */
+  /** Turn on the CAPTCHA solver. Default is false. The solver runs only when this is `true`. `stealth.autoCaptchaSolving` then decides whether it starts as soon as a CAPTCHA is detected or only when you call the solve endpoints. */
   solveCaptcha?: boolean | undefined;
-  /** Stealth for the session. `true` uses the Stealth browser with human-like input and automatic CAPTCHA solving. `false` turns all three off and applies no fingerprint. An object changes only the settings it names and keeps the rest of `true`, e.g. `{ autoCaptchaSolving: false }`. When omitted, verified organizations get `true`, except that a reused profile keeps the browser it was saved with. */
+  /** Stealth for the session. `true` uses the Stealth browser with human-like input and `autoCaptchaSolving` on; `false` turns these off and applies no fingerprint. An object changes only the settings it names and keeps the rest of `true`, e.g. `{ autoCaptchaSolving: false }`. Stealth does not turn on the CAPTCHA solver, which runs only when `solveCaptcha` is `true`. When omitted, verified organizations get `true`, except that a reused profile keeps the browser it was saved with. */
   stealth?: CreateSessionRequestStealth | undefined;
   /** Deprecated. Use `stealth` instead; this stops working on 2027-03-09. Until then, a request that sets any of these fields keeps the browser it got before and `stealth` is ignored. `humanizeInteractions` is on unless set to false. */
   stealthConfig?: CreateSessionRequestStealthConfig | undefined;
@@ -2643,7 +2643,7 @@ export interface SessionResponse {
   sessionViewerUrl: string;
   /** Signals observed during the session. Filled in within a few seconds after the session ends, and empty until then. An empty list does not mean nothing happened: detection is heuristic and coverage is incomplete. */
   signals: SessionResponseSignalsList;
-  /** Indicates if captcha solving is enabled */
+  /** Whether the CAPTCHA solver is on for this session. */
   solveCaptcha?: boolean | undefined;
   /** Status of the session */
   status: SessionResponseStatus;
@@ -3232,7 +3232,7 @@ export interface SessionsResponseSessionsItem {
   sessionViewerUrl: string;
   /** Signals observed during the session. Filled in within a few seconds after the session ends, and empty until then. An empty list does not mean nothing happened: detection is heuristic and coverage is incomplete. */
   signals: SessionsResponseSessionsItemSignalsList;
-  /** Indicates if captcha solving is enabled */
+  /** Whether the CAPTCHA solver is on for this session. */
   solveCaptcha?: boolean | undefined;
   /** Status of the session */
   status: SessionsResponseSessionsItemStatus;
@@ -3838,7 +3838,7 @@ export type CreateSessionError =
   | NotFound
   | ProfileNotFound
   | SteelOpError;
-/** Create a session Creates a new session with the provided configuration. */
+/** Create a session Creates a new session with the provided configuration. Send an Idempotency-Key header to make retries safe. */
 export const createSession: API.OperationMethod<
   CreateSessionRequest,
   SessionResponse,
@@ -4958,7 +4958,7 @@ function __c24(j: number): any {
           createdAfter: S.optional(S.String.pipe(T.Query())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           signal: S.optional(__S(85, __c5, 5).pipe(T.Query())),
-          metadata: S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          metadata: S.optional(__S(64, __c4, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/sessions", code: 200 })),
       ).annotate({ identifier: "ListSessionsRequest" });
     case 1:

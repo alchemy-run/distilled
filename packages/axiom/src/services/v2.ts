@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { AxiomServiceErrors } from "../errors.ts";
-import { AxiomProtocol, type AxiomOpError, type AxiomOpContext } from "../protocol.ts";
+import {
+  AxiomProtocol,
+  AxiomPublicProtocol,
+  type AxiomPublicOpContext,
+  type AxiomOpError,
+  type AxiomOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -358,6 +364,8 @@ export interface CreateCorrelationRequest {
 export interface Correlation {
   /** Time the correlation group was created, in RFC 3339 format. */
   createdAt: string;
+  /** Unique ID of the correlation group */
+  id: string;
   /** Name of the logs dataset. Omitted when the correlation group has no logs dataset. */
   logsDataset?: string | undefined;
   /** Name of the metrics dataset. Omitted when the correlation group has no metrics dataset. */
@@ -3118,13 +3126,13 @@ export const provisionOrg: API.OperationMethod<
   ProvisionOrgRequest,
   ProvisionOrgResponse,
   ProvisionOrgError,
-  AxiomOpContext
+  AxiomPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(528, __c66, 0) as any as S.Schema<ProvisionOrgRequest>,
   output: __S(529, __c66, 1) as any as S.Schema<ProvisionOrgResponse>,
   errors: [BadRequest],
   serviceErrors: AxiomServiceErrors,
-  protocol: AxiomProtocol,
+  protocol: AxiomPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProvisionOrg",
@@ -3872,8 +3880,8 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datasets: S.optional(__S(464, __c58, 0).pipe(T.Query())),
-          types: S.optional(__S(464, __c58, 0).pipe(T.Query())),
+          datasets: S.optional(__S(464, __c58, 0).pipe(T.Query(), T.CommaDelimited())),
+          types: S.optional(__S(464, __c58, 0).pipe(T.Query(), T.CommaDelimited())),
           start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/annotations", code: 200 })),
@@ -4290,7 +4298,7 @@ function __c59(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           exclude: S.optional(S.String.pipe(T.Query())),
-          labelIds: S.optional(__S(464, __c58, 0).pipe(T.Query())),
+          labelIds: S.optional(__S(464, __c58, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/dashboards", code: 200 })),
       ).annotate({ identifier: "ListDashboardsRequest" });
     case 1:
@@ -4716,6 +4724,7 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String,
+          id: S.String,
           logsDataset: S.optional(S.String),
           metricsDataset: S.optional(S.String),
           name: S.String,

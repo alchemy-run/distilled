@@ -1,0 +1,10 @@
+{
+  "description": "`InstanceAuthString.authString` is the Redis AUTH password clients send to connect (`instances.getAuthString`). The shared secret-name rule treats `auth` as a secret word only in headers, so mark it sensitive here. Docs: https://cloud.google.com/memorystore/docs/redis/about-redis-auth",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.redis_v1beta1#InstanceAuthString/members/authString/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

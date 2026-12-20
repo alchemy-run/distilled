@@ -183,7 +183,8 @@ export type BuilderMode =
   | "BUILDER_MODE_UNSPECIFIED"
   | "USE_REMOTE_BUILDER"
   | "USE_LOCAL_CACHE"
-  | "NO_CACHING";
+  | "NO_CACHING"
+  | (string & {});
 /** UbuntuBaseImageSpec defines Ubuntu APT package customizations for runner images. */
 export interface UbuntuBaseImageSpec {
   /** List of Ubuntu APT packages to install. */
@@ -205,11 +206,12 @@ export type NetworkPolicyEgressPolicy =
   | "EGRESS_POLICY_UNKNOWN"
   | "EGRESS_POLICY_NONE"
   | "EGRESS_POLICY_DOMAIN_ALLOW_LIST"
-  | "EGRESS_POLICY_TAG";
+  | "EGRESS_POLICY_TAG"
+  | (string & {});
 /** NetworkPolicy configures network egress restrictions for runners. */
 export interface NetworkPolicy {
   /** Egress policy controlling outbound network access. */
-  egress?: NetworkPolicyEgressPolicy | (string & {}) | undefined;
+  egress?: NetworkPolicyEgressPolicy | undefined;
   /** List of domains allowed for egress when policy is DOMAIN_ALLOW_LIST. Must be empty unless egress is DOMAIN_ALLOW_LIST. */
   egressDomainAllowList?: StringList | undefined;
   /** When true, runs the egress domain allow list in advisory mode: traffic is not blocked, but egress decisions are still recorded. Must be false unless egress is DOMAIN_ALLOW_LIST. */
@@ -223,7 +225,8 @@ export type AccessLevel =
   | "ACCESS_LEVEL_PERMISSIVE"
   | "ACCESS_LEVEL_LIMITED"
   | "ACCESS_LEVEL_RESTRICTED"
-  | "ACCESS_LEVEL_CUSTOM";
+  | "ACCESS_LEVEL_CUSTOM"
+  | (string & {});
 /** Defines a permission grant on a resource. Permissions are used to restrict what a token is allowed to do. See https://namespace.so/docs/security/permissions for a list of available resource types and actions. */
 export interface Permission {
   /** The type of resource this permission applies to, e.g. "instance", "vault/object", "token/revokable". */
@@ -247,7 +250,7 @@ export interface RunnerProfileSpec {
   /** Cache volume configuration for persistent storage across runner instances. */
   cacheVolumeSettings?: CacheVolumeSettingsList | undefined;
   /** Builder mode controls how builds are executed. */
-  builderMode?: BuilderMode | (string & {}) | undefined;
+  builderMode?: BuilderMode | undefined;
   /** List of experimental features to enable for runners using this profile. */
   experimentalFeatures?: StringList | undefined;
   /** Optional emoji to visually identify the profile in UI. */
@@ -257,7 +260,7 @@ export interface RunnerProfileSpec {
   /** Network policy for egress restrictions. */
   networkPolicy?: NetworkPolicy | undefined;
   /** Controls which Namespace features the runner workload can access. */
-  accessLevel?: AccessLevel | (string & {}) | undefined;
+  accessLevel?: AccessLevel | undefined;
   /** Size of the swap file to provision on the runner, in megabytes. */
   swapSizeMb?: number | undefined;
   customPermissions?: PermissionList | undefined;
@@ -266,7 +269,12 @@ export interface CreateProfileRequest {
   /** Profile specification. */
   spec?: RunnerProfileSpec | undefined;
 }
-export type CustomRunnerImageStatusStatus = "STATUS_UNKNOWN" | "BUILDING" | "FAILED" | "READY";
+export type CustomRunnerImageStatusStatus =
+  | "STATUS_UNKNOWN"
+  | "BUILDING"
+  | "FAILED"
+  | "READY"
+  | (string & {});
 /** CustomRunnerImageStatus contains the build and deployment status of a custom image. */
 export interface CustomRunnerImageStatus {
   /** Full image reference (registry path and tag). */

@@ -476,7 +476,7 @@ export interface CreateHogFlowsBatchJobRequest {
   project_id: string;
   /** A UUID string identifying this hog flow. */
   id: string;
-  /** Status of the batch run. waiting: the audience's cohort is still calculating. queued and active: the run is enrolling its audience. completed: the whole audience was enrolled. When every enrolled person's run has ended, or a day after the run completed, PostHog checks for errored sends. A completed run stays completed when no send errored, becomes partially_failed when some sends errored, and becomes failed when every send errored. failed also means the run could not enroll its audience. cancelled: someone stopped the run. A send errors when its step throws, for example on a template that does not render. Provider failures such as bounces are not errored sends; read them from the run's metrics. * `waiting` - Waiting * `queued` - Queued * `active` - Active * `completed` - Completed * `partially_failed` - Partially failed * `cancelled` - Cancelled * `failed` - Failed */
+  /** Status of the batch run. waiting: the audience's cohort is still calculating. queued: the run is enrolling its audience. active: the whole audience was enrolled and some people's runs have not ended yet, for example while a step waits or sends wait behind a rate limit. Once every run has ended, the run becomes completed when no send errored, partially_failed when some sends errored, and failed when every send errored. failed also means the run could not enroll its audience. cancelled: someone stopped the run. A send errors when its step throws, for example on a template that does not render. Provider failures such as bounces are not errored sends; read them from the run's metrics. * `waiting` - Waiting * `queued` - Queued * `active` - Active * `completed` - Completed * `partially_failed` - Partially failed * `cancelled` - Cancelled * `failed` - Failed */
   status?: HogFlowBatchJobStateEnum | (string & {}) | undefined;
   /** ID of the workflow this batch run belongs to. */
   hog_flow: string;
@@ -486,7 +486,7 @@ export interface CreateHogFlowsBatchJobRequest {
 export interface HogFlowBatchJob {
   /** ID of the batch run. */
   id: string;
-  /** Status of the batch run. waiting: the audience's cohort is still calculating. queued and active: the run is enrolling its audience. completed: the whole audience was enrolled. When every enrolled person's run has ended, or a day after the run completed, PostHog checks for errored sends. A completed run stays completed when no send errored, becomes partially_failed when some sends errored, and becomes failed when every send errored. failed also means the run could not enroll its audience. cancelled: someone stopped the run. A send errors when its step throws, for example on a template that does not render. Provider failures such as bounces are not errored sends; read them from the run's metrics. * `waiting` - Waiting * `queued` - Queued * `active` - Active * `completed` - Completed * `partially_failed` - Partially failed * `cancelled` - Cancelled * `failed` - Failed */
+  /** Status of the batch run. waiting: the audience's cohort is still calculating. queued: the run is enrolling its audience. active: the whole audience was enrolled and some people's runs have not ended yet, for example while a step waits or sends wait behind a rate limit. Once every run has ended, the run becomes completed when no send errored, partially_failed when some sends errored, and failed when every send errored. failed also means the run could not enroll its audience. cancelled: someone stopped the run. A send errors when its step throws, for example on a template that does not render. Provider failures such as bounces are not errored sends; read them from the run's metrics. * `waiting` - Waiting * `queued` - Queued * `active` - Active * `completed` - Completed * `partially_failed` - Partially failed * `cancelled` - Cancelled * `failed` - Failed */
   status?: HogFlowBatchJobStateEnum | undefined;
   /** ID of the workflow this batch run belongs to. */
   hog_flow: string;
@@ -1660,14 +1660,14 @@ export interface HogFlowPublishImpactDeletedStep {
 }
 /** Per deleted step: how many runs are parked there and where they go. Empty for content-only edits. */
 export type HogFlowPublishImpactDeletedStepsList = Array<HogFlowPublishImpactDeletedStep>;
-/** Ids of steps whose content references the variable. */
+/** Ids of steps that read the variable and that a run on any live step can reach before a step that sets it. On a draft too large to walk, every step that reads it. */
 export type HogFlowPublishImpactEmptyVariableReferencedByList = Array<string>;
 export interface HogFlowPublishImpactEmptyVariable {
   /** Variable that renders empty for runs already past its producer. */
   variable: string;
   /** Id of the new action that sets it; null when the draft newly declares it as a workflow variable. */
   set_by: string | null;
-  /** Ids of steps whose content references the variable. */
+  /** Ids of steps that read the variable and that a run on any live step can reach before a step that sets it. On a draft too large to walk, every step that reads it. */
   referenced_by: HogFlowPublishImpactEmptyVariableReferencedByList;
 }
 /** Variables that render empty for runs predating their producer. */
@@ -1747,7 +1747,7 @@ export type SendCalendarFlowSchedulesList = Array<HogFlowSchedule>;
 export interface SendCalendarBatchJob {
   /** ID of the batch run. */
   id: string;
-  /** Status of the batch run. waiting: the audience's cohort is still calculating. queued and active: the run is enrolling its audience. completed: the whole audience was enrolled. When every enrolled person's run has ended, or a day after the run completed, PostHog checks for errored sends. A completed run stays completed when no send errored, becomes partially_failed when some sends errored, and becomes failed when every send errored. failed also means the run could not enroll its audience. cancelled: someone stopped the run. A send errors when its step throws, for example on a template that does not render. Provider failures such as bounces are not errored sends; read them from the run's metrics. * `waiting` - Waiting * `queued` - Queued * `active` - Active * `completed` - Completed * `partially_failed` - Partially failed * `cancelled` - Cancelled * `failed` - Failed */
+  /** Status of the batch run. waiting: the audience's cohort is still calculating. queued: the run is enrolling its audience. active: the whole audience was enrolled and some people's runs have not ended yet, for example while a step waits or sends wait behind a rate limit. Once every run has ended, the run becomes completed when no send errored, partially_failed when some sends errored, and failed when every send errored. failed also means the run could not enroll its audience. cancelled: someone stopped the run. A send errors when its step throws, for example on a template that does not render. Provider failures such as bounces are not errored sends; read them from the run's metrics. * `waiting` - Waiting * `queued` - Queued * `active` - Active * `completed` - Completed * `partially_failed` - Partially failed * `cancelled` - Cancelled * `failed` - Failed */
   status: HogFlowBatchJobStateEnum;
   /** When the batch run started. */
   created_at: string;

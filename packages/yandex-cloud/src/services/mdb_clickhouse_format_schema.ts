@@ -32,14 +32,15 @@ const TELEMETRY = {
 export type FormatSchemaType =
   | "FORMAT_SCHEMA_TYPE_UNSPECIFIED"
   | "FORMAT_SCHEMA_TYPE_PROTOBUF"
-  | "FORMAT_SCHEMA_TYPE_CAPNPROTO";
+  | "FORMAT_SCHEMA_TYPE_CAPNPROTO"
+  | (string & {});
 export interface CreateFormatSchemaRequest {
   /** ClickHouse cluster ID. To get a ClickHouse cluster ID, use the [ClusterService.List] method. */
   clusterId: string;
   /** Format schema name. */
   formatSchemaName?: string | undefined;
   /** Schema type. Possible values are the following: * FORMAT_SCHEMA_TYPE_PROTOBUF - [Protobuf](https://protobuf.dev/) data format (including [ProtobufSingle](https://clickhouse.com/docs/en/interfaces/formats#protobufsingle)). * FORMAT_SCHEMA_TYPE_CAPNPROTO - [Cap'n Proto](https://capnproto.org/) data format. */
-  type?: FormatSchemaType | (string & {}) | undefined;
+  type?: FormatSchemaType | undefined;
   /** [Link to the file](/docs/managed-clickhouse/operations/s3-access#get-link-to-object) of a format schema in Yandex Object Storage. Managed Service for ClickHouse works only with format schemas imported to Object Storage. */
   uri?: string | undefined;
 }

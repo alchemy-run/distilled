@@ -86,8 +86,8 @@
     "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-archil"
   },
   "dependencies": {
-    "@distilled.cloud/aws4signer": "workspace:*",
-    "@distilled.cloud/core": "workspace:*"
+    "@distilled.cloud/core": "workspace:*",
+    "@distilled.cloud/s3": "workspace:*"
   },
   "devDependencies": {
     "@distilled.cloud/dev": "workspace:*",
@@ -97,7 +97,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-14",
+    "generatedAt": "2026-12-17",
     "specUpdatedAt": "2026-12-05"
   }
 }

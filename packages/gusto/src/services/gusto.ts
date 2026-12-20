@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { GustoServiceErrors } from "../errors.ts";
-import { GustoProtocol, type GustoOpError, type GustoOpContext } from "../protocol.ts";
+import {
+  GustoProtocol,
+  GustoPublicProtocol,
+  type GustoPublicOpContext,
+  type GustoOpError,
+  type GustoOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -15979,13 +15985,13 @@ export const oauthAccessToken: API.OperationMethod<
   OauthAccessTokenRequest,
   OauthAccessTokenResponse,
   OauthAccessTokenError,
-  GustoOpContext
+  GustoPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7264, __c227, 0) as any as S.Schema<OauthAccessTokenRequest>,
   output: __S(7265, __c227, 1) as any as S.Schema<OauthAccessTokenResponse>,
   errors: [],
   serviceErrors: GustoServiceErrors,
-  protocol: GustoProtocol,
+  protocol: GustoPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "OauthAccessToken",
@@ -17545,13 +17551,13 @@ export const revokeAccessToken: API.OperationMethod<
   RevokeAccessTokenRequest,
   RevokeAccessTokenResponse,
   RevokeAccessTokenError,
-  GustoOpContext
+  GustoPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10528, __c329, 0) as any as S.Schema<RevokeAccessTokenRequest>,
   output: __S(4576, __c143, 0) as any as S.Schema<RevokeAccessTokenResponse>,
   errors: [],
   serviceErrors: GustoServiceErrors,
-  protocol: GustoProtocol,
+  protocol: GustoPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeAccessToken",
@@ -18114,7 +18120,7 @@ function __c17(j: number): any {
           onboarded_active: S.optional(S.Boolean.pipe(T.Query())),
           terminated: S.optional(S.Boolean.pipe(T.Query())),
           terminated_today: S.optional(S.Boolean.pipe(T.Query())),
-          include: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          include: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           per: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -18408,12 +18414,12 @@ function __c27(j: number): any {
           payroll_uuid: S.optional(S.String.pipe(T.Query())),
           search_term: S.optional(S.String.pipe(T.Query())),
           sort_by: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          include: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
           onboarded: S.optional(S.Boolean.pipe(T.Query())),
           onboarded_active: S.optional(S.Boolean.pipe(T.Query())),
           terminated: S.optional(S.Boolean.pipe(T.Query())),
           terminated_today: S.optional(S.Boolean.pipe(T.Query())),
-          uuids: S.optional(__S(3552, __c111, 0).pipe(T.Query())),
+          uuids: S.optional(__S(3552, __c111, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           per: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/companies/{company_id}/employees", code: 200 })),
@@ -19000,7 +19006,7 @@ function __c50(j: number): any {
         S.Struct({
           company_id: S.String.pipe(T.Label()),
           payroll_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          include: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           per: S.optional(S.Number.pipe(T.Query())),
           sort_by: S.optional(S.String.pipe(T.Query())),
@@ -19239,11 +19245,11 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           company_id: S.String.pipe(T.Label()),
-          processing_statuses: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
-          payroll_types: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          processing_statuses: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
+          payroll_types: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
           processed: S.optional(S.Boolean.pipe(T.Query())),
           include_off_cycle: S.optional(S.Boolean.pipe(T.Query())),
-          include: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          include: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
           start_date: S.optional(S.String.pipe(T.Query())),
           end_date: S.optional(S.String.pipe(T.Query())),
           date_filter_by: S.optional(S.String.pipe(T.Query())),
@@ -19922,7 +19928,7 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           contractor_uuid: S.String.pipe(T.Label()),
-          include: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          include: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/contractors/{contractor_uuid}", code: 200 })),
       ).annotate({ identifier: "GetContractorRequest" });
   }
@@ -21171,7 +21177,7 @@ function __c138(j: number): any {
       return S.suspend(() =>
         S.Struct({
           employee_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          include: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/employees/{employee_id}", code: 200 })),
       ).annotate({ identifier: "GetEmployeesRequest" });
   }
@@ -22267,7 +22273,7 @@ function __c176(j: number): any {
           company_uuid: S.String.pipe(T.Label()),
           period_start: S.optional(S.String.pipe(T.Query())),
           period_end: S.optional(S.String.pipe(T.Query())),
-          jurisdiction: S.optional(__S(3552, __c111, 0).pipe(T.Query())),
+          jurisdiction: S.optional(__S(3552, __c111, 0).pipe(T.Query(), T.CommaDelimited())),
           include_amendments: S.optional(S.Boolean.pipe(T.Query())),
           sort_by: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -22337,8 +22343,8 @@ function __c179(j: number): any {
       return S.suspend(() =>
         S.Struct({
           company_uuid: S.String.pipe(T.Label()),
-          jurisdiction: S.optional(__S(3552, __c111, 0).pipe(T.Query())),
-          payroll_uuids: S.optional(__S(3552, __c111, 0).pipe(T.Query())),
+          jurisdiction: S.optional(__S(3552, __c111, 0).pipe(T.Query(), T.CommaDelimited())),
+          payroll_uuids: S.optional(__S(3552, __c111, 0).pipe(T.Query(), T.CommaDelimited())),
           due_date_from: S.optional(S.String.pipe(T.Query())),
           due_date_to: S.optional(S.String.pipe(T.Query())),
           payment_sent_on_from: S.optional(S.String.pipe(T.Query())),

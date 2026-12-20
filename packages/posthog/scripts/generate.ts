@@ -71,6 +71,7 @@ const spec: SdkSpec = {
     serviceErrors: "PosthogServiceErrors",
     protocol: "PosthogProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "PosthogPublicProtocol", contextType: "PosthogPublicOpContext" },
   },
 
   // `effect/Redacted` is only referenced by modules with sensitive members —

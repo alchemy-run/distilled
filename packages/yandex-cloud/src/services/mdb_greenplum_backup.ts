@@ -67,8 +67,16 @@ export interface GetBackupRequest {
   /** ID of the backup to return. */
   backupId: string;
 }
-export type BackupBackupCreationType = "BACKUP_CREATION_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL";
-export type BackupBackupMethod = "BACKUP_METHOD_UNSPECIFIED" | "BASE" | "INCREMENTAL";
+export type BackupBackupCreationType =
+  | "BACKUP_CREATION_TYPE_UNSPECIFIED"
+  | "AUTOMATED"
+  | "MANUAL"
+  | (string & {});
+export type BackupBackupMethod =
+  | "BACKUP_METHOD_UNSPECIFIED"
+  | "BASE"
+  | "INCREMENTAL"
+  | (string & {});
 export interface GetBackupResponse {
   /** Required. ID of the backup. */
   id: string;

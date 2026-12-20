@@ -255,13 +255,13 @@ export interface ListUsedAddressesRequest {
   pageToken?: string | undefined;
   filter?: string | undefined;
 }
-export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6";
+export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6" | (string & {});
 export interface Referrer {
   /** * `type = compute.instance, id = <instance id>` * `type = compute.instanceGroup, id = <instanceGroup id>` * `type = loadbalancer.networkLoadBalancer, id = <networkLoadBalancer id>` * `type = managed-kubernetes.cluster, id = <cluster id>` * `type = managed-mysql.cluster, id = <cluster id>` */
   type: string;
   id: string;
 }
-export type ReferenceType = "TYPE_UNSPECIFIED" | "MANAGED_BY" | "USED_BY";
+export type ReferenceType = "TYPE_UNSPECIFIED" | "MANAGED_BY" | "USED_BY" | (string & {});
 export interface Reference {
   referrer?: Referrer | undefined;
   type: ReferenceType;

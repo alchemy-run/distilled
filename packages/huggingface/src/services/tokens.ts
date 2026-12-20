@@ -5,7 +5,8 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { HuggingFaceServiceErrors } from "../errors.ts";
 import {
-  HuggingFaceProtocol,
+  HuggingFacePublicProtocol,
+  type HuggingFacePublicOpContext,
   type HuggingFaceOpError,
   type HuggingFaceOpContext,
 } from "../protocol.ts";
@@ -49,13 +50,13 @@ export const revokeLeakedTokens: API.OperationMethod<
   RevokeLeakedTokensRequest,
   RevokeLeakedTokensResponse,
   RevokeLeakedTokensError,
-  HuggingFaceOpContext
+  HuggingFacePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<RevokeLeakedTokensRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<RevokeLeakedTokensResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
-  protocol: HuggingFaceProtocol,
+  protocol: HuggingFacePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeLeakedTokens",

@@ -132,13 +132,14 @@ export type ObjectCreationType =
   | "OBJECT_CREATION_TYPE_CREATE_FAIL_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_CREATE_OVERWRITE_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_ANONYMOUS_OWNED_BY_APP"
-  | "OBJECT_CREATION_TYPE_EPHEMERAL";
+  | "OBJECT_CREATION_TYPE_EPHEMERAL"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface SecretGetOrCreateRequest {
   deploymentName?: string | undefined;
   environmentName?: string | undefined;
   /** Not used atm */
-  objectCreationType?: ObjectCreationType | (string & {}) | undefined;
+  objectCreationType?: ObjectCreationType | undefined;
   envDict?: StringMap | undefined;
   /** only used with OBJECT_CREATION_TYPE_ANONYMOUS_OWNED_BY_APP */
   appId?: string | undefined;

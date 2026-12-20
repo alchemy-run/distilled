@@ -31,11 +31,15 @@ const TELEMETRY = {
 
 export type StringMap = { [key: string]: string | undefined };
 /** PCI topology of the instance. */
-export type PCITopology = "PCI_TOPOLOGY_UNSPECIFIED" | "PCI_TOPOLOGY_V1" | "PCI_TOPOLOGY_V2";
+export type PCITopology =
+  | "PCI_TOPOLOGY_UNSPECIFIED"
+  | "PCI_TOPOLOGY_V1"
+  | "PCI_TOPOLOGY_V2"
+  | (string & {});
 /** A first hardware generation, by default compatible with all legacy images. Allows switching to PCI_TOPOLOGY_V2 and back. */
 export interface LegacyHardwareFeatures {
   /** PCI topology of the instance. */
-  pciTopology?: PCITopology | (string & {}) | undefined;
+  pciTopology?: PCITopology | undefined;
 }
 /** A second hardware generation, which by default assumes PCI_TOPOLOGY_V2 and UEFI boot (with UEFI related features). */
 export interface Generation2HardwareFeatures {
@@ -124,7 +128,13 @@ export interface GetSnapshotRequest {
   snapshotId: string;
 }
 export type StringList = Array<string>;
-export type SnapshotStatus = "STATUS_UNSPECIFIED" | "CREATING" | "READY" | "ERROR" | "DELETING";
+export type SnapshotStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "ERROR"
+  | "DELETING"
+  | (string & {});
 export interface KMSKey {
   /** ID of KMS symmetric key */
   keyId: string;
@@ -297,10 +307,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

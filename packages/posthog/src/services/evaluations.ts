@@ -482,6 +482,8 @@ export interface EvaluationBackfillEstimate {
   total_units: number;
   /** Units in the range this evaluation has already judged. They are excluded from total_units unless rerun_existing is set. */
   already_evaluated_units: number;
+  /** True when generations in the window match the conditions but none carries the id a session evaluation groups by, $ai_session_id, so total_units is 0 because there are no sessions to evaluate. Always false for generation and trace evaluations. */
+  unit_ids_missing: boolean;
   /** What one unit is: a generation, a trace, or a session. * `generation` - Generation * `trace` - Trace * `session` - Session */
   unit: EvaluationTargetEnum;
   /** Window start after clamping. */
@@ -598,7 +600,7 @@ export interface CreateEvaluationsTestHogRequestOutputConfig {
   /** Optional numeric or categorical passing rule. Null removes the rule; historical results use the current rule. */
   passing_rule?: CreateEvaluationsTestHogRequestOutputConfigPassingRule | null | undefined;
 }
-/** Test exactly these units instead of sampling: generation event UUIDs, trace IDs, or session IDs, matching `target`. Up to 10, and only units from the last 7 days. Conditions and sampling are ignored for pinned units, and unknown IDs are skipped. A session target tests at most 3 sessions. */
+/** Test exactly these units instead of sampling: generation event UUIDs, trace IDs, or session IDs, matching `target`. Up to 10. Pinned units can be as old as the project's AI events retention, 30 days by default, while sampling only reads the last 7 days. Conditions and sampling are ignored for pinned units, and unknown IDs are skipped. A session target tests at most 3 sessions. */
 export type CreateEvaluationsTestHogRequestSampleIdsList = Array<string>;
 export interface CreateEvaluationsTestHogRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -619,11 +621,13 @@ export interface CreateEvaluationsTestHogRequest {
   sample_count?: number | undefined;
   /** Whether the evaluation can return N/A for non-applicable generations. */
   allows_na?: boolean | undefined;
-  /** Test exactly these units instead of sampling: generation event UUIDs, trace IDs, or session IDs, matching `target`. Up to 10, and only units from the last 7 days. Conditions and sampling are ignored for pinned units, and unknown IDs are skipped. A session target tests at most 3 sessions. */
+  /** Test exactly these units instead of sampling: generation event UUIDs, trace IDs, or session IDs, matching `target`. Up to 10. Pinned units can be as old as the project's AI events retention, 30 days by default, while sampling only reads the last 7 days. Conditions and sampling are ignored for pinned units, and unknown IDs are skipped. A session target tests at most 3 sessions. */
   sample_ids?: CreateEvaluationsTestHogRequestSampleIdsList | undefined;
 }
 /** Selected category keys. An empty list is an applicable result; null means no categorical result was produced. */
 export type TestHogResultItemCategoriesList = Array<string>;
+/** * `content_expired` - Content expired */
+export type PreviewErrorCodeEnum = "content_expired";
 /** * `pass` - Pass * `fail` - Fail * `na` - Not applicable * `error` - Error */
 export type PreviewOutcomeEnum = "pass" | "fail" | "na" | "error";
 export interface TestHogResultItem {
@@ -647,8 +651,10 @@ export interface TestHogResultItem {
   result?: boolean | null | undefined;
   /** Hog evaluation reasoning string, if any. */
   reasoning?: string | null | undefined;
-  /** Error message if the Hog code raised an exception. */
+  /** Why this unit has no result, such as a code or model error. Null when it ran. */
   error?: string | null | undefined;
+  /** Set when the unit could not be tested at all. 'content_expired': a pinned unit's inputs and outputs are past the project's AI events retention, so nothing ran on it. * `content_expired` - Content expired */
+  error_code?: PreviewErrorCodeEnum | null | undefined;
   /** How the evaluation's passing rule grades this result: pass, fail, na for a not-applicable result, or error. Null when there is no rule to grade it, such as a score with no passing rule. * `pass` - Pass * `fail` - Fail * `na` - Not applicable * `error` - Error */
   outcome: PreviewOutcomeEnum | null;
 }
@@ -663,21 +669,20 @@ export type CreateEvaluationsTestOnSampleRequestConditionsList = Array<PreviewCo
 /** * `llm_judge` - LLM as a judge */
 export type TestOnSampleEvaluationTypeEnum = "llm_judge";
 /** Judge method. Omit to keep the saved method; null restores automatic routing. */
-export type CreateEvaluationsTestOnSampleRequestEvaluationConfigCase0JudgeMethod =
-  | "llm"
-  | "decision";
+export type CreateEvaluationsTestOnSampleRequestEvaluationConfigJudgeMethod = "llm" | "decision";
 /** How much the judge model reasons before it answers. Only Anthropic and OpenAI reasoning models with the 'llm' judge method support it. Omit to keep the saved level; null uses the model's default. */
-export type CreateEvaluationsTestOnSampleRequestEvaluationConfigCase0ReasoningLevel =
+export type CreateEvaluationsTestOnSampleRequestEvaluationConfigReasoningLevel =
   | "minimal"
   | "low"
   | "medium"
   | "high";
-export interface CreateEvaluationsTestOnSampleRequestEvaluationConfigCase0 {
+/** Same as on an evaluation: {prompt, judge_method}. */
+export interface CreateEvaluationsTestOnSampleRequestEvaluationConfig {
   /** Evaluation criteria for the LLM judge. Describe what makes a good vs bad response. */
   prompt: string;
   /** Judge method. Omit to keep the saved method; null restores automatic routing. */
   judge_method?:
-    | CreateEvaluationsTestOnSampleRequestEvaluationConfigCase0JudgeMethod
+    | CreateEvaluationsTestOnSampleRequestEvaluationConfigJudgeMethod
     | (string & {})
     | null
     | undefined;
@@ -685,27 +690,11 @@ export interface CreateEvaluationsTestOnSampleRequestEvaluationConfigCase0 {
   include_media?: boolean | undefined;
   /** How much the judge model reasons before it answers. Only Anthropic and OpenAI reasoning models with the 'llm' judge method support it. Omit to keep the saved level; null uses the model's default. */
   reasoning_level?:
-    | CreateEvaluationsTestOnSampleRequestEvaluationConfigCase0ReasoningLevel
+    | CreateEvaluationsTestOnSampleRequestEvaluationConfigReasoningLevel
     | (string & {})
     | null
     | undefined;
 }
-export type CreateEvaluationsTestOnSampleRequestEvaluationConfigCase1 =
-  CreateEvaluationRequestEvaluationConfigCase1;
-/** Classify sentiment from user messages in the generation input. The classifier is trained on English, so labels are unreliable for other languages; use an 'llm_judge' evaluation for multilingual agents. */
-export type CreateEvaluationsTestOnSampleRequestEvaluationConfigCase2Source = "user_messages";
-export interface CreateEvaluationsTestOnSampleRequestEvaluationConfigCase2 {
-  /** Classify sentiment from user messages in the generation input. The classifier is trained on English, so labels are unreliable for other languages; use an 'llm_judge' evaluation for multilingual agents. */
-  source?:
-    | CreateEvaluationsTestOnSampleRequestEvaluationConfigCase2Source
-    | (string & {})
-    | undefined;
-}
-/** Same as on an evaluation: {prompt, judge_method}. */
-export type CreateEvaluationsTestOnSampleRequestEvaluationConfig =
-  | CreateEvaluationsTestOnSampleRequestEvaluationConfigCase0
-  | CreateEvaluationRequestEvaluationConfigCase1
-  | CreateEvaluationsTestOnSampleRequestEvaluationConfigCase2;
 export type CreateEvaluationsTestOnSampleRequestOutputConfigOptionsItem =
   CreateEvaluationRequestOutputConfigOptionsItem;
 /** Categorical output options. Keys identify stored results; labels are displayed to users. */
@@ -760,7 +749,7 @@ export interface CreateEvaluationsTestOnSampleRequestOutputConfig {
   /** Optional numeric or categorical passing rule. Null removes the rule; historical results use the current rule. */
   passing_rule?: CreateEvaluationsTestOnSampleRequestOutputConfigPassingRule | null | undefined;
 }
-/** Test exactly these units instead of sampling, up to 3: generation event UUIDs, trace IDs, or session IDs, matching `target`. Conditions are ignored for pinned units, and unknown IDs are skipped. */
+/** Test exactly these units instead of sampling, up to 3: generation event UUIDs, trace IDs, or session IDs, matching `target`. Pinned units can be as old as the project's AI events retention, 30 days by default, while sampling only reads the last 7 days. Conditions are ignored for pinned units, and unknown IDs are skipped. */
 export type CreateEvaluationsTestOnSampleRequestSampleIdsList = Array<string>;
 export interface CreateEvaluationsTestOnSampleRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -777,11 +766,11 @@ export interface CreateEvaluationsTestOnSampleRequest {
   evaluation_config: CreateEvaluationsTestOnSampleRequestEvaluationConfig;
   /** Provider and model for an llm_judge, as on an evaluation. Required for llm_judge. */
   model_configuration?: ModelConfigurationInput | null | undefined;
-  /** Expected output: boolean, numeric, or categorical. * `boolean` - Boolean (Pass/Fail) * `numeric` - Numeric * `categorical` - Categorical * `sentiment` - Sentiment */
-  output_type?: OutputTypeEnum | (string & {}) | undefined;
+  /** Expected output: boolean, numeric, or categorical. * `boolean` - Boolean (Pass/Fail) * `numeric` - Numeric * `categorical` - Categorical */
+  output_type?: HogEvaluationOutputTypeEnum | (string & {}) | undefined;
   /** Output settings, as on an evaluation: bounds, categories, allows_na, and passing rules. */
   output_config?: CreateEvaluationsTestOnSampleRequestOutputConfig | undefined;
-  /** Test exactly these units instead of sampling, up to 3: generation event UUIDs, trace IDs, or session IDs, matching `target`. Conditions are ignored for pinned units, and unknown IDs are skipped. */
+  /** Test exactly these units instead of sampling, up to 3: generation event UUIDs, trace IDs, or session IDs, matching `target`. Pinned units can be as old as the project's AI events retention, 30 days by default, while sampling only reads the last 7 days. Conditions are ignored for pinned units, and unknown IDs are skipped. */
   sample_ids?: CreateEvaluationsTestOnSampleRequestSampleIdsList | undefined;
 }
 export interface EvaluationsBackfillsCancelCreateRequest {
@@ -1492,7 +1481,7 @@ export const createEvaluationsTestOnSample: API.OperationMethod<
   CreateEvaluationsTestOnSampleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(385, __c24, 1) as any as S.Schema<CreateEvaluationsTestOnSampleRequest>,
+  input: __S(386, __c24, 2) as any as S.Schema<CreateEvaluationsTestOnSampleRequest>,
   output: __S(354, __c22, 2) as any as S.Schema<TestHogResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -2119,10 +2108,10 @@ function __c12(j: number): any {
           directory_id__isnull: S.optional(S.Boolean.pipe(T.Query())),
           enabled: S.optional(S.Boolean.pipe(T.Query())),
           evaluation_type: S.optional(S.String.pipe(T.Query())),
-          id__in: S.optional(__S(368, __c23, 0).pipe(T.Query())),
+          id__in: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          order_by: S.optional(__S(144, __c9, 0).pipe(T.Query())),
+          order_by: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           search: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/evaluations/", code: 200 }),
@@ -2337,6 +2326,7 @@ function __c18(j: number): any {
         S.Struct({
           total_units: S.Number,
           already_evaluated_units: S.Number,
+          unit_ids_missing: S.Boolean,
           unit: S.String,
           window_start: S.String,
           window_end: S.String,
@@ -2460,6 +2450,7 @@ function __c22(j: number): any {
           result: S.optional(S.NullOr(S.Boolean)),
           reasoning: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(S.String)),
+          error_code: S.optional(S.NullOr(S.String)),
           outcome: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "TestHogResultItem" });
@@ -2485,6 +2476,15 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          prompt: S.String,
+          judge_method: S.optional(S.NullOr(S.String)),
+          include_media: S.optional(S.Boolean),
+          reasoning_level: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateEvaluationRequestEvaluationConfigCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           allows_na: S.optional(S.Boolean),
           true_is_failure: S.optional(S.Boolean),
           decision_threshold: S.optional(S.NullOr(S.Number)),
@@ -2496,7 +2496,7 @@ function __c24(j: number): any {
           passing_rule: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "CreateEvaluationsTestOnSampleRequestOutputConfig" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
@@ -2504,10 +2504,10 @@ function __c24(j: number): any {
           target: S.optional(S.String),
           target_config: S.optional(__S(322, __c20, 2)),
           evaluation_type: S.String,
-          evaluation_config: S.Unknown,
+          evaluation_config: __S(384, __c24, 0),
           model_configuration: S.optional(S.NullOr(__S(80, __c5, 0))),
           output_type: S.optional(S.String),
-          output_config: S.optional(__S(384, __c24, 0)),
+          output_config: S.optional(__S(385, __c24, 1)),
           sample_ids: S.optional(__S(368, __c23, 0)),
         }).pipe(
           T.Http({

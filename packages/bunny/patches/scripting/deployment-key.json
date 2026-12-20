@@ -1,0 +1,32 @@
+{
+  "description": "An Edge Script's deployment key is a credential: it lets its holder deploy code to the script. Two things are wrong about it. The spec gives `EdgeScriptModel.DeploymentKey` no sensitive mark, so add, get, update and list returned it as a plain string. And `POST /compute/script/{id}/deploymentKey/rotate` declares no response body, while the wire (live, 2026-12-18) answers 200 `application/json` `{\"DeploymentKey\":\"<the new key>\"}`, the only place the new key is handed out without a second read; the generated output was empty. Mark the member sensitive and model the rotate response.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#EdgeScriptModel/members/DeploymentKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#EdgeScriptDeploymentKeyModel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "DeploymentKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The script's new deployment key. The previous key stops working."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.scripting#RotateEdgeScriptDeploymentKeyEndpointRotateEdgeScriptDeploymentKey/output/target",
+      "value": "net.bunny.scripting#EdgeScriptDeploymentKeyModel"
+    }
+  ]
+}

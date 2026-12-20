@@ -286,6 +286,8 @@ export interface CreateDeprecatedIndexInsertRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
+  /** ndjson file containing vectors to insert. */
+  body: RawBody;
 }
 /** Array of vector identifiers of the vectors successfully inserted. */
 export type CreateDeprecatedIndexInsertResponseIds = Array<string>;
@@ -334,6 +336,8 @@ export interface CreateDeprecatedIndexUpsertRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
+  /** ndjson file containing vectors to upsert. */
+  body: RawBody;
 }
 /** Array of vector identifiers of the vectors successfully inserted. */
 export type CreateDeprecatedIndexUpsertResponseIds = Array<string>;
@@ -1175,12 +1179,14 @@ function __c7(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           indexName: S.String.pipe(T.Label("index_name")),
+          body: RawBody.pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
               method: "POST",
               uri: "/accounts/{account_id}/vectorize/indexes/{index_name}/insert",
               code: 200,
+              bodyMediaType: "application/x-ndjson",
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -1236,12 +1242,14 @@ function __c9(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           indexName: S.String.pipe(T.Label("index_name")),
+          body: RawBody.pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
               method: "POST",
               uri: "/accounts/{account_id}/vectorize/indexes/{index_name}/upsert",
               code: 200,
+              bodyMediaType: "application/x-ndjson",
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),

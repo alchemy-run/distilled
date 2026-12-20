@@ -260,7 +260,8 @@ export type CreateProjectAgentRequestReasoningEffort =
   | "high"
   | "xhigh"
   | "max"
-  | "ultra";
+  | "ultra"
+  | "persistent";
 /** The whole selection: distinct repository ids of the project. A create needs at least one and push on each; a replace may send [] and needs push on each it adds, and on each kept one if it saves a new version or changes permissions. */
 export type CreateProjectAgentRequestRepositoryIdsList = Array<string>;
 /** What an agent read reports, accepted back. Alone, only self_hosted: the shorthand for the project's managed self-hosted environment, created on first use (its id is then the agent's environment_id); a caller needs push on every selected repository and a preset agent cannot use it. entire alone is 422: send environment_id. Beside environment_id or environment it must equal that environment's runs_on (422 otherwise). */
@@ -928,8 +929,9 @@ export interface ListRepoAgentsRequest {
   /** Repository id (placement ULID or public repo_<group ULID>). */
   repo_id: string;
 }
-/** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
+/** A workflow agent's output fields, by name, as the run reported them, a text as {text, truncated}; absent when it declares none. */
 export type RepositoryAgentLatestReadingFieldsMap = { [key: string]: unknown | undefined };
+/** Value for legacy or dashboard size signals. Always null for workflow steps. */
 export type RepositoryAgentLatestReadingSizeValue = "small" | "medium" | "large";
 export interface RepositoryAgentLatestReadingVerdicts {
   /** Verdicts a person's decision overrode (already_closed, reopened_by_person); not counted above. */
@@ -940,24 +942,27 @@ export interface RepositoryAgentLatestReadingVerdicts {
 }
 export interface RepositoryAgentLatestReading {
   boolean_value: boolean | null;
-  /** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
+  /** A workflow agent's output fields, by name, as the run reported them, a text as {text, truncated}; absent when it declares none. */
   fields?: RepositoryAgentLatestReadingFieldsMap | undefined;
   /** The head it reviewed. */
   head_sha: string | null;
   /** Set for value_type level: one of the signal's levels. */
   level_value: string | null;
+  /** Value for legacy or dashboard percent signals. Always null for workflow steps. */
   percent_value: number | null;
+  /** Why the signal has its value; null for a workflow agent that declares no score, whose values are null too. */
   rationale: string | null;
   /** The run that produced it. */
   run_id: string;
+  /** Value for legacy or dashboard size signals. Always null for workflow steps. */
   size_value: RepositoryAgentLatestReadingSizeValue | null;
-  /** The review as a whole; null for a result from before summaries. */
+  /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
   summary: string | null;
   updated_at: string;
   verdicts: RepositoryAgentLatestReadingVerdicts;
 }
 export interface RepositoryAgentLatestRunError {
-  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance) or failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected); null otherwise. */
+  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), never started because Core's runner admission stayed unavailable (admission_unavailable), or failed in a hosted workflow review session (workflow_review_workspace_failed, workflow_review_workspace_expired, workflow_review_turn_failed, workflow_review_not_published or workflow_review_failed); null otherwise. */
   code: string | null;
   message: string;
 }
@@ -1105,7 +1110,8 @@ export type ReplaceProjectAgentRequestReasoningEffort =
   | "high"
   | "xhigh"
   | "max"
-  | "ultra";
+  | "ultra"
+  | "persistent";
 /** The whole selection: distinct repository ids of the project. A create needs at least one and push on each; a replace may send [] and needs push on each it adds, and on each kept one if it saves a new version or changes permissions. */
 export type ReplaceProjectAgentRequestRepositoryIdsList = Array<string>;
 /** As on a create: self_hosted alone is the managed-environment shorthand; entire alone is 422; beside environment_id it must equal that environment's runs_on (422 otherwise). */

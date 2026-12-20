@@ -534,10 +534,12 @@ export interface Resource {
 export type Resources = Resource[];
 export type OfferId = string;
 export type OfferSetId = string;
+export type PrincipalOfferId = string;
 export interface ProposalSummary {
   resources?: Resource[] | undefined;
   offerId?: string | undefined;
   offerSetId?: string | undefined;
+  principalOfferId?: string | undefined;
 }
 export type AgreementStatus =
   | "ACTIVE"
@@ -764,6 +766,7 @@ export type AgreementEntitlementStatusReasonCode =
   | "AGREEMENT_INACTIVE"
   | "AGREEMENT_ACTIVE"
   | "PRODUCT_RESTRICTED"
+  | "DEPROVISIONING_IN_PROGRESS"
   | (string & {});
 export type AwsArn = string;
 export interface AgreementEntitlement {
@@ -1048,6 +1051,39 @@ export interface NetPaymentTerm {
   id?: string | undefined;
   paymentDuePeriod?: string | undefined;
 }
+export type DiscountProductId = string;
+export interface DiscountProduct {
+  id?: string | undefined;
+}
+export type ProductList = DiscountProduct[];
+export interface DiscountAppliesTo {
+  products?: DiscountProduct[] | undefined;
+}
+export type DiscountPercentage = string;
+export interface DimensionDiscount {
+  dimensionKey?: string | undefined;
+  discountPercentage?: string | undefined;
+}
+export type DimensionDiscountList = DimensionDiscount[];
+export type PriceProtection = "Enabled" | "Disabled" | (string & {});
+export interface DiscountRule {
+  appliesTo: DiscountAppliesTo;
+  dimensionDiscounts: DimensionDiscount[];
+  priceProtection: PriceProtection;
+}
+export type DiscountRuleList = DiscountRule[];
+export interface DiscountPricingTerm {
+  type: string;
+  id?: string | undefined;
+  discounts?: DiscountRule[] | undefined;
+}
+export type CommitmentAmount = string;
+export interface CommitmentTerm {
+  type: string;
+  id?: string | undefined;
+  totalAmount?: string | undefined;
+  currencyCode?: string | undefined;
+}
 export type AgreementRequestTerm =
   | {
       legalTerm: LegalTerm;
@@ -1063,6 +1099,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1078,6 +1116,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1093,6 +1133,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1108,6 +1150,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1123,6 +1167,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1138,6 +1184,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1153,6 +1201,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1168,6 +1218,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1183,6 +1235,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1198,6 +1252,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1213,6 +1269,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm: FixedUpfrontPricingTerm;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1228,6 +1286,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm: VariablePaymentTerm;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1243,6 +1303,42 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm: NetPaymentTerm;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
+    }
+  | {
+      legalTerm?: undefined;
+      supportTerm?: undefined;
+      renewalTerm?: undefined;
+      usageBasedPricingTerm?: undefined;
+      configurableUpfrontPricingTerm?: undefined;
+      byolPricingTerm?: undefined;
+      recurringPaymentTerm?: undefined;
+      validityTerm?: undefined;
+      paymentScheduleTerm?: undefined;
+      freeTrialPricingTerm?: undefined;
+      fixedUpfrontPricingTerm?: undefined;
+      variablePaymentTerm?: undefined;
+      netPaymentTerm?: undefined;
+      discountPricingTerm: DiscountPricingTerm;
+      commitmentTerm?: undefined;
+    }
+  | {
+      legalTerm?: undefined;
+      supportTerm?: undefined;
+      renewalTerm?: undefined;
+      usageBasedPricingTerm?: undefined;
+      configurableUpfrontPricingTerm?: undefined;
+      byolPricingTerm?: undefined;
+      recurringPaymentTerm?: undefined;
+      validityTerm?: undefined;
+      paymentScheduleTerm?: undefined;
+      freeTrialPricingTerm?: undefined;
+      fixedUpfrontPricingTerm?: undefined;
+      variablePaymentTerm?: undefined;
+      netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm: CommitmentTerm;
     };
 export type AgreementRequestTermList = AgreementRequestTerm[];
 export interface GetAgreementRequestTermsOutput {
@@ -1269,6 +1365,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1284,6 +1382,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1299,6 +1399,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1314,6 +1416,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1329,6 +1433,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1344,6 +1450,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1359,6 +1467,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1374,6 +1484,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1389,6 +1501,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1404,6 +1518,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1419,6 +1535,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm: FixedUpfrontPricingTerm;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1434,6 +1552,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm: VariablePaymentTerm;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1449,6 +1569,42 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm: NetPaymentTerm;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
+    }
+  | {
+      legalTerm?: undefined;
+      supportTerm?: undefined;
+      renewalTerm?: undefined;
+      usageBasedPricingTerm?: undefined;
+      configurableUpfrontPricingTerm?: undefined;
+      byolPricingTerm?: undefined;
+      recurringPaymentTerm?: undefined;
+      validityTerm?: undefined;
+      paymentScheduleTerm?: undefined;
+      freeTrialPricingTerm?: undefined;
+      fixedUpfrontPricingTerm?: undefined;
+      variablePaymentTerm?: undefined;
+      netPaymentTerm?: undefined;
+      discountPricingTerm: DiscountPricingTerm;
+      commitmentTerm?: undefined;
+    }
+  | {
+      legalTerm?: undefined;
+      supportTerm?: undefined;
+      renewalTerm?: undefined;
+      usageBasedPricingTerm?: undefined;
+      configurableUpfrontPricingTerm?: undefined;
+      byolPricingTerm?: undefined;
+      recurringPaymentTerm?: undefined;
+      validityTerm?: undefined;
+      paymentScheduleTerm?: undefined;
+      freeTrialPricingTerm?: undefined;
+      fixedUpfrontPricingTerm?: undefined;
+      variablePaymentTerm?: undefined;
+      netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm: CommitmentTerm;
     };
 export type AcceptedTermList = AcceptedTerm[];
 export interface GetAgreementTermsOutput {
@@ -3602,6 +3758,7 @@ function __c15(j: number): any {
           resources: S.optional(__S(480, __c15, 0)),
           offerId: S.optional(S.String),
           offerSetId: S.optional(S.String),
+          principalOfferId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProposalSummary" });
   }
@@ -3947,7 +4104,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetAgreementRequestTermsInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ terms: __S(902, __c28, 6), nextToken: S.optional(S.String) }),
+        S.Struct({ terms: __S(911, __c28, 15), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "GetAgreementRequestTermsOutput" });
   }
 }
@@ -4181,6 +4338,49 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "NetPaymentTerm" });
     case 5:
+      return S.suspend(() => S.Struct({ id: S.optional(S.String) })).annotate({
+        identifier: "DiscountProduct",
+      });
+    case 6:
+      return S.Array(__S(901, __c28, 5));
+    case 7:
+      return S.suspend(() => S.Struct({ products: S.optional(__S(902, __c28, 6)) })).annotate({
+        identifier: "DiscountAppliesTo",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({ dimensionKey: S.optional(S.String), discountPercentage: S.optional(S.String) }),
+      ).annotate({ identifier: "DimensionDiscount" });
+    case 9:
+      return S.Array(__S(904, __c28, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          appliesTo: __S(903, __c28, 7),
+          dimensionDiscounts: __S(905, __c28, 9),
+          priceProtection: S.String,
+        }),
+      ).annotate({ identifier: "DiscountRule" });
+    case 11:
+      return S.Array(__S(906, __c28, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+          discounts: S.optional(__S(907, __c28, 11)),
+        }),
+      ).annotate({ identifier: "DiscountPricingTerm" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+          totalAmount: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CommitmentTerm" });
+    case 14:
       return S.Union([
         /*@__PURE__*/ S.Struct({ legalTerm: __S(866, __c27, 2) }),
         /*@__PURE__*/ S.Struct({ supportTerm: __S(867, __c27, 3) }),
@@ -4195,9 +4395,11 @@ function __c28(j: number): any {
         /*@__PURE__*/ S.Struct({ fixedUpfrontPricingTerm: __S(898, __c28, 2) }),
         /*@__PURE__*/ S.Struct({ variablePaymentTerm: __S(899, __c28, 3) }),
         /*@__PURE__*/ S.Struct({ netPaymentTerm: __S(900, __c28, 4) }),
+        /*@__PURE__*/ S.Struct({ discountPricingTerm: __S(908, __c28, 12) }),
+        /*@__PURE__*/ S.Struct({ commitmentTerm: __S(909, __c28, 13) }),
       ]);
-    case 6:
-      return S.Array(__S(901, __c28, 5));
+    case 15:
+      return S.Array(__S(910, __c28, 14));
   }
 }
 function __c29(j: number): any {
@@ -4219,7 +4421,7 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          acceptedTerms: S.optional(__S(902, __c28, 6)),
+          acceptedTerms: S.optional(__S(911, __c28, 15)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetAgreementTermsOutput" });

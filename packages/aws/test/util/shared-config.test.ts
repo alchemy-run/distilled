@@ -51,26 +51,26 @@ afterEach(() => {
 
 describe("paths", () => {
   test("default to ~/.aws", () => {
-    expect(getHomeDir()).toBe(home);
-    expect(getConfigFilepath()).toBe(join(home, ".aws", "config"));
-    expect(getCredentialsFilepath()).toBe(join(home, ".aws", "credentials"));
+    expect(Effect.runSync(getHomeDir())).toBe(home);
+    expect(Effect.runSync(getConfigFilepath())).toBe(join(home, ".aws", "config"));
+    expect(Effect.runSync(getCredentialsFilepath())).toBe(join(home, ".aws", "credentials"));
   });
 
   test("the environment overrides both files", () => {
     process.env.AWS_CONFIG_FILE = "/etc/aws/config";
     process.env.AWS_SHARED_CREDENTIALS_FILE = "/etc/aws/credentials";
-    expect(getConfigFilepath()).toBe("/etc/aws/config");
-    expect(getCredentialsFilepath()).toBe("/etc/aws/credentials");
+    expect(Effect.runSync(getConfigFilepath())).toBe("/etc/aws/config");
+    expect(Effect.runSync(getCredentialsFilepath())).toBe("/etc/aws/credentials");
   });
 
   test("the Windows spellings stand in for HOME", () => {
     delete process.env.HOME;
     process.env.USERPROFILE = "C:\\Users\\jane";
-    expect(getHomeDir()).toBe("C:\\Users\\jane");
+    expect(Effect.runSync(getHomeDir())).toBe("C:\\Users\\jane");
     delete process.env.USERPROFILE;
     process.env.HOMEDRIVE = "D:\\";
     process.env.HOMEPATH = "Users\\jane";
-    expect(getHomeDir()).toBe("D:\\Users\\jane");
+    expect(Effect.runSync(getHomeDir())).toBe("D:\\Users\\jane");
   });
 });
 

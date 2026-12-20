@@ -144,6 +144,8 @@ export interface OrgCapabilities {
   canView: boolean;
   [key: string]: unknown;
 }
+/** Whether the organization has a linked directory for directory sync. linked: at least one directory is linked now. not_linked: no directory is linked, including an organization without single sign-on; a directory can still be configured but unable to sync. unknown: the status is not currently known. Returned only by GET /orgs/{orgId}, and only to a caller who can view the organization; absent otherwise, which is not the same as unknown. The status can lag a change in the identity provider by about a day. Clients must tolerate statuses added later. */
+export type CreatedOrgDirectorySync = "linked" | "not_linked" | "unknown";
 /** Set when the org is linked to an external source, e.g. a GitHub organization. */
 export type CreatedOrgProvider = "github";
 export interface CreatedOrg {
@@ -155,6 +157,8 @@ export interface CreatedOrg {
   /** Deprecated: read the X-Entire-Commit-Token response header instead. */
   commitToken?: string | undefined;
   createdAt: string;
+  /** Whether the organization has a linked directory for directory sync. linked: at least one directory is linked now. not_linked: no directory is linked, including an organization without single sign-on; a directory can still be configured but unable to sync. unknown: the status is not currently known. Returned only by GET /orgs/{orgId}, and only to a caller who can view the organization; absent otherwise, which is not the same as unknown. The status can lag a change in the identity provider by about a day. Clients must tolerate statuses added later. */
+  directory_sync?: CreatedOrgDirectorySync | undefined;
   id: string;
   name: string;
   /** Set when the org is linked to an external source, e.g. a GitHub organization. */
@@ -248,6 +252,8 @@ export interface DeleteTeamResponse {}
 export interface GetOrgRequest {
   orgId: string;
 }
+/** Whether the organization has a linked directory for directory sync. linked: at least one directory is linked now. not_linked: no directory is linked, including an organization without single sign-on; a directory can still be configured but unable to sync. unknown: the status is not currently known. Returned only by GET /orgs/{orgId}, and only to a caller who can view the organization; absent otherwise, which is not the same as unknown. The status can lag a change in the identity provider by about a day. Clients must tolerate statuses added later. */
+export type OrgDirectorySync = "linked" | "not_linked" | "unknown";
 /** Set when the org is linked to an external source, e.g. a GitHub organization. */
 export type OrgProvider = "github";
 export interface Org {
@@ -257,6 +263,8 @@ export interface Org {
   allow_external_invitations: boolean;
   capabilities: OrgCapabilities;
   createdAt: string;
+  /** Whether the organization has a linked directory for directory sync. linked: at least one directory is linked now. not_linked: no directory is linked, including an organization without single sign-on; a directory can still be configured but unable to sync. unknown: the status is not currently known. Returned only by GET /orgs/{orgId}, and only to a caller who can view the organization; absent otherwise, which is not the same as unknown. The status can lag a change in the identity provider by about a day. Clients must tolerate statuses added later. */
+  directory_sync?: OrgDirectorySync | undefined;
   id: string;
   name: string;
   /** Set when the org is linked to an external source, e.g. a GitHub organization. */
@@ -1422,6 +1430,7 @@ function __c3(j: number): any {
             allow_external_invitations: S.Boolean,
             capabilities: __S(248, __c31, 0),
             createdAt: S.String,
+            directory_sync: S.optional(S.String),
             id: S.String,
             name: S.String,
             provider: S.optional(S.String),
@@ -2138,6 +2147,7 @@ function __c30(j: number): any {
             capabilities: __S(248, __c31, 0),
             commitToken: S.optional(S.String),
             createdAt: S.String,
+            directory_sync: S.optional(S.String),
             id: S.String,
             name: S.String,
             provider: S.optional(S.String),

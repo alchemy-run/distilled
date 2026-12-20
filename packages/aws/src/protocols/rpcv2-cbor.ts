@@ -16,6 +16,7 @@
 import { hex } from "@distilled.cloud/core/crypto";
 import type { Operation } from "@distilled.cloud/s3/client/operation";
 import {
+  serializeError,
   Unreadable,
   type ProtocolHandler,
   type ProtocolImpl,
@@ -68,20 +69,23 @@ export const rpcv2CborProtocol: ProtocolImpl = (operation: Operation): ProtocolH
     getAnnotationUnwrap<{ awsQueryCompatible?: boolean }>(inputAst, protocolSymbol)
       ?.awsQueryCompatible === true;
 
-  const serialize = (input: unknown): Request => {
-    const headers: Record<string, string> = {
-      "smithy-protocol": "rpc-v2-cbor",
-      Accept: CONTENT_TYPE,
-    };
-    if (queryCompatible) headers["x-amzn-query-mode"] = "true";
-    const request: Request = { method: "POST", path, query: {}, headers };
-    if (!unitInput) {
-      headers["Content-Type"] = CONTENT_TYPE;
-      // oxlint-disable-next-line distilled/or-throw -- serialize runs under the plain try of the request builder's callers (encodeWith, serializeEffect): what throws here fails the call with InvalidInput
-      request.body = encodeCborOrThrow(encodeInput(input) ?? {});
-    }
-    return request;
-  };
+  const serialize = (input: unknown) =>
+    Effect.try({
+      try: (): Request => {
+        const headers: Record<string, string> = {
+          "smithy-protocol": "rpc-v2-cbor",
+          Accept: CONTENT_TYPE,
+        };
+        if (queryCompatible) headers["x-amzn-query-mode"] = "true";
+        const request: Request = { method: "POST", path, query: {}, headers };
+        if (!unitInput) {
+          headers["Content-Type"] = CONTENT_TYPE;
+          request.body = encodeCborOrThrow(encodeInput(input) ?? {});
+        }
+        return request;
+      },
+      catch: serializeError,
+    });
 
   // Every body is read as bytes (`deserializeStream`): the operation's
   // protocol annotation sets `binaryBody`, so no response is read as text.

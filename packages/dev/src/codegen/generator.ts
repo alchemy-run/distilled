@@ -32,9 +32,12 @@ import { orderIndex, reachableFrom, shapeDeps, topoOrder, type ShapeMap } from "
 import {
   ADDITIONAL_PROPERTIES_TRAIT,
   DEFAULT_TRAIT,
+  OPEN_ENUM_TRAIT,
   memberBases,
   smithyWireName,
   STREAM_WHEN_TRAIT,
+  streamMediaTypeOf,
+  streamsSseEvents,
   streamsOutput,
 } from "./members.ts";
 import { camel as _camel, local, lowerFirst, oneLine, q, tsKey, upperFirst } from "./naming.ts";
@@ -150,6 +153,32 @@ export const ERROR_BODIES_TRAIT = "distilled.errors#bodies";
  * `Blob` one is a binary download: see {@link binaryBody}.
  */
 export const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
+
+/**
+ * How a query member is serialized, from OpenAPI's `style` and `explode`
+ * (or Swagger 2.0's `collectionFormat`). Each maps to the core annotation of
+ * the same name, which the SDK's traits module re-exports:
+ *
+ * - `commaDelimited`: a list as one value, `?state=a,b` (`explode: false`);
+ * - `deepObject`: an object in brackets, `?amount[value]=10`;
+ * - `queryParams`: an object's entries as their own params, `?start=1&end=2`
+ *   (`style: form` with the default `explode: true`).
+ */
+export const COMMA_DELIMITED_TRAIT = "com.distilled.openapi#commaDelimited";
+export const DEEP_OBJECT_TRAIT = "com.distilled.openapi#deepObject";
+export const QUERY_PARAMS_TRAIT = "com.distilled.openapi#queryParams";
+/**
+ * A header member whose value travels as JSON text: OpenAPI's
+ * `content: { "application/json": { schema } }` on a header parameter or a
+ * response header, in place of `schema`. Emitted as
+ * `T.Header(name, { json: true })`.
+ */
+export const JSON_HEADER_TRAIT = "com.distilled.openapi#jsonHeader";
+const QUERY_STYLE_PIPES: ReadonlyArray<readonly [string, string]> = [
+  [COMMA_DELIMITED_TRAIT, "T.CommaDelimited()"],
+  [DEEP_OBJECT_TRAIT, "T.DeepObject()"],
+  [QUERY_PARAMS_TRAIT, "T.QueryParams()"],
+];
 
 /** The HTTP statuses an error class stands for: its `httpError`, then its matchers' statuses. */
 const errorStatuses = (
@@ -571,8 +600,6 @@ export interface SdkSpec {
   readonly prelude?: Record<string, string>;
   /** Prelude scalar → TS type map. Default {@link TS_JSON_PRELUDE}. */
   readonly tsPrelude?: Record<string, string>;
-  /** Use Codec for service-free, same-type schemas; Schema leaves services unspecified. */
-  readonly schemaType?: "Schema" | "Codec";
   /** Wire member name → TS-facing name. Default: identity. */
   readonly memberName?: (name: string) => string;
   /** Operation shape name → exported const name. Default: lowerFirst. */
@@ -831,6 +858,14 @@ export interface SdkSpec {
      */
     readonly extraConfig?: (ctx: OperationEmit) => string[];
     /**
+     * The protocol and context of an operation that takes no credentials:
+     * its `smithy.api#auth` trait is empty (`[]`), from the spec's
+     * `security` or a patch. The protocol sends no credentials, and the
+     * context leaves out the credentials service. Without `noAuth`, such an
+     * operation uses the default protocol and sends the credentials.
+     */
+    readonly noAuth?: { readonly protocol: string; readonly contextType: string };
+    /**
      * Per-operation `protocol` / `contextType` replacing the declared
      * defaults, e.g. an unauthenticated login endpoint on a public protocol
      * whose context has no credentials. Return `undefined` for the defaults.
@@ -878,6 +913,22 @@ export interface GeneratedService {
   code: string;
   operations: number;
 }
+
+/** The core type of each kind of generated operation. */
+const OPERATION_TYPE = {
+  plain: "OperationMethod",
+  paginated: "PaginatedOperationMethod",
+  stream: "StreamingOperationMethod",
+  streamable: "StreamableOperationMethod",
+} as const;
+
+/** The core function that makes each kind of generated operation. */
+const OPERATION_FACTORY = {
+  plain: "API.make",
+  paginated: "API.makePaginated",
+  stream: "API.makeStreaming",
+  streamable: "API.makeStreamable",
+} as const;
 
 /** Compile one Smithy model into a service module. */
 export const generateService = (model: any, spec: SdkSpec): GeneratedService => {
@@ -986,10 +1037,12 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     selected.map((op) => op.def.__input),
     shapeDeps,
   );
+  const isOpenAlias = (id: string): boolean => OPEN_ENUM_TRAIT in (shapes[id]?.traits ?? {});
   // Discriminant enums: single-value enums required by a union-arm
   // structure (e.g. the worker binding `type: "ai"` literals). These stay
   // CLOSED even on the request side — consumers and the union's TS
-  // narrowing rely on the exact literal (v0 parity).
+  // narrowing rely on the exact literal (v0 parity). An enum its source
+  // marks open takes other values, so it is not one.
   const discriminantEnums = new Set<string>();
   for (const d of Object.values(shapes) as any[]) {
     if (d?.type !== "union") continue;
@@ -1001,6 +1054,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         if (
           (t?.type === "enum" || t?.type === "intEnum") &&
           Object.keys(t.members ?? {}).length === 1 &&
+          !isOpenAlias(am.target) &&
           am.traits?.["smithy.api#required"] !== undefined
         ) {
           discriminantEnums.add(am.target);
@@ -1013,14 +1067,14 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
    * request-reachable shape re-opens the enum inline — including shapes
    * shared with responses (a value you can SEND must accept undocumented
    * members, and response runtime is open regardless). References inside
-   * pure response/error shapes stay the plain closed alias, and so do
-   * union-arm discriminant literals.
+   * pure response/error shapes stay the plain alias, and so do union-arm
+   * discriminant literals and enums whose alias is already open.
    */
   const tsRefAt = (rawTarget: string, ownerId: string): string => {
     const target = canon(rawTarget);
     const base = tsRef(target);
     if (!requestReachable.has(ownerId)) return base;
-    if (discriminantEnums.has(target)) return base;
+    if (discriminantEnums.has(target) || isOpenAlias(target)) return base;
     const d = shapes[target];
     if (d?.type === "enum") return `${base} | (string & {})`;
     if (d?.type === "intEnum") return `${base} | (number & {})`;
@@ -1104,7 +1158,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   /** The single value a one-value enum shape fixes, if `target` is one. */
   const soleEnumValue = (target: string): string | undefined => {
     const d = shapes[target];
-    if (d?.type !== "enum") return undefined;
+    if (d?.type !== "enum" || isOpenAlias(target)) return undefined;
     const values = Object.values(d.members ?? {}).map(
       (m: any) => m.traits?.["smithy.api#enumValue"],
     );
@@ -1153,7 +1207,13 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       case "query":
         return [info.wire === info.tsName ? "T.Query()" : `T.Query(${q(info.wire)})`];
       case "header":
-        return [info.wire === info.tsName ? "T.Header()" : `T.Header(${q(info.wire)})`];
+        return [
+          JSON_HEADER_TRAIT in info.traits
+            ? `T.Header(${q(info.wire)}, { json: true })`
+            : info.wire === info.tsName
+              ? "T.Header()"
+              : `T.Header(${q(info.wire)})`,
+        ];
       case "rawBody":
         return ["T.HttpBody()"];
       case "body":
@@ -1178,6 +1238,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         .filter((b) => b.binding === info.binding && b.trait in info.traits)
         .map((b) => b.pipe),
       ...traitTablePipes(info),
+      ...(info.binding === "query"
+        ? QUERY_STYLE_PIPES.filter(([trait]) => trait in info.traits).map(([, pipe]) => pipe)
+        : []),
       ...(STRING_ENCODED_TRAIT in info.traits ? ["T.StringEncoded()"] : []),
       // Core fills a missing token once per call, before the retry.
       ...("smithy.api#idempotencyToken" in info.traits
@@ -1461,7 +1524,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             pure,
             multiline: true,
             annotateIdentifier: true,
-            castTo: `S.${spec.schemaType ?? "Schema"}<${name}>`,
+            castTo: `S.Schema<${name}>`,
             expr: `${nullable ? `S.NullOr(${ref(m.target, i)})` : ref(m.target, i)}.pipe(${rootPipes.join(", ")})`,
           }),
         );
@@ -1566,7 +1629,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             pure,
             multiline: true,
             annotateIdentifier: true,
-            castTo: `S.${spec.schemaType ?? "Schema"}<${name}>`,
+            castTo: `S.Schema<${name}>`,
             expr: `${struct}${tail}`,
           }),
         );
@@ -1597,7 +1660,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
           : `export type ${name} = { [key: string]: ${elemType} | undefined };`,
       );
       out.push(
-        `export const ${name} = ${pure}${d.type === "list" ? `S.Array(${elemExpr})` : `S.Record(S.String, ${elemExpr})`} as any as S.${spec.schemaType ?? "Schema"}<${name}>;\n`,
+        `export const ${name} = ${pure}${d.type === "list" ? `S.Array(${elemExpr})` : `S.Record(S.String, ${elemExpr})`} as any as S.Schema<${name}>;\n`,
       );
     } else if (d.type === "union") {
       // A union arm targeting the union itself carries no information
@@ -1617,7 +1680,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       } else if (spec.unionStyle === "untagged") {
         out.push(
           `export type ${name} = ${caseTargets.map((t) => tsRefAt(t, id)).join(" | ") || "never"};`,
-          `export const ${name} = ${pure}S.Union([${caseTargets.map((t) => ref(t, i)).join(", ")}]) as any as S.${spec.schemaType ?? "Schema"}<${name}>;\n`,
+          `export const ${name} = ${pure}S.Union([${caseTargets.map((t) => ref(t, i)).join(", ")}]) as any as S.Schema<${name}>;\n`,
         );
       } else if (
         spec.unionStyle === "primitive" &&
@@ -1632,13 +1695,14 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         // Primitive unions keep response enums open to match S.String/S.Number.
         const primitiveType = (target: string) => {
           const type = tsRef(target);
+          if (isOpenAlias(target)) return type;
           if (shapes[target]?.type === "enum") return `${type} | (string & {})`;
           if (shapes[target]?.type === "intEnum") return `${type} | (number & {})`;
           return type;
         };
         out.push(
           `export type ${name} = ${caseTargets.map(primitiveType).join(" | ")};`,
-          `export const ${name}: S.Codec<${name}> = ${pure}S.Union([${caseTargets.map((t) => ref(t, i)).join(", ")}]);\n`,
+          `export const ${name}: S.Schema<${name}> = ${pure}S.Union([${caseTargets.map((t) => ref(t, i)).join(", ")}]);\n`,
         );
       } else if (spec.unionStyle === "opaque-cases") {
         const disc = unionDiscriminator(caseTargets);
@@ -1670,7 +1734,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       const values = Object.values(d.members ?? {})
         .map((m: any) => m.traits?.["smithy.api#enumValue"])
         .filter((v: unknown): v is string => typeof v === "string");
-      out.push(...enumDecl({ name, values, pure }));
+      out.push(...enumDecl({ name, values, pure, open: isOpenAlias(id) }));
     } else if (d.type === "intEnum") {
       // CLOSED numeric literal union alias (`type Y = 1 | 30`); INPUT
       // references re-open it inline (`Y | (number & {})`). Schema stays
@@ -1678,7 +1742,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       const values = Object.values(d.members ?? {})
         .map((m: any) => m.traits?.["smithy.api#enumValue"])
         .filter((v: unknown): v is number => typeof v === "number");
-      const union = values.length ? values.join(" | ") : "number";
+      const union = values.length
+        ? [...values, ...(isOpenAlias(id) ? ["(number & {})"] : [])].join(" | ")
+        : "number";
       out.push(`export type ${name} = ${union};`, `export const ${name} = S.Number;\n`);
     }
   });
@@ -1726,6 +1792,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   };
 
   const usedProtocols = new Set<string>();
+  let usedNoAuth = false;
   const emitOperation =
     spec.operation ??
     ((ctx: OperationEmit): string => {
@@ -1734,17 +1801,44 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         throw new Error("SdkSpec needs either operationDecl or operation");
       }
       const errList = [...ctx.errorNames, ...(decl.commonErrorClasses ?? [])];
-      const overrides = decl.overrides?.(ctx);
+      const auth = ctx.op.def.traits?.["smithy.api#auth"];
+      const noAuth = decl.noAuth !== undefined && Array.isArray(auth) && auth.length === 0;
+      if (noAuth) usedNoAuth = true;
+      const overrides: ReturnType<NonNullable<typeof decl.overrides>> =
+        decl.overrides?.(ctx) ?? (noAuth ? decl.noAuth : undefined);
       const contextType = overrides?.contextType ?? decl.contextType;
       const paginated = ctx.pagination !== undefined;
-      const streaming = !paginated && streamsOutput(ctx.op.def.traits);
-      if (streaming && !spec.streams) {
+      const streamWhen = paginated ? undefined : streamWhenOf(ctx.op);
+      // `stream`: every response is a stream, so the call returns it.
+      // `streamable`: a normal call; `.stream()` sends the input that asks
+      // for a stream (`streamWhen`).
+      const kind: "plain" | "paginated" | "stream" | "streamable" = paginated
+        ? "paginated"
+        : streamWhen !== undefined
+          ? "streamable"
+          : streamsOutput(ctx.op.def.traits)
+            ? "stream"
+            : "plain";
+      if ((kind === "stream" || kind === "streamable") && !spec.streams) {
         throw new Error(
           `${ctx.op.id}: a server-streaming operation needs a protocol that streams; ` +
             "set `streams: true` on the SdkSpec only if its protocol implements `stream`",
         );
       }
-      const streamWhen = streaming ? streamWhenOf(ctx.op) : undefined;
+      const extraConfig = decl.extraConfig?.(ctx) ?? [];
+      const streamMediaType =
+        kind === "stream" || kind === "streamable"
+          ? streamMediaTypeOf(ctx.op.def.traits)
+          : undefined;
+      if (streamMediaType !== undefined && !extraConfig.some((l) => /^framing\s*:/.test(l))) {
+        throw new Error(
+          `${ctx.op.id}: streams as ${streamMediaType} but the SdkSpec sets no \`framing\` for it: ` +
+            "return one from `operationDecl.extraConfig`, or `.stream()` would fail on every call" +
+            (streamsSseEvents(ctx.op.def.traits)
+              ? "; its messages are whole SSE events, so frame them with `Sse.make({ envelope: true })`"
+              : ""),
+        );
+      }
       const streamLines: string[] = [];
       if (streamWhen !== undefined) {
         if (shapes[streamWhen.items] === undefined) {
@@ -1783,7 +1877,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
           : "";
       const typeAnnotation =
         overrides?.typeAnnotation ??
-        `API.${paginated ? "PaginatedOperationMethod" : streaming ? "StreamingOperationMethod" : "OperationMethod"}<\n` +
+        `API.${OPERATION_TYPE[kind]}<\n` +
           `  ${ctx.inputName}${callInput},\n` +
           `  ${ctx.outputTsType},\n` +
           `  ${ctx.opName}Error,\n` +
@@ -1801,7 +1895,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         (decl.serviceErrors ? `  serviceErrors: ${decl.serviceErrors},\n` : "") +
         `  protocol: ${protocol},\n` +
         (decl.retry ? `  retry: ${decl.retry},\n` : "") +
-        (decl.extraConfig?.(ctx) ?? []).map((l) => `  ${l},\n`).join("") +
+        extraConfig.map((l) => `  ${l},\n`).join("") +
         streamLines.map((l) => `  ${l},\n`).join("") +
         ctx.telemetry.map((l) => `  ${l},\n`).join("") +
         (ctx.retryPolicy !== undefined ? `  ${ctx.retryPolicy},\n` : "") +
@@ -1813,7 +1907,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         operationConst({
           exportName: ctx.exportName,
           typeAnnotation,
-          factory: paginated ? "API.makePaginated" : streaming ? "API.makeStreaming" : "API.make",
+          factory: OPERATION_FACTORY[kind],
           pure,
           extraArg: paginated ? opProfile.get(ctx.op.id)?.strategy : undefined,
           config,
@@ -2175,6 +2269,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       `import {\n` +
       (spec.operation || usedProtocols.has(decl.protocol) ? `  ${decl.protocol},\n` : "") +
       profileProtocols.map((p) => `  ${p},\n`).join("") +
+      (usedNoAuth && decl.noAuth && usedProtocols.has(decl.noAuth.protocol)
+        ? `  ${decl.noAuth.protocol},\n  type ${decl.noAuth.contextType},\n`
+        : "") +
       `  type ${decl.commonErrorType},\n` +
       `  type ${decl.contextType},\n` +
       `} from "../protocol.ts";\n` +

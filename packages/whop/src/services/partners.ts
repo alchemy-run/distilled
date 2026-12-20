@@ -412,7 +412,10 @@ export type AccountRequiredActionAction =
   | "confirm_tax_details"
   | "accept_payout_terms"
   | "enable_two_factor_authentication"
-  | "respond_to_abuse_report";
+  | "respond_to_abuse_report"
+  | "update_external_account"
+  | "negative_balance_repayment"
+  | "review_sales_tax_thresholds";
 export type AccountRequiredActionBlockedCapabilitiesList = Array<string>;
 /** required (act now) or pending (under review) */
 export type AccountRequiredActionStatus = "required" | "pending";

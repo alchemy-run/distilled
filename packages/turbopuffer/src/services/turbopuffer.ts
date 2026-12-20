@@ -70,9 +70,9 @@ export interface CreateNamespaceAsyncRequest {
   namespace: string;
   /** The namespace to copy documents from. */
   source_namespace: string;
-  /** (Optional) An API key for the organization containing the source namespace */
+  /** (Optional) An API key for the organization containing the source namespace. Omit to copy from the same organization. */
   source_api_key?: Redacted.Redacted<string> | undefined;
-  /** (Optional) The region of the source namespace. */
+  /** (Optional) The region of the source namespace, e.g. `aws-us-east-1`. Omit to copy from the same region. */
   source_region?: string | undefined;
   /** (Optional) The encryption configuration for the destination namespace. */
   dest_encryption?: Encryption | undefined;
@@ -177,6 +177,7 @@ export interface Limit {
   /** Limits the number of documents with the same value for a set of attributes (the "limit key") that can appear in the results. */
   per?: LimitPer | undefined;
 }
+/** Limits the documents returned. Either a total, or an object that can also limit how many documents share the same attribute values. With a model `rerank_by`, sets how many candidates to retrieve before reranking. */
 export type CreateNamespaceExplainQueryRequestLimit = number | Limit;
 export interface CreateNamespaceExplainQueryRequest {
   /** The name of the namespace. */
@@ -186,7 +187,7 @@ export interface CreateNamespaceExplainQueryRequest {
   consistency?: CreateNamespaceExplainQueryRequestConsistency | undefined;
   /** How to rank the documents in the namespace. */
   rank_by?: unknown | undefined;
-  /** The number of results to return. */
+  /** Alias for `limit.total`. The number of results to return. */
   top_k?: number | undefined;
   /** Number of documents to skip before returning results. Supported only in v2 queries with an explicit `rank_by` and `top_k` or `limit`. */
   offset?: number | undefined;
@@ -202,6 +203,7 @@ export interface CreateNamespaceExplainQueryRequest {
   /** Computes additional values on documents returned by a query. Each key is the name of the computed attribute; each value is an expression describing how to compute it. */
   compute_attributes?: CreateNamespaceExplainQueryRequestComputeAttributesMap | undefined;
   distance_metric?: unknown | undefined;
+  /** Limits the documents returned. Either a total, or an object that can also limit how many documents share the same attribute values. With a model `rerank_by`, sets how many candidates to retrieve before reranking. */
   limit?: CreateNamespaceExplainQueryRequestLimit | undefined;
 }
 export interface CreateNamespaceExplainQueryResponse {
@@ -228,6 +230,7 @@ export type CreateNamespaceQueryRequestGroupByList = Array<unknown>;
 export type CreateNamespaceQueryRequestComputeAttributesMap = {
   [key: string]: unknown | undefined;
 };
+/** Limits the documents returned. Either a total, or an object that can also limit how many documents share the same attribute values. With a model `rerank_by`, sets how many candidates to retrieve before reranking. */
 export type CreateNamespaceQueryRequestLimit = number | Limit;
 /** Rerank retrieved candidates with a model. */
 export interface RerankModelParams {
@@ -246,7 +249,7 @@ export interface CreateNamespaceQueryRequest {
   consistency?: CreateNamespaceQueryRequestConsistency | undefined;
   /** How to rank the documents in the namespace. */
   rank_by?: unknown | undefined;
-  /** The number of results to return. */
+  /** Alias for `limit.total`. The number of results to return. */
   top_k?: number | undefined;
   /** Number of documents to skip before returning results. Supported only in v2 queries with an explicit `rank_by` and `top_k` or `limit`. */
   offset?: number | undefined;
@@ -262,12 +265,15 @@ export interface CreateNamespaceQueryRequest {
   /** Computes additional values on documents returned by a query. Each key is the name of the computed attribute; each value is an expression describing how to compute it. */
   compute_attributes?: CreateNamespaceQueryRequestComputeAttributesMap | undefined;
   distance_metric?: unknown | undefined;
+  /** Limits the documents returned. Either a total, or an object that can also limit how many documents share the same attribute values. With a model `rerank_by`, sets how many candidates to retrieve before reranking. */
   limit?: CreateNamespaceQueryRequestLimit | undefined;
   rerank_by?: RerankModelParams | undefined;
 }
+/** Maps the label of each aggregation in `aggregate_by` to its computed value. Only present when `aggregate_by` is set without `group_by`. */
 export type CreateNamespaceQueryResponseAggregationsMap = { [key: string]: unknown | undefined };
-/** A single aggregation group. */
+/** A single aggregation group: the attributes of its group key, plus the computed value of each aggregation, keyed by its label. */
 export type AggregationGroup = { [key: string]: unknown | undefined };
+/** One object per group, sorted by group key. Only present when both `aggregate_by` and `group_by` are set. */
 export type CreateNamespaceQueryResponseAggregationGroupsList = Array<AggregationGroup>;
 /** The documents that matched the query, ordered by `rank_by`. Only present when `rank_by` is set. */
 export type CreateNamespaceQueryResponseRowsList = Array<Row>;
@@ -283,7 +289,7 @@ export interface QueryPerformance {
   query_execution_ms: number;
   /** The number of unindexed documents processed by the query. */
   exhaustive_search_count: number;
-  /** the approximate number of documents in the namespace. */
+  /** The approximate number of documents in the namespace. */
   approx_namespace_size: number;
   /** The number of tokens embedded. Only set when using a native embedding model. */
   embedding_tokens?: number | undefined;
@@ -298,7 +304,9 @@ export interface QueryBilling {
   billable_logical_bytes_returned: number;
 }
 export interface CreateNamespaceQueryResponse {
+  /** Maps the label of each aggregation in `aggregate_by` to its computed value. Only present when `aggregate_by` is set without `group_by`. */
   aggregations?: CreateNamespaceQueryResponseAggregationsMap | undefined;
+  /** One object per group, sorted by group key. Only present when both `aggregate_by` and `group_by` are set. */
   aggregation_groups?: CreateNamespaceQueryResponseAggregationGroupsList | undefined;
   /** The documents that matched the query, ordered by `rank_by`. Only present when `rank_by` is set. */
   rows?: CreateNamespaceQueryResponseRowsList | undefined;
@@ -323,12 +331,13 @@ export type QueryAggregateByMap = { [key: string]: unknown | undefined };
 export type QueryGroupByList = Array<unknown>;
 /** Computes additional values on documents returned by a query. Each key is the name of the computed attribute; each value is an expression describing how to compute it. */
 export type QueryComputeAttributesMap = { [key: string]: unknown | undefined };
+/** Limits the documents returned. Either a total, or an object that can also limit how many documents share the same attribute values. With a model `rerank_by`, sets how many candidates to retrieve before reranking. */
 export type QueryLimit = number | Limit;
 /** Query, filter, full-text search and vector search documents. */
 export interface Query {
   /** How to rank the documents in the namespace. */
   rank_by?: unknown | undefined;
-  /** The number of results to return. */
+  /** Alias for `limit.total`. The number of results to return. */
   top_k?: number | undefined;
   /** Number of documents to skip before returning results. Supported only in v2 queries with an explicit `rank_by` and `top_k` or `limit`. */
   offset?: number | undefined;
@@ -344,8 +353,10 @@ export interface Query {
   /** Computes additional values on documents returned by a query. Each key is the name of the computed attribute; each value is an expression describing how to compute it. */
   compute_attributes?: QueryComputeAttributesMap | undefined;
   distance_metric?: unknown | undefined;
+  /** Limits the documents returned. Either a total, or an object that can also limit how many documents share the same attribute values. With a model `rerank_by`, sets how many candidates to retrieve before reranking. */
   limit?: QueryLimit | undefined;
 }
+/** The queries to run. Each query has the same parameters as a single query. */
 export type CreateNamespaceQueryRequestQueriesList = Array<Query>;
 /** Limits the total number of reranked documents returned. */
 export interface RerankLimit {
@@ -360,6 +371,7 @@ export interface CreateNamespaceQueryRequest2 {
   vector_encoding?: unknown | undefined;
   /** The consistency level for a query. */
   consistency?: CreateNamespaceQueryRequestConsistency2 | undefined;
+  /** The queries to run. Each query has the same parameters as a single query. */
   queries: CreateNamespaceQueryRequestQueriesList;
   /** How to combine the rows returned by each sub-query into a single ranked list. */
   rerank_by?: unknown | undefined;
@@ -368,13 +380,17 @@ export interface CreateNamespaceQueryRequest2 {
   /** Number of reranked documents to skip before returning results. Requires `rerank_by` and `limit`. */
   offset?: number | undefined;
 }
+/** Maps the label of each aggregation in `aggregate_by` to its computed value. Only present when `aggregate_by` is set without `group_by`. */
 export type SingleQueryResultAggregationsMap = { [key: string]: unknown | undefined };
+/** One object per group, sorted by group key. Only present when both `aggregate_by` and `group_by` are set. */
 export type SingleQueryResultAggregationGroupsList = Array<AggregationGroup>;
 /** The documents that matched the query, ordered by `rank_by`. Only present when `rank_by` is set. */
 export type SingleQueryResultRowsList = Array<Row>;
 /** The result of a query, or of one subquery of a multi-query. With `aggregate_by`, `aggregations` maps each aggregation's label to its value. With `group_by` as well, `aggregation_groups` holds one object per group instead, with its group key and the value of each aggregation. */
 export interface SingleQueryResult {
+  /** Maps the label of each aggregation in `aggregate_by` to its computed value. Only present when `aggregate_by` is set without `group_by`. */
   aggregations?: SingleQueryResultAggregationsMap | undefined;
+  /** One object per group, sorted by group key. Only present when both `aggregate_by` and `group_by` are set. */
   aggregation_groups?: SingleQueryResultAggregationGroupsList | undefined;
   /** The documents that matched the query, ordered by `rank_by`. Only present when `rank_by` is set. */
   rows?: SingleQueryResultRowsList | undefined;
@@ -527,7 +543,7 @@ export interface ShardingConfig {
   /** The number of shards to partition the namespace into. */
   num_shards: number;
 }
-/** Metadata about a namespace. */
+/** Metadata about a namespace: its schema, size, timestamps, index status, and configuration. */
 export interface NamespaceMetadata {
   /** The schema of the namespace. */
   schema: NamespaceMetadataSchemaMap;
@@ -562,6 +578,8 @@ export interface CopyFromNamespaceOperationCase0 {
   start_time: string;
   /** A freeform description of the operation's progress. May be absent, and its format may change. */
   progress?: string | undefined;
+  /** A best-effort estimation of the percentage of work completed, from 0 to 100. May not be present. */
+  progress_percent?: number | undefined;
 }
 /** The IDs of documents that were upserted. Only included when `return_affected_ids` is true and at least one document was upserted. */
 export type WriteResultUpsertedIdsList = Array<Id>;
@@ -609,6 +627,7 @@ export interface WriteResult {
   billing: WriteBilling;
   performance?: WritePerformance | undefined;
 }
+/** The copy succeeded. */
 export interface CopyFromNamespaceOperationResultCase0 {
   /** The copy succeeded, with the result of its write. */
   success: WriteResult;
@@ -619,6 +638,8 @@ export interface ErrorResponse {
   status: unknown;
   /** The error message. */
   error: string;
+  /** A link to the docs page that explains the error. Only present on some errors. */
+  help_url?: string | undefined;
 }
 /** The error of an asynchronous operation that failed. */
 export interface OperationError {
@@ -626,6 +647,7 @@ export interface OperationError {
   status_code: number;
   detail: ErrorResponse;
 }
+/** The copy failed. */
 export interface CopyFromNamespaceOperationResultCase1 {
   /** The copy failed, with its error. */
   error: OperationError;
@@ -668,7 +690,7 @@ export interface ListNamespacesRequest {
 }
 /** A summary of a namespace. */
 export interface NamespaceSummary {
-  /** The namespace ID. */
+  /** The name of the namespace. */
   id: string;
 }
 /** The list of namespaces. */
@@ -683,16 +705,21 @@ export interface ListNamespacesResponse {
 export type ColumnsIdList = Array<Id>;
 /** The vector embeddings of the documents. */
 export type ColumnsVectorCase0List = Array<Vector>;
+/** The vector embeddings of the documents, one per document. */
 export type ColumnsVector = ColumnsVectorCase0List | Vector;
 /** A list of documents in columnar format. Each key is a column name, mapped to an array of values for that column. */
 export interface Columns {
   /** The IDs of the documents. */
   id: ColumnsIdList;
+  /** The vector embeddings of the documents, one per document. */
   vector?: ColumnsVector | undefined;
   [key: string]: unknown;
 }
+/** Documents to upsert, in a row-based format. Each row has an `id` and any number of other attributes. Existing documents with matching IDs are overwritten entirely. Use `patch_rows` to update only specific attributes. If the namespace has vector attributes, every document must include all of them. */
 export type UpdateNamespaceRequestUpsertRowsList = Array<Row>;
+/** Documents to patch, in a row-based format. Like `upsert_rows`, but only the specified attributes are written. Patches to IDs that don't exist are ignored. Vector attributes and embedding sources can't be patched. */
 export type UpdateNamespaceRequestPatchRowsList = Array<Row>;
+/** The IDs of documents to delete. */
 export type UpdateNamespaceRequestDeletesList = Array<Id>;
 /** The schema of the attributes attached to the documents. */
 export type UpdateNamespaceRequestSchemaMap = { [key: string]: AttributeSchema | undefined };
@@ -701,20 +728,24 @@ export interface BranchFromNamespaceConfig {
   /** The namespace to create an instant, copy-on-write clone of. */
   source_namespace: string;
 }
+/** Creates an instant, copy-on-write clone of another namespace. The destination namespace must be empty. After branching, writes to either namespace don't affect the other. */
 export type BranchFromNamespaceParams = string | BranchFromNamespaceConfig;
 /** Configuration for copying documents from another namespace. */
 export interface CopyFromNamespaceConfig {
   /** The namespace to copy documents from. */
   source_namespace: string;
-  /** (Optional) An API key for the organization containing the source namespace */
+  /** (Optional) An API key for the organization containing the source namespace. Omit to copy from the same organization. */
   source_api_key?: Redacted.Redacted<string> | undefined;
-  /** (Optional) The region of the source namespace. */
+  /** (Optional) The region of the source namespace, e.g. `aws-us-east-1`. Omit to copy from the same region. */
   source_region?: string | undefined;
 }
+/** Copies all documents from another namespace into this one. The destination namespace must be empty. Either the name of a namespace in the same organization and region, or a configuration object to copy from another organization or region. */
 export type CopyFromNamespaceParams = string | CopyFromNamespaceConfig;
+/** The attributes to set on each matching document, mapped to their new values. Vector attributes and embedding sources can't be patched. */
 export type PatchByFilterPatchMap = { [key: string]: unknown | undefined };
-/** Sets the attributes in `patch` on every document that matches `filters`. */
+/** Sets the attributes in `patch` on every document that matches `filters`. Applied after `delete_by_filter` but before any other write operations in the same request. */
 export interface PatchByFilter {
+  /** The attributes to set on each matching document, mapped to their new values. Vector attributes and embedding sources can't be patched. */
   patch: PatchByFilterPatchMap;
   /** Filter by attributes. Same syntax as the query endpoint. */
   filters: unknown;
@@ -722,10 +753,15 @@ export interface PatchByFilter {
 export interface UpdateNamespaceRequest {
   /** The name of the namespace. */
   namespace: string;
+  /** Documents to upsert, in a columnar format. Existing documents with matching IDs are overwritten entirely. Use `patch_columns` to update only specific attributes. */
   upsert_columns?: Columns | undefined;
+  /** Documents to upsert, in a row-based format. Each row has an `id` and any number of other attributes. Existing documents with matching IDs are overwritten entirely. Use `patch_rows` to update only specific attributes. If the namespace has vector attributes, every document must include all of them. */
   upsert_rows?: UpdateNamespaceRequestUpsertRowsList | undefined;
+  /** Documents to patch, in a columnar format. Like `upsert_columns`, but only the specified attributes are written. Patches to IDs that don't exist are ignored. Vector attributes and embedding sources can't be patched. */
   patch_columns?: Columns | undefined;
+  /** Documents to patch, in a row-based format. Like `upsert_rows`, but only the specified attributes are written. Patches to IDs that don't exist are ignored. Vector attributes and embedding sources can't be patched. */
   patch_rows?: UpdateNamespaceRequestPatchRowsList | undefined;
+  /** The IDs of documents to delete. */
   deletes?: UpdateNamespaceRequestDeletesList | undefined;
   /** A condition evaluated against the current value of each document targeted by an upsert write. Only documents that pass the condition are upserted. */
   upsert_condition?: unknown | undefined;
@@ -738,18 +774,18 @@ export interface UpdateNamespaceRequest {
   schema?: UpdateNamespaceRequestSchemaMap | undefined;
   branch_from_namespace?: BranchFromNamespaceParams | undefined;
   copy_from_namespace?: CopyFromNamespaceParams | undefined;
-  /** The filter specifying which documents to delete. */
+  /** Deletes every document that matches this filter. Uses the same syntax as `filters` in a query. Applied before any other write operations in the same request. `delete_condition` doesn't apply to it. */
   delete_by_filter?: unknown | undefined;
-  /** Allow partial completion when filter matches too many documents. */
+  /** If `true`, a `delete_by_filter` that matches more than the maximum number of documents (see https://turbopuffer.com/docs/limits) deletes up to that maximum, and sets `rows_remaining` in the response if more documents may match. Repeat the request to delete the rest. If `false`, such a request fails and deletes nothing. */
   delete_by_filter_allow_partial?: boolean | undefined;
   patch_by_filter?: PatchByFilter | undefined;
-  /** Allow partial completion when filter matches too many documents. */
+  /** If `true`, a `patch_by_filter` that matches more than the maximum number of documents (see https://turbopuffer.com/docs/limits) patches up to that maximum, and sets `rows_remaining` in the response if more documents may match. Repeat the request to patch the rest. If `false`, such a request fails and patches nothing. */
   patch_by_filter_allow_partial?: boolean | undefined;
   /** If true, return the IDs of affected rows (deleted, patched, upserted) in the response. For filtered and conditional writes, only IDs for writes that succeeded will be included. */
   return_affected_ids?: boolean | undefined;
   encryption?: Encryption | undefined;
   sharding?: ShardingConfig | undefined;
-  /** Disables write throttling (HTTP 429 responses) during high-volume ingestion. */
+  /** Disables write throttling (HTTP 429 responses) when a namespace's unindexed data exceeds its limit, such as during initial data loading or bulk updates. While over the limit, strongly consistent queries fail, so use eventual consistency instead, which searches only part of the unindexed data. */
   disable_backpressure?: boolean | undefined;
   /** If `true`, ensures the namespace is created, even if the request writes no documents. Creating an empty namespace requires the `id` type to be declared in `schema`. If `false`, a namespace is never created, and a 404 is returned if it does not exist. If omitted, a namespace is created by the first request that writes documents. */
   create_namespace?: boolean | undefined;
@@ -765,9 +801,9 @@ export interface UpdateNamespaceByNamespaceRequest2 {
   namespace: string;
   /** The namespace to copy documents from. */
   source_namespace: string;
-  /** (Optional) An API key for the organization containing the source namespace */
+  /** (Optional) An API key for the organization containing the source namespace. Omit to copy from the same organization. */
   source_api_key?: Redacted.Redacted<string> | undefined;
-  /** (Optional) The region of the source namespace. */
+  /** (Optional) The region of the source namespace, e.g. `aws-us-east-1`. Omit to copy from the same region. */
   source_region?: string | undefined;
   /** (Optional) The encryption configuration for the destination namespace. */
   dest_encryption?: Encryption | undefined;
@@ -788,7 +824,7 @@ export interface UpdateNamespaceMetadataRequest {
   read_only?: boolean | undefined;
 }
 export type CreateNamespaceAsyncError = TurbopufferOpError;
-/** Start copying all documents from another namespace into this one. Returns an operation token without waiting for the copy to finish. Use the token to poll for progress and the result. */
+/** Start copying all documents from another namespace into this one. Returns an operation token without waiting for the copy to finish. Use the token to poll for progress and the result. See https://turbopuffer.com/docs/api-overview#asynchronous-requests. */
 export const createNamespaceAsync: API.OperationMethod<
   CreateNamespaceAsyncRequest,
   CreateNamespaceAsyncResponse,
@@ -806,7 +842,7 @@ export const createNamespaceAsync: API.OperationMethod<
 }));
 
 export type CreateNamespaceDebugRecallError = TurbopufferOpError;
-/** Evaluate recall. */
+/** Evaluate recall. Runs a sample of approximate nearest neighbor (ANN) searches alongside exhaustive searches for the same query vectors, and reports how many of the true nearest neighbors the ANN searches found. See https://turbopuffer.com/docs/recall. */
 export const createNamespaceDebugRecall: API.OperationMethod<
   CreateNamespaceDebugRecallRequest,
   CreateNamespaceDebugRecallResponse,
@@ -842,7 +878,7 @@ export const createNamespaceExplainQuery: API.OperationMethod<
 }));
 
 export type CreateNamespaceQueryError = TurbopufferOpError;
-/** Query, filter, full-text search and vector search documents. */
+/** Query, filter, full-text search and vector search documents. See https://turbopuffer.com/docs/query. */
 export const createNamespaceQuery: API.OperationMethod<
   CreateNamespaceQueryRequest,
   CreateNamespaceQueryResponse,
@@ -860,7 +896,7 @@ export const createNamespaceQuery: API.OperationMethod<
 }));
 
 export type CreateNamespaceQuery2Error = TurbopufferOpError;
-/** Issue multiple concurrent queries filter or search documents. */
+/** Run multiple queries against a namespace concurrently, such as for a hybrid search. Returns each query's results separately, or a single combined list when `rerank_by` is set. See https://turbopuffer.com/docs/query#multi-queries. */
 export const createNamespaceQuery2: API.OperationMethod<
   CreateNamespaceQueryRequest2,
   MultiQueryResult,
@@ -878,7 +914,7 @@ export const createNamespaceQuery2: API.OperationMethod<
 }));
 
 export type CreateNamespaceSchemaError = TurbopufferOpError;
-/** Update namespace schema. */
+/** Update namespace schema. See https://turbopuffer.com/docs/schema#change-the-schema. */
 export const createNamespaceSchema: API.OperationMethod<
   CreateNamespaceSchemaRequest,
   CreateNamespaceSchemaResponse,
@@ -896,7 +932,7 @@ export const createNamespaceSchema: API.OperationMethod<
 }));
 
 export type DeleteNamespaceError = NotFound | TurbopufferOpError;
-/** Delete namespace. */
+/** Delete a namespace and all of its documents. This can't be undone. See https://turbopuffer.com/docs/delete-namespace. */
 export const deleteNamespace: API.OperationMethod<
   DeleteNamespaceRequest,
   DeleteNamespaceResponse,
@@ -914,7 +950,7 @@ export const deleteNamespace: API.OperationMethod<
 }));
 
 export type GetNamespaceHintCacheWarmError = TurbopufferOpError;
-/** Signal turbopuffer to prepare for low-latency requests. */
+/** Signal turbopuffer to prepare for low-latency requests. See https://turbopuffer.com/docs/warm-cache. */
 export const getNamespaceHintCacheWarm: API.OperationMethod<
   GetNamespaceHintCacheWarmRequest,
   GetNamespaceHintCacheWarmResponse,
@@ -932,7 +968,7 @@ export const getNamespaceHintCacheWarm: API.OperationMethod<
 }));
 
 export type GetNamespaceMetadataError = TurbopufferOpError;
-/** Get metadata about a namespace. */
+/** Get metadata about a namespace. See https://turbopuffer.com/docs/metadata. */
 export const getNamespaceMetadata: API.OperationMethod<
   GetNamespaceMetadataRequest,
   NamespaceMetadata,
@@ -950,7 +986,7 @@ export const getNamespaceMetadata: API.OperationMethod<
 }));
 
 export type GetNamespaceOperationError = TurbopufferOpError;
-/** Retrieve the current status of a copy operation. */
+/** Retrieve the current status of a copy operation. See https://turbopuffer.com/docs/api-overview#asynchronous-requests. */
 export const getNamespaceOperation: API.OperationMethod<
   GetNamespaceOperationRequest,
   GetNamespaceOperationResponse,
@@ -968,7 +1004,7 @@ export const getNamespaceOperation: API.OperationMethod<
 }));
 
 export type GetNamespaceSchemaError = TurbopufferOpError;
-/** Get namespace schema. */
+/** Get namespace schema. See https://turbopuffer.com/docs/schema. */
 export const getNamespaceSchema: API.OperationMethod<
   GetNamespaceSchemaRequest,
   GetNamespaceSchemaResponse,
@@ -986,7 +1022,7 @@ export const getNamespaceSchema: API.OperationMethod<
 }));
 
 export type ListNamespacesError = TurbopufferOpError;
-/** List namespaces. */
+/** List namespaces. See https://turbopuffer.com/docs/namespaces. */
 export const listNamespaces: API.OperationMethod<
   ListNamespacesRequest,
   ListNamespacesResponse,
@@ -1004,7 +1040,7 @@ export const listNamespaces: API.OperationMethod<
 }));
 
 export type UpdateNamespaceError = TurbopufferOpError;
-/** Create, update, or delete documents. */
+/** Create, update, or delete documents. See https://turbopuffer.com/docs/write. */
 export const updateNamespace: API.OperationMethod<
   UpdateNamespaceRequest,
   WriteResult,
@@ -1022,7 +1058,7 @@ export const updateNamespace: API.OperationMethod<
 }));
 
 export type UpdateNamespaceByNamespaceError = TurbopufferOpError;
-/** Creates an instant, copy-on-write clone of a namespace. */
+/** Create an instant, copy-on-write clone of a namespace. See https://turbopuffer.com/docs/branching. */
 export const updateNamespaceByNamespace: API.OperationMethod<
   UpdateNamespaceByNamespaceRequest,
   WriteResult,
@@ -1040,7 +1076,7 @@ export const updateNamespaceByNamespace: API.OperationMethod<
 }));
 
 export type UpdateNamespaceByNamespace2Error = TurbopufferOpError;
-/** Copy all documents from another namespace into this one. */
+/** Copy all documents from another namespace into this one. See https://turbopuffer.com/docs/write#param-copy_from_namespace. */
 export const updateNamespaceByNamespace2: API.OperationMethod<
   UpdateNamespaceByNamespaceRequest2,
   WriteResult,
@@ -1058,7 +1094,7 @@ export const updateNamespaceByNamespace2: API.OperationMethod<
 }));
 
 export type UpdateNamespaceMetadataError = TurbopufferOpError;
-/** Update metadata configuration for a namespace. */
+/** Update metadata configuration for a namespace. See https://turbopuffer.com/docs/metadata#change-metadata. */
 export const updateNamespaceMetadata: API.OperationMethod<
   UpdateNamespaceMetadataRequest,
   NamespaceMetadata,
@@ -1083,6 +1119,7 @@ function __c0(j: number): any {
         S.Struct({
           status: S.Unknown,
           error: S.String,
+          help_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "ErrorResponse" });
   }

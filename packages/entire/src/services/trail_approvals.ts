@@ -206,14 +206,16 @@ export interface TrailMergeSubmitResponse {
   mergedTrails?: TrailMergeSubmitResponseMergedTrailsList | null | undefined;
   ok: boolean;
 }
-export type SubmitChangeApprovalRequestEvent = "approve" | "request_changes";
+/** withdraw takes back the caller's own approval: it is accepted only when the caller's latest decision on the Trail is an approval, and otherwise fails with 409 no_approval_to_withdraw. A repository whose code host keeps its own reviews answers 422 forge_unsupported. */
+export type SubmitChangeApprovalRequestEvent = "approve" | "request_changes" | "withdraw";
 export interface SubmitChangeApprovalRequest {
   /** Repo id: placement ULID or public repo_<group ULID> */
   repo_id: string;
   /** Trail number */
   number: string;
-  /** Required and non-blank for request_changes. */
+  /** Required and non-blank for request_changes; optional otherwise. */
   body?: string | undefined;
+  /** withdraw takes back the caller's own approval: it is accepted only when the caller's latest decision on the Trail is an approval, and otherwise fails with 409 no_approval_to_withdraw. A repository whose code host keeps its own reviews answers 422 forge_unsupported. */
   event: SubmitChangeApprovalRequestEvent | (string & {});
   /** The full SHA of the head commit the caller reviewed. When set, the decision is recorded only if the Trail branch's head is still this commit, and it is recorded on this commit; otherwise the request fails with 409 approval_head_mismatch, 422 head_unresolved when the branch has no head, or 503 service_unavailable when the head cannot be read right now. Omitted records the decision on whatever the head is. */
   expected_head_sha?: string | undefined;
@@ -238,7 +240,8 @@ export interface TrailApprovalSubmitResponse {
   gates: TrailGatesResponse;
   ok: boolean;
 }
-export type SubmitTrailApprovalBySlugRequestEvent = "approve" | "request_changes";
+/** withdraw takes back the caller's own approval: it is accepted only when the caller's latest decision on the Trail is an approval, and otherwise fails with 409 no_approval_to_withdraw. A repository whose code host keeps its own reviews answers 422 forge_unsupported. */
+export type SubmitTrailApprovalBySlugRequestEvent = "approve" | "request_changes" | "withdraw";
 export interface SubmitTrailApprovalBySlugRequest {
   /** Forge host slug (gh or et) */
   host: string;
@@ -248,8 +251,9 @@ export interface SubmitTrailApprovalBySlugRequest {
   repo: string;
   /** Trail number */
   number: string;
-  /** Required and non-blank for request_changes. */
+  /** Required and non-blank for request_changes; optional otherwise. */
   body?: string | undefined;
+  /** withdraw takes back the caller's own approval: it is accepted only when the caller's latest decision on the Trail is an approval, and otherwise fails with 409 no_approval_to_withdraw. A repository whose code host keeps its own reviews answers 422 forge_unsupported. */
   event: SubmitTrailApprovalBySlugRequestEvent | (string & {});
   /** The full SHA of the head commit the caller reviewed. When set, the decision is recorded only if the Trail branch's head is still this commit, and it is recorded on this commit; otherwise the request fails with 409 approval_head_mismatch, 422 head_unresolved when the branch has no head, or 503 service_unavailable when the head cannot be read right now. Omitted records the decision on whatever the head is. */
   expected_head_sha?: string | undefined;

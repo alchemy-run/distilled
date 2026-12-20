@@ -29,7 +29,7 @@ const TELEMETRY = {
 } as const;
 
 /** Type of rule set. */
-export type RuleSetRuleSetType = "RULE_SET_TYPE_UNSPECIFIED" | "CORE" | "YA" | "ML";
+export type RuleSetRuleSetType = "RULE_SET_TYPE_UNSPECIFIED" | "CORE" | "YA" | "ML" | (string & {});
 /** A RuleSet object. Determines name and version of rule set. */
 export interface RuleSet {
   /** Name of rule set. */
@@ -37,7 +37,7 @@ export interface RuleSet {
   /** Version of rule set. */
   version?: string | undefined;
   /** Type of rule set. */
-  type?: RuleSetRuleSetType | (string & {}) | undefined;
+  type?: RuleSetRuleSetType | undefined;
   /** ID of rule set. */
   id?: string | undefined;
 }
@@ -344,14 +344,18 @@ export interface WafProfileExclusionRule {
 }
 export type WafProfileExclusionRuleList = Array<WafProfileExclusionRule>;
 /** Action to perform if maximum size of body exceeded. */
-export type WafProfileAnalyzeRequestBodyAction = "ACTION_UNSPECIFIED" | "IGNORE" | "DENY";
+export type WafProfileAnalyzeRequestBodyAction =
+  | "ACTION_UNSPECIFIED"
+  | "IGNORE"
+  | "DENY"
+  | (string & {});
 export interface WafProfileAnalyzeRequestBody {
   /** Possible to turn analyzer on and turn if off. */
   isEnabled?: boolean | undefined;
   /** Maximum size of body to pass to analyzer. In kilobytes. */
   sizeLimit?: string | undefined;
   /** Action to perform if maximum size of body exceeded. */
-  sizeLimitAction?: WafProfileAnalyzeRequestBodyAction | (string & {}) | undefined;
+  sizeLimitAction?: WafProfileAnalyzeRequestBodyAction | undefined;
 }
 export interface WafProfileWafProfileRuleSetWafProfileCoreRuleSet {
   /** Rule set. */
@@ -366,12 +370,13 @@ export type WafProfileWafProfileRuleSetRuleGroupAction =
   | "ACTION_UNSPECIFIED"
   | "DENY"
   | "LOG"
-  | "IGNORE";
+  | "IGNORE"
+  | (string & {});
 export interface WafProfileWafProfileRuleSetRuleGroup {
   /** ID of the rule group. */
   id?: string | undefined;
   /** Action to perfome on rule group match. */
-  action?: WafProfileWafProfileRuleSetRuleGroupAction | (string & {}) | undefined;
+  action?: WafProfileWafProfileRuleSetRuleGroupAction | undefined;
   /** Anomaly score. */
   inboundAnomalyScore?: string | undefined;
   /** Determines is it rule group enabled or not. */
@@ -390,7 +395,8 @@ export type WafProfileWafProfileRuleSetWafProfileMlRuleSet =
 export type WafProfileWafProfileRuleSetRuleSetAction =
   | "RULE_SET_ACTION_UNSPECIFIED"
   | "DENY"
-  | "CAPTCHA";
+  | "CAPTCHA"
+  | (string & {});
 export interface WafProfileWafProfileRuleSet {
   /** Core rule set settings. See [Basic rule set](/docs/smartwebsecurity/concepts/waf#rules-set) for details. */
   coreRuleSet?: WafProfileWafProfileRuleSetWafProfileCoreRuleSet | undefined;
@@ -403,7 +409,7 @@ export interface WafProfileWafProfileRuleSet {
   /** Determines is it rule set enabled or not. */
   isEnabled?: boolean | undefined;
   /** Action to perfome on rule set match. */
-  action?: WafProfileWafProfileRuleSetRuleSetAction | (string & {}) | undefined;
+  action?: WafProfileWafProfileRuleSetRuleSetAction | undefined;
 }
 export type WafProfileWafProfileRuleSetList = Array<WafProfileWafProfileRuleSet>;
 export interface CreateWafProfileRequest {

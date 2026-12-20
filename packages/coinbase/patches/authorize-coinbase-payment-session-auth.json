@@ -1,0 +1,9 @@
+{
+  "description": "The spec gives authorizeCoinbasePaymentSession `security: []`, but its own description says \"Requires a Coinbase OAuth Bearer token with the `coinbase:stablecoins:payment-create` scope\", and the Pay with Coinbase guide sends `Authorization: Bearer <access_token>` on it (https://docs.cdp.coinbase.com/api-reference/v2/rest-api/payment-sessions/authorize-a-payment-session-with-a-coinbase-account, https://docs.cdp.coinbase.com/payments/payment-acceptance/pay-with-coinbase). The endpoint is not public, so this removes the empty auth mark.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.coinbase.cdp#AuthorizeCoinbasePaymentSession/traits/smithy.api#auth"
+    }
+  ]
+}

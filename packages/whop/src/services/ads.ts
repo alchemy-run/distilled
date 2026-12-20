@@ -527,7 +527,7 @@ export interface CreateAdRequestReferenceFilesItem {
   /** Uploaded file ID, prefixed `file_`. */
   id: string;
 }
-/** Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad. */
+/** Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad. */
 export type CreateAdRequestReferenceFilesList = Array<CreateAdRequestReferenceFilesItem>;
 export interface CreateAdRequest {
   /** The account to create an inline `ad_group.ad_campaign` under. Defaults to the account-scoped key's own account. */
@@ -546,7 +546,7 @@ export interface CreateAdRequest {
   headlines?: CreateAdRequestHeadlinesList | undefined;
   /** The primary text shown in the ad body. Several entries make text variations. */
   primary_texts?: CreateAdRequestPrimaryTextsList | undefined;
-  /** Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad. */
+  /** Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad. */
   reference_files?: CreateAdRequestReferenceFilesList | undefined;
   /** The display name of the ad. */
   title?: string | undefined;
@@ -580,8 +580,12 @@ export type CreateAdStatsRequestBreakdownsList = Array<CreateAdStatsRequestBreak
 export interface CreateAdStatsRequest {
   /** The ad's ID, prefixed `ad_`: the campaign's ad or the runner's copy of it. */
   ad_id: string;
+  /** The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send `null` when it runs without one. */
+  bid_cap?: unknown | null | undefined;
   /** The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more. */
   breakdowns?: CreateAdStatsRequestBreakdownsList | undefined;
+  /** The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one. */
+  cost_cap?: unknown | null | undefined;
   /** Start of the hour, on the hour, for an hour that has already started. */
   hour_started_at: string;
   /** The ad's impressions in the hour so far. Zero when left out. */
@@ -591,14 +595,6 @@ export interface CreateAdStatsRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
-/** What the hour is broken down by. */
-export type AdStatBreakdownDimension =
-  | "age"
-  | "gender"
-  | "country"
-  | "device"
-  | "operating_system"
-  | "placement";
 export interface Money {
   /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
   amount: string;
@@ -609,6 +605,14 @@ export interface Money {
   /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
   display_decimals: number;
 }
+/** What the hour is broken down by. */
+export type AdStatBreakdownDimension =
+  | "age"
+  | "gender"
+  | "country"
+  | "device"
+  | "operating_system"
+  | "placement";
 export interface AdStatBreakdown {
   /** What the hour is broken down by. */
   dimension: AdStatBreakdownDimension;
@@ -627,9 +631,13 @@ export interface AdStat {
   ad_group_id: string;
   /** The ad's ID, prefixed `ad_`, as sent. */
   ad_id: string;
+  /** The bid cap the runner last reported for the ad. `null` when it reported none. */
+  bid_cap: Money | null;
   breakdowns: AdStatBreakdownsList;
   /** Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown. */
   clicks: number;
+  /** The cost cap the runner last reported for the ad. `null` when it reported none. */
+  cost_cap: Money | null;
   /** Start of the hour, as an ISO 8601 timestamp. */
   hour_started_at: string;
   /** The ad's impressions in the hour. */
@@ -916,7 +924,7 @@ export type UpdateAdRequestPrimaryTextsItem = CreateAdRequestDescriptionsItem;
 /** The primary text shown in the ad body. Several entries make text variations. */
 export type UpdateAdRequestPrimaryTextsList = Array<CreateAdRequestDescriptionsItem>;
 export type UpdateAdRequestReferenceFilesItem = CreateAdRequestReferenceFilesItem;
-/** Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them. */
+/** Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them. */
 export type UpdateAdRequestReferenceFilesList = Array<CreateAdRequestReferenceFilesItem>;
 export interface UpdateAdRequest {
   /** The ad ID. */
@@ -931,7 +939,7 @@ export interface UpdateAdRequest {
   headlines?: UpdateAdRequestHeadlinesList | undefined;
   /** The primary text shown in the ad body. Several entries make text variations. */
   primary_texts?: UpdateAdRequestPrimaryTextsList | undefined;
-  /** Files that give context for the ad, such as a brief, product photos, or brand guidelines. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them. */
+  /** Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them. */
   reference_files?: UpdateAdRequestReferenceFilesList | undefined;
   /** The display name of the ad. */
   title?: string | undefined;
@@ -994,7 +1002,7 @@ export const createAd: API.OperationMethod<CreateAdRequest, Ad, CreateAdError, W
   }));
 
 export type CreateAdStatsError = Forbidden | NotFound | Conflict | WhopOpError;
-/** Create ad stats Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. The spend is recorded and credited as sent, with no markup added. Send it with any markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404. */
+/** Create ad stats Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. The spend is recorded and credited as sent, with no markup added. Send it with any markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404. */
 export const createAdStats: API.OperationMethod<
   CreateAdStatsRequest,
   AdStat,
@@ -1650,7 +1658,9 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ad_id: S.String,
+          bid_cap: S.optional(S.NullOr(S.Unknown)),
           breakdowns: S.optional(__S(449, __c14, 1)),
+          cost_cap: S.optional(S.NullOr(S.Unknown)),
           hour_started_at: S.String,
           impressions: S.optional(S.Unknown),
           spend: S.Unknown,
@@ -1685,8 +1695,10 @@ function __c14(j: number): any {
           ad_campaign_id: S.String,
           ad_group_id: S.String,
           ad_id: S.String,
+          bid_cap: S.NullOr(__S(451, __c14, 3)),
           breakdowns: __S(453, __c14, 5),
           clicks: S.Number,
+          cost_cap: S.NullOr(__S(451, __c14, 3)),
           hour_started_at: S.String,
           impressions: S.Number,
           spend: __S(451, __c14, 3),

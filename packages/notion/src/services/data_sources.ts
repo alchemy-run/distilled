@@ -1206,15 +1206,15 @@ export interface PropertyFilterCase6 {
   property: string;
   type?: string | undefined;
 }
-export type RelativeDateValue =
+export type DateOrRelativeDate =
   | "today"
   | "tomorrow"
   | "yesterday"
   | "one_week_ago"
   | "one_week_from_now"
   | "one_month_ago"
-  | "one_month_from_now";
-export type DateOrRelativeDate = string | RelativeDateValue;
+  | "one_month_from_now"
+  | (string & {});
 export interface DatePropertyFilterCase0Case0 {
   equals: DateOrRelativeDate;
 }
@@ -1270,9 +1270,16 @@ export interface PropertyFilterCase7 {
   property: string;
   type?: string | undefined;
 }
-export type PeoplePropertyFilterCase0Case0 = TextPropertyFilterCase0Case2;
-export type PeoplePropertyFilterCase0Case1 = TextPropertyFilterCase0Case3;
-export type PeoplePropertyFilterCase0 = TextPropertyFilterCase0Case2 | TextPropertyFilterCase0Case3;
+export type PersonIdOrMe = "me" | (string & {});
+export interface PeoplePropertyFilterCase0Case0 {
+  contains: PersonIdOrMe;
+}
+export interface PeoplePropertyFilterCase0Case1 {
+  does_not_contain: PersonIdOrMe;
+}
+export type PeoplePropertyFilterCase0 =
+  | PeoplePropertyFilterCase0Case0
+  | PeoplePropertyFilterCase0Case1;
 export type PeoplePropertyFilter = PeoplePropertyFilterCase0 | ExistencePropertyFilter;
 export interface PropertyFilterCase8 {
   people: PeoplePropertyFilter;
@@ -1769,6 +1776,8 @@ export interface RelationArrayBasedPropertyValueResponse {
   /** Always `relation` */
   type: string;
   relation: RelationArrayBasedPropertyValueResponseRelationList;
+  /** Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements. */
+  has_more?: boolean | undefined;
 }
 export type ArrayBasedPropertyValueResponse =
   | TitleArrayBasedPropertyValueResponse
@@ -1816,6 +1825,8 @@ export interface PagePropertyValueWithIdResponse {
   rich_text?: PagePropertyValueWithIdResponseRichTextList | undefined;
   people?: PagePropertyValueWithIdResponsePeopleList | undefined;
   relation?: PagePropertyValueWithIdResponseRelationList | undefined;
+  /** Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements. */
+  has_more?: boolean | undefined;
   rollup?: PartialRollupValueResponse | undefined;
 }
 /** Property values of this page. */

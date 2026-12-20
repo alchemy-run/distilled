@@ -1757,7 +1757,7 @@ function __c12(j: number): any {
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
           gatewayId: S.String.pipe(T.Label()),
-          label_selector: S.optional(__S(368, __c23, 0).pipe(T.Query())),
+          label_selector: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1784,7 +1784,7 @@ function __c13(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
-          label_selector: S.optional(__S(368, __c23, 0).pipe(T.Query())),
+          label_selector: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",

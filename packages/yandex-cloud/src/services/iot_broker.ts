@@ -107,7 +107,8 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
+  | "FATAL"
+  | (string & {});
 export interface LogOptions {
   /** Entry should be written to log group resolved by ID. */
   logGroupId?: string | undefined;
@@ -116,7 +117,7 @@ export interface LogOptions {
   /** Is logging from broker disabled. */
   disabled?: boolean | undefined;
   /** Minimum log entry level. See [LogLevel.Level] for details. */
-  minLevel?: LogLevelLevel | (string & {}) | undefined;
+  minLevel?: LogLevelLevel | undefined;
 }
 export interface CreateBrokerRequest {
   /** ID of the folder to create a broker in. To get a folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
@@ -234,7 +235,12 @@ export interface GetBrokerRequest {
   /** ID of the broker to return. To get a broker ID make a [BrokerService.List] request. */
   brokerId: string;
 }
-export type BrokerStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING";
+export type BrokerStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | (string & {});
 export interface GetBrokerResponse {
   /** ID of the broker. */
   id: string;

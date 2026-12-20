@@ -1729,8 +1729,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           qnaId: S.String.pipe(T.Label()),
-          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/search/qnas/{qnaId}", code: 200 })),
       ).annotate({ identifier: "GetQnasRequest" });
   }
@@ -1740,8 +1740,8 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/search", code: 200 })),
       ).annotate({ identifier: "GetSearchEntityRequest" });
   }
@@ -1767,9 +1767,9 @@ function __c11(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(864, __c27, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(864, __c27, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/search/acronyms", code: 200 })),
       ).annotate({ identifier: "ListAcronymsRequest" });
@@ -1795,9 +1795,9 @@ function __c12(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(864, __c27, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(864, __c27, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/search/bookmarks", code: 200 })),
       ).annotate({ identifier: "ListBookmarksRequest" });
@@ -1823,9 +1823,9 @@ function __c13(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(864, __c27, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(864, __c27, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/search/qnas", code: 200 })),
       ).annotate({ identifier: "ListQnasRequest" });
@@ -2244,8 +2244,8 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           acronymId: S.String.pipe(T.Label()),
-          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/search/acronyms/{acronymId}", code: 200 })),
       ).annotate({ identifier: "GetAcronymsRequest" });
   }
@@ -2273,8 +2273,8 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bookmarkId: S.String.pipe(T.Label()),
-          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(864, __c27, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(864, __c27, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/search/bookmarks/{bookmarkId}", code: 200 })),
       ).annotate({ identifier: "GetBookmarksRequest" });
   }

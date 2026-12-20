@@ -90,6 +90,7 @@ const spec: SdkSpec = {
     serviceErrors: "VercelServiceErrors",
     protocol: "VercelProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "VercelPublicProtocol", contextType: "VercelPublicOpContext" },
   },
 
   // `effect/Redacted` is only referenced by modules with sensitive members —

@@ -1176,6 +1176,7 @@ export interface SessionConfiguration {
 export interface StreamingConfiguration {
   enableResponseStreaming?: boolean | undefined;
 }
+export type ListingFailureMode = "FAIL_FAST" | "SKIP_FAILED" | (string & {});
 export interface MCPGatewayConfiguration {
   supportedVersions?: string[] | undefined;
   instructions?: redacted.Redacted<string> | undefined;
@@ -1183,6 +1184,7 @@ export interface MCPGatewayConfiguration {
   sessionConfiguration?: SessionConfiguration | undefined;
   streamingConfiguration?: StreamingConfiguration | undefined;
   disableMcpListToolsPagination?: boolean | undefined;
+  listingFailureMode?: ListingFailureMode | undefined;
 }
 export type GatewayProtocolConfiguration = { mcp: MCPGatewayConfiguration };
 export type AuthorizerType =
@@ -1730,12 +1732,14 @@ export type OAuthGrantType =
   | "TOKEN_EXCHANGE"
   | (string & {});
 export type OAuthDefaultReturnUrl = string;
+export type OAuthEnableScopeDiscovery = boolean;
 export interface OAuthCredentialProvider {
   providerArn: string;
   scopes: string[];
   customParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   grantType?: OAuthGrantType | undefined;
   defaultReturnUrl?: string | undefined;
+  enableScopeDiscovery?: boolean | undefined;
 }
 export type ApiKeyCredentialProviderArn = string;
 export type ApiKeyCredentialParameterName = string;
@@ -2872,6 +2876,10 @@ export interface OnBehalfOfTokenExchangeConfigType {
   tokenExchangeGrantTypeConfig?: TokenExchangeGrantTypeConfigType | undefined;
   onBehalfOfAuthenticationConfig?: OnBehalfOfAuthenticationConfig | undefined;
 }
+export type RefreshBeforeExpirySeconds = number;
+export interface TokenRefreshConfigType {
+  refreshBeforeExpirySeconds: number;
+}
 export type ClientAuthenticationMethodType =
   | "CLIENT_SECRET_BASIC"
   | "CLIENT_SECRET_POST"
@@ -2899,6 +2907,7 @@ export interface CustomOauth2ProviderConfigInput {
   clientSecretConfig?: SecretReference | undefined;
   clientSecretSource?: SecretSourceType | undefined;
   onBehalfOfTokenExchangeConfig?: OnBehalfOfTokenExchangeConfigType | undefined;
+  tokenRefreshConfig?: TokenRefreshConfigType | undefined;
   clientAuthenticationMethod?: ClientAuthenticationMethodType | undefined;
   privateKeyJwtConfig?: PrivateKeyJwtConfig | undefined;
   privateEndpoint?: PrivateEndpoint | undefined;
@@ -3070,6 +3079,7 @@ export interface CustomOauth2ProviderConfigOutput {
   oauthDiscovery: Oauth2Discovery;
   clientId?: string | undefined;
   onBehalfOfTokenExchangeConfig?: OnBehalfOfTokenExchangeConfigType | undefined;
+  tokenRefreshConfig?: TokenRefreshConfigType | undefined;
   clientAuthenticationMethod?: ClientAuthenticationMethodType | undefined;
   privateEndpoint?: PrivateEndpoint | undefined;
   privateEndpointOverrides?: PrivateEndpointOverride[] | undefined;
@@ -16074,7 +16084,7 @@ function __c114(j: number): any {
           credentialProviderVendor: S.String,
           credentialProviderArn: S.String,
           callbackUrl: S.optional(S.String),
-          oauth2ProviderConfigOutput: __S(5514, __c172, 10),
+          oauth2ProviderConfigOutput: __S(5515, __c172, 11),
           createdTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           lastUpdatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           status: S.optional(S.String),
@@ -17178,6 +17188,7 @@ function __c147(j: number): any {
           sessionConfiguration: S.optional(__S(4704, __c147, 0)),
           streamingConfiguration: S.optional(__S(4705, __c147, 1)),
           disableMcpListToolsPagination: S.optional(S.Boolean),
+          listingFailureMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "MCPGatewayConfiguration" });
     case 3:
@@ -17510,6 +17521,7 @@ function __c153(j: number): any {
           customParameters: S.optional(__S(4864, __c152, 0)),
           grantType: S.optional(S.String),
           defaultReturnUrl: S.optional(S.String),
+          enableScopeDiscovery: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OAuthCredentialProvider" });
     case 1:
@@ -18591,7 +18603,7 @@ function __c170(j: number): any {
           name: S.String,
           credentialProviderArn: S.String,
           callbackUrl: S.optional(S.String),
-          oauth2ProviderConfigOutput: S.optional(__S(5514, __c172, 10)),
+          oauth2ProviderConfigOutput: S.optional(__S(5515, __c172, 11)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateOauth2CredentialProviderResponse" });
@@ -18608,8 +18620,9 @@ function __c171(j: number): any {
           clientSecretConfig: S.optional(__S(4064, __c127, 0)),
           clientSecretSource: S.optional(S.String),
           onBehalfOfTokenExchangeConfig: S.optional(__S(5508, __c172, 4)),
+          tokenRefreshConfig: S.optional(__S(5509, __c172, 5)),
           clientAuthenticationMethod: S.optional(S.String),
-          privateKeyJwtConfig: S.optional(__S(5511, __c172, 7)),
+          privateKeyJwtConfig: S.optional(__S(5512, __c172, 8)),
           privateEndpoint: S.optional(__S(3426, __c107, 2)),
           privateEndpointOverrides: S.optional(__S(3457, __c108, 1)),
           certificateConfigurations: S.optional(__S(3429, __c107, 5)),
@@ -18697,48 +18710,53 @@ function __c172(j: number): any {
         }),
       ).annotate({ identifier: "OnBehalfOfTokenExchangeConfigType" });
     case 5:
+      return S.suspend(() => S.Struct({ refreshBeforeExpirySeconds: S.Number })).annotate({
+        identifier: "TokenRefreshConfigType",
+      });
+    case 6:
       return S.suspend(() => S.Struct({ kmsKeyArn: S.String })).annotate({
         identifier: "KmsKeySourceType",
       });
-    case 6:
-      return S.Union([/*@__PURE__*/ S.Struct({ kmsKeySource: __S(5509, __c172, 5) })]);
     case 7:
+      return S.Union([/*@__PURE__*/ S.Struct({ kmsKeySource: __S(5510, __c172, 6) })]);
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          privateKeySource: S.optional(__S(5510, __c172, 6)),
+          privateKeySource: S.optional(__S(5511, __c172, 7)),
           signingAlgorithm: S.optional(S.String),
           additionalHeaderClaims: S.optional(__S(4864, __c152, 0)),
           additionalPayloadClaims: S.optional(__S(4864, __c152, 0)),
         }),
       ).annotate({ identifier: "PrivateKeyJwtConfig" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           oauthDiscovery: __S(5505, __c172, 1),
           clientId: S.optional(S.String),
           onBehalfOfTokenExchangeConfig: S.optional(__S(5508, __c172, 4)),
+          tokenRefreshConfig: S.optional(__S(5509, __c172, 5)),
           clientAuthenticationMethod: S.optional(S.String),
           privateEndpoint: S.optional(__S(3426, __c107, 2)),
           privateEndpointOverrides: S.optional(__S(3457, __c108, 1)),
           certificateConfigurations: S.optional(__S(3429, __c107, 5)),
-          privateKeyJwtConfig: S.optional(__S(5511, __c172, 7)),
+          privateKeyJwtConfig: S.optional(__S(5512, __c172, 8)),
         }),
       ).annotate({ identifier: "CustomOauth2ProviderConfigOutput" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({ oauthDiscovery: __S(5505, __c172, 1), clientId: S.optional(S.String) }),
       ).annotate({ identifier: "GoogleOauth2ProviderConfigOutput" });
-    case 10:
+    case 11:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ customOauth2ProviderConfig: __S(5512, __c172, 8) }),
-        /*@__PURE__*/ S.Struct({ googleOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ githubOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ slackOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ salesforceOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ microsoftOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ atlassianOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ linkedinOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ includedOauth2ProviderConfig: __S(5513, __c172, 9) }),
+        /*@__PURE__*/ S.Struct({ customOauth2ProviderConfig: __S(5513, __c172, 9) }),
+        /*@__PURE__*/ S.Struct({ googleOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ githubOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ slackOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ salesforceOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ microsoftOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ atlassianOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ linkedinOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ includedOauth2ProviderConfig: __S(5514, __c172, 10) }),
       ]);
   }
 }
@@ -20876,7 +20894,7 @@ function __c249(j: number): any {
           credentialProviderArn: S.String,
           credentialProviderVendor: S.String,
           callbackUrl: S.optional(S.String),
-          oauth2ProviderConfigOutput: __S(5514, __c172, 10),
+          oauth2ProviderConfigOutput: __S(5515, __c172, 11),
           createdTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           lastUpdatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           status: S.optional(S.String),

@@ -122,11 +122,15 @@ export type RecommendedActionWebsitePreviewPagePathsList = Array<string>;
 export interface RecommendedActionWebsitePreview {
   /** App ID of the website, prefixed `app_`. */
   app_id: string;
+  /** Name of the arm the drafted build shows its change under. `null` when the change shows to every visitor. */
+  arm: string | null;
   /** App build ID of the live build the draft was made from, prefixed `apbu_`. `null` when the website has no live build. */
   base_build_id: string | null;
   changed_resources: RecommendedActionWebsitePreviewChangedResourcesList;
   /** App build ID of the drafted build, prefixed `apbu_`. */
   draft_build_id: string;
+  /** Flag key of the experiment the drafted build gates its change on. `null` when the change shows to every visitor. */
+  flag_key: string | null;
   page_paths: RecommendedActionWebsitePreviewPagePathsList;
   /** Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor. */
   traffic_percent: number | null;
@@ -290,19 +294,37 @@ export type RecommendedActionType =
   | "save_cancelling_members"
   | "cross_sell_after_first_purchase"
   | "nurture_captured_leads"
+  | "welcome_new_members"
+  | "encourage_lesson_progress"
+  | "follow_up_refunds"
+  | "respond_to_disputes"
+  | "acknowledge_resolution_cases"
+  | "follow_up_decided_cases"
+  | "announce_new_invoices"
+  | "collect_past_due_invoices"
+  | "thank_invoice_payers"
   | "improve_landing_page"
   | "fix_broken_website"
+  | "fix_conversion_tracking"
+  | "track_buyer_intent"
+  | "preserve_ad_attribution"
   | "improve_seo"
   | "improve_site_speed"
+  | "generate_blog_posts"
   | "create_website"
   | "add_seasonal_campaign"
   | "add_order_bump"
   | "add_lead_capture"
   | "add_competitor_comparison"
+  | "add_annual_plan"
+  | "add_payment_plan"
+  | "add_free_trial"
+  | "add_social_proof"
   | "optimize_checkout"
   | "add_payment_method"
   | "make_checkout_onbrand"
-  | "create_and_launch_ad_campaign";
+  | "create_and_launch_ad_campaign"
+  | "refresh_ad_creative";
 /** Where the step is in the run. `pending` until the run sends it. `skipped` means an earlier step failed, so this step was not sent. */
 export type RecommendedActionWorkflowStepStatus =
   | "pending"

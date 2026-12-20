@@ -8,6 +8,8 @@ import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
   CloudflareProtocol,
   CloudflarePaginatedProtocol,
+  CloudflarePublicProtocol,
+  type CloudflarePublicOpContext,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -1371,13 +1373,13 @@ export const getPolicyEmailDetails: API.OperationMethod<
   GetPolicyEmailDetailsRequest,
   GetPolicyEmailDetailsResponse,
   GetPolicyEmailDetailsError,
-  CloudflareOpContext
+  CloudflarePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c16, 0) as any as S.Schema<GetPolicyEmailDetailsRequest>,
   output: __S(129, __c16, 1) as any as S.Schema<GetPolicyEmailDetailsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
+  protocol: CloudflarePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPolicyEmailDetails",
@@ -1559,13 +1561,13 @@ export const unsubscribePolicyEmail: API.OperationMethod<
   UnsubscribePolicyEmailRequest,
   UnsubscribePolicyEmailResponse,
   UnsubscribePolicyEmailError,
-  CloudflareOpContext
+  CloudflarePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c26, 0) as any as S.Schema<UnsubscribePolicyEmailRequest>,
   output: __S(209, __c26, 1) as any as S.Schema<UnsubscribePolicyEmailResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
+  protocol: CloudflarePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UnsubscribePolicyEmail",

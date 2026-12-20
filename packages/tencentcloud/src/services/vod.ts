@@ -5797,6 +5797,57 @@ export interface CloneViralTask {
   SessionContext?: string | undefined;
   SessionId?: string | undefined;
 }
+export interface FaceSwapPerson {
+  SrcImages: StringList;
+  DstImage: string;
+}
+export type FaceSwapPersonList = Array<FaceSwapPerson>;
+export type VideoFaceSwapOutputConfig = AigcVideoRedrawOutputConfig;
+export interface VideoFaceSwapInput {
+  Url?: string | undefined;
+  Persons?: FaceSwapPersonList | undefined;
+  OutputConfig?: AigcVideoRedrawOutputConfig | undefined;
+}
+export type VideoFaceSwapOutputFileInfo = AigcImageTaskOutputFileInfo;
+export type VideoFaceSwapOutputFileInfoList = Array<AigcImageTaskOutputFileInfo>;
+export interface VideoFaceSwapOutput {
+  FileInfos?: VideoFaceSwapOutputFileInfoList | undefined;
+}
+export interface VideoFaceSwap {
+  TaskId?: string | undefined;
+  Status?: string | undefined;
+  ErrCode?: number | undefined;
+  ErrCodeExt?: string | undefined;
+  Message?: string | undefined;
+  Progress?: number | undefined;
+  Input?: VideoFaceSwapInput | undefined;
+  Output?: VideoFaceSwapOutput | undefined;
+  SessionId?: string | undefined;
+  SessionContext?: string | undefined;
+}
+export type VideoCharacterSwapOutputConfig = AigcVideoRedrawOutputConfig;
+export interface VideoCharacterSwapInput {
+  Url?: string | undefined;
+  CharacterUrl?: string | undefined;
+  OutputConfig?: AigcVideoRedrawOutputConfig | undefined;
+}
+export type VideoCharacterSwapOutputFileInfo = AigcImageTaskOutputFileInfo;
+export type VideoCharacterSwapOutputFileInfoList = Array<AigcImageTaskOutputFileInfo>;
+export interface VideoCharacterSwapOutput {
+  FileInfos?: VideoCharacterSwapOutputFileInfoList | undefined;
+}
+export interface VideoCharacterSwap {
+  TaskId?: string | undefined;
+  Status?: string | undefined;
+  ErrCode?: number | undefined;
+  ErrCodeExt?: string | undefined;
+  Message?: string | undefined;
+  Progress?: number | undefined;
+  Input?: VideoCharacterSwapInput | undefined;
+  Output?: VideoCharacterSwapOutput | undefined;
+  SessionId?: string | undefined;
+  SessionContext?: string | undefined;
+}
 export interface DescribeTaskDetailResponse {
   TaskType?: string | undefined;
   Status?: string | undefined;
@@ -5849,6 +5900,8 @@ export interface DescribeTaskDetailResponse {
   DNATask?: DNATask | undefined;
   SearchMediaBySemanticsAsync?: SearchMediaBySemanticsAsync | undefined;
   CloneViralTask?: CloneViralTask | undefined;
+  VideoFaceSwapTask?: VideoFaceSwap | undefined;
+  VideoCharacterSwapTask?: VideoCharacterSwap | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTasksRequest {
@@ -7790,6 +7843,22 @@ export interface VerifyDomainRecordResponse {
   Result?: boolean | undefined;
   RequestId?: string | undefined;
 }
+export interface VideoCharacterSwapRequest {
+  Url: string;
+  CharacterUrl: string;
+  SubAppId?: number | undefined;
+  OutputConfig?: AigcVideoRedrawOutputConfig | undefined;
+  SessionId?: string | undefined;
+  SessionContext?: string | undefined;
+  TasksPriority?: number | undefined;
+  ExtInfo?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface VideoCharacterSwapResponse {
+  TaskId?: string | undefined;
+  RequestId?: string | undefined;
+}
 export interface VideoDepthEstimationOutputConfig {
   StorageMode?: string | null | undefined;
   MediaName?: string | null | undefined;
@@ -7808,6 +7877,22 @@ export interface VideoDepthEstimationRequest {
   region?: string | undefined;
 }
 export interface VideoDepthEstimationResponse {
+  TaskId?: string | undefined;
+  RequestId?: string | undefined;
+}
+export interface VideoFaceSwapRequest {
+  Url: string;
+  Persons: FaceSwapPersonList;
+  SubAppId?: number | undefined;
+  OutputConfig?: AigcVideoRedrawOutputConfig | undefined;
+  SessionId?: string | undefined;
+  SessionContext?: string | undefined;
+  TasksPriority?: number | undefined;
+  ExtInfo?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface VideoFaceSwapResponse {
   TaskId?: string | undefined;
   RequestId?: string | undefined;
 }
@@ -7863,8 +7948,8 @@ export const cloneVoiceAsync: API.OperationMethod<
   CloneVoiceAsyncError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<CloneVoiceAsyncRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<CloneVoiceAsyncResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<CloneVoiceAsyncRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CloneVoiceAsyncResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7880,8 +7965,8 @@ export const cloneVoiceSync: API.OperationMethod<
   CloneVoiceSyncError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<CloneVoiceSyncRequest>,
-  output: __S(7041, __c220, 1) as any as S.Schema<CloneVoiceSyncResponse>,
+  input: __S(7168, __c224, 0) as any as S.Schema<CloneVoiceSyncRequest>,
+  output: __S(7169, __c224, 1) as any as S.Schema<CloneVoiceSyncResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7897,8 +7982,8 @@ export const commitUpload: API.OperationMethod<
   CommitUploadError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<CommitUploadRequest>,
-  output: __S(7937, __c248, 1) as any as S.Schema<CommitUploadResponse>,
+  input: __S(8064, __c252, 0) as any as S.Schema<CommitUploadRequest>,
+  output: __S(8065, __c252, 1) as any as S.Schema<CommitUploadResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7914,8 +7999,8 @@ export const composeMedia: API.OperationMethod<
   ComposeMediaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8512, __c266, 0) as any as S.Schema<ComposeMediaRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<ComposeMediaResponse>,
+  input: __S(8640, __c270, 0) as any as S.Schema<ComposeMediaRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<ComposeMediaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7931,7 +8016,7 @@ export const confirmEvents: API.OperationMethod<
   ConfirmEventsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9024, __c282, 0) as any as S.Schema<ConfirmEventsRequest>,
+  input: __S(9152, __c286, 0) as any as S.Schema<ConfirmEventsRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ConfirmEventsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -7948,8 +8033,8 @@ export const createAdaptiveDynamicStreamingTemplate: API.OperationMethod<
   CreateAdaptiveDynamicStreamingTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9376, __c293, 0) as any as S.Schema<CreateAdaptiveDynamicStreamingTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateAdaptiveDynamicStreamingTemplateResponse>,
+  input: __S(9504, __c297, 0) as any as S.Schema<CreateAdaptiveDynamicStreamingTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateAdaptiveDynamicStreamingTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7965,8 +8050,8 @@ export const createAIAnalysisTemplate: API.OperationMethod<
   CreateAIAnalysisTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9984, __c312, 0) as any as S.Schema<CreateAIAnalysisTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateAIAnalysisTemplateResponse>,
+  input: __S(10112, __c316, 0) as any as S.Schema<CreateAIAnalysisTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateAIAnalysisTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -7982,8 +8067,8 @@ export const createAigcAdvancedCustomElement: API.OperationMethod<
   CreateAigcAdvancedCustomElementError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10400, __c325, 0) as any as S.Schema<CreateAigcAdvancedCustomElementRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<CreateAigcAdvancedCustomElementResponse>,
+  input: __S(10528, __c329, 0) as any as S.Schema<CreateAigcAdvancedCustomElementRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CreateAigcAdvancedCustomElementResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8017,7 +8102,7 @@ export const createAigcAudioClone: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<CreateAigcAudioCloneRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<CreateAigcAudioCloneResponse>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CreateAigcAudioCloneResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8034,7 +8119,7 @@ export const createAigcAudioTask: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<CreateAigcAudioTaskRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<CreateAigcAudioTaskResponse>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CreateAigcAudioTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8068,7 +8153,7 @@ export const createAigcCustomVoice: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2112, __c66, 0) as any as S.Schema<CreateAigcCustomVoiceRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<CreateAigcCustomVoiceResponse>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CreateAigcCustomVoiceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8085,7 +8170,7 @@ export const createAigcHunyuan3DTask: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2496, __c78, 0) as any as S.Schema<CreateAigcHunyuan3DTaskRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<CreateAigcHunyuan3DTaskResponse>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CreateAigcHunyuan3DTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8101,8 +8186,8 @@ export const createAigcImageTask: API.OperationMethod<
   CreateAigcImageTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<CreateAigcImageTaskRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<CreateAigcImageTaskResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<CreateAigcImageTaskRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CreateAigcImageTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8118,7 +8203,7 @@ export const createAigcQuota: API.OperationMethod<
   CreateAigcQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<CreateAigcQuotaRequest>,
+  input: __S(3904, __c122, 0) as any as S.Schema<CreateAigcQuotaRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<CreateAigcQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8135,8 +8220,8 @@ export const createAigcSubject: API.OperationMethod<
   CreateAigcSubjectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<CreateAigcSubjectRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<CreateAigcSubjectResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<CreateAigcSubjectRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CreateAigcSubjectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8152,8 +8237,8 @@ export const createAigcVideoRedrawTask: API.OperationMethod<
   CreateAigcVideoRedrawTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<CreateAigcVideoRedrawTaskRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<CreateAigcVideoRedrawTaskResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<CreateAigcVideoRedrawTaskRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CreateAigcVideoRedrawTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8169,8 +8254,8 @@ export const createAigcVideoTask: API.OperationMethod<
   CreateAigcVideoTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<CreateAigcVideoTaskRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<CreateAigcVideoTaskResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<CreateAigcVideoTaskRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CreateAigcVideoTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8186,8 +8271,8 @@ export const createAIRecognitionTemplate: API.OperationMethod<
   CreateAIRecognitionTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<CreateAIRecognitionTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateAIRecognitionTemplateResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<CreateAIRecognitionTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateAIRecognitionTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8203,8 +8288,8 @@ export const createAnimatedGraphicsTemplate: API.OperationMethod<
   CreateAnimatedGraphicsTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<CreateAnimatedGraphicsTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateAnimatedGraphicsTemplateResponse>,
+  input: __S(5984, __c187, 0) as any as S.Schema<CreateAnimatedGraphicsTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateAnimatedGraphicsTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8220,8 +8305,8 @@ export const createBlindWatermarkTemplate: API.OperationMethod<
   CreateBlindWatermarkTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<CreateBlindWatermarkTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateBlindWatermarkTemplateResponse>,
+  input: __S(6336, __c198, 0) as any as S.Schema<CreateBlindWatermarkTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateBlindWatermarkTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8237,8 +8322,8 @@ export const createClass: API.OperationMethod<
   CreateClassError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<CreateClassRequest>,
-  output: __S(6657, __c208, 1) as any as S.Schema<CreateClassResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<CreateClassRequest>,
+  output: __S(6721, __c210, 1) as any as S.Schema<CreateClassResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8254,8 +8339,8 @@ export const createCLSLogset: API.OperationMethod<
   CreateCLSLogsetError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<CreateCLSLogsetRequest>,
-  output: __S(6785, __c212, 1) as any as S.Schema<CreateCLSLogsetResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<CreateCLSLogsetRequest>,
+  output: __S(6913, __c216, 1) as any as S.Schema<CreateCLSLogsetResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8271,8 +8356,8 @@ export const createCLSTopic: API.OperationMethod<
   CreateCLSTopicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<CreateCLSTopicRequest>,
-  output: __S(6817, __c213, 1) as any as S.Schema<CreateCLSTopicResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<CreateCLSTopicRequest>,
+  output: __S(6945, __c217, 1) as any as S.Schema<CreateCLSTopicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8288,10 +8373,10 @@ export const createComplexAdaptiveDynamicStreamingTask: API.OperationMethod<
   CreateComplexAdaptiveDynamicStreamingTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6852, __c214, 4) as any as S.Schema<CreateComplexAdaptiveDynamicStreamingTaskRequest>,
+  input: __S(6980, __c218, 4) as any as S.Schema<CreateComplexAdaptiveDynamicStreamingTaskRequest>,
   output: __S(
-    5088,
-    __c159,
+    5152,
+    __c161,
     0,
   ) as any as S.Schema<CreateComplexAdaptiveDynamicStreamingTaskResponse>,
   errors: [],
@@ -8309,8 +8394,8 @@ export const createContentReviewTemplate: API.OperationMethod<
   CreateContentReviewTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<CreateContentReviewTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateContentReviewTemplateResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<CreateContentReviewTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateContentReviewTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8326,8 +8411,8 @@ export const createDomainVerifyRecord: API.OperationMethod<
   CreateDomainVerifyRecordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<CreateDomainVerifyRecordRequest>,
-  output: __S(7011, __c219, 3) as any as S.Schema<CreateDomainVerifyRecordResponse>,
+  input: __S(7136, __c223, 0) as any as S.Schema<CreateDomainVerifyRecordRequest>,
+  output: __S(7139, __c223, 3) as any as S.Schema<CreateDomainVerifyRecordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8343,8 +8428,8 @@ export const createEnhanceMediaTemplate: API.OperationMethod<
   CreateEnhanceMediaTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<CreateEnhanceMediaTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateEnhanceMediaTemplateResponse>,
+  input: __S(7200, __c225, 0) as any as S.Schema<CreateEnhanceMediaTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateEnhanceMediaTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8360,8 +8445,8 @@ export const createHeadTailTemplate: API.OperationMethod<
   CreateHeadTailTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<CreateHeadTailTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateHeadTailTemplateResponse>,
+  input: __S(7328, __c229, 0) as any as S.Schema<CreateHeadTailTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateHeadTailTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8377,8 +8462,8 @@ export const createImageProcessingTemplate: API.OperationMethod<
   CreateImageProcessingTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<CreateImageProcessingTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateImageProcessingTemplateResponse>,
+  input: __S(7360, __c230, 0) as any as S.Schema<CreateImageProcessingTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateImageProcessingTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8394,8 +8479,8 @@ export const createImageSpriteTemplate: API.OperationMethod<
   CreateImageSpriteTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<CreateImageSpriteTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateImageSpriteTemplateResponse>,
+  input: __S(7424, __c232, 0) as any as S.Schema<CreateImageSpriteTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateImageSpriteTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8411,7 +8496,7 @@ export const createJustInTimeTranscodeTemplate: API.OperationMethod<
   CreateJustInTimeTranscodeTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7329, __c229, 1) as any as S.Schema<CreateJustInTimeTranscodeTemplateRequest>,
+  input: __S(7457, __c233, 1) as any as S.Schema<CreateJustInTimeTranscodeTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<CreateJustInTimeTranscodeTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8428,8 +8513,8 @@ export const createKnowledgeBase: API.OperationMethod<
   CreateKnowledgeBaseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<CreateKnowledgeBaseRequest>,
-  output: __S(7393, __c231, 1) as any as S.Schema<CreateKnowledgeBaseResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<CreateKnowledgeBaseRequest>,
+  output: __S(7521, __c235, 1) as any as S.Schema<CreateKnowledgeBaseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8445,8 +8530,8 @@ export const createLLMComprehendTemplate: API.OperationMethod<
   CreateLLMComprehendTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<CreateLLMComprehendTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateLLMComprehendTemplateResponse>,
+  input: __S(7552, __c236, 0) as any as S.Schema<CreateLLMComprehendTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateLLMComprehendTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8462,8 +8547,8 @@ export const createMPSTemplate: API.OperationMethod<
   CreateMPSTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7524, __c235, 4) as any as S.Schema<CreateMPSTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateMPSTemplateResponse>,
+  input: __S(7652, __c239, 4) as any as S.Schema<CreateMPSTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateMPSTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8479,8 +8564,8 @@ export const createPersonSample: API.OperationMethod<
   CreatePersonSampleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<CreatePersonSampleRequest>,
-  output: __S(7617, __c238, 1) as any as S.Schema<CreatePersonSampleResponse>,
+  input: __S(7744, __c242, 0) as any as S.Schema<CreatePersonSampleRequest>,
+  output: __S(7745, __c242, 1) as any as S.Schema<CreatePersonSampleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8496,7 +8581,7 @@ export const createProcedureTemplate: API.OperationMethod<
   CreateProcedureTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<CreateProcedureTemplateRequest>,
+  input: __S(7840, __c245, 0) as any as S.Schema<CreateProcedureTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<CreateProcedureTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8513,8 +8598,8 @@ export const createProcessImageAsyncTemplate: API.OperationMethod<
   CreateProcessImageAsyncTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<CreateProcessImageAsyncTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateProcessImageAsyncTemplateResponse>,
+  input: __S(8096, __c253, 0) as any as S.Schema<CreateProcessImageAsyncTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateProcessImageAsyncTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8530,8 +8615,8 @@ export const createQualityInspectTemplate: API.OperationMethod<
   CreateQualityInspectTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<CreateQualityInspectTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateQualityInspectTemplateResponse>,
+  input: __S(8192, __c256, 0) as any as S.Schema<CreateQualityInspectTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateQualityInspectTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8547,8 +8632,8 @@ export const createRebuildMediaTemplate: API.OperationMethod<
   CreateRebuildMediaTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<CreateRebuildMediaTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateRebuildMediaTemplateResponse>,
+  input: __S(8288, __c259, 0) as any as S.Schema<CreateRebuildMediaTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateRebuildMediaTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8564,8 +8649,8 @@ export const createReviewTemplate: API.OperationMethod<
   CreateReviewTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<CreateReviewTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateReviewTemplateResponse>,
+  input: __S(8320, __c260, 0) as any as S.Schema<CreateReviewTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateReviewTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8581,8 +8666,8 @@ export const createRoundPlay: API.OperationMethod<
   CreateRoundPlayError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<CreateRoundPlayRequest>,
-  output: __S(8225, __c257, 1) as any as S.Schema<CreateRoundPlayResponse>,
+  input: __S(8352, __c261, 0) as any as S.Schema<CreateRoundPlayRequest>,
+  output: __S(8353, __c261, 1) as any as S.Schema<CreateRoundPlayResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8598,8 +8683,8 @@ export const createSampleSnapshotTemplate: API.OperationMethod<
   CreateSampleSnapshotTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<CreateSampleSnapshotTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateSampleSnapshotTemplateResponse>,
+  input: __S(8416, __c263, 0) as any as S.Schema<CreateSampleSnapshotTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateSampleSnapshotTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8615,8 +8700,8 @@ export const createSceneAigcImageTask: API.OperationMethod<
   CreateSceneAigcImageTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<CreateSceneAigcImageTaskRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<CreateSceneAigcImageTaskResponse>,
+  input: __S(8448, __c264, 0) as any as S.Schema<CreateSceneAigcImageTaskRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CreateSceneAigcImageTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8632,8 +8717,8 @@ export const createSceneAigcVideoTask: API.OperationMethod<
   CreateSceneAigcVideoTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<CreateSceneAigcVideoTaskRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<CreateSceneAigcVideoTaskResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<CreateSceneAigcVideoTaskRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<CreateSceneAigcVideoTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8649,8 +8734,8 @@ export const createSnapshotByTimeOffsetTemplate: API.OperationMethod<
   CreateSnapshotByTimeOffsetTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8448, __c264, 0) as any as S.Schema<CreateSnapshotByTimeOffsetTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateSnapshotByTimeOffsetTemplateResponse>,
+  input: __S(8576, __c268, 0) as any as S.Schema<CreateSnapshotByTimeOffsetTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateSnapshotByTimeOffsetTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8666,7 +8751,7 @@ export const createStorageRegion: API.OperationMethod<
   CreateStorageRegionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<CreateStorageRegionRequest>,
+  input: __S(8608, __c269, 0) as any as S.Schema<CreateStorageRegionRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<CreateStorageRegionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8683,8 +8768,8 @@ export const createSubAppId: API.OperationMethod<
   CreateSubAppIdError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8576, __c268, 0) as any as S.Schema<CreateSubAppIdRequest>,
-  output: __S(8577, __c268, 1) as any as S.Schema<CreateSubAppIdResponse>,
+  input: __S(8704, __c272, 0) as any as S.Schema<CreateSubAppIdRequest>,
+  output: __S(8705, __c272, 1) as any as S.Schema<CreateSubAppIdResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8700,7 +8785,7 @@ export const createSuperPlayerConfig: API.OperationMethod<
   CreateSuperPlayerConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<CreateSuperPlayerConfigRequest>,
+  input: __S(8768, __c274, 0) as any as S.Schema<CreateSuperPlayerConfigRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<CreateSuperPlayerConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8717,8 +8802,8 @@ export const createTranscodeTemplate: API.OperationMethod<
   CreateTranscodeTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<CreateTranscodeTemplateRequest>,
-  output: __S(9568, __c299, 0) as any as S.Schema<CreateTranscodeTemplateResponse>,
+  input: __S(8832, __c276, 0) as any as S.Schema<CreateTranscodeTemplateRequest>,
+  output: __S(9696, __c303, 0) as any as S.Schema<CreateTranscodeTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8734,7 +8819,7 @@ export const createVodDomain: API.OperationMethod<
   CreateVodDomainError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<CreateVodDomainRequest>,
+  input: __S(8864, __c277, 0) as any as S.Schema<CreateVodDomainRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<CreateVodDomainResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8751,8 +8836,8 @@ export const createWatermarkTemplate: API.OperationMethod<
   CreateWatermarkTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8769, __c274, 1) as any as S.Schema<CreateWatermarkTemplateRequest>,
-  output: __S(8770, __c274, 2) as any as S.Schema<CreateWatermarkTemplateResponse>,
+  input: __S(8897, __c278, 1) as any as S.Schema<CreateWatermarkTemplateRequest>,
+  output: __S(8898, __c278, 2) as any as S.Schema<CreateWatermarkTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8768,7 +8853,7 @@ export const createWordSamples: API.OperationMethod<
   CreateWordSamplesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8866, __c277, 2) as any as S.Schema<CreateWordSamplesRequest>,
+  input: __S(8994, __c281, 2) as any as S.Schema<CreateWordSamplesRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<CreateWordSamplesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8785,7 +8870,7 @@ export const deleteAdaptiveDynamicStreamingTemplate: API.OperationMethod<
   DeleteAdaptiveDynamicStreamingTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8896, __c278, 0) as any as S.Schema<DeleteAdaptiveDynamicStreamingTemplateRequest>,
+  input: __S(9024, __c282, 0) as any as S.Schema<DeleteAdaptiveDynamicStreamingTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteAdaptiveDynamicStreamingTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8802,7 +8887,7 @@ export const deleteAIAnalysisTemplate: API.OperationMethod<
   DeleteAIAnalysisTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8928, __c279, 0) as any as S.Schema<DeleteAIAnalysisTemplateRequest>,
+  input: __S(9056, __c283, 0) as any as S.Schema<DeleteAIAnalysisTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteAIAnalysisTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8819,7 +8904,7 @@ export const deleteAigcAdvancedCustomElement: API.OperationMethod<
   DeleteAigcAdvancedCustomElementError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8960, __c280, 0) as any as S.Schema<DeleteAigcAdvancedCustomElementRequest>,
+  input: __S(9088, __c284, 0) as any as S.Schema<DeleteAigcAdvancedCustomElementRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteAigcAdvancedCustomElementResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8836,7 +8921,7 @@ export const deleteAigcApiToken: API.OperationMethod<
   DeleteAigcApiTokenError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8992, __c281, 0) as any as S.Schema<DeleteAigcApiTokenRequest>,
+  input: __S(9120, __c285, 0) as any as S.Schema<DeleteAigcApiTokenRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteAigcApiTokenResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8853,7 +8938,7 @@ export const deleteAigcQuota: API.OperationMethod<
   DeleteAigcQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9056, __c283, 0) as any as S.Schema<DeleteAigcQuotaRequest>,
+  input: __S(9184, __c287, 0) as any as S.Schema<DeleteAigcQuotaRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteAigcQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8870,7 +8955,7 @@ export const deleteAIRecognitionTemplate: API.OperationMethod<
   DeleteAIRecognitionTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9088, __c284, 0) as any as S.Schema<DeleteAIRecognitionTemplateRequest>,
+  input: __S(9216, __c288, 0) as any as S.Schema<DeleteAIRecognitionTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteAIRecognitionTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8887,7 +8972,7 @@ export const deleteAnimatedGraphicsTemplate: API.OperationMethod<
   DeleteAnimatedGraphicsTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c285, 0) as any as S.Schema<DeleteAnimatedGraphicsTemplateRequest>,
+  input: __S(9248, __c289, 0) as any as S.Schema<DeleteAnimatedGraphicsTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteAnimatedGraphicsTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8904,7 +8989,7 @@ export const deleteBlindWatermarkTemplate: API.OperationMethod<
   DeleteBlindWatermarkTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9152, __c286, 0) as any as S.Schema<DeleteBlindWatermarkTemplateRequest>,
+  input: __S(9280, __c290, 0) as any as S.Schema<DeleteBlindWatermarkTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteBlindWatermarkTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8921,7 +9006,7 @@ export const deleteClass: API.OperationMethod<
   DeleteClassError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<DeleteClassRequest>,
+  input: __S(9312, __c291, 0) as any as S.Schema<DeleteClassRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteClassResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8938,7 +9023,7 @@ export const deleteCLSTopic: API.OperationMethod<
   DeleteCLSTopicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9216, __c288, 0) as any as S.Schema<DeleteCLSTopicRequest>,
+  input: __S(9344, __c292, 0) as any as S.Schema<DeleteCLSTopicRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteCLSTopicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8955,7 +9040,7 @@ export const deleteContentReviewTemplate: API.OperationMethod<
   DeleteContentReviewTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9248, __c289, 0) as any as S.Schema<DeleteContentReviewTemplateRequest>,
+  input: __S(9376, __c293, 0) as any as S.Schema<DeleteContentReviewTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteContentReviewTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8972,7 +9057,7 @@ export const deleteEnhanceMediaTemplate: API.OperationMethod<
   DeleteEnhanceMediaTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9280, __c290, 0) as any as S.Schema<DeleteEnhanceMediaTemplateRequest>,
+  input: __S(9408, __c294, 0) as any as S.Schema<DeleteEnhanceMediaTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteEnhanceMediaTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -8989,7 +9074,7 @@ export const deleteHeadTailTemplate: API.OperationMethod<
   DeleteHeadTailTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9312, __c291, 0) as any as S.Schema<DeleteHeadTailTemplateRequest>,
+  input: __S(9440, __c295, 0) as any as S.Schema<DeleteHeadTailTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteHeadTailTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9006,7 +9091,7 @@ export const deleteImageProcessingTemplate: API.OperationMethod<
   DeleteImageProcessingTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9344, __c292, 0) as any as S.Schema<DeleteImageProcessingTemplateRequest>,
+  input: __S(9472, __c296, 0) as any as S.Schema<DeleteImageProcessingTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteImageProcessingTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9023,7 +9108,7 @@ export const deleteImageSpriteTemplate: API.OperationMethod<
   DeleteImageSpriteTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9632, __c301, 0) as any as S.Schema<DeleteImageSpriteTemplateRequest>,
+  input: __S(9760, __c305, 0) as any as S.Schema<DeleteImageSpriteTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteImageSpriteTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9040,7 +9125,7 @@ export const deleteJustInTimeTranscodeTemplate: API.OperationMethod<
   DeleteJustInTimeTranscodeTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9664, __c302, 0) as any as S.Schema<DeleteJustInTimeTranscodeTemplateRequest>,
+  input: __S(9792, __c306, 0) as any as S.Schema<DeleteJustInTimeTranscodeTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteJustInTimeTranscodeTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9057,7 +9142,7 @@ export const deleteKnowledgeBase: API.OperationMethod<
   DeleteKnowledgeBaseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9696, __c303, 0) as any as S.Schema<DeleteKnowledgeBaseRequest>,
+  input: __S(9824, __c307, 0) as any as S.Schema<DeleteKnowledgeBaseRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteKnowledgeBaseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9074,7 +9159,7 @@ export const deleteLLMComprehendTemplate: API.OperationMethod<
   DeleteLLMComprehendTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9728, __c304, 0) as any as S.Schema<DeleteLLMComprehendTemplateRequest>,
+  input: __S(9856, __c308, 0) as any as S.Schema<DeleteLLMComprehendTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteLLMComprehendTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9091,7 +9176,7 @@ export const deleteMedia: API.OperationMethod<
   DeleteMediaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<DeleteMediaRequest>,
+  input: __S(9888, __c309, 0) as any as S.Schema<DeleteMediaRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteMediaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9108,7 +9193,7 @@ export const deleteMPSTemplate: API.OperationMethod<
   DeleteMPSTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9824, __c307, 0) as any as S.Schema<DeleteMPSTemplateRequest>,
+  input: __S(9952, __c311, 0) as any as S.Schema<DeleteMPSTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteMPSTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9125,7 +9210,7 @@ export const deletePersonSample: API.OperationMethod<
   DeletePersonSampleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9856, __c308, 0) as any as S.Schema<DeletePersonSampleRequest>,
+  input: __S(9984, __c312, 0) as any as S.Schema<DeletePersonSampleRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeletePersonSampleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9142,7 +9227,7 @@ export const deleteProcedureTemplate: API.OperationMethod<
   DeleteProcedureTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9888, __c309, 0) as any as S.Schema<DeleteProcedureTemplateRequest>,
+  input: __S(10016, __c313, 0) as any as S.Schema<DeleteProcedureTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteProcedureTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9159,7 +9244,7 @@ export const deleteProcessImageAsyncTemplate: API.OperationMethod<
   DeleteProcessImageAsyncTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<DeleteProcessImageAsyncTemplateRequest>,
+  input: __S(10048, __c314, 0) as any as S.Schema<DeleteProcessImageAsyncTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteProcessImageAsyncTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9176,7 +9261,7 @@ export const deleteQualityInspectTemplate: API.OperationMethod<
   DeleteQualityInspectTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9952, __c311, 0) as any as S.Schema<DeleteQualityInspectTemplateRequest>,
+  input: __S(10080, __c315, 0) as any as S.Schema<DeleteQualityInspectTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteQualityInspectTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9193,7 +9278,7 @@ export const deleteRebuildMediaTemplate: API.OperationMethod<
   DeleteRebuildMediaTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10080, __c315, 0) as any as S.Schema<DeleteRebuildMediaTemplateRequest>,
+  input: __S(10208, __c319, 0) as any as S.Schema<DeleteRebuildMediaTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteRebuildMediaTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9210,7 +9295,7 @@ export const deleteReviewTemplate: API.OperationMethod<
   DeleteReviewTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10112, __c316, 0) as any as S.Schema<DeleteReviewTemplateRequest>,
+  input: __S(10240, __c320, 0) as any as S.Schema<DeleteReviewTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteReviewTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9227,7 +9312,7 @@ export const deleteRoundPlay: API.OperationMethod<
   DeleteRoundPlayError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10144, __c317, 0) as any as S.Schema<DeleteRoundPlayRequest>,
+  input: __S(10272, __c321, 0) as any as S.Schema<DeleteRoundPlayRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteRoundPlayResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9244,7 +9329,7 @@ export const deleteSampleSnapshotTemplate: API.OperationMethod<
   DeleteSampleSnapshotTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<DeleteSampleSnapshotTemplateRequest>,
+  input: __S(10304, __c322, 0) as any as S.Schema<DeleteSampleSnapshotTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteSampleSnapshotTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9261,7 +9346,7 @@ export const deleteSnapshotByTimeOffsetTemplate: API.OperationMethod<
   DeleteSnapshotByTimeOffsetTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10208, __c319, 0) as any as S.Schema<DeleteSnapshotByTimeOffsetTemplateRequest>,
+  input: __S(10336, __c323, 0) as any as S.Schema<DeleteSnapshotByTimeOffsetTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteSnapshotByTimeOffsetTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9278,7 +9363,7 @@ export const deleteSuperPlayerConfig: API.OperationMethod<
   DeleteSuperPlayerConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10240, __c320, 0) as any as S.Schema<DeleteSuperPlayerConfigRequest>,
+  input: __S(10368, __c324, 0) as any as S.Schema<DeleteSuperPlayerConfigRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteSuperPlayerConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9295,7 +9380,7 @@ export const deleteTranscodeTemplate: API.OperationMethod<
   DeleteTranscodeTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c321, 0) as any as S.Schema<DeleteTranscodeTemplateRequest>,
+  input: __S(10400, __c325, 0) as any as S.Schema<DeleteTranscodeTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteTranscodeTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9312,7 +9397,7 @@ export const deleteVodDomain: API.OperationMethod<
   DeleteVodDomainError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10304, __c322, 0) as any as S.Schema<DeleteVodDomainRequest>,
+  input: __S(10432, __c326, 0) as any as S.Schema<DeleteVodDomainRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteVodDomainResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9329,7 +9414,7 @@ export const deleteVoice: API.OperationMethod<
   DeleteVoiceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10336, __c323, 0) as any as S.Schema<DeleteVoiceRequest>,
+  input: __S(10464, __c327, 0) as any as S.Schema<DeleteVoiceRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteVoiceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9346,7 +9431,7 @@ export const deleteWatermarkTemplate: API.OperationMethod<
   DeleteWatermarkTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10368, __c324, 0) as any as S.Schema<DeleteWatermarkTemplateRequest>,
+  input: __S(10496, __c328, 0) as any as S.Schema<DeleteWatermarkTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteWatermarkTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9363,7 +9448,7 @@ export const deleteWordSamples: API.OperationMethod<
   DeleteWordSamplesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10432, __c326, 0) as any as S.Schema<DeleteWordSamplesRequest>,
+  input: __S(10560, __c330, 0) as any as S.Schema<DeleteWordSamplesRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DeleteWordSamplesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -9380,10 +9465,10 @@ export const describeAdaptiveDynamicStreamingTemplates: API.OperationMethod<
   DescribeAdaptiveDynamicStreamingTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10464, __c327, 0) as any as S.Schema<DescribeAdaptiveDynamicStreamingTemplatesRequest>,
+  input: __S(10592, __c331, 0) as any as S.Schema<DescribeAdaptiveDynamicStreamingTemplatesRequest>,
   output: __S(
-    10467,
-    __c327,
+    10595,
+    __c331,
     3,
   ) as any as S.Schema<DescribeAdaptiveDynamicStreamingTemplatesResponse>,
   errors: [],
@@ -9401,8 +9486,8 @@ export const describeAIAnalysisTemplates: API.OperationMethod<
   DescribeAIAnalysisTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10496, __c328, 0) as any as S.Schema<DescribeAIAnalysisTemplatesRequest>,
-  output: __S(10499, __c328, 3) as any as S.Schema<DescribeAIAnalysisTemplatesResponse>,
+  input: __S(10624, __c332, 0) as any as S.Schema<DescribeAIAnalysisTemplatesRequest>,
+  output: __S(10627, __c332, 3) as any as S.Schema<DescribeAIAnalysisTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9418,8 +9503,8 @@ export const describeAigcAdvancedCustomElements: API.OperationMethod<
   DescribeAigcAdvancedCustomElementsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10528, __c329, 0) as any as S.Schema<DescribeAigcAdvancedCustomElementsRequest>,
-  output: __S(10531, __c329, 3) as any as S.Schema<DescribeAigcAdvancedCustomElementsResponse>,
+  input: __S(10656, __c333, 0) as any as S.Schema<DescribeAigcAdvancedCustomElementsRequest>,
+  output: __S(10659, __c333, 3) as any as S.Schema<DescribeAigcAdvancedCustomElementsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9435,8 +9520,8 @@ export const describeAigcApiTokens: API.OperationMethod<
   DescribeAigcApiTokensError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10560, __c330, 0) as any as S.Schema<DescribeAigcApiTokensRequest>,
-  output: __S(10561, __c330, 1) as any as S.Schema<DescribeAigcApiTokensResponse>,
+  input: __S(10688, __c334, 0) as any as S.Schema<DescribeAigcApiTokensRequest>,
+  output: __S(10689, __c334, 1) as any as S.Schema<DescribeAigcApiTokensResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9452,8 +9537,8 @@ export const describeAigcFaceInfo: API.OperationMethod<
   DescribeAigcFaceInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10592, __c331, 0) as any as S.Schema<DescribeAigcFaceInfoRequest>,
-  output: __S(10593, __c331, 1) as any as S.Schema<DescribeAigcFaceInfoResponse>,
+  input: __S(10720, __c335, 0) as any as S.Schema<DescribeAigcFaceInfoRequest>,
+  output: __S(10721, __c335, 1) as any as S.Schema<DescribeAigcFaceInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9469,8 +9554,8 @@ export const describeAigcFaceInfoAsync: API.OperationMethod<
   DescribeAigcFaceInfoAsyncError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10656, __c333, 0) as any as S.Schema<DescribeAigcFaceInfoAsyncRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<DescribeAigcFaceInfoAsyncResponse>,
+  input: __S(10784, __c337, 0) as any as S.Schema<DescribeAigcFaceInfoAsyncRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<DescribeAigcFaceInfoAsyncResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9486,8 +9571,8 @@ export const describeAigcQuotas: API.OperationMethod<
   DescribeAigcQuotasError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10688, __c334, 0) as any as S.Schema<DescribeAigcQuotasRequest>,
-  output: __S(10693, __c334, 5) as any as S.Schema<DescribeAigcQuotasResponse>,
+  input: __S(10816, __c338, 0) as any as S.Schema<DescribeAigcQuotasRequest>,
+  output: __S(10821, __c338, 5) as any as S.Schema<DescribeAigcQuotasResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9503,8 +9588,8 @@ export const describeAigcUsageData: API.OperationMethod<
   DescribeAigcUsageDataError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10720, __c335, 0) as any as S.Schema<DescribeAigcUsageDataRequest>,
-  output: __S(10726, __c335, 6) as any as S.Schema<DescribeAigcUsageDataResponse>,
+  input: __S(10848, __c339, 0) as any as S.Schema<DescribeAigcUsageDataRequest>,
+  output: __S(10854, __c339, 6) as any as S.Schema<DescribeAigcUsageDataResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9520,8 +9605,8 @@ export const describeAigcWhitelist: API.OperationMethod<
   DescribeAigcWhitelistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c337, 0) as any as S.Schema<DescribeAigcWhitelistRequest>,
-  output: __S(10785, __c337, 1) as any as S.Schema<DescribeAigcWhitelistResponse>,
+  input: __S(10912, __c341, 0) as any as S.Schema<DescribeAigcWhitelistRequest>,
+  output: __S(10913, __c341, 1) as any as S.Schema<DescribeAigcWhitelistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -9912,7 +9997,7 @@ export const describeFileAttributes: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<DescribeFileAttributesRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<DescribeFileAttributesResponse>,
+  output: __S(5152, __c161, 0) as any as S.Schema<DescribeFileAttributesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10405,7 +10490,7 @@ export const describeTaskDetail: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<DescribeTaskDetailRequest>,
-  output: __S(2632, __c82, 8) as any as S.Schema<DescribeTaskDetailResponse>,
+  output: __S(2636, __c82, 12) as any as S.Schema<DescribeTaskDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10421,8 +10506,8 @@ export const describeTasks: API.OperationMethod<
   DescribeTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<DescribeTasksRequest>,
-  output: __S(3171, __c99, 3) as any as S.Schema<DescribeTasksResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<DescribeTasksRequest>,
+  output: __S(3203, __c100, 3) as any as S.Schema<DescribeTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10438,8 +10523,8 @@ export const describeTranscodeTemplates: API.OperationMethod<
   DescribeTranscodeTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<DescribeTranscodeTemplatesRequest>,
-  output: __S(3203, __c100, 3) as any as S.Schema<DescribeTranscodeTemplatesResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<DescribeTranscodeTemplatesRequest>,
+  output: __S(3235, __c101, 3) as any as S.Schema<DescribeTranscodeTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10455,8 +10540,8 @@ export const describeVodDomains: API.OperationMethod<
   DescribeVodDomainsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<DescribeVodDomainsRequest>,
-  output: __S(3238, __c101, 6) as any as S.Schema<DescribeVodDomainsResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<DescribeVodDomainsRequest>,
+  output: __S(3270, __c102, 6) as any as S.Schema<DescribeVodDomainsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10472,8 +10557,8 @@ export const describeVoices: API.OperationMethod<
   DescribeVoicesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<DescribeVoicesRequest>,
-  output: __S(3299, __c103, 3) as any as S.Schema<DescribeVoicesResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<DescribeVoicesRequest>,
+  output: __S(3331, __c104, 3) as any as S.Schema<DescribeVoicesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10489,8 +10574,8 @@ export const describeWatermarkTemplates: API.OperationMethod<
   DescribeWatermarkTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<DescribeWatermarkTemplatesRequest>,
-  output: __S(3364, __c105, 4) as any as S.Schema<DescribeWatermarkTemplatesResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<DescribeWatermarkTemplatesRequest>,
+  output: __S(3396, __c106, 4) as any as S.Schema<DescribeWatermarkTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10506,8 +10591,8 @@ export const describeWordSamples: API.OperationMethod<
   DescribeWordSamplesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<DescribeWordSamplesRequest>,
-  output: __S(3395, __c106, 3) as any as S.Schema<DescribeWordSamplesResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<DescribeWordSamplesRequest>,
+  output: __S(3427, __c107, 3) as any as S.Schema<DescribeWordSamplesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10523,8 +10608,8 @@ export const designVoiceAsync: API.OperationMethod<
   DesignVoiceAsyncError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<DesignVoiceAsyncRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<DesignVoiceAsyncResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<DesignVoiceAsyncRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<DesignVoiceAsyncResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10540,8 +10625,8 @@ export const editMedia: API.OperationMethod<
   EditMediaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3458, __c108, 2) as any as S.Schema<EditMediaRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<EditMediaResponse>,
+  input: __S(3490, __c109, 2) as any as S.Schema<EditMediaRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<EditMediaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10557,8 +10642,8 @@ export const enhanceMediaByTemplate: API.OperationMethod<
   EnhanceMediaByTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<EnhanceMediaByTemplateRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<EnhanceMediaByTemplateResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<EnhanceMediaByTemplateRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<EnhanceMediaByTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10574,8 +10659,8 @@ export const enhanceMediaQuality: API.OperationMethod<
   EnhanceMediaQualityError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<EnhanceMediaQualityRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<EnhanceMediaQualityResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<EnhanceMediaQualityRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<EnhanceMediaQualityResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10591,8 +10676,8 @@ export const executeFunction: API.OperationMethod<
   ExecuteFunctionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<ExecuteFunctionRequest>,
-  output: __S(3617, __c113, 1) as any as S.Schema<ExecuteFunctionResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<ExecuteFunctionRequest>,
+  output: __S(3649, __c114, 1) as any as S.Schema<ExecuteFunctionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10608,8 +10693,8 @@ export const extractBlindWatermark: API.OperationMethod<
   ExtractBlindWatermarkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<ExtractBlindWatermarkRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<ExtractBlindWatermarkResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<ExtractBlindWatermarkRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<ExtractBlindWatermarkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10625,8 +10710,8 @@ export const extractCopyRightWatermark: API.OperationMethod<
   ExtractCopyRightWatermarkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<ExtractCopyRightWatermarkRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<ExtractCopyRightWatermarkResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<ExtractCopyRightWatermarkRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<ExtractCopyRightWatermarkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10642,8 +10727,8 @@ export const extractTraceWatermark: API.OperationMethod<
   ExtractTraceWatermarkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<ExtractTraceWatermarkRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<ExtractTraceWatermarkResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<ExtractTraceWatermarkRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<ExtractTraceWatermarkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10659,8 +10744,8 @@ export const fastEditMedia: API.OperationMethod<
   FastEditMediaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3746, __c117, 2) as any as S.Schema<FastEditMediaRequest>,
-  output: __S(3747, __c117, 3) as any as S.Schema<FastEditMediaResponse>,
+  input: __S(3778, __c118, 2) as any as S.Schema<FastEditMediaRequest>,
+  output: __S(3779, __c118, 3) as any as S.Schema<FastEditMediaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10676,8 +10761,8 @@ export const forbidMediaDistribution: API.OperationMethod<
   ForbidMediaDistributionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<ForbidMediaDistributionRequest>,
-  output: __S(3777, __c118, 1) as any as S.Schema<ForbidMediaDistributionResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<ForbidMediaDistributionRequest>,
+  output: __S(3809, __c119, 1) as any as S.Schema<ForbidMediaDistributionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10693,8 +10778,8 @@ export const handleCurrentPlaylist: API.OperationMethod<
   HandleCurrentPlaylistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<HandleCurrentPlaylistRequest>,
-  output: __S(3809, __c119, 1) as any as S.Schema<HandleCurrentPlaylistResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<HandleCurrentPlaylistRequest>,
+  output: __S(3841, __c120, 1) as any as S.Schema<HandleCurrentPlaylistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10710,8 +10795,8 @@ export const importMediaKnowledge: API.OperationMethod<
   ImportMediaKnowledgeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<ImportMediaKnowledgeRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<ImportMediaKnowledgeResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<ImportMediaKnowledgeRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<ImportMediaKnowledgeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10727,8 +10812,8 @@ export const inspectMediaQuality: API.OperationMethod<
   InspectMediaQualityError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<InspectMediaQualityRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<InspectMediaQualityResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<InspectMediaQualityRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<InspectMediaQualityResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10744,8 +10829,8 @@ export const listFiles: API.OperationMethod<
   ListFilesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<ListFilesRequest>,
-  output: __S(3971, __c124, 3) as any as S.Schema<ListFilesResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<ListFilesRequest>,
+  output: __S(4003, __c125, 3) as any as S.Schema<ListFilesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10761,8 +10846,8 @@ export const liveRealTimeClip: API.OperationMethod<
   LiveRealTimeClipError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4001, __c125, 1) as any as S.Schema<LiveRealTimeClipRequest>,
-  output: __S(4004, __c125, 4) as any as S.Schema<LiveRealTimeClipResponse>,
+  input: __S(4033, __c126, 1) as any as S.Schema<LiveRealTimeClipRequest>,
+  output: __S(4036, __c126, 4) as any as S.Schema<LiveRealTimeClipResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -10778,7 +10863,7 @@ export const manageTask: API.OperationMethod<
   ManageTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<ManageTaskRequest>,
+  input: __S(4064, __c127, 0) as any as S.Schema<ManageTaskRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ManageTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10795,7 +10880,7 @@ export const modifyAdaptiveDynamicStreamingTemplate: API.OperationMethod<
   ModifyAdaptiveDynamicStreamingTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<ModifyAdaptiveDynamicStreamingTemplateRequest>,
+  input: __S(4096, __c128, 0) as any as S.Schema<ModifyAdaptiveDynamicStreamingTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyAdaptiveDynamicStreamingTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10812,7 +10897,7 @@ export const modifyAIAnalysisTemplate: API.OperationMethod<
   ModifyAIAnalysisTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4097, __c128, 1) as any as S.Schema<ModifyAIAnalysisTemplateRequest>,
+  input: __S(4129, __c129, 1) as any as S.Schema<ModifyAIAnalysisTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyAIAnalysisTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10829,7 +10914,7 @@ export const modifyAigcQuota: API.OperationMethod<
   ModifyAigcQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<ModifyAigcQuotaRequest>,
+  input: __S(4160, __c130, 0) as any as S.Schema<ModifyAigcQuotaRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyAigcQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10846,7 +10931,7 @@ export const modifyAIRecognitionTemplate: API.OperationMethod<
   ModifyAIRecognitionTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4165, __c130, 5) as any as S.Schema<ModifyAIRecognitionTemplateRequest>,
+  input: __S(4197, __c131, 5) as any as S.Schema<ModifyAIRecognitionTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyAIRecognitionTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10863,7 +10948,7 @@ export const modifyAnimatedGraphicsTemplate: API.OperationMethod<
   ModifyAnimatedGraphicsTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<ModifyAnimatedGraphicsTemplateRequest>,
+  input: __S(4256, __c133, 0) as any as S.Schema<ModifyAnimatedGraphicsTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyAnimatedGraphicsTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10880,7 +10965,7 @@ export const modifyBlindWatermarkTemplate: API.OperationMethod<
   ModifyBlindWatermarkTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<ModifyBlindWatermarkTemplateRequest>,
+  input: __S(4288, __c134, 0) as any as S.Schema<ModifyBlindWatermarkTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyBlindWatermarkTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10897,7 +10982,7 @@ export const modifyClass: API.OperationMethod<
   ModifyClassError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<ModifyClassRequest>,
+  input: __S(4352, __c136, 0) as any as S.Schema<ModifyClassRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyClassResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10914,7 +10999,7 @@ export const modifyContentReviewTemplate: API.OperationMethod<
   ModifyContentReviewTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4358, __c136, 6) as any as S.Schema<ModifyContentReviewTemplateRequest>,
+  input: __S(4390, __c137, 6) as any as S.Schema<ModifyContentReviewTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyContentReviewTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10931,7 +11016,7 @@ export const modifyDefaultDistributionConfig: API.OperationMethod<
   ModifyDefaultDistributionConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<ModifyDefaultDistributionConfigRequest>,
+  input: __S(4416, __c138, 0) as any as S.Schema<ModifyDefaultDistributionConfigRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyDefaultDistributionConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10948,7 +11033,7 @@ export const modifyDefaultStorageRegion: API.OperationMethod<
   ModifyDefaultStorageRegionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<ModifyDefaultStorageRegionRequest>,
+  input: __S(4448, __c139, 0) as any as S.Schema<ModifyDefaultStorageRegionRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyDefaultStorageRegionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10965,7 +11050,7 @@ export const modifyEnhanceMediaTemplate: API.OperationMethod<
   ModifyEnhanceMediaTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<ModifyEnhanceMediaTemplateRequest>,
+  input: __S(4480, __c140, 0) as any as S.Schema<ModifyEnhanceMediaTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyEnhanceMediaTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10982,7 +11067,7 @@ export const modifyEventConfig: API.OperationMethod<
   ModifyEventConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<ModifyEventConfigRequest>,
+  input: __S(4512, __c141, 0) as any as S.Schema<ModifyEventConfigRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyEventConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -10999,7 +11084,7 @@ export const modifyHeadTailTemplate: API.OperationMethod<
   ModifyHeadTailTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<ModifyHeadTailTemplateRequest>,
+  input: __S(4544, __c142, 0) as any as S.Schema<ModifyHeadTailTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyHeadTailTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11016,7 +11101,7 @@ export const modifyImageSpriteTemplate: API.OperationMethod<
   ModifyImageSpriteTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<ModifyImageSpriteTemplateRequest>,
+  input: __S(4576, __c143, 0) as any as S.Schema<ModifyImageSpriteTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyImageSpriteTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11033,7 +11118,7 @@ export const modifyJustInTimeTranscodeTemplate: API.OperationMethod<
   ModifyJustInTimeTranscodeTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4577, __c143, 1) as any as S.Schema<ModifyJustInTimeTranscodeTemplateRequest>,
+  input: __S(4609, __c144, 1) as any as S.Schema<ModifyJustInTimeTranscodeTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyJustInTimeTranscodeTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11050,7 +11135,7 @@ export const modifyKnowledgeBase: API.OperationMethod<
   ModifyKnowledgeBaseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<ModifyKnowledgeBaseRequest>,
+  input: __S(4640, __c145, 0) as any as S.Schema<ModifyKnowledgeBaseRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyKnowledgeBaseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11067,7 +11152,7 @@ export const modifyLLMComprehendTemplate: API.OperationMethod<
   ModifyLLMComprehendTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4705, __c147, 1) as any as S.Schema<ModifyLLMComprehendTemplateRequest>,
+  input: __S(4769, __c149, 1) as any as S.Schema<ModifyLLMComprehendTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyLLMComprehendTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11084,8 +11169,8 @@ export const modifyMediaInfo: API.OperationMethod<
   ModifyMediaInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4738, __c148, 2) as any as S.Schema<ModifyMediaInfoRequest>,
-  output: __S(4739, __c148, 3) as any as S.Schema<ModifyMediaInfoResponse>,
+  input: __S(4802, __c150, 2) as any as S.Schema<ModifyMediaInfoRequest>,
+  output: __S(4803, __c150, 3) as any as S.Schema<ModifyMediaInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11101,7 +11186,7 @@ export const modifyMediaStorageClass: API.OperationMethod<
   ModifyMediaStorageClassError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<ModifyMediaStorageClassRequest>,
+  input: __S(4832, __c151, 0) as any as S.Schema<ModifyMediaStorageClassRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyMediaStorageClassResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11118,7 +11203,7 @@ export const modifyMPSTemplate: API.OperationMethod<
   ModifyMPSTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4804, __c150, 4) as any as S.Schema<ModifyMPSTemplateRequest>,
+  input: __S(4868, __c152, 4) as any as S.Schema<ModifyMPSTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyMPSTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11135,8 +11220,8 @@ export const modifyPersonSample: API.OperationMethod<
   ModifyPersonSampleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4833, __c151, 1) as any as S.Schema<ModifyPersonSampleRequest>,
-  output: __S(4834, __c151, 2) as any as S.Schema<ModifyPersonSampleResponse>,
+  input: __S(4897, __c153, 1) as any as S.Schema<ModifyPersonSampleRequest>,
+  output: __S(4898, __c153, 2) as any as S.Schema<ModifyPersonSampleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11152,7 +11237,7 @@ export const modifyProcessImageAsyncTemplate: API.OperationMethod<
   ModifyProcessImageAsyncTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<ModifyProcessImageAsyncTemplateRequest>,
+  input: __S(4960, __c155, 0) as any as S.Schema<ModifyProcessImageAsyncTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyProcessImageAsyncTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11169,7 +11254,7 @@ export const modifyQualityInspectTemplate: API.OperationMethod<
   ModifyQualityInspectTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4929, __c154, 1) as any as S.Schema<ModifyQualityInspectTemplateRequest>,
+  input: __S(4993, __c156, 1) as any as S.Schema<ModifyQualityInspectTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyQualityInspectTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11186,7 +11271,7 @@ export const modifyRebuildMediaTemplate: API.OperationMethod<
   ModifyRebuildMediaTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<ModifyRebuildMediaTemplateRequest>,
+  input: __S(5024, __c157, 0) as any as S.Schema<ModifyRebuildMediaTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyRebuildMediaTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11203,7 +11288,7 @@ export const modifyReviewTemplate: API.OperationMethod<
   ModifyReviewTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<ModifyReviewTemplateRequest>,
+  input: __S(5056, __c158, 0) as any as S.Schema<ModifyReviewTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyReviewTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11220,7 +11305,7 @@ export const modifyRoundPlay: API.OperationMethod<
   ModifyRoundPlayError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<ModifyRoundPlayRequest>,
+  input: __S(5088, __c159, 0) as any as S.Schema<ModifyRoundPlayRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyRoundPlayResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11237,7 +11322,7 @@ export const modifySampleSnapshotTemplate: API.OperationMethod<
   ModifySampleSnapshotTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<ModifySampleSnapshotTemplateRequest>,
+  input: __S(5248, __c164, 0) as any as S.Schema<ModifySampleSnapshotTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifySampleSnapshotTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11254,7 +11339,7 @@ export const modifySnapshotByTimeOffsetTemplate: API.OperationMethod<
   ModifySnapshotByTimeOffsetTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<ModifySnapshotByTimeOffsetTemplateRequest>,
+  input: __S(5280, __c165, 0) as any as S.Schema<ModifySnapshotByTimeOffsetTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifySnapshotByTimeOffsetTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11271,7 +11356,7 @@ export const modifySubAppIdInfo: API.OperationMethod<
   ModifySubAppIdInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<ModifySubAppIdInfoRequest>,
+  input: __S(5312, __c166, 0) as any as S.Schema<ModifySubAppIdInfoRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifySubAppIdInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11288,7 +11373,7 @@ export const modifySubAppIdStatus: API.OperationMethod<
   ModifySubAppIdStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<ModifySubAppIdStatusRequest>,
+  input: __S(5344, __c167, 0) as any as S.Schema<ModifySubAppIdStatusRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifySubAppIdStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11305,7 +11390,7 @@ export const modifySuperPlayerConfig: API.OperationMethod<
   ModifySuperPlayerConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<ModifySuperPlayerConfigRequest>,
+  input: __S(5376, __c168, 0) as any as S.Schema<ModifySuperPlayerConfigRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifySuperPlayerConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11322,7 +11407,7 @@ export const modifyTranscodeTemplate: API.OperationMethod<
   ModifyTranscodeTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<ModifyTranscodeTemplateRequest>,
+  input: __S(5408, __c169, 0) as any as S.Schema<ModifyTranscodeTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyTranscodeTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11339,7 +11424,7 @@ export const modifyVodDomainAccelerateConfig: API.OperationMethod<
   ModifyVodDomainAccelerateConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<ModifyVodDomainAccelerateConfigRequest>,
+  input: __S(5440, __c170, 0) as any as S.Schema<ModifyVodDomainAccelerateConfigRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyVodDomainAccelerateConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11356,7 +11441,7 @@ export const modifyVodDomainConfig: API.OperationMethod<
   ModifyVodDomainConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<ModifyVodDomainConfigRequest>,
+  input: __S(5472, __c171, 0) as any as S.Schema<ModifyVodDomainConfigRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyVodDomainConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11373,8 +11458,8 @@ export const modifyWatermarkTemplate: API.OperationMethod<
   ModifyWatermarkTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5442, __c170, 2) as any as S.Schema<ModifyWatermarkTemplateRequest>,
-  output: __S(5443, __c170, 3) as any as S.Schema<ModifyWatermarkTemplateResponse>,
+  input: __S(5506, __c172, 2) as any as S.Schema<ModifyWatermarkTemplateRequest>,
+  output: __S(5507, __c172, 3) as any as S.Schema<ModifyWatermarkTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11390,7 +11475,7 @@ export const modifyWordSample: API.OperationMethod<
   ModifyWordSampleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<ModifyWordSampleRequest>,
+  input: __S(5536, __c173, 0) as any as S.Schema<ModifyWordSampleRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyWordSampleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11407,8 +11492,8 @@ export const parseStreamingManifest: API.OperationMethod<
   ParseStreamingManifestError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<ParseStreamingManifestRequest>,
-  output: __S(5601, __c175, 1) as any as S.Schema<ParseStreamingManifestResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<ParseStreamingManifestRequest>,
+  output: __S(5665, __c177, 1) as any as S.Schema<ParseStreamingManifestResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11424,8 +11509,8 @@ export const processImage: API.OperationMethod<
   ProcessImageError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<ProcessImageRequest>,
-  output: __S(5638, __c176, 6) as any as S.Schema<ProcessImageResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<ProcessImageRequest>,
+  output: __S(5702, __c178, 6) as any as S.Schema<ProcessImageResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11441,8 +11526,8 @@ export const processImageAsync: API.OperationMethod<
   ProcessImageAsync_Error,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<ProcessImageAsyncRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<ProcessImageAsyncResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<ProcessImageAsyncRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<ProcessImageAsyncResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11458,8 +11543,8 @@ export const processMedia: API.OperationMethod<
   ProcessMediaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<ProcessMediaRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<ProcessMediaResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<ProcessMediaRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<ProcessMediaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11475,8 +11560,8 @@ export const processMediaByMPS: API.OperationMethod<
   ProcessMediaByMPS_Error,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5736, __c179, 8) as any as S.Schema<ProcessMediaByMPSRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<ProcessMediaByMPSResponse>,
+  input: __S(5800, __c181, 8) as any as S.Schema<ProcessMediaByMPSRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<ProcessMediaByMPSResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11492,8 +11577,8 @@ export const processMediaByProcedure: API.OperationMethod<
   ProcessMediaByProcedureError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<ProcessMediaByProcedureRequest>,
-  output: __S(5761, __c180, 1) as any as S.Schema<ProcessMediaByProcedureResponse>,
+  input: __S(5824, __c182, 0) as any as S.Schema<ProcessMediaByProcedureRequest>,
+  output: __S(5825, __c182, 1) as any as S.Schema<ProcessMediaByProcedureResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11509,8 +11594,8 @@ export const processMediaByUrl: API.OperationMethod<
   ProcessMediaByUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5794, __c181, 2) as any as S.Schema<ProcessMediaByUrlRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<ProcessMediaByUrlResponse>,
+  input: __S(5858, __c183, 2) as any as S.Schema<ProcessMediaByUrlRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<ProcessMediaByUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11526,8 +11611,8 @@ export const pullEvents: API.OperationMethod<
   PullEventsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<PullEventsRequest>,
-  output: __S(5834, __c182, 10) as any as S.Schema<PullEventsResponse>,
+  input: __S(5888, __c184, 0) as any as S.Schema<PullEventsRequest>,
+  output: __S(5898, __c184, 10) as any as S.Schema<PullEventsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11543,8 +11628,8 @@ export const pullUpload: API.OperationMethod<
   PullUploadError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<PullUploadRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<PullUploadResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<PullUploadRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<PullUploadResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11560,7 +11645,7 @@ export const pushUrlCache: API.OperationMethod<
   PushUrlCacheError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<PushUrlCacheRequest>,
+  input: __S(5952, __c186, 0) as any as S.Schema<PushUrlCacheRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<PushUrlCacheResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11577,8 +11662,8 @@ export const rebuildMedia: API.OperationMethod<
   RebuildMediaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<RebuildMediaRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<RebuildMediaResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<RebuildMediaRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<RebuildMediaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11594,8 +11679,8 @@ export const rebuildMediaByTemplate: API.OperationMethod<
   RebuildMediaByTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<RebuildMediaByTemplateRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<RebuildMediaByTemplateResponse>,
+  input: __S(6048, __c189, 0) as any as S.Schema<RebuildMediaByTemplateRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<RebuildMediaByTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11611,7 +11696,7 @@ export const refreshUrlCache: API.OperationMethod<
   RefreshUrlCacheError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<RefreshUrlCacheRequest>,
+  input: __S(6080, __c190, 0) as any as S.Schema<RefreshUrlCacheRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<RefreshUrlCacheResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11628,8 +11713,8 @@ export const removeWatermark: API.OperationMethod<
   RemoveWatermarkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<RemoveWatermarkRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<RemoveWatermarkResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<RemoveWatermarkRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<RemoveWatermarkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11645,7 +11730,7 @@ export const resetProcedureTemplate: API.OperationMethod<
   ResetProcedureTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<ResetProcedureTemplateRequest>,
+  input: __S(6144, __c192, 0) as any as S.Schema<ResetProcedureTemplateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ResetProcedureTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11662,7 +11747,7 @@ export const restoreMedia: API.OperationMethod<
   RestoreMediaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<RestoreMediaRequest>,
+  input: __S(6176, __c193, 0) as any as S.Schema<RestoreMediaRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<RestoreMediaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11679,8 +11764,8 @@ export const reviewAudioVideo: API.OperationMethod<
   ReviewAudioVideoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<ReviewAudioVideoRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<ReviewAudioVideoResponse>,
+  input: __S(6208, __c194, 0) as any as S.Schema<ReviewAudioVideoRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<ReviewAudioVideoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11696,8 +11781,8 @@ export const reviewImage: API.OperationMethod<
   ReviewImageError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<ReviewImageRequest>,
-  output: __S(6177, __c193, 1) as any as S.Schema<ReviewImageResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<ReviewImageRequest>,
+  output: __S(6241, __c195, 1) as any as S.Schema<ReviewImageResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11713,8 +11798,8 @@ export const searchMedia: API.OperationMethod<
   SearchMediaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<SearchMediaRequest>,
-  output: __S(6209, __c194, 1) as any as S.Schema<SearchMediaResponse>,
+  input: __S(6272, __c196, 0) as any as S.Schema<SearchMediaRequest>,
+  output: __S(6273, __c196, 1) as any as S.Schema<SearchMediaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11730,8 +11815,8 @@ export const searchMediaBySemantics: API.OperationMethod<
   SearchMediaBySemanticsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<SearchMediaBySemanticsRequest>,
-  output: __S(6241, __c195, 1) as any as S.Schema<SearchMediaBySemanticsResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<SearchMediaBySemanticsRequest>,
+  output: __S(6305, __c197, 1) as any as S.Schema<SearchMediaBySemanticsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11747,7 +11832,7 @@ export const setAigcWhitelist: API.OperationMethod<
   SetAigcWhitelistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<SetAigcWhitelistRequest>,
+  input: __S(6368, __c199, 0) as any as S.Schema<SetAigcWhitelistRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<SetAigcWhitelistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11764,7 +11849,7 @@ export const setCLSPushTarget: API.OperationMethod<
   SetCLSPushTargetError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<SetCLSPushTargetRequest>,
+  input: __S(6400, __c200, 0) as any as S.Schema<SetCLSPushTargetRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<SetCLSPushTargetResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11781,7 +11866,7 @@ export const setDrmKeyProviderInfo: API.OperationMethod<
   SetDrmKeyProviderInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<SetDrmKeyProviderInfoRequest>,
+  input: __S(6432, __c201, 0) as any as S.Schema<SetDrmKeyProviderInfoRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<SetDrmKeyProviderInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11798,7 +11883,7 @@ export const setVodDomainCertificate: API.OperationMethod<
   SetVodDomainCertificateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<SetVodDomainCertificateRequest>,
+  input: __S(6464, __c202, 0) as any as S.Schema<SetVodDomainCertificateRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<SetVodDomainCertificateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11815,8 +11900,8 @@ export const simpleHlsClip: API.OperationMethod<
   SimpleHlsClipError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<SimpleHlsClipRequest>,
-  output: __S(6433, __c201, 1) as any as S.Schema<SimpleHlsClipResponse>,
+  input: __S(6496, __c203, 0) as any as S.Schema<SimpleHlsClipRequest>,
+  output: __S(6497, __c203, 1) as any as S.Schema<SimpleHlsClipResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11832,8 +11917,8 @@ export const splitMedia: API.OperationMethod<
   SplitMediaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6466, __c202, 2) as any as S.Schema<SplitMediaRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<SplitMediaResponse>,
+  input: __S(6530, __c204, 2) as any as S.Schema<SplitMediaRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<SplitMediaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11849,8 +11934,8 @@ export const textToSpeechAsync: API.OperationMethod<
   TextToSpeechAsyncError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<TextToSpeechAsyncRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<TextToSpeechAsyncResponse>,
+  input: __S(6560, __c205, 0) as any as S.Schema<TextToSpeechAsyncRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<TextToSpeechAsyncResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11866,8 +11951,8 @@ export const textToSpeechSync: API.OperationMethod<
   TextToSpeechSyncError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<TextToSpeechSyncRequest>,
-  output: __S(6561, __c205, 1) as any as S.Schema<TextToSpeechSyncResponse>,
+  input: __S(6624, __c207, 0) as any as S.Schema<TextToSpeechSyncRequest>,
+  output: __S(6625, __c207, 1) as any as S.Schema<TextToSpeechSyncResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11883,7 +11968,7 @@ export const updateAigcApiToken: API.OperationMethod<
   UpdateAigcApiTokenError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<UpdateAigcApiTokenRequest>,
+  input: __S(6656, __c208, 0) as any as S.Schema<UpdateAigcApiTokenRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<UpdateAigcApiTokenResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -11900,8 +11985,8 @@ export const updateVoice: API.OperationMethod<
   UpdateVoiceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6625, __c207, 1) as any as S.Schema<UpdateVoiceRequest>,
-  output: __S(6626, __c207, 2) as any as S.Schema<UpdateVoiceResponse>,
+  input: __S(6689, __c209, 1) as any as S.Schema<UpdateVoiceRequest>,
+  output: __S(6690, __c209, 2) as any as S.Schema<UpdateVoiceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -11917,14 +12002,31 @@ export const verifyDomainRecord: API.OperationMethod<
   VerifyDomainRecordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<VerifyDomainRecordRequest>,
-  output: __S(6689, __c209, 1) as any as S.Schema<VerifyDomainRecordResponse>,
+  input: __S(6752, __c211, 0) as any as S.Schema<VerifyDomainRecordRequest>,
+  output: __S(6753, __c211, 1) as any as S.Schema<VerifyDomainRecordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "VerifyDomainRecord",
+}));
+
+export type VideoCharacterSwap_Error = TencentCloudOpError;
+export const videoCharacterSwap: API.OperationMethod<
+  VideoCharacterSwapRequest,
+  VideoCharacterSwapResponse,
+  VideoCharacterSwap_Error,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6784, __c212, 0) as any as S.Schema<VideoCharacterSwapRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<VideoCharacterSwapResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "VideoCharacterSwap_",
 }));
 
 export type VideoDepthEstimationError = TencentCloudOpError;
@@ -11934,14 +12036,31 @@ export const videoDepthEstimation: API.OperationMethod<
   VideoDepthEstimationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6721, __c210, 1) as any as S.Schema<VideoDepthEstimationRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<VideoDepthEstimationResponse>,
+  input: __S(6817, __c213, 1) as any as S.Schema<VideoDepthEstimationRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<VideoDepthEstimationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "VideoDepthEstimation",
+}));
+
+export type VideoFaceSwap_Error = TencentCloudOpError;
+export const videoFaceSwap: API.OperationMethod<
+  VideoFaceSwapRequest,
+  VideoFaceSwapResponse,
+  VideoFaceSwap_Error,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6848, __c214, 0) as any as S.Schema<VideoFaceSwapRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<VideoFaceSwapResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "VideoFaceSwap_",
 }));
 
 export type WeChatMiniProgramPublishError = TencentCloudOpError;
@@ -11951,8 +12070,8 @@ export const weChatMiniProgramPublish: API.OperationMethod<
   WeChatMiniProgramPublishError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<WeChatMiniProgramPublishRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<WeChatMiniProgramPublishResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<WeChatMiniProgramPublishRequest>,
+  output: __S(5152, __c161, 0) as any as S.Schema<WeChatMiniProgramPublishResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -12063,7 +12182,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Type: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
@@ -12083,15 +12202,15 @@ function __c5(j: number): any {
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
           Type: S.optional(S.String),
-          HeadTailConfigure: S.optional(__S(10016, __c313, 0)),
-          SegmentConfigure: S.optional(__S(10016, __c313, 0)),
-          FaceConfigure: S.optional(__S(5568, __c174, 0)),
-          OcrFullTextConfigure: S.optional(__S(10016, __c313, 0)),
-          OcrWordsConfigure: S.optional(__S(5536, __c173, 0)),
-          AsrFullTextConfigure: S.optional(__S(5537, __c173, 1)),
-          AsrWordsConfigure: S.optional(__S(5536, __c173, 0)),
-          AsrTranslateConfigure: S.optional(__S(5538, __c173, 2)),
-          ObjectConfigure: S.optional(__S(5539, __c173, 3)),
+          HeadTailConfigure: S.optional(__S(10144, __c317, 0)),
+          SegmentConfigure: S.optional(__S(10144, __c317, 0)),
+          FaceConfigure: S.optional(__S(5632, __c176, 0)),
+          OcrFullTextConfigure: S.optional(__S(10144, __c317, 0)),
+          OcrWordsConfigure: S.optional(__S(5600, __c175, 0)),
+          AsrFullTextConfigure: S.optional(__S(5601, __c175, 1)),
+          AsrWordsConfigure: S.optional(__S(5600, __c175, 0)),
+          AsrTranslateConfigure: S.optional(__S(5602, __c175, 2)),
+          ObjectConfigure: S.optional(__S(5603, __c175, 3)),
           ScreenshotInterval: S.optional(S.Number),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
@@ -12125,7 +12244,7 @@ function __c6(j: number): any {
           ParentId: S.optional(S.Number),
           Name: S.optional(S.String),
           Level: S.optional(S.Number),
-          SubClassIdSet: S.optional(__S(7904, __c247, 0)),
+          SubClassIdSet: S.optional(__S(8032, __c251, 0)),
           ClassName: S.optional(S.String),
         }),
       ).annotate({ identifier: "MediaClassInfo" });
@@ -12146,7 +12265,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Type: S.optional(S.String),
@@ -12194,7 +12313,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Type: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
@@ -12505,7 +12624,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -12523,11 +12642,11 @@ function __c21(j: number): any {
           Definition: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          PornConfigure: S.optional(__S(6978, __c218, 2)),
-          TerrorismConfigure: S.optional(__S(6979, __c218, 3)),
-          PoliticalConfigure: S.optional(__S(6981, __c218, 5)),
-          ProhibitedConfigure: S.optional(__S(6982, __c218, 6)),
-          UserDefineConfigure: S.optional(__S(6983, __c218, 7)),
+          PornConfigure: S.optional(__S(7106, __c222, 2)),
+          TerrorismConfigure: S.optional(__S(7107, __c222, 3)),
+          PoliticalConfigure: S.optional(__S(7109, __c222, 5)),
+          ProhibitedConfigure: S.optional(__S(7110, __c222, 6)),
+          UserDefineConfigure: S.optional(__S(7111, __c222, 7)),
           ReviewWallSwitch: S.optional(S.String),
           ScreenshotInterval: S.optional(S.Number),
           CreateTime: S.optional(S.String),
@@ -12766,7 +12885,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Type: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
@@ -12790,10 +12909,10 @@ function __c32(j: number): any {
           Type: S.optional(S.String),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          RebuildVideoInfo: S.optional(__S(7168, __c224, 0)),
-          RebuildAudioInfo: S.optional(__S(7169, __c224, 1)),
-          TargetVideoInfo: S.optional(__S(7137, __c223, 1)),
-          TargetAudioInfo: S.optional(__S(7138, __c223, 2)),
+          RebuildVideoInfo: S.optional(__S(7296, __c228, 0)),
+          RebuildAudioInfo: S.optional(__S(7297, __c228, 1)),
+          TargetVideoInfo: S.optional(__S(7265, __c227, 1)),
+          TargetAudioInfo: S.optional(__S(7266, __c227, 2)),
           Container: S.optional(S.String),
           RemoveVideo: S.optional(S.Number),
           RemoveAudio: S.optional(S.Number),
@@ -12929,7 +13048,7 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -12968,7 +13087,7 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Type: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
@@ -12988,7 +13107,7 @@ function __c41(j: number): any {
           Type: S.optional(S.String),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          Operations: S.optional(__S(7268, __c227, 4)),
+          Operations: S.optional(__S(7396, __c231, 4)),
           CreateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImageProcessingTemplate" });
@@ -13049,7 +13168,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Type: S.optional(S.String),
@@ -13130,7 +13249,7 @@ function __c45(j: number): any {
           Type: S.optional(S.String),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          VideoConfigure: S.optional(__S(7360, __c230, 0)),
+          VideoConfigure: S.optional(__S(7488, __c234, 0)),
           WatermarkConfigure: S.optional(__S(1441, __c45, 1)),
         }),
       ).annotate({ identifier: "JustInTimeTranscodeTemplate" });
@@ -13244,7 +13363,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Sort: S.optional(__S(1600, __c50, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
@@ -13265,10 +13384,10 @@ function __c49(j: number): any {
           Comment: S.optional(S.String),
           Type: S.optional(S.String),
           Level: S.optional(S.String),
-          Summary: S.optional(__S(7456, __c233, 0)),
-          Asr: S.optional(__S(10016, __c313, 0)),
-          FaceRecognition: S.optional(__S(5568, __c174, 0)),
-          DNA: S.optional(__S(7488, __c234, 0)),
+          Summary: S.optional(__S(7584, __c237, 0)),
+          Asr: S.optional(__S(10144, __c317, 0)),
+          FaceRecognition: S.optional(__S(5632, __c176, 0)),
+          DNA: S.optional(__S(7616, __c238, 0)),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
         }),
@@ -13490,7 +13609,7 @@ function __c54(j: number): any {
           SampleType: S.optional(S.String),
           Interval: S.optional(S.Number),
           ImageUrlSet: S.optional(__S(96, __c3, 0)),
-          WaterMarkDefinition: S.optional(__S(7904, __c247, 0)),
+          WaterMarkDefinition: S.optional(__S(8032, __c251, 0)),
         }),
       ).annotate({ identifier: "MediaSampleSnapshotItem" });
     case 8:
@@ -13509,7 +13628,7 @@ function __c54(j: number): any {
         S.Struct({
           TimeOffset: S.optional(S.Number),
           Url: S.optional(S.String),
-          WaterMarkDefinition: S.optional(__S(7904, __c247, 0)),
+          WaterMarkDefinition: S.optional(__S(8032, __c251, 0)),
         }),
       ).annotate({ identifier: "MediaSnapshotByTimePicInfoItem" });
     case 10:
@@ -13852,7 +13971,7 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Specification: S.optional(S.String),
-          Data: S.optional(__S(10753, __c336, 1)),
+          Data: S.optional(__S(10881, __c340, 1)),
         }),
       ).annotate({ identifier: "SpecificationDataItem" });
     case 2:
@@ -13861,7 +13980,7 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TaskType: S.optional(S.String),
-          Summary: S.optional(__S(10753, __c336, 1)),
+          Summary: S.optional(__S(10881, __c340, 1)),
           Details: S.optional(__S(1890, __c59, 2)),
         }),
       ).annotate({ identifier: "TaskStatData" });
@@ -13926,7 +14045,7 @@ function __c61(j: number): any {
         ),
       ).annotate({ identifier: "DescribePersonSamplesRequest" });
     case 1:
-      return S.Array(__S(7650, __c239, 2));
+      return S.Array(__S(7778, __c243, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14013,13 +14132,13 @@ function __c63(j: number): any {
           Name: S.optional(S.String),
           Type: S.optional(S.String),
           Comment: S.optional(S.String),
-          MediaProcessTask: S.optional(S.NullOr(__S(7846, __c245, 6))),
-          AiContentReviewTask: S.optional(S.NullOr(__S(6880, __c215, 0))),
-          AiAnalysisTask: S.optional(S.NullOr(__S(6880, __c215, 0))),
-          AiRecognitionTaskSet: S.optional(__S(6912, __c216, 0)),
+          MediaProcessTask: S.optional(S.NullOr(__S(7974, __c249, 6))),
+          AiContentReviewTask: S.optional(S.NullOr(__S(7008, __c219, 0))),
+          AiAnalysisTask: S.optional(S.NullOr(__S(7008, __c219, 0))),
+          AiRecognitionTaskSet: S.optional(__S(7040, __c220, 0)),
           MiniProgramPublishTask: S.optional(S.NullOr(__S(2018, __c63, 2))),
-          ReviewAudioVideoTask: S.optional(S.NullOr(__S(7872, __c246, 0))),
-          ImportMediaKnowledgeTaskSet: S.optional(__S(7873, __c246, 1)),
+          ReviewAudioVideoTask: S.optional(S.NullOr(__S(8000, __c250, 0))),
+          ImportMediaKnowledgeTaskSet: S.optional(__S(8001, __c250, 1)),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
         }),
@@ -14042,7 +14161,7 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -14063,7 +14182,7 @@ function __c64(j: number): any {
           Comment: S.optional(S.String),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
-          ProcessImageConfigure: S.optional(__S(8010, __c250, 10)),
+          ProcessImageConfigure: S.optional(__S(8138, __c254, 10)),
         }),
       ).annotate({ identifier: "ProcessImageAsyncTemplateItem" });
     case 2:
@@ -14084,7 +14203,7 @@ function __c65(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Type: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
@@ -14104,21 +14223,21 @@ function __c65(j: number): any {
           Type: S.optional(S.String),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          Configs: S.optional(__S(8129, __c254, 1)),
-          Strategy: S.optional(__S(8131, __c254, 3)),
+          Configs: S.optional(__S(8257, __c258, 1)),
+          Strategy: S.optional(__S(8259, __c258, 3)),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           ScreenshotInterval: S.optional(S.Number),
-          JitterConfigure: S.optional(__S(10016, __c313, 0)),
-          BlurConfigure: S.optional(__S(10016, __c313, 0)),
-          AbnormalLightingConfigure: S.optional(__S(10016, __c313, 0)),
-          CrashScreenConfigure: S.optional(__S(10016, __c313, 0)),
-          BlackWhiteEdgeConfigure: S.optional(__S(10016, __c313, 0)),
-          NoiseConfigure: S.optional(__S(10016, __c313, 0)),
-          MosaicConfigure: S.optional(__S(10016, __c313, 0)),
-          QRCodeConfigure: S.optional(__S(10016, __c313, 0)),
-          QualityEvaluationConfigure: S.optional(__S(8096, __c253, 0)),
-          VoiceConfigure: S.optional(__S(10016, __c313, 0)),
+          JitterConfigure: S.optional(__S(10144, __c317, 0)),
+          BlurConfigure: S.optional(__S(10144, __c317, 0)),
+          AbnormalLightingConfigure: S.optional(__S(10144, __c317, 0)),
+          CrashScreenConfigure: S.optional(__S(10144, __c317, 0)),
+          BlackWhiteEdgeConfigure: S.optional(__S(10144, __c317, 0)),
+          NoiseConfigure: S.optional(__S(10144, __c317, 0)),
+          MosaicConfigure: S.optional(__S(10144, __c317, 0)),
+          QRCodeConfigure: S.optional(__S(10144, __c317, 0)),
+          QualityEvaluationConfigure: S.optional(__S(8224, __c257, 0)),
+          VoiceConfigure: S.optional(__S(10144, __c317, 0)),
         }),
       ).annotate({ identifier: "QualityInspectTemplateItem" });
     case 2:
@@ -14158,7 +14277,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           SubAppId: S.optional(S.Number),
           Type: S.optional(S.String),
           Offset: S.optional(S.Number),
@@ -14204,7 +14323,7 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Type: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
@@ -14257,7 +14376,7 @@ function __c70(j: number): any {
         S.Struct({
           RoundPlayId: S.optional(S.String),
           StartTime: S.optional(S.String),
-          RoundPlaylist: S.optional(__S(8257, __c258, 1)),
+          RoundPlaylist: S.optional(__S(8385, __c262, 1)),
           Name: S.optional(S.String),
           Desc: S.optional(S.String),
           Status: S.optional(S.String),
@@ -14297,7 +14416,7 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Type: S.optional(S.String),
@@ -14346,7 +14465,7 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Type: S.optional(S.String),
@@ -14487,7 +14606,7 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Tags: S.optional(__S(8609, __c269, 1)),
+          Tags: S.optional(__S(8737, __c273, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -14504,7 +14623,7 @@ function __c77(j: number): any {
           Name: S.optional(S.String),
           Mode: S.optional(S.String),
           StorageRegions: S.optional(__S(96, __c3, 0)),
-          Tags: S.optional(__S(8609, __c269, 1)),
+          Tags: S.optional(__S(8737, __c273, 1)),
         }),
       ).annotate({ identifier: "SubAppIdInfo" });
     case 2:
@@ -14591,10 +14710,10 @@ function __c80(j: number): any {
           AudioVideoType: S.optional(S.String),
           DrmSwitch: S.optional(S.String),
           AdaptiveDynamicStreamingDefinition: S.optional(S.Number),
-          DrmStreamingsInfo: S.optional(S.NullOr(__S(8672, __c271, 0))),
+          DrmStreamingsInfo: S.optional(S.NullOr(__S(8800, __c275, 0))),
           TranscodeDefinition: S.optional(S.Number),
           ImageSpriteDefinition: S.optional(S.Number),
-          ResolutionNameSet: S.optional(__S(8674, __c271, 2)),
+          ResolutionNameSet: S.optional(__S(8802, __c275, 2)),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           Domain: S.optional(S.String),
@@ -14629,7 +14748,7 @@ function __c81(j: number): any {
         S.Struct({
           TaskId: S.optional(S.String),
           FileId: S.optional(S.String),
-          Input: S.optional(__S(7808, __c244, 0)),
+          Input: S.optional(__S(7936, __c248, 0)),
           Status: S.optional(S.String),
           ErrCode: S.optional(S.Number),
           Message: S.optional(S.String),
@@ -14638,9 +14757,9 @@ function __c81(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          SceneInfo: S.optional(__S(8418, __c263, 2)),
+          SceneInfo: S.optional(__S(8546, __c267, 2)),
           FileInfos: S.optional(__S(1120, __c35, 0)),
-          OutputConfig: S.optional(__S(8419, __c263, 3)),
+          OutputConfig: S.optional(__S(8547, __c267, 3)),
         }),
       ).annotate({ identifier: "SceneAigcVideoTaskInput" });
     case 3:
@@ -14733,8 +14852,8 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           FileInfo: S.optional(__S(1088, __c34, 0)),
-          TaskInfo: S.optional(__S(4672, __c146, 0)),
-          OutputConfig: S.optional(__S(4673, __c146, 1)),
+          TaskInfo: S.optional(__S(4704, __c147, 0)),
+          OutputConfig: S.optional(__S(4736, __c148, 0)),
         }),
       ).annotate({ identifier: "AigcVideoRedrawTaskInput" });
     case 12:
@@ -15046,6 +15165,52 @@ function __c82(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          Url: S.optional(S.String),
+          Persons: S.optional(__S(3169, __c99, 1)),
+          OutputConfig: S.optional(__S(4736, __c148, 0)),
+        }),
+      ).annotate({ identifier: "VideoFaceSwapInput" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          Status: S.optional(S.String),
+          ErrCode: S.optional(S.Number),
+          ErrCodeExt: S.optional(S.String),
+          Message: S.optional(S.String),
+          Progress: S.optional(S.Number),
+          Input: S.optional(__S(2632, __c82, 8)),
+          Output: S.optional(__S(3004, __c93, 28)),
+          SessionId: S.optional(S.String),
+          SessionContext: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoFaceSwap" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          CharacterUrl: S.optional(S.String),
+          OutputConfig: S.optional(__S(4736, __c148, 0)),
+        }),
+      ).annotate({ identifier: "VideoCharacterSwapInput" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          Status: S.optional(S.String),
+          ErrCode: S.optional(S.Number),
+          ErrCodeExt: S.optional(S.String),
+          Message: S.optional(S.String),
+          Progress: S.optional(S.Number),
+          Input: S.optional(__S(2634, __c82, 10)),
+          Output: S.optional(__S(3004, __c93, 28)),
+          SessionId: S.optional(S.String),
+          SessionContext: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoCharacterSwap" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           TaskType: S.optional(S.String),
           Status: S.optional(S.String),
           CreateTime: S.optional(S.String),
@@ -15097,6 +15262,8 @@ function __c82(j: number): any {
           DNATask: S.optional(__S(2630, __c82, 6)),
           SearchMediaBySemanticsAsync: S.optional(__S(2631, __c82, 7)),
           CloneViralTask: S.optional(__S(3034, __c94, 26)),
+          VideoFaceSwapTask: S.optional(__S(2633, __c82, 9)),
+          VideoCharacterSwapTask: S.optional(__S(2635, __c82, 11)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTaskDetailResponse" });
@@ -15208,7 +15375,7 @@ function __c88(j: number): any {
           ErrCodeExt: S.optional(S.String),
           ErrCode: S.optional(S.Number),
           Message: S.optional(S.String),
-          Input: S.optional(__S(7784, __c243, 8)),
+          Input: S.optional(__S(7912, __c247, 8)),
           Output: S.optional(S.NullOr(__S(1733, __c54, 5))),
           Progress: S.optional(S.Number),
           BeginProcessTime: S.optional(S.String),
@@ -15222,7 +15389,7 @@ function __c88(j: number): any {
           ErrCodeExt: S.optional(S.String),
           ErrCode: S.optional(S.Number),
           Message: S.optional(S.String),
-          Input: S.optional(__S(7785, __c243, 9)),
+          Input: S.optional(__S(7913, __c247, 9)),
           Output: S.optional(S.NullOr(__S(1734, __c54, 6))),
           Progress: S.optional(S.Number),
           BeginProcessTime: S.optional(S.String),
@@ -15236,7 +15403,7 @@ function __c88(j: number): any {
           ErrCodeExt: S.optional(S.String),
           ErrCode: S.optional(S.Number),
           Message: S.optional(S.String),
-          Input: S.optional(__S(7786, __c243, 10)),
+          Input: S.optional(__S(7914, __c247, 10)),
           Output: S.optional(S.NullOr(__S(1739, __c54, 11))),
           Progress: S.optional(S.Number),
           BeginProcessTime: S.optional(S.String),
@@ -15250,7 +15417,7 @@ function __c88(j: number): any {
           ErrCodeExt: S.optional(S.String),
           ErrCode: S.optional(S.Number),
           Message: S.optional(S.String),
-          Input: S.optional(__S(7787, __c243, 11)),
+          Input: S.optional(__S(7915, __c247, 11)),
           Output: S.optional(S.NullOr(__S(1735, __c54, 7))),
           Progress: S.optional(S.Number),
           BeginProcessTime: S.optional(S.String),
@@ -15264,7 +15431,7 @@ function __c88(j: number): any {
           ErrCodeExt: S.optional(S.String),
           ErrCode: S.optional(S.Number),
           Message: S.optional(S.String),
-          Input: S.optional(__S(6880, __c215, 0)),
+          Input: S.optional(__S(7008, __c219, 0)),
           Output: S.optional(S.NullOr(__S(1736, __c54, 8))),
           Progress: S.optional(S.Number),
           BeginProcessTime: S.optional(S.String),
@@ -15284,7 +15451,7 @@ function __c88(j: number): any {
           ErrCodeExt: S.optional(S.String),
           ErrCode: S.optional(S.Number),
           Message: S.optional(S.String),
-          Input: S.optional(__S(7788, __c243, 12)),
+          Input: S.optional(__S(7916, __c247, 12)),
           Output: S.optional(__S(2821, __c88, 5)),
           Progress: S.optional(S.Number),
           BeginProcessTime: S.optional(S.String),
@@ -15299,7 +15466,7 @@ function __c88(j: number): any {
           ErrCode: S.optional(S.Number),
           Message: S.optional(S.String),
           Progress: S.optional(S.Number),
-          Input: S.optional(__S(7791, __c243, 15)),
+          Input: S.optional(__S(7919, __c247, 15)),
           Output: S.optional(__S(1742, __c54, 14)),
           BeginProcessTime: S.optional(S.String),
           FinishTime: S.optional(S.String),
@@ -15373,7 +15540,7 @@ function __c88(j: number): any {
           Name: S.optional(S.String),
           Label: S.optional(S.String),
           Url: S.optional(S.String),
-          AreaCoordSet: S.optional(__S(7904, __c247, 0)),
+          AreaCoordSet: S.optional(__S(8032, __c251, 0)),
           PicUrlExpireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "MediaContentReviewPoliticalSegmentItem" });
@@ -15444,7 +15611,7 @@ function __c88(j: number): any {
           Confidence: S.optional(S.Number),
           Suggestion: S.optional(S.String),
           KeywordSet: S.optional(__S(96, __c3, 0)),
-          AreaCoordSet: S.optional(__S(7904, __c247, 0)),
+          AreaCoordSet: S.optional(__S(8032, __c251, 0)),
           Url: S.optional(S.String),
           PicUrlExpireTime: S.optional(S.String),
         }),
@@ -15752,7 +15919,7 @@ function __c89(j: number): any {
           StartTimeOffset: S.optional(S.Number),
           EndTimeOffset: S.optional(S.Number),
           Confidence: S.optional(S.Number),
-          AreaCoordSet: S.optional(__S(7904, __c247, 0)),
+          AreaCoordSet: S.optional(__S(8032, __c251, 0)),
         }),
       ).annotate({ identifier: "AiRecognitionTaskFaceSegmentItem" });
     case 30:
@@ -15952,7 +16119,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Confidence: S.optional(S.Number),
-          AreaCoordSet: S.optional(__S(7904, __c247, 0)),
+          AreaCoordSet: S.optional(__S(8032, __c251, 0)),
           Text: S.optional(S.String),
         }),
       ).annotate({ identifier: "AiRecognitionTaskOcrFullTextSegmentTextItem" });
@@ -16118,9 +16285,9 @@ function __c91(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          Tracks: S.optional(__S(8559, __c267, 15)),
-          Canvas: S.optional(S.NullOr(__S(8563, __c267, 19))),
-          Output: S.optional(__S(8562, __c267, 18)),
+          Tracks: S.optional(__S(8687, __c271, 15)),
+          Canvas: S.optional(S.NullOr(__S(8691, __c271, 19))),
+          Output: S.optional(__S(8690, __c271, 18)),
         }),
       ).annotate({ identifier: "ComposeMediaTaskInput" });
     case 9:
@@ -16346,18 +16513,18 @@ function __c92(j: number): any {
           StartTimeOffset: S.optional(S.Number),
           EndTimeOffset: S.optional(S.Number),
           Definition: S.optional(S.Number),
-          RepairInfo: S.optional(__S(9409, __c294, 1)),
-          VideoFrameInterpolationInfo: S.optional(__S(7136, __c223, 0)),
-          SuperResolutionInfo: S.optional(__S(9408, __c294, 0)),
-          HDRInfo: S.optional(__S(9409, __c294, 1)),
-          VideoDenoiseInfo: S.optional(__S(9409, __c294, 1)),
-          AudioDenoiseInfo: S.optional(__S(9409, __c294, 1)),
-          ColorInfo: S.optional(__S(9409, __c294, 1)),
-          SharpInfo: S.optional(__S(7104, __c222, 0)),
-          FaceInfo: S.optional(__S(7104, __c222, 0)),
-          LowLightInfo: S.optional(__S(9409, __c294, 1)),
-          ScratchRepairInfo: S.optional(__S(9440, __c295, 0)),
-          ArtifactRepairInfo: S.optional(__S(9409, __c294, 1)),
+          RepairInfo: S.optional(__S(9537, __c298, 1)),
+          VideoFrameInterpolationInfo: S.optional(__S(7264, __c227, 0)),
+          SuperResolutionInfo: S.optional(__S(9536, __c298, 0)),
+          HDRInfo: S.optional(__S(9537, __c298, 1)),
+          VideoDenoiseInfo: S.optional(__S(9537, __c298, 1)),
+          AudioDenoiseInfo: S.optional(__S(9537, __c298, 1)),
+          ColorInfo: S.optional(__S(9537, __c298, 1)),
+          SharpInfo: S.optional(__S(7232, __c226, 0)),
+          FaceInfo: S.optional(__S(7232, __c226, 0)),
+          LowLightInfo: S.optional(__S(9537, __c298, 1)),
+          ScratchRepairInfo: S.optional(__S(9568, __c299, 0)),
+          ArtifactRepairInfo: S.optional(__S(9537, __c298, 1)),
           TargetInfo: S.optional(__S(3040, __c95, 0)),
         }),
       ).annotate({ identifier: "RebuildMediaTaskInput" });
@@ -16448,7 +16615,7 @@ function __c92(j: number): any {
           Label: S.optional(S.String),
           SubLabel: S.optional(S.String),
           Form: S.optional(S.String),
-          AreaCoordSet: S.optional(__S(7904, __c247, 0)),
+          AreaCoordSet: S.optional(__S(8032, __c251, 0)),
           Text: S.optional(S.String),
           KeywordSet: S.optional(__S(96, __c3, 0)),
           Url: S.optional(S.String),
@@ -16488,7 +16655,7 @@ function __c92(j: number): any {
           Status: S.optional(S.String),
           ErrCodeExt: S.optional(S.String),
           Message: S.optional(S.String),
-          Input: S.optional(__S(7784, __c243, 8)),
+          Input: S.optional(__S(7912, __c247, 8)),
           Output: S.optional(__S(1733, __c54, 5)),
           Progress: S.optional(S.Number),
           BeginProcessTime: S.optional(S.String),
@@ -16501,7 +16668,7 @@ function __c92(j: number): any {
           Status: S.optional(S.String),
           ErrCodeExt: S.optional(S.String),
           Message: S.optional(S.String),
-          Input: S.optional(__S(7791, __c243, 15)),
+          Input: S.optional(__S(7919, __c247, 15)),
           Output: S.optional(__S(1742, __c54, 14)),
         }),
       ).annotate({ identifier: "ReduceMediaBitrateAdaptiveDynamicStreamingResult" });
@@ -16565,7 +16732,7 @@ function __c92(j: number): any {
         S.Struct({
           StartTimeOffset: S.optional(S.Number),
           EndTimeOffset: S.optional(S.Number),
-          AreaCoordSet: S.optional(__S(7904, __c247, 0)),
+          AreaCoordSet: S.optional(__S(8032, __c251, 0)),
           Confidence: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QualityInspectItem" });
@@ -16588,7 +16755,7 @@ function __c92(j: number): any {
           Category: S.optional(S.String),
           Type: S.optional(S.String),
           SeverityLevel: S.optional(S.String),
-          TimestampSet: S.optional(__S(7904, __c247, 0)),
+          TimestampSet: S.optional(__S(8032, __c251, 0)),
         }),
       ).annotate({ identifier: "QualityInspectContainerDiagnoseResultItem" });
     case 26:
@@ -16677,7 +16844,7 @@ function __c93(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          StreamPara: S.optional(__S(6880, __c215, 0)),
+          StreamPara: S.optional(__S(7008, __c219, 0)),
         }),
       ).annotate({ identifier: "ComplexAdaptiveDynamicStreamingTaskInput" });
     case 4:
@@ -16758,12 +16925,12 @@ function __c93(j: number): any {
         S.Struct({
           ModelName: S.optional(S.String),
           ModelVersion: S.optional(S.String),
-          FileInfos: S.optional(__S(3521, __c110, 1)),
+          FileInfos: S.optional(__S(3553, __c111, 1)),
           Prompt: S.optional(S.String),
           NegativePrompt: S.optional(S.String),
           EnhancePrompt: S.optional(S.String),
           GenerationMode: S.optional(S.String),
-          OutputConfig: S.optional(__S(3522, __c110, 2)),
+          OutputConfig: S.optional(__S(3554, __c111, 2)),
           Seed: S.optional(S.Number),
           SceneType: S.optional(S.String),
           ExtInfo: S.optional(S.String),
@@ -16830,15 +16997,15 @@ function __c93(j: number): any {
         S.Struct({
           ModelName: S.optional(S.String),
           ModelVersion: S.optional(S.String),
-          FileInfos: S.optional(__S(5153, __c161, 1)),
-          SubjectInfos: S.optional(__S(5155, __c161, 3)),
+          FileInfos: S.optional(__S(5217, __c163, 1)),
+          SubjectInfos: S.optional(__S(5219, __c163, 3)),
           LastFrameFileId: S.optional(S.String),
           LastFrameUrl: S.optional(S.String),
           Prompt: S.optional(S.String),
           NegativePrompt: S.optional(S.String),
           EnhancePrompt: S.optional(S.String),
           GenerationMode: S.optional(S.String),
-          OutputConfig: S.optional(__S(5156, __c161, 4)),
+          OutputConfig: S.optional(__S(5220, __c163, 4)),
           InputRegion: S.optional(S.String),
           SceneType: S.optional(S.String),
           Seed: S.optional(S.Number),
@@ -16900,9 +17067,9 @@ function __c93(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          SceneInfo: S.optional(__S(8355, __c261, 3)),
+          SceneInfo: S.optional(__S(8483, __c265, 3)),
           FileInfos: S.optional(__S(1120, __c35, 0)),
-          OutputConfig: S.optional(__S(8356, __c261, 4)),
+          OutputConfig: S.optional(__S(8484, __c265, 4)),
         }),
       ).annotate({ identifier: "SceneAigcImageTaskInput" });
     case 28:
@@ -17035,7 +17202,7 @@ function __c94(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          FaceInfoSet: S.optional(__S(10627, __c332, 3)),
+          FaceInfoSet: S.optional(__S(10755, __c336, 3)),
         }),
       ).annotate({ identifier: "DescribeAigcFaceInfoAsyncOutput" });
     case 11:
@@ -17209,8 +17376,8 @@ function __c95(j: number): any {
           ClassId: S.optional(S.Number),
           ExpireTime: S.optional(S.String),
           Container: S.optional(S.String),
-          VideoStream: S.optional(__S(7137, __c223, 1)),
-          AudioStream: S.optional(__S(7138, __c223, 2)),
+          VideoStream: S.optional(__S(7265, __c227, 1)),
+          AudioStream: S.optional(__S(7266, __c227, 2)),
           RemoveVideo: S.optional(S.Number),
           RemoveAudio: S.optional(S.Number),
         }),
@@ -17227,7 +17394,7 @@ function __c96(j: number): any {
           Label: S.optional(S.String),
           SubLabel: S.optional(S.String),
           Form: S.optional(S.String),
-          AreaCoordSet: S.optional(__S(7904, __c247, 0)),
+          AreaCoordSet: S.optional(__S(8032, __c251, 0)),
           Text: S.optional(S.String),
           KeywordSet: S.optional(__S(96, __c3, 0)),
         }),
@@ -17281,6 +17448,19 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          SrcImages: __S(96, __c3, 0),
+          DstImage: S.String,
+        }),
+      ).annotate({ identifier: "FaceSwapPerson" });
+    case 1:
+      return S.Array(__S(3168, __c99, 0));
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           SubAppId: S.optional(S.Number),
           Status: S.optional(S.String),
           FileId: S.optional(S.String),
@@ -17307,24 +17487,24 @@ function __c99(j: number): any {
         }),
       ).annotate({ identifier: "TaskSimpleInfo" });
     case 2:
-      return S.Array(__S(3169, __c99, 1));
+      return S.Array(__S(3201, __c100, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TaskSet: S.optional(__S(3170, __c99, 2)),
+          TaskSet: S.optional(__S(3202, __c100, 2)),
           ScrollToken: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTasksResponse" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Type: S.optional(S.String),
           ContainerType: S.optional(S.String),
           TEHDType: S.optional(S.String),
@@ -17347,10 +17527,10 @@ function __c100(j: number): any {
           Type: S.optional(S.String),
           RemoveVideo: S.optional(S.Number),
           RemoveAudio: S.optional(S.Number),
-          VideoTemplate: S.optional(__S(9504, __c297, 0)),
-          AudioTemplate: S.optional(__S(9505, __c297, 1)),
-          TEHDConfig: S.optional(S.NullOr(__S(9472, __c296, 0))),
-          EnhanceConfig: S.optional(S.NullOr(__S(9541, __c298, 5))),
+          VideoTemplate: S.optional(__S(9632, __c301, 0)),
+          AudioTemplate: S.optional(__S(9633, __c301, 1)),
+          TEHDConfig: S.optional(S.NullOr(__S(9600, __c300, 0))),
+          EnhanceConfig: S.optional(S.NullOr(__S(9669, __c302, 5))),
           ContainerType: S.optional(S.String),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
@@ -17359,18 +17539,18 @@ function __c100(j: number): any {
         }),
       ).annotate({ identifier: "TranscodeTemplate" });
     case 2:
-      return S.Array(__S(3201, __c100, 1));
+      return S.Array(__S(3233, __c101, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          TranscodeTemplateSet: S.optional(__S(3202, __c100, 2)),
+          TranscodeTemplateSet: S.optional(__S(3234, __c101, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTranscodeTemplatesResponse" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17391,7 +17571,7 @@ function __c101(j: number): any {
         }),
       ).annotate({ identifier: "AccelerateAreaInfo" });
     case 2:
-      return S.Array(__S(3233, __c101, 1));
+      return S.Array(__S(3265, __c102, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -17403,30 +17583,30 @@ function __c101(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Domain: S.optional(S.String),
-          AccelerateAreaInfos: S.optional(__S(3234, __c101, 2)),
+          AccelerateAreaInfos: S.optional(__S(3266, __c102, 2)),
           DeployStatus: S.optional(S.String),
-          HTTPSConfig: S.optional(__S(3235, __c101, 3)),
-          UrlSignatureAuthPolicy: S.optional(__S(3264, __c102, 0)),
-          RefererAuthPolicy: S.optional(__S(3265, __c102, 1)),
+          HTTPSConfig: S.optional(__S(3267, __c102, 3)),
+          UrlSignatureAuthPolicy: S.optional(__S(3296, __c103, 0)),
+          RefererAuthPolicy: S.optional(__S(3297, __c103, 1)),
           CreateTime: S.optional(S.String),
-          QUICConfig: S.optional(__S(3266, __c102, 2)),
-          IPFilterPolicy: S.optional(__S(3267, __c102, 3)),
+          QUICConfig: S.optional(__S(3298, __c103, 2)),
+          IPFilterPolicy: S.optional(__S(3299, __c103, 3)),
           Type: S.optional(S.String),
         }),
       ).annotate({ identifier: "DomainDetailInfo" });
     case 5:
-      return S.Array(__S(3236, __c101, 4));
+      return S.Array(__S(3268, __c102, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          DomainSet: S.optional(__S(3237, __c101, 5)),
+          DomainSet: S.optional(__S(3269, __c102, 5)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVodDomainsResponse" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17460,7 +17640,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "IPFilterPolicy" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17481,7 +17661,7 @@ function __c103(j: number): any {
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "DescribeVoices" })),
       ).annotate({ identifier: "DescribeVoicesRequest" });
     case 1:
-      return S.Array(__S(3328, __c104, 0));
+      return S.Array(__S(3360, __c105, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17493,15 +17673,15 @@ function __c103(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Voices: S.optional(__S(3297, __c103, 1)),
+          Voices: S.optional(__S(3329, __c104, 1)),
           TotalCount: S.optional(S.Number),
-          VoiceSlot: S.optional(__S(3298, __c103, 2)),
+          VoiceSlot: S.optional(__S(3330, __c104, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeVoicesResponse" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17520,7 +17700,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "VoiceInfo" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17528,7 +17708,7 @@ function __c105(j: number): any {
           SubAppId: S.optional(S.Number),
           Type: S.optional(S.String),
           Offset: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -17554,27 +17734,27 @@ function __c105(j: number): any {
           Comment: S.optional(S.String),
           XPos: S.optional(S.String),
           YPos: S.optional(S.String),
-          ImageTemplate: S.optional(S.NullOr(__S(3361, __c105, 1))),
-          TextTemplate: S.optional(S.NullOr(__S(8800, __c275, 0))),
-          SvgTemplate: S.optional(S.NullOr(__S(8832, __c276, 0))),
+          ImageTemplate: S.optional(S.NullOr(__S(3393, __c106, 1))),
+          TextTemplate: S.optional(S.NullOr(__S(8928, __c279, 0))),
+          SvgTemplate: S.optional(S.NullOr(__S(8960, __c280, 0))),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           CoordinateOrigin: S.optional(S.String),
         }),
       ).annotate({ identifier: "WatermarkTemplate" });
     case 3:
-      return S.Array(__S(3362, __c105, 2));
+      return S.Array(__S(3394, __c106, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          WatermarkTemplateSet: S.optional(__S(3363, __c105, 3)),
+          WatermarkTemplateSet: S.optional(__S(3395, __c106, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeWatermarkTemplatesResponse" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17599,18 +17779,18 @@ function __c106(j: number): any {
         }),
       ).annotate({ identifier: "AiSampleWord" });
     case 2:
-      return S.Array(__S(3393, __c106, 1));
+      return S.Array(__S(3425, __c107, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          WordSet: S.optional(__S(3394, __c106, 2)),
+          WordSet: S.optional(__S(3426, __c107, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeWordSamplesResponse" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17628,7 +17808,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "DesignVoiceAsyncRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17648,8 +17828,8 @@ function __c108(j: number): any {
           Type: S.optional(S.String),
           ClassId: S.optional(S.Number),
           ExpireTime: S.optional(S.String),
-          VideoStream: S.optional(__S(3456, __c108, 0)),
-          TEHDConfig: S.optional(__S(9472, __c296, 0)),
+          VideoStream: S.optional(__S(3488, __c109, 0)),
+          TEHDConfig: S.optional(__S(9600, __c300, 0)),
         }),
       ).annotate({ identifier: "EditMediaOutputConfig" });
     case 2:
@@ -17661,7 +17841,7 @@ function __c108(j: number): any {
           StreamInfos: S.optional(__S(2691, __c84, 3)),
           Definition: S.optional(S.Number),
           ProcedureName: S.optional(S.String),
-          OutputConfig: S.optional(__S(3457, __c108, 1)),
+          OutputConfig: S.optional(__S(3489, __c109, 1)),
           SessionContext: S.optional(S.String),
           TasksPriority: S.optional(S.Number),
           SessionId: S.optional(S.String),
@@ -17671,7 +17851,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "EditMediaRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17679,11 +17859,11 @@ function __c109(j: number): any {
           SubAppId: S.Number,
           ModelName: S.String,
           ModelVersion: S.String,
-          FileInfos: S.optional(__S(3521, __c110, 1)),
+          FileInfos: S.optional(__S(3553, __c111, 1)),
           Prompt: S.optional(S.String),
           NegativePrompt: S.optional(S.String),
           EnhancePrompt: S.optional(S.String),
-          OutputConfig: S.optional(__S(3522, __c110, 2)),
+          OutputConfig: S.optional(__S(3554, __c111, 2)),
           InputRegion: S.optional(S.String),
           SceneType: S.optional(S.String),
           Seed: S.optional(S.Number),
@@ -17696,7 +17876,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "CreateAigcImageTaskRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17711,7 +17891,7 @@ function __c110(j: number): any {
         }),
       ).annotate({ identifier: "AigcImageTaskInputFileInfo" });
     case 1:
-      return S.Array(__S(3520, __c110, 0));
+      return S.Array(__S(3552, __c111, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17731,7 +17911,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "AigcImageOutputConfig" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17753,7 +17933,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "EnhanceMediaByTemplateRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17771,7 +17951,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "EnhanceMediaQualityRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17794,7 +17974,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "ExecuteFunctionResponse" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17813,7 +17993,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "ExtractBlindWatermarkRequest" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17831,7 +18011,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "ExtractCopyRightWatermarkRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17850,7 +18030,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "ExtractTraceWatermarkRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17863,11 +18043,11 @@ function __c117(j: number): any {
         }),
       ).annotate({ identifier: "FastEditMediaFileInfo" });
     case 1:
-      return S.Array(__S(3744, __c117, 0));
+      return S.Array(__S(3776, __c118, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          FileInfos: __S(3745, __c117, 1),
+          FileInfos: __S(3777, __c118, 1),
           ClipMode: S.optional(S.String),
           SubAppId: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -17883,7 +18063,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "FastEditMediaResponse" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17905,7 +18085,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "ForbidMediaDistributionResponse" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17915,7 +18095,7 @@ function __c119(j: number): any {
           Operation: S.String,
           ItemId: S.optional(S.String),
           SegmentIndex: S.optional(S.Number),
-          RoundPlaylist: S.optional(__S(8257, __c258, 1)),
+          RoundPlaylist: S.optional(__S(8385, __c262, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vod", version: "2018-07-17", action: "HandleCurrentPlaylist" }),
@@ -17924,13 +18104,13 @@ function __c119(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          RoundPlaylist: S.optional(__S(8257, __c258, 1)),
+          RoundPlaylist: S.optional(__S(8385, __c262, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "HandleCurrentPlaylistResponse" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17946,7 +18126,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "ImportMediaKnowledgeRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17958,13 +18138,13 @@ function __c121(j: number): any {
           QuotaPeriod: S.optional(S.String),
           ResetDay: S.optional(S.Number),
           ModelQuotaSwitch: S.optional(S.String),
-          ModelQuotas: S.optional(__S(3905, __c122, 1)),
+          ModelQuotas: S.optional(__S(3937, __c123, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "CreateAigcQuota" })),
       ).annotate({ identifier: "CreateAigcQuotaRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17975,10 +18155,10 @@ function __c122(j: number): any {
         }),
       ).annotate({ identifier: "AigcModelQuota" });
     case 1:
-      return S.Array(__S(3904, __c122, 0));
+      return S.Array(__S(3936, __c123, 0));
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17995,7 +18175,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "InspectMediaQualityRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18025,20 +18205,20 @@ function __c124(j: number): any {
         }),
       ).annotate({ identifier: "FileContent" });
     case 2:
-      return S.Array(__S(3969, __c124, 1));
+      return S.Array(__S(4001, __c125, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           IsTruncated: S.optional(S.Boolean),
           NextMarker: S.optional(S.String),
           CommonPrefixes: S.optional(__S(96, __c3, 0)),
-          Contents: S.optional(__S(3970, __c124, 2)),
+          Contents: S.optional(__S(4002, __c125, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFilesResponse" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18062,7 +18242,7 @@ function __c125(j: number): any {
           SessionContext: S.optional(S.String),
           MetaDataRequired: S.optional(S.Number),
           Host: S.optional(S.String),
-          StreamInfo: S.optional(__S(4000, __c125, 0)),
+          StreamInfo: S.optional(__S(4032, __c126, 0)),
           ExtInfo: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "LiveRealTimeClip" })),
@@ -18075,7 +18255,7 @@ function __c125(j: number): any {
         }),
       ).annotate({ identifier: "LiveRealTimeClipMediaSegmentInfo" });
     case 3:
-      return S.Array(__S(4002, __c125, 2));
+      return S.Array(__S(4034, __c126, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -18083,13 +18263,13 @@ function __c125(j: number): any {
           FileId: S.optional(S.String),
           VodTaskId: S.optional(S.String),
           MetaData: S.optional(S.NullOr(__S(1669, __c52, 5))),
-          SegmentSet: S.optional(__S(4003, __c125, 3)),
+          SegmentSet: S.optional(__S(4035, __c126, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "LiveRealTimeClipResponse" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18102,7 +18282,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "ManageTaskRequest" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18113,7 +18293,7 @@ function __c127(j: number): any {
           Format: S.optional(S.String),
           DisableHigherVideoBitrate: S.optional(S.Number),
           DisableHigherVideoResolution: S.optional(S.Number),
-          StreamInfos: S.optional(__S(9601, __c300, 1)),
+          StreamInfos: S.optional(__S(9729, __c304, 1)),
           Comment: S.optional(S.String),
           SegmentType: S.optional(S.String),
           SegmentDuration: S.optional(S.Number),
@@ -18128,7 +18308,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "ModifyAdaptiveDynamicStreamingTemplateRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18144,11 +18324,11 @@ function __c128(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          ClassificationConfigure: S.optional(__S(7488, __c234, 0)),
-          TagConfigure: S.optional(__S(7488, __c234, 0)),
-          CoverConfigure: S.optional(__S(7488, __c234, 0)),
-          FrameTagConfigure: S.optional(__S(4096, __c128, 0)),
-          HighlightConfigure: S.optional(__S(7488, __c234, 0)),
+          ClassificationConfigure: S.optional(__S(7616, __c238, 0)),
+          TagConfigure: S.optional(__S(7616, __c238, 0)),
+          CoverConfigure: S.optional(__S(7616, __c238, 0)),
+          FrameTagConfigure: S.optional(__S(4128, __c129, 0)),
+          HighlightConfigure: S.optional(__S(7616, __c238, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vod", version: "2018-07-17", action: "ModifyAIAnalysisTemplate" }),
@@ -18156,7 +18336,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "ModifyAIAnalysisTemplateRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18168,13 +18348,13 @@ function __c129(j: number): any {
           QuotaPeriod: S.optional(S.String),
           ResetDay: S.optional(S.Number),
           ModelQuotaSwitch: S.optional(S.String),
-          ModelQuotas: S.optional(__S(3905, __c122, 1)),
+          ModelQuotas: S.optional(__S(3937, __c123, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "ModifyAigcQuota" })),
       ).annotate({ identifier: "ModifyAigcQuotaRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18194,7 +18374,7 @@ function __c130(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Switch: S.optional(S.String),
-          SubtitleFormatsOperation: S.optional(__S(4161, __c130, 1)),
+          SubtitleFormatsOperation: S.optional(__S(4193, __c131, 1)),
           SrcLanguage: S.optional(S.String),
           SubtitleName: S.optional(S.String),
         }),
@@ -18205,7 +18385,7 @@ function __c130(j: number): any {
           Switch: S.optional(S.String),
           SrcLanguage: S.optional(S.String),
           DstLanguage: S.optional(S.String),
-          SubtitleFormatsOperation: S.optional(__S(4161, __c130, 1)),
+          SubtitleFormatsOperation: S.optional(__S(4193, __c131, 1)),
           SubtitleName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AsrTranslateConfigureInfoForUpdate" });
@@ -18223,15 +18403,15 @@ function __c130(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          HeadTailConfigure: S.optional(__S(7488, __c234, 0)),
-          SegmentConfigure: S.optional(__S(7488, __c234, 0)),
-          FaceConfigure: S.optional(__S(4192, __c131, 0)),
-          OcrFullTextConfigure: S.optional(__S(7488, __c234, 0)),
-          OcrWordsConfigure: S.optional(__S(4160, __c130, 0)),
-          AsrFullTextConfigure: S.optional(__S(4162, __c130, 2)),
-          AsrWordsConfigure: S.optional(__S(4160, __c130, 0)),
-          AsrTranslateConfigure: S.optional(__S(4163, __c130, 3)),
-          ObjectConfigure: S.optional(__S(4164, __c130, 4)),
+          HeadTailConfigure: S.optional(__S(7616, __c238, 0)),
+          SegmentConfigure: S.optional(__S(7616, __c238, 0)),
+          FaceConfigure: S.optional(__S(4224, __c132, 0)),
+          OcrFullTextConfigure: S.optional(__S(7616, __c238, 0)),
+          OcrWordsConfigure: S.optional(__S(4192, __c131, 0)),
+          AsrFullTextConfigure: S.optional(__S(4194, __c131, 2)),
+          AsrWordsConfigure: S.optional(__S(4192, __c131, 0)),
+          AsrTranslateConfigure: S.optional(__S(4195, __c131, 3)),
+          ObjectConfigure: S.optional(__S(4196, __c131, 4)),
           ScreenshotInterval: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -18244,7 +18424,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "ModifyAIRecognitionTemplateRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18258,7 +18438,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "FaceConfigureInfoForUpdate" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18284,7 +18464,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "ModifyAnimatedGraphicsTemplateRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18305,7 +18485,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "ModifyBlindWatermarkTemplateRequest" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18323,7 +18503,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "CreateAigcSubjectRequest" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18336,7 +18516,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "ModifyClassRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18358,31 +18538,31 @@ function __c136(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ImgReviewInfo: S.optional(__S(4352, __c136, 0)),
-          OcrReviewInfo: S.optional(__S(4353, __c136, 1)),
+          ImgReviewInfo: S.optional(__S(4384, __c137, 0)),
+          OcrReviewInfo: S.optional(__S(4385, __c137, 1)),
         }),
       ).annotate({ identifier: "TerrorismConfigureInfoForUpdate" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ImgReviewInfo: S.optional(__S(4352, __c136, 0)),
-          AsrReviewInfo: S.optional(__S(4353, __c136, 1)),
-          OcrReviewInfo: S.optional(__S(4353, __c136, 1)),
+          ImgReviewInfo: S.optional(__S(4384, __c137, 0)),
+          AsrReviewInfo: S.optional(__S(4385, __c137, 1)),
+          OcrReviewInfo: S.optional(__S(4385, __c137, 1)),
         }),
       ).annotate({ identifier: "PornConfigureInfoForUpdate" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          AsrReviewInfo: S.optional(__S(4353, __c136, 1)),
-          OcrReviewInfo: S.optional(__S(4353, __c136, 1)),
+          AsrReviewInfo: S.optional(__S(4385, __c137, 1)),
+          OcrReviewInfo: S.optional(__S(4385, __c137, 1)),
         }),
       ).annotate({ identifier: "ProhibitedConfigureInfoForUpdate" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          FaceReviewInfo: S.optional(__S(4352, __c136, 0)),
-          AsrReviewInfo: S.optional(__S(4352, __c136, 0)),
-          OcrReviewInfo: S.optional(__S(4352, __c136, 0)),
+          FaceReviewInfo: S.optional(__S(4384, __c137, 0)),
+          AsrReviewInfo: S.optional(__S(4384, __c137, 0)),
+          OcrReviewInfo: S.optional(__S(4384, __c137, 0)),
         }),
       ).annotate({ identifier: "UserDefineConfigureInfoForUpdate" });
     case 6:
@@ -18392,11 +18572,11 @@ function __c136(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          TerrorismConfigure: S.optional(__S(4354, __c136, 2)),
-          PornConfigure: S.optional(__S(4355, __c136, 3)),
-          PoliticalConfigure: S.optional(__S(4355, __c136, 3)),
-          ProhibitedConfigure: S.optional(__S(4356, __c136, 4)),
-          UserDefineConfigure: S.optional(__S(4357, __c136, 5)),
+          TerrorismConfigure: S.optional(__S(4386, __c137, 2)),
+          PornConfigure: S.optional(__S(4387, __c137, 3)),
+          PoliticalConfigure: S.optional(__S(4387, __c137, 3)),
+          ProhibitedConfigure: S.optional(__S(4388, __c137, 4)),
+          UserDefineConfigure: S.optional(__S(4389, __c137, 5)),
           ScreenshotInterval: S.optional(S.Number),
           ReviewWallSwitch: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -18410,7 +18590,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "ModifyContentReviewTemplateRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18430,7 +18610,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "ModifyDefaultDistributionConfigRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18444,7 +18624,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "ModifyDefaultStorageRegionRequest" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18453,10 +18633,10 @@ function __c139(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          RebuildVideoInfo: S.optional(__S(7168, __c224, 0)),
-          RebuildAudioInfo: S.optional(__S(7169, __c224, 1)),
-          TargetVideoInfo: S.optional(__S(7137, __c223, 1)),
-          TargetAudioInfo: S.optional(__S(7138, __c223, 2)),
+          RebuildVideoInfo: S.optional(__S(7296, __c228, 0)),
+          RebuildAudioInfo: S.optional(__S(7297, __c228, 1)),
+          TargetVideoInfo: S.optional(__S(7265, __c227, 1)),
+          TargetAudioInfo: S.optional(__S(7266, __c227, 2)),
           Container: S.optional(S.String),
           RemoveVideo: S.optional(S.Number),
           RemoveAudio: S.optional(S.Number),
@@ -18467,7 +18647,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "ModifyEnhanceMediaTemplateRequest" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18484,7 +18664,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "ModifyEventConfigRequest" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18503,7 +18683,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "ModifyHeadTailTemplateRequest" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18528,7 +18708,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "ModifyImageSpriteTemplateRequest" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18546,8 +18726,8 @@ function __c143(j: number): any {
         S.Struct({
           Name: S.String,
           SubAppId: S.optional(S.Number),
-          VideoConfigure: S.optional(__S(7360, __c230, 0)),
-          WatermarkConfigure: S.optional(__S(4576, __c143, 0)),
+          VideoConfigure: S.optional(__S(7488, __c234, 0)),
+          WatermarkConfigure: S.optional(__S(4608, __c144, 0)),
           Comment: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -18560,7 +18740,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "ModifyJustInTimeTranscodeTemplateRequest" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18574,15 +18754,15 @@ function __c144(j: number): any {
       ).annotate({ identifier: "ModifyKnowledgeBaseRequest" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.Number,
           FileInfo: S.optional(__S(1088, __c34, 0)),
-          TaskInfo: S.optional(__S(4672, __c146, 0)),
-          OutputConfig: S.optional(__S(4673, __c146, 1)),
+          TaskInfo: S.optional(__S(4704, __c147, 0)),
+          OutputConfig: S.optional(__S(4736, __c148, 0)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),
           TasksPriority: S.optional(S.Number),
@@ -18594,7 +18774,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "CreateAigcVideoRedrawTaskRequest" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18602,7 +18782,11 @@ function __c146(j: number): any {
           Style: S.optional(S.String),
         }),
       ).annotate({ identifier: "AigcVideoRedrawTaskInfo" });
-    case 1:
+  }
+}
+function __c148(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           StorageMode: S.optional(S.String),
@@ -18613,7 +18797,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "AigcVideoRedrawOutputConfig" });
   }
 }
-function __c147(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18630,10 +18814,10 @@ function __c147(j: number): any {
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
           Model: S.optional(S.String),
-          Summary: S.optional(__S(4704, __c147, 0)),
-          Asr: S.optional(__S(7488, __c234, 0)),
-          FaceRecognition: S.optional(__S(4192, __c131, 0)),
-          DNA: S.optional(__S(7488, __c234, 0)),
+          Summary: S.optional(__S(4768, __c149, 0)),
+          Asr: S.optional(__S(7616, __c238, 0)),
+          FaceRecognition: S.optional(__S(4224, __c132, 0)),
+          DNA: S.optional(__S(7616, __c238, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -18645,7 +18829,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "ModifyLLMComprehendTemplateRequest" });
   }
 }
-function __c148(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18658,7 +18842,7 @@ function __c148(j: number): any {
         }),
       ).annotate({ identifier: "MediaSubtitleInput" });
     case 1:
-      return S.Array(__S(4736, __c148, 0));
+      return S.Array(__S(4800, __c150, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18670,12 +18854,12 @@ function __c148(j: number): any {
           ExpireTime: S.optional(S.String),
           CoverData: S.optional(S.String),
           AddKeyFrameDescs: S.optional(__S(1761, __c55, 1)),
-          DeleteKeyFrameDescs: S.optional(__S(7904, __c247, 0)),
+          DeleteKeyFrameDescs: S.optional(__S(8032, __c251, 0)),
           ClearKeyFrameDescs: S.optional(S.Number),
           AddTags: S.optional(__S(96, __c3, 0)),
           DeleteTags: S.optional(__S(96, __c3, 0)),
           ClearTags: S.optional(S.Number),
-          AddSubtitles: S.optional(__S(4737, __c148, 1)),
+          AddSubtitles: S.optional(__S(4801, __c150, 1)),
           DeleteSubtitleIds: S.optional(__S(96, __c3, 0)),
           ClearSubtitles: S.optional(S.Number),
           DeleteKnowledgeBases: S.optional(__S(96, __c3, 0)),
@@ -18693,7 +18877,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "ModifyMediaInfoResponse" });
   }
 }
-function __c149(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18709,7 +18893,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "ModifyMediaStorageClassRequest" });
   }
 }
-function __c150(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18717,13 +18901,13 @@ function __c150(j: number): any {
           Definition: S.Number,
           Name: S.String,
           Comment: S.String,
-          ClassificationConfigure: S.optional(__S(7488, __c234, 0)),
-          TagConfigure: S.optional(__S(7488, __c234, 0)),
-          CoverConfigure: S.optional(__S(7488, __c234, 0)),
-          FrameTagConfigure: S.optional(__S(7488, __c234, 0)),
-          SplitConfigure: S.optional(__S(7488, __c234, 0)),
-          HighlightConfigure: S.optional(__S(7488, __c234, 0)),
-          OpeningAndEndingConfigure: S.optional(__S(7488, __c234, 0)),
+          ClassificationConfigure: S.optional(__S(7616, __c238, 0)),
+          TagConfigure: S.optional(__S(7616, __c238, 0)),
+          CoverConfigure: S.optional(__S(7616, __c238, 0)),
+          FrameTagConfigure: S.optional(__S(7616, __c238, 0)),
+          SplitConfigure: S.optional(__S(7616, __c238, 0)),
+          HighlightConfigure: S.optional(__S(7616, __c238, 0)),
+          OpeningAndEndingConfigure: S.optional(__S(7616, __c238, 0)),
         }),
       ).annotate({ identifier: "MPSAIAnalysisTemplateForUpdate" });
     case 1:
@@ -18738,7 +18922,7 @@ function __c150(j: number): any {
           TranslateSwitch: S.optional(S.String),
           TranslateDstLanguage: S.optional(S.String),
           ProcessType: S.optional(S.Number),
-          SelectingSubtitleAreasConfig: S.optional(__S(7586, __c237, 2)),
+          SelectingSubtitleAreasConfig: S.optional(__S(7714, __c241, 2)),
           SubtitleEmbedId: S.optional(S.Number),
           SpeakerMode: S.optional(S.Number),
           SpeakerLabel: S.optional(S.Number),
@@ -18751,9 +18935,9 @@ function __c150(j: number): any {
           Name: S.String,
           EraseType: S.String,
           Comment: S.optional(S.String),
-          EraseSubtitleConfig: S.optional(__S(7589, __c237, 5)),
-          EraseWatermarkConfig: S.optional(__S(7590, __c237, 6)),
-          ErasePrivacyConfig: S.optional(__S(7591, __c237, 7)),
+          EraseSubtitleConfig: S.optional(__S(7717, __c241, 5)),
+          EraseWatermarkConfig: S.optional(__S(7718, __c241, 6)),
+          ErasePrivacyConfig: S.optional(__S(7719, __c241, 7)),
           SampleWidth: S.optional(S.Number),
           SampleHeight: S.optional(S.Number),
         }),
@@ -18764,7 +18948,7 @@ function __c150(j: number): any {
           Definition: S.Number,
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          SubtitleEmbedConfig: S.optional(__S(7556, __c236, 4)),
+          SubtitleEmbedConfig: S.optional(__S(7684, __c240, 4)),
         }),
       ).annotate({ identifier: "MPSEmbedSubtitleTemplateForUpdate" });
     case 4:
@@ -18773,16 +18957,16 @@ function __c150(j: number): any {
           SubAppId: S.Number,
           TemplateType: S.String,
           MPSModifyTemplateParams: S.optional(S.String),
-          AIAnalysisTemplate: S.optional(__S(4800, __c150, 0)),
-          SmartSubtitleTemplate: S.optional(__S(4801, __c150, 1)),
-          SmartEraseTemplate: S.optional(__S(4802, __c150, 2)),
-          EmbedSubtitleTemplate: S.optional(__S(4803, __c150, 3)),
+          AIAnalysisTemplate: S.optional(__S(4864, __c152, 0)),
+          SmartSubtitleTemplate: S.optional(__S(4865, __c152, 1)),
+          SmartEraseTemplate: S.optional(__S(4866, __c152, 2)),
+          EmbedSubtitleTemplate: S.optional(__S(4867, __c152, 3)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "ModifyMPSTemplate" })),
       ).annotate({ identifier: "ModifyMPSTemplateRequest" });
   }
 }
-function __c151(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18800,22 +18984,22 @@ function __c151(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           Usages: S.optional(__S(96, __c3, 0)),
-          FaceOperationInfo: S.optional(__S(4832, __c151, 0)),
-          TagOperationInfo: S.optional(__S(4864, __c152, 0)),
+          FaceOperationInfo: S.optional(__S(4896, __c153, 0)),
+          TagOperationInfo: S.optional(__S(4928, __c154, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "ModifyPersonSample" })),
       ).annotate({ identifier: "ModifyPersonSampleRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Person: S.optional(__S(7650, __c239, 2)),
-          FailFaceInfoSet: S.optional(S.NullOr(__S(7681, __c240, 1))),
+          Person: S.optional(__S(7778, __c243, 2)),
+          FailFaceInfoSet: S.optional(S.NullOr(__S(7809, __c244, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModifyPersonSampleResponse" });
   }
 }
-function __c152(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18826,7 +19010,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "AiSampleTagOperation" });
   }
 }
-function __c153(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18835,7 +19019,7 @@ function __c153(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          ProcessImageConfigure: S.optional(__S(8010, __c250, 10)),
+          ProcessImageConfigure: S.optional(__S(8138, __c254, 10)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -18847,7 +19031,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "ModifyProcessImageAsyncTemplateRequest" });
   }
 }
-function __c154(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18863,19 +19047,19 @@ function __c154(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          Configs: S.optional(__S(8129, __c254, 1)),
-          Strategy: S.optional(__S(8131, __c254, 3)),
+          Configs: S.optional(__S(8257, __c258, 1)),
+          Strategy: S.optional(__S(8259, __c258, 3)),
           ScreenshotInterval: S.optional(S.Number),
-          JitterConfigure: S.optional(__S(7488, __c234, 0)),
-          BlurConfigure: S.optional(__S(7488, __c234, 0)),
-          AbnormalLightingConfigure: S.optional(__S(7488, __c234, 0)),
-          CrashScreenConfigure: S.optional(__S(7488, __c234, 0)),
-          BlackWhiteEdgeConfigure: S.optional(__S(7488, __c234, 0)),
-          NoiseConfigure: S.optional(__S(7488, __c234, 0)),
-          MosaicConfigure: S.optional(__S(7488, __c234, 0)),
-          QRCodeConfigure: S.optional(__S(7488, __c234, 0)),
-          VoiceConfigure: S.optional(__S(7488, __c234, 0)),
-          QualityEvaluationConfigure: S.optional(__S(4928, __c154, 0)),
+          JitterConfigure: S.optional(__S(7616, __c238, 0)),
+          BlurConfigure: S.optional(__S(7616, __c238, 0)),
+          AbnormalLightingConfigure: S.optional(__S(7616, __c238, 0)),
+          CrashScreenConfigure: S.optional(__S(7616, __c238, 0)),
+          BlackWhiteEdgeConfigure: S.optional(__S(7616, __c238, 0)),
+          NoiseConfigure: S.optional(__S(7616, __c238, 0)),
+          MosaicConfigure: S.optional(__S(7616, __c238, 0)),
+          QRCodeConfigure: S.optional(__S(7616, __c238, 0)),
+          VoiceConfigure: S.optional(__S(7616, __c238, 0)),
+          QualityEvaluationConfigure: S.optional(__S(4992, __c156, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -18887,7 +19071,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "ModifyQualityInspectTemplateRequest" });
   }
 }
-function __c155(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18896,10 +19080,10 @@ function __c155(j: number): any {
           SubAppId: S.optional(S.String),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          RebuildVideoInfo: S.optional(__S(7168, __c224, 0)),
-          RebuildAudioInfo: S.optional(__S(7169, __c224, 1)),
-          TargetVideoInfo: S.optional(__S(7137, __c223, 1)),
-          TargetAudioInfo: S.optional(__S(7138, __c223, 2)),
+          RebuildVideoInfo: S.optional(__S(7296, __c228, 0)),
+          RebuildAudioInfo: S.optional(__S(7297, __c228, 1)),
+          TargetVideoInfo: S.optional(__S(7265, __c227, 1)),
+          TargetAudioInfo: S.optional(__S(7266, __c227, 2)),
           Container: S.optional(S.String),
           RemoveVideo: S.optional(S.Number),
           RemoveAudio: S.optional(S.Number),
@@ -18910,7 +19094,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "ModifyRebuildMediaTemplateRequest" });
   }
 }
-function __c156(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18927,7 +19111,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "ModifyReviewTemplateRequest" });
   }
 }
-function __c157(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18935,7 +19119,7 @@ function __c157(j: number): any {
           RoundPlayId: S.String,
           SubAppId: S.optional(S.Number),
           StartTime: S.optional(S.String),
-          RoundPlaylist: S.optional(__S(8257, __c258, 1)),
+          RoundPlaylist: S.optional(__S(8385, __c262, 1)),
           Name: S.optional(S.String),
           Desc: S.optional(S.String),
           Status: S.optional(S.String),
@@ -18946,7 +19130,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "ModifyRoundPlayRequest" });
   }
 }
-function __c158(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18965,7 +19149,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "CloneVoiceAsyncRequest" });
   }
 }
-function __c159(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18976,7 +19160,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "CloneVoiceAsyncResponse" });
   }
 }
-function __c160(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18984,14 +19168,14 @@ function __c160(j: number): any {
           SubAppId: S.Number,
           ModelName: S.String,
           ModelVersion: S.String,
-          FileInfos: S.optional(__S(5153, __c161, 1)),
-          SubjectInfos: S.optional(__S(5155, __c161, 3)),
+          FileInfos: S.optional(__S(5217, __c163, 1)),
+          SubjectInfos: S.optional(__S(5219, __c163, 3)),
           LastFrameFileId: S.optional(S.String),
           LastFrameUrl: S.optional(S.String),
           Prompt: S.optional(S.String),
           NegativePrompt: S.optional(S.String),
           EnhancePrompt: S.optional(S.String),
-          OutputConfig: S.optional(__S(5156, __c161, 4)),
+          OutputConfig: S.optional(__S(5220, __c163, 4)),
           InputRegion: S.optional(S.String),
           SceneType: S.optional(S.String),
           Procedure: S.optional(S.String),
@@ -19005,7 +19189,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "CreateAigcVideoTaskRequest" });
   }
 }
-function __c161(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19024,7 +19208,7 @@ function __c161(j: number): any {
         }),
       ).annotate({ identifier: "AigcVideoTaskInputFileInfo" });
     case 1:
-      return S.Array(__S(5152, __c161, 0));
+      return S.Array(__S(5216, __c163, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19036,7 +19220,7 @@ function __c161(j: number): any {
         }),
       ).annotate({ identifier: "AigcVideoTaskInputSubjectInfo" });
     case 3:
-      return S.Array(__S(5154, __c161, 2));
+      return S.Array(__S(5218, __c163, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -19060,7 +19244,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "AigcVideoOutputConfig" });
   }
 }
-function __c162(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19087,7 +19271,7 @@ function __c162(j: number): any {
       ).annotate({ identifier: "ModifySampleSnapshotTemplateRequest" });
   }
 }
-function __c163(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19112,7 +19296,7 @@ function __c163(j: number): any {
       ).annotate({ identifier: "ModifySnapshotByTimeOffsetTemplateRequest" });
   }
 }
-function __c164(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19125,7 +19309,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "ModifySubAppIdInfoRequest" });
   }
 }
-function __c165(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19139,7 +19323,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "ModifySubAppIdStatusRequest" });
   }
 }
-function __c166(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19149,10 +19333,10 @@ function __c166(j: number): any {
           AudioVideoType: S.optional(S.String),
           DrmSwitch: S.optional(S.String),
           AdaptiveDynamicStreamingDefinition: S.optional(S.Number),
-          DrmStreamingsInfo: S.optional(__S(8672, __c271, 0)),
+          DrmStreamingsInfo: S.optional(__S(8800, __c275, 0)),
           TranscodeDefinition: S.optional(S.Number),
           ImageSpriteDefinition: S.optional(S.Number),
-          ResolutionNames: S.optional(__S(8674, __c271, 2)),
+          ResolutionNames: S.optional(__S(8802, __c275, 2)),
           Domain: S.optional(S.String),
           Scheme: S.optional(S.String),
           Comment: S.optional(S.String),
@@ -19163,7 +19347,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "ModifySuperPlayerConfigRequest" });
   }
 }
-function __c167(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19175,10 +19359,10 @@ function __c167(j: number): any {
           Comment: S.optional(S.String),
           RemoveVideo: S.optional(S.Number),
           RemoveAudio: S.optional(S.Number),
-          VideoTemplate: S.optional(__S(7744, __c242, 0)),
-          AudioTemplate: S.optional(__S(7745, __c242, 1)),
-          TEHDConfig: S.optional(__S(7746, __c242, 2)),
-          EnhanceConfig: S.optional(__S(9541, __c298, 5)),
+          VideoTemplate: S.optional(__S(7872, __c246, 0)),
+          AudioTemplate: S.optional(__S(7873, __c246, 1)),
+          TEHDConfig: S.optional(__S(7874, __c246, 2)),
+          EnhanceConfig: S.optional(__S(9669, __c302, 5)),
           SegmentType: S.optional(S.String),
           StdExtInfo: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -19188,7 +19372,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "ModifyTranscodeTemplateRequest" });
   }
 }
-function __c168(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19208,17 +19392,17 @@ function __c168(j: number): any {
       ).annotate({ identifier: "ModifyVodDomainAccelerateConfigRequest" });
   }
 }
-function __c169(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Domain: S.String,
           SubAppId: S.optional(S.Number),
-          RefererAuthPolicy: S.optional(__S(3265, __c102, 1)),
-          UrlSignatureAuthPolicy: S.optional(__S(3264, __c102, 0)),
-          QUICConfig: S.optional(__S(3266, __c102, 2)),
-          IPFilterPolicy: S.optional(__S(3267, __c102, 3)),
+          RefererAuthPolicy: S.optional(__S(3297, __c103, 1)),
+          UrlSignatureAuthPolicy: S.optional(__S(3296, __c103, 0)),
+          QUICConfig: S.optional(__S(3298, __c103, 2)),
+          IPFilterPolicy: S.optional(__S(3299, __c103, 3)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vod", version: "2018-07-17", action: "ModifyVodDomainConfig" }),
@@ -19226,7 +19410,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "ModifyVodDomainConfigRequest" });
   }
 }
-function __c170(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19257,9 +19441,9 @@ function __c170(j: number): any {
           CoordinateOrigin: S.optional(S.String),
           XPos: S.optional(S.String),
           YPos: S.optional(S.String),
-          ImageTemplate: S.optional(__S(5440, __c170, 0)),
-          TextTemplate: S.optional(__S(5441, __c170, 1)),
-          SvgTemplate: S.optional(__S(8832, __c276, 0)),
+          ImageTemplate: S.optional(__S(5504, __c172, 0)),
+          TextTemplate: S.optional(__S(5505, __c172, 1)),
+          SvgTemplate: S.optional(__S(8960, __c280, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vod", version: "2018-07-17", action: "ModifyWatermarkTemplate" }),
@@ -19274,7 +19458,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "ModifyWatermarkTemplateResponse" });
   }
 }
-function __c171(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19282,13 +19466,13 @@ function __c171(j: number): any {
           Keyword: S.String,
           SubAppId: S.optional(S.Number),
           Usages: S.optional(__S(96, __c3, 0)),
-          TagOperationInfo: S.optional(__S(4864, __c152, 0)),
+          TagOperationInfo: S.optional(__S(4928, __c154, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "ModifyWordSample" })),
       ).annotate({ identifier: "ModifyWordSampleRequest" });
   }
 }
-function __c172(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19296,15 +19480,15 @@ function __c172(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          HeadTailConfigure: S.optional(__S(10016, __c313, 0)),
-          SegmentConfigure: S.optional(__S(10016, __c313, 0)),
-          FaceConfigure: S.optional(__S(5568, __c174, 0)),
-          OcrFullTextConfigure: S.optional(__S(10016, __c313, 0)),
-          OcrWordsConfigure: S.optional(__S(5536, __c173, 0)),
-          AsrFullTextConfigure: S.optional(__S(5537, __c173, 1)),
-          AsrWordsConfigure: S.optional(__S(5536, __c173, 0)),
-          AsrTranslateConfigure: S.optional(__S(5538, __c173, 2)),
-          ObjectConfigure: S.optional(__S(5539, __c173, 3)),
+          HeadTailConfigure: S.optional(__S(10144, __c317, 0)),
+          SegmentConfigure: S.optional(__S(10144, __c317, 0)),
+          FaceConfigure: S.optional(__S(5632, __c176, 0)),
+          OcrFullTextConfigure: S.optional(__S(10144, __c317, 0)),
+          OcrWordsConfigure: S.optional(__S(5600, __c175, 0)),
+          AsrFullTextConfigure: S.optional(__S(5601, __c175, 1)),
+          AsrWordsConfigure: S.optional(__S(5600, __c175, 0)),
+          AsrTranslateConfigure: S.optional(__S(5602, __c175, 2)),
+          ObjectConfigure: S.optional(__S(5603, __c175, 3)),
           ScreenshotInterval: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -19317,7 +19501,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "CreateAIRecognitionTemplateRequest" });
   }
 }
-function __c173(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19354,7 +19538,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "ObjectConfigureInfo" });
   }
 }
-function __c174(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19368,7 +19552,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "FaceConfigureInfo" });
   }
 }
-function __c175(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19389,7 +19573,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "ParseStreamingManifestResponse" });
   }
 }
-function __c176(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19397,7 +19581,7 @@ function __c176(j: number): any {
           FileId: S.String,
           Operation: S.String,
           SubAppId: S.optional(S.Number),
-          ContentReviewInput: S.optional(__S(6880, __c215, 0)),
+          ContentReviewInput: S.optional(__S(7008, __c219, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "ProcessImage" })),
       ).annotate({ identifier: "ProcessImageRequest" });
@@ -19415,7 +19599,7 @@ function __c176(j: number): any {
           Confidence: S.optional(S.Number),
           Suggestion: S.optional(S.String),
           Name: S.optional(S.String),
-          AreaCoordSet: S.optional(__S(7904, __c247, 0)),
+          AreaCoordSet: S.optional(__S(8032, __c251, 0)),
         }),
       ).annotate({ identifier: "PoliticalImageResult" });
     case 3:
@@ -19424,33 +19608,33 @@ function __c176(j: number): any {
           Confidence: S.optional(S.Number),
           Suggestion: S.optional(S.String),
           KeywordSet: S.optional(__S(96, __c3, 0)),
-          AreaCoordSet: S.optional(__S(7904, __c247, 0)),
+          AreaCoordSet: S.optional(__S(8032, __c251, 0)),
         }),
       ).annotate({ identifier: "ContentReviewOcrResult" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           Type: S.optional(S.String),
-          PornImageResult: S.optional(S.NullOr(__S(5633, __c176, 1))),
-          TerrorismImageResult: S.optional(S.NullOr(__S(5633, __c176, 1))),
-          PoliticalImageResult: S.optional(S.NullOr(__S(5634, __c176, 2))),
-          PornOcrResult: S.optional(S.NullOr(__S(5635, __c176, 3))),
-          TerrorismOcrResult: S.optional(S.NullOr(__S(5635, __c176, 3))),
-          PoliticalOcrResult: S.optional(S.NullOr(__S(5635, __c176, 3))),
+          PornImageResult: S.optional(S.NullOr(__S(5697, __c178, 1))),
+          TerrorismImageResult: S.optional(S.NullOr(__S(5697, __c178, 1))),
+          PoliticalImageResult: S.optional(S.NullOr(__S(5698, __c178, 2))),
+          PornOcrResult: S.optional(S.NullOr(__S(5699, __c178, 3))),
+          TerrorismOcrResult: S.optional(S.NullOr(__S(5699, __c178, 3))),
+          PoliticalOcrResult: S.optional(S.NullOr(__S(5699, __c178, 3))),
         }),
       ).annotate({ identifier: "ContentReviewResult" });
     case 5:
-      return S.Array(__S(5636, __c176, 4));
+      return S.Array(__S(5700, __c178, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          ContentReviewResultSet: S.optional(__S(5637, __c176, 5)),
+          ContentReviewResultSet: S.optional(__S(5701, __c178, 5)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProcessImageResponse" });
   }
 }
-function __c177(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19470,7 +19654,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "ProcessImageAsyncRequest" });
   }
 }
-function __c178(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19478,10 +19662,10 @@ function __c178(j: number): any {
           FileId: S.optional(S.String),
           MediaStoragePath: S.optional(S.String),
           SubAppId: S.optional(S.Number),
-          MediaProcessTask: S.optional(__S(7846, __c245, 6)),
-          AiContentReviewTask: S.optional(__S(6880, __c215, 0)),
-          AiAnalysisTask: S.optional(__S(6880, __c215, 0)),
-          AiRecognitionTask: S.optional(__S(6880, __c215, 0)),
+          MediaProcessTask: S.optional(__S(7974, __c249, 6)),
+          AiContentReviewTask: S.optional(__S(7008, __c219, 0)),
+          AiAnalysisTask: S.optional(__S(7008, __c219, 0)),
+          AiRecognitionTask: S.optional(__S(7008, __c219, 0)),
           TasksPriority: S.optional(S.Number),
           TasksNotifyMode: S.optional(S.String),
           SessionContext: S.optional(S.String),
@@ -19494,7 +19678,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "ProcessMediaRequest" });
   }
 }
-function __c179(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19513,7 +19697,7 @@ function __c179(j: number): any {
           TranslateDstLanguage: S.optional(S.String),
           ExtInfo: S.optional(S.String),
           ProcessType: S.optional(S.Number),
-          SelectingSubtitleAreasConfig: S.optional(__S(7586, __c237, 2)),
+          SelectingSubtitleAreasConfig: S.optional(__S(7714, __c241, 2)),
           SubtitleEmbedId: S.optional(S.Number),
           SpeakerMode: S.optional(S.Number),
           SpeakerLabel: S.optional(S.Number),
@@ -19523,16 +19707,16 @@ function __c179(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Definition: S.optional(S.Number),
-          RawParameter: S.optional(__S(5729, __c179, 1)),
+          RawParameter: S.optional(__S(5793, __c181, 1)),
         }),
       ).annotate({ identifier: "MPSSmartSubtitlesTaskInput" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           EraseType: S.String,
-          EraseSubtitleConfig: S.optional(__S(7589, __c237, 5)),
-          EraseWatermarkConfig: S.optional(__S(7590, __c237, 6)),
-          ErasePrivacyConfig: S.optional(__S(7591, __c237, 7)),
+          EraseSubtitleConfig: S.optional(__S(7717, __c241, 5)),
+          EraseWatermarkConfig: S.optional(__S(7718, __c241, 6)),
+          ErasePrivacyConfig: S.optional(__S(7719, __c241, 7)),
           SubtitleEmbedId: S.optional(S.Number),
           UseOriginalPos: S.optional(S.Number),
           UseOriginalSize: S.optional(S.Number),
@@ -19548,8 +19732,8 @@ function __c179(j: number): any {
           SubtitleFormat: S.optional(S.String),
           TransSwitch: S.optional(S.String),
           TransDstLang: S.optional(S.String),
-          AutoAreas: S.optional(__S(7585, __c237, 1)),
-          CustomAreas: S.optional(__S(7588, __c237, 4)),
+          AutoAreas: S.optional(__S(7713, __c241, 1)),
+          CustomAreas: S.optional(__S(7716, __c241, 4)),
         }),
       ).annotate({ identifier: "MPSUpdateSmartEraseSubtitleConfig" });
     case 5:
@@ -19557,17 +19741,17 @@ function __c179(j: number): any {
         S.Struct({
           WatermarkEraseMethod: S.optional(S.String),
           WatermarkModel: S.optional(S.String),
-          AutoAreas: S.optional(__S(7585, __c237, 1)),
-          CustomAreas: S.optional(__S(7588, __c237, 4)),
+          AutoAreas: S.optional(__S(7713, __c241, 1)),
+          CustomAreas: S.optional(__S(7716, __c241, 4)),
         }),
       ).annotate({ identifier: "MPSUpdateSmartEraseWatermarkConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           EraseType: S.optional(S.String),
-          EraseSubtitleConfig: S.optional(__S(5732, __c179, 4)),
-          EraseWatermarkConfig: S.optional(__S(5733, __c179, 5)),
-          ErasePrivacyConfig: S.optional(__S(7591, __c237, 7)),
+          EraseSubtitleConfig: S.optional(__S(5796, __c181, 4)),
+          EraseWatermarkConfig: S.optional(__S(5797, __c181, 5)),
+          ErasePrivacyConfig: S.optional(__S(7719, __c241, 7)),
           SubtitleEmbedId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MPSOverrideEraseParameter" });
@@ -19575,8 +19759,8 @@ function __c179(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Definition: S.optional(S.Number),
-          RawParameter: S.optional(__S(5731, __c179, 3)),
-          OverrideParameter: S.optional(__S(5734, __c179, 6)),
+          RawParameter: S.optional(__S(5795, __c181, 3)),
+          OverrideParameter: S.optional(__S(5798, __c181, 6)),
         }),
       ).annotate({ identifier: "MPSSmartEraseTaskInput" });
     case 8:
@@ -19585,16 +19769,16 @@ function __c179(j: number): any {
           FileId: S.String,
           SubAppId: S.Number,
           MPSProcessMediaParams: S.optional(S.String),
-          AiAnalysisTask: S.optional(__S(5728, __c179, 0)),
-          SmartSubtitlesTask: S.optional(__S(5730, __c179, 2)),
-          SmartEraseTask: S.optional(__S(5735, __c179, 7)),
+          AiAnalysisTask: S.optional(__S(5792, __c181, 0)),
+          SmartSubtitlesTask: S.optional(__S(5794, __c181, 2)),
+          SmartEraseTask: S.optional(__S(5799, __c181, 7)),
           ExtInfo: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "ProcessMediaByMPS" })),
       ).annotate({ identifier: "ProcessMediaByMPSRequest" });
   }
 }
-function __c180(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19624,7 +19808,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "ProcessMediaByProcedureResponse" });
   }
 }
-function __c181(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19646,11 +19830,11 @@ function __c181(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          InputInfo: S.optional(__S(5792, __c181, 0)),
-          OutputInfo: S.optional(__S(5793, __c181, 1)),
-          AiContentReviewTask: S.optional(__S(6880, __c215, 0)),
-          AiAnalysisTask: S.optional(__S(6880, __c215, 0)),
-          AiRecognitionTask: S.optional(__S(6880, __c215, 0)),
+          InputInfo: S.optional(__S(5856, __c183, 0)),
+          OutputInfo: S.optional(__S(5857, __c183, 1)),
+          AiContentReviewTask: S.optional(__S(7008, __c219, 0)),
+          AiAnalysisTask: S.optional(__S(7008, __c219, 0)),
+          AiRecognitionTask: S.optional(__S(7008, __c219, 0)),
           TasksPriority: S.optional(S.Number),
           TasksNotifyMode: S.optional(S.String),
           SessionContext: S.optional(S.String),
@@ -19660,7 +19844,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "ProcessMediaByUrlRequest" });
   }
 }
-function __c182(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19684,16 +19868,16 @@ function __c182(j: number): any {
       return S.suspend(() =>
         S.Struct({
           FileId: S.optional(S.String),
-          DeleteParts: S.optional(__S(9793, __c306, 1)),
+          DeleteParts: S.optional(__S(9921, __c310, 1)),
         }),
       ).annotate({ identifier: "FileDeleteResultItem" });
     case 3:
-      return S.Array(__S(5826, __c182, 2));
+      return S.Array(__S(5890, __c184, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           FileIdSet: S.optional(__S(96, __c3, 0)),
-          FileDeleteResultInfo: S.optional(__S(5827, __c182, 3)),
+          FileDeleteResultInfo: S.optional(__S(5891, __c184, 3)),
         }),
       ).annotate({ identifier: "FileDeleteTask" });
     case 5:
@@ -19725,9 +19909,9 @@ function __c182(j: number): any {
         S.Struct({
           EventHandle: S.optional(S.String),
           EventType: S.optional(S.String),
-          FileUploadEvent: S.optional(S.NullOr(__S(5825, __c182, 1))),
+          FileUploadEvent: S.optional(S.NullOr(__S(5889, __c184, 1))),
           ProcedureStateChangeEvent: S.optional(S.NullOr(__S(2915, __c91, 3))),
-          FileDeleteEvent: S.optional(S.NullOr(__S(5828, __c182, 4))),
+          FileDeleteEvent: S.optional(S.NullOr(__S(5892, __c184, 4))),
           PullCompleteEvent: S.optional(S.NullOr(__S(2929, __c91, 17))),
           EditMediaCompleteEvent: S.optional(S.NullOr(__S(2918, __c91, 6))),
           SplitMediaCompleteEvent: S.optional(S.NullOr(__S(2927, __c91, 15))),
@@ -19740,7 +19924,7 @@ function __c182(j: number): any {
           WechatPublishCompleteEvent: S.optional(S.NullOr(__S(2919, __c91, 7))),
           WechatMiniProgramPublishCompleteEvent: S.optional(S.NullOr(__S(2928, __c91, 16))),
           RemoveWatermarkCompleteEvent: S.optional(S.NullOr(__S(2943, __c91, 31))),
-          RestoreMediaCompleteEvent: S.optional(S.NullOr(__S(5829, __c182, 5))),
+          RestoreMediaCompleteEvent: S.optional(S.NullOr(__S(5893, __c184, 5))),
           RebuildMediaCompleteEvent: S.optional(S.NullOr(__S(2945, __c92, 1))),
           ExtractTraceWatermarkCompleteEvent: S.optional(S.NullOr(__S(2948, __c92, 4))),
           ExtractCopyRightWatermarkCompleteEvent: S.optional(S.NullOr(__S(2951, __c92, 7))),
@@ -19749,15 +19933,15 @@ function __c182(j: number): any {
           DescribeFileAttributesCompleteEvent: S.optional(S.NullOr(__S(2963, __c92, 19))),
           QualityInspectCompleteEvent: S.optional(S.NullOr(__S(2977, __c93, 1))),
           QualityEnhanceCompleteEvent: S.optional(S.NullOr(__S(2978, __c93, 2))),
-          MediaCastStatusChangedEvent: S.optional(S.NullOr(__S(5830, __c182, 6))),
-          PersistenceCompleteEvent: S.optional(S.NullOr(__S(5831, __c182, 7))),
+          MediaCastStatusChangedEvent: S.optional(S.NullOr(__S(5894, __c184, 6))),
+          PersistenceCompleteEvent: S.optional(S.NullOr(__S(5895, __c184, 7))),
           ComplexAdaptiveDynamicStreamingCompleteEvent: S.optional(S.NullOr(__S(2983, __c93, 7))),
           ProcessMediaByMPSCompleteEvent: S.optional(__S(2989, __c93, 13)),
           AigcImageCompleteEvent: S.optional(__S(2996, __c93, 20)),
           AigcVideoCompleteEvent: S.optional(__S(3002, __c93, 26)),
           ExtractBlindWatermarkComplete: S.optional(__S(3006, __c93, 30)),
           SceneAigcImageCompleteEvent: S.optional(__S(3005, __c93, 29)),
-          ProcessImageAsyncCompleteEvent: S.optional(__S(8010, __c250, 10)),
+          ProcessImageAsyncCompleteEvent: S.optional(__S(8138, __c254, 10)),
           CreateAigcAdvancedCustomElementCompleteEvent: S.optional(__S(3011, __c94, 3)),
           CreateAigcCustomVoiceCompleteEvent: S.optional(__S(3016, __c94, 8)),
           DescribeAigcFaceInfoAsyncCompleteEvent: S.optional(__S(3019, __c94, 11)),
@@ -19766,17 +19950,17 @@ function __c182(j: number): any {
         }),
       ).annotate({ identifier: "EventContent" });
     case 9:
-      return S.Array(__S(5832, __c182, 8));
+      return S.Array(__S(5896, __c184, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          EventSet: S.optional(S.NullOr(__S(5833, __c182, 9))),
+          EventSet: S.optional(S.NullOr(__S(5897, __c184, 9))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PullEventsResponse" });
   }
 }
-function __c183(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19802,7 +19986,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "PullUploadRequest" });
   }
 }
-function __c184(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19814,7 +19998,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "PushUrlCacheRequest" });
   }
 }
-function __c185(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19839,7 +20023,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "CreateAnimatedGraphicsTemplateRequest" });
   }
 }
-function __c186(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19848,18 +20032,18 @@ function __c186(j: number): any {
           SubAppId: S.optional(S.Number),
           StartTimeOffset: S.optional(S.Number),
           EndTimeOffset: S.optional(S.Number),
-          RepairInfo: S.optional(__S(9409, __c294, 1)),
-          VideoFrameInterpolationInfo: S.optional(__S(7136, __c223, 0)),
-          SuperResolutionInfo: S.optional(__S(9408, __c294, 0)),
-          HDRInfo: S.optional(__S(9409, __c294, 1)),
-          VideoDenoiseInfo: S.optional(__S(9409, __c294, 1)),
-          AudioDenoiseInfo: S.optional(__S(9409, __c294, 1)),
-          ColorInfo: S.optional(__S(9409, __c294, 1)),
-          SharpInfo: S.optional(__S(7104, __c222, 0)),
-          FaceInfo: S.optional(__S(7104, __c222, 0)),
-          LowLightInfo: S.optional(__S(9409, __c294, 1)),
-          ScratchRepairInfo: S.optional(__S(9440, __c295, 0)),
-          ArtifactRepairInfo: S.optional(__S(9409, __c294, 1)),
+          RepairInfo: S.optional(__S(9537, __c298, 1)),
+          VideoFrameInterpolationInfo: S.optional(__S(7264, __c227, 0)),
+          SuperResolutionInfo: S.optional(__S(9536, __c298, 0)),
+          HDRInfo: S.optional(__S(9537, __c298, 1)),
+          VideoDenoiseInfo: S.optional(__S(9537, __c298, 1)),
+          AudioDenoiseInfo: S.optional(__S(9537, __c298, 1)),
+          ColorInfo: S.optional(__S(9537, __c298, 1)),
+          SharpInfo: S.optional(__S(7232, __c226, 0)),
+          FaceInfo: S.optional(__S(7232, __c226, 0)),
+          LowLightInfo: S.optional(__S(9537, __c298, 1)),
+          ScratchRepairInfo: S.optional(__S(9568, __c299, 0)),
+          ArtifactRepairInfo: S.optional(__S(9537, __c298, 1)),
           TargetInfo: S.optional(__S(3040, __c95, 0)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),
@@ -19870,7 +20054,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "RebuildMediaRequest" });
   }
 }
-function __c187(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19892,7 +20076,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "RebuildMediaByTemplateRequest" });
   }
 }
-function __c188(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19904,7 +20088,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "RefreshUrlCacheRequest" });
   }
 }
-function __c189(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19919,7 +20103,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "RemoveWatermarkRequest" });
   }
 }
-function __c190(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19927,12 +20111,12 @@ function __c190(j: number): any {
           Name: S.String,
           SubAppId: S.optional(S.Number),
           Comment: S.optional(S.String),
-          MediaProcessTask: S.optional(__S(7846, __c245, 6)),
-          AiContentReviewTask: S.optional(__S(6880, __c215, 0)),
-          AiAnalysisTask: S.optional(__S(6880, __c215, 0)),
-          AiRecognitionTaskSet: S.optional(__S(6912, __c216, 0)),
-          ReviewAudioVideoTask: S.optional(__S(7872, __c246, 0)),
-          ImportMediaKnowledgeTaskSet: S.optional(__S(7873, __c246, 1)),
+          MediaProcessTask: S.optional(__S(7974, __c249, 6)),
+          AiContentReviewTask: S.optional(__S(7008, __c219, 0)),
+          AiAnalysisTask: S.optional(__S(7008, __c219, 0)),
+          AiRecognitionTaskSet: S.optional(__S(7040, __c220, 0)),
+          ReviewAudioVideoTask: S.optional(__S(8000, __c250, 0)),
+          ImportMediaKnowledgeTaskSet: S.optional(__S(8001, __c250, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vod", version: "2018-07-17", action: "ResetProcedureTemplate" }),
@@ -19940,7 +20124,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "ResetProcedureTemplateRequest" });
   }
 }
-function __c191(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19954,7 +20138,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "RestoreMediaRequest" });
   }
 }
-function __c192(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19973,7 +20157,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "ReviewAudioVideoRequest" });
   }
 }
-function __c193(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19994,7 +20178,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "ReviewImageResponse" });
   }
 }
-function __c194(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20004,7 +20188,7 @@ function __c194(j: number): any {
           Names: S.optional(__S(96, __c3, 0)),
           NamePrefixes: S.optional(__S(96, __c3, 0)),
           Descriptions: S.optional(__S(96, __c3, 0)),
-          ClassIds: S.optional(__S(7904, __c247, 0)),
+          ClassIds: S.optional(__S(8032, __c251, 0)),
           Tags: S.optional(__S(96, __c3, 0)),
           Categories: S.optional(__S(96, __c3, 0)),
           SourceTypes: S.optional(__S(96, __c3, 0)),
@@ -20016,7 +20200,7 @@ function __c194(j: number): any {
           MediaTypes: S.optional(__S(96, __c3, 0)),
           Status: S.optional(__S(96, __c3, 0)),
           ReviewResults: S.optional(__S(96, __c3, 0)),
-          TrtcSdkAppIds: S.optional(__S(7904, __c247, 0)),
+          TrtcSdkAppIds: S.optional(__S(8032, __c251, 0)),
           TrtcRoomIds: S.optional(__S(96, __c3, 0)),
           Filters: S.optional(__S(96, __c3, 0)),
           Sort: S.optional(__S(1600, __c50, 0)),
@@ -20045,7 +20229,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "SearchMediaResponse" });
   }
 }
-function __c195(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20057,7 +20241,7 @@ function __c195(j: number): any {
           KnowledgeBaseId: S.optional(S.String),
           Limit: S.optional(S.Number),
           Categories: S.optional(__S(96, __c3, 0)),
-          ClassIds: S.optional(__S(7904, __c247, 0)),
+          ClassIds: S.optional(__S(8032, __c251, 0)),
           Tags: S.optional(__S(96, __c3, 0)),
           Persons: S.optional(__S(96, __c3, 0)),
           TaskTypes: S.optional(__S(96, __c3, 0)),
@@ -20075,7 +20259,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "SearchMediaBySemanticsResponse" });
   }
 }
-function __c196(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20096,7 +20280,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "CreateBlindWatermarkTemplateRequest" });
   }
 }
-function __c197(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20105,14 +20289,14 @@ function __c197(j: number): any {
           AigcType: S.String,
           ModelWhitelistSwitch: S.String,
           IpWhitelistSwitch: S.String,
-          ModelWhitelist: S.optional(__S(10817, __c338, 1)),
+          ModelWhitelist: S.optional(__S(10945, __c342, 1)),
           IpWhitelist: S.optional(__S(96, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "SetAigcWhitelist" })),
       ).annotate({ identifier: "SetAigcWhitelistRequest" });
   }
 }
-function __c198(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20126,7 +20310,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "SetCLSPushTargetRequest" });
   }
 }
-function __c199(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20140,7 +20324,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "SetDrmKeyProviderInfoRequest" });
   }
 }
-function __c200(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20156,7 +20340,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "SetVodDomainCertificateRequest" });
   }
 }
-function __c201(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20188,7 +20372,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "SimpleHlsClipResponse" });
   }
 }
-function __c202(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20200,12 +20384,12 @@ function __c202(j: number): any {
         }),
       ).annotate({ identifier: "SplitMediaTaskConfig" });
     case 1:
-      return S.Array(__S(6464, __c202, 0));
+      return S.Array(__S(6528, __c204, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           FileId: S.String,
-          Segments: __S(6465, __c202, 1),
+          Segments: __S(6529, __c204, 1),
           SubAppId: S.optional(S.Number),
           SessionContext: S.optional(S.String),
           SessionId: S.optional(S.String),
@@ -20213,36 +20397,6 @@ function __c202(j: number): any {
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "SplitMedia" })),
       ).annotate({ identifier: "SplitMediaRequest" });
-  }
-}
-function __c203(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Text: S.String,
-          VoiceId: S.String,
-          ModelName: S.optional(S.String),
-          ModelVersion: S.optional(S.String),
-          SubAppId: S.optional(S.String),
-          LanguageBoost: S.optional(S.String),
-          ExtParam: S.optional(S.String),
-          Output: S.optional(__S(6528, __c204, 0)),
-          SessionContext: S.optional(S.String),
-          SessionId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "TextToSpeechAsync" })),
-      ).annotate({ identifier: "TextToSpeechAsyncRequest" });
-  }
-}
-function __c204(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TextToSpeechAsyncOutputOption" });
   }
 }
 function __c205(j: number): any {
@@ -20256,7 +20410,37 @@ function __c205(j: number): any {
           ModelVersion: S.optional(S.String),
           SubAppId: S.optional(S.String),
           LanguageBoost: S.optional(S.String),
-          Output: S.optional(__S(6528, __c204, 0)),
+          ExtParam: S.optional(S.String),
+          Output: S.optional(__S(6592, __c206, 0)),
+          SessionContext: S.optional(S.String),
+          SessionId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "TextToSpeechAsync" })),
+      ).annotate({ identifier: "TextToSpeechAsyncRequest" });
+  }
+}
+function __c206(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TextToSpeechAsyncOutputOption" });
+  }
+}
+function __c207(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Text: S.String,
+          VoiceId: S.String,
+          ModelName: S.optional(S.String),
+          ModelVersion: S.optional(S.String),
+          SubAppId: S.optional(S.String),
+          LanguageBoost: S.optional(S.String),
+          Output: S.optional(__S(6592, __c206, 0)),
           ExtParam: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "TextToSpeechSync" })),
@@ -20272,7 +20456,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "TextToSpeechSyncResponse" });
   }
 }
-function __c206(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20286,7 +20470,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "UpdateAigcApiTokenRequest" });
   }
 }
-function __c207(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20305,7 +20489,7 @@ function __c207(j: number): any {
       return S.suspend(() =>
         S.Struct({
           VoiceId: S.String,
-          VoiceFields: __S(6624, __c207, 0),
+          VoiceFields: __S(6688, __c209, 0),
           ModelName: S.optional(S.String),
           SubAppId: S.optional(S.String),
           ExtParam: S.optional(S.String),
@@ -20315,13 +20499,13 @@ function __c207(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Voice: S.optional(__S(3328, __c104, 0)),
+          Voice: S.optional(__S(3360, __c105, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateVoiceResponse" });
   }
 }
-function __c208(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20341,7 +20525,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "CreateClassResponse" });
   }
 }
-function __c209(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20361,7 +20545,25 @@ function __c209(j: number): any {
       ).annotate({ identifier: "VerifyDomainRecordResponse" });
   }
 }
-function __c210(j: number): any {
+function __c212(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.String,
+          CharacterUrl: S.String,
+          SubAppId: S.optional(S.Number),
+          OutputConfig: S.optional(__S(4736, __c148, 0)),
+          SessionId: S.optional(S.String),
+          SessionContext: S.optional(S.String),
+          TasksPriority: S.optional(S.Number),
+          ExtInfo: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "VideoCharacterSwap" })),
+      ).annotate({ identifier: "VideoCharacterSwapRequest" });
+  }
+}
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20377,7 +20579,7 @@ function __c210(j: number): any {
         S.Struct({
           SubAppId: S.optional(S.Number),
           Url: S.optional(S.String),
-          OutputConfig: S.optional(__S(6720, __c210, 0)),
+          OutputConfig: S.optional(__S(6816, __c213, 0)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),
           TasksPriority: S.optional(S.Number),
@@ -20389,7 +20591,25 @@ function __c210(j: number): any {
       ).annotate({ identifier: "VideoDepthEstimationRequest" });
   }
 }
-function __c211(j: number): any {
+function __c214(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.String,
+          Persons: __S(3169, __c99, 1),
+          SubAppId: S.optional(S.Number),
+          OutputConfig: S.optional(__S(4736, __c148, 0)),
+          SessionId: S.optional(S.String),
+          SessionContext: S.optional(S.String),
+          TasksPriority: S.optional(S.Number),
+          ExtInfo: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "VideoFaceSwap" })),
+      ).annotate({ identifier: "VideoFaceSwapRequest" });
+  }
+}
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20404,7 +20624,7 @@ function __c211(j: number): any {
       ).annotate({ identifier: "WeChatMiniProgramPublishRequest" });
   }
 }
-function __c212(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20422,7 +20642,7 @@ function __c212(j: number): any {
       ).annotate({ identifier: "CreateCLSLogsetResponse" });
   }
 }
-function __c213(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20442,7 +20662,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "CreateCLSTopicResponse" });
   }
 }
-function __c214(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20455,7 +20675,7 @@ function __c214(j: number): any {
         }),
       ).annotate({ identifier: "ComplexAdaptiveDynamicStreamingTaskAudioInput" });
     case 1:
-      return S.Array(__S(6848, __c214, 0));
+      return S.Array(__S(6976, __c218, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20464,16 +20684,16 @@ function __c214(j: number): any {
         }),
       ).annotate({ identifier: "ComplexAdaptiveDynamicStreamingTaskSubtitleInput" });
     case 3:
-      return S.Array(__S(6850, __c214, 2));
+      return S.Array(__S(6978, __c218, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.Number,
           FileId: S.String,
-          StreamParaSet: __S(6912, __c216, 0),
-          HeadTailSet: S.optional(__S(6912, __c216, 0)),
-          AudioSet: S.optional(__S(6849, __c214, 1)),
-          SubtitleSet: S.optional(__S(6851, __c214, 3)),
+          StreamParaSet: __S(7040, __c220, 0),
+          HeadTailSet: S.optional(__S(7040, __c220, 0)),
+          AudioSet: S.optional(__S(6977, __c218, 1)),
+          SubtitleSet: S.optional(__S(6979, __c218, 3)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -20485,7 +20705,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "CreateComplexAdaptiveDynamicStreamingTaskRequest" });
   }
 }
-function __c215(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20495,13 +20715,13 @@ function __c215(j: number): any {
       ).annotate({ identifier: "ComplexAdaptiveDynamicStreamingTaskStreamPara" });
   }
 }
-function __c216(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6880, __c215, 0));
+      return S.Array(__S(7008, __c219, 0));
   }
 }
-function __c217(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20510,11 +20730,11 @@ function __c217(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          PornConfigure: S.optional(__S(6978, __c218, 2)),
-          TerrorismConfigure: S.optional(__S(6979, __c218, 3)),
-          PoliticalConfigure: S.optional(__S(6981, __c218, 5)),
-          ProhibitedConfigure: S.optional(__S(6982, __c218, 6)),
-          UserDefineConfigure: S.optional(__S(6983, __c218, 7)),
+          PornConfigure: S.optional(__S(7106, __c222, 2)),
+          TerrorismConfigure: S.optional(__S(7107, __c222, 3)),
+          PoliticalConfigure: S.optional(__S(7109, __c222, 5)),
+          ProhibitedConfigure: S.optional(__S(7110, __c222, 6)),
+          UserDefineConfigure: S.optional(__S(7111, __c222, 7)),
           ScreenshotInterval: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -20527,7 +20747,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "CreateContentReviewTemplateRequest" });
   }
 }
-function __c218(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20549,16 +20769,16 @@ function __c218(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ImgReviewInfo: S.optional(__S(6976, __c218, 0)),
-          AsrReviewInfo: S.optional(__S(6977, __c218, 1)),
-          OcrReviewInfo: S.optional(__S(6977, __c218, 1)),
+          ImgReviewInfo: S.optional(__S(7104, __c222, 0)),
+          AsrReviewInfo: S.optional(__S(7105, __c222, 1)),
+          OcrReviewInfo: S.optional(__S(7105, __c222, 1)),
         }),
       ).annotate({ identifier: "PornConfigureInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ImgReviewInfo: S.optional(__S(6976, __c218, 0)),
-          OcrReviewInfo: S.optional(__S(6977, __c218, 1)),
+          ImgReviewInfo: S.optional(__S(7104, __c222, 0)),
+          OcrReviewInfo: S.optional(__S(7105, __c222, 1)),
         }),
       ).annotate({ identifier: "TerrorismConfigureInfo" });
     case 4:
@@ -20572,29 +20792,29 @@ function __c218(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ImgReviewInfo: S.optional(__S(6976, __c218, 0)),
-          AsrReviewInfo: S.optional(__S(6980, __c218, 4)),
-          OcrReviewInfo: S.optional(__S(6977, __c218, 1)),
+          ImgReviewInfo: S.optional(__S(7104, __c222, 0)),
+          AsrReviewInfo: S.optional(__S(7108, __c222, 4)),
+          OcrReviewInfo: S.optional(__S(7105, __c222, 1)),
         }),
       ).annotate({ identifier: "PoliticalConfigureInfo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          AsrReviewInfo: S.optional(__S(6977, __c218, 1)),
-          OcrReviewInfo: S.optional(__S(6977, __c218, 1)),
+          AsrReviewInfo: S.optional(__S(7105, __c222, 1)),
+          OcrReviewInfo: S.optional(__S(7105, __c222, 1)),
         }),
       ).annotate({ identifier: "ProhibitedConfigureInfo" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          FaceReviewInfo: S.optional(__S(6976, __c218, 0)),
-          AsrReviewInfo: S.optional(__S(6976, __c218, 0)),
-          OcrReviewInfo: S.optional(__S(6976, __c218, 0)),
+          FaceReviewInfo: S.optional(__S(7104, __c222, 0)),
+          AsrReviewInfo: S.optional(__S(7104, __c222, 0)),
+          OcrReviewInfo: S.optional(__S(7104, __c222, 0)),
         }),
       ).annotate({ identifier: "UserDefineConfigureInfo" });
   }
 }
-function __c219(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20625,14 +20845,14 @@ function __c219(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DNSVerifyInfo: S.optional(__S(7009, __c219, 1)),
-          FileVerifyInfo: S.optional(__S(7010, __c219, 2)),
+          DNSVerifyInfo: S.optional(__S(7137, __c223, 1)),
+          FileVerifyInfo: S.optional(__S(7138, __c223, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateDomainVerifyRecordResponse" });
   }
 }
-function __c220(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20658,7 +20878,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "CloneVoiceSyncResponse" });
   }
 }
-function __c221(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20667,10 +20887,10 @@ function __c221(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          RebuildVideoInfo: S.optional(__S(7168, __c224, 0)),
-          RebuildAudioInfo: S.optional(__S(7169, __c224, 1)),
-          TargetVideoInfo: S.optional(__S(7137, __c223, 1)),
-          TargetAudioInfo: S.optional(__S(7138, __c223, 2)),
+          RebuildVideoInfo: S.optional(__S(7296, __c228, 0)),
+          RebuildAudioInfo: S.optional(__S(7297, __c228, 1)),
+          TargetVideoInfo: S.optional(__S(7265, __c227, 1)),
+          TargetAudioInfo: S.optional(__S(7266, __c227, 2)),
           RemoveVideo: S.optional(S.Number),
           RemoveAudio: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -20680,7 +20900,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "CreateEnhanceMediaTemplateRequest" });
   }
 }
-function __c222(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20691,7 +20911,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "SharpEnhanceInfo" });
   }
 }
-function __c223(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20724,33 +20944,33 @@ function __c223(j: number): any {
       ).annotate({ identifier: "RebuildMediaTargetAudioStream" });
   }
 }
-function __c224(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          RepairInfo: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          VideoFrameInterpolationInfo: S.optional(S.NullOr(__S(7136, __c223, 0))),
-          SuperResolutionInfo: S.optional(S.NullOr(__S(9408, __c294, 0))),
-          HDRInfo: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          VideoDenoiseInfo: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          ColorInfo: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          SharpInfo: S.optional(S.NullOr(__S(7104, __c222, 0))),
-          FaceInfo: S.optional(S.NullOr(__S(7104, __c222, 0))),
-          LowLightInfo: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          ScratchRepairInfo: S.optional(S.NullOr(__S(9440, __c295, 0))),
-          ArtifactRepairInfo: S.optional(S.NullOr(__S(9409, __c294, 1))),
+          RepairInfo: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          VideoFrameInterpolationInfo: S.optional(S.NullOr(__S(7264, __c227, 0))),
+          SuperResolutionInfo: S.optional(S.NullOr(__S(9536, __c298, 0))),
+          HDRInfo: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          VideoDenoiseInfo: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          ColorInfo: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          SharpInfo: S.optional(S.NullOr(__S(7232, __c226, 0))),
+          FaceInfo: S.optional(S.NullOr(__S(7232, __c226, 0))),
+          LowLightInfo: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          ScratchRepairInfo: S.optional(S.NullOr(__S(9568, __c299, 0))),
+          ArtifactRepairInfo: S.optional(S.NullOr(__S(9537, __c298, 1))),
         }),
       ).annotate({ identifier: "RebuildVideoInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          AudioDenoiseInfo: S.optional(__S(9409, __c294, 1)),
+          AudioDenoiseInfo: S.optional(__S(9537, __c298, 1)),
         }),
       ).annotate({ identifier: "RebuildAudioInfo" });
   }
 }
-function __c225(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20768,12 +20988,12 @@ function __c225(j: number): any {
       ).annotate({ identifier: "CreateHeadTailTemplateRequest" });
   }
 }
-function __c226(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Operations: __S(7268, __c227, 4),
+          Operations: __S(7396, __c231, 4),
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
@@ -20788,7 +21008,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "CreateImageProcessingTemplateRequest" });
   }
 }
-function __c227(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20821,16 +21041,16 @@ function __c227(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Type: S.String,
-          Scale: S.optional(__S(7264, __c227, 0)),
-          CenterCut: S.optional(__S(7265, __c227, 1)),
-          Blur: S.optional(__S(7266, __c227, 2)),
+          Scale: S.optional(__S(7392, __c231, 0)),
+          CenterCut: S.optional(__S(7393, __c231, 1)),
+          Blur: S.optional(__S(7394, __c231, 2)),
         }),
       ).annotate({ identifier: "ImageOperation" });
     case 4:
-      return S.Array(__S(7267, __c227, 3));
+      return S.Array(__S(7395, __c231, 3));
   }
 }
-function __c228(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20854,7 +21074,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "CreateImageSpriteTemplateRequest" });
   }
 }
-function __c229(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20871,9 +21091,9 @@ function __c229(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
-          VideoConfigure: __S(7360, __c230, 0),
+          VideoConfigure: __S(7488, __c234, 0),
           SubAppId: S.optional(S.Number),
-          WatermarkConfigure: S.optional(__S(7328, __c229, 0)),
+          WatermarkConfigure: S.optional(__S(7456, __c233, 0)),
           Comment: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -20886,7 +21106,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "CreateJustInTimeTranscodeTemplateRequest" });
   }
 }
-function __c230(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20899,7 +21119,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "VideoConfigureInfo" });
   }
 }
-function __c231(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20921,7 +21141,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "CreateKnowledgeBaseResponse" });
   }
 }
-function __c232(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20930,10 +21150,10 @@ function __c232(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          Summary: S.optional(__S(7456, __c233, 0)),
-          Asr: S.optional(__S(10016, __c313, 0)),
-          FaceRecognition: S.optional(__S(5568, __c174, 0)),
-          DNA: S.optional(__S(7488, __c234, 0)),
+          Summary: S.optional(__S(7584, __c237, 0)),
+          Asr: S.optional(__S(10144, __c317, 0)),
+          FaceRecognition: S.optional(__S(5632, __c176, 0)),
+          DNA: S.optional(__S(7616, __c238, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -20945,7 +21165,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "CreateLLMComprehendTemplateRequest" });
   }
 }
-function __c233(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20956,7 +21176,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "LLMComprehendSummary" });
   }
 }
-function __c234(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20966,20 +21186,20 @@ function __c234(j: number): any {
       ).annotate({ identifier: "LLMComprehendDNA" });
   }
 }
-function __c235(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
           Comment: S.String,
-          ClassificationConfigure: S.optional(__S(7488, __c234, 0)),
-          TagConfigure: S.optional(__S(7488, __c234, 0)),
-          CoverConfigure: S.optional(__S(7488, __c234, 0)),
-          FrameTagConfigure: S.optional(__S(7488, __c234, 0)),
-          SplitConfigure: S.optional(__S(7488, __c234, 0)),
-          HighlightConfigure: S.optional(__S(7488, __c234, 0)),
-          OpeningAndEndingConfigure: S.optional(__S(7488, __c234, 0)),
+          ClassificationConfigure: S.optional(__S(7616, __c238, 0)),
+          TagConfigure: S.optional(__S(7616, __c238, 0)),
+          CoverConfigure: S.optional(__S(7616, __c238, 0)),
+          FrameTagConfigure: S.optional(__S(7616, __c238, 0)),
+          SplitConfigure: S.optional(__S(7616, __c238, 0)),
+          HighlightConfigure: S.optional(__S(7616, __c238, 0)),
+          OpeningAndEndingConfigure: S.optional(__S(7616, __c238, 0)),
         }),
       ).annotate({ identifier: "MPSAIAnalysisTemplate" });
     case 1:
@@ -20993,7 +21213,7 @@ function __c235(j: number): any {
           TranslateSwitch: S.optional(S.String),
           TranslateDstLanguage: S.optional(S.String),
           ProcessType: S.optional(S.Number),
-          SelectingSubtitleAreasConfig: S.optional(__S(7586, __c237, 2)),
+          SelectingSubtitleAreasConfig: S.optional(__S(7714, __c241, 2)),
           SubtitleEmbedId: S.optional(S.Number),
           SpeakerMode: S.optional(S.Number),
           SpeakerLabel: S.optional(S.Number),
@@ -21005,9 +21225,9 @@ function __c235(j: number): any {
           Name: S.String,
           EraseType: S.String,
           Comment: S.optional(S.String),
-          EraseSubtitleConfig: S.optional(__S(7589, __c237, 5)),
-          EraseWatermarkConfig: S.optional(__S(7590, __c237, 6)),
-          ErasePrivacyConfig: S.optional(__S(7591, __c237, 7)),
+          EraseSubtitleConfig: S.optional(__S(7717, __c241, 5)),
+          EraseWatermarkConfig: S.optional(__S(7718, __c241, 6)),
+          ErasePrivacyConfig: S.optional(__S(7719, __c241, 7)),
           SampleWidth: S.optional(S.Number),
           SampleHeight: S.optional(S.Number),
         }),
@@ -21017,7 +21237,7 @@ function __c235(j: number): any {
         S.Struct({
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          SubtitleEmbedConfig: S.optional(__S(7556, __c236, 4)),
+          SubtitleEmbedConfig: S.optional(__S(7684, __c240, 4)),
         }),
       ).annotate({ identifier: "MPSEmbedSubtitleTemplate" });
     case 4:
@@ -21026,16 +21246,16 @@ function __c235(j: number): any {
           SubAppId: S.Number,
           TemplateType: S.String,
           MPSCreateTemplateParams: S.optional(S.String),
-          AIAnalysisTemplate: S.optional(__S(7520, __c235, 0)),
-          SmartSubtitleTemplate: S.optional(__S(7521, __c235, 1)),
-          SmartEraseTemplate: S.optional(__S(7522, __c235, 2)),
-          EmbedSubtitleTemplate: S.optional(__S(7523, __c235, 3)),
+          AIAnalysisTemplate: S.optional(__S(7648, __c239, 0)),
+          SmartSubtitleTemplate: S.optional(__S(7649, __c239, 1)),
+          SmartEraseTemplate: S.optional(__S(7650, __c239, 2)),
+          EmbedSubtitleTemplate: S.optional(__S(7651, __c239, 3)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "CreateMPSTemplate" })),
       ).annotate({ identifier: "CreateMPSTemplateRequest" });
   }
 }
-function __c236(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21095,17 +21315,17 @@ function __c236(j: number): any {
           PosXUnit: S.optional(S.Number),
           PosY: S.optional(S.Number),
           PosYUnit: S.optional(S.Number),
-          SubtitleBoardConfig: S.optional(__S(7552, __c236, 0)),
-          SubtitleLayoutConfig: S.optional(__S(7553, __c236, 1)),
-          SubtitleOutlineConfig: S.optional(__S(7554, __c236, 2)),
-          SubtitleShadowConfig: S.optional(__S(7555, __c236, 3)),
+          SubtitleBoardConfig: S.optional(__S(7680, __c240, 0)),
+          SubtitleLayoutConfig: S.optional(__S(7681, __c240, 1)),
+          SubtitleOutlineConfig: S.optional(__S(7682, __c240, 2)),
+          SubtitleShadowConfig: S.optional(__S(7683, __c240, 3)),
           SampleWidth: S.optional(S.Number),
           SampleHeight: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MPSSubtitleEmbedConfig" });
   }
 }
-function __c237(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21118,11 +21338,11 @@ function __c237(j: number): any {
         }),
       ).annotate({ identifier: "MPSEraseArea" });
     case 1:
-      return S.Array(__S(7584, __c237, 0));
+      return S.Array(__S(7712, __c241, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          AutoAreas: S.optional(__S(7585, __c237, 1)),
+          AutoAreas: S.optional(__S(7713, __c241, 1)),
           SampleWidth: S.optional(S.Number),
           SampleHeight: S.optional(S.Number),
         }),
@@ -21132,11 +21352,11 @@ function __c237(j: number): any {
         S.Struct({
           BeginMs: S.Number,
           EndMs: S.Number,
-          Areas: __S(7585, __c237, 1),
+          Areas: __S(7713, __c241, 1),
         }),
       ).annotate({ identifier: "MPSEraseTimeArea" });
     case 4:
-      return S.Array(__S(7587, __c237, 3));
+      return S.Array(__S(7715, __c241, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -21147,8 +21367,8 @@ function __c237(j: number): any {
           SubtitleFormat: S.optional(S.String),
           TransSwitch: S.optional(S.String),
           TransDstLang: S.optional(S.String),
-          AutoAreas: S.optional(__S(7585, __c237, 1)),
-          CustomAreas: S.optional(__S(7588, __c237, 4)),
+          AutoAreas: S.optional(__S(7713, __c241, 1)),
+          CustomAreas: S.optional(__S(7716, __c241, 4)),
           SubtitleEmbedId: S.optional(S.Number),
           UseOriginalPos: S.optional(S.Number),
           UseOriginalSize: S.optional(S.Number),
@@ -21159,8 +21379,8 @@ function __c237(j: number): any {
         S.Struct({
           WatermarkEraseMethod: S.String,
           WatermarkModel: S.String,
-          AutoAreas: S.optional(__S(7585, __c237, 1)),
-          CustomAreas: S.optional(__S(7588, __c237, 4)),
+          AutoAreas: S.optional(__S(7713, __c241, 1)),
+          CustomAreas: S.optional(__S(7716, __c241, 4)),
         }),
       ).annotate({ identifier: "MPSSmartEraseWatermarkConfig" });
     case 7:
@@ -21172,7 +21392,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "MPSSmartErasePrivacyConfig" });
   }
 }
-function __c238(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21189,14 +21409,14 @@ function __c238(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Person: S.optional(__S(7650, __c239, 2)),
-          FailFaceInfoSet: S.optional(__S(7681, __c240, 1)),
+          Person: S.optional(__S(7778, __c243, 2)),
+          FailFaceInfoSet: S.optional(__S(7809, __c244, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreatePersonSampleResponse" });
   }
 }
-function __c239(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21206,14 +21426,14 @@ function __c239(j: number): any {
         }),
       ).annotate({ identifier: "AiSampleFaceInfo" });
     case 1:
-      return S.Array(__S(7648, __c239, 0));
+      return S.Array(__S(7776, __c243, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           PersonId: S.optional(S.String),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          FaceInfoSet: S.optional(__S(7649, __c239, 1)),
+          FaceInfoSet: S.optional(__S(7777, __c243, 1)),
           TagSet: S.optional(__S(96, __c3, 0)),
           UsageSet: S.optional(__S(96, __c3, 0)),
           CreateTime: S.optional(S.String),
@@ -21222,7 +21442,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "AiSamplePerson" });
   }
 }
-function __c240(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21233,10 +21453,10 @@ function __c240(j: number): any {
         }),
       ).annotate({ identifier: "AiSampleFailFaceInfo" });
     case 1:
-      return S.Array(__S(7680, __c240, 0));
+      return S.Array(__S(7808, __c244, 0));
   }
 }
-function __c241(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21244,12 +21464,12 @@ function __c241(j: number): any {
           Name: S.String,
           SubAppId: S.optional(S.Number),
           Comment: S.optional(S.String),
-          MediaProcessTask: S.optional(__S(7846, __c245, 6)),
-          AiContentReviewTask: S.optional(__S(6880, __c215, 0)),
-          AiAnalysisTask: S.optional(__S(6880, __c215, 0)),
-          AiRecognitionTaskSet: S.optional(__S(6912, __c216, 0)),
-          ReviewAudioVideoTask: S.optional(__S(7872, __c246, 0)),
-          ImportMediaKnowledgeTaskSet: S.optional(__S(7873, __c246, 1)),
+          MediaProcessTask: S.optional(__S(7974, __c249, 6)),
+          AiContentReviewTask: S.optional(__S(7008, __c219, 0)),
+          AiAnalysisTask: S.optional(__S(7008, __c219, 0)),
+          AiRecognitionTaskSet: S.optional(__S(7040, __c220, 0)),
+          ReviewAudioVideoTask: S.optional(__S(8000, __c250, 0)),
+          ImportMediaKnowledgeTaskSet: S.optional(__S(8001, __c250, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vod", version: "2018-07-17", action: "CreateProcedureTemplate" }),
@@ -21257,7 +21477,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "CreateProcedureTemplateRequest" });
   }
 }
-function __c242(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21287,7 +21507,7 @@ function __c242(j: number): any {
           Bitrate: S.optional(S.Number),
           SampleRate: S.optional(S.Number),
           AudioChannel: S.optional(S.Number),
-          StreamSelects: S.optional(__S(7904, __c247, 0)),
+          StreamSelects: S.optional(__S(8032, __c251, 0)),
         }),
       ).annotate({ identifier: "AudioTemplateInfoForUpdate" });
     case 2:
@@ -21299,7 +21519,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "TEHDConfigForUpdate" });
   }
 }
-function __c243(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21312,7 +21532,7 @@ function __c243(j: number): any {
         }),
       ).annotate({ identifier: "WatermarkInput" });
     case 1:
-      return S.Array(__S(7776, __c243, 0));
+      return S.Array(__S(7904, __c247, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21332,16 +21552,16 @@ function __c243(j: number): any {
         }),
       ).annotate({ identifier: "MosaicInput" });
     case 4:
-      return S.Array(__S(7779, __c243, 3));
+      return S.Array(__S(7907, __c247, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           Container: S.optional(S.String),
           RemoveVideo: S.optional(S.Number),
           RemoveAudio: S.optional(S.Number),
-          VideoTemplate: S.optional(S.NullOr(__S(7744, __c242, 0))),
-          AudioTemplate: S.optional(S.NullOr(__S(7745, __c242, 1))),
-          TEHDConfig: S.optional(S.NullOr(__S(7746, __c242, 2))),
+          VideoTemplate: S.optional(S.NullOr(__S(7872, __c246, 0))),
+          AudioTemplate: S.optional(S.NullOr(__S(7873, __c246, 1))),
+          TEHDConfig: S.optional(S.NullOr(__S(7874, __c246, 2))),
           StdExtInfo: S.optional(S.String),
         }),
       ).annotate({ identifier: "OverrideTranscodeParameter" });
@@ -21371,21 +21591,21 @@ function __c243(j: number): any {
         }),
       ).annotate({ identifier: "SubtitleInfoInput" });
     case 7:
-      return S.Array(__S(7782, __c243, 6));
+      return S.Array(__S(7910, __c247, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           Definition: S.Number,
-          WatermarkSet: S.optional(__S(7777, __c243, 1)),
-          TraceWatermark: S.optional(__S(7488, __c234, 0)),
-          CopyRightWatermark: S.optional(__S(7778, __c243, 2)),
-          BlindWatermark: S.optional(__S(6880, __c215, 0)),
-          MosaicSet: S.optional(__S(7780, __c243, 4)),
-          HeadTailSet: S.optional(__S(6912, __c216, 0)),
+          WatermarkSet: S.optional(__S(7905, __c247, 1)),
+          TraceWatermark: S.optional(__S(7616, __c238, 0)),
+          CopyRightWatermark: S.optional(__S(7906, __c247, 2)),
+          BlindWatermark: S.optional(__S(7008, __c219, 0)),
+          MosaicSet: S.optional(__S(7908, __c247, 4)),
+          HeadTailSet: S.optional(__S(7040, __c220, 0)),
           StartTimeOffset: S.optional(S.Number),
           EndTimeOffset: S.optional(S.Number),
-          OverrideParameter: S.optional(__S(7781, __c243, 5)),
-          SubtitleInfoSet: S.optional(__S(7783, __c243, 7)),
+          OverrideParameter: S.optional(__S(7909, __c247, 5)),
+          SubtitleInfoSet: S.optional(__S(7911, __c247, 7)),
           OutputObjectPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "TranscodeTaskInput" });
@@ -21402,15 +21622,15 @@ function __c243(j: number): any {
         S.Struct({
           Definition: S.Number,
           ExtTimeOffsetSet: S.optional(__S(96, __c3, 0)),
-          TimeOffsetSet: S.optional(__S(7904, __c247, 0)),
-          WatermarkSet: S.optional(__S(7777, __c243, 1)),
+          TimeOffsetSet: S.optional(__S(8032, __c251, 0)),
+          WatermarkSet: S.optional(__S(7905, __c247, 1)),
         }),
       ).annotate({ identifier: "SnapshotByTimeOffsetTaskInput" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           Definition: S.Number,
-          WatermarkSet: S.optional(__S(7777, __c243, 1)),
+          WatermarkSet: S.optional(__S(7905, __c247, 1)),
         }),
       ).annotate({ identifier: "SampleSnapshotTaskInput" });
     case 12:
@@ -21419,7 +21639,7 @@ function __c243(j: number): any {
           Definition: S.Number,
           PositionType: S.String,
           PositionValue: S.Number,
-          WatermarkSet: S.optional(__S(7777, __c243, 1)),
+          WatermarkSet: S.optional(__S(7905, __c247, 1)),
         }),
       ).annotate({ identifier: "CoverBySnapshotTaskInput" });
     case 13:
@@ -21437,26 +21657,26 @@ function __c243(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DrmTypes: __S(96, __c3, 0),
-          SPEKEDrm: S.optional(__S(7789, __c243, 13)),
+          SPEKEDrm: S.optional(__S(7917, __c247, 13)),
         }),
       ).annotate({ identifier: "ThirdPartyDrmInfo" });
     case 15:
       return S.suspend(() =>
         S.Struct({
           Definition: S.Number,
-          WatermarkSet: S.optional(__S(7777, __c243, 1)),
-          TraceWatermark: S.optional(__S(7488, __c234, 0)),
-          CopyRightWatermark: S.optional(__S(7778, __c243, 2)),
-          BlindWatermark: S.optional(__S(6880, __c215, 0)),
+          WatermarkSet: S.optional(__S(7905, __c247, 1)),
+          TraceWatermark: S.optional(__S(7616, __c238, 0)),
+          CopyRightWatermark: S.optional(__S(7906, __c247, 2)),
+          BlindWatermark: S.optional(__S(7008, __c219, 0)),
           SubtitleSet: S.optional(__S(96, __c3, 0)),
-          SubtitleInfoSet: S.optional(__S(7783, __c243, 7)),
-          DrmInfo: S.optional(__S(7790, __c243, 14)),
+          SubtitleInfoSet: S.optional(__S(7911, __c247, 7)),
+          DrmInfo: S.optional(__S(7918, __c247, 14)),
           OutputObjectPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdaptiveDynamicStreamingTaskInput" });
   }
 }
-function __c244(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21467,35 +21687,35 @@ function __c244(j: number): any {
       ).annotate({ identifier: "ImportMediaKnowledgeTaskInput" });
   }
 }
-function __c245(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7784, __c243, 8));
+      return S.Array(__S(7912, __c247, 8));
     case 1:
-      return S.Array(__S(7785, __c243, 9));
+      return S.Array(__S(7913, __c247, 9));
     case 2:
-      return S.Array(__S(7786, __c243, 10));
+      return S.Array(__S(7914, __c247, 10));
     case 3:
-      return S.Array(__S(7787, __c243, 11));
+      return S.Array(__S(7915, __c247, 11));
     case 4:
-      return S.Array(__S(7788, __c243, 12));
+      return S.Array(__S(7916, __c247, 12));
     case 5:
-      return S.Array(__S(7791, __c243, 15));
+      return S.Array(__S(7919, __c247, 15));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          TranscodeTaskSet: S.optional(__S(7840, __c245, 0)),
-          AnimatedGraphicTaskSet: S.optional(__S(7841, __c245, 1)),
-          SnapshotByTimeOffsetTaskSet: S.optional(__S(7842, __c245, 2)),
-          SampleSnapshotTaskSet: S.optional(__S(7843, __c245, 3)),
-          ImageSpriteTaskSet: S.optional(__S(6912, __c216, 0)),
-          CoverBySnapshotTaskSet: S.optional(__S(7844, __c245, 4)),
-          AdaptiveDynamicStreamingTaskSet: S.optional(__S(7845, __c245, 5)),
+          TranscodeTaskSet: S.optional(__S(7968, __c249, 0)),
+          AnimatedGraphicTaskSet: S.optional(__S(7969, __c249, 1)),
+          SnapshotByTimeOffsetTaskSet: S.optional(__S(7970, __c249, 2)),
+          SampleSnapshotTaskSet: S.optional(__S(7971, __c249, 3)),
+          ImageSpriteTaskSet: S.optional(__S(7040, __c220, 0)),
+          CoverBySnapshotTaskSet: S.optional(__S(7972, __c249, 4)),
+          AdaptiveDynamicStreamingTaskSet: S.optional(__S(7973, __c249, 5)),
         }),
       ).annotate({ identifier: "MediaProcessTaskInput" });
   }
 }
-function __c246(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21505,16 +21725,16 @@ function __c246(j: number): any {
         }),
       ).annotate({ identifier: "ProcedureReviewAudioVideoTaskInput" });
     case 1:
-      return S.Array(__S(7808, __c244, 0));
+      return S.Array(__S(7936, __c248, 0));
   }
 }
-function __c247(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c248(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21535,12 +21755,12 @@ function __c248(j: number): any {
       ).annotate({ identifier: "CommitUploadResponse" });
   }
 }
-function __c249(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ProcessImageConfigure: __S(8010, __c250, 10),
+          ProcessImageConfigure: __S(8138, __c254, 10),
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
@@ -21555,7 +21775,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "CreateProcessImageAsyncTemplateRequest" });
   }
 }
-function __c250(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21580,14 +21800,14 @@ function __c250(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          SuperResolution: S.optional(S.NullOr(__S(9408, __c294, 0))),
-          AdvancedSuperResolution: S.optional(S.NullOr(__S(8000, __c250, 0))),
-          Denoise: S.optional(S.NullOr(__S(8001, __c250, 1))),
-          ImageQualityEnhance: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          ColorEnhance: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          SharpEnhance: S.optional(S.NullOr(__S(7104, __c222, 0))),
-          FaceEnhance: S.optional(S.NullOr(__S(7104, __c222, 0))),
-          LowLightEnhance: S.optional(S.NullOr(__S(9409, __c294, 1))),
+          SuperResolution: S.optional(S.NullOr(__S(9536, __c298, 0))),
+          AdvancedSuperResolution: S.optional(S.NullOr(__S(8128, __c254, 0))),
+          Denoise: S.optional(S.NullOr(__S(8129, __c254, 1))),
+          ImageQualityEnhance: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          ColorEnhance: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          SharpEnhance: S.optional(S.NullOr(__S(7232, __c226, 0))),
+          FaceEnhance: S.optional(S.NullOr(__S(7232, __c226, 0))),
+          LowLightEnhance: S.optional(S.NullOr(__S(9537, __c298, 1))),
         }),
       ).annotate({ identifier: "ImageEnhanceConfig" });
     case 3:
@@ -21601,7 +21821,7 @@ function __c250(j: number): any {
         }),
       ).annotate({ identifier: "BeautyEffectItem" });
     case 4:
-      return S.Array(__S(8003, __c250, 3));
+      return S.Array(__S(8131, __c254, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -21611,12 +21831,12 @@ function __c250(j: number): any {
         }),
       ).annotate({ identifier: "BeautyFilterItem" });
     case 6:
-      return S.Array(__S(8005, __c250, 5));
+      return S.Array(__S(8133, __c254, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          BeautyEffectItems: S.optional(__S(8004, __c250, 4)),
-          BeautyFilterItems: S.optional(__S(8006, __c250, 6)),
+          BeautyEffectItems: S.optional(__S(8132, __c254, 4)),
+          BeautyFilterItems: S.optional(__S(8134, __c254, 6)),
         }),
       ).annotate({ identifier: "ImageBeautyConfig" });
     case 8:
@@ -21634,22 +21854,22 @@ function __c250(j: number): any {
         S.Struct({
           Switch: S.optional(S.String),
           Type: S.optional(S.String),
-          PatternConfig: S.optional(S.NullOr(__S(8008, __c250, 8))),
+          PatternConfig: S.optional(S.NullOr(__S(8136, __c254, 8))),
           Model: S.optional(S.String),
         }),
       ).annotate({ identifier: "AiCutOutConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          EncodeConfig: S.optional(S.NullOr(__S(8032, __c251, 0))),
-          EnhanceConfig: S.optional(S.NullOr(__S(8002, __c250, 2))),
-          BeautyConfig: S.optional(S.NullOr(__S(8007, __c250, 7))),
-          AiCutOutConfig: S.optional(__S(8009, __c250, 9)),
+          EncodeConfig: S.optional(S.NullOr(__S(8160, __c255, 0))),
+          EnhanceConfig: S.optional(S.NullOr(__S(8130, __c254, 2))),
+          BeautyConfig: S.optional(S.NullOr(__S(8135, __c254, 7))),
+          AiCutOutConfig: S.optional(__S(8137, __c254, 9)),
         }),
       ).annotate({ identifier: "ProcessImageAsyncTask" });
   }
 }
-function __c251(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21660,7 +21880,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "ImageEncodeConfig" });
   }
 }
-function __c252(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21668,19 +21888,19 @@ function __c252(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          Configs: S.optional(__S(8129, __c254, 1)),
-          Strategy: S.optional(__S(8131, __c254, 3)),
+          Configs: S.optional(__S(8257, __c258, 1)),
+          Strategy: S.optional(__S(8259, __c258, 3)),
           ScreenshotInterval: S.optional(S.Number),
-          JitterConfigure: S.optional(__S(10016, __c313, 0)),
-          BlurConfigure: S.optional(__S(10016, __c313, 0)),
-          AbnormalLightingConfigure: S.optional(__S(10016, __c313, 0)),
-          CrashScreenConfigure: S.optional(__S(10016, __c313, 0)),
-          BlackWhiteEdgeConfigure: S.optional(__S(10016, __c313, 0)),
-          NoiseConfigure: S.optional(__S(10016, __c313, 0)),
-          MosaicConfigure: S.optional(__S(10016, __c313, 0)),
-          QRCodeConfigure: S.optional(__S(10016, __c313, 0)),
-          VoiceConfigure: S.optional(__S(10016, __c313, 0)),
-          QualityEvaluationConfigure: S.optional(__S(8096, __c253, 0)),
+          JitterConfigure: S.optional(__S(10144, __c317, 0)),
+          BlurConfigure: S.optional(__S(10144, __c317, 0)),
+          AbnormalLightingConfigure: S.optional(__S(10144, __c317, 0)),
+          CrashScreenConfigure: S.optional(__S(10144, __c317, 0)),
+          BlackWhiteEdgeConfigure: S.optional(__S(10144, __c317, 0)),
+          NoiseConfigure: S.optional(__S(10144, __c317, 0)),
+          MosaicConfigure: S.optional(__S(10144, __c317, 0)),
+          QRCodeConfigure: S.optional(__S(10144, __c317, 0)),
+          VoiceConfigure: S.optional(__S(10144, __c317, 0)),
+          QualityEvaluationConfigure: S.optional(__S(8224, __c257, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -21692,7 +21912,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "CreateQualityInspectTemplateRequest" });
   }
 }
-function __c253(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21703,7 +21923,7 @@ function __c253(j: number): any {
       ).annotate({ identifier: "QualityEvaluationConfigureInfo" });
   }
 }
-function __c254(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21717,7 +21937,7 @@ function __c254(j: number): any {
         }),
       ).annotate({ identifier: "QualityInspectConfig" });
     case 1:
-      return S.Array(__S(8128, __c254, 0));
+      return S.Array(__S(8256, __c258, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21731,12 +21951,12 @@ function __c254(j: number): any {
       return S.suspend(() =>
         S.Struct({
           StrategyType: S.optional(S.String),
-          TimeSpotCheck: S.optional(__S(8130, __c254, 2)),
+          TimeSpotCheck: S.optional(__S(8258, __c258, 2)),
         }),
       ).annotate({ identifier: "QualityInspectStrategy" });
   }
 }
-function __c255(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21745,10 +21965,10 @@ function __c255(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          RebuildVideoInfo: S.optional(__S(7168, __c224, 0)),
-          RebuildAudioInfo: S.optional(__S(7169, __c224, 1)),
-          TargetVideoInfo: S.optional(__S(7137, __c223, 1)),
-          TargetAudioInfo: S.optional(__S(7138, __c223, 2)),
+          RebuildVideoInfo: S.optional(__S(7296, __c228, 0)),
+          RebuildAudioInfo: S.optional(__S(7297, __c228, 1)),
+          TargetVideoInfo: S.optional(__S(7265, __c227, 1)),
+          TargetAudioInfo: S.optional(__S(7266, __c227, 2)),
           RemoveVideo: S.optional(S.Number),
           RemoveAudio: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -21758,7 +21978,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "CreateRebuildMediaTemplateRequest" });
   }
 }
-function __c256(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21774,13 +21994,13 @@ function __c256(j: number): any {
       ).annotate({ identifier: "CreateReviewTemplateRequest" });
   }
 }
-function __c257(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           StartTime: S.String,
-          RoundPlaylist: __S(8257, __c258, 1),
+          RoundPlaylist: __S(8385, __c262, 1),
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Desc: S.optional(S.String),
@@ -21800,7 +22020,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "CreateRoundPlayResponse" });
   }
 }
-function __c258(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21812,10 +22032,10 @@ function __c258(j: number): any {
         }),
       ).annotate({ identifier: "RoundPlayListItemInfo" });
     case 1:
-      return S.Array(__S(8256, __c258, 0));
+      return S.Array(__S(8384, __c262, 0));
   }
 }
-function __c259(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21841,15 +22061,15 @@ function __c259(j: number): any {
       ).annotate({ identifier: "CreateSampleSnapshotTemplateRequest" });
   }
 }
-function __c260(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.Number,
-          SceneInfo: __S(8355, __c261, 3),
+          SceneInfo: __S(8483, __c265, 3),
           FileInfos: S.optional(__S(1120, __c35, 0)),
-          OutputConfig: S.optional(__S(8356, __c261, 4)),
+          OutputConfig: S.optional(__S(8484, __c265, 4)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),
           TasksPriority: S.optional(S.Number),
@@ -21861,7 +22081,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "CreateSceneAigcImageTaskRequest" });
   }
 }
-function __c261(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21892,9 +22112,9 @@ function __c261(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Type: S.String,
-          AiTryOnConfig: S.optional(__S(8352, __c261, 0)),
-          ChangeClothesConfig: S.optional(__S(8353, __c261, 1)),
-          ProductImageConfig: S.optional(__S(8354, __c261, 2)),
+          AiTryOnConfig: S.optional(__S(8480, __c265, 0)),
+          ChangeClothesConfig: S.optional(__S(8481, __c265, 1)),
+          ProductImageConfig: S.optional(__S(8482, __c265, 2)),
         }),
       ).annotate({ identifier: "AigcImageSceneInfo" });
     case 4:
@@ -21905,7 +22125,7 @@ function __c261(j: number): any {
           ClassId: S.optional(S.Number),
           ExpireTime: S.optional(S.String),
           AspectRatio: S.optional(S.String),
-          EncodeConfig: S.optional(__S(8032, __c251, 0)),
+          EncodeConfig: S.optional(__S(8160, __c255, 0)),
           ImageWidth: S.optional(S.Number),
           ImageHeight: S.optional(S.Number),
           Resolution: S.optional(S.String),
@@ -21913,14 +22133,14 @@ function __c261(j: number): any {
       ).annotate({ identifier: "SceneAigcImageOutputConfig" });
   }
 }
-function __c262(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.Number,
-          SceneInfo: __S(8418, __c263, 2),
-          OutputConfig: S.optional(__S(8419, __c263, 3)),
+          SceneInfo: __S(8546, __c267, 2),
+          OutputConfig: S.optional(__S(8547, __c267, 3)),
           FileInfos: S.optional(__S(1120, __c35, 0)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),
@@ -21934,7 +22154,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "CreateSceneAigcVideoTaskRequest" });
   }
 }
-function __c263(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21953,8 +22173,8 @@ function __c263(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Type: S.String,
-          ProductShowcaseConfig: S.optional(__S(8416, __c263, 0)),
-          CharacterSceneConfig: S.optional(__S(8417, __c263, 1)),
+          ProductShowcaseConfig: S.optional(__S(8544, __c267, 0)),
+          CharacterSceneConfig: S.optional(__S(8545, __c267, 1)),
         }),
       ).annotate({ identifier: "AigcVideoSceneInfo" });
     case 3:
@@ -21971,7 +22191,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "SceneAigcVideoOutputConfig" });
   }
 }
-function __c264(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21995,7 +22215,7 @@ function __c264(j: number): any {
       ).annotate({ identifier: "CreateSnapshotByTimeOffsetTemplateRequest" });
   }
 }
-function __c265(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22007,15 +22227,15 @@ function __c265(j: number): any {
       ).annotate({ identifier: "CreateStorageRegionRequest" });
   }
 }
-function __c266(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Tracks: __S(8559, __c267, 15),
-          Output: __S(8562, __c267, 18),
+          Tracks: __S(8687, __c271, 15),
+          Output: __S(8690, __c271, 18),
           SubAppId: S.optional(S.Number),
-          Canvas: S.optional(__S(8563, __c267, 19)),
+          Canvas: S.optional(__S(8691, __c271, 19)),
           SessionContext: S.optional(S.String),
           SessionId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -22023,7 +22243,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "ComposeMediaRequest" });
   }
 }
-function __c267(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22036,11 +22256,11 @@ function __c267(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Type: S.String,
-          VolumeParam: S.optional(__S(8544, __c267, 0)),
+          VolumeParam: S.optional(__S(8672, __c271, 0)),
         }),
       ).annotate({ identifier: "AudioTransform" });
     case 2:
-      return S.Array(__S(8545, __c267, 1));
+      return S.Array(__S(8673, __c271, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -22050,7 +22270,7 @@ function __c267(j: number): any {
         }),
       ).annotate({ identifier: "ImageTransform" });
     case 4:
-      return S.Array(__S(8547, __c267, 3));
+      return S.Array(__S(8675, __c271, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -22063,8 +22283,8 @@ function __c267(j: number): any {
           YPos: S.optional(S.String),
           Width: S.optional(S.String),
           Height: S.optional(S.String),
-          AudioOperations: S.optional(__S(8546, __c267, 2)),
-          ImageOperations: S.optional(__S(8548, __c267, 4)),
+          AudioOperations: S.optional(__S(8674, __c271, 2)),
+          ImageOperations: S.optional(__S(8676, __c271, 4)),
         }),
       ).annotate({ identifier: "VideoTrackItem" });
     case 6:
@@ -22074,7 +22294,7 @@ function __c267(j: number): any {
           SourceMediaStartTime: S.optional(S.Number),
           Duration: S.optional(S.Number),
           TargetDuration: S.optional(S.Number),
-          AudioOperations: S.optional(__S(8546, __c267, 2)),
+          AudioOperations: S.optional(__S(8674, __c271, 2)),
         }),
       ).annotate({ identifier: "AudioTrackItem" });
     case 7:
@@ -22088,7 +22308,7 @@ function __c267(j: number): any {
           YPos: S.optional(S.String),
           Width: S.optional(S.String),
           Height: S.optional(S.String),
-          ImageOperations: S.optional(__S(8548, __c267, 4)),
+          ImageOperations: S.optional(__S(8676, __c271, 4)),
         }),
       ).annotate({ identifier: "StickerTrackItem" });
     case 8:
@@ -22098,12 +22318,12 @@ function __c267(j: number): any {
         }),
       ).annotate({ identifier: "TransitionOperation" });
     case 9:
-      return S.Array(__S(8552, __c267, 8));
+      return S.Array(__S(8680, __c271, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           Duration: S.Number,
-          MediaTransitions: S.optional(__S(8553, __c267, 9)),
+          MediaTransitions: S.optional(__S(8681, __c271, 9)),
         }),
       ).annotate({ identifier: "MediaTransitionItem" });
     case 11:
@@ -22116,24 +22336,24 @@ function __c267(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Type: S.String,
-          VideoItem: S.optional(S.NullOr(__S(8549, __c267, 5))),
-          AudioItem: S.optional(S.NullOr(__S(8550, __c267, 6))),
-          StickerItem: S.optional(S.NullOr(__S(8551, __c267, 7))),
-          TransitionItem: S.optional(S.NullOr(__S(8554, __c267, 10))),
-          EmptyItem: S.optional(S.NullOr(__S(8555, __c267, 11))),
+          VideoItem: S.optional(S.NullOr(__S(8677, __c271, 5))),
+          AudioItem: S.optional(S.NullOr(__S(8678, __c271, 6))),
+          StickerItem: S.optional(S.NullOr(__S(8679, __c271, 7))),
+          TransitionItem: S.optional(S.NullOr(__S(8682, __c271, 10))),
+          EmptyItem: S.optional(S.NullOr(__S(8683, __c271, 11))),
         }),
       ).annotate({ identifier: "MediaTrackItem" });
     case 13:
-      return S.Array(__S(8556, __c267, 12));
+      return S.Array(__S(8684, __c271, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           Type: S.String,
-          TrackItems: __S(8557, __c267, 13),
+          TrackItems: __S(8685, __c271, 13),
         }),
       ).annotate({ identifier: "MediaTrack" });
     case 15:
-      return S.Array(__S(8558, __c267, 14));
+      return S.Array(__S(8686, __c271, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -22158,8 +22378,8 @@ function __c267(j: number): any {
           ClassId: S.optional(S.Number),
           ExpireTime: S.optional(S.String),
           Container: S.optional(S.String),
-          VideoStream: S.optional(S.NullOr(__S(8560, __c267, 16))),
-          AudioStream: S.optional(S.NullOr(__S(8561, __c267, 17))),
+          VideoStream: S.optional(S.NullOr(__S(8688, __c271, 16))),
+          AudioStream: S.optional(S.NullOr(__S(8689, __c271, 17))),
           RemoveVideo: S.optional(S.Number),
           RemoveAudio: S.optional(S.Number),
         }),
@@ -22174,7 +22394,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "Canvas" });
   }
 }
-function __c268(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22184,7 +22404,7 @@ function __c268(j: number): any {
           Type: S.optional(S.String),
           Mode: S.optional(S.String),
           StorageRegion: S.optional(S.String),
-          Tags: S.optional(__S(8609, __c269, 1)),
+          Tags: S.optional(__S(8737, __c273, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "CreateSubAppId" })),
       ).annotate({ identifier: "CreateSubAppIdRequest" });
@@ -22197,7 +22417,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "CreateSubAppIdResponse" });
   }
 }
-function __c269(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22207,10 +22427,10 @@ function __c269(j: number): any {
         }),
       ).annotate({ identifier: "ResourceTag" });
     case 1:
-      return S.Array(__S(8608, __c269, 0));
+      return S.Array(__S(8736, __c273, 0));
   }
 }
-function __c270(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22220,10 +22440,10 @@ function __c270(j: number): any {
           AudioVideoType: S.optional(S.String),
           DrmSwitch: S.optional(S.String),
           AdaptiveDynamicStreamingDefinition: S.optional(S.Number),
-          DrmStreamingsInfo: S.optional(__S(8672, __c271, 0)),
+          DrmStreamingsInfo: S.optional(__S(8800, __c275, 0)),
           TranscodeDefinition: S.optional(S.Number),
           ImageSpriteDefinition: S.optional(S.Number),
-          ResolutionNames: S.optional(__S(8674, __c271, 2)),
+          ResolutionNames: S.optional(__S(8802, __c275, 2)),
           Domain: S.optional(S.String),
           Scheme: S.optional(S.String),
           Comment: S.optional(S.String),
@@ -22234,7 +22454,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "CreateSuperPlayerConfigRequest" });
   }
 }
-function __c271(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22252,10 +22472,10 @@ function __c271(j: number): any {
         }),
       ).annotate({ identifier: "ResolutionNameInfo" });
     case 2:
-      return S.Array(__S(8673, __c271, 1));
+      return S.Array(__S(8801, __c275, 1));
   }
 }
-function __c272(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22266,10 +22486,10 @@ function __c272(j: number): any {
           Comment: S.optional(S.String),
           RemoveVideo: S.optional(S.Number),
           RemoveAudio: S.optional(S.Number),
-          VideoTemplate: S.optional(__S(9504, __c297, 0)),
-          AudioTemplate: S.optional(__S(9505, __c297, 1)),
-          TEHDConfig: S.optional(__S(9472, __c296, 0)),
-          EnhanceConfig: S.optional(__S(9541, __c298, 5)),
+          VideoTemplate: S.optional(__S(9632, __c301, 0)),
+          AudioTemplate: S.optional(__S(9633, __c301, 1)),
+          TEHDConfig: S.optional(__S(9600, __c300, 0)),
+          EnhanceConfig: S.optional(__S(9669, __c302, 5)),
           SegmentType: S.optional(S.String),
           StdExtInfo: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -22279,7 +22499,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "CreateTranscodeTemplateRequest" });
   }
 }
-function __c273(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22293,7 +22513,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "CreateVodDomainRequest" });
   }
 }
-function __c274(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22315,9 +22535,9 @@ function __c274(j: number): any {
           CoordinateOrigin: S.optional(S.String),
           XPos: S.optional(S.String),
           YPos: S.optional(S.String),
-          ImageTemplate: S.optional(__S(8768, __c274, 0)),
-          TextTemplate: S.optional(__S(8800, __c275, 0)),
-          SvgTemplate: S.optional(__S(8832, __c276, 0)),
+          ImageTemplate: S.optional(__S(8896, __c278, 0)),
+          TextTemplate: S.optional(__S(8928, __c279, 0)),
+          SvgTemplate: S.optional(__S(8960, __c280, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vod", version: "2018-07-17", action: "CreateWatermarkTemplate" }),
@@ -22333,7 +22553,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "CreateWatermarkTemplateResponse" });
   }
 }
-function __c275(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22346,7 +22566,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "TextWatermarkTemplateInput" });
   }
 }
-function __c276(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22357,7 +22577,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "SvgWatermarkInput" });
   }
 }
-function __c277(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22367,19 +22587,19 @@ function __c277(j: number): any {
         }),
       ).annotate({ identifier: "AiSampleWordInfo" });
     case 1:
-      return S.Array(__S(8864, __c277, 0));
+      return S.Array(__S(8992, __c281, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Usages: __S(96, __c3, 0),
-          Words: __S(8865, __c277, 1),
+          Words: __S(8993, __c281, 1),
           SubAppId: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "CreateWordSamples" })),
       ).annotate({ identifier: "CreateWordSamplesRequest" });
   }
 }
-function __c278(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22397,7 +22617,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "DeleteAdaptiveDynamicStreamingTemplateRequest" });
   }
 }
-function __c279(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22411,7 +22631,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "DeleteAIAnalysisTemplateRequest" });
   }
 }
-function __c280(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22429,7 +22649,7 @@ function __c280(j: number): any {
       ).annotate({ identifier: "DeleteAigcAdvancedCustomElementRequest" });
   }
 }
-function __c281(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22441,7 +22661,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "DeleteAigcApiTokenRequest" });
   }
 }
-function __c282(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22454,7 +22674,7 @@ function __c282(j: number): any {
       ).annotate({ identifier: "ConfirmEventsRequest" });
   }
 }
-function __c283(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22467,7 +22687,7 @@ function __c283(j: number): any {
       ).annotate({ identifier: "DeleteAigcQuotaRequest" });
   }
 }
-function __c284(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22485,7 +22705,7 @@ function __c284(j: number): any {
       ).annotate({ identifier: "DeleteAIRecognitionTemplateRequest" });
   }
 }
-function __c285(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22503,7 +22723,7 @@ function __c285(j: number): any {
       ).annotate({ identifier: "DeleteAnimatedGraphicsTemplateRequest" });
   }
 }
-function __c286(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22521,7 +22741,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "DeleteBlindWatermarkTemplateRequest" });
   }
 }
-function __c287(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22533,7 +22753,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "DeleteClassRequest" });
   }
 }
-function __c288(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22545,7 +22765,7 @@ function __c288(j: number): any {
       ).annotate({ identifier: "DeleteCLSTopicRequest" });
   }
 }
-function __c289(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22563,7 +22783,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "DeleteContentReviewTemplateRequest" });
   }
 }
-function __c290(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22577,7 +22797,7 @@ function __c290(j: number): any {
       ).annotate({ identifier: "DeleteEnhanceMediaTemplateRequest" });
   }
 }
-function __c291(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22591,7 +22811,7 @@ function __c291(j: number): any {
       ).annotate({ identifier: "DeleteHeadTailTemplateRequest" });
   }
 }
-function __c292(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22609,13 +22829,13 @@ function __c292(j: number): any {
       ).annotate({ identifier: "DeleteImageProcessingTemplateRequest" });
   }
 }
-function __c293(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Format: S.String,
-          StreamInfos: __S(9601, __c300, 1),
+          StreamInfos: __S(9729, __c304, 1),
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           DrmType: S.optional(S.String),
@@ -22637,7 +22857,7 @@ function __c293(j: number): any {
       ).annotate({ identifier: "CreateAdaptiveDynamicStreamingTemplateRequest" });
   }
 }
-function __c294(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22656,7 +22876,7 @@ function __c294(j: number): any {
       ).annotate({ identifier: "HDRInfo" });
   }
 }
-function __c295(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22668,7 +22888,7 @@ function __c295(j: number): any {
       ).annotate({ identifier: "ScratchRepairInfo" });
   }
 }
-function __c296(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22679,7 +22899,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "TEHDConfig" });
   }
 }
-function __c297(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22713,7 +22933,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "AudioTemplateInfo" });
   }
 }
-function __c298(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22727,16 +22947,16 @@ function __c298(j: number): any {
       return S.suspend(() =>
         S.Struct({
           EnhanceScenarioType: S.optional(S.String),
-          SuperResolution: S.optional(S.NullOr(__S(9408, __c294, 0))),
-          Hdr: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          Denoise: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          ImageQualityEnhance: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          ColorEnhance: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          LowLightEnhance: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          ScratchRepair: S.optional(S.NullOr(__S(9440, __c295, 0))),
-          ArtifactRepair: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          DiffusionEnhance: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          FrameRateWithDen: S.optional(S.NullOr(__S(9536, __c298, 0))),
+          SuperResolution: S.optional(S.NullOr(__S(9536, __c298, 0))),
+          Hdr: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          Denoise: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          ImageQualityEnhance: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          ColorEnhance: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          LowLightEnhance: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          ScratchRepair: S.optional(S.NullOr(__S(9568, __c299, 0))),
+          ArtifactRepair: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          DiffusionEnhance: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          FrameRateWithDen: S.optional(S.NullOr(__S(9664, __c302, 0))),
         }),
       ).annotate({ identifier: "VideoEnhanceConfig" });
     case 2:
@@ -22757,22 +22977,22 @@ function __c298(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Denoise: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          Separate: S.optional(S.NullOr(__S(9538, __c298, 2))),
-          VolumeBalance: S.optional(S.NullOr(__S(9409, __c294, 1))),
-          Beautify: S.optional(S.NullOr(__S(9539, __c298, 3))),
+          Denoise: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          Separate: S.optional(S.NullOr(__S(9666, __c302, 2))),
+          VolumeBalance: S.optional(S.NullOr(__S(9537, __c298, 1))),
+          Beautify: S.optional(S.NullOr(__S(9667, __c302, 3))),
         }),
       ).annotate({ identifier: "AudioEnhanceConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          VideoEnhance: S.optional(S.NullOr(__S(9537, __c298, 1))),
-          AudioEnhance: S.optional(S.NullOr(__S(9540, __c298, 4))),
+          VideoEnhance: S.optional(S.NullOr(__S(9665, __c302, 1))),
+          AudioEnhance: S.optional(S.NullOr(__S(9668, __c302, 4))),
         }),
       ).annotate({ identifier: "EnhanceConfig" });
   }
 }
-function __c299(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22783,25 +23003,25 @@ function __c299(j: number): any {
       ).annotate({ identifier: "CreateAdaptiveDynamicStreamingTemplateResponse" });
   }
 }
-function __c300(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Video: __S(9504, __c297, 0),
-          Audio: __S(9505, __c297, 1),
+          Video: __S(9632, __c301, 0),
+          Audio: __S(9633, __c301, 1),
           RemoveAudio: S.optional(S.Number),
           RemoveVideo: S.optional(S.Number),
-          TEHDConfig: S.optional(S.NullOr(__S(9472, __c296, 0))),
-          EnhanceConfig: S.optional(S.NullOr(__S(9541, __c298, 5))),
+          TEHDConfig: S.optional(S.NullOr(__S(9600, __c300, 0))),
+          EnhanceConfig: S.optional(S.NullOr(__S(9669, __c302, 5))),
           StdExtInfo: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdaptiveStreamTemplate" });
     case 1:
-      return S.Array(__S(9600, __c300, 0));
+      return S.Array(__S(9728, __c304, 0));
   }
 }
-function __c301(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22815,7 +23035,7 @@ function __c301(j: number): any {
       ).annotate({ identifier: "DeleteImageSpriteTemplateRequest" });
   }
 }
-function __c302(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22833,7 +23053,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "DeleteJustInTimeTranscodeTemplateRequest" });
   }
 }
-function __c303(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22845,7 +23065,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "DeleteKnowledgeBaseRequest" });
   }
 }
-function __c304(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22863,20 +23083,20 @@ function __c304(j: number): any {
       ).annotate({ identifier: "DeleteLLMComprehendTemplateRequest" });
   }
 }
-function __c305(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           FileId: S.String,
           SubAppId: S.optional(S.Number),
-          DeleteParts: S.optional(__S(9793, __c306, 1)),
+          DeleteParts: S.optional(__S(9921, __c310, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "DeleteMedia" })),
       ).annotate({ identifier: "DeleteMediaRequest" });
   }
 }
-function __c306(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22886,10 +23106,10 @@ function __c306(j: number): any {
         }),
       ).annotate({ identifier: "MediaDeleteItem" });
     case 1:
-      return S.Array(__S(9792, __c306, 0));
+      return S.Array(__S(9920, __c310, 0));
   }
 }
-function __c307(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22902,7 +23122,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "DeleteMPSTemplateRequest" });
   }
 }
-function __c308(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22914,7 +23134,7 @@ function __c308(j: number): any {
       ).annotate({ identifier: "DeletePersonSampleRequest" });
   }
 }
-function __c309(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22928,7 +23148,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "DeleteProcedureTemplateRequest" });
   }
 }
-function __c310(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22946,7 +23166,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "DeleteProcessImageAsyncTemplateRequest" });
   }
 }
-function __c311(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22964,7 +23184,7 @@ function __c311(j: number): any {
       ).annotate({ identifier: "DeleteQualityInspectTemplateRequest" });
   }
 }
-function __c312(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22972,11 +23192,11 @@ function __c312(j: number): any {
           SubAppId: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          ClassificationConfigure: S.optional(__S(10016, __c313, 0)),
-          TagConfigure: S.optional(__S(10016, __c313, 0)),
-          CoverConfigure: S.optional(__S(10016, __c313, 0)),
-          FrameTagConfigure: S.optional(__S(10048, __c314, 0)),
-          HighlightConfigure: S.optional(__S(10016, __c313, 0)),
+          ClassificationConfigure: S.optional(__S(10144, __c317, 0)),
+          TagConfigure: S.optional(__S(10144, __c317, 0)),
+          CoverConfigure: S.optional(__S(10144, __c317, 0)),
+          FrameTagConfigure: S.optional(__S(10176, __c318, 0)),
+          HighlightConfigure: S.optional(__S(10144, __c317, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vod", version: "2018-07-17", action: "CreateAIAnalysisTemplate" }),
@@ -22984,7 +23204,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "CreateAIAnalysisTemplateRequest" });
   }
 }
-function __c313(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22994,7 +23214,7 @@ function __c313(j: number): any {
       ).annotate({ identifier: "ClassificationConfigureInfo" });
   }
 }
-function __c314(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23005,7 +23225,7 @@ function __c314(j: number): any {
       ).annotate({ identifier: "FrameTagConfigureInfo" });
   }
 }
-function __c315(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23019,7 +23239,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "DeleteRebuildMediaTemplateRequest" });
   }
 }
-function __c316(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23033,7 +23253,7 @@ function __c316(j: number): any {
       ).annotate({ identifier: "DeleteReviewTemplateRequest" });
   }
 }
-function __c317(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23045,7 +23265,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "DeleteRoundPlayRequest" });
   }
 }
-function __c318(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23063,7 +23283,7 @@ function __c318(j: number): any {
       ).annotate({ identifier: "DeleteSampleSnapshotTemplateRequest" });
   }
 }
-function __c319(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23081,7 +23301,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "DeleteSnapshotByTimeOffsetTemplateRequest" });
   }
 }
-function __c320(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23095,7 +23315,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "DeleteSuperPlayerConfigRequest" });
   }
 }
-function __c321(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23109,7 +23329,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "DeleteTranscodeTemplateRequest" });
   }
 }
-function __c322(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23121,7 +23341,7 @@ function __c322(j: number): any {
       ).annotate({ identifier: "DeleteVodDomainRequest" });
   }
 }
-function __c323(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23134,7 +23354,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "DeleteVoiceRequest" });
   }
 }
-function __c324(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23148,7 +23368,7 @@ function __c324(j: number): any {
       ).annotate({ identifier: "DeleteWatermarkTemplateRequest" });
   }
 }
-function __c325(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23176,7 +23396,7 @@ function __c325(j: number): any {
       ).annotate({ identifier: "CreateAigcAdvancedCustomElementRequest" });
   }
 }
-function __c326(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23188,13 +23408,13 @@ function __c326(j: number): any {
       ).annotate({ identifier: "DeleteWordSamplesRequest" });
   }
 }
-function __c327(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Type: S.optional(S.String),
@@ -23218,7 +23438,7 @@ function __c327(j: number): any {
           DrmType: S.optional(S.String),
           DrmKeyProvider: S.optional(S.String),
           DrmEncryptType: S.optional(S.String),
-          StreamInfos: S.optional(__S(9601, __c300, 1)),
+          StreamInfos: S.optional(__S(9729, __c304, 1)),
           DisableHigherVideoBitrate: S.optional(S.Number),
           DisableHigherVideoResolution: S.optional(S.Number),
           CreateTime: S.optional(S.String),
@@ -23228,24 +23448,24 @@ function __c327(j: number): any {
         }),
       ).annotate({ identifier: "AdaptiveDynamicStreamingTemplate" });
     case 2:
-      return S.Array(__S(10465, __c327, 1));
+      return S.Array(__S(10593, __c331, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          AdaptiveDynamicStreamingTemplateSet: S.optional(__S(10466, __c327, 2)),
+          AdaptiveDynamicStreamingTemplateSet: S.optional(__S(10594, __c331, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAdaptiveDynamicStreamingTemplatesResponse" });
   }
 }
-function __c328(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
-          Definitions: S.optional(__S(7904, __c247, 0)),
+          Definitions: S.optional(__S(8032, __c251, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -23263,28 +23483,28 @@ function __c328(j: number): any {
           Definition: S.optional(S.Number),
           Name: S.optional(S.String),
           Comment: S.optional(S.String),
-          ClassificationConfigure: S.optional(__S(10016, __c313, 0)),
-          TagConfigure: S.optional(__S(10016, __c313, 0)),
-          CoverConfigure: S.optional(__S(10016, __c313, 0)),
-          FrameTagConfigure: S.optional(__S(10048, __c314, 0)),
-          HighlightConfigure: S.optional(__S(10016, __c313, 0)),
+          ClassificationConfigure: S.optional(__S(10144, __c317, 0)),
+          TagConfigure: S.optional(__S(10144, __c317, 0)),
+          CoverConfigure: S.optional(__S(10144, __c317, 0)),
+          FrameTagConfigure: S.optional(__S(10176, __c318, 0)),
+          HighlightConfigure: S.optional(__S(10144, __c317, 0)),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AIAnalysisTemplateItem" });
     case 2:
-      return S.Array(__S(10497, __c328, 1));
+      return S.Array(__S(10625, __c332, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          AIAnalysisTemplateSet: S.optional(__S(10498, __c328, 2)),
+          AIAnalysisTemplateSet: S.optional(__S(10626, __c332, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAIAnalysisTemplatesResponse" });
   }
 }
-function __c329(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23312,18 +23532,18 @@ function __c329(j: number): any {
         }),
       ).annotate({ identifier: "AigcAdvancedCustomElementInfo" });
     case 2:
-      return S.Array(__S(10529, __c329, 1));
+      return S.Array(__S(10657, __c333, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ElementSet: S.optional(__S(10530, __c329, 2)),
+          ElementSet: S.optional(__S(10658, __c333, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAigcAdvancedCustomElementsResponse" });
   }
 }
-function __c330(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23344,7 +23564,7 @@ function __c330(j: number): any {
       ).annotate({ identifier: "DescribeAigcApiTokensResponse" });
   }
 }
-function __c331(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23359,13 +23579,13 @@ function __c331(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          FaceInfoSet: S.optional(__S(10627, __c332, 3)),
+          FaceInfoSet: S.optional(__S(10755, __c336, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAigcFaceInfoResponse" });
   }
 }
-function __c332(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23377,19 +23597,19 @@ function __c332(j: number): any {
         }),
       ).annotate({ identifier: "AigcFaceIdentityInfo" });
     case 1:
-      return S.Array(__S(10624, __c332, 0));
+      return S.Array(__S(10752, __c336, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           SessionId: S.optional(S.String),
-          FaceInfoList: S.optional(__S(10625, __c332, 1)),
+          FaceInfoList: S.optional(__S(10753, __c336, 1)),
         }),
       ).annotate({ identifier: "AigcFaceInfo" });
     case 3:
-      return S.Array(__S(10626, __c332, 2));
+      return S.Array(__S(10754, __c336, 2));
   }
 }
-function __c333(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23406,7 +23626,7 @@ function __c333(j: number): any {
       ).annotate({ identifier: "DescribeAigcFaceInfoAsyncRequest" });
   }
 }
-function __c334(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23429,7 +23649,7 @@ function __c334(j: number): any {
         }),
       ).annotate({ identifier: "AigcModelQuotaWithUsage" });
     case 2:
-      return S.Array(__S(10689, __c334, 1));
+      return S.Array(__S(10817, __c338, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -23440,22 +23660,22 @@ function __c334(j: number): any {
           QuotaPeriod: S.optional(S.String),
           ResetDay: S.optional(S.Number),
           ModelQuotaSwitch: S.optional(S.String),
-          ModelQuotas: S.optional(__S(10690, __c334, 2)),
+          ModelQuotas: S.optional(__S(10818, __c338, 2)),
         }),
       ).annotate({ identifier: "AigcQuotaItem" });
     case 4:
-      return S.Array(__S(10691, __c334, 3));
+      return S.Array(__S(10819, __c338, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          QuotaSet: S.optional(__S(10692, __c334, 4)),
+          QuotaSet: S.optional(__S(10820, __c338, 4)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAigcQuotasResponse" });
   }
 }
-function __c335(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23478,11 +23698,11 @@ function __c335(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Specification: S.optional(S.String),
-          DataSet: S.optional(__S(10753, __c336, 1)),
+          DataSet: S.optional(__S(10881, __c340, 1)),
         }),
       ).annotate({ identifier: "AigcUsageDataItem" });
     case 2:
-      return S.Array(__S(10721, __c335, 1));
+      return S.Array(__S(10849, __c339, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -23505,26 +23725,26 @@ function __c335(j: number): any {
         }),
       ).annotate({ identifier: "AigcTextDetailData" });
     case 4:
-      return S.Array(__S(10723, __c335, 3));
+      return S.Array(__S(10851, __c339, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           PageSize: S.optional(S.Number),
           ScrollToken: S.optional(S.String),
-          Data: S.optional(__S(10724, __c335, 4)),
+          Data: S.optional(__S(10852, __c339, 4)),
         }),
       ).annotate({ identifier: "AigcTextDetail" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          AigcUsageDataSet: S.optional(__S(10722, __c335, 2)),
-          AigcTextDetails: S.optional(S.NullOr(__S(10725, __c335, 5))),
+          AigcUsageDataSet: S.optional(__S(10850, __c339, 2)),
+          AigcTextDetails: S.optional(S.NullOr(__S(10853, __c339, 5))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAigcUsageDataResponse" });
   }
 }
-function __c336(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23535,10 +23755,10 @@ function __c336(j: number): any {
         }),
       ).annotate({ identifier: "TaskStatDataItem" });
     case 1:
-      return S.Array(__S(10752, __c336, 0));
+      return S.Array(__S(10880, __c340, 0));
   }
 }
-function __c337(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23555,7 +23775,7 @@ function __c337(j: number): any {
         S.Struct({
           AigcType: S.optional(S.String),
           ModelWhitelistSwitch: S.optional(S.String),
-          ModelWhitelist: S.optional(__S(10817, __c338, 1)),
+          ModelWhitelist: S.optional(__S(10945, __c342, 1)),
           IpWhitelistSwitch: S.optional(S.String),
           IpWhitelist: S.optional(__S(96, __c3, 0)),
           RequestId: S.optional(S.String),
@@ -23563,7 +23783,7 @@ function __c337(j: number): any {
       ).annotate({ identifier: "DescribeAigcWhitelistResponse" });
   }
 }
-function __c338(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23573,7 +23793,7 @@ function __c338(j: number): any {
         }),
       ).annotate({ identifier: "AigcWhitelistModel" });
     case 1:
-      return S.Array(__S(10816, __c338, 0));
+      return S.Array(__S(10944, __c342, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

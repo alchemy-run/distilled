@@ -24,5 +24,11 @@
 export * from "./credentials.ts";
 export * from "./errors.ts";
 export * as T from "./traits.ts";
-export { NpmProtocol, type NpmOpError, type NpmOpContext } from "./protocol.ts";
+export {
+  NpmProtocol,
+  NpmPublicProtocol,
+  type NpmOpError,
+  type NpmOpContext,
+  type NpmPublicOpContext,
+} from "./protocol.ts";
 export * as Retry from "./retry.ts";

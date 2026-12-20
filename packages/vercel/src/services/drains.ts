@@ -263,6 +263,8 @@ export type CreateDrainRequestSource =
   | CreateDrainRequestSourceCase0
   | CreateDrainRequestSourceCase0Case2;
 export interface CreateDrainRequest {
+  /** Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. */
+  includeSecrets?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
@@ -324,6 +326,8 @@ export interface CreateDrainResponseBodyCase0DeliveryCase0 {
   endpoint: string;
   headers: CreateDrainResponseBodyCase0DeliveryCase0HeadersMap;
   secret?: CreateDrainResponseBodyCase0DeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: CreateDrainResponseBodyCase0DeliveryCase0Type;
 }
 export type CreateDrainResponseBodyCase0DeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -371,6 +375,8 @@ export interface CreateDrainResponseBodyCase0DeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: CreateDrainResponseBodyCase0DeliveryCase1HeadersMap;
   secret?: CreateDrainResponseBodyCase0DeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: CreateDrainResponseBodyCase0DeliveryCase1Type;
 }
 export type CreateDrainResponseBodyCase0DeliveryCase2Type = "clickhouse";
@@ -606,6 +612,8 @@ export interface CreateDrainResponseBodyCase1DeliveryCase0 {
   endpoint: string;
   headers: CreateDrainResponseBodyCase1DeliveryCase0HeadersMap;
   secret?: CreateDrainResponseBodyCase1DeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: CreateDrainResponseBodyCase1DeliveryCase0Type;
 }
 export type CreateDrainResponseBodyCase1DeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -653,6 +661,8 @@ export interface CreateDrainResponseBodyCase1DeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: CreateDrainResponseBodyCase1DeliveryCase1HeadersMap;
   secret?: CreateDrainResponseBodyCase1DeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: CreateDrainResponseBodyCase1DeliveryCase1Type;
 }
 export type CreateDrainResponseBodyCase1DeliveryCase2Type = "clickhouse";
@@ -870,6 +880,8 @@ export interface GetDrainRequest {
   includeMetadata?: boolean | undefined;
   /** Include `deliveryStats` with the delivery health of the drain over the last 24 hours. Ignored for teams without drain delivery metrics. */
   includeDeliveryStats?: boolean | undefined;
+  /** Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. */
+  includeSecrets?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
@@ -916,6 +928,8 @@ export interface GetDrainResponseDeliveryCase0 {
   endpoint: string;
   headers: GetDrainResponseDeliveryCase0HeadersMap;
   secret?: GetDrainResponseDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetDrainResponseDeliveryCase0Type;
 }
 export type GetDrainResponseDeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -958,6 +972,8 @@ export interface GetDrainResponseDeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: GetDrainResponseDeliveryCase1HeadersMap;
   secret?: GetDrainResponseDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetDrainResponseDeliveryCase1Type;
 }
 export type GetDrainResponseDeliveryCase2Type = "clickhouse";
@@ -1139,6 +1155,8 @@ export interface GetDrainsRequest {
   includeMetadata?: boolean | undefined;
   /** Include `deliveryStats` with the delivery health of each drain over the last 24 hours. Ignored for teams without drain delivery metrics. */
   includeDeliveryStats?: boolean | undefined;
+  /** Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. */
+  includeSecrets?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
@@ -1189,6 +1207,8 @@ export interface GetDrainsResponseDrainsCase0ItemDeliveryCase0 {
   endpoint: string;
   headers: GetDrainsResponseDrainsCase0ItemDeliveryCase0HeadersMap;
   secret?: GetDrainsResponseDrainsCase0ItemDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetDrainsResponseDrainsCase0ItemDeliveryCase0Type;
 }
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -1236,6 +1256,8 @@ export interface GetDrainsResponseDrainsCase0ItemDeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: GetDrainsResponseDrainsCase0ItemDeliveryCase1HeadersMap;
   secret?: GetDrainsResponseDrainsCase0ItemDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetDrainsResponseDrainsCase0ItemDeliveryCase1Type;
 }
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase2Type = "clickhouse";
@@ -1467,6 +1489,8 @@ export interface GetDrainsResponseDrainsCase1ItemDeliveryCase0 {
   endpoint: string;
   headers: GetDrainsResponseDrainsCase1ItemDeliveryCase0HeadersMap;
   secret?: GetDrainsResponseDrainsCase1ItemDeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: GetDrainsResponseDrainsCase1ItemDeliveryCase0Type;
 }
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -1514,6 +1538,8 @@ export interface GetDrainsResponseDrainsCase1ItemDeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: GetDrainsResponseDrainsCase1ItemDeliveryCase1HeadersMap;
   secret?: GetDrainsResponseDrainsCase1ItemDeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: GetDrainsResponseDrainsCase1ItemDeliveryCase1Type;
 }
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase2Type = "clickhouse";
@@ -1950,6 +1976,8 @@ export type UpdateDrainRequestSource =
   | CreateDrainRequestSourceCase0Case2;
 export interface UpdateDrainRequest {
   id: string;
+  /** Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. */
+  includeSecrets?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
@@ -2012,6 +2040,8 @@ export interface UpdateDrainResponseBodyCase0DeliveryCase0 {
   endpoint: string;
   headers: UpdateDrainResponseBodyCase0DeliveryCase0HeadersMap;
   secret?: UpdateDrainResponseBodyCase0DeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: UpdateDrainResponseBodyCase0DeliveryCase0Type;
 }
 export type UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -2059,6 +2089,8 @@ export interface UpdateDrainResponseBodyCase0DeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: UpdateDrainResponseBodyCase0DeliveryCase1HeadersMap;
   secret?: UpdateDrainResponseBodyCase0DeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: UpdateDrainResponseBodyCase0DeliveryCase1Type;
 }
 export type UpdateDrainResponseBodyCase0DeliveryCase2Type = "clickhouse";
@@ -2285,6 +2317,8 @@ export interface UpdateDrainResponseBodyCase1DeliveryCase0 {
   endpoint: string;
   headers: UpdateDrainResponseBodyCase1DeliveryCase0HeadersMap;
   secret?: UpdateDrainResponseBodyCase1DeliveryCase0Secret | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`. */
+  staticIp?: boolean | undefined;
   type: UpdateDrainResponseBodyCase1DeliveryCase0Type;
 }
 export type UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0Mode = "jwt_bearer";
@@ -2332,6 +2366,8 @@ export interface UpdateDrainResponseBodyCase1DeliveryCase1 {
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: UpdateDrainResponseBodyCase1DeliveryCase1HeadersMap;
   secret?: UpdateDrainResponseBodyCase1DeliveryCase1Secret | undefined;
+  /** See {@link DrainDeliveryHttp.staticIp}. */
+  staticIp?: boolean | undefined;
   type: UpdateDrainResponseBodyCase1DeliveryCase1Type;
 }
 export type UpdateDrainResponseBodyCase1DeliveryCase2Type = "clickhouse";
@@ -2627,7 +2663,7 @@ export const testDrain: API.OperationMethod<
 }));
 
 export type UpdateDrainError = BadRequest | PaymentRequired | Forbidden | NotFound | VercelOpError;
-/** Update an existing Drain Update the configuration of an existing drain. A `delivery` with masked values is rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller. */
+/** Update an existing Drain Update the configuration of an existing drain. Masked values in `delivery` that match what the API returned keep the stored values; other masked values are rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller. */
 export const updateDrain: API.OperationMethod<
   UpdateDrainRequest,
   UpdateDrainResponse,
@@ -2657,6 +2693,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          includeSecrets: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.String,
@@ -2776,6 +2813,7 @@ function __c5(j: number): any {
           id: S.String.pipe(T.Label()),
           includeMetadata: S.optional(S.Boolean.pipe(T.Query())),
           includeDeliveryStats: S.optional(S.Boolean.pipe(T.Query())),
+          includeSecrets: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/drains/{id}", code: 200 })),
@@ -2821,6 +2859,7 @@ function __c6(j: number): any {
           projectId: S.optional(S.String.pipe(T.Query())),
           includeMetadata: S.optional(S.Boolean.pipe(T.Query())),
           includeDeliveryStats: S.optional(S.Boolean.pipe(T.Query())),
+          includeSecrets: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/drains", code: 200 })),
@@ -2856,6 +2895,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          includeSecrets: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String),

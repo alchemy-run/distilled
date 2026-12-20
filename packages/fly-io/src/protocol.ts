@@ -22,7 +22,10 @@ import type {
 import { buildRequest, mapKeys, matchTypedError } from "@distilled.cloud/core/protocol-http";
 import {
   declaredStatusClass,
+  readBinaryResponse,
   restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
   unwrapRedactedDeep,
   validateSuccess,
   unknownErrorProps,
@@ -35,6 +38,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import {
+  ApiBaseUrl,
   Credentials,
   DEFAULT_FLY_API_BASE_URL,
   DEFAULT_SPRITES_API_BASE_URL,
@@ -56,17 +60,22 @@ import {
  */
 export type FlyIoOpError =
   | FlyIoServiceError
-  | ErrorOf<typeof FlyIoProtocol | typeof FlyApiProtocol>;
+  | ErrorOf<typeof FlyIoProtocol | typeof FlyApiProtocol | typeof FlyIoPublicProtocol>;
 
 /** Context (requirements) shared by Machines / MPG operations. */
 export type FlyIoOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the Machines operations that send no credentials. */
+export type FlyIoPublicOpContext = HttpClient.HttpClient;
 
 /**
  * What every generated Sprites operation fails with besides its own errors:
  * the service's errors, the protocol's, and what resolving the credentials
  * fails with.
  */
-export type SpritesOpError = FlyIoServiceError | ErrorOf<typeof SpritesProtocol>;
+export type SpritesOpError =
+  | FlyIoServiceError
+  | ErrorOf<typeof SpritesProtocol | typeof SpritesExecProtocol>;
 export type SpritesOpContext = SpritesCredentials | HttpClient.HttpClient;
 
 const flyErrorEnvelope = (body: unknown) => {
@@ -104,15 +113,19 @@ const resolveFlyCreds = /*@__PURE__*/ Effect.gen(function* () {
 export class MachineIdentity
   extends /*@__PURE__*/ Context.Service<MachineIdentity, true>()("FlyIoMachineIdentity") {}
 
+const flyFailures = {
+  errorEnvelope: flyErrorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownFlyIoError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new FlyIoParseError({ body, cause }),
+};
+
 const FlyIoProtocolRest = /*@__PURE__*/ restProtocol({
   credentials: resolveFlyCreds,
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
-  errorEnvelope: flyErrorEnvelope,
-  unknownError: (info) => new UnknownFlyIoError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new FlyIoParseError({ body, cause }),
+  ...flyFailures,
 });
 
 const flyIoProtocolMethods = {
@@ -132,6 +145,27 @@ const flyIoProtocolMethods = {
 
 export const FlyIoProtocol: ProtocolOf<typeof flyIoProtocolMethods> = flyIoProtocolMethods;
 
+const FlyIoPublicProtocolRest = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...flyFailures,
+});
+
+const flyIoPublicProtocolMethods = {
+  encode: (args) =>
+    Effect.gen(function* () {
+      const request = yield* FlyIoPublicProtocolRest.encode(args);
+      const machine = yield* Effect.serviceOption(MachineIdentity);
+      if (Option.isNone(machine)) return request;
+      return request.pipe(HttpClientRequest.setHeader("connection", "close"));
+    }),
+  decode: (args) => FlyIoPublicProtocolRest.decode(args),
+} satisfies Protocol<unknown, unknown>;
+
+export const FlyIoPublicProtocol: ProtocolOf<typeof flyIoPublicProtocolMethods> =
+  flyIoPublicProtocolMethods;
+
 /** MPG UI-EX REST at `https://api.fly.io` with the Machines bearer token. */
 export const FlyApiProtocol = /*@__PURE__*/ restProtocol({
   credentials: resolveFlyCreds,
@@ -139,9 +173,7 @@ export const FlyApiProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
-  errorEnvelope: flyErrorEnvelope,
-  unknownError: (info) => new UnknownFlyIoError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new FlyIoParseError({ body, cause }),
+  ...flyFailures,
 });
 
 const parseMaybeNdjson = (body: unknown): unknown => {
@@ -218,11 +250,19 @@ const encodeSpritesRequest = ({ input, inputAst }: EncodeArgs) =>
     });
   });
 
-const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
+const decodeSprites = (
+  { response, outputAst, errors: errorClasses }: DecodeArgs,
+  frames: boolean,
+) =>
   Effect.gen(function* () {
+    const status = response.status;
+    const binary =
+      status >= 200 && status < 300 ? readBinaryResponse(response, outputAst) : undefined;
+    if (binary !== undefined) return yield* binary;
+
     const buffer = yield* response.arrayBuffer.pipe(Effect.map((bytes) => new Uint8Array(bytes)));
     const text = new TextDecoder().decode(buffer);
-    const execFrames = parseSpritesExecFrames(buffer);
+    const execFrames = frames && status < 400 ? parseSpritesExecFrames(buffer) : undefined;
     let json: unknown;
     let nonJson = false;
     if (execFrames === undefined && text.trim().length > 0) {
@@ -232,7 +272,6 @@ const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: De
         nonJson = true;
       }
     }
-    const status = response.status;
     const headers = response.headers as Record<string, string | undefined>;
 
     if (status >= 400) {
@@ -296,8 +335,17 @@ const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: De
 
 const spritesProtocolMethods = {
   encode: encodeSpritesRequest,
-  decode: decodeSpritesResponse,
+  decode: (args: DecodeArgs) => decodeSprites(args, false),
 } satisfies Protocol<unknown, unknown>;
 
 /** Sprites REST at `https://api.sprites.dev/v1`, with the {@link SpritesCredentials} token. */
 export const SpritesProtocol: ProtocolOf<typeof spritesProtocolMethods> = spritesProtocolMethods;
+
+const spritesExecProtocolMethods = {
+  encode: encodeSpritesRequest,
+  decode: (args: DecodeArgs) => decodeSprites(args, true),
+} satisfies Protocol<unknown, unknown>;
+
+/** {@link SpritesProtocol} for HTTP exec, whose 2xx body is stdout/stderr/exit frames. */
+export const SpritesExecProtocol: ProtocolOf<typeof spritesExecProtocolMethods> =
+  spritesExecProtocolMethods;

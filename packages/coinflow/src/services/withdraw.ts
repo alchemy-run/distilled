@@ -121,11 +121,8 @@ export class VerificationRequired
 
 /** A value representing the card's type of payment. Optional: Apple omits this field (or sends an empty string) for cards it does not classify, including some Amex corporate/commercial cards. Treat a missing value as unknown rather than assuming a funding type. */
 export type ApplePayPaymentTokenPaymentMethodType = "" | "debit" | "credit" | "prepaid" | "store";
-export type ApplePayPaymentTokenPaymentMethodNetwork1 = "Visa";
 /** A string, suitable for display, that is the name of the payment network backing the card. */
-export type ApplePayPaymentTokenPaymentMethodNetwork =
-  | string
-  | ApplePayPaymentTokenPaymentMethodNetwork1;
+export type ApplePayPaymentTokenPaymentMethodNetwork = "Visa" | (string & {});
 /** Information about the card used in the transaction. */
 export interface ApplePayPaymentTokenPaymentMethod {
   /** A value representing the card's type of payment. Optional: Apple omits this field (or sends an empty string) for cards it does not classify, including some Amex corporate/commercial cards. Treat a missing value as unknown rather than assuming a funding type. */
@@ -696,6 +693,11 @@ export interface IMerchantStringApiKeysItems {
 export type IMerchantStringApiKeysList = Array<IMerchantStringApiKeysItems>;
 export type KycType = "person" | "business" | "both";
 export type StableCoin = "USDC" | "SBC" | "EUROe" | "FXUSD" | "HSUSD" | "CFUSD" | "YPUSD";
+/** The parent ISV's claim that it controls a settlement wallet it set for its sub-merchant. */
+export interface SettlementWalletIsvAttestation {
+  merchantId: string;
+  attestedAt: string;
+}
 export type DirectVendorSettlement = "brale";
 export type MpcWalletProvider = "metakeep" | "brale" | "turnkey";
 export interface IMerchantStringSettlementAddressesRecipientAddressesItems {
@@ -716,6 +718,7 @@ export interface IMerchantStringSettlementAddresses {
   stellar?: string | undefined;
   monad?: string | undefined;
   tempo?: string | undefined;
+  isvAttestation?: SettlementWalletIsvAttestation | undefined;
   directVendor?: DirectVendorSettlement | undefined;
   mpcWalletProvider?: MpcWalletProvider | undefined;
   recipientAddresses?: IMerchantStringSettlementAddressesRecipientAddressesList | undefined;
@@ -788,6 +791,7 @@ export interface MerchantGoLiveChecklist {
   corporateStructureSubmitted?: boolean | undefined;
   applicationSubmitted?: boolean | undefined;
   applicationSubmittedAt?: string | undefined;
+  applicationReopenedAt?: string | undefined;
   lockIndustry?: boolean | undefined;
 }
 export interface MerchantKybVendorAccount {
@@ -839,6 +843,7 @@ export type WebhookEventType =
   | "Sub-merchant RFI Sent"
   | "Sub-merchant RFI Submitted"
   | "Sub-merchant Bank Account Rejected"
+  | "Sub-merchant Requirements Changed"
   | "Withdraw Pending"
   | "Withdraw Success"
   | "Withdraw Failure"
@@ -884,7 +889,14 @@ export type WebhookEventType =
   | "Unknown Wire Payment Reconciled"
   | "Unknown Wire Payment Returned"
   | "Config Method Status Changed"
-  | "Config Fee Changed";
+  | "Config Fee Changed"
+  | "Invoice Issued"
+  | "Invoice Reopened"
+  | "Invoice Reissued"
+  | "Invoice Paid"
+  | "Invoice Payment Failed"
+  | "Invoice Voided"
+  | "Invoice Written Off";
 export type WebhookSettingsSubscriptionsList = Array<WebhookEventType>;
 export interface WebhookSettings {
   webhookUrls: WebhookSettingsWebhookUrlsList;
@@ -948,6 +960,15 @@ export interface NuveiV1MerchantArgs {
   merchantSiteId: string;
   conversionAffiliateCountryCode?: string | undefined;
 }
+export type NatWestNamedMidCurrenciesList = Array<Currency>;
+export interface NatWestNamedMid {
+  entityId: string;
+  mcc?: string | null | undefined;
+  name: string;
+  enabled: boolean;
+  currencies?: NatWestNamedMidCurrenciesList | undefined;
+}
+export type CardSettingsNatWestAdditionalMidsList = Array<NatWestNamedMid>;
 export type CrbEnvironment = "sandbox" | "production";
 export type CrbBusinessType = "AA" | "BB" | "CD" | "CP" | "FD" | "FT" | "PP" | "WT" | "BI";
 /** The merchant's CRB banking identity. CRB is onboarded manually in CRB's dashboard -- these values are pasted into our merchant dashboard and verified live against CRB before being persisted. */
@@ -1385,6 +1406,7 @@ export interface CardSettings {
   saveCardDefault?: boolean | undefined;
   ignoreProcessorLimit?: boolean | undefined;
   nameMatchThreshold?: number | undefined;
+  individualNameMatchThreshold?: number | undefined;
   verificationSettings?: CardSettingsVerificationSettings | undefined;
   avsCheck: boolean;
   threeDsChallengePreference: ThreeDsChallengePreference;
@@ -1392,6 +1414,7 @@ export interface CardSettings {
   greenlightMerchantArgs?: GreenlightMerchantArgs | undefined;
   neteviaMerchantArgs?: NeteviaMerchantArgs | undefined;
   nuveiV1MerchantArgs?: NuveiV1MerchantArgs | undefined;
+  natWestAdditionalMids?: CardSettingsNatWestAdditionalMidsList | undefined;
   crbMerchantArgs?: CrbMerchantSettings | undefined;
   highnoteMerchantArgs?: HighnoteMerchantSettings | undefined;
   highnote2MerchantArgs?:
@@ -1409,6 +1432,8 @@ export interface CardSettings {
   customStatementDescriptor?: boolean | undefined;
   cardOnFileSettings?: CardOnFileSettings | undefined;
   mitSettings?: CardOnFileSettings | undefined;
+  /** Unset follows the StoredCardOrchestrationAllMerchants runtime config. */
+  storedCardOrchestration?: boolean | undefined;
   /** When true, blocks a card payment if the same card token has been used by a different customer for this merchant. */
   blockCardReuseAcrossCustomers?: boolean | undefined;
   allowedCardNetworks?: CardSettingsAllowedCardNetworksList | undefined;
@@ -1501,7 +1526,7 @@ export interface PixSettings {
   merchantEmailNotifications: boolean;
   refundFeeSettings?: RefundFeeSettings | undefined;
 }
-export type IbanProcessor = "merge" | "ivy" | "mock";
+export type IbanProcessor = "merge" | "ivy" | "conduit" | "mock";
 export interface IbanSettings {
   rebateBps?: number | undefined;
   rebateFixed?: Cents | undefined;
@@ -2172,6 +2197,8 @@ export interface BraidMerchantSettings {
   rollingAccountId?: number | undefined;
   /** the Braid rolling account number */
   rollingAccountNumber?: string | undefined;
+  /** ACH "From" name set on the Braid business (max 16 chars). Unset means Braid uses the business name. */
+  achCompanyName?: string | undefined;
 }
 export interface IvySettings {
   gbpPayinAccountId: string;
@@ -2189,6 +2216,8 @@ export interface ConduitSettings {
   /** UK domestic deposit details of the GBP virtual account. */
   sortCode?: string | undefined;
   accountNumber?: string | undefined;
+  /** Beneficiary name payers must use for Confirmation of Payee to match. */
+  accountHolderName?: string | undefined;
 }
 /** Outstanding requirements blocking PAY_WITH_PAYPAL. */
 export type PayPalVendorSettingsRequirementsList = Array<string>;
@@ -2480,7 +2509,6 @@ export interface IMerchantString {
   onboardingStepStates?: PartialRecordOnboardingStepKeyOnboardingStepState | undefined;
   creditSeed: string;
   withdrawSettlementLocation: SettlementLocations;
-  enforceJwt: boolean;
   enforceCheckoutJwt?: boolean | undefined;
   externalVerificationLinks?: boolean | undefined;
   whitelistedAncestorUrls?: IMerchantStringWhitelistedAncestorUrlsList | undefined;
@@ -2719,7 +2747,11 @@ export interface PickIInteracExcludeKeyofIInteracVendorData {
   alias: string;
   token: Redacted.Redacted<string>;
   type: PickIInteracExcludeKeyofIInteracVendorDataType;
+  linkedAt?: string | undefined;
+  deletedAt?: string | undefined;
 }
+/** Active Interac accounts, most recently linked first. */
+export type IWithdrawerWithAccountsInteracsList = Array<PickIInteracExcludeKeyofIInteracVendorData>;
 export type IWithdrawerMobileAccountType = "mobile";
 export type IWithdrawerMobileAccountRetiredTokensList = Array<string>;
 export interface IWithdrawerMobileAccount {
@@ -2771,6 +2803,7 @@ export interface IWithdrawerWithAccounts {
   /** When true, the merchant's `duplicateWithdrawerPolicy` never blocks this withdrawer for sharing a verified identity with another withdrawer. It still counts as a match when checking other withdrawers. */
   duplicateIdentityExempt?: boolean | undefined;
   createdAt?: string | undefined;
+  updatedAt?: string | undefined;
   bankAccounts: IWithdrawerWithAccountsBankAccountsList;
   cards: IWithdrawerWithAccountsCardsList;
   ibans: IWithdrawerWithAccountsIbansList;
@@ -2785,6 +2818,8 @@ export interface IWithdrawerWithAccounts {
   /** Active PayPal accounts, most recently linked first. */
   paypals: IWithdrawerWithAccountsPaypalsList;
   interac?: PickIInteracExcludeKeyofIInteracVendorData | undefined;
+  /** Active Interac accounts, most recently linked first. */
+  interacs: IWithdrawerWithAccountsInteracsList;
   mobiles: IWithdrawerWithAccountsMobilesList;
   p2cAvailable: boolean;
   applePayAvailable: boolean;
@@ -2794,6 +2829,8 @@ export interface IWithdrawerWithAccounts {
   canAddPaypal: boolean;
   /** Linking another Venmo account adds it alongside `venmos`. False while Venmo multiple accounts is off (a new link replaces the current account) or the withdrawer is at the active-account limit. */
   canAddVenmo: boolean;
+  /** Linking another Interac account adds it alongside `interacs`. False while Interac multiple accounts is off (a new link replaces the current account) or the withdrawer is at the active-account limit. */
+  canAddInterac: boolean;
 }
 export type AddWithdrawMethodResponseTokensRequiringWireRoutingNumberList = Array<string>;
 export interface AddWithdrawMethodResponse {
@@ -2924,10 +2961,8 @@ export interface KybPassiveRequestBody {
 export type KybRequestBody = KybDocVRequestBody | KybPassiveRequestBody;
 export interface CreateKybRequest {
   body?: KybRequestBody | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authUserId: string;
 }
 export type IBackwardBusinessWalletsList = Array<IWallet>;
 export type IBackwardBusinessMerchant = string | IMerchantString;
@@ -2951,6 +2986,7 @@ export interface IBackwardBusiness {
   /** When true, the merchant's `duplicateWithdrawerPolicy` never blocks this withdrawer for sharing a verified identity with another withdrawer. It still counts as a match when checking other withdrawers. */
   duplicateIdentityExempt?: boolean | undefined;
   createdAt?: string | undefined;
+  updatedAt?: string | undefined;
   business: boolean;
   ubos: IBackwardBusinessUbosList;
 }
@@ -3023,6 +3059,7 @@ export interface IBackwardUser {
   /** When true, the merchant's `duplicateWithdrawerPolicy` never blocks this withdrawer for sharing a verified identity with another withdrawer. It still counts as a match when checking other withdrawers. */
   duplicateIdentityExempt?: boolean | undefined;
   createdAt?: string | undefined;
+  updatedAt?: string | undefined;
   user: boolean;
   dwolla?: DwollaWithdrawerInfo | undefined;
   watchlistExempt: WatchlistStatus;
@@ -3237,10 +3274,10 @@ export interface GetEvmMessageRequest {
   token?: PickWithdrawTokenMintOrDecimals | undefined;
   userLocation?: IUserLocation | undefined;
   authorizationType?: EvmWithdrawAuthorizationType | (string & {}) | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** Set when the user's wallet will send the transaction `/withdraw/transaction` returns. A request for `transferWithAuthorization` may then get a `permit` message, so handle both. */
+  selfSent?: boolean | undefined;
+  /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface EvmTransferWithAuthorizationParams {
   validAfter: string;
@@ -3266,10 +3303,8 @@ export interface GetExactOutQuoteRequest {
   usePermit?: boolean | undefined;
   /** - The token of the account to use */
   accountToken?: Redacted.Redacted<string> | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authUserId: string;
 }
 export interface CurrencyCents {
   cents: number;
@@ -3288,6 +3323,8 @@ export interface LocalPayoutEstimate {
   minimumAmount: CurrencyCents;
   belowMinimum: boolean;
 }
+/** Why a payout is sent at a slower speed than the one requested. */
+export type WithdrawSpeedChangeReason = "account_not_rtp_eligible" | "amount_over_same_day_limit";
 /** Represents the fees and limits associated with a withdrawal quote. */
 export interface WithdrawQuoteFeesAndLimit {
   fee: CurrencyCents;
@@ -3299,6 +3336,8 @@ export interface WithdrawQuoteFeesAndLimit {
   customFee?: CustomFeePresentment | undefined;
   accountIneligible?: boolean | undefined;
   localEstimate?: LocalPayoutEstimate | undefined;
+  effectiveSpeed?: WithdrawSpeed | undefined;
+  speedChangeReason?: WithdrawSpeedChangeReason | undefined;
 }
 /** The result of a destination-amount ("reverse" / exact-out) withdraw quote. Given a target fiat payout (`exactAmountOut`), this reports how much of the input token the merchant needs to send so that -- after swap, gas, and withdraw fees -- the withdrawer nets at least the requested payout. */
 export interface WithdrawExactOutQuote {
@@ -3346,10 +3385,8 @@ export interface GetQuoteRequest {
   usePermit?: boolean | undefined;
   /** - The token of the account to use */
   accountToken?: Redacted.Redacted<string> | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authUserId: string;
 }
 /** Represents an estimate of gas fees for a transaction. */
 export interface GasFeeEstimate {
@@ -3419,24 +3456,23 @@ export interface GetTransactionRequest {
   userLocation?: IUserLocation | undefined;
   /** For Solana currency token transactions, the public key of the wallet owner that will sign the transaction. This will replace the public key associated with the user wallet. */
   ownerOverride?: string | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authSessionKey: Redacted.Redacted<string>;
 }
 /** The transactions to be signed by the user and sent to the blockchain. Solana - Transactions are base58 encoded. You can reconstruct them by calling `Transaction.from(base58.decode(transaction))` Evm - Transactions are JSON stringified. You can reconstruct them by calling `JSON.parse(transaction)` */
 export type GetWithdrawTransactionResponseTransactionsList = Array<string>;
 export interface GetWithdrawTransactionResponse {
   /** The transactions to be signed by the user and sent to the blockchain. Solana - Transactions are base58 encoded. You can reconstruct them by calling `Transaction.from(base58.decode(transaction))` Evm - Transactions are JSON stringified. You can reconstruct them by calling `JSON.parse(transaction)` */
   transactions: GetWithdrawTransactionResponseTransactionsList;
+  effectiveSpeed?: WithdrawSpeed | undefined;
+  requestedSpeed?: WithdrawSpeed | undefined;
+  speedChangeReason?: WithdrawSpeedChangeReason | undefined;
 }
 export interface GetWithdrawBalancesRequest {
   /** - Optional token address to fetch balance for a specific token */
   tokenAddress?: string | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authUserId: string;
 }
 export interface WithdrawToken {
   /** The mint is the address of the token on the blockchain. On Solana this is the mint account ID On EVM chains this is the token contract address. */
@@ -3457,10 +3493,8 @@ export interface WithdrawGetWithdrawBalancesResponse200 {
 export interface GetWithdrawerRequest {
   /** (optional): The URL to which the user will be redirected after successfully completing verification via verificationLink. This applies when the API responds with a 451 status code, instructing the caller to direct the user to verificationLink first. */
   redirectLink?: string | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authUserId: string;
 }
 export interface GetWithdrawerResponse {
   withdrawer: IWithdrawerWithAccounts;
@@ -3553,6 +3587,8 @@ export interface WithdrawalResponse {
   merchant: WithdrawalResponseMerchant;
   updatedAt: string;
   speed: WithdrawSpeed;
+  requestedSpeed?: WithdrawSpeed | undefined;
+  speedChangeReason?: WithdrawSpeedChangeReason | undefined;
   returnTransaction?: string | undefined;
   returnedAt?: string | undefined;
   returnAddress?: string | undefined;
@@ -3588,10 +3624,8 @@ export interface SendEvmGaslessTransactionRequest {
   bankAccountDetails?: BankAccountConfirmationDetails | undefined;
   userLocation?: IUserLocation | undefined;
   address?: AddressOptionalState | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface WithdrawSendEvmGaslessTransactionResponse200 {
   hash: string;
@@ -3675,6 +3709,7 @@ export interface IWithdrawer {
   /** When true, the merchant's `duplicateWithdrawerPolicy` never blocks this withdrawer for sharing a verified identity with another withdrawer. It still counts as a match when checking other withdrawers. */
   duplicateIdentityExempt?: boolean | undefined;
   createdAt?: string | undefined;
+  updatedAt?: string | undefined;
 }
 export interface WithdrawerVerificationRequiredResponse {
   verification: Verification;
@@ -4185,7 +4220,7 @@ export const deleteWithdrawerVenmo: API.OperationMethod<
 }));
 
 export type GetEvmMessageError = CoinflowOpError;
-/** Get Message (EVM USDC/SBC/EuroE only) Gets any messages to be signed by the user. Pass the signature as `evmTransferAuthorizationData.data` in the body of the `/api/withdraw/evm/transaction` endpoint. Set `authorizationType` to `transferWithAuthorization` to withdraw USDC with USDC's own EIP-3009 authorization instead of a Permit. The response then also has `transferAuthorization`: send it back unchanged as `evmTransferAuthorizationData.transferAuthorization`. You still get a Permit, without `transferAuthorization`, for any other token, on a chain where Coinflow hasn't enabled it yet, and while one of the wallet's Permit withdrawals may still land, so handle both responses. A 409 means one of the wallet's earlier authorizations may still land. Its message says when to try again, at most about 16 minutes later. This is only necessary for EVM chains. */
+/** Get Message (EVM USDC/SBC/EuroE only) Gets any messages to be signed by the user. Pass the signature as `evmTransferAuthorizationData.data` in the body of the `/api/withdraw/evm/transaction` endpoint. Set `authorizationType` to `transferWithAuthorization` to withdraw USDC with USDC's own EIP-3009 authorization instead of a Permit. The response then also has `transferAuthorization`: send it back unchanged as `evmTransferAuthorizationData.transferAuthorization`. You still get a Permit, without `transferAuthorization`, for any other token, on a chain where Coinflow hasn't enabled it yet, for a `selfSent` request when Coinflow hasn't enabled self-sent withdrawals for you yet, and while one of the wallet's Permit withdrawals may still land, so handle both responses. Set `selfSent` when the user's wallet will send the transaction that `/api/withdraw/transaction` returns. A 409 means one of the wallet's earlier authorizations may still land. Its message says when to try again, at most about 16 minutes later. This is only necessary for EVM chains. */
 export const getEvmMessage: API.OperationMethod<
   GetEvmMessageRequest,
   GetMessageResponse,
@@ -4425,7 +4460,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          withdrawer: __S(147, __c4, 19),
+          withdrawer: __S(146, __c4, 18),
           tokensRequiringWireRoutingNumber: S.optional(__S(1472, __c46, 0)),
         }),
       ).annotate({ identifier: "AddWithdrawMethodResponse" });
@@ -4646,15 +4681,6 @@ function __c4(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          isDeleted: S.optional(S.Boolean),
-          alias: S.String,
-          token: S.String.pipe(T.SensitiveValue({})),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PickIInteracExcludeKeyofIInteracVendorData" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
           alias: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
           type: S.String,
@@ -4667,9 +4693,9 @@ function __c4(j: number): any {
           expYear: S.optional(S.String),
         }),
       ).annotate({ identifier: "IWithdrawerMobileAccount" });
+    case 17:
+      return S.Array(__S(144, __c4, 16));
     case 18:
-      return S.Array(__S(145, __c4, 17));
-    case 19:
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
@@ -4688,6 +4714,7 @@ function __c4(j: number): any {
           blockCardReuseExempt: S.optional(S.Boolean),
           duplicateIdentityExempt: S.optional(S.Boolean),
           createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
           bankAccounts: __S(129, __c4, 1),
           cards: __S(131, __c4, 3),
           ibans: __S(133, __c4, 5),
@@ -4699,14 +4726,16 @@ function __c4(j: number): any {
           venmos: __S(143, __c4, 15),
           paypal: S.optional(__S(142, __c4, 14)),
           paypals: __S(143, __c4, 15),
-          interac: S.optional(__S(144, __c4, 16)),
-          mobiles: __S(146, __c4, 18),
+          interac: S.optional(__S(142, __c4, 14)),
+          interacs: __S(143, __c4, 15),
+          mobiles: __S(145, __c4, 17),
           p2cAvailable: S.Boolean,
           applePayAvailable: S.Boolean,
           bankCurrencyOptions: __S(160, __c5, 0),
           freeWithdrawSpeeds: __S(160, __c5, 0),
           canAddPaypal: S.Boolean,
           canAddVenmo: S.Boolean,
+          canAddInterac: S.Boolean,
         }),
       ).annotate({ identifier: "IWithdrawerWithAccounts" });
   }
@@ -4774,8 +4803,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "POST", uri: "/withdraw/kyb", code: 200 })),
       ).annotate({ identifier: "CreateKybRequest" });
     case 3:
@@ -4797,6 +4825,7 @@ function __c8(j: number): any {
           blockCardReuseExempt: S.optional(S.Boolean),
           duplicateIdentityExempt: S.optional(S.Boolean),
           createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
           business: S.Boolean,
           ubos: __S(257, __c8, 1),
         }),
@@ -4850,6 +4879,7 @@ function __c10(j: number): any {
           blockCardReuseExempt: S.optional(S.Boolean),
           duplicateIdentityExempt: S.optional(S.Boolean),
           createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
           user: S.Boolean,
           dwolla: S.optional(__S(320, __c10, 0)),
           watchlistExempt: S.String,
@@ -4979,7 +5009,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          withdrawer: __S(147, __c4, 19),
+          withdrawer: __S(146, __c4, 18),
         }),
       ).annotate({ identifier: "WithdrawDeleteEftAccountResponse200" });
   }
@@ -5103,8 +5133,11 @@ function __c29(j: number): any {
           token: S.optional(__S(960, __c30, 0)),
           userLocation: S.optional(__S(961, __c30, 1)),
           authorizationType: S.optional(S.String),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          selfSent: S.optional(S.Boolean),
+          authSessionKey: S.String.pipe(
+            T.Header("x-coinflow-auth-session-key"),
+            T.SensitiveValue({}),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/withdraw/evm/message", code: 200 })),
       ).annotate({ identifier: "GetEvmMessageRequest" });
     case 1:
@@ -5153,8 +5186,7 @@ function __c31(j: number): any {
           currency: S.optional(S.String.pipe(T.Query())),
           usePermit: S.optional(S.Boolean.pipe(T.Query())),
           accountToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "GET", uri: "/withdraw/quote/exact-out", code: 200 })),
       ).annotate({ identifier: "GetExactOutQuoteRequest" });
     case 1:
@@ -5219,6 +5251,8 @@ function __c32(j: number): any {
           customFee: S.optional(__S(1024, __c32, 0)),
           accountIneligible: S.optional(S.Boolean),
           localEstimate: S.optional(__S(1025, __c32, 1)),
+          effectiveSpeed: S.optional(S.String),
+          speedChangeReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "WithdrawQuoteFeesAndLimit" });
   }
@@ -5262,8 +5296,7 @@ function __c35(j: number): any {
           currency: S.optional(S.String.pipe(T.Query())),
           usePermit: S.optional(S.Boolean.pipe(T.Query())),
           accountToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "GET", uri: "/withdraw/quote", code: 200 })),
       ).annotate({ identifier: "GetQuoteRequest" });
     case 1:
@@ -5312,14 +5345,19 @@ function __c36(j: number): any {
           address: S.optional(__S(1186, __c37, 2)),
           userLocation: S.optional(__S(961, __c30, 1)),
           ownerOverride: S.optional(S.String),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authSessionKey: S.String.pipe(
+            T.Header("x-coinflow-auth-session-key"),
+            T.SensitiveValue({}),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/withdraw/transaction", code: 200 })),
       ).annotate({ identifier: "GetTransactionRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           transactions: __S(1472, __c46, 0),
+          effectiveSpeed: S.optional(S.String),
+          requestedSpeed: S.optional(S.String),
+          speedChangeReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetWithdrawTransactionResponse" });
   }
@@ -5359,8 +5397,7 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tokenAddress: S.optional(S.String.pipe(T.Query())),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "GET", uri: "/withdraw/balances", code: 200 })),
       ).annotate({ identifier: "GetWithdrawBalancesRequest" });
     case 1:
@@ -5392,8 +5429,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           redirectLink: S.optional(S.String.pipe(T.Query())),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "GET", uri: "/withdraw", code: 200 })),
       ).annotate({ identifier: "GetWithdrawerRequest" });
   }
@@ -5489,6 +5525,8 @@ function __c40(j: number): any {
           merchant: __S(1285, __c40, 5),
           updatedAt: S.String,
           speed: S.String,
+          requestedSpeed: S.optional(S.String),
+          speedChangeReason: S.optional(S.String),
           returnTransaction: S.optional(S.String),
           returnedAt: S.optional(S.String),
           returnAddress: S.optional(S.String),
@@ -5529,8 +5567,10 @@ function __c41(j: number): any {
           bankAccountDetails: S.optional(__S(1185, __c37, 1)),
           userLocation: S.optional(__S(961, __c30, 1)),
           address: S.optional(__S(1186, __c37, 2)),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authSessionKey: S.String.pipe(
+            T.Header("x-coinflow-auth-session-key"),
+            T.SensitiveValue({}),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/withdraw/evm/transaction", code: 200 })),
       ).annotate({ identifier: "SendEvmGaslessTransactionRequest" });
     case 1:
@@ -5614,7 +5654,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          network: S.Unknown,
+          network: S.String,
           displayName: S.String,
         }),
       ).annotate({ identifier: "ApplePayPaymentTokenPaymentMethod" });

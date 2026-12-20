@@ -6,7 +6,13 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { WhopServiceErrors } from "../errors.ts";
 import { paginateRelay } from "../pagination.ts";
-import { WhopProtocol, type WhopOpError, type WhopOpContext } from "../protocol.ts";
+import {
+  WhopProtocol,
+  WhopPublicProtocol,
+  type WhopPublicOpContext,
+  type WhopOpError,
+  type WhopOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -352,6 +358,8 @@ export interface App {
   account: AccountParent;
   /** Legacy app API key used to authenticate requests on the app's behalf. `null` when no key exists or the caller lacks the `developer:manage_api_key` permission. */
   api_key: AppApiKey | null;
+  /** The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script. */
+  app_script_url: string | null;
   /** Detailed description shown on the app store's in-depth app page, or `null` when none has been set. */
   app_store_description: string | null;
   /** The type of end-user the app is built for. */
@@ -446,8 +454,6 @@ export interface App {
   status: AppStatus;
   /** Whether the app has been verified by Whop and is eligible for the featured apps section. */
   verified: boolean;
-  /** The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script. */
-  website_script_url: string | null;
 }
 export interface DeleteAppRequest {
   /** App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted. */
@@ -711,6 +717,8 @@ export type UpdateAppRequestStatus = "live" | "unlisted" | "hidden";
 export interface UpdateAppRequest {
   /** App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted. */
   id: string;
+  /** The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it. */
+  app_script_url?: string | null | undefined;
   /** The detailed description shown on the app store's in-depth app view page. */
   app_store_description?: string | undefined;
   /** The type of end-user the app is built for. Cannot be changed on an app whose type is already `website`. */
@@ -759,8 +767,6 @@ export interface UpdateAppRequest {
   skills_path?: string | null | undefined;
   /** Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description. */
   status?: UpdateAppRequestStatus | (string & {}) | undefined;
-  /** The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it. */
-  website_script_url?: string | null | undefined;
 }
 export interface UpdateAppPermissionsRequestRequestedPermissionsItem {
   /** The permission action, for example `company:basic:read`. */
@@ -860,7 +866,7 @@ export const listAppCategories: API.PaginatedOperationMethod<
   ListAppCategoriesRequest,
   ListAppCategoriesResponse,
   ListAppCategoriesError,
-  WhopOpContext,
+  WhopPublicOpContext,
   AppCategory
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -868,7 +874,7 @@ export const listAppCategories: API.PaginatedOperationMethod<
     output: __S(211, __c13, 3) as any as S.Schema<ListAppCategoriesResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
-    protocol: WhopProtocol,
+    protocol: WhopPublicProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListAppCategories",
@@ -1085,6 +1091,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          app_script_url: S.optional(S.NullOr(S.String)),
           app_store_description: S.optional(S.String),
           app_type: S.optional(S.String),
           base_url: S.optional(S.NullOr(S.String)),
@@ -1109,7 +1116,6 @@ function __c2(j: number): any {
           secrets: S.optional(S.Unknown),
           skills_path: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
-          website_script_url: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/apps/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppRequest" });
   }
@@ -1298,6 +1304,7 @@ function __c8(j: number): any {
         S.Struct({
           account: __S(115, __c7, 3),
           api_key: S.NullOr(__S(128, __c8, 0)),
+          app_script_url: S.NullOr(S.String),
           app_store_description: S.NullOr(S.String),
           app_type: S.String,
           average_review_rating: S.Number,
@@ -1348,7 +1355,6 @@ function __c8(j: number): any {
           skills_path: S.NullOr(S.String),
           status: S.String,
           verified: S.Boolean,
-          website_script_url: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "App" });
   }

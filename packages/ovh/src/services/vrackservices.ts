@@ -792,7 +792,7 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(146, __c9, 2).pipe(T.Query())),
+          iamTags: S.optional(__S(146, __c9, 2).pipe(T.Query(), T.QueryParams())),
           xPaginationCursor: S.optional(S.String.pipe(T.Header("X-Pagination-Cursor"))),
           xPaginationSize: S.optional(S.Number.pipe(T.Header("X-Pagination-Size"))),
         }).pipe(T.Http({ method: "GET", uri: "/vrackServices/resource", code: 200 })),

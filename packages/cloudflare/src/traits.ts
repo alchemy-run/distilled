@@ -21,6 +21,8 @@ export {
   Header,
   IdempotencyToken,
   Query,
+  CommaDelimited,
+  QueryParams,
   DeepQuery,
   Label,
   Http,

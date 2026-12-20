@@ -1056,6 +1056,7 @@ export interface CancelDeploymentResponseOidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -1687,6 +1688,8 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigDaemon {
   livenessProbe?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonLivenessProbe
     | undefined;
+  /** ID of the perimeter (`pmtr_...`) the daemon runs inside. */
+  perimeter?: string | undefined;
   /** Instance counts by region. */
   replicas?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonReplicasMap | undefined;
   resources?: CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonResources | undefined;
@@ -1755,10 +1758,19 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctions
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase3Type =
+  "queue/v1";
+/** Deprecated alias of `triggers`. */
+export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase3Type;
+}
 export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItem =
   | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase0
   | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase1
-  | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2;
+  | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2
+  | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase3;
 /** Deprecated alias of `triggers`. */
 export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersList =
   Array<CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItem>;
@@ -1816,10 +1828,18 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctions
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase3Type =
+  "queue/v1";
+export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase3Type;
+}
 export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItem =
   | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0
   | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1
-  | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2;
+  | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2
+  | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase3;
 export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersList =
   Array<CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItem>;
 export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValue {
@@ -1893,6 +1913,12 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSe
   sourceFilesOutsideRootDirectory?: boolean | undefined;
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
 }
+export type CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesEntrypointFilesList =
+  Array<string>;
+/** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+export interface CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesEntrypoint {
+  files: CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesEntrypointFilesList;
+}
 /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
 export interface CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule {
   module: string;
@@ -1929,11 +1955,13 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
-  /** When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  /** When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
-  /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
-  schedulesEntrypoint?: boolean | undefined;
+  /** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+  schedulesEntrypoint?:
+    | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesEntrypoint
+    | undefined;
   /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
   schedulesModule?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule
@@ -2095,6 +2123,8 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigDaemon {
   livenessProbe?:
     | CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonLivenessProbe
     | undefined;
+  /** ID of the perimeter (`pmtr_...`) the daemon runs inside. */
+  perimeter?: string | undefined;
   /** Instance counts by region. */
   replicas?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonReplicasMap | undefined;
   resources?: CancelDeploymentResponseServicesItemCase1BuilderConfigDaemonResources | undefined;
@@ -2163,10 +2193,19 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctions
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase3Type =
+  "queue/v1";
+/** Deprecated alias of `triggers`. */
+export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase3Type;
+}
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItem =
   | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase0
   | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase1
-  | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2;
+  | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2
+  | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase3;
 /** Deprecated alias of `triggers`. */
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersList =
   Array<CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItem>;
@@ -2224,10 +2263,18 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctions
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase3Type =
+  "queue/v1";
+export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase3Type;
+}
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItem =
   | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0
   | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1
-  | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2;
+  | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2
+  | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase3;
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersList =
   Array<CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItem>;
 export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValue {
@@ -2286,6 +2333,12 @@ export type CancelDeploymentResponseServicesItemCase1BuilderConfigProjectSetting
   CancelDeploymentResponseProjectSettingsVercelFlags;
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigProjectSettings =
   CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings;
+export type CancelDeploymentResponseServicesItemCase1BuilderConfigSchedulesEntrypointFilesList =
+  Array<string>;
+/** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+export interface CancelDeploymentResponseServicesItemCase1BuilderConfigSchedulesEntrypoint {
+  files: CancelDeploymentResponseServicesItemCase1BuilderConfigSchedulesEntrypointFilesList;
+}
 /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigSchedulesModule =
   CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule;
@@ -2321,11 +2374,13 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
-  /** When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  /** When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
-  /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
-  schedulesEntrypoint?: boolean | undefined;
+  /** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+  schedulesEntrypoint?:
+    | CancelDeploymentResponseServicesItemCase1BuilderConfigSchedulesEntrypoint
+    | undefined;
   /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
   schedulesModule?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule
@@ -2395,10 +2450,19 @@ export interface CancelDeploymentResponseServicesItemCase1FunctionsValueExperime
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase3Type =
+  "queue/v1";
+/** Deprecated alias of `triggers`. */
+export interface CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase3Type;
+}
 export type CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItem =
   | CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase0
   | CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase1
-  | CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase2;
+  | CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase2
+  | CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase3;
 /** Deprecated alias of `triggers`. */
 export type CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersList =
   Array<CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItem>;
@@ -2454,10 +2518,18 @@ export interface CancelDeploymentResponseServicesItemCase1FunctionsValueTriggers
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase3Type =
+  "queue/v1";
+export interface CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase3Type;
+}
 export type CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItem =
   | CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase0
   | CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase1
-  | CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase2;
+  | CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase2
+  | CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase3;
 export type CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersList =
   Array<CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItem>;
 /** Function configuration scoped to this service. */
@@ -4757,6 +4829,7 @@ export interface CreateDeploymentResponseBodyCase1OidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -5417,6 +5490,8 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   livenessProbe?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonLivenessProbe
     | undefined;
+  /** ID of the perimeter (`pmtr_...`) the daemon runs inside. */
+  perimeter?: string | undefined;
   /** Instance counts by region. */
   replicas?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonReplicasMap
@@ -5489,10 +5564,19 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase3Type =
+  "queue/v1";
+/** Deprecated alias of `triggers`. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase3Type;
+}
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItem =
   | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase0
   | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase1
-  | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2;
+  | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2
+  | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase3;
 /** Deprecated alias of `triggers`. */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersList =
   Array<CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItem>;
@@ -5550,10 +5634,18 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase3Type =
+  "queue/v1";
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase3Type;
+}
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItem =
   | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0
   | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1
-  | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2;
+  | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2
+  | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase3;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersList =
   Array<CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItem>;
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValue {
@@ -5615,6 +5707,12 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigProje
   CancelDeploymentResponseProjectSettingsVercelFlags;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigProjectSettings =
   CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings;
+export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypointFilesList =
+  Array<string>;
+/** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypoint {
+  files: CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypointFilesList;
+}
 /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesModule =
   CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule;
@@ -5656,11 +5754,13 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
-  /** When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  /** When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
-  /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
-  schedulesEntrypoint?: boolean | undefined;
+  /** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+  schedulesEntrypoint?:
+    | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypoint
+    | undefined;
   /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
   schedulesModule?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule
@@ -5840,6 +5940,8 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   livenessProbe?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonLivenessProbe
     | undefined;
+  /** ID of the perimeter (`pmtr_...`) the daemon runs inside. */
+  perimeter?: string | undefined;
   /** Instance counts by region. */
   replicas?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonReplicasMap
@@ -5912,10 +6014,19 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase3Type =
+  "queue/v1";
+/** Deprecated alias of `triggers`. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase3Type;
+}
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItem =
   | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase0
   | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase1
-  | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2;
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase3;
 /** Deprecated alias of `triggers`. */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersList =
   Array<CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItem>;
@@ -5973,10 +6084,18 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase3Type =
+  "queue/v1";
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase3Type;
+}
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItem =
   | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0
   | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1
-  | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2;
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase3;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersList =
   Array<CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItem>;
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValue {
@@ -6038,6 +6157,12 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigProje
   CancelDeploymentResponseProjectSettingsVercelFlags;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigProjectSettings =
   CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings;
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypointFilesList =
+  Array<string>;
+/** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypoint {
+  files: CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypointFilesList;
+}
 /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesModule =
   CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule;
@@ -6079,11 +6204,13 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
-  /** When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  /** When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
-  /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
-  schedulesEntrypoint?: boolean | undefined;
+  /** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+  schedulesEntrypoint?:
+    | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypoint
+    | undefined;
   /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
   schedulesModule?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule
@@ -6153,10 +6280,19 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValu
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase3Type =
+  "queue/v1";
+/** Deprecated alias of `triggers`. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase3Type;
+}
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItem =
   | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase0
   | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase1
-  | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2;
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase3;
 /** Deprecated alias of `triggers`. */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersList =
   Array<CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItem>;
@@ -6214,10 +6350,18 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValu
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase3Type =
+  "queue/v1";
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase3Type;
+}
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItem =
   | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase0
   | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase1
-  | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2;
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase3;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersList =
   Array<CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItem>;
 /** Function configuration scoped to this service. */
@@ -8291,6 +8435,7 @@ export interface GetDeploymentResponseBodyCase1OidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -8929,6 +9074,8 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDae
   livenessProbe?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonLivenessProbe
     | undefined;
+  /** ID of the perimeter (`pmtr_...`) the daemon runs inside. */
+  perimeter?: string | undefined;
   /** Instance counts by region. */
   replicas?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigDaemonReplicasMap
@@ -9001,10 +9148,19 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFun
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase3Type =
+  "queue/v1";
+/** Deprecated alias of `triggers`. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase3Type;
+}
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItem =
   | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase0
   | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase1
-  | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2;
+  | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2
+  | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase3;
 /** Deprecated alias of `triggers`. */
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersList =
   Array<GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItem>;
@@ -9062,10 +9218,18 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFun
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase3Type =
+  "queue/v1";
+export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase3Type;
+}
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItem =
   | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0
   | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1
-  | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2;
+  | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2
+  | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase3;
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersList =
   Array<GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItem>;
 export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValue {
@@ -9127,6 +9291,12 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigProjectS
   CancelDeploymentResponseProjectSettingsVercelFlags;
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigProjectSettings =
   CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings;
+export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypointFilesList =
+  Array<string>;
+/** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypoint {
+  files: GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypointFilesList;
+}
 /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesModule =
   CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule;
@@ -9166,11 +9336,13 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
-  /** When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  /** When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
-  /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
-  schedulesEntrypoint?: boolean | undefined;
+  /** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+  schedulesEntrypoint?:
+    | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypoint
+    | undefined;
   /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
   schedulesModule?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule
@@ -9344,6 +9516,8 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDae
   livenessProbe?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonLivenessProbe
     | undefined;
+  /** ID of the perimeter (`pmtr_...`) the daemon runs inside. */
+  perimeter?: string | undefined;
   /** Instance counts by region. */
   replicas?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigDaemonReplicasMap
@@ -9416,10 +9590,19 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFun
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase3Type =
+  "queue/v1";
+/** Deprecated alias of `triggers`. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase3Type;
+}
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItem =
   | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase0
   | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase1
-  | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2;
+  | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2
+  | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase3;
 /** Deprecated alias of `triggers`. */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersList =
   Array<GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItem>;
@@ -9477,10 +9660,18 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFun
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase3Type =
+  "queue/v1";
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase3Type;
+}
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItem =
   | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0
   | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1
-  | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2;
+  | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2
+  | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase3;
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersList =
   Array<GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItem>;
 export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValue {
@@ -9542,6 +9733,12 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigProjectS
   CancelDeploymentResponseProjectSettingsVercelFlags;
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigProjectSettings =
   CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings;
+export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypointFilesList =
+  Array<string>;
+/** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypoint {
+  files: GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypointFilesList;
+}
 /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesModule =
   CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule;
@@ -9581,11 +9778,13 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
-  /** When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  /** When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
-  /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
-  schedulesEntrypoint?: boolean | undefined;
+  /** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+  schedulesEntrypoint?:
+    | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypoint
+    | undefined;
   /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
   schedulesModule?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule
@@ -9655,10 +9854,19 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueEx
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase3Type =
+  "queue/v1";
+/** Deprecated alias of `triggers`. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase3Type;
+}
 export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItem =
   | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase0
   | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase1
-  | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2;
+  | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2
+  | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase3;
 /** Deprecated alias of `triggers`. */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersList =
   Array<GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItem>;
@@ -9715,10 +9923,18 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTr
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2Type;
 }
+/** Event type - must be "queue/v1" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase3Type =
+  "queue/v1";
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase3 {
+  /** Event type - must be "queue/v1" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase3Type;
+}
 export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItem =
   | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase0
   | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase1
-  | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2;
+  | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2
+  | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase3;
 export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersList =
   Array<GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItem>;
 /** Function configuration scoped to this service. */
@@ -11258,6 +11474,7 @@ export interface GetDeploymentResponseBodyCase2OidcTokenClaims {
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -13255,6 +13472,7 @@ function __c8(j: number): any {
           plan: S.optional(S.String),
           project: S.String,
           project_id: S.String,
+          project_tier: S.optional(S.String),
           scope: S.String,
           sub: S.String,
         }),

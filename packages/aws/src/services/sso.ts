@@ -5,7 +5,6 @@ import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
 import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
-import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
 import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
@@ -193,7 +192,7 @@ export const getRoleCredentials: API.OperationMethod<
   GetRoleCredentialsRequest & RegionInput,
   GetRoleCredentialsResponse,
   GetRoleCredentialsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetRoleCredentialsRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<GetRoleCredentialsResponse>,
@@ -224,7 +223,7 @@ export const listAccountRoles: API.PaginatedOperationMethod<
   ListAccountRolesRequest & RegionInput,
   ListAccountRolesResponse,
   ListAccountRolesError,
-  Credentials | HttpClient.HttpClient,
+  HttpClient.HttpClient,
   RoleInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<ListAccountRolesRequest>,
@@ -264,7 +263,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   ListAccountsRequest & RegionInput,
   ListAccountsResponse,
   ListAccountsError,
-  Credentials | HttpClient.HttpClient,
+  HttpClient.HttpClient,
   AccountInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<ListAccountsRequest>,
@@ -314,7 +313,7 @@ export const logout: API.OperationMethod<
   LogoutRequest & RegionInput,
   LogoutResponse,
   LogoutError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<LogoutRequest>,
   output: __S(13, __c3, 1) as any as S.Schema<LogoutResponse>,

@@ -979,6 +979,7 @@ export interface CohortOutput {
   id: number;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -1103,6 +1104,8 @@ export interface Detail {
   name?: string | undefined;
   short_id?: string | undefined;
   type?: string | undefined;
+  /** Scope-specific facts about the change, such as the summary of a feature flag configuration change. Absent when the change has none. */
+  context?: unknown | undefined;
 }
 export interface ActivityLogEntry {
   id?: string | undefined;
@@ -2650,6 +2653,7 @@ function __c17(j: number): any {
           name: S.optional(S.String),
           short_id: S.optional(S.String),
           type: S.optional(S.String),
+          context: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Detail" });
     case 5:

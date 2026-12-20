@@ -162,6 +162,7 @@ export type GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemProvi
 export type GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -278,6 +279,10 @@ export interface GetPaperResponseLinkedModelsItemResourceGroup {
   name: string;
   numUsers?: number | undefined;
 }
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export interface GetPaperResponseLinkedModelsItemAgent {
+  name: string;
+}
 export type GetPaperResponseLinkedModelsItemAuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -353,6 +358,8 @@ export interface GetPaperResponseLinkedModelsItem {
   repoType: string;
   gated: GetPaperResponseLinkedModelsItemGated;
   resourceGroup?: GetPaperResponseLinkedModelsItemResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: GetPaperResponseLinkedModelsItemAgent | undefined;
   numParameters?: number | undefined;
   authorData?: GetPaperResponseLinkedModelsItemAuthorData | undefined;
   widgetOutputUrls?: GetPaperResponseLinkedModelsItemWidgetOutputUrlsList | undefined;
@@ -422,6 +429,8 @@ export type GetPaperResponseLinkedDatasetsItemGated =
   | GetPaperResponseLinkedDatasetsItemGatedCase1;
 export type GetPaperResponseLinkedDatasetsItemResourceGroup =
   GetPaperResponseLinkedModelsItemResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetPaperResponseLinkedDatasetsItemAgent = GetPaperResponseLinkedModelsItemAgent;
 export interface GetPaperResponseLinkedDatasetsItem {
   author: string;
   id: string;
@@ -434,6 +443,8 @@ export interface GetPaperResponseLinkedDatasetsItem {
   gated: GetPaperResponseLinkedDatasetsItemGated;
   lastModified: string;
   resourceGroup?: GetPaperResponseLinkedModelsItemResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: GetPaperResponseLinkedModelsItemAgent | undefined;
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
@@ -458,6 +469,12 @@ export interface GetPaperResponseCommentsItemAuthorCase0OauthApp {
   url?: string | undefined;
   name: string;
 }
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export interface GetPaperResponseCommentsItemAuthorCase0Agent {
+  name: string;
+  fullname: string;
+  avatarUrl: string;
+}
 export type GetPaperResponseCommentsItemAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -468,6 +485,8 @@ export interface GetPaperResponseCommentsItemAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: GetPaperResponseCommentsItemAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: GetPaperResponseCommentsItemAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -485,6 +504,9 @@ export type GetPaperResponseCommentsItemAuthorCase1OauthAppImageData =
   GetPaperResponseCommentsItemAuthorCase0OauthAppImageData;
 export type GetPaperResponseCommentsItemAuthorCase1OauthApp =
   GetPaperResponseCommentsItemAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetPaperResponseCommentsItemAuthorCase1Agent =
+  GetPaperResponseCommentsItemAuthorCase0Agent;
 export type GetPaperResponseCommentsItemAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -514,6 +536,8 @@ export interface GetPaperResponseCommentsItemAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: GetPaperResponseCommentsItemAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: GetPaperResponseCommentsItemAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -788,7 +812,7 @@ export const getPaper: API.OperationMethod<
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(129, __c4, 1) as any as S.Schema<GetPaperRequest>,
-  output: __S(148, __c4, 20) as any as S.Schema<GetPaperResponse>,
+  output: __S(149, __c4, 21) as any as S.Schema<GetPaperResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1054,6 +1078,12 @@ function __c4(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "GetPaperResponseLinkedModelsItemAgent" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           author: S.String,
           downloads: S.Number,
           id: S.String,
@@ -1066,15 +1096,16 @@ function __c4(j: number): any {
           repoType: S.String,
           gated: S.Unknown,
           resourceGroup: S.optional(__S(133, __c4, 5)),
+          agent: S.optional(__S(134, __c4, 6)),
           numParameters: S.optional(S.Number),
           authorData: S.optional(S.Unknown),
           widgetOutputUrls: S.optional(__S(96, __c3, 0)),
           isPreRelease: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetPaperResponseLinkedModelsItem" });
-    case 7:
-      return S.Array(__S(134, __c4, 6));
     case 8:
+      return S.Array(__S(135, __c4, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           viewer: S.String,
@@ -1084,28 +1115,29 @@ function __c4(j: number): any {
           modalities: __S(128, __c4, 0),
         }),
       ).annotate({ identifier: "GetPaperResponseLinkedDatasetsItemDatasetsServerInfo" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           author: S.String,
           id: S.String,
           isLikedByUser: S.Boolean,
           likes: S.Number,
-          datasetsServerInfo: S.optional(__S(136, __c4, 8)),
+          datasetsServerInfo: S.optional(__S(137, __c4, 9)),
           private: S.Boolean,
           repoType: S.String,
           downloads: S.Number,
           gated: S.Unknown,
           lastModified: S.String,
           resourceGroup: S.optional(__S(133, __c4, 5)),
+          agent: S.optional(__S(134, __c4, 6)),
           isBenchmark: S.optional(S.Boolean),
           isTraces: S.optional(S.Boolean),
           isEnvironment: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetPaperResponseLinkedDatasetsItem" });
-    case 10:
-      return S.Array(__S(137, __c4, 9));
     case 11:
+      return S.Array(__S(138, __c4, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1115,9 +1147,9 @@ function __c4(j: number): any {
           featured: S.Boolean,
         }),
       ).annotate({ identifier: "GetPaperResponseLinkedSpacesItem" });
-    case 12:
-      return S.Array(__S(139, __c4, 11));
     case 13:
+      return S.Array(__S(140, __c4, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           raw: S.String,
@@ -1126,7 +1158,7 @@ function __c4(j: number): any {
           author: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "GetPaperResponseCommentsItemDataLatest" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           reaction: S.String,
@@ -1134,46 +1166,46 @@ function __c4(j: number): any {
           count: S.Number,
         }),
       ).annotate({ identifier: "GetPaperResponseCommentsItemDataReactionsItem" });
-    case 15:
-      return S.Array(__S(142, __c4, 14));
     case 16:
+      return S.Array(__S(143, __c4, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           language: S.String,
           probability: S.Number,
         }),
       ).annotate({ identifier: "GetPaperResponseCommentsItemDataIdentifiedLanguage" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           edited: S.Boolean,
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(141, __c4, 13),
+          latest: __S(142, __c4, 14),
           numEdits: S.Number,
           editors: __S(96, __c3, 0),
           editorAvatarUrls: __S(96, __c3, 0),
-          reactions: __S(143, __c4, 15),
-          identifiedLanguage: S.optional(__S(144, __c4, 16)),
+          reactions: __S(144, __c4, 16),
+          identifiedLanguage: S.optional(__S(145, __c4, 17)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetPaperResponseCommentsItemData" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(145, __c4, 17),
+          data: __S(146, __c4, 18),
         }),
       ).annotate({ identifier: "GetPaperResponseCommentsItem" });
-    case 19:
-      return S.Array(__S(146, __c4, 18));
     case 20:
+      return S.Array(__S(147, __c4, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1194,13 +1226,13 @@ function __c4(j: number): any {
           ai_summary_model: S.optional(S.String),
           githubStars: S.optional(S.Number),
           submissionDeadline: S.optional(S.String),
-          linkedModels: __S(135, __c4, 7),
+          linkedModels: __S(136, __c4, 8),
           numTotalModels: S.Number,
-          linkedDatasets: __S(138, __c4, 10),
+          linkedDatasets: __S(139, __c4, 11),
           numTotalDatasets: S.Number,
-          linkedSpaces: __S(140, __c4, 12),
+          linkedSpaces: __S(141, __c4, 13),
           numTotalSpaces: S.Number,
-          comments: S.optional(__S(147, __c4, 19)),
+          comments: S.optional(__S(148, __c4, 20)),
         }),
       ).annotate({ identifier: "GetPaperResponse" });
   }

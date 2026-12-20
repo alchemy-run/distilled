@@ -1,0 +1,10 @@
+{
+  "description": "POST /sprites/{name}/exec answers 200 with its own binary format. The spec types the body as `ExecOutput`: \"The command's stdout and stderr, multiplexed with its exit code\" (`format: binary`); each chunk starts with a stream byte, 1 stdout and 2 stderr, and the body ends with 3 and the exit code. No other Sprites operation answers in this format: readFile's `FileContents` is \"Raw file bytes\". Mark the operation, so scripts/generate.ts gives it SpritesExecProtocol, the protocol that decodes these frames.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#ExecCommand/traits/com.distilled.flyio#execFrames",
+      "value": {}
+    }
+  ]
+}

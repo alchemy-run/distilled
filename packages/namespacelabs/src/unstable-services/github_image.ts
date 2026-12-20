@@ -137,13 +137,13 @@ export class Unauthenticated
 }
 
 export type StringList = Array<string>;
-export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT";
+export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT" | (string & {});
 export interface StringMatcher {
   values?: StringList | undefined;
-  op?: StringMatcherOperator | (string & {}) | undefined;
+  op?: StringMatcherOperator | undefined;
 }
-export type ReleaseStage = "STAGE_UNKNOWN" | "PRODUCTION" | "CANARY";
-export type ReleaseStageList = Array<ReleaseStage | (string & {})>;
+export type ReleaseStage = "STAGE_UNKNOWN" | "PRODUCTION" | "CANARY" | (string & {});
+export type ReleaseStageList = Array<ReleaseStage>;
 export interface ListBaseImagesRequest {
   /** Filter by labels (e.g., "ubuntu-24.04", "macos-15"). */
   labels?: StringMatcher | undefined;
@@ -163,7 +163,7 @@ export interface Package {
   isDefault: boolean;
 }
 export type PackageList = Array<Package>;
-export type DeprecatedReleaseChannel = "CHANNEL_UNKNOWN" | "STABLE" | "EDGE";
+export type DeprecatedReleaseChannel = "CHANNEL_UNKNOWN" | "STABLE" | "EDGE" | (string & {});
 export interface BaseImageCaveat {
   text: string;
   linkUrl: string;

@@ -26,7 +26,6 @@ import {
 import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
-const AUTH_TRAIT = "smithy.api#auth";
 
 /**
  * `effect/Redacted` is only referenced by modules with sensitive members —
@@ -86,24 +85,13 @@ const sandbox: SdkSpec = {
   // The payload of a webhook delivery, which no operation reaches
   // (scripts/convert.ts roots it); src/webhooks.ts verifies and parses it.
   extraRoots: () => ["com.agent37.sandbox#WebhookEvent"],
-  // `signup`'s protocol and context, which the header does not import.
-  postProcess: (code) =>
-    importRedacted(code).replace(
-      `  Agent37Protocol,\n`,
-      `  Agent37Protocol,\n  Agent37PublicProtocol,\n  type Agent37PublicOpContext,\n`,
-    ),
   operationDecl: {
     contextType: "Agent37OpContext",
     commonErrorType: "Agent37OpError",
     serviceErrors: "Agent37ServiceErrors",
     protocol: "Agent37Protocol",
     retry: "Retry.Retry",
-    overrides: ({ op }) => {
-      const auth = op.def.traits?.[AUTH_TRAIT];
-      return Array.isArray(auth) && auth.length === 0
-        ? { protocol: "Agent37PublicProtocol", contextType: "Agent37PublicOpContext" }
-        : undefined;
-    },
+    noAuth: { protocol: "Agent37PublicProtocol", contextType: "Agent37PublicOpContext" },
   },
 };
 
@@ -111,7 +99,7 @@ const agent: SdkSpec = {
   ...base,
   // A turn streams as Server-Sent Events: createResponse with `stream: true`
   // and streamResponse (patches/agent/streaming.json) generate as
-  // API.makeStreaming with src/sse.ts's framing in their config.
+  // API.makeStreaming with core/sse's framing (src/traits.ts) in their config.
   streams: true,
   operationDecl: {
     extraConfig: (ctx) => (streamsOutput(ctx.op.def.traits) ? ["framing: T.sse"] : []),

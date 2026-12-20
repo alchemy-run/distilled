@@ -210,6 +210,7 @@ export interface CreateCohortRequest {
   project_id: string;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -312,6 +313,7 @@ export interface CohortOutput {
   id?: number | undefined;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -393,6 +395,8 @@ export interface Detail {
   name: string;
   short_id: string;
   type: string;
+  /** Scope-specific facts about the change, such as the summary of a feature flag configuration change. Absent when the change has none. */
+  context?: unknown | undefined;
 }
 export interface ActivityLogEntry {
   id: string;
@@ -732,6 +736,7 @@ export interface UpdateCohortRequest {
   id: number;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -756,6 +761,7 @@ export interface UpdateCohortsPartialRequest {
   id: number;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -1668,6 +1674,7 @@ function __c19(j: number): any {
           name: S.String,
           short_id: S.String,
           type: S.String,
+          context: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Detail" });
     case 6:

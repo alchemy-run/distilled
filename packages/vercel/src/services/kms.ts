@@ -159,7 +159,7 @@ export type CreateKmsIssuerRequestClaimsSchemaMap = { [key: string]: unknown | u
 export type CreateKmsIssuerRequestPolicyCase0Kind = "project-grant";
 /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
 export type CreateKmsIssuerRequestPolicyCase0EnvironmentsList = Array<string>;
-/** The claims that KMS should include in signed JWTs for this policy. */
+/** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
 export type CreateKmsIssuerRequestPolicyCase0TokenClaimsMap = {
   [key: string]: unknown | undefined;
 };
@@ -171,11 +171,11 @@ export interface CreateKmsIssuerRequestPolicyCase0 {
   projectId: string;
   /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
   environments: CreateKmsIssuerRequestPolicyCase0EnvironmentsList;
-  /** The claims that KMS should include in signed JWTs for this policy. */
+  /** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
   tokenClaims?: CreateKmsIssuerRequestPolicyCase0TokenClaimsMap | undefined;
 }
 export type CreateKmsIssuerRequestPolicyCase1Kind = "connex-grant";
-/** The claims that KMS should include in signed JWTs for this policy. */
+/** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
 export type CreateKmsIssuerRequestPolicyCase1TokenClaimsMap = {
   [key: string]: unknown | undefined;
 };
@@ -183,11 +183,11 @@ export interface CreateKmsIssuerRequestPolicyCase1 {
   kind: CreateKmsIssuerRequestPolicyCase1Kind;
   /** The Connex client ID for the Connex grant policy. */
   clientId: string;
-  /** The claims that KMS should include in signed JWTs for this policy. */
+  /** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
   tokenClaims?: CreateKmsIssuerRequestPolicyCase1TokenClaimsMap | undefined;
 }
 export type CreateKmsIssuerRequestPolicyCase2Kind = "integration-tokens-grant";
-/** The claims that KMS should include in signed JWTs for this policy. */
+/** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
 export type CreateKmsIssuerRequestPolicyCase2TokenClaimsMap = {
   [key: string]: unknown | undefined;
 };
@@ -195,7 +195,7 @@ export interface CreateKmsIssuerRequestPolicyCase2 {
   kind: CreateKmsIssuerRequestPolicyCase2Kind;
   /** The marketplace integration ID for the integration tokens grant policy. */
   integrationId: string;
-  /** The claims that KMS should include in signed JWTs for this policy. */
+  /** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
   tokenClaims?: CreateKmsIssuerRequestPolicyCase2TokenClaimsMap | undefined;
 }
 export type CreateKmsIssuerRequestPolicy =
@@ -337,7 +337,7 @@ export interface CreateKmsIssuerResponse {
 export type CreateKmsIssuerPolicyRequestKind = "project-grant";
 /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
 export type CreateKmsIssuerPolicyRequestEnvironmentsList = Array<string>;
-/** The claims that KMS should include in signed JWTs for this policy. */
+/** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
 export type CreateKmsIssuerPolicyRequestTokenClaimsMap = { [key: string]: unknown | undefined };
 export interface CreateKmsIssuerPolicyRequest {
   /** The ID of the issuer. */
@@ -351,7 +351,7 @@ export interface CreateKmsIssuerPolicyRequest {
   projectId: string;
   /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
   environments: CreateKmsIssuerPolicyRequestEnvironmentsList;
-  /** The claims that KMS should include in signed JWTs for this policy. */
+  /** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
   tokenClaims?: CreateKmsIssuerPolicyRequestTokenClaimsMap | undefined;
 }
 /** Environments whose OIDC tokens this grant authorizes. Each entry is either a system environment slug (`production`, `preview`, `development`) or a custom environment ID (prefixed `env_`). Custom environments are matched against the token's `custom_environment_id` claim (the stable ID); system environments against its `environment` claim. */
@@ -469,13 +469,15 @@ export interface DeleteKmsIssuerResponse {}
 export type DeleteKmsIssuerPolicyRequestKind =
   | "project-grant"
   | "connex-grant"
+  | "app-grant"
+  | "oidc-grant"
   | "integration-tokens-grant";
 export interface DeleteKmsIssuerPolicyRequest {
   /** The ID of the issuer. */
   issuerId: string;
   /** The issuer policy kind. */
   kind: DeleteKmsIssuerPolicyRequestKind | (string & {});
-  /** The policy identifier. */
+  /** The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId. */
   policyKey: string;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -1020,17 +1022,17 @@ export interface UpdateKmsIssuerResponse {
   updatedAt: string;
 }
 /** The issuer policy kind. */
-export type UpdateKmsIssuerPolicyRequestKind = "project-grant";
+export type UpdateKmsIssuerPolicyRequestKind = "project-grant" | "app-grant" | "oidc-grant";
 /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
 export type UpdateKmsIssuerPolicyRequestEnvironmentsList = Array<string>;
-/** The claims that KMS should include in signed JWTs for this policy. Pass null to remove them. */
+/** The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them. */
 export type UpdateKmsIssuerPolicyRequestTokenClaimsMap = { [key: string]: unknown | undefined };
 export interface UpdateKmsIssuerPolicyRequest {
   /** The ID of the issuer. */
   issuerId: string;
   /** The issuer policy kind. */
   kind: UpdateKmsIssuerPolicyRequestKind | (string & {});
-  /** The policy identifier. */
+  /** The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId. */
   policyKey: string;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -1038,7 +1040,7 @@ export interface UpdateKmsIssuerPolicyRequest {
   slug?: string | undefined;
   /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
   environments?: UpdateKmsIssuerPolicyRequestEnvironmentsList | undefined;
-  /** The claims that KMS should include in signed JWTs for this policy. Pass null to remove them. */
+  /** The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them. */
   tokenClaims?: UpdateKmsIssuerPolicyRequestTokenClaimsMap | null | undefined;
 }
 /** Environments whose OIDC tokens this grant authorizes. Each entry is either a system environment slug (`production`, `preview`, `development`) or a custom environment ID (prefixed `env_`). Custom environments are matched against the token's `custom_environment_id` claim (the stable ID); system environments against its `environment` claim. */
@@ -1126,8 +1128,13 @@ export const createKmsIssuer: API.OperationMethod<
   span: "CreateKmsIssuer",
 }));
 
-export type CreateKmsIssuerPolicyError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Create an issuer policy Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it. */
+export type CreateKmsIssuerPolicyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Create an issuer policy Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match. */
 export const createKmsIssuerPolicy: API.OperationMethod<
   CreateKmsIssuerPolicyRequest,
   CreateKmsIssuerPolicyResponse,
@@ -1136,7 +1143,7 @@ export const createKmsIssuerPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<CreateKmsIssuerPolicyRequest>,
   output: __S(105, __c13, 1) as any as S.Schema<CreateKmsIssuerPolicyResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -1162,7 +1169,7 @@ export const createKmsSigningKey: API.OperationMethod<
   span: "CreateKmsSigningKey",
 }));
 
-export type DeleteKmsIssuerError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type DeleteKmsIssuerError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Delete an issuer Delete a KMS issuer and its signing keys. */
 export const deleteKmsIssuer: API.OperationMethod<
   DeleteKmsIssuerRequest,
@@ -1172,7 +1179,7 @@ export const deleteKmsIssuer: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<DeleteKmsIssuerRequest>,
   output: __S(128, __c16, 0) as any as S.Schema<DeleteKmsIssuerResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -1180,7 +1187,12 @@ export const deleteKmsIssuer: API.OperationMethod<
   span: "DeleteKmsIssuer",
 }));
 
-export type DeleteKmsIssuerPolicyError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type DeleteKmsIssuerPolicyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
 /** Delete an issuer policy Remove a policy from a KMS issuer. */
 export const deleteKmsIssuerPolicy: API.OperationMethod<
   DeleteKmsIssuerPolicyRequest,
@@ -1190,7 +1202,7 @@ export const deleteKmsIssuerPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(136, __c17, 0) as any as S.Schema<DeleteKmsIssuerPolicyRequest>,
   output: __S(128, __c16, 0) as any as S.Schema<DeleteKmsIssuerPolicyResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -1199,7 +1211,7 @@ export const deleteKmsIssuerPolicy: API.OperationMethod<
 }));
 
 export type GetKmsIssuerError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Get an issuer Retrieve a single KMS issuer by its ID. Accepts a team or organization bearer token, or an OIDC token authorized by one of the issuer's policies (e.g. a connex-grant token). The OIDC path returns the issuer without policies, since a policy token only proves signing access, not management access. */
+/** Get an issuer Retrieve a single KMS issuer by its ID. Accepts a team or organization bearer token, or an OIDC token authorized by one of the issuer's policies. The OIDC path returns the issuer without policies, since a policy token only proves signing access, not management access. */
 export const getKmsIssuer: API.OperationMethod<
   GetKmsIssuerRequest,
   GetKmsIssuerResponse,
@@ -1306,8 +1318,13 @@ export const updateKmsIssuer: API.OperationMethod<
   span: "UpdateKmsIssuer",
 }));
 
-export type UpdateKmsIssuerPolicyError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Update an issuer policy Update an existing KMS issuer policy's environments or token claims. */
+export type UpdateKmsIssuerPolicyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Update an issuer policy Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create. */
 export const updateKmsIssuerPolicy: API.OperationMethod<
   UpdateKmsIssuerPolicyRequest,
   UpdateKmsIssuerPolicyResponse,
@@ -1316,7 +1333,7 @@ export const updateKmsIssuerPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<UpdateKmsIssuerPolicyRequest>,
   output: __S(49, __c6, 1) as any as S.Schema<UpdateKmsIssuerPolicyResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,

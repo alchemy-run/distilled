@@ -4,8 +4,7 @@
  * model in .generated-specs/.
  *
  * Input:  specs/spec-mirror-mongodb-atlas/specs/openapi.json (submodule)
- *         patches/*.patch.json (RFC-6902 patches to the OpenAPI document —
- *         none exist for Atlas; v0 shipped zero patches)
+ *         patches/*.patch.json (RFC-6902 patches to the converted Smithy model)
  * Output: .generated-specs/atlas.json
  *
  * The OpenAPI→Smithy converter lives in
@@ -117,8 +116,6 @@ await runOpenApiConvert({
       preprocess,
     },
   ],
-  // v0 layout: flat patches/*.patch.json against the OpenAPI document (the
-  // directory doesn't exist — Atlas has no patches — but keep the seam).
   patchesDir: "patches",
   options: {
     namespace: "com.mongodbatlas.api",
@@ -146,7 +143,7 @@ const missing: string[] = [];
 for (const shape of Object.values<any>(model.shapes ?? {})) {
   if (shape?.type !== "operation") continue;
   const http = shape.traits?.["smithy.api#http"];
-  if (!http) continue;
+  if (!http || http.accept !== undefined) continue;
   const accept = acceptByRoute[`${http.method} ${http.uri}`];
   if (accept !== undefined) {
     http.accept = accept;

@@ -1215,7 +1215,7 @@ function __c4(j: number): any {
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           category: S.String.pipe(T.Query()),
-          tags: S.optional(__S(121, __c15, 1).pipe(T.Query(), T.CommaDelimited({}))),
+          tags: S.optional(__S(121, __c15, 1).pipe(T.Query(), T.CommaDelimited())),
           canFetchContent: S.optional(S.Boolean.pipe(T.Query())),
           nextLink: S.optional(S.String),
         }).pipe(
@@ -1614,7 +1614,7 @@ function __c20(j: number): any {
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           category: S.String.pipe(T.Query()),
-          tags: S.optional(__S(121, __c15, 1).pipe(T.Query(), T.CommaDelimited({}))),
+          tags: S.optional(__S(121, __c15, 1).pipe(T.Query(), T.CommaDelimited())),
           sourceId: S.optional(S.String.pipe(T.Query())),
           canFetchContent: S.optional(S.Boolean.pipe(T.Query())),
           nextLink: S.optional(S.String),

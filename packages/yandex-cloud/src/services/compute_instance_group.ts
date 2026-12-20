@@ -76,7 +76,7 @@ export interface ResourcesSpec {
   /** The number of GPUs available to the instance. The value must satisfy: 0,1,2,4. */
   gpus?: string | undefined;
 }
-export type AttachedDiskSpecMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
+export type AttachedDiskSpecMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE" | (string & {});
 export interface AttachedDiskSpecDiskSpec {
   /** Description of the disk. The length must be less than or equal to 256. */
   description?: string | undefined;
@@ -93,7 +93,7 @@ export interface AttachedDiskSpecDiskSpec {
 }
 export interface AttachedDiskSpec {
   /** Access mode to the Disk resource. This field is required. */
-  mode?: AttachedDiskSpecMode | (string & {}) | undefined;
+  mode?: AttachedDiskSpecMode | undefined;
   /** Serial number that is reflected in the /dev/disk/by-id/ tree of a Linux operating system running within the instance. This value can be used to reference the device for mounting, resizing, and so on, from within the instance. The value must match the regular expression: `|[a-z][-_0-9a-z]{0,19}`. */
   deviceName?: string | undefined;
   /** oneof disk_spec or disk_id Disk specification that is attached to the instance. For more information, see [Disks](/docs/compute/concepts/disk). This field is required. */
@@ -105,7 +105,7 @@ export interface AttachedDiskSpec {
 }
 export type AttachedDiskSpecList = Array<AttachedDiskSpec>;
 export type StringList = Array<string>;
-export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6";
+export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6" | (string & {});
 export interface DnsRecordSpec {
   /** FQDN (required) This field is required. */
   fqdn?: string | undefined;
@@ -119,7 +119,7 @@ export interface DnsRecordSpec {
 export type DnsRecordSpecList = Array<DnsRecordSpec>;
 export interface OneToOneNatSpec {
   /** IP version for the public IP address. */
-  ipVersion?: IpVersion | (string & {}) | undefined;
+  ipVersion?: IpVersion | undefined;
   /** Manual set static public IP. To set use variables. (optional) */
   address?: string | undefined;
   /** External DNS configuration */
@@ -154,18 +154,23 @@ export type NetworkSettingsType =
   | "TYPE_UNSPECIFIED"
   | "STANDARD"
   | "SOFTWARE_ACCELERATED"
-  | "HARDWARE_ACCELERATED";
+  | "HARDWARE_ACCELERATED"
+  | (string & {});
 export interface NetworkSettings {
   /** Type of instance network. */
-  type?: NetworkSettingsType | (string & {}) | undefined;
+  type?: NetworkSettingsType | undefined;
 }
-export type PlacementPolicyHostAffinityRuleOperator = "OPERATOR_UNSPECIFIED" | "IN" | "NOT_IN";
+export type PlacementPolicyHostAffinityRuleOperator =
+  | "OPERATOR_UNSPECIFIED"
+  | "IN"
+  | "NOT_IN"
+  | (string & {});
 /** Affinity definition */
 export interface PlacementPolicyHostAffinityRule {
   /** Affinity label or one of reserved values - 'yc.hostId', 'yc.hostGroupId' */
   key?: string | undefined;
   /** Include or exclude action */
-  op?: PlacementPolicyHostAffinityRuleOperator | (string & {}) | undefined;
+  op?: PlacementPolicyHostAffinityRuleOperator | undefined;
   /** Affinity value or host ID or host group ID */
   values?: StringList | undefined;
 }
@@ -176,30 +181,34 @@ export interface PlacementPolicy {
   /** List of affinity rules. Scheduler will attempt to allocate instances according to order of rules. */
   hostAffinityRules?: PlacementPolicyHostAffinityRuleList | undefined;
 }
-export type AttachedFilesystemSpecMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
+export type AttachedFilesystemSpecMode =
+  | "MODE_UNSPECIFIED"
+  | "READ_ONLY"
+  | "READ_WRITE"
+  | (string & {});
 export interface AttachedFilesystemSpec {
   /** Mode of access to the filesystem that should be attached. */
-  mode?: AttachedFilesystemSpecMode | (string & {}) | undefined;
+  mode?: AttachedFilesystemSpecMode | undefined;
   /** Name of the device representing the filesystem on the instance. The name should be used for referencing the filesystem from within the instance when it's being mounted, resized etc. If not specified, a random value will be generated. The value must match the regular expression: `|[a-z][-_0-9a-z]{0,19}`. */
   deviceName?: string | undefined;
   /** ID of the filesystem that should be attached. The length must be less than or equal to 128. The value must match the regular expression: `[-a-zA-Z0-9._{}]*`. */
   filesystemId?: string | undefined;
 }
 export type AttachedFilesystemSpecList = Array<AttachedFilesystemSpec>;
-export type MetadataOption = "METADATA_OPTION_UNSPECIFIED" | "ENABLED" | "DISABLED";
+export type MetadataOption = "METADATA_OPTION_UNSPECIFIED" | "ENABLED" | "DISABLED" | (string & {});
 export interface MetadataOptions {
   /** Enabled access to GCE flavored metadata */
-  gceHttpEndpoint?: MetadataOption | (string & {}) | undefined;
+  gceHttpEndpoint?: MetadataOption | undefined;
   /** Enabled access to AWS flavored metadata (IMDSv1) */
-  awsV1HttpEndpoint?: MetadataOption | (string & {}) | undefined;
+  awsV1HttpEndpoint?: MetadataOption | undefined;
   /** Enabled access to IAM credentials with GCE flavored metadata */
-  gceHttpToken?: MetadataOption | (string & {}) | undefined;
+  gceHttpToken?: MetadataOption | undefined;
   /** Enabled access to IAM credentials with AWS flavored metadata (IMDSv1) */
-  awsV1HttpToken?: MetadataOption | (string & {}) | undefined;
+  awsV1HttpToken?: MetadataOption | undefined;
   /** Enabled access to AWS flavored metadata with session token (IMDSv2) */
-  awsV2HttpEndpoint?: MetadataOption | (string & {}) | undefined;
+  awsV2HttpEndpoint?: MetadataOption | undefined;
   /** Enabled access to STS credentials with AWS flavored metadata with session token (IMDSv2) */
-  awsV2HttpToken?: MetadataOption | (string & {}) | undefined;
+  awsV2HttpToken?: MetadataOption | undefined;
 }
 export interface InstanceTemplate {
   /** Description of the instance template. The length must be less than or equal to 256. */
@@ -245,13 +254,21 @@ export interface ScalePolicyCpuUtilizationRule {
   /** Target CPU utilization level. Instance Groups maintains this level for each availability zone. The value must be between 10 and 100. */
   utilizationTarget?: number | undefined;
 }
-export type ScalePolicyCustomRuleRuleType = "RULE_TYPE_UNSPECIFIED" | "UTILIZATION" | "WORKLOAD";
-export type ScalePolicyCustomRuleMetricType = "METRIC_TYPE_UNSPECIFIED" | "GAUGE" | "COUNTER";
+export type ScalePolicyCustomRuleRuleType =
+  | "RULE_TYPE_UNSPECIFIED"
+  | "UTILIZATION"
+  | "WORKLOAD"
+  | (string & {});
+export type ScalePolicyCustomRuleMetricType =
+  | "METRIC_TYPE_UNSPECIFIED"
+  | "GAUGE"
+  | "COUNTER"
+  | (string & {});
 export interface ScalePolicyCustomRule {
   /** Custom metric rule type. This field affects which label from the custom metric should be used: `zone_id` or `instance_id`. This field is required. */
-  ruleType?: ScalePolicyCustomRuleRuleType | (string & {}) | undefined;
+  ruleType?: ScalePolicyCustomRuleRuleType | undefined;
   /** Type of custom metric. This field affects how Instance Groups calculates the average metric value. This field is required. */
-  metricType?: ScalePolicyCustomRuleMetricType | (string & {}) | undefined;
+  metricType?: ScalePolicyCustomRuleMetricType | undefined;
   /** Name of custom metric in Monitoring that should be used for scaling. The value must match the regular expression: `[a-zA-Z0-9./@_][ 0-9a-zA-Z./@_,:;()\\[\\]<>-]{0,198}`. This field is required. */
   metricName?: string | undefined;
   /** Labels of custom metric in Monitoring that should be used for scaling. Each map key must match the regular expression: `^[a-zA-Z][0-9a-zA-Z_]{0,31}$`. Each map value must match the regular expression: `[a-zA-Z0-9./@_][ 0-9a-zA-Z./@_,:;()\\[\\]<>-]{0,198}`. */
@@ -267,7 +284,8 @@ export type ScalePolicyCustomRuleList = Array<ScalePolicyCustomRule>;
 export type ScalePolicyAutoScaleAutoScaleType =
   | "AUTO_SCALE_TYPE_UNSPECIFIED"
   | "ZONAL"
-  | "REGIONAL";
+  | "REGIONAL"
+  | (string & {});
 export interface ScalePolicyAutoScale {
   /** Lower limit for instance count in each zone. The value must be between 0 and 100. */
   minZoneSize?: string | undefined;
@@ -286,7 +304,7 @@ export interface ScalePolicyAutoScale {
   /** Defines an autoscaling rule based on a [custom metric](/docs/monitoring/operations/metric/add) from Monitoring. If more than one rule is specified, e.g. CPU utilization ([cpu_utilization_rule]) and one or more Monitoring metrics, the size of the instance group will be equal to the maximum of sizes calculated according to each metric. The number of elements must be less than or equal to 3. */
   customRules?: ScalePolicyCustomRuleList | undefined;
   /** Autoscaling type. */
-  autoScaleType?: ScalePolicyAutoScaleAutoScaleType | (string & {}) | undefined;
+  autoScaleType?: ScalePolicyAutoScaleAutoScaleType | undefined;
 }
 export interface ScalePolicy {
   /** [Manual scaling policy](/docs/compute/concepts/instance-groups/scale#fixed-policy) of the instance group. */
@@ -296,12 +314,17 @@ export interface ScalePolicy {
   /** Test spec for [automatic scaling policy](/docs/compute/concepts/instance-groups/scale#auto-scale) of the instance group. */
   testAutoScale?: ScalePolicyAutoScale | undefined;
 }
-export type DeployPolicyStrategy = "STRATEGY_UNSPECIFIED" | "PROACTIVE" | "OPPORTUNISTIC";
+export type DeployPolicyStrategy =
+  | "STRATEGY_UNSPECIFIED"
+  | "PROACTIVE"
+  | "OPPORTUNISTIC"
+  | (string & {});
 export type DeployPolicyMinimalAction =
   | "MINIMAL_ACTION_UNSPECIFIED"
   | "LIVE_UPDATE"
   | "RESTART"
-  | "RECREATE";
+  | "RECREATE"
+  | (string & {});
 export interface DeployPolicy {
   /** The maximum number of running instances that can be taken offline (i.e., stopped or deleted) at the same time during the update process. If [max_expansion] is not specified or set to zero, [max_unavailable] must be set to a non-zero value. The value must be between 0 and 100. */
   maxUnavailable?: string | undefined;
@@ -314,9 +337,9 @@ export interface DeployPolicy {
   /** Instance startup duration. Instance will be considered up and running (and start receiving traffic) only after startup_duration has elapsed and all health checks are passed. See [ManagedInstance.Status] for more information. The value must satisfy: 0m-1h. */
   startupDuration?: string | undefined;
   /** Affects the lifecycle of the instance during deployment. */
-  strategy?: DeployPolicyStrategy | (string & {}) | undefined;
+  strategy?: DeployPolicyStrategy | undefined;
   /** If instance update requires a less disruptive action than [minimal_action], Instance Groups performs [minimal_action] to execute the update */
-  minimalAction?: DeployPolicyMinimalAction | (string & {}) | undefined;
+  minimalAction?: DeployPolicyMinimalAction | undefined;
 }
 export interface AllocationPolicyZone {
   /** ID of the availability zone where the instance resides. This field is required. */
@@ -403,10 +426,11 @@ export type AutoHealingPolicyAutoHealingAction =
   | "AUTO_HEALING_ACTION_UNSPECIFIED"
   | "NONE"
   | "RESTART"
-  | "RECREATE";
+  | "RECREATE"
+  | (string & {});
 export interface AutoHealingPolicy {
   /** Instance Groups performs [auto_healing_action] when instance becomes unhealthy. */
-  autoHealingAction?: AutoHealingPolicyAutoHealingAction | (string & {}) | undefined;
+  autoHealingAction?: AutoHealingPolicyAutoHealingAction | undefined;
 }
 export interface CreateInstanceGroupRequest {
   /** ID of the folder to create an instance group in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. This field is required. */
@@ -511,12 +535,12 @@ export interface DeleteInstancesResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type InstanceGroupView = "BASIC" | "FULL";
+export type InstanceGroupView = "BASIC" | "FULL" | (string & {});
 export interface GetInstanceGroupRequest {
   /** ID of the InstanceGroup resource to return. To get the instance group ID, use a [InstanceGroupService.List] request. The length must be less than or equal to 50. This field is required. */
   instanceGroupId: string;
   /** Defines which information about the Instance template should be returned in the server response. */
-  view?: InstanceGroupView | (string & {}) | undefined;
+  view?: InstanceGroupView | undefined;
 }
 export interface LoadBalancerState {
   /** ID of the Network Load Balancer target group attributed to the instance group. */
@@ -541,7 +565,8 @@ export type InstanceGroupStatus =
   | "STOPPING"
   | "STOPPED"
   | "DELETING"
-  | "PAUSED";
+  | "PAUSED"
+  | (string & {});
 export interface ApplicationLoadBalancerState {
   /** ID of the Application Load Balancer target group attributed to the instance group. */
   targetGroupId: string;
@@ -642,7 +667,7 @@ export interface ListInstanceGroupsRequest {
   /** A filter expression that filters resources listed in the response. Currently you can use filtering only on the [InstanceGroup.name] field. The length must be less than or equal to 1000. */
   filter?: string | undefined;
   /** Defines which information about the Instance template should be returned in the server response. */
-  view?: InstanceGroupView | (string & {}) | undefined;
+  view?: InstanceGroupView | undefined;
 }
 export interface InstanceGroup {
   /** ID of the instance group. */
@@ -723,7 +748,8 @@ export type ManagedInstanceStatus =
   | "RUNNING_OUTDATED"
   | "STOPPED"
   | "DELETED"
-  | "PREPARING_RESOURCES";
+  | "PREPARING_RESOURCES"
+  | (string & {});
 export interface DnsRecord {
   /** Name of the A/AAAA record as specified when creating the instance. Note that if `fqdn' has no trailing '.', it is specified relative to the zone (@see dns_zone_id). This field is required. */
   fqdn: string;
@@ -1055,10 +1081,14 @@ export interface StopInstancesResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

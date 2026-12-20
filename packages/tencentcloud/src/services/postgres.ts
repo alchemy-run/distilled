@@ -287,9 +287,9 @@ export interface CreateInstancesRequest {
   InstanceCount: number;
   Period: number;
   Charset: string;
-  AdminName: string;
-  AdminPassword: Redacted.Redacted<string>;
   Zone: string;
+  AdminName?: string | undefined;
+  AdminPassword?: Redacted.Redacted<string> | undefined;
   DBMajorVersion?: string | undefined;
   DBVersion?: string | undefined;
   DBKernelVersion?: string | undefined;
@@ -5364,9 +5364,9 @@ function __c45(j: number): any {
           InstanceCount: S.Number,
           Period: S.Number,
           Charset: S.String,
-          AdminName: S.String,
-          AdminPassword: S.String.pipe(T.SensitiveValue({})),
           Zone: S.String,
+          AdminName: S.optional(S.String),
+          AdminPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           DBMajorVersion: S.optional(S.String),
           DBVersion: S.optional(S.String),
           DBKernelVersion: S.optional(S.String),

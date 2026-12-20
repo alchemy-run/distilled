@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { VercelServiceErrors } from "../errors.ts";
-import { VercelProtocol, type VercelOpError, type VercelOpContext } from "../protocol.ts";
+import {
+  VercelProtocol,
+  VercelPublicProtocol,
+  type VercelPublicOpContext,
+  type VercelOpError,
+  type VercelOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -248,8 +254,11 @@ export interface AuthTokenScopesItemCase0Sudo {
 export type AuthTokenScopesItemCase0Type = "user";
 /** The access scopes granted to the token. */
 export interface AuthTokenScopesItemCase0 {
+  /** When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone. */
   createdAt: number;
   expiresAt?: number | undefined;
+  /** When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff. */
+  lastAuthenticatedAt?: number | undefined;
   origin?: AuthTokenScopesItemCase0Origin | undefined;
   sudo?: AuthTokenScopesItemCase0Sudo | undefined;
   type: AuthTokenScopesItemCase0Type;
@@ -276,8 +285,11 @@ export type AuthTokenScopesItemCase1Origin =
 export type AuthTokenScopesItemCase1Type = "team";
 /** The access scopes granted to the token. */
 export interface AuthTokenScopesItemCase1 {
+  /** When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone. */
   createdAt: number;
   expiresAt?: number | undefined;
+  /** When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff. */
+  lastAuthenticatedAt?: number | undefined;
   origin?: AuthTokenScopesItemCase1Origin | undefined;
   teamId: string;
   type: AuthTokenScopesItemCase1Type;
@@ -500,13 +512,13 @@ export const exchangeSsoToken: API.OperationMethod<
   ExchangeSsoTokenRequest,
   ExchangeSsoTokenResponse,
   ExchangeSsoTokenError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<ExchangeSsoTokenRequest>,
   output: __S(41, __c5, 1) as any as S.Schema<ExchangeSsoTokenResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExchangeSsoToken",
@@ -590,7 +602,7 @@ function __c1(j: number): any {
           expiresAt: S.optional(S.Number),
           aiGatewayQuota: S.optional(__S(9, __c1, 1)),
           metadata: S.optional(__S(10, __c1, 2)),
-        }).pipe(T.Http({ method: "POST", uri: "/api-keys", code: 200 })),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/api-keys", code: 200 })),
       ).annotate({ identifier: "CreateApiKeysRequest" });
     case 4:
       return S.Array(S.Number);

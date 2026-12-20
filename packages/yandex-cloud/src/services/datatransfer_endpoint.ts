@@ -78,15 +78,16 @@ export type ObjectTransferStage =
   | "OBJECT_TRANSFER_STAGE_UNSPECIFIED"
   | "BEFORE_DATA"
   | "AFTER_DATA"
-  | "NEVER";
+  | "NEVER"
+  | (string & {});
 export interface MysqlObjectTransferSettings {
   /** Views CREATE VIEW ... */
-  view?: ObjectTransferStage | (string & {}) | undefined;
+  view?: ObjectTransferStage | undefined;
   /** Routines CREATE PROCEDURE ... ; CREATE FUNCTION ... ; */
-  routine?: ObjectTransferStage | (string & {}) | undefined;
+  routine?: ObjectTransferStage | undefined;
   /** Triggers CREATE TRIGGER ... */
-  trigger?: ObjectTransferStage | (string & {}) | undefined;
-  tables?: ObjectTransferStage | (string & {}) | undefined;
+  trigger?: ObjectTransferStage | undefined;
+  tables?: ObjectTransferStage | undefined;
 }
 /** Settings specific to the MySQL source endpoint */
 export interface MysqlSource {
@@ -131,40 +132,40 @@ export interface PostgresConnection {
 }
 export interface PostgresObjectTransferSettings {
   /** Sequences CREATE SEQUENCE ... */
-  sequence?: ObjectTransferStage | (string & {}) | undefined;
+  sequence?: ObjectTransferStage | undefined;
   /** Owned sequences CREATE SEQUENCE ... OWNED BY ... */
-  sequenceOwnedBy?: ObjectTransferStage | (string & {}) | undefined;
+  sequenceOwnedBy?: ObjectTransferStage | undefined;
   /** Tables CREATE TABLE ... */
-  table?: ObjectTransferStage | (string & {}) | undefined;
+  table?: ObjectTransferStage | undefined;
   /** Primary keys ALTER TABLE ... ADD PRIMARY KEY ... */
-  primaryKey?: ObjectTransferStage | (string & {}) | undefined;
+  primaryKey?: ObjectTransferStage | undefined;
   /** Foreign keys ALTER TABLE ... ADD FOREIGN KEY ... */
-  fkConstraint?: ObjectTransferStage | (string & {}) | undefined;
+  fkConstraint?: ObjectTransferStage | undefined;
   /** Default values ALTER TABLE ... ALTER COLUMN ... SET DEFAULT ... */
-  defaultValues?: ObjectTransferStage | (string & {}) | undefined;
+  defaultValues?: ObjectTransferStage | undefined;
   /** Constraints ALTER TABLE ... ADD CONSTRAINT ... */
-  constraint?: ObjectTransferStage | (string & {}) | undefined;
+  constraint?: ObjectTransferStage | undefined;
   /** Indexes CREATE INDEX ... */
-  index?: ObjectTransferStage | (string & {}) | undefined;
+  index?: ObjectTransferStage | undefined;
   /** Views CREATE VIEW ... */
-  view?: ObjectTransferStage | (string & {}) | undefined;
+  view?: ObjectTransferStage | undefined;
   /** Functions CREATE FUNCTION ... */
-  function?: ObjectTransferStage | (string & {}) | undefined;
+  function?: ObjectTransferStage | undefined;
   /** Triggers CREATE TRIGGER ... */
-  trigger?: ObjectTransferStage | (string & {}) | undefined;
+  trigger?: ObjectTransferStage | undefined;
   /** Types CREATE TYPE ... */
-  type?: ObjectTransferStage | (string & {}) | undefined;
+  type?: ObjectTransferStage | undefined;
   /** Rules CREATE RULE ... */
-  rule?: ObjectTransferStage | (string & {}) | undefined;
+  rule?: ObjectTransferStage | undefined;
   /** Collations CREATE COLLATION ... */
-  collation?: ObjectTransferStage | (string & {}) | undefined;
+  collation?: ObjectTransferStage | undefined;
   /** Policies CREATE POLICY ... */
-  policy?: ObjectTransferStage | (string & {}) | undefined;
+  policy?: ObjectTransferStage | undefined;
   /** Casts CREATE CAST ... */
-  cast?: ObjectTransferStage | (string & {}) | undefined;
+  cast?: ObjectTransferStage | undefined;
   /** Materialized views CREATE MATERIALIZED VIEW ... */
-  materializedView?: ObjectTransferStage | (string & {}) | undefined;
-  sequenceSet?: ObjectTransferStage | (string & {}) | undefined;
+  materializedView?: ObjectTransferStage | undefined;
+  sequenceSet?: ObjectTransferStage | undefined;
 }
 /** Settings specific to the PostgreSQL source endpoint. */
 export interface PostgresSource {
@@ -240,8 +241,9 @@ export type YdsCompressionCodec =
   | "YDS_COMPRESSION_CODEC_UNSPECIFIED"
   | "YDS_COMPRESSION_CODEC_RAW"
   | "YDS_COMPRESSION_CODEC_GZIP"
-  | "YDS_COMPRESSION_CODEC_ZSTD";
-export type YdsCompressionCodecList = Array<YdsCompressionCodec | (string & {})>;
+  | "YDS_COMPRESSION_CODEC_ZSTD"
+  | (string & {});
+export type YdsCompressionCodecList = Array<YdsCompressionCodec>;
 export type ColumnType =
   | "COLUMN_TYPE_UNSPECIFIED"
   | "INT32"
@@ -257,12 +259,13 @@ export type ColumnType =
   | "UTF8"
   | "ANY"
   | "DATETIME"
-  | "INT64";
+  | "INT64"
+  | (string & {});
 export interface ColSchema {
   /** Field name */
   name?: string | undefined;
   /** Field type, one of: `INT64`, `INT32`, `INT16`, `INT8`, `UINT64`, `UINT32`, `UINT16`, `UINT8`, `DOUBLE`, `BOOLEAN`, `STRING`, `UTF8`, `ANY`, `DATETIME`. */
-  type?: ColumnType | (string & {}) | undefined;
+  type?: ColumnType | undefined;
   /** Mark field as Primary Key */
   key?: boolean | undefined;
   /** Mark field as required */
@@ -318,17 +321,19 @@ export interface ConfluentSchemaRegistryConnection {
 export type SchemaRegistryTableNamePolicyDerivedJSONType =
   | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_JSON_TYPE_UNSPECIFIED"
   | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_JSON_TYPE_DEBEZIUM_LIKE"
-  | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_JSON_TYPE_TITLE";
+  | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_JSON_TYPE_TITLE"
+  | (string & {});
 export type SchemaRegistryTableNamePolicyDerivedProtobufType =
   | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_PROTOBUF_TYPE_UNSPECIFIED"
   | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_PROTOBUF_TYPE_DEBEZIUM_LIKE"
-  | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_PROTOBUF_TYPE_MESSAGE_NAME";
+  | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_PROTOBUF_TYPE_MESSAGE_NAME"
+  | (string & {});
 /** Table name is derived from the message schema */
 export interface SchemaRegistryTableNamePolicyDerived {
   /** Naming for messages with JSON Schema */
-  json?: SchemaRegistryTableNamePolicyDerivedJSONType | (string & {}) | undefined;
+  json?: SchemaRegistryTableNamePolicyDerivedJSONType | undefined;
   /** Naming for messages with Protobuf schema */
-  protobuf?: SchemaRegistryTableNamePolicyDerivedProtobufType | (string & {}) | undefined;
+  protobuf?: SchemaRegistryTableNamePolicyDerivedProtobufType | undefined;
 }
 /** All messages are written to the single table */
 export interface SchemaRegistryTableNamePolicyManual {
@@ -431,12 +436,13 @@ export interface KafkaConnectionOptions {
 export type KafkaMechanism =
   | "KAFKA_MECHANISM_UNSPECIFIED"
   | "KAFKA_MECHANISM_SHA256"
-  | "KAFKA_MECHANISM_SHA512";
+  | "KAFKA_MECHANISM_SHA512"
+  | (string & {});
 export interface KafkaSaslSecurity {
   /** User name */
   user?: string | undefined;
   /** SASL mechanism for authentication, use one of: KAFKA_MECHANISM_SHA256, KAFKA_MECHANISM_SHA512 */
-  mechanism?: KafkaMechanism | (string & {}) | undefined;
+  mechanism?: KafkaMechanism | undefined;
   /** Password for user */
   password?: Secret | undefined;
 }
@@ -574,7 +580,12 @@ export interface ClickhouseSource {
   /** Name of the ClickHouse cluster. For Managed ClickHouse that is name of ShardGroup or managed cluster ID by default */
   clickhouseClusterName?: string | undefined;
 }
-export type CleanupPolicy = "CLEANUP_POLICY_UNSPECIFIED" | "DISABLED" | "DROP" | "TRUNCATE";
+export type CleanupPolicy =
+  | "CLEANUP_POLICY_UNSPECIFIED"
+  | "DISABLED"
+  | "DROP"
+  | "TRUNCATE"
+  | (string & {});
 /** Settings specific to the MySQL target endpoint */
 export interface MysqlTarget {
   /** Database connection settings */
@@ -592,7 +603,7 @@ export interface MysqlTarget {
   /** Database timezone Is used for parsing timestamps for saving source timezones. Accepts values from IANA timezone database. Default: local timezone. */
   timezone?: string | undefined;
   /** Cleanup policy for activate, reactivate and reupload processes. One of `DISABLED`, `DROP` or `TRUNCATE` Default is `DISABLED`. */
-  cleanupPolicy?: CleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: CleanupPolicy | undefined;
   /** Database schema for service table Default: db name. Here created technical tables (__tm_keeper, __tm_gtid_keeper). */
   serviceDatabase?: string | undefined;
   /** List of security groups that the transfer associated with this endpoint should use */
@@ -611,7 +622,7 @@ export interface PostgresTarget {
   /** Password for database access. */
   password?: Secret | undefined;
   /** Cleanup policy for activate, reactivate and reupload processes. One of: DISABLED, DROP, TRUNCATE. Default is TRUNCATE */
-  cleanupPolicy?: CleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: CleanupPolicy | undefined;
   /** List of security groups that the transfer associated with this endpoint should use */
   securityGroups?: StringList | undefined;
   /** Whether can change table schema if schema changed on source */
@@ -628,7 +639,8 @@ export type ClickhouseCleanupPolicy =
   | "CLICKHOUSE_CLEANUP_POLICY_UNSPECIFIED"
   | "CLICKHOUSE_CLEANUP_POLICY_DISABLED"
   | "CLICKHOUSE_CLEANUP_POLICY_DROP"
-  | "CLICKHOUSE_CLEANUP_POLICY_TRUNCATE";
+  | "CLICKHOUSE_CLEANUP_POLICY_TRUNCATE"
+  | (string & {});
 export interface ClickhouseShardingColumnValueHash {
   /** The name of the column to calculate hash from */
   columnName?: string | undefined;
@@ -669,7 +681,7 @@ export interface ClickhouseTarget {
   /** Table renaming rules in target */
   altNames?: AltNameList | undefined;
   /** How to clean collections when activating the transfer. One of `CLICKHOUSE_CLEANUP_POLICY_DISABLED` or `CLICKHOUSE_CLEANUP_POLICY_DROP` */
-  cleanupPolicy?: ClickhouseCleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: ClickhouseCleanupPolicy | undefined;
   /** Shard selection rules for the data being transferred */
   sharding?: ClickhouseSharding | undefined;
   /** Whether can change table schema if schema changed on source */
@@ -682,11 +694,13 @@ export interface ClickhouseTarget {
 export type YdbCleanupPolicy =
   | "YDB_CLEANUP_POLICY_UNSPECIFIED"
   | "YDB_CLEANUP_POLICY_DISABLED"
-  | "YDB_CLEANUP_POLICY_DROP";
+  | "YDB_CLEANUP_POLICY_DROP"
+  | (string & {});
 export type YdbDefaultCompression =
   | "YDB_DEFAULT_COMPRESSION_UNSPECIFIED"
   | "YDB_DEFAULT_COMPRESSION_DISABLED"
-  | "YDB_DEFAULT_COMPRESSION_LZ4";
+  | "YDB_DEFAULT_COMPRESSION_LZ4"
+  | (string & {});
 /** Settings specific to the YDB target endpoint */
 export interface YdbTarget {
   /** Database path in YDB where tables are stored. Example: `/ru/transfer_manager/prod/data-transfer` */
@@ -698,7 +712,7 @@ export interface YdbTarget {
   /** Service account ID for interaction with database */
   serviceAccountId?: string | undefined;
   /** Cleanup policy determine how to clean collections when activating the transfer. One of `YDB_CLEANUP_POLICY_DISABLED` or `YDB_CLEANUP_POLICY_DROP` */
-  cleanupPolicy?: YdbCleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: YdbCleanupPolicy | undefined;
   /** Identifier of the Yandex Cloud VPC subnetwork to user for accessing the database. If omitted, the server has to be accessible via Internet */
   subnetId?: string | undefined;
   /** Authentication key */
@@ -708,7 +722,7 @@ export interface YdbTarget {
   /** Whether a column-oriented (i.e. OLAP) tables should be created. Default is `false` (create row-oriented OLTP tables) */
   isTableColumnOriented?: boolean | undefined;
   /** Compression that will be used for default columns family on YDB table creation. One of `YDB_DEFAULT_COMPRESSION_UNSPECIFIED`, `YDB_DEFAULT_COMPRESSION_DISABLED`, `YDB_DEFAULT_COMPRESSION_LZ4` */
-  defaultCompression?: YdbDefaultCompression | (string & {}) | undefined;
+  defaultCompression?: YdbDefaultCompression | undefined;
   /** Whether can change table schema if schema changed on source */
   isSchemaMigrationDisabled?: boolean | undefined;
   authentication?: AuthenticationMethod | undefined;
@@ -771,7 +785,7 @@ export interface MongoTarget {
   /** Database name. If not empty, then all the data will be written to the database with the specified name; otherwise the database name is the same as in the source endpoint */
   database?: string | undefined;
   /** How to clean collections when activating the transfer. One of `DISABLED`, `DROP` or `TRUNCATE` */
-  cleanupPolicy?: CleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: CleanupPolicy | undefined;
   /** Identifier of the Yandex Cloud VPC subnetwork to user for accessing the database. If omitted, the server has to be accessible via Internet */
   subnetId?: string | undefined;
   /** List of security groups that the transfer associated with this endpoint should use */
@@ -781,10 +795,11 @@ export type MetrikaStreamType =
   | "METRIKA_STREAM_TYPE_UNSPECIFIED"
   | "METRIKA_STREAM_TYPE_HITS"
   | "METRIKA_STREAM_TYPE_VISITS"
-  | "METRIKA_STREAM_TYPE_HITS_V2";
+  | "METRIKA_STREAM_TYPE_HITS_V2"
+  | (string & {});
 export interface MetrikaStream {
   /** Stream type, one of: METRIKA_STREAM_TYPE_HITS, METRIKA_STREAM_TYPE_VISITS, METRIKA_STREAM_TYPE_HITS_V2 */
-  type?: MetrikaStreamType | (string & {}) | undefined;
+  type?: MetrikaStreamType | undefined;
   /** Column names */
   columns?: StringList | undefined;
 }
@@ -809,7 +824,7 @@ export interface YDSTarget {
   /** Save transaction order Not to split events queue into separate per-table queues. Incompatible with setting Topic prefix, only with Topic full name. */
   saveTxOrder?: boolean | undefined;
   /** Codec to use for output data compression. If not specified, no compression will be done Options: YDS_COMPRESSION_CODEC_RAW, YDS_COMPRESSION_CODEC_ZSTD, YDS_COMPRESSION_CODEC_GZIP */
-  compressionCodec?: YdsCompressionCodec | (string & {}) | undefined;
+  compressionCodec?: YdsCompressionCodec | undefined;
   /** Data serialization format */
   serializer?: Serializer | undefined;
   /** YDS Endpoint for dedicated db */

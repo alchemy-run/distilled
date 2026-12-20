@@ -388,6 +388,7 @@ export type PaymentMethodTypes =
   | "vipps"
   | "webpay"
   | "wechat_pay"
+  | "wero"
   | "whop_pay"
   | "yape"
   | "zip"
@@ -395,7 +396,7 @@ export type PaymentMethodTypes =
   | "unknown";
 /** How far the setup has got. **A 201 or 200 means we answered, not that the method was saved -- always branch on this.** `requires_action` -- the buyer has a step outstanding; hand `client_secret` to the elements or poll Retrieve setup status. `processing` -- the processor is deciding. `succeeded` -- the method is saved, and only this one means saved. `canceled` -- abandoned or refused; see `last_setup_error`. */
 export type SetupIntentStatus = "processing" | "succeeded" | "canceled" | "requires_action";
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. The setting requested for this setup, or `null` when unset. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. The setting requested for this setup, or `null` when unset. */
 export type SetupIntentThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -449,7 +450,7 @@ export interface SetupIntent {
   return_url: string | null;
   /** How far the setup has got. **A 201 or 200 means we answered, not that the method was saved -- always branch on this.** `requires_action` -- the buyer has a step outstanding; hand `client_secret` to the elements or poll Retrieve setup status. `processing` -- the processor is deciding. `succeeded` -- the method is saved, and only this one means saved. `canceled` -- abandoned or refused; see `last_setup_error`. */
   status: SetupIntentStatus;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. The setting requested for this setup, or `null` when unset. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. The setting requested for this setup, or `null` when unset. */
   three_ds_level: SetupIntentThreeDsLevel | null;
   /** True when the buyer completed 3D Secure while saving this payment method. */
   three_ds_verified: boolean;
@@ -462,7 +463,7 @@ export interface SetupIntent {
 export type CreateSetupIntentRequestMetadataMap = { [key: string]: string | undefined };
 /** What the saved payment method will pay for. Set to `ads_billing` to save a card that pays for Whop Ads on `account_id`. Whop Ads charges the card, so Whop Ads verifies it. This helps reduce security declines on ad payments. `ads_billing` requires `ad_campaign:create` on `account_id`. The buyer always completes a 3D Secure challenge. Omit it for any other payment method. */
 export type CreateSetupIntentRequestPurpose = "ads_billing";
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies to this setup only, and only while the buyer is present: ignored with `payment_method_id`, which re-verifies off session. Not available with `purpose: ads_billing`. Defaults to `frictionless_if_required`. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies to this setup only, and only while the buyer is present: ignored with `payment_method_id`, which re-verifies off session. Not available with `purpose: ads_billing`. Defaults to `frictionless_if_required`. */
 export type CreateSetupIntentRequestThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -486,7 +487,7 @@ export interface CreateSetupIntentRequest {
   purpose?: CreateSetupIntentRequestPurpose | (string & {}) | null | undefined;
   /** Where the buyer continues after completing an off-site step. An absolute https URL without credentials, at most 2,048 characters. */
   return_url?: string | null | undefined;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies to this setup only, and only while the buyer is present: ignored with `payment_method_id`, which re-verifies off session. Not available with `purpose: ads_billing`. Defaults to `frictionless_if_required`. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies to this setup only, and only while the buyer is present: ignored with `payment_method_id`, which re-verifies off session. Not available with `purpose: ads_billing`. Defaults to `frictionless_if_required`. */
   three_ds_level?: CreateSetupIntentRequestThreeDsLevel | (string & {}) | null | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;

@@ -2571,7 +2571,7 @@ function __c7(j: number): any {
           delimiter: S.optional(S.String.pipe(T.Query())),
           marker: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           showonly: S.optional(S.String.pipe(T.Query())),
           timeout: S.optional(S.Number.pipe(T.Query())),
           xMsClientRequestId: S.optional(S.String.pipe(T.Header("x-ms-client-request-id"))),

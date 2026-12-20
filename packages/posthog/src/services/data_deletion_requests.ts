@@ -64,7 +64,7 @@ export interface CreateDataDeletionRequestRequest {
   /** Client-generated identifier that makes request submission idempotent. */
   submission_id: string;
 }
-/** * `draft` - Draft * `pending` - Pending * `approved` - Approved * `in_progress` - In Progress * `queued` - Queued * `completed` - Completed * `failed` - Failed */
+/** * `draft` - Draft * `pending` - Pending * `approved` - Approved * `in_progress` - In Progress * `queued` - Queued * `completed` - Completed * `failed` - Failed * `canceling` - Canceling * `canceled` - Canceled */
 export type RequestStatusEnum =
   | "draft"
   | "pending"
@@ -72,7 +72,9 @@ export type RequestStatusEnum =
   | "in_progress"
   | "queued"
   | "completed"
-  | "failed";
+  | "failed"
+  | "canceling"
+  | "canceled";
 export type DataDeletionRequestVariablesValue = CreateDataDeletionRequestRequestVariablesValue;
 /** Submitted HogQL variable snapshot. */
 export type DataDeletionRequestVariablesMap = {
@@ -81,7 +83,7 @@ export type DataDeletionRequestVariablesMap = {
 export interface DataDeletionRequest {
   /** Deletion request identifier. */
   id: string;
-  /** Current deletion workflow status. * `draft` - Draft * `pending` - Pending * `approved` - Approved * `in_progress` - In Progress * `queued` - Queued * `completed` - Completed * `failed` - Failed */
+  /** Current deletion workflow status. * `draft` - Draft * `pending` - Pending * `approved` - Approved * `in_progress` - In Progress * `queued` - Queued * `completed` - Completed * `failed` - Failed * `canceling` - Canceling * `canceled` - Canceled */
   status: RequestStatusEnum;
   /** Submitted HogQL query snapshot. */
   query: string;

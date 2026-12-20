@@ -329,12 +329,15 @@ const xmlEscapes: Record<string, string> = {
   ">": "&gt;",
   '"': "&quot;",
   "'": "&apos;",
+  "\t": "&#x9;",
+  "\n": "&#xA;",
+  "\r": "&#xD;",
 };
 
 /**
- * Escape special XML characters in a string.
+ * Escape special XML characters in a string for element text and quoted attributes.
  */
-export const escapeXml = (s: string): string => s.replace(/[&<>"']/g, (c) => xmlEscapes[c]);
+export const escapeXml = (s: string): string => s.replace(/[&<>"'\t\n\r]/g, (c) => xmlEscapes[c]);
 
 // =============================================================================
 // XML Tag Helpers

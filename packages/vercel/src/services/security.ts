@@ -43,6 +43,23 @@ export class BadRequest
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class Conflict
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<Conflict>()("Conflict", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<Forbidden>()("Forbidden", {
@@ -94,6 +111,768 @@ export class PaymentRequired
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export interface ActivateTeamFirewallConfigRequest {
+  configVersion: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export type ActivateTeamFirewallConfigResponseBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface ActivateTeamFirewallConfigResponseBotIdRoutesItem {
+  id: string;
+  method: ActivateTeamFirewallConfigResponseBotIdRoutesItemMethod;
+  path: string;
+}
+export type ActivateTeamFirewallConfigResponseBotIdRoutesList =
+  Array<ActivateTeamFirewallConfigResponseBotIdRoutesItem>;
+export type ActivateTeamFirewallConfigResponseChangesItemCreatorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the change. Unset on changes recorded without a creator. */
+export interface ActivateTeamFirewallConfigResponseChangesItemCreator {
+  /** The principal's ID; for an integration, its configuration ID. */
+  id: string;
+  type: ActivateTeamFirewallConfigResponseChangesItemCreatorType;
+  /** The display name of an app or integration creator, when available. */
+  name?: string | undefined;
+}
+export interface ActivateTeamFirewallConfigResponseChangesItem {
+  /** Who made the change. Unset on changes recorded without a creator. */
+  creator?: ActivateTeamFirewallConfigResponseChangesItemCreator | undefined;
+}
+export type ActivateTeamFirewallConfigResponseChangesList =
+  Array<ActivateTeamFirewallConfigResponseChangesItem>;
+export type ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValueCase2List;
+export interface ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemOp;
+  type: ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemType;
+  value?:
+    | ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsList =
+  Array<ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem>;
+export interface ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItem {
+  conditions: ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsList;
+}
+export type ActivateTeamFirewallConfigResponseConditionsItemConditionGroupList =
+  Array<ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItem>;
+export interface ActivateTeamFirewallConfigResponseConditionsItem {
+  active: boolean;
+  conditionGroup: ActivateTeamFirewallConfigResponseConditionsItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+}
+export type ActivateTeamFirewallConfigResponseConditionsList =
+  Array<ActivateTeamFirewallConfigResponseConditionsItem>;
+export type ActivateTeamFirewallConfigResponseCrsGenAction = "deny" | "log";
+export interface ActivateTeamFirewallConfigResponseCrsGen {
+  action: ActivateTeamFirewallConfigResponseCrsGenAction;
+  active: boolean;
+}
+export type ActivateTeamFirewallConfigResponseCrsJavaAction = "deny" | "log";
+export interface ActivateTeamFirewallConfigResponseCrsJava {
+  action: ActivateTeamFirewallConfigResponseCrsJavaAction;
+  active: boolean;
+}
+export type ActivateTeamFirewallConfigResponseCrsLfiAction = "deny" | "log";
+export interface ActivateTeamFirewallConfigResponseCrsLfi {
+  action: ActivateTeamFirewallConfigResponseCrsLfiAction;
+  active: boolean;
+}
+export type ActivateTeamFirewallConfigResponseCrsMaAction = "deny" | "log";
+export interface ActivateTeamFirewallConfigResponseCrsMa {
+  action: ActivateTeamFirewallConfigResponseCrsMaAction;
+  active: boolean;
+}
+export type ActivateTeamFirewallConfigResponseCrsPhpAction = "deny" | "log";
+export interface ActivateTeamFirewallConfigResponseCrsPhp {
+  action: ActivateTeamFirewallConfigResponseCrsPhpAction;
+  active: boolean;
+}
+export type ActivateTeamFirewallConfigResponseCrsRceAction = "deny" | "log";
+export interface ActivateTeamFirewallConfigResponseCrsRce {
+  action: ActivateTeamFirewallConfigResponseCrsRceAction;
+  active: boolean;
+}
+export type ActivateTeamFirewallConfigResponseCrsRfiAction = "deny" | "log";
+export interface ActivateTeamFirewallConfigResponseCrsRfi {
+  action: ActivateTeamFirewallConfigResponseCrsRfiAction;
+  active: boolean;
+}
+export type ActivateTeamFirewallConfigResponseCrsSdAction = "deny" | "log";
+export interface ActivateTeamFirewallConfigResponseCrsSd {
+  action: ActivateTeamFirewallConfigResponseCrsSdAction;
+  active: boolean;
+}
+export type ActivateTeamFirewallConfigResponseCrsSfAction = "deny" | "log";
+export interface ActivateTeamFirewallConfigResponseCrsSf {
+  action: ActivateTeamFirewallConfigResponseCrsSfAction;
+  active: boolean;
+}
+export type ActivateTeamFirewallConfigResponseCrsSqliAction = "deny" | "log";
+export interface ActivateTeamFirewallConfigResponseCrsSqli {
+  action: ActivateTeamFirewallConfigResponseCrsSqliAction;
+  active: boolean;
+}
+export type ActivateTeamFirewallConfigResponseCrsXssAction = "deny" | "log";
+export interface ActivateTeamFirewallConfigResponseCrsXss {
+  action: ActivateTeamFirewallConfigResponseCrsXssAction;
+  active: boolean;
+}
+export interface ActivateTeamFirewallConfigResponseCrs {
+  gen: ActivateTeamFirewallConfigResponseCrsGen;
+  java: ActivateTeamFirewallConfigResponseCrsJava;
+  lfi: ActivateTeamFirewallConfigResponseCrsLfi;
+  ma: ActivateTeamFirewallConfigResponseCrsMa;
+  php: ActivateTeamFirewallConfigResponseCrsPhp;
+  rce: ActivateTeamFirewallConfigResponseCrsRce;
+  rfi: ActivateTeamFirewallConfigResponseCrsRfi;
+  sd: ActivateTeamFirewallConfigResponseCrsSd;
+  sf: ActivateTeamFirewallConfigResponseCrsSf;
+  sqli: ActivateTeamFirewallConfigResponseCrsSqli;
+  xss: ActivateTeamFirewallConfigResponseCrsXss;
+}
+export type ActivateTeamFirewallConfigResponseIpsItemAction =
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ActivateTeamFirewallConfigResponseIpsItem {
+  action: ActivateTeamFirewallConfigResponseIpsItemAction;
+  hostname: string;
+  id: string;
+  ip: string;
+  notes?: string | undefined;
+}
+export type ActivateTeamFirewallConfigResponseIpsList =
+  Array<ActivateTeamFirewallConfigResponseIpsItem>;
+export type ActivateTeamFirewallConfigResponseLogHeadersCase0List = Array<string>;
+export type ActivateTeamFirewallConfigResponseLogHeadersCase1 = "*";
+export type ActivateTeamFirewallConfigResponseLogHeaders =
+  | ActivateTeamFirewallConfigResponseLogHeadersCase0List
+  | ActivateTeamFirewallConfigResponseLogHeadersCase1;
+export type ActivateTeamFirewallConfigResponseManagedRulesAiBotsAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ActivateTeamFirewallConfigResponseManagedRulesAiBots {
+  action?: ActivateTeamFirewallConfigResponseManagedRulesAiBotsAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ActivateTeamFirewallConfigResponseManagedRulesBotProtectionAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ActivateTeamFirewallConfigResponseManagedRulesBotProtection {
+  action?: ActivateTeamFirewallConfigResponseManagedRulesBotProtectionAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ActivateTeamFirewallConfigResponseManagedRulesOwaspAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ActivateTeamFirewallConfigResponseManagedRulesOwasp {
+  action?: ActivateTeamFirewallConfigResponseManagedRulesOwaspAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ActivateTeamFirewallConfigResponseManagedRulesTrafficSourcesAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ActivateTeamFirewallConfigResponseManagedRulesTrafficSources {
+  action?: ActivateTeamFirewallConfigResponseManagedRulesTrafficSourcesAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ActivateTeamFirewallConfigResponseManagedRulesVercelRulesetAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ActivateTeamFirewallConfigResponseManagedRulesVercelRuleset {
+  action?: ActivateTeamFirewallConfigResponseManagedRulesVercelRulesetAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export interface ActivateTeamFirewallConfigResponseManagedRules {
+  ai_bots?: ActivateTeamFirewallConfigResponseManagedRulesAiBots | undefined;
+  bot_protection?: ActivateTeamFirewallConfigResponseManagedRulesBotProtection | undefined;
+  owasp?: ActivateTeamFirewallConfigResponseManagedRulesOwasp | undefined;
+  traffic_sources?: ActivateTeamFirewallConfigResponseManagedRulesTrafficSources | undefined;
+  vercel_ruleset?: ActivateTeamFirewallConfigResponseManagedRulesVercelRuleset | undefined;
+}
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeadersCase1 = "*";
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeaders =
+  | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeadersCase0List
+  | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeadersCase1;
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimit {
+  action?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitAlgo;
+  keys: ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export interface ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect {
+  location: string;
+  permanent: boolean;
+}
+export interface ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigate {
+  action: ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeaders | undefined;
+  rateLimit?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ActivateTeamFirewallConfigResponseRulesItemCase0Action {
+  mitigate?: ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigate | undefined;
+}
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemValueCase2List;
+export interface ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemOp;
+  type: ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemType;
+  value?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsList =
+  Array<ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItem>;
+export interface ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItem {
+  conditions: ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsList;
+}
+export type ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupList =
+  Array<ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItem>;
+export interface ActivateTeamFirewallConfigResponseRulesItemCase0 {
+  action: ActivateTeamFirewallConfigResponseRulesItemCase0Action;
+  active: boolean;
+  conditionGroup: ActivateTeamFirewallConfigResponseRulesItemCase0ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: unknown | null;
+}
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeadersCase1 = "*";
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeaders =
+  | ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeadersCase0List
+  | ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeadersCase1;
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimit {
+  action?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitAlgo;
+  keys: ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigate {
+  action: ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeaders | undefined;
+  rateLimit?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ActivateTeamFirewallConfigResponseRulesItemCase1Action {
+  mitigate?: ActivateTeamFirewallConfigResponseRulesItemCase1ActionMitigate | undefined;
+}
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemValueCase2List;
+export interface ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemOp;
+  type: ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemType;
+  value?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsList =
+  Array<ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItem>;
+export interface ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItem {
+  conditions: ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsList;
+}
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupList =
+  Array<ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItem>;
+export type ActivateTeamFirewallConfigResponseRulesItemCase1ValidationErrorsList = Array<string>;
+export interface ActivateTeamFirewallConfigResponseRulesItemCase1 {
+  action: ActivateTeamFirewallConfigResponseRulesItemCase1Action;
+  active: boolean;
+  conditionGroup: ActivateTeamFirewallConfigResponseRulesItemCase1ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: ActivateTeamFirewallConfigResponseRulesItemCase1ValidationErrorsList;
+}
+export type ActivateTeamFirewallConfigResponseRulesItem =
+  | ActivateTeamFirewallConfigResponseRulesItemCase0
+  | ActivateTeamFirewallConfigResponseRulesItemCase1;
+export type ActivateTeamFirewallConfigResponseRulesList =
+  Array<ActivateTeamFirewallConfigResponseRulesItem>;
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List;
+export interface ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemOp;
+  type: ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemType;
+  value?:
+    | ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsList =
+  Array<ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItem>;
+export interface ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItem {
+  conditions: ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsList;
+}
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupList =
+  Array<ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItem>;
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeadersCase1 = "*";
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeaders =
+  | ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeadersCase0List
+  | ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeadersCase1;
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimit {
+  action?:
+    | ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitAlgo;
+  keys: ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigate {
+  action: ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ActivateTeamFirewallConfigResponseRulesetsCase0ItemAction {
+  mitigate?: ActivateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigate | undefined;
+}
+export interface ActivateTeamFirewallConfigResponseRulesetsCase0Item {
+  active: boolean;
+  conditionGroup: ActivateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  action?: ActivateTeamFirewallConfigResponseRulesetsCase0ItemAction | undefined;
+}
+export type ActivateTeamFirewallConfigResponseRulesetsCase0List =
+  Array<ActivateTeamFirewallConfigResponseRulesetsCase0Item>;
+export type ActivateTeamFirewallConfigResponseRulesetsCase1ValueAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ActivateTeamFirewallConfigResponseRulesetsCase1ValueLogHeadersCase0List = Array<string>;
+export type ActivateTeamFirewallConfigResponseRulesetsCase1ValueLogHeadersCase1 = "*";
+export type ActivateTeamFirewallConfigResponseRulesetsCase1ValueLogHeaders =
+  | ActivateTeamFirewallConfigResponseRulesetsCase1ValueLogHeadersCase0List
+  | ActivateTeamFirewallConfigResponseRulesetsCase1ValueLogHeadersCase1;
+export type ActivateTeamFirewallConfigResponseRulesetsCase1ValueRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ActivateTeamFirewallConfigResponseRulesetsCase1ValueRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ActivateTeamFirewallConfigResponseRulesetsCase1ValueRateLimitKeysList = Array<string>;
+export interface ActivateTeamFirewallConfigResponseRulesetsCase1ValueRateLimit {
+  action?: ActivateTeamFirewallConfigResponseRulesetsCase1ValueRateLimitAction | null | undefined;
+  algo: ActivateTeamFirewallConfigResponseRulesetsCase1ValueRateLimitAlgo;
+  keys: ActivateTeamFirewallConfigResponseRulesetsCase1ValueRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ActivateTeamFirewallConfigResponseRulesetsCase1ValueRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ActivateTeamFirewallConfigResponseRulesetsCase1Value {
+  action: ActivateTeamFirewallConfigResponseRulesetsCase1ValueAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: ActivateTeamFirewallConfigResponseRulesetsCase1ValueLogHeaders | undefined;
+  rateLimit?: ActivateTeamFirewallConfigResponseRulesetsCase1ValueRateLimit | null | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export type ActivateTeamFirewallConfigResponseRulesetsCase1Map = {
+  [key: string]: ActivateTeamFirewallConfigResponseRulesetsCase1Value | undefined;
+};
+export type ActivateTeamFirewallConfigResponseRulesets =
+  | ActivateTeamFirewallConfigResponseRulesetsCase0List
+  | ActivateTeamFirewallConfigResponseRulesetsCase1Map;
+export interface ActivateTeamFirewallConfigResponse {
+  botIdEnabled?: boolean | undefined;
+  botIdRoutes?: ActivateTeamFirewallConfigResponseBotIdRoutesList | undefined;
+  changes: ActivateTeamFirewallConfigResponseChangesList;
+  conditions?: ActivateTeamFirewallConfigResponseConditionsList | undefined;
+  crs?: ActivateTeamFirewallConfigResponseCrs | undefined;
+  firewallEnabled: boolean;
+  id: string;
+  ips: ActivateTeamFirewallConfigResponseIpsList;
+  logHeaders?: ActivateTeamFirewallConfigResponseLogHeaders | undefined;
+  managedRules?: ActivateTeamFirewallConfigResponseManagedRules | undefined;
+  ownerId: string;
+  projectKey: string;
+  rules: ActivateTeamFirewallConfigResponseRulesList;
+  rulesets?: ActivateTeamFirewallConfigResponseRulesets | undefined;
+  updatedAt: string;
+  version: number;
+}
 export interface AddBypassIpRequest {
   projectId: string;
   /** The Team identifier to perform the request on behalf of. */
@@ -148,6 +927,560 @@ export interface AddBypassIpResponseBodyCase1 {
 }
 export type AddBypassIpResponseBody = AddBypassIpResponseBodyCase0 | AddBypassIpResponseBodyCase1;
 export type AddBypassIpResponse = AddBypassIpResponseBody;
+export type ApprovePageIntegrityItemRequestBodyCase0Kind = "script";
+export type ApprovePageIntegrityItemRequestBodyCase0Scope = "all" | "preview";
+export interface ApprovePageIntegrityItemRequestBodyCase0 {
+  kind: ApprovePageIntegrityItemRequestBodyCase0Kind;
+  id: string;
+  justification: string;
+  scope?: ApprovePageIntegrityItemRequestBodyCase0Scope | (string & {}) | undefined;
+}
+export type ApprovePageIntegrityItemRequestBodyCase1Kind = "header";
+export interface ApprovePageIntegrityItemRequestBodyCase1 {
+  kind: ApprovePageIntegrityItemRequestBodyCase1Kind;
+  id: string;
+  justification: string;
+  hash: string;
+}
+export type ApprovePageIntegrityItemRequestBodyCase2Kind = "connectSrc";
+export type ApprovePageIntegrityItemRequestBodyCase2AllowlistScope = "origin" | "url";
+export type ApprovePageIntegrityItemRequestBodyCase2Scope = "all" | "preview";
+export interface ApprovePageIntegrityItemRequestBodyCase2 {
+  kind: ApprovePageIntegrityItemRequestBodyCase2Kind;
+  id: string;
+  justification: string;
+  allowlistScope?:
+    | ApprovePageIntegrityItemRequestBodyCase2AllowlistScope
+    | (string & {})
+    | undefined;
+  scope?: ApprovePageIntegrityItemRequestBodyCase2Scope | (string & {}) | undefined;
+}
+export type ApprovePageIntegrityItemRequestBody =
+  | ApprovePageIntegrityItemRequestBodyCase0
+  | ApprovePageIntegrityItemRequestBodyCase1
+  | ApprovePageIntegrityItemRequestBodyCase2;
+export interface ApprovePageIntegrityItemRequest {
+  projectId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  body: ApprovePageIntegrityItemRequestBody;
+}
+export type ApprovePageIntegrityItemResponseBodyCase0ApprovalScope = "all" | "preview";
+export type ApprovePageIntegrityItemResponseBodyCase0Kind = "script";
+/** The type of the actor. */
+export type ApprovePageIntegrityItemResponseBodyCase0ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ApprovePageIntegrityItemResponseBodyCase0Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ApprovePageIntegrityItemResponseBodyCase0ModifierType;
+}
+export type ApprovePageIntegrityItemResponseBodyCase0Status = "approved" | "rejected";
+export interface ApprovePageIntegrityItemResponseBodyCase0 {
+  approvalScope?: ApprovePageIntegrityItemResponseBodyCase0ApprovalScope | undefined;
+  id: string;
+  justification: string | null;
+  kind: ApprovePageIntegrityItemResponseBodyCase0Kind;
+  modifiedBy: string;
+  modifier?: ApprovePageIntegrityItemResponseBodyCase0Modifier | undefined;
+  status: ApprovePageIntegrityItemResponseBodyCase0Status;
+}
+export type ApprovePageIntegrityItemResponseBodyCase1Kind = "header";
+/** The type of the actor. */
+export type ApprovePageIntegrityItemResponseBodyCase1ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ApprovePageIntegrityItemResponseBodyCase1Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ApprovePageIntegrityItemResponseBodyCase1ModifierType;
+}
+export type ApprovePageIntegrityItemResponseBodyCase1Status = "approved" | "rejected";
+export interface ApprovePageIntegrityItemResponseBodyCase1 {
+  hash: string;
+  id: string;
+  justification?: string | null | undefined;
+  kind: ApprovePageIntegrityItemResponseBodyCase1Kind;
+  modifiedBy: string | null;
+  modifier?: ApprovePageIntegrityItemResponseBodyCase1Modifier | undefined;
+  status: ApprovePageIntegrityItemResponseBodyCase1Status;
+}
+export type ApprovePageIntegrityItemResponseBodyCase2AllowlistScope = "origin" | "url";
+export type ApprovePageIntegrityItemResponseBodyCase2ApprovalScope = "all" | "preview";
+export type ApprovePageIntegrityItemResponseBodyCase2Kind = "connectSrc";
+/** The type of the actor. */
+export type ApprovePageIntegrityItemResponseBodyCase2ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ApprovePageIntegrityItemResponseBodyCase2Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ApprovePageIntegrityItemResponseBodyCase2ModifierType;
+}
+export type ApprovePageIntegrityItemResponseBodyCase2Status = "approved" | "rejected";
+export interface ApprovePageIntegrityItemResponseBodyCase2 {
+  allowlistScope: ApprovePageIntegrityItemResponseBodyCase2AllowlistScope;
+  approvalScope?: ApprovePageIntegrityItemResponseBodyCase2ApprovalScope | undefined;
+  id: string;
+  justification: string | null;
+  kind: ApprovePageIntegrityItemResponseBodyCase2Kind;
+  modifiedBy: string;
+  modifier?: ApprovePageIntegrityItemResponseBodyCase2Modifier | undefined;
+  status: ApprovePageIntegrityItemResponseBodyCase2Status;
+}
+export type ApprovePageIntegrityItemResponseBody =
+  | ApprovePageIntegrityItemResponseBodyCase0
+  | ApprovePageIntegrityItemResponseBodyCase1
+  | ApprovePageIntegrityItemResponseBodyCase2;
+export type ApprovePageIntegrityItemResponse = ApprovePageIntegrityItemResponseBody;
+export type BatchApprovePageIntegrityItemsRequestBodyCase0Kind = "script";
+export interface BatchApprovePageIntegrityItemsRequestBodyCase0ItemsItem {
+  id: string;
+}
+export type BatchApprovePageIntegrityItemsRequestBodyCase0ItemsList =
+  Array<BatchApprovePageIntegrityItemsRequestBodyCase0ItemsItem>;
+export type BatchApprovePageIntegrityItemsRequestBodyCase0Scope = "all" | "preview";
+export interface BatchApprovePageIntegrityItemsRequestBodyCase0 {
+  kind: BatchApprovePageIntegrityItemsRequestBodyCase0Kind;
+  justification: string;
+  items: BatchApprovePageIntegrityItemsRequestBodyCase0ItemsList;
+  scope?: BatchApprovePageIntegrityItemsRequestBodyCase0Scope | (string & {}) | undefined;
+}
+export type BatchApprovePageIntegrityItemsRequestBodyCase1Kind = "header";
+export interface BatchApprovePageIntegrityItemsRequestBodyCase1ItemsItem {
+  id: string;
+  hash: string;
+}
+export type BatchApprovePageIntegrityItemsRequestBodyCase1ItemsList =
+  Array<BatchApprovePageIntegrityItemsRequestBodyCase1ItemsItem>;
+export interface BatchApprovePageIntegrityItemsRequestBodyCase1 {
+  kind: BatchApprovePageIntegrityItemsRequestBodyCase1Kind;
+  justification: string;
+  items: BatchApprovePageIntegrityItemsRequestBodyCase1ItemsList;
+}
+export type BatchApprovePageIntegrityItemsRequestBodyCase2Kind = "connectSrc";
+export type BatchApprovePageIntegrityItemsRequestBodyCase2ItemsItemAllowlistScope =
+  | "origin"
+  | "url";
+export interface BatchApprovePageIntegrityItemsRequestBodyCase2ItemsItem {
+  id: string;
+  allowlistScope?:
+    | BatchApprovePageIntegrityItemsRequestBodyCase2ItemsItemAllowlistScope
+    | (string & {})
+    | undefined;
+}
+export type BatchApprovePageIntegrityItemsRequestBodyCase2ItemsList =
+  Array<BatchApprovePageIntegrityItemsRequestBodyCase2ItemsItem>;
+export type BatchApprovePageIntegrityItemsRequestBodyCase2Scope = "all" | "preview";
+export interface BatchApprovePageIntegrityItemsRequestBodyCase2 {
+  kind: BatchApprovePageIntegrityItemsRequestBodyCase2Kind;
+  justification: string;
+  items: BatchApprovePageIntegrityItemsRequestBodyCase2ItemsList;
+  scope?: BatchApprovePageIntegrityItemsRequestBodyCase2Scope | (string & {}) | undefined;
+}
+export type BatchApprovePageIntegrityItemsRequestBody =
+  | BatchApprovePageIntegrityItemsRequestBodyCase0
+  | BatchApprovePageIntegrityItemsRequestBodyCase1
+  | BatchApprovePageIntegrityItemsRequestBodyCase2;
+export interface BatchApprovePageIntegrityItemsRequest {
+  projectId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  body: BatchApprovePageIntegrityItemsRequestBody;
+}
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase0ApprovalScope = "all" | "preview";
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase0Kind = "script";
+/** The type of the actor. */
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase0ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the decision. */
+export interface BatchApprovePageIntegrityItemsResponseResultsItemCase0Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: BatchApprovePageIntegrityItemsResponseResultsItemCase0ModifierType;
+}
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase0Status = "approved" | "rejected";
+/** Index-aligned with the request's items. */
+export interface BatchApprovePageIntegrityItemsResponseResultsItemCase0 {
+  approvalScope?: BatchApprovePageIntegrityItemsResponseResultsItemCase0ApprovalScope | undefined;
+  id: string;
+  justification: string | null;
+  kind: BatchApprovePageIntegrityItemsResponseResultsItemCase0Kind;
+  modifiedBy: string;
+  /** Who made the decision. */
+  modifier: BatchApprovePageIntegrityItemsResponseResultsItemCase0Modifier;
+  status: BatchApprovePageIntegrityItemsResponseResultsItemCase0Status;
+}
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase1Kind = "header";
+/** The type of the actor. */
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase1ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the decision. */
+export interface BatchApprovePageIntegrityItemsResponseResultsItemCase1Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: BatchApprovePageIntegrityItemsResponseResultsItemCase1ModifierType;
+}
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase1Status = "approved" | "rejected";
+/** Index-aligned with the request's items. */
+export interface BatchApprovePageIntegrityItemsResponseResultsItemCase1 {
+  hash: string;
+  id: string;
+  justification?: string | null | undefined;
+  kind: BatchApprovePageIntegrityItemsResponseResultsItemCase1Kind;
+  modifiedBy: string | null;
+  /** Who made the decision. */
+  modifier?: BatchApprovePageIntegrityItemsResponseResultsItemCase1Modifier | undefined;
+  status: BatchApprovePageIntegrityItemsResponseResultsItemCase1Status;
+}
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase2AllowlistScope = "origin" | "url";
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase2ApprovalScope = "all" | "preview";
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase2Kind = "connectSrc";
+/** The type of the actor. */
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase2ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the decision. */
+export interface BatchApprovePageIntegrityItemsResponseResultsItemCase2Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: BatchApprovePageIntegrityItemsResponseResultsItemCase2ModifierType;
+}
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase2Status = "approved" | "rejected";
+/** Index-aligned with the request's items. */
+export interface BatchApprovePageIntegrityItemsResponseResultsItemCase2 {
+  allowlistScope: BatchApprovePageIntegrityItemsResponseResultsItemCase2AllowlistScope;
+  approvalScope?: BatchApprovePageIntegrityItemsResponseResultsItemCase2ApprovalScope | undefined;
+  id: string;
+  justification: string | null;
+  kind: BatchApprovePageIntegrityItemsResponseResultsItemCase2Kind;
+  modifiedBy: string;
+  /** Who made the decision. */
+  modifier: BatchApprovePageIntegrityItemsResponseResultsItemCase2Modifier;
+  status: BatchApprovePageIntegrityItemsResponseResultsItemCase2Status;
+}
+export type BatchApprovePageIntegrityItemsResponseResultsItemCase3ErrorCode =
+  | "conflict"
+  | "internal_server_error"
+  | "invalid_state"
+  | "not_found";
+export interface BatchApprovePageIntegrityItemsResponseResultsItemCase3Error {
+  code: BatchApprovePageIntegrityItemsResponseResultsItemCase3ErrorCode;
+  message: string;
+}
+/** Index-aligned with the request's items. */
+export interface BatchApprovePageIntegrityItemsResponseResultsItemCase3 {
+  error: BatchApprovePageIntegrityItemsResponseResultsItemCase3Error;
+  id: string;
+}
+export type BatchApprovePageIntegrityItemsResponseResultsItem =
+  | BatchApprovePageIntegrityItemsResponseResultsItemCase0
+  | BatchApprovePageIntegrityItemsResponseResultsItemCase1
+  | BatchApprovePageIntegrityItemsResponseResultsItemCase2
+  | BatchApprovePageIntegrityItemsResponseResultsItemCase3;
+/** Index-aligned with the request's items. */
+export type BatchApprovePageIntegrityItemsResponseResultsList =
+  Array<BatchApprovePageIntegrityItemsResponseResultsItem>;
+export interface BatchApprovePageIntegrityItemsResponse {
+  failed: number;
+  /** Index-aligned with the request's items. */
+  results: BatchApprovePageIntegrityItemsResponseResultsList;
+  succeeded: number;
+}
+export type BatchDeletePageIntegrityItemsRequestBodyCase0Kind = "script";
+export type BatchDeletePageIntegrityItemsRequestBodyCase0ItemsItem =
+  BatchApprovePageIntegrityItemsRequestBodyCase0ItemsItem;
+export type BatchDeletePageIntegrityItemsRequestBodyCase0ItemsList =
+  Array<BatchApprovePageIntegrityItemsRequestBodyCase0ItemsItem>;
+export interface BatchDeletePageIntegrityItemsRequestBodyCase0 {
+  kind: BatchDeletePageIntegrityItemsRequestBodyCase0Kind;
+  items: BatchDeletePageIntegrityItemsRequestBodyCase0ItemsList;
+}
+export type BatchDeletePageIntegrityItemsRequestBodyCase1Kind = "header";
+export type BatchDeletePageIntegrityItemsRequestBodyCase1ItemsItem =
+  BatchApprovePageIntegrityItemsRequestBodyCase0ItemsItem;
+export type BatchDeletePageIntegrityItemsRequestBodyCase1ItemsList =
+  Array<BatchApprovePageIntegrityItemsRequestBodyCase0ItemsItem>;
+export interface BatchDeletePageIntegrityItemsRequestBodyCase1 {
+  kind: BatchDeletePageIntegrityItemsRequestBodyCase1Kind;
+  items: BatchDeletePageIntegrityItemsRequestBodyCase1ItemsList;
+}
+export type BatchDeletePageIntegrityItemsRequestBodyCase2Kind = "connectSrc";
+export type BatchDeletePageIntegrityItemsRequestBodyCase2ItemsItem =
+  BatchApprovePageIntegrityItemsRequestBodyCase0ItemsItem;
+export type BatchDeletePageIntegrityItemsRequestBodyCase2ItemsList =
+  Array<BatchApprovePageIntegrityItemsRequestBodyCase0ItemsItem>;
+export interface BatchDeletePageIntegrityItemsRequestBodyCase2 {
+  kind: BatchDeletePageIntegrityItemsRequestBodyCase2Kind;
+  items: BatchDeletePageIntegrityItemsRequestBodyCase2ItemsList;
+}
+export type BatchDeletePageIntegrityItemsRequestBody =
+  | BatchDeletePageIntegrityItemsRequestBodyCase0
+  | BatchDeletePageIntegrityItemsRequestBodyCase1
+  | BatchDeletePageIntegrityItemsRequestBodyCase2;
+export interface BatchDeletePageIntegrityItemsRequest {
+  projectId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  body: BatchDeletePageIntegrityItemsRequestBody;
+}
+export type BatchDeletePageIntegrityItemsResponseResultsItemErrorCode =
+  | "conflict"
+  | "internal_server_error"
+  | "invalid_state"
+  | "not_found";
+export interface BatchDeletePageIntegrityItemsResponseResultsItemError {
+  code: BatchDeletePageIntegrityItemsResponseResultsItemErrorCode;
+  message: string;
+}
+/** Index-aligned with the request's items; `error` is set when the item failed. */
+export interface BatchDeletePageIntegrityItemsResponseResultsItem {
+  error?: BatchDeletePageIntegrityItemsResponseResultsItemError | undefined;
+  id: string;
+}
+/** Index-aligned with the request's items; `error` is set when the item failed. */
+export type BatchDeletePageIntegrityItemsResponseResultsList =
+  Array<BatchDeletePageIntegrityItemsResponseResultsItem>;
+export interface BatchDeletePageIntegrityItemsResponse {
+  failed: number;
+  /** Index-aligned with the request's items; `error` is set when the item failed. */
+  results: BatchDeletePageIntegrityItemsResponseResultsList;
+  succeeded: number;
+}
+export type BatchRejectPageIntegrityItemsRequestBodyCase0Kind = "script";
+export type BatchRejectPageIntegrityItemsRequestBodyCase0ItemsItem =
+  BatchApprovePageIntegrityItemsRequestBodyCase0ItemsItem;
+export type BatchRejectPageIntegrityItemsRequestBodyCase0ItemsList =
+  Array<BatchApprovePageIntegrityItemsRequestBodyCase0ItemsItem>;
+export interface BatchRejectPageIntegrityItemsRequestBodyCase0 {
+  kind: BatchRejectPageIntegrityItemsRequestBodyCase0Kind;
+  justification?: string | undefined;
+  items: BatchRejectPageIntegrityItemsRequestBodyCase0ItemsList;
+}
+export type BatchRejectPageIntegrityItemsRequestBodyCase1Kind = "header";
+export type BatchRejectPageIntegrityItemsRequestBodyCase1ItemsItem =
+  BatchApprovePageIntegrityItemsRequestBodyCase1ItemsItem;
+export type BatchRejectPageIntegrityItemsRequestBodyCase1ItemsList =
+  Array<BatchApprovePageIntegrityItemsRequestBodyCase1ItemsItem>;
+export interface BatchRejectPageIntegrityItemsRequestBodyCase1 {
+  kind: BatchRejectPageIntegrityItemsRequestBodyCase1Kind;
+  justification?: string | undefined;
+  items: BatchRejectPageIntegrityItemsRequestBodyCase1ItemsList;
+}
+export type BatchRejectPageIntegrityItemsRequestBodyCase2Kind = "connectSrc";
+export type BatchRejectPageIntegrityItemsRequestBodyCase2ItemsItemAllowlistScope = "origin" | "url";
+export interface BatchRejectPageIntegrityItemsRequestBodyCase2ItemsItem {
+  id: string;
+  allowlistScope?:
+    | BatchRejectPageIntegrityItemsRequestBodyCase2ItemsItemAllowlistScope
+    | (string & {})
+    | undefined;
+}
+export type BatchRejectPageIntegrityItemsRequestBodyCase2ItemsList =
+  Array<BatchRejectPageIntegrityItemsRequestBodyCase2ItemsItem>;
+export interface BatchRejectPageIntegrityItemsRequestBodyCase2 {
+  kind: BatchRejectPageIntegrityItemsRequestBodyCase2Kind;
+  justification?: string | undefined;
+  items: BatchRejectPageIntegrityItemsRequestBodyCase2ItemsList;
+}
+export type BatchRejectPageIntegrityItemsRequestBody =
+  | BatchRejectPageIntegrityItemsRequestBodyCase0
+  | BatchRejectPageIntegrityItemsRequestBodyCase1
+  | BatchRejectPageIntegrityItemsRequestBodyCase2;
+export interface BatchRejectPageIntegrityItemsRequest {
+  projectId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  body: BatchRejectPageIntegrityItemsRequestBody;
+}
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase0ApprovalScope = "all" | "preview";
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase0Kind = "script";
+/** The type of the actor. */
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase0ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the decision. */
+export interface BatchRejectPageIntegrityItemsResponseResultsItemCase0Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: BatchRejectPageIntegrityItemsResponseResultsItemCase0ModifierType;
+}
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase0Status = "approved" | "rejected";
+/** Index-aligned with the request's items. */
+export interface BatchRejectPageIntegrityItemsResponseResultsItemCase0 {
+  approvalScope?: BatchRejectPageIntegrityItemsResponseResultsItemCase0ApprovalScope | undefined;
+  id: string;
+  justification: string | null;
+  kind: BatchRejectPageIntegrityItemsResponseResultsItemCase0Kind;
+  modifiedBy: string;
+  /** Who made the decision. */
+  modifier: BatchRejectPageIntegrityItemsResponseResultsItemCase0Modifier;
+  status: BatchRejectPageIntegrityItemsResponseResultsItemCase0Status;
+}
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase1Kind = "header";
+/** The type of the actor. */
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase1ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the decision. */
+export interface BatchRejectPageIntegrityItemsResponseResultsItemCase1Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: BatchRejectPageIntegrityItemsResponseResultsItemCase1ModifierType;
+}
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase1Status = "approved" | "rejected";
+/** Index-aligned with the request's items. */
+export interface BatchRejectPageIntegrityItemsResponseResultsItemCase1 {
+  hash: string;
+  id: string;
+  justification?: string | null | undefined;
+  kind: BatchRejectPageIntegrityItemsResponseResultsItemCase1Kind;
+  modifiedBy: string | null;
+  /** Who made the decision. */
+  modifier?: BatchRejectPageIntegrityItemsResponseResultsItemCase1Modifier | undefined;
+  status: BatchRejectPageIntegrityItemsResponseResultsItemCase1Status;
+}
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase2AllowlistScope = "origin" | "url";
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase2ApprovalScope = "all" | "preview";
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase2Kind = "connectSrc";
+/** The type of the actor. */
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase2ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the decision. */
+export interface BatchRejectPageIntegrityItemsResponseResultsItemCase2Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: BatchRejectPageIntegrityItemsResponseResultsItemCase2ModifierType;
+}
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase2Status = "approved" | "rejected";
+/** Index-aligned with the request's items. */
+export interface BatchRejectPageIntegrityItemsResponseResultsItemCase2 {
+  allowlistScope: BatchRejectPageIntegrityItemsResponseResultsItemCase2AllowlistScope;
+  approvalScope?: BatchRejectPageIntegrityItemsResponseResultsItemCase2ApprovalScope | undefined;
+  id: string;
+  justification: string | null;
+  kind: BatchRejectPageIntegrityItemsResponseResultsItemCase2Kind;
+  modifiedBy: string;
+  /** Who made the decision. */
+  modifier: BatchRejectPageIntegrityItemsResponseResultsItemCase2Modifier;
+  status: BatchRejectPageIntegrityItemsResponseResultsItemCase2Status;
+}
+export type BatchRejectPageIntegrityItemsResponseResultsItemCase3ErrorCode =
+  | "conflict"
+  | "internal_server_error"
+  | "invalid_state"
+  | "not_found";
+export interface BatchRejectPageIntegrityItemsResponseResultsItemCase3Error {
+  code: BatchRejectPageIntegrityItemsResponseResultsItemCase3ErrorCode;
+  message: string;
+}
+/** Index-aligned with the request's items. */
+export interface BatchRejectPageIntegrityItemsResponseResultsItemCase3 {
+  error: BatchRejectPageIntegrityItemsResponseResultsItemCase3Error;
+  id: string;
+}
+export type BatchRejectPageIntegrityItemsResponseResultsItem =
+  | BatchRejectPageIntegrityItemsResponseResultsItemCase0
+  | BatchRejectPageIntegrityItemsResponseResultsItemCase1
+  | BatchRejectPageIntegrityItemsResponseResultsItemCase2
+  | BatchRejectPageIntegrityItemsResponseResultsItemCase3;
+/** Index-aligned with the request's items. */
+export type BatchRejectPageIntegrityItemsResponseResultsList =
+  Array<BatchRejectPageIntegrityItemsResponseResultsItem>;
+export interface BatchRejectPageIntegrityItemsResponse {
+  failed: number;
+  /** Index-aligned with the request's items. */
+  results: BatchRejectPageIntegrityItemsResponseResultsList;
+  succeeded: number;
+}
+export interface ClearPageIntegrityInventoryRequest {
+  projectId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface ClearPageIntegrityInventoryResponseCleared {
+  connectSrcNormalizationRules: boolean;
+}
+export interface ClearPageIntegrityInventoryResponseDeleted {
+  connectSrc: number;
+  connectSrcOrigin: number;
+  connectSrcUserNormalizationRules: number;
+  header: number;
+  script: number;
+}
+export interface ClearPageIntegrityInventoryResponse {
+  cleared: ClearPageIntegrityInventoryResponseCleared;
+  deleted: ClearPageIntegrityInventoryResponseDeleted;
+  deletedCount: number;
+}
 export interface CreateSecurityFirewallConfigByConfigVersionActivateRequest {
   /** The deployed configVersion for the firewall configuration */
   configVersion: string;
@@ -496,10 +1829,8 @@ export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRule
   limit: number;
   window: number;
 }
-export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect {
-  location: string;
-  permanent: boolean;
-}
+export type CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigate {
   action: CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -512,7 +1843,7 @@ export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRule
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -641,7 +1972,7 @@ export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRule
   window: number;
 }
 export type CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase1ActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase1ActionMitigate {
   action: CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase1ActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -654,7 +1985,7 @@ export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRule
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -864,7 +2195,7 @@ export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRule
   window: number;
 }
 export type CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesetsCase0ItemActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesetsCase0ItemActionMitigate {
   action: CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesetsCase0ItemActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -877,7 +2208,7 @@ export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRule
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -934,7 +2265,7 @@ export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRule
   window: number;
 }
 export type CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesetsCase1ValueRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesetsCase1Value {
   action: CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesetsCase1ValueAction;
   actionDuration?: string | null | undefined;
@@ -947,7 +2278,7 @@ export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseRule
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -983,6 +2314,37 @@ export interface CreateSecurityFirewallConfigByConfigVersionActivateResponse {
   updatedAt: string;
   version: number;
 }
+export type DeletePageIntegrityResourceRequestType = "script" | "header" | "connectSrc";
+export interface DeletePageIntegrityResourceRequest {
+  projectId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  type: DeletePageIntegrityResourceRequestType | (string & {});
+  resourceUrl?: string | undefined;
+  headerName?: string | undefined;
+}
+export type DeletePageIntegrityResourceResponseBodyCase0Type = "script";
+export interface DeletePageIntegrityResourceResponseBodyCase0 {
+  resourceUrl: string;
+  type: DeletePageIntegrityResourceResponseBodyCase0Type;
+}
+export type DeletePageIntegrityResourceResponseBodyCase1Type = "header";
+export interface DeletePageIntegrityResourceResponseBodyCase1 {
+  headerName: string;
+  type: DeletePageIntegrityResourceResponseBodyCase1Type;
+}
+export type DeletePageIntegrityResourceResponseBodyCase2Type = "connectSrc";
+export interface DeletePageIntegrityResourceResponseBodyCase2 {
+  resourceUrl: string;
+  type: DeletePageIntegrityResourceResponseBodyCase2Type;
+}
+export type DeletePageIntegrityResourceResponseBody =
+  | DeletePageIntegrityResourceResponseBodyCase0
+  | DeletePageIntegrityResourceResponseBodyCase1
+  | DeletePageIntegrityResourceResponseBodyCase2;
+export type DeletePageIntegrityResourceResponse = DeletePageIntegrityResourceResponseBody;
 export interface DeleteSecurityFirewallConfigRequest {
   /** The deployed configVersion for the firewall configuration */
   configVersion: string;
@@ -993,6 +2355,15 @@ export interface DeleteSecurityFirewallConfigRequest {
 }
 export type DeleteSecurityFirewallConfigResponseBody = "";
 export type DeleteSecurityFirewallConfigResponse = DeleteSecurityFirewallConfigResponseBody;
+export interface DeleteTeamFirewallConfigRequest {
+  configVersion: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export type DeleteTeamFirewallConfigResponseBody = "";
+export type DeleteTeamFirewallConfigResponse = DeleteTeamFirewallConfigResponseBody;
 export interface GenerateFirewallRuleRequest {
   projectId?: string | undefined;
   /** The Team identifier to perform the request on behalf of. */
@@ -1009,13 +2380,13 @@ export interface GenerateFirewallRuleResponseRuleActionMitigateRateLimit {
   window: number;
 }
 export type GenerateFirewallRuleResponseRuleActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GenerateFirewallRuleResponseRuleActionMitigate {
   action: string;
   actionDuration?: string | null | undefined;
   rateLimit?: GenerateFirewallRuleResponseRuleActionMitigateRateLimit | null | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -1061,43 +2432,40 @@ export interface GetActiveAttackStatusRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export interface GetActiveAttackStatusResponseBodyCase1AnomaliesItemAffectedHostMapValueAnomalyAlertsValue {
+export interface GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValueAnomalyAlertsValue {
   at_minute: string;
   avg_requests: number;
   stddev_requests: number;
   total_requests_minute: number;
   zscore: number;
 }
-export type GetActiveAttackStatusResponseBodyCase1AnomaliesItemAffectedHostMapValueAnomalyAlertsMap =
-  {
-    [key: string]:
-      | GetActiveAttackStatusResponseBodyCase1AnomaliesItemAffectedHostMapValueAnomalyAlertsValue
-      | undefined;
-  };
-export interface GetActiveAttackStatusResponseBodyCase1AnomaliesItemAffectedHostMapValueDdosAlertsValue {
+export type GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValueAnomalyAlertsMap = {
+  [key: string]:
+    | GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValueAnomalyAlertsValue
+    | undefined;
+};
+export interface GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValueDdosAlertsValue {
   atMinute: string;
   totalReqs: number;
 }
-export type GetActiveAttackStatusResponseBodyCase1AnomaliesItemAffectedHostMapValueDdosAlertsMap = {
+export type GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValueDdosAlertsMap = {
   [key: string]:
-    | GetActiveAttackStatusResponseBodyCase1AnomaliesItemAffectedHostMapValueDdosAlertsValue
+    | GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValueDdosAlertsValue
     | undefined;
 };
-export interface GetActiveAttackStatusResponseBodyCase1AnomaliesItemAffectedHostMapValue {
+export interface GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValue {
   anomalyAlerts?:
-    | GetActiveAttackStatusResponseBodyCase1AnomaliesItemAffectedHostMapValueAnomalyAlertsMap
+    | GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValueAnomalyAlertsMap
     | undefined;
   ddosAlerts?:
-    | GetActiveAttackStatusResponseBodyCase1AnomaliesItemAffectedHostMapValueDdosAlertsMap
+    | GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValueDdosAlertsMap
     | undefined;
 }
-export type GetActiveAttackStatusResponseBodyCase1AnomaliesItemAffectedHostMapMap = {
-  [key: string]:
-    | GetActiveAttackStatusResponseBodyCase1AnomaliesItemAffectedHostMapValue
-    | undefined;
+export type GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapMap = {
+  [key: string]: GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValue | undefined;
 };
-export interface GetActiveAttackStatusResponseBodyCase1AnomaliesItem {
-  affectedHostMap: GetActiveAttackStatusResponseBodyCase1AnomaliesItemAffectedHostMapMap;
+export interface GetActiveAttackStatusResponseAnomaliesItem {
+  affectedHostMap: GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapMap;
   atMinute: number;
   endTime: number | null;
   ownerId: string;
@@ -1105,13 +2473,11 @@ export interface GetActiveAttackStatusResponseBodyCase1AnomaliesItem {
   startTime: number;
   state?: string | undefined;
 }
-export type GetActiveAttackStatusResponseBodyCase1AnomaliesList =
-  Array<GetActiveAttackStatusResponseBodyCase1AnomaliesItem>;
-export interface GetActiveAttackStatusResponseBodyCase1 {
-  anomalies: GetActiveAttackStatusResponseBodyCase1AnomaliesList;
+export type GetActiveAttackStatusResponseAnomaliesList =
+  Array<GetActiveAttackStatusResponseAnomaliesItem>;
+export interface GetActiveAttackStatusResponse {
+  anomalies: GetActiveAttackStatusResponseAnomaliesList;
 }
-export type GetActiveAttackStatusResponseBody = unknown | GetActiveAttackStatusResponseBodyCase1;
-export type GetActiveAttackStatusResponse = GetActiveAttackStatusResponseBody;
 export interface GetBypassIpRequest {
   projectId: string;
   limit?: number | undefined;
@@ -1465,7 +2831,7 @@ export interface GetFirewallConfigResponseRulesItemCase0ActionMitigateRateLimit 
   window: number;
 }
 export type GetFirewallConfigResponseRulesItemCase0ActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetFirewallConfigResponseRulesItemCase0ActionMitigate {
   action: GetFirewallConfigResponseRulesItemCase0ActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -1473,7 +2839,7 @@ export interface GetFirewallConfigResponseRulesItemCase0ActionMitigate {
   logHeaders?: GetFirewallConfigResponseRulesItemCase0ActionMitigateLogHeaders | undefined;
   rateLimit?: GetFirewallConfigResponseRulesItemCase0ActionMitigateRateLimit | null | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -1593,7 +2959,7 @@ export interface GetFirewallConfigResponseRulesItemCase1ActionMitigateRateLimit 
   window: number;
 }
 export type GetFirewallConfigResponseRulesItemCase1ActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetFirewallConfigResponseRulesItemCase1ActionMitigate {
   action: GetFirewallConfigResponseRulesItemCase1ActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -1601,7 +2967,7 @@ export interface GetFirewallConfigResponseRulesItemCase1ActionMitigate {
   logHeaders?: GetFirewallConfigResponseRulesItemCase1ActionMitigateLogHeaders | undefined;
   rateLimit?: GetFirewallConfigResponseRulesItemCase1ActionMitigateRateLimit | null | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -1804,7 +3170,7 @@ export interface GetFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLim
   window: number;
 }
 export type GetFirewallConfigResponseRulesetsCase0ItemActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetFirewallConfigResponseRulesetsCase0ItemActionMitigate {
   action: GetFirewallConfigResponseRulesetsCase0ItemActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -1812,7 +3178,7 @@ export interface GetFirewallConfigResponseRulesetsCase0ItemActionMitigate {
   logHeaders?: GetFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeaders | undefined;
   rateLimit?: GetFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimit | null | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -1859,7 +3225,7 @@ export interface GetFirewallConfigResponseRulesetsCase1ValueRateLimit {
   window: number;
 }
 export type GetFirewallConfigResponseRulesetsCase1ValueRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetFirewallConfigResponseRulesetsCase1Value {
   action: GetFirewallConfigResponseRulesetsCase1ValueAction;
   actionDuration?: string | null | undefined;
@@ -1867,7 +3233,7 @@ export interface GetFirewallConfigResponseRulesetsCase1Value {
   logHeaders?: GetFirewallConfigResponseRulesetsCase1ValueLogHeaders | undefined;
   rateLimit?: GetFirewallConfigResponseRulesetsCase1ValueRateLimit | null | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -1895,6 +3261,202 @@ export interface GetFirewallConfigResponse {
   rulesets?: GetFirewallConfigResponseRulesets | undefined;
   updatedAt: string;
   version: number;
+}
+export interface GetPageIntegrityConfigRequest {
+  projectId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export type GetPageIntegrityConfigResponseCompiledPathRegexesList = Array<string>;
+/** A built-in default as surfaced by GET config, with its per-project state. */
+export interface GetPageIntegrityConfigResponseConnectSrcNormalizationRulesDefaultsItem {
+  disabled: boolean;
+  id: string;
+  justification: string | null;
+}
+export type GetPageIntegrityConfigResponseConnectSrcNormalizationRulesDefaultsList =
+  Array<GetPageIntegrityConfigResponseConnectSrcNormalizationRulesDefaultsItem>;
+/** Ids of the disabled defaults -- duplicated from `defaults[].disabled` so a read-modify-write client can lift `{ userRules, disabledDefaults }` straight out of the GET response and PUT it back without reshaping. */
+export type GetPageIntegrityConfigResponseConnectSrcNormalizationRulesDisabledDefaultsList =
+  Array<string>;
+/** A user rule as surfaced by GET config (the authored glob round-tripped). */
+export interface GetPageIntegrityConfigResponseConnectSrcNormalizationRulesUserRulesItem {
+  justification: string | null;
+  pattern: string;
+}
+export type GetPageIntegrityConfigResponseConnectSrcNormalizationRulesUserRulesList =
+  Array<GetPageIntegrityConfigResponseConnectSrcNormalizationRulesUserRulesItem>;
+export interface GetPageIntegrityConfigResponseConnectSrcNormalizationRules {
+  defaults: GetPageIntegrityConfigResponseConnectSrcNormalizationRulesDefaultsList;
+  /** Ids of the disabled defaults -- duplicated from `defaults[].disabled` so a read-modify-write client can lift `{ userRules, disabledDefaults }` straight out of the GET response and PUT it back without reshaping. */
+  disabledDefaults: GetPageIntegrityConfigResponseConnectSrcNormalizationRulesDisabledDefaultsList;
+  userRules: GetPageIntegrityConfigResponseConnectSrcNormalizationRulesUserRulesList;
+}
+export type GetPageIntegrityConfigResponseEnabledForPathsItemMatch =
+  | "equals"
+  | "path-to-regexp"
+  | "regex";
+export interface GetPageIntegrityConfigResponseEnabledForPathsItem {
+  match: GetPageIntegrityConfigResponseEnabledForPathsItemMatch;
+  value: string;
+}
+export type GetPageIntegrityConfigResponseEnabledForPathsList =
+  Array<GetPageIntegrityConfigResponseEnabledForPathsItem>;
+export type GetPageIntegrityConfigResponseEnforcementScope = "all" | "preview";
+export type GetPageIntegrityConfigResponseEnforcementWarningsItemDirective =
+  | "default-src"
+  | "script-src";
+export type GetPageIntegrityConfigResponseEnforcementWarningsItemReason = "strict_dynamic";
+export type GetPageIntegrityConfigResponseEnforcementWarningsItemType = "strict_dynamic_detected";
+/** Read-time, derived view of a runtime finding that indicates Page Integrity enforcement was skipped on some responses (e.g. the origin CSP carried `strict-dynamic`). Never persisted -- computed from PageIntegrityRuntimeFinding rows by `deriveEnforcementWarnings` and returned only in API responses. */
+export interface GetPageIntegrityConfigResponseEnforcementWarningsItem {
+  directive: GetPageIntegrityConfigResponseEnforcementWarningsItemDirective | null;
+  firstSeen: number;
+  lastSeen: number;
+  observationCount: number;
+  reason: GetPageIntegrityConfigResponseEnforcementWarningsItemReason;
+  sampleDeploymentId: string | null;
+  samplePath: string | null;
+  type: GetPageIntegrityConfigResponseEnforcementWarningsItemType;
+}
+export type GetPageIntegrityConfigResponseEnforcementWarningsList =
+  Array<GetPageIntegrityConfigResponseEnforcementWarningsItem>;
+export type GetPageIntegrityConfigResponseMode = "enforce" | "report-only";
+export type GetPageIntegrityConfigResponseNewResourceBlockingPolicy = "allow" | "block";
+/** Per-user notification preferences. */
+export interface GetPageIntegrityConfigResponseNotificationsUserPreferencesItem {
+  /** Whether this user is subscribed to Page Integrity events for the project. `true` is an explicit opt-in (overrides default-no for non-owners). `false` is an explicit opt-out (overrides autosubscribe-owners). Channel choice (email / push / in-app) lives in the user's team-level Knock preferences, not here. */
+  subscribed: boolean;
+  userId: string;
+}
+/** Per-user notification preferences. */
+export type GetPageIntegrityConfigResponseNotificationsUserPreferencesList =
+  Array<GetPageIntegrityConfigResponseNotificationsUserPreferencesItem>;
+export interface GetPageIntegrityConfigResponseNotifications {
+  /** When true, automatically subscribe all team owners to notifications. */
+  autosubscribeOwners: boolean;
+  /** When false, suppress the `page-integrity-new-connect-src` notification for this project. Connect-src inventory collection and the dashboard are unaffected, and other notification types are not affected by this field. Absent means true. */
+  connectSrcEnabled?: boolean | undefined;
+  /** When true, notify recipients on Page Integrity events for this project. */
+  enabled: boolean;
+  /** Per-user notification preferences. */
+  userPreferences: GetPageIntegrityConfigResponseNotificationsUserPreferencesList;
+}
+export type GetPageIntegrityConfigResponseRuntimeFindingsItemDirective =
+  | "default-src"
+  | "script-src";
+export type GetPageIntegrityConfigResponseRuntimeFindingsItemPageIntegrityMode =
+  | "enforce"
+  | "report-only";
+export type GetPageIntegrityConfigResponseRuntimeFindingsItemReason = "strict_dynamic";
+export type GetPageIntegrityConfigResponseRuntimeFindingsItemType = "strict_dynamic_detected";
+/** Runtime Page Integrity compatibility warning observed by the proxy. These rows intentionally use an `SK` prefix that sorts after `header~`. Proxy metadata queries read `config..header~`; keeping runtime findings outside that range prevents warnings from being shipped back to edge metadata as enforcement config. */
+export interface GetPageIntegrityConfigResponseRuntimeFindingsItem {
+  directive: GetPageIntegrityConfigResponseRuntimeFindingsItemDirective | null;
+  enforcementSkipped: boolean;
+  firstSeen: number;
+  lastNotifiedAt: number;
+  lastSeen: number;
+  observationCount: number;
+  ownerId: string;
+  pageIntegrityMode: GetPageIntegrityConfigResponseRuntimeFindingsItemPageIntegrityMode;
+  PK: string;
+  reason: GetPageIntegrityConfigResponseRuntimeFindingsItemReason;
+  sampleDeploymentId: string | null;
+  samplePath: string | null;
+  SK: string;
+  type: GetPageIntegrityConfigResponseRuntimeFindingsItemType;
+}
+export type GetPageIntegrityConfigResponseRuntimeFindingsList =
+  Array<GetPageIntegrityConfigResponseRuntimeFindingsItem>;
+/** The type of the actor. */
+export type GetPageIntegrityConfigResponseScriptApprovalRulesRulesItemCreatorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface GetPageIntegrityConfigResponseScriptApprovalRulesRulesItemCreator {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: GetPageIntegrityConfigResponseScriptApprovalRulesRulesItemCreatorType;
+}
+export type GetPageIntegrityConfigResponseScriptApprovalRulesRulesItemScope = "all" | "preview";
+export interface GetPageIntegrityConfigResponseScriptApprovalRulesRulesItem {
+  approvedRowCount: number;
+  createdAt: number;
+  createdBy: string;
+  creator: GetPageIntegrityConfigResponseScriptApprovalRulesRulesItemCreator;
+  justification: string;
+  pattern: string;
+  reconciliationStatus: string;
+  scope: GetPageIntegrityConfigResponseScriptApprovalRulesRulesItemScope;
+}
+export type GetPageIntegrityConfigResponseScriptApprovalRulesRulesList =
+  Array<GetPageIntegrityConfigResponseScriptApprovalRulesRulesItem>;
+export interface GetPageIntegrityConfigResponseScriptApprovalRules {
+  rules: GetPageIntegrityConfigResponseScriptApprovalRulesRulesList;
+}
+/** The type of the actor. */
+export type GetPageIntegrityConfigResponseUpdaterType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface GetPageIntegrityConfigResponseUpdater {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: GetPageIntegrityConfigResponseUpdaterType;
+}
+export interface GetPageIntegrityConfigResponse {
+  allowUnsafeScriptSrcKeywords: boolean;
+  compiledPathRegexes?: GetPageIntegrityConfigResponseCompiledPathRegexesList | undefined;
+  computedConnectSrc: string;
+  computedScriptSrc: string;
+  connectSrcNormalizationRules: GetPageIntegrityConfigResponseConnectSrcNormalizationRules;
+  enabled: boolean;
+  enabledForPaths: GetPageIntegrityConfigResponseEnabledForPathsList;
+  enforcementScope: GetPageIntegrityConfigResponseEnforcementScope;
+  enforcementWarnings: GetPageIntegrityConfigResponseEnforcementWarningsList;
+  enforcePercentage: number;
+  mode: GetPageIntegrityConfigResponseMode;
+  newResourceBlockingPolicy: GetPageIntegrityConfigResponseNewResourceBlockingPolicy;
+  notifications?: GetPageIntegrityConfigResponseNotifications | undefined;
+  omitScriptNonce: boolean;
+  runtimeFindings: GetPageIntegrityConfigResponseRuntimeFindingsList;
+  scriptApprovalRules: GetPageIntegrityConfigResponseScriptApprovalRules;
+  updatedAt?: number | undefined;
+  updatedBy?: string | undefined;
+  updater?: GetPageIntegrityConfigResponseUpdater | undefined;
+}
+export type GetPageIntegrityScriptSrcPreviewRequestMode = "report-only" | "enforce";
+export type GetPageIntegrityScriptSrcPreviewRequestNewResourceBlockingPolicy = "block" | "allow";
+export interface GetPageIntegrityScriptSrcPreviewRequest {
+  projectId: string;
+  mode?: GetPageIntegrityScriptSrcPreviewRequestMode | (string & {}) | undefined;
+  newResourceBlockingPolicy?:
+    | GetPageIntegrityScriptSrcPreviewRequestNewResourceBlockingPolicy
+    | (string & {})
+    | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface GetPageIntegrityScriptSrcPreviewResponse {
+  computedConnectSrc: string;
+  computedConnectSrcPreview: string;
+  computedScriptSrc: string;
+  computedScriptSrcPreview: string;
 }
 export interface GetSecurityFirewallConfigRequest {}
 export type GetSecurityFirewallConfigResponseActiveBotIdRoutesItemMethod =
@@ -2201,7 +3763,7 @@ export interface GetSecurityFirewallConfigResponseActiveRulesItemCase0ActionMiti
   window: number;
 }
 export type GetSecurityFirewallConfigResponseActiveRulesItemCase0ActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetSecurityFirewallConfigResponseActiveRulesItemCase0ActionMitigate {
   action: GetSecurityFirewallConfigResponseActiveRulesItemCase0ActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -2214,7 +3776,7 @@ export interface GetSecurityFirewallConfigResponseActiveRulesItemCase0ActionMiti
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -2341,7 +3903,7 @@ export interface GetSecurityFirewallConfigResponseActiveRulesItemCase1ActionMiti
   window: number;
 }
 export type GetSecurityFirewallConfigResponseActiveRulesItemCase1ActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetSecurityFirewallConfigResponseActiveRulesItemCase1ActionMitigate {
   action: GetSecurityFirewallConfigResponseActiveRulesItemCase1ActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -2354,7 +3916,7 @@ export interface GetSecurityFirewallConfigResponseActiveRulesItemCase1ActionMiti
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -2562,7 +4124,7 @@ export interface GetSecurityFirewallConfigResponseActiveRulesetsCase0ItemActionM
   window: number;
 }
 export type GetSecurityFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetSecurityFirewallConfigResponseActiveRulesetsCase0ItemActionMitigate {
   action: GetSecurityFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -2575,7 +4137,7 @@ export interface GetSecurityFirewallConfigResponseActiveRulesetsCase0ItemActionM
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -2627,7 +4189,7 @@ export interface GetSecurityFirewallConfigResponseActiveRulesetsCase1ValueRateLi
   window: number;
 }
 export type GetSecurityFirewallConfigResponseActiveRulesetsCase1ValueRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetSecurityFirewallConfigResponseActiveRulesetsCase1Value {
   action: GetSecurityFirewallConfigResponseActiveRulesetsCase1ValueAction;
   actionDuration?: string | null | undefined;
@@ -2635,7 +4197,7 @@ export interface GetSecurityFirewallConfigResponseActiveRulesetsCase1Value {
   logHeaders?: GetSecurityFirewallConfigResponseActiveRulesetsCase1ValueLogHeaders | undefined;
   rateLimit?: GetSecurityFirewallConfigResponseActiveRulesetsCase1ValueRateLimit | null | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -2966,7 +4528,7 @@ export interface GetSecurityFirewallConfigResponseDraftRulesItemCase0ActionMitig
   window: number;
 }
 export type GetSecurityFirewallConfigResponseDraftRulesItemCase0ActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetSecurityFirewallConfigResponseDraftRulesItemCase0ActionMitigate {
   action: GetSecurityFirewallConfigResponseDraftRulesItemCase0ActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -2979,7 +4541,7 @@ export interface GetSecurityFirewallConfigResponseDraftRulesItemCase0ActionMitig
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -3105,7 +4667,7 @@ export interface GetSecurityFirewallConfigResponseDraftRulesItemCase1ActionMitig
   window: number;
 }
 export type GetSecurityFirewallConfigResponseDraftRulesItemCase1ActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetSecurityFirewallConfigResponseDraftRulesItemCase1ActionMitigate {
   action: GetSecurityFirewallConfigResponseDraftRulesItemCase1ActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -3118,7 +4680,7 @@ export interface GetSecurityFirewallConfigResponseDraftRulesItemCase1ActionMitig
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -3326,7 +4888,7 @@ export interface GetSecurityFirewallConfigResponseDraftRulesetsCase0ItemActionMi
   window: number;
 }
 export type GetSecurityFirewallConfigResponseDraftRulesetsCase0ItemActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetSecurityFirewallConfigResponseDraftRulesetsCase0ItemActionMitigate {
   action: GetSecurityFirewallConfigResponseDraftRulesetsCase0ItemActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -3339,7 +4901,7 @@ export interface GetSecurityFirewallConfigResponseDraftRulesetsCase0ItemActionMi
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -3391,7 +4953,7 @@ export interface GetSecurityFirewallConfigResponseDraftRulesetsCase1ValueRateLim
   window: number;
 }
 export type GetSecurityFirewallConfigResponseDraftRulesetsCase1ValueRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetSecurityFirewallConfigResponseDraftRulesetsCase1Value {
   action: GetSecurityFirewallConfigResponseDraftRulesetsCase1ValueAction;
   actionDuration?: string | null | undefined;
@@ -3399,7 +4961,7 @@ export interface GetSecurityFirewallConfigResponseDraftRulesetsCase1Value {
   logHeaders?: GetSecurityFirewallConfigResponseDraftRulesetsCase1ValueLogHeaders | undefined;
   rateLimit?: GetSecurityFirewallConfigResponseDraftRulesetsCase1ValueRateLimit | null | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -3739,7 +5301,7 @@ export interface GetSecurityFirewallConfigResponseVersionsItemRulesItemCase0Acti
   window: number;
 }
 export type GetSecurityFirewallConfigResponseVersionsItemRulesItemCase0ActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetSecurityFirewallConfigResponseVersionsItemRulesItemCase0ActionMitigate {
   action: GetSecurityFirewallConfigResponseVersionsItemRulesItemCase0ActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -3752,7 +5314,7 @@ export interface GetSecurityFirewallConfigResponseVersionsItemRulesItemCase0Acti
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -3879,7 +5441,7 @@ export interface GetSecurityFirewallConfigResponseVersionsItemRulesItemCase1Acti
   window: number;
 }
 export type GetSecurityFirewallConfigResponseVersionsItemRulesItemCase1ActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetSecurityFirewallConfigResponseVersionsItemRulesItemCase1ActionMitigate {
   action: GetSecurityFirewallConfigResponseVersionsItemRulesItemCase1ActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -3892,7 +5454,7 @@ export interface GetSecurityFirewallConfigResponseVersionsItemRulesItemCase1Acti
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -4100,7 +5662,7 @@ export interface GetSecurityFirewallConfigResponseVersionsItemRulesetsCase0ItemA
   window: number;
 }
 export type GetSecurityFirewallConfigResponseVersionsItemRulesetsCase0ItemActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetSecurityFirewallConfigResponseVersionsItemRulesetsCase0ItemActionMitigate {
   action: GetSecurityFirewallConfigResponseVersionsItemRulesetsCase0ItemActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -4113,7 +5675,7 @@ export interface GetSecurityFirewallConfigResponseVersionsItemRulesetsCase0ItemA
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -4167,7 +5729,7 @@ export interface GetSecurityFirewallConfigResponseVersionsItemRulesetsCase1Value
   window: number;
 }
 export type GetSecurityFirewallConfigResponseVersionsItemRulesetsCase1ValueRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface GetSecurityFirewallConfigResponseVersionsItemRulesetsCase1Value {
   action: GetSecurityFirewallConfigResponseVersionsItemRulesetsCase1ValueAction;
   actionDuration?: string | null | undefined;
@@ -4180,7 +5742,7 @@ export interface GetSecurityFirewallConfigResponseVersionsItemRulesetsCase1Value
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -4321,6 +5883,6574 @@ export interface GetSecurityFirewallEventsSummaryResponse {
   challengingIps: number;
   other: number;
   total: number;
+}
+export interface GetTeamFirewallConfigRequest {
+  configVersion: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export type GetTeamFirewallConfigResponseBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface GetTeamFirewallConfigResponseBotIdRoutesItem {
+  id: string;
+  method: GetTeamFirewallConfigResponseBotIdRoutesItemMethod;
+  path: string;
+}
+export type GetTeamFirewallConfigResponseBotIdRoutesList =
+  Array<GetTeamFirewallConfigResponseBotIdRoutesItem>;
+export type GetTeamFirewallConfigResponseChangesItemCreatorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the change. Unset on changes recorded without a creator. */
+export interface GetTeamFirewallConfigResponseChangesItemCreator {
+  /** The principal's ID; for an integration, its configuration ID. */
+  id: string;
+  type: GetTeamFirewallConfigResponseChangesItemCreatorType;
+  /** The display name of an app or integration creator, when available. */
+  name?: string | undefined;
+}
+export interface GetTeamFirewallConfigResponseChangesItem {
+  /** Who made the change. Unset on changes recorded without a creator. */
+  creator?: GetTeamFirewallConfigResponseChangesItemCreator | undefined;
+}
+export type GetTeamFirewallConfigResponseChangesList =
+  Array<GetTeamFirewallConfigResponseChangesItem>;
+export type GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValueCase2List;
+export interface GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemOp;
+  type: GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemType;
+  value?:
+    | GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsList =
+  Array<GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem>;
+export interface GetTeamFirewallConfigResponseConditionsItemConditionGroupItem {
+  conditions: GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsList;
+}
+export type GetTeamFirewallConfigResponseConditionsItemConditionGroupList =
+  Array<GetTeamFirewallConfigResponseConditionsItemConditionGroupItem>;
+export interface GetTeamFirewallConfigResponseConditionsItem {
+  active: boolean;
+  conditionGroup: GetTeamFirewallConfigResponseConditionsItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+}
+export type GetTeamFirewallConfigResponseConditionsList =
+  Array<GetTeamFirewallConfigResponseConditionsItem>;
+export type GetTeamFirewallConfigResponseCrsGenAction = "deny" | "log";
+export interface GetTeamFirewallConfigResponseCrsGen {
+  action: GetTeamFirewallConfigResponseCrsGenAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigResponseCrsJavaAction = "deny" | "log";
+export interface GetTeamFirewallConfigResponseCrsJava {
+  action: GetTeamFirewallConfigResponseCrsJavaAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigResponseCrsLfiAction = "deny" | "log";
+export interface GetTeamFirewallConfigResponseCrsLfi {
+  action: GetTeamFirewallConfigResponseCrsLfiAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigResponseCrsMaAction = "deny" | "log";
+export interface GetTeamFirewallConfigResponseCrsMa {
+  action: GetTeamFirewallConfigResponseCrsMaAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigResponseCrsPhpAction = "deny" | "log";
+export interface GetTeamFirewallConfigResponseCrsPhp {
+  action: GetTeamFirewallConfigResponseCrsPhpAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigResponseCrsRceAction = "deny" | "log";
+export interface GetTeamFirewallConfigResponseCrsRce {
+  action: GetTeamFirewallConfigResponseCrsRceAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigResponseCrsRfiAction = "deny" | "log";
+export interface GetTeamFirewallConfigResponseCrsRfi {
+  action: GetTeamFirewallConfigResponseCrsRfiAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigResponseCrsSdAction = "deny" | "log";
+export interface GetTeamFirewallConfigResponseCrsSd {
+  action: GetTeamFirewallConfigResponseCrsSdAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigResponseCrsSfAction = "deny" | "log";
+export interface GetTeamFirewallConfigResponseCrsSf {
+  action: GetTeamFirewallConfigResponseCrsSfAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigResponseCrsSqliAction = "deny" | "log";
+export interface GetTeamFirewallConfigResponseCrsSqli {
+  action: GetTeamFirewallConfigResponseCrsSqliAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigResponseCrsXssAction = "deny" | "log";
+export interface GetTeamFirewallConfigResponseCrsXss {
+  action: GetTeamFirewallConfigResponseCrsXssAction;
+  active: boolean;
+}
+export interface GetTeamFirewallConfigResponseCrs {
+  gen: GetTeamFirewallConfigResponseCrsGen;
+  java: GetTeamFirewallConfigResponseCrsJava;
+  lfi: GetTeamFirewallConfigResponseCrsLfi;
+  ma: GetTeamFirewallConfigResponseCrsMa;
+  php: GetTeamFirewallConfigResponseCrsPhp;
+  rce: GetTeamFirewallConfigResponseCrsRce;
+  rfi: GetTeamFirewallConfigResponseCrsRfi;
+  sd: GetTeamFirewallConfigResponseCrsSd;
+  sf: GetTeamFirewallConfigResponseCrsSf;
+  sqli: GetTeamFirewallConfigResponseCrsSqli;
+  xss: GetTeamFirewallConfigResponseCrsXss;
+}
+export type GetTeamFirewallConfigResponseIpsItemAction = "bypass" | "challenge" | "deny" | "log";
+export interface GetTeamFirewallConfigResponseIpsItem {
+  action: GetTeamFirewallConfigResponseIpsItemAction;
+  hostname: string;
+  id: string;
+  ip: string;
+  notes?: string | undefined;
+}
+export type GetTeamFirewallConfigResponseIpsList = Array<GetTeamFirewallConfigResponseIpsItem>;
+export type GetTeamFirewallConfigResponseLogHeadersCase0List = Array<string>;
+export type GetTeamFirewallConfigResponseLogHeadersCase1 = "*";
+export type GetTeamFirewallConfigResponseLogHeaders =
+  | GetTeamFirewallConfigResponseLogHeadersCase0List
+  | GetTeamFirewallConfigResponseLogHeadersCase1;
+export type GetTeamFirewallConfigResponseManagedRulesAiBotsAction = "challenge" | "deny" | "log";
+export interface GetTeamFirewallConfigResponseManagedRulesAiBots {
+  action?: GetTeamFirewallConfigResponseManagedRulesAiBotsAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type GetTeamFirewallConfigResponseManagedRulesBotProtectionAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface GetTeamFirewallConfigResponseManagedRulesBotProtection {
+  action?: GetTeamFirewallConfigResponseManagedRulesBotProtectionAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type GetTeamFirewallConfigResponseManagedRulesOwaspAction = "challenge" | "deny" | "log";
+export interface GetTeamFirewallConfigResponseManagedRulesOwasp {
+  action?: GetTeamFirewallConfigResponseManagedRulesOwaspAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type GetTeamFirewallConfigResponseManagedRulesTrafficSourcesAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface GetTeamFirewallConfigResponseManagedRulesTrafficSources {
+  action?: GetTeamFirewallConfigResponseManagedRulesTrafficSourcesAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type GetTeamFirewallConfigResponseManagedRulesVercelRulesetAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface GetTeamFirewallConfigResponseManagedRulesVercelRuleset {
+  action?: GetTeamFirewallConfigResponseManagedRulesVercelRulesetAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export interface GetTeamFirewallConfigResponseManagedRules {
+  ai_bots?: GetTeamFirewallConfigResponseManagedRulesAiBots | undefined;
+  bot_protection?: GetTeamFirewallConfigResponseManagedRulesBotProtection | undefined;
+  owasp?: GetTeamFirewallConfigResponseManagedRulesOwasp | undefined;
+  traffic_sources?: GetTeamFirewallConfigResponseManagedRulesTrafficSources | undefined;
+  vercel_ruleset?: GetTeamFirewallConfigResponseManagedRulesVercelRuleset | undefined;
+}
+export type GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeadersCase1 = "*";
+export type GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeaders =
+  | GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeadersCase0List
+  | GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeadersCase1;
+export type GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimit {
+  action?:
+    | GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitAlgo;
+  keys: GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface GetTeamFirewallConfigResponseRulesItemCase0ActionMitigate {
+  action: GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeaders | undefined;
+  rateLimit?: GetTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimit | null | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface GetTeamFirewallConfigResponseRulesItemCase0Action {
+  mitigate?: GetTeamFirewallConfigResponseRulesItemCase0ActionMitigate | undefined;
+}
+export type GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemValueCase2List;
+export interface GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemOp;
+  type: GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemType;
+  value?:
+    | GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsList =
+  Array<GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItem>;
+export interface GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItem {
+  conditions: GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsList;
+}
+export type GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupList =
+  Array<GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupItem>;
+export interface GetTeamFirewallConfigResponseRulesItemCase0 {
+  action: GetTeamFirewallConfigResponseRulesItemCase0Action;
+  active: boolean;
+  conditionGroup: GetTeamFirewallConfigResponseRulesItemCase0ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: unknown | null;
+}
+export type GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeadersCase1 = "*";
+export type GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeaders =
+  | GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeadersCase0List
+  | GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeadersCase1;
+export type GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimit {
+  action?:
+    | GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitAlgo;
+  keys: GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface GetTeamFirewallConfigResponseRulesItemCase1ActionMitigate {
+  action: GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeaders | undefined;
+  rateLimit?: GetTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimit | null | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface GetTeamFirewallConfigResponseRulesItemCase1Action {
+  mitigate?: GetTeamFirewallConfigResponseRulesItemCase1ActionMitigate | undefined;
+}
+export type GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemValueCase2List;
+export interface GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemOp;
+  type: GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemType;
+  value?:
+    | GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsList =
+  Array<GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItem>;
+export interface GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItem {
+  conditions: GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsList;
+}
+export type GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupList =
+  Array<GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupItem>;
+export type GetTeamFirewallConfigResponseRulesItemCase1ValidationErrorsList = Array<string>;
+export interface GetTeamFirewallConfigResponseRulesItemCase1 {
+  action: GetTeamFirewallConfigResponseRulesItemCase1Action;
+  active: boolean;
+  conditionGroup: GetTeamFirewallConfigResponseRulesItemCase1ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: GetTeamFirewallConfigResponseRulesItemCase1ValidationErrorsList;
+}
+export type GetTeamFirewallConfigResponseRulesItem =
+  | GetTeamFirewallConfigResponseRulesItemCase0
+  | GetTeamFirewallConfigResponseRulesItemCase1;
+export type GetTeamFirewallConfigResponseRulesList = Array<GetTeamFirewallConfigResponseRulesItem>;
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List;
+export interface GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemOp;
+  type: GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemType;
+  value?:
+    | GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsList =
+  Array<GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItem>;
+export interface GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItem {
+  conditions: GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsList;
+}
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupList =
+  Array<GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItem>;
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeadersCase1 = "*";
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeaders =
+  | GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeadersCase0List
+  | GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeadersCase1;
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimit {
+  action?:
+    | GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitAlgo;
+  keys: GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigate {
+  action: GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeaders | undefined;
+  rateLimit?:
+    | GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface GetTeamFirewallConfigResponseRulesetsCase0ItemAction {
+  mitigate?: GetTeamFirewallConfigResponseRulesetsCase0ItemActionMitigate | undefined;
+}
+export interface GetTeamFirewallConfigResponseRulesetsCase0Item {
+  active: boolean;
+  conditionGroup: GetTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  action?: GetTeamFirewallConfigResponseRulesetsCase0ItemAction | undefined;
+}
+export type GetTeamFirewallConfigResponseRulesetsCase0List =
+  Array<GetTeamFirewallConfigResponseRulesetsCase0Item>;
+export type GetTeamFirewallConfigResponseRulesetsCase1ValueAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type GetTeamFirewallConfigResponseRulesetsCase1ValueLogHeadersCase0List = Array<string>;
+export type GetTeamFirewallConfigResponseRulesetsCase1ValueLogHeadersCase1 = "*";
+export type GetTeamFirewallConfigResponseRulesetsCase1ValueLogHeaders =
+  | GetTeamFirewallConfigResponseRulesetsCase1ValueLogHeadersCase0List
+  | GetTeamFirewallConfigResponseRulesetsCase1ValueLogHeadersCase1;
+export type GetTeamFirewallConfigResponseRulesetsCase1ValueRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type GetTeamFirewallConfigResponseRulesetsCase1ValueRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type GetTeamFirewallConfigResponseRulesetsCase1ValueRateLimitKeysList = Array<string>;
+export interface GetTeamFirewallConfigResponseRulesetsCase1ValueRateLimit {
+  action?: GetTeamFirewallConfigResponseRulesetsCase1ValueRateLimitAction | null | undefined;
+  algo: GetTeamFirewallConfigResponseRulesetsCase1ValueRateLimitAlgo;
+  keys: GetTeamFirewallConfigResponseRulesetsCase1ValueRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type GetTeamFirewallConfigResponseRulesetsCase1ValueRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface GetTeamFirewallConfigResponseRulesetsCase1Value {
+  action: GetTeamFirewallConfigResponseRulesetsCase1ValueAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: GetTeamFirewallConfigResponseRulesetsCase1ValueLogHeaders | undefined;
+  rateLimit?: GetTeamFirewallConfigResponseRulesetsCase1ValueRateLimit | null | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export type GetTeamFirewallConfigResponseRulesetsCase1Map = {
+  [key: string]: GetTeamFirewallConfigResponseRulesetsCase1Value | undefined;
+};
+export type GetTeamFirewallConfigResponseRulesets =
+  | GetTeamFirewallConfigResponseRulesetsCase0List
+  | GetTeamFirewallConfigResponseRulesetsCase1Map;
+export interface GetTeamFirewallConfigResponse {
+  botIdEnabled?: boolean | undefined;
+  botIdRoutes?: GetTeamFirewallConfigResponseBotIdRoutesList | undefined;
+  changes: GetTeamFirewallConfigResponseChangesList;
+  conditions?: GetTeamFirewallConfigResponseConditionsList | undefined;
+  crs?: GetTeamFirewallConfigResponseCrs | undefined;
+  firewallEnabled: boolean;
+  id: string;
+  ips: GetTeamFirewallConfigResponseIpsList;
+  logHeaders?: GetTeamFirewallConfigResponseLogHeaders | undefined;
+  managedRules?: GetTeamFirewallConfigResponseManagedRules | undefined;
+  ownerId: string;
+  projectKey: string;
+  rules: GetTeamFirewallConfigResponseRulesList;
+  rulesets?: GetTeamFirewallConfigResponseRulesets | undefined;
+  updatedAt: string;
+  version: number;
+}
+export interface GetTeamFirewallConfigProjectsRequest {
+  projectIds: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigBotIdRoutesItem {
+  id: string;
+  method: GetTeamFirewallConfigProjectsResponseBodyValueConfigBotIdRoutesItemMethod;
+  path: string;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigBotIdRoutesList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigBotIdRoutesItem>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigChangesItemCreatorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the change. Unset on changes recorded without a creator. */
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigChangesItemCreator {
+  /** The principal's ID; for an integration, its configuration ID. */
+  id: string;
+  type: GetTeamFirewallConfigProjectsResponseBodyValueConfigChangesItemCreatorType;
+  /** The display name of an app or integration creator, when available. */
+  name?: string | undefined;
+}
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigChangesItem {
+  /** Who made the change. Unset on changes recorded without a creator. */
+  creator?: GetTeamFirewallConfigProjectsResponseBodyValueConfigChangesItemCreator | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigChangesList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigChangesItem>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsItemValueCase2List;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsItemOp;
+  type: GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsItemType;
+  value?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsItem>;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItem {
+  conditions: GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsList;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItem>;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItem {
+  active: boolean;
+  conditionGroup: GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItem>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsGenAction = "deny" | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsGen {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsGenAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsJavaAction = "deny" | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsJava {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsJavaAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsLfiAction = "deny" | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsLfi {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsLfiAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsMaAction = "deny" | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsMa {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsMaAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsPhpAction = "deny" | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsPhp {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsPhpAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsRceAction = "deny" | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsRce {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsRceAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsRfiAction = "deny" | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsRfi {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsRfiAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsSdAction = "deny" | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsSd {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsSdAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsSfAction = "deny" | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsSf {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsSfAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsSqliAction = "deny" | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsSqli {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsSqliAction;
+  active: boolean;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsXssAction = "deny" | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsXss {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsXssAction;
+  active: boolean;
+}
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigCrs {
+  gen: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsGen;
+  java: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsJava;
+  lfi: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsLfi;
+  ma: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsMa;
+  php: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsPhp;
+  rce: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsRce;
+  rfi: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsRfi;
+  sd: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsSd;
+  sf: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsSf;
+  sqli: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsSqli;
+  xss: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrsXss;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigIpsItemAction =
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigIpsItem {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigIpsItemAction;
+  hostname: string;
+  id: string;
+  ip: string;
+  notes?: string | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigIpsList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigIpsItem>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigLogHeadersCase0List = Array<string>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigLogHeadersCase1 = "*";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigLogHeaders =
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigLogHeadersCase0List
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigLogHeadersCase1;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesAiBotsAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesAiBots {
+  action?: GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesAiBotsAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesBotProtectionAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesBotProtection {
+  action?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesBotProtectionAction
+    | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesOwaspAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesOwasp {
+  action?: GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesOwaspAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesTrafficSourcesAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesTrafficSources {
+  action?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesTrafficSourcesAction
+    | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesVercelRulesetAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesVercelRuleset {
+  action?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesVercelRulesetAction
+    | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRules {
+  ai_bots?: GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesAiBots | undefined;
+  bot_protection?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesBotProtection
+    | undefined;
+  owasp?: GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesOwasp | undefined;
+  traffic_sources?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesTrafficSources
+    | undefined;
+  vercel_ruleset?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRulesVercelRuleset
+    | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateLogHeadersCase1 =
+  "*";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateLogHeaders =
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateLogHeadersCase0List
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateLogHeadersCase1;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateRateLimit {
+  action?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateRateLimitAlgo;
+  keys: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigate {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0Action {
+  mitigate?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ActionMitigate
+    | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItemConditionsItemValueCase2List;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItemConditionsItemOp;
+  type: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItemConditionsItemType;
+  value?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItemConditionsList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItemConditionsItem>;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItem {
+  conditions: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItemConditionsList;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupItem>;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0 {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0Action;
+  active: boolean;
+  conditionGroup: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: unknown | null;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateLogHeadersCase1 =
+  "*";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateLogHeaders =
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateLogHeadersCase0List
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateLogHeadersCase1;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateRateLimit {
+  action?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateRateLimitAlgo;
+  keys: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigate {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1Action {
+  mitigate?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ActionMitigate
+    | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItemConditionsItemValueCase2List;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItemConditionsItemOp;
+  type: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItemConditionsItemType;
+  value?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItemConditionsList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItemConditionsItem>;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItem {
+  conditions: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItemConditionsList;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupItem>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ValidationErrorsList =
+  Array<string>;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1 {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1Action;
+  active: boolean;
+  conditionGroup: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1ValidationErrorsList;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItem =
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase0
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItemCase1;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesItem>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItemConditionsItemOp;
+  type: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItemConditionsItemType;
+  value?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItemConditionsList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItemConditionsItem>;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItem {
+  conditions: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItemConditionsList;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupList =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupItem>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateLogHeadersCase1 =
+  "*";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateLogHeaders =
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateLogHeadersCase0List
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateLogHeadersCase1;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateRateLimit {
+  action?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateRateLimitAlgo;
+  keys: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigate {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemAction {
+  mitigate?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemActionMitigate
+    | undefined;
+}
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0Item {
+  active: boolean;
+  conditionGroup: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  action?: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0ItemAction | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0List =
+  Array<GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0Item>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueLogHeadersCase0List =
+  Array<string>;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueLogHeadersCase1 =
+  "*";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueLogHeaders =
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueLogHeadersCase0List
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueLogHeadersCase1;
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueRateLimitKeysList =
+  Array<string>;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueRateLimit {
+  action?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueRateLimitAction
+    | null
+    | undefined;
+  algo: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueRateLimitAlgo;
+  keys: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1Value {
+  action: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueLogHeaders
+    | undefined;
+  rateLimit?:
+    | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1ValueRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1Map = {
+  [key: string]: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1Value | undefined;
+};
+export type GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesets =
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase0List
+  | GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesetsCase1Map;
+export interface GetTeamFirewallConfigProjectsResponseBodyValueConfig {
+  botIdEnabled?: boolean | undefined;
+  botIdRoutes?: GetTeamFirewallConfigProjectsResponseBodyValueConfigBotIdRoutesList | undefined;
+  changes: GetTeamFirewallConfigProjectsResponseBodyValueConfigChangesList;
+  conditions?: GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsList | undefined;
+  crs?: GetTeamFirewallConfigProjectsResponseBodyValueConfigCrs | undefined;
+  firewallEnabled: boolean;
+  id: string;
+  ips: GetTeamFirewallConfigProjectsResponseBodyValueConfigIpsList;
+  logHeaders?: GetTeamFirewallConfigProjectsResponseBodyValueConfigLogHeaders | undefined;
+  managedRules?: GetTeamFirewallConfigProjectsResponseBodyValueConfigManagedRules | undefined;
+  ownerId: string;
+  projectKey: string;
+  rules: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesList;
+  rulesets?: GetTeamFirewallConfigProjectsResponseBodyValueConfigRulesets | undefined;
+  updatedAt: string;
+  version: number;
+}
+export interface GetTeamFirewallConfigProjectsResponseBodyValue {
+  avatarDarkModeUrl?: string | null | undefined;
+  avatarUrl: string | null;
+  config: GetTeamFirewallConfigProjectsResponseBodyValueConfig | null;
+  id: string;
+  name: string;
+  slug: string;
+}
+export type GetTeamFirewallConfigProjectsResponseBodyMap = {
+  [key: string]: GetTeamFirewallConfigProjectsResponseBodyValue | undefined;
+};
+export type GetTeamFirewallConfigProjectsResponse = GetTeamFirewallConfigProjectsResponseBodyMap;
+export type ListPageIntegrityItemsRequestKind = "script" | "header" | "connectSrc";
+export type ListPageIntegrityItemsRequestEnvironment = "production" | "preview";
+export type ListPageIntegrityItemsRequestApprovalScope = "all" | "preview";
+export interface ListPageIntegrityItemsRequest {
+  projectId: string;
+  kind?: ListPageIntegrityItemsRequestKind | (string & {}) | undefined;
+  status?: string | undefined;
+  environment?: ListPageIntegrityItemsRequestEnvironment | (string & {}) | undefined;
+  approvalScope?: ListPageIntegrityItemsRequestApprovalScope | (string & {}) | undefined;
+  q?: string | undefined;
+  approvalRuleKey?: string | undefined;
+  limit?: number | undefined;
+  cursor?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0ApprovalScope = "all" | "preview";
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryItemActorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryItemActor {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryItemActorType;
+}
+/** Optional provenance for decisions automated by a standing script rule. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryItemSource =
+  "script-approval-rule";
+/** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryItemStatus =
+  | "approved"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryItem {
+  actor: ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryItemActor;
+  /** Canonical key of the script-approval rule that granted this decision. */
+  approvalRuleKey?: string | undefined;
+  /** For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key). */
+  hash: string | null;
+  /** Justification supplied by the caller. */
+  justification: string | null;
+  /** Creation time of the rule, snapshotted so deleted rules remain auditable. */
+  ruleCreatedAt?: number | undefined;
+  /** Optional provenance for decisions automated by a standing script rule. */
+  source?: ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryItemSource | undefined;
+  /** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+  status: ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryItemStatus;
+  /** Epoch ms at which the action committed. */
+  timestamp: number;
+  /** User who performed the action. */
+  userId: string;
+}
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryList =
+  Array<ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryItem>;
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0Kind = "script";
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who last approved or rejected the item, when recorded. */
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase0Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase0ItemCase0ModifierType;
+}
+/** Recent distinct page paths this script was observed on, newest-first. Absent on legacy rows; surfaced as `[]`. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0SeenOnPagesList = Array<string>;
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0Source =
+  | "auto-imported"
+  | "crawler"
+  | "csp-report";
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsDestinationHostsList =
+  Array<string>;
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsInputCaptureList =
+  Array<string>;
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsNetworkApisList =
+  Array<string>;
+/** Obfuscation measurements. Optional and absent on rows scanned before obfuscation shipped -- treat absent as "not assessed", never "clean". */
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsObfuscation {
+  computedMemberRatio: number;
+  encodedExecutionDensity: number;
+  hexIdentifierRatio: number;
+  highEntropyLiteralRatio: number;
+  indirectExecutionChain: number;
+  stringArrayIndirection: number;
+}
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsTargetingKeywordsList =
+  Array<string>;
+/** Static capability signals extracted from a script body at scan time. */
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignals {
+  destinationHosts: ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsDestinationHostsList;
+  hasDynamicDestinations: boolean;
+  inputCapture: ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsInputCaptureList;
+  networkApis: ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsNetworkApisList;
+  /** Obfuscation measurements. Optional and absent on rows scanned before obfuscation shipped -- treat absent as "not assessed", never "clean". */
+  obfuscation?:
+    | ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsObfuscation
+    | undefined;
+  targetingKeywords: ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsTargetingKeywordsList;
+}
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase0Status =
+  | "approved"
+  | "pending"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase0 {
+  approvalRuleKey?: string | null | undefined;
+  approvalScope: ListPageIntegrityItemsResponseBodyCase0ItemCase0ApprovalScope | null;
+  astHash: string | null;
+  contentHash: string | null;
+  decisionHistory: ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryList;
+  firstSeen: number;
+  id: string;
+  justification: string | null;
+  kind: ListPageIntegrityItemsResponseBodyCase0ItemCase0Kind;
+  lastChecked: number;
+  lastSeen: number;
+  modifiedAt: number | null;
+  modifiedBy: string | null;
+  /** Who last approved or rejected the item, when recorded. */
+  modifier?: ListPageIntegrityItemsResponseBodyCase0ItemCase0Modifier | undefined;
+  seenInPreview: boolean;
+  seenInProduction: boolean;
+  /** Recent distinct page paths this script was observed on, newest-first. Absent on legacy rows; surfaced as `[]`. */
+  seenOnPages: ListPageIntegrityItemsResponseBodyCase0ItemCase0SeenOnPagesList;
+  source: ListPageIntegrityItemsResponseBodyCase0ItemCase0Source;
+  /** Static capability signals extracted from a script body at scan time. */
+  staticSignals: ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignals | null;
+  status: ListPageIntegrityItemsResponseBodyCase0ItemCase0Status;
+}
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemDecisionHistoryItemActorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemDecisionHistoryItemActor {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemDecisionHistoryItemActorType;
+}
+/** Optional provenance for decisions automated by a standing script rule. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemDecisionHistoryItemSource =
+  "script-approval-rule";
+/** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemDecisionHistoryItemStatus =
+  | "approved"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemDecisionHistoryItem {
+  actor: ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemDecisionHistoryItemActor;
+  /** Canonical key of the script-approval rule that granted this decision. */
+  approvalRuleKey?: string | undefined;
+  /** For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key). */
+  hash: string | null;
+  /** Justification supplied by the caller. */
+  justification: string | null;
+  /** Creation time of the rule, snapshotted so deleted rules remain auditable. */
+  ruleCreatedAt?: number | undefined;
+  /** Optional provenance for decisions automated by a standing script rule. */
+  source?:
+    | ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemDecisionHistoryItemSource
+    | undefined;
+  /** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+  status: ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemDecisionHistoryItemStatus;
+  /** Epoch ms at which the action committed. */
+  timestamp: number;
+  /** User who performed the action. */
+  userId: string;
+}
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemDecisionHistoryList =
+  Array<ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemDecisionHistoryItem>;
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who last approved or rejected the item, when recorded. */
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemModifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemModifierType;
+}
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItem {
+  decisionHistory: ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemDecisionHistoryList;
+  hash: string;
+  modifiedAt: number | null;
+  modifiedBy: string | null;
+  /** Who last approved or rejected the item, when recorded. */
+  modifier?: ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItemModifier | undefined;
+  value: string | null;
+}
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedList =
+  Array<ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItem>;
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1Kind = "header";
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItemDecisionHistoryItemActorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItemDecisionHistoryItemActor {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItemDecisionHistoryItemActorType;
+}
+/** Optional provenance for decisions automated by a standing script rule. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItemDecisionHistoryItemSource =
+  "script-approval-rule";
+/** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItemDecisionHistoryItemStatus =
+  | "approved"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItemDecisionHistoryItem {
+  actor: ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItemDecisionHistoryItemActor;
+  /** Canonical key of the script-approval rule that granted this decision. */
+  approvalRuleKey?: string | undefined;
+  /** For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key). */
+  hash: string | null;
+  /** Justification supplied by the caller. */
+  justification: string | null;
+  /** Creation time of the rule, snapshotted so deleted rules remain auditable. */
+  ruleCreatedAt?: number | undefined;
+  /** Optional provenance for decisions automated by a standing script rule. */
+  source?:
+    | ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItemDecisionHistoryItemSource
+    | undefined;
+  /** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+  status: ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItemDecisionHistoryItemStatus;
+  /** Epoch ms at which the action committed. */
+  timestamp: number;
+  /** User who performed the action. */
+  userId: string;
+}
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItemDecisionHistoryList =
+  Array<ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItemDecisionHistoryItem>;
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItem {
+  decisionHistory: ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItemDecisionHistoryList;
+  firstSeen: number;
+  hash: string;
+  lastSeen: number;
+  observationCount: number;
+  sampleDeploymentId: string | null;
+  samplePath: string | null;
+  value: string | null;
+}
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingList =
+  Array<ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItem>;
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemDecisionHistoryItemActorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemDecisionHistoryItemActor {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemDecisionHistoryItemActorType;
+}
+/** Optional provenance for decisions automated by a standing script rule. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemDecisionHistoryItemSource =
+  "script-approval-rule";
+/** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemDecisionHistoryItemStatus =
+  | "approved"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemDecisionHistoryItem {
+  actor: ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemDecisionHistoryItemActor;
+  /** Canonical key of the script-approval rule that granted this decision. */
+  approvalRuleKey?: string | undefined;
+  /** For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key). */
+  hash: string | null;
+  /** Justification supplied by the caller. */
+  justification: string | null;
+  /** Creation time of the rule, snapshotted so deleted rules remain auditable. */
+  ruleCreatedAt?: number | undefined;
+  /** Optional provenance for decisions automated by a standing script rule. */
+  source?:
+    | ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemDecisionHistoryItemSource
+    | undefined;
+  /** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+  status: ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemDecisionHistoryItemStatus;
+  /** Epoch ms at which the action committed. */
+  timestamp: number;
+  /** User who performed the action. */
+  userId: string;
+}
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemDecisionHistoryList =
+  Array<ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemDecisionHistoryItem>;
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who last approved or rejected the item, when recorded. */
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemModifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemModifierType;
+}
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItem {
+  decisionHistory: ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemDecisionHistoryList;
+  hash: string;
+  modifiedAt: number | null;
+  modifiedBy: string | null;
+  /** Who last approved or rejected the item, when recorded. */
+  modifier?: ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItemModifier | undefined;
+  value: string | null;
+}
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedList =
+  Array<ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedItem>;
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase1 {
+  approved: ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedList;
+  headerName: string;
+  id: string;
+  kind: ListPageIntegrityItemsResponseBodyCase0ItemCase1Kind;
+  pending: ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingList;
+  rejected: ListPageIntegrityItemsResponseBodyCase0ItemCase1RejectedList;
+}
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2AllowlistScope = "origin" | "url";
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2ApprovalScope = "all" | "preview";
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2DecisionHistoryItemActorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase2DecisionHistoryItemActor {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase0ItemCase2DecisionHistoryItemActorType;
+}
+/** Optional provenance for decisions automated by a standing script rule. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2DecisionHistoryItemSource =
+  "script-approval-rule";
+/** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2DecisionHistoryItemStatus =
+  | "approved"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase2DecisionHistoryItem {
+  actor: ListPageIntegrityItemsResponseBodyCase0ItemCase2DecisionHistoryItemActor;
+  /** Canonical key of the script-approval rule that granted this decision. */
+  approvalRuleKey?: string | undefined;
+  /** For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key). */
+  hash: string | null;
+  /** Justification supplied by the caller. */
+  justification: string | null;
+  /** Creation time of the rule, snapshotted so deleted rules remain auditable. */
+  ruleCreatedAt?: number | undefined;
+  /** Optional provenance for decisions automated by a standing script rule. */
+  source?: ListPageIntegrityItemsResponseBodyCase0ItemCase2DecisionHistoryItemSource | undefined;
+  /** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+  status: ListPageIntegrityItemsResponseBodyCase0ItemCase2DecisionHistoryItemStatus;
+  /** Epoch ms at which the action committed. */
+  timestamp: number;
+  /** User who performed the action. */
+  userId: string;
+}
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2DecisionHistoryList =
+  Array<ListPageIntegrityItemsResponseBodyCase0ItemCase2DecisionHistoryItem>;
+/** Recent distinct scripts that initiated connections to this target (CSP `source-file`), newest-first: a third-party URL or the `FIRST_PARTY_INITIATING_SCRIPT` marker. `[]` on legacy rows. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2InitiatingScriptsList = Array<string>;
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2Kind = "connectSrc";
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who last approved or rejected the item, when recorded. */
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase2Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase0ItemCase2ModifierType;
+}
+/** Source of the applied domain rule, or null when no domain rule matched. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2NormalizationRuleSource =
+  | "default"
+  | "user";
+/** Provenance recorded on a ConnectSrc row describing the normalization that produced its stored (canonical) URL. Absent on rows written before normalization shipped or while the rollout flag is off; treat absent as "not normalized". */
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase2Normalization {
+  /** Host of the domain rule applied, or null if only the generic sanitizer ran. */
+  appliedDomain: string | null;
+  /** Justification of the applied rule (for display in the UI / export reports), or null when no domain rule applied. */
+  justification: string | null;
+  /** True when the stored URL differs from the observed URL. */
+  normalized: boolean;
+  /** Path-pattern of the applied user rule (its `pathPattern`), or null for a default rule / no rule. With `appliedDomain` + `ruleSource` this identifies the rule that owns the row, so a collapsed row can be found and deleted when its rule is removed. Absent on rows written before this shipped. */
+  pathPattern?: string | null | undefined;
+  /** Source of the applied domain rule, or null when no domain rule matched. */
+  ruleSource: ListPageIntegrityItemsResponseBodyCase0ItemCase2NormalizationRuleSource | null;
+}
+/** Recent distinct page paths this connect-src target was observed on, newest-first. Absent on legacy rows; surfaced as `[]`. */
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2SeenOnPagesList = Array<string>;
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2Source =
+  | "auto-imported"
+  | "crawler"
+  | "csp-report";
+export type ListPageIntegrityItemsResponseBodyCase0ItemCase2Status =
+  | "approved"
+  | "pending"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase0ItemCase2 {
+  allowlistedValue: string | null;
+  allowlistScope?:
+    | ListPageIntegrityItemsResponseBodyCase0ItemCase2AllowlistScope
+    | null
+    | undefined;
+  approvalScope: ListPageIntegrityItemsResponseBodyCase0ItemCase2ApprovalScope | null;
+  decisionHistory: ListPageIntegrityItemsResponseBodyCase0ItemCase2DecisionHistoryList;
+  firstSeen: number;
+  id: string;
+  /** Recent distinct scripts that initiated connections to this target (CSP `source-file`), newest-first: a third-party URL or the `FIRST_PARTY_INITIATING_SCRIPT` marker. `[]` on legacy rows. */
+  initiatingScripts: ListPageIntegrityItemsResponseBodyCase0ItemCase2InitiatingScriptsList;
+  justification: string | null;
+  kind: ListPageIntegrityItemsResponseBodyCase0ItemCase2Kind;
+  lastSeen: number;
+  modifiedAt: number | null;
+  modifiedBy: string | null;
+  /** Who last approved or rejected the item, when recorded. */
+  modifier?: ListPageIntegrityItemsResponseBodyCase0ItemCase2Modifier | undefined;
+  /** Provenance recorded on a ConnectSrc row describing the normalization that produced its stored (canonical) URL. Absent on rows written before normalization shipped or while the rollout flag is off; treat absent as "not normalized". */
+  normalization: ListPageIntegrityItemsResponseBodyCase0ItemCase2Normalization | null;
+  seenInPreview: boolean;
+  seenInProduction: boolean;
+  /** Recent distinct page paths this connect-src target was observed on, newest-first. Absent on legacy rows; surfaced as `[]`. */
+  seenOnPages: ListPageIntegrityItemsResponseBodyCase0ItemCase2SeenOnPagesList;
+  source: ListPageIntegrityItemsResponseBodyCase0ItemCase2Source;
+  status: ListPageIntegrityItemsResponseBodyCase0ItemCase2Status;
+}
+export type ListPageIntegrityItemsResponseBodyCase0Item =
+  | ListPageIntegrityItemsResponseBodyCase0ItemCase0
+  | ListPageIntegrityItemsResponseBodyCase0ItemCase1
+  | ListPageIntegrityItemsResponseBodyCase0ItemCase2;
+export type ListPageIntegrityItemsResponseBodyCase0List =
+  Array<ListPageIntegrityItemsResponseBodyCase0Item>;
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0ApprovalScope = "all" | "preview";
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0DecisionHistoryItemActorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0DecisionHistoryItemActor {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0DecisionHistoryItemActorType;
+}
+/** Optional provenance for decisions automated by a standing script rule. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0DecisionHistoryItemSource =
+  "script-approval-rule";
+/** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0DecisionHistoryItemStatus =
+  | "approved"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0DecisionHistoryItem {
+  actor: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0DecisionHistoryItemActor;
+  /** Canonical key of the script-approval rule that granted this decision. */
+  approvalRuleKey?: string | undefined;
+  /** For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key). */
+  hash: string | null;
+  /** Justification supplied by the caller. */
+  justification: string | null;
+  /** Creation time of the rule, snapshotted so deleted rules remain auditable. */
+  ruleCreatedAt?: number | undefined;
+  /** Optional provenance for decisions automated by a standing script rule. */
+  source?:
+    | ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0DecisionHistoryItemSource
+    | undefined;
+  /** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+  status: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0DecisionHistoryItemStatus;
+  /** Epoch ms at which the action committed. */
+  timestamp: number;
+  /** User who performed the action. */
+  userId: string;
+}
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0DecisionHistoryList =
+  Array<ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0DecisionHistoryItem>;
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0Kind = "script";
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who last approved or rejected the item, when recorded. */
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0ModifierType;
+}
+/** Recent distinct page paths this script was observed on, newest-first. Absent on legacy rows; surfaced as `[]`. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0SeenOnPagesList = Array<string>;
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0Source =
+  | "auto-imported"
+  | "crawler"
+  | "csp-report";
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0StaticSignalsDestinationHostsList =
+  Array<string>;
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0StaticSignalsInputCaptureList =
+  Array<string>;
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0StaticSignalsNetworkApisList =
+  Array<string>;
+/** Obfuscation measurements. Optional and absent on rows scanned before obfuscation shipped -- treat absent as "not assessed", never "clean". */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0StaticSignalsObfuscation =
+  ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsObfuscation;
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0StaticSignalsTargetingKeywordsList =
+  Array<string>;
+/** Static capability signals extracted from a script body at scan time. */
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0StaticSignals {
+  destinationHosts: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0StaticSignalsDestinationHostsList;
+  hasDynamicDestinations: boolean;
+  inputCapture: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0StaticSignalsInputCaptureList;
+  networkApis: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0StaticSignalsNetworkApisList;
+  /** Obfuscation measurements. Optional and absent on rows scanned before obfuscation shipped -- treat absent as "not assessed", never "clean". */
+  obfuscation?:
+    | ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsObfuscation
+    | undefined;
+  targetingKeywords: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0StaticSignalsTargetingKeywordsList;
+}
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0Status =
+  | "approved"
+  | "pending"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0 {
+  approvalRuleKey?: string | null | undefined;
+  approvalScope: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0ApprovalScope | null;
+  astHash: string | null;
+  contentHash: string | null;
+  decisionHistory: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0DecisionHistoryList;
+  firstSeen: number;
+  id: string;
+  justification: string | null;
+  kind: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0Kind;
+  lastChecked: number;
+  lastSeen: number;
+  modifiedAt: number | null;
+  modifiedBy: string | null;
+  /** Who last approved or rejected the item, when recorded. */
+  modifier?: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0Modifier | undefined;
+  seenInPreview: boolean;
+  seenInProduction: boolean;
+  /** Recent distinct page paths this script was observed on, newest-first. Absent on legacy rows; surfaced as `[]`. */
+  seenOnPages: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0SeenOnPagesList;
+  source: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0Source;
+  /** Static capability signals extracted from a script body at scan time. */
+  staticSignals: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0StaticSignals | null;
+  status: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0Status;
+}
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemDecisionHistoryItemActorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemDecisionHistoryItemActor {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemDecisionHistoryItemActorType;
+}
+/** Optional provenance for decisions automated by a standing script rule. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemDecisionHistoryItemSource =
+  "script-approval-rule";
+/** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemDecisionHistoryItemStatus =
+  | "approved"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemDecisionHistoryItem {
+  actor: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemDecisionHistoryItemActor;
+  /** Canonical key of the script-approval rule that granted this decision. */
+  approvalRuleKey?: string | undefined;
+  /** For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key). */
+  hash: string | null;
+  /** Justification supplied by the caller. */
+  justification: string | null;
+  /** Creation time of the rule, snapshotted so deleted rules remain auditable. */
+  ruleCreatedAt?: number | undefined;
+  /** Optional provenance for decisions automated by a standing script rule. */
+  source?:
+    | ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemDecisionHistoryItemSource
+    | undefined;
+  /** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+  status: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemDecisionHistoryItemStatus;
+  /** Epoch ms at which the action committed. */
+  timestamp: number;
+  /** User who performed the action. */
+  userId: string;
+}
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemDecisionHistoryList =
+  Array<ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemDecisionHistoryItem>;
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who last approved or rejected the item, when recorded. */
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemModifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemModifierType;
+}
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItem {
+  decisionHistory: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemDecisionHistoryList;
+  hash: string;
+  modifiedAt: number | null;
+  modifiedBy: string | null;
+  /** Who last approved or rejected the item, when recorded. */
+  modifier?: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItemModifier | undefined;
+  value: string | null;
+}
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedList =
+  Array<ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedItem>;
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1Kind = "header";
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItemDecisionHistoryItemActorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItemDecisionHistoryItemActor {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItemDecisionHistoryItemActorType;
+}
+/** Optional provenance for decisions automated by a standing script rule. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItemDecisionHistoryItemSource =
+  "script-approval-rule";
+/** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItemDecisionHistoryItemStatus =
+  | "approved"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItemDecisionHistoryItem {
+  actor: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItemDecisionHistoryItemActor;
+  /** Canonical key of the script-approval rule that granted this decision. */
+  approvalRuleKey?: string | undefined;
+  /** For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key). */
+  hash: string | null;
+  /** Justification supplied by the caller. */
+  justification: string | null;
+  /** Creation time of the rule, snapshotted so deleted rules remain auditable. */
+  ruleCreatedAt?: number | undefined;
+  /** Optional provenance for decisions automated by a standing script rule. */
+  source?:
+    | ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItemDecisionHistoryItemSource
+    | undefined;
+  /** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+  status: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItemDecisionHistoryItemStatus;
+  /** Epoch ms at which the action committed. */
+  timestamp: number;
+  /** User who performed the action. */
+  userId: string;
+}
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItemDecisionHistoryList =
+  Array<ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItemDecisionHistoryItem>;
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItem {
+  decisionHistory: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItemDecisionHistoryList;
+  firstSeen: number;
+  hash: string;
+  lastSeen: number;
+  observationCount: number;
+  sampleDeploymentId: string | null;
+  samplePath: string | null;
+  value: string | null;
+}
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingList =
+  Array<ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingItem>;
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemDecisionHistoryItemActorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemDecisionHistoryItemActor {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemDecisionHistoryItemActorType;
+}
+/** Optional provenance for decisions automated by a standing script rule. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemDecisionHistoryItemSource =
+  "script-approval-rule";
+/** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemDecisionHistoryItemStatus =
+  | "approved"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemDecisionHistoryItem {
+  actor: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemDecisionHistoryItemActor;
+  /** Canonical key of the script-approval rule that granted this decision. */
+  approvalRuleKey?: string | undefined;
+  /** For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key). */
+  hash: string | null;
+  /** Justification supplied by the caller. */
+  justification: string | null;
+  /** Creation time of the rule, snapshotted so deleted rules remain auditable. */
+  ruleCreatedAt?: number | undefined;
+  /** Optional provenance for decisions automated by a standing script rule. */
+  source?:
+    | ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemDecisionHistoryItemSource
+    | undefined;
+  /** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+  status: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemDecisionHistoryItemStatus;
+  /** Epoch ms at which the action committed. */
+  timestamp: number;
+  /** User who performed the action. */
+  userId: string;
+}
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemDecisionHistoryList =
+  Array<ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemDecisionHistoryItem>;
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who last approved or rejected the item, when recorded. */
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemModifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemModifierType;
+}
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItem {
+  decisionHistory: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemDecisionHistoryList;
+  hash: string;
+  modifiedAt: number | null;
+  modifiedBy: string | null;
+  /** Who last approved or rejected the item, when recorded. */
+  modifier?: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItemModifier | undefined;
+  value: string | null;
+}
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedList =
+  Array<ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedItem>;
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1 {
+  approved: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1ApprovedList;
+  headerName: string;
+  id: string;
+  kind: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1Kind;
+  pending: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1PendingList;
+  rejected: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1RejectedList;
+}
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2AllowlistScope = "origin" | "url";
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2ApprovalScope = "all" | "preview";
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2DecisionHistoryItemActorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2DecisionHistoryItemActor {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2DecisionHistoryItemActorType;
+}
+/** Optional provenance for decisions automated by a standing script rule. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2DecisionHistoryItemSource =
+  "script-approval-rule";
+/** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2DecisionHistoryItemStatus =
+  | "approved"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2DecisionHistoryItem {
+  actor: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2DecisionHistoryItemActor;
+  /** Canonical key of the script-approval rule that granted this decision. */
+  approvalRuleKey?: string | undefined;
+  /** For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key). */
+  hash: string | null;
+  /** Justification supplied by the caller. */
+  justification: string | null;
+  /** Creation time of the rule, snapshotted so deleted rules remain auditable. */
+  ruleCreatedAt?: number | undefined;
+  /** Optional provenance for decisions automated by a standing script rule. */
+  source?:
+    | ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2DecisionHistoryItemSource
+    | undefined;
+  /** Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum. */
+  status: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2DecisionHistoryItemStatus;
+  /** Epoch ms at which the action committed. */
+  timestamp: number;
+  /** User who performed the action. */
+  userId: string;
+}
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2DecisionHistoryList =
+  Array<ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2DecisionHistoryItem>;
+/** Recent distinct scripts that initiated connections to this target (CSP `source-file`), newest-first: a third-party URL or the `FIRST_PARTY_INITIATING_SCRIPT` marker. `[]` on legacy rows. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2InitiatingScriptsList =
+  Array<string>;
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2Kind = "connectSrc";
+/** The type of the actor. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who last approved or rejected the item, when recorded. */
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2ModifierType;
+}
+/** Source of the applied domain rule, or null when no domain rule matched. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2NormalizationRuleSource =
+  | "default"
+  | "user";
+/** Provenance recorded on a ConnectSrc row describing the normalization that produced its stored (canonical) URL. Absent on rows written before normalization shipped or while the rollout flag is off; treat absent as "not normalized". */
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2Normalization {
+  /** Host of the domain rule applied, or null if only the generic sanitizer ran. */
+  appliedDomain: string | null;
+  /** Justification of the applied rule (for display in the UI / export reports), or null when no domain rule applied. */
+  justification: string | null;
+  /** True when the stored URL differs from the observed URL. */
+  normalized: boolean;
+  /** Path-pattern of the applied user rule (its `pathPattern`), or null for a default rule / no rule. With `appliedDomain` + `ruleSource` this identifies the rule that owns the row, so a collapsed row can be found and deleted when its rule is removed. Absent on rows written before this shipped. */
+  pathPattern?: string | null | undefined;
+  /** Source of the applied domain rule, or null when no domain rule matched. */
+  ruleSource: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2NormalizationRuleSource | null;
+}
+/** Recent distinct page paths this connect-src target was observed on, newest-first. Absent on legacy rows; surfaced as `[]`. */
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2SeenOnPagesList = Array<string>;
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2Source =
+  | "auto-imported"
+  | "crawler"
+  | "csp-report";
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2Status =
+  | "approved"
+  | "pending"
+  | "rejected";
+export interface ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2 {
+  allowlistedValue: string | null;
+  allowlistScope?:
+    | ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2AllowlistScope
+    | null
+    | undefined;
+  approvalScope: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2ApprovalScope | null;
+  decisionHistory: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2DecisionHistoryList;
+  firstSeen: number;
+  id: string;
+  /** Recent distinct scripts that initiated connections to this target (CSP `source-file`), newest-first: a third-party URL or the `FIRST_PARTY_INITIATING_SCRIPT` marker. `[]` on legacy rows. */
+  initiatingScripts: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2InitiatingScriptsList;
+  justification: string | null;
+  kind: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2Kind;
+  lastSeen: number;
+  modifiedAt: number | null;
+  modifiedBy: string | null;
+  /** Who last approved or rejected the item, when recorded. */
+  modifier?: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2Modifier | undefined;
+  /** Provenance recorded on a ConnectSrc row describing the normalization that produced its stored (canonical) URL. Absent on rows written before normalization shipped or while the rollout flag is off; treat absent as "not normalized". */
+  normalization: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2Normalization | null;
+  seenInPreview: boolean;
+  seenInProduction: boolean;
+  /** Recent distinct page paths this connect-src target was observed on, newest-first. Absent on legacy rows; surfaced as `[]`. */
+  seenOnPages: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2SeenOnPagesList;
+  source: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2Source;
+  status: ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2Status;
+}
+export type ListPageIntegrityItemsResponseBodyCase1ItemsItem =
+  | ListPageIntegrityItemsResponseBodyCase1ItemsItemCase0
+  | ListPageIntegrityItemsResponseBodyCase1ItemsItemCase1
+  | ListPageIntegrityItemsResponseBodyCase1ItemsItemCase2;
+export type ListPageIntegrityItemsResponseBodyCase1ItemsList =
+  Array<ListPageIntegrityItemsResponseBodyCase1ItemsItem>;
+export interface ListPageIntegrityItemsResponseBodyCase1Pagination {
+  count: number;
+  next: string | null;
+  total: number;
+}
+export interface ListPageIntegrityItemsResponseBodyCase1 {
+  items: ListPageIntegrityItemsResponseBodyCase1ItemsList;
+  pagination: ListPageIntegrityItemsResponseBodyCase1Pagination;
+}
+export type ListPageIntegrityItemsResponseBody =
+  | ListPageIntegrityItemsResponseBodyCase0List
+  | ListPageIntegrityItemsResponseBodyCase1;
+export type ListPageIntegrityItemsResponse = ListPageIntegrityItemsResponseBody;
+export interface ListSuggestedConnectSrcPatternsRequest {
+  projectId: string;
+  url?: string | undefined;
+  limit?: number | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+/** A sibling pattern on the same host, ranked below the grouped winner. */
+export interface ListSuggestedConnectSrcPatternsResponseSuggestionsItemAlternativesItem {
+  apex: string;
+  count: number;
+  host: string;
+  lossy: boolean;
+  pathSegmentsWildcarded: number;
+  pattern: string;
+  pinnedPath: string;
+  subLabelsWildcarded: number;
+}
+export type ListSuggestedConnectSrcPatternsResponseSuggestionsItemAlternativesList =
+  Array<ListSuggestedConnectSrcPatternsResponseSuggestionsItemAlternativesItem>;
+/** A connect-src normalization pattern suggestion. Inventory mode returns one best pattern per group (`count >= 2`) with host-scoped `alternatives`. Single-URL mode returns every selectable alternative for `sampleUrl`. */
+export interface ListSuggestedConnectSrcPatternsResponseSuggestionsItem {
+  alternatives?: ListSuggestedConnectSrcPatternsResponseSuggestionsItemAlternativesList | undefined;
+  apex: string;
+  count: number;
+  host: string;
+  lossy: boolean;
+  pathSegmentsWildcarded: number;
+  pattern: string;
+  pinnedPath: string;
+  sampleUrl: string;
+  subLabelsWildcarded: number;
+}
+export type ListSuggestedConnectSrcPatternsResponseSuggestionsList =
+  Array<ListSuggestedConnectSrcPatternsResponseSuggestionsItem>;
+export interface ListSuggestedConnectSrcPatternsResponse {
+  suggestions: ListSuggestedConnectSrcPatternsResponseSuggestionsList;
+}
+export interface ListSuggestedScriptApprovalPatternsRequest {
+  projectId: string;
+  url?: string | undefined;
+  limit?: number | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface ListSuggestedScriptApprovalPatternsResponseSuggestionsCase0Item {
+  alreadyApproved: number;
+  approved: number;
+  awaitingContent: number;
+  eligiblePending: number;
+  leftForReview: number;
+  pattern: string;
+  rejected: number;
+}
+export type ListSuggestedScriptApprovalPatternsResponseSuggestionsCase0List =
+  Array<ListSuggestedScriptApprovalPatternsResponseSuggestionsCase0Item>;
+export type ListSuggestedScriptApprovalPatternsResponseSuggestionsCase1ItemSampleUrlsList =
+  Array<string>;
+export interface ListSuggestedScriptApprovalPatternsResponseSuggestionsCase1Item {
+  count: number;
+  pattern: string;
+  sampleUrls: ListSuggestedScriptApprovalPatternsResponseSuggestionsCase1ItemSampleUrlsList;
+}
+export type ListSuggestedScriptApprovalPatternsResponseSuggestionsCase1List =
+  Array<ListSuggestedScriptApprovalPatternsResponseSuggestionsCase1Item>;
+export type ListSuggestedScriptApprovalPatternsResponseSuggestions =
+  | ListSuggestedScriptApprovalPatternsResponseSuggestionsCase0List
+  | ListSuggestedScriptApprovalPatternsResponseSuggestionsCase1List;
+export interface ListSuggestedScriptApprovalPatternsResponse {
+  suggestions: ListSuggestedScriptApprovalPatternsResponseSuggestions;
+}
+export interface ListTeamFirewallConfigsRequest {
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface ListTeamFirewallConfigsResponseActiveBotIdRoutesItem {
+  id: string;
+  method: ListTeamFirewallConfigsResponseActiveBotIdRoutesItemMethod;
+  path: string;
+}
+export type ListTeamFirewallConfigsResponseActiveBotIdRoutesList =
+  Array<ListTeamFirewallConfigsResponseActiveBotIdRoutesItem>;
+export type ListTeamFirewallConfigsResponseActiveChangesItemCreatorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the change. Unset on changes recorded without a creator. */
+export interface ListTeamFirewallConfigsResponseActiveChangesItemCreator {
+  /** The principal's ID; for an integration, its configuration ID. */
+  id: string;
+  type: ListTeamFirewallConfigsResponseActiveChangesItemCreatorType;
+  /** The display name of an app or integration creator, when available. */
+  name?: string | undefined;
+}
+export interface ListTeamFirewallConfigsResponseActiveChangesItem {
+  /** Who made the change. Unset on changes recorded without a creator. */
+  creator?: ListTeamFirewallConfigsResponseActiveChangesItemCreator | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveChangesList =
+  Array<ListTeamFirewallConfigsResponseActiveChangesItem>;
+export type ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsItemValueCase2List;
+export interface ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsItemOp;
+  type: ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsItemType;
+  value?:
+    | ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsItem>;
+export interface ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItem {
+  conditions: ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsList;
+}
+export type ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupList =
+  Array<ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItem>;
+export interface ListTeamFirewallConfigsResponseActiveConditionsItem {
+  active: boolean;
+  conditionGroup: ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+}
+export type ListTeamFirewallConfigsResponseActiveConditionsList =
+  Array<ListTeamFirewallConfigsResponseActiveConditionsItem>;
+export type ListTeamFirewallConfigsResponseActiveCrsGenAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseActiveCrsGen {
+  action: ListTeamFirewallConfigsResponseActiveCrsGenAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseActiveCrsJavaAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseActiveCrsJava {
+  action: ListTeamFirewallConfigsResponseActiveCrsJavaAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseActiveCrsLfiAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseActiveCrsLfi {
+  action: ListTeamFirewallConfigsResponseActiveCrsLfiAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseActiveCrsMaAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseActiveCrsMa {
+  action: ListTeamFirewallConfigsResponseActiveCrsMaAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseActiveCrsPhpAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseActiveCrsPhp {
+  action: ListTeamFirewallConfigsResponseActiveCrsPhpAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseActiveCrsRceAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseActiveCrsRce {
+  action: ListTeamFirewallConfigsResponseActiveCrsRceAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseActiveCrsRfiAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseActiveCrsRfi {
+  action: ListTeamFirewallConfigsResponseActiveCrsRfiAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseActiveCrsSdAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseActiveCrsSd {
+  action: ListTeamFirewallConfigsResponseActiveCrsSdAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseActiveCrsSfAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseActiveCrsSf {
+  action: ListTeamFirewallConfigsResponseActiveCrsSfAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseActiveCrsSqliAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseActiveCrsSqli {
+  action: ListTeamFirewallConfigsResponseActiveCrsSqliAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseActiveCrsXssAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseActiveCrsXss {
+  action: ListTeamFirewallConfigsResponseActiveCrsXssAction;
+  active: boolean;
+}
+export interface ListTeamFirewallConfigsResponseActiveCrs {
+  gen: ListTeamFirewallConfigsResponseActiveCrsGen;
+  java: ListTeamFirewallConfigsResponseActiveCrsJava;
+  lfi: ListTeamFirewallConfigsResponseActiveCrsLfi;
+  ma: ListTeamFirewallConfigsResponseActiveCrsMa;
+  php: ListTeamFirewallConfigsResponseActiveCrsPhp;
+  rce: ListTeamFirewallConfigsResponseActiveCrsRce;
+  rfi: ListTeamFirewallConfigsResponseActiveCrsRfi;
+  sd: ListTeamFirewallConfigsResponseActiveCrsSd;
+  sf: ListTeamFirewallConfigsResponseActiveCrsSf;
+  sqli: ListTeamFirewallConfigsResponseActiveCrsSqli;
+  xss: ListTeamFirewallConfigsResponseActiveCrsXss;
+}
+export type ListTeamFirewallConfigsResponseActiveIpsItemAction =
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseActiveIpsItem {
+  action: ListTeamFirewallConfigsResponseActiveIpsItemAction;
+  hostname: string;
+  id: string;
+  ip: string;
+  notes?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveIpsList =
+  Array<ListTeamFirewallConfigsResponseActiveIpsItem>;
+export type ListTeamFirewallConfigsResponseActiveLogHeadersCase0List = Array<string>;
+export type ListTeamFirewallConfigsResponseActiveLogHeadersCase1 = "*";
+export type ListTeamFirewallConfigsResponseActiveLogHeaders =
+  | ListTeamFirewallConfigsResponseActiveLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseActiveLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseActiveManagedRulesAiBotsAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseActiveManagedRulesAiBots {
+  action?: ListTeamFirewallConfigsResponseActiveManagedRulesAiBotsAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveManagedRulesBotProtectionAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseActiveManagedRulesBotProtection {
+  action?: ListTeamFirewallConfigsResponseActiveManagedRulesBotProtectionAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveManagedRulesOwaspAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseActiveManagedRulesOwasp {
+  action?: ListTeamFirewallConfigsResponseActiveManagedRulesOwaspAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveManagedRulesTrafficSourcesAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseActiveManagedRulesTrafficSources {
+  action?: ListTeamFirewallConfigsResponseActiveManagedRulesTrafficSourcesAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveManagedRulesVercelRulesetAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseActiveManagedRulesVercelRuleset {
+  action?: ListTeamFirewallConfigsResponseActiveManagedRulesVercelRulesetAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export interface ListTeamFirewallConfigsResponseActiveManagedRules {
+  ai_bots?: ListTeamFirewallConfigsResponseActiveManagedRulesAiBots | undefined;
+  bot_protection?: ListTeamFirewallConfigsResponseActiveManagedRulesBotProtection | undefined;
+  owasp?: ListTeamFirewallConfigsResponseActiveManagedRulesOwasp | undefined;
+  traffic_sources?: ListTeamFirewallConfigsResponseActiveManagedRulesTrafficSources | undefined;
+  vercel_ruleset?: ListTeamFirewallConfigsResponseActiveManagedRulesVercelRuleset | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateLogHeadersCase1 = "*";
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateLogHeaders =
+  | ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateRateLimit {
+  action?:
+    | ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateRateLimitAlgo;
+  keys: ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigate {
+  action: ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ListTeamFirewallConfigsResponseActiveRulesItemCase0Action {
+  mitigate?: ListTeamFirewallConfigsResponseActiveRulesItemCase0ActionMitigate | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItemConditionsItemValueCase2List;
+export interface ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItemConditionsItemOp;
+  type: ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItemConditionsItemType;
+  value?:
+    | ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItemConditionsItem>;
+export interface ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItem {
+  conditions: ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItemConditionsList;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupList =
+  Array<ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupItem>;
+export interface ListTeamFirewallConfigsResponseActiveRulesItemCase0 {
+  action: ListTeamFirewallConfigsResponseActiveRulesItemCase0Action;
+  active: boolean;
+  conditionGroup: ListTeamFirewallConfigsResponseActiveRulesItemCase0ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: unknown | null;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateLogHeadersCase1 = "*";
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateLogHeaders =
+  | ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateRateLimit {
+  action?:
+    | ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateRateLimitAlgo;
+  keys: ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigate {
+  action: ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ListTeamFirewallConfigsResponseActiveRulesItemCase1Action {
+  mitigate?: ListTeamFirewallConfigsResponseActiveRulesItemCase1ActionMitigate | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItemConditionsItemValueCase2List;
+export interface ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItemConditionsItemOp;
+  type: ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItemConditionsItemType;
+  value?:
+    | ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItemConditionsItem>;
+export interface ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItem {
+  conditions: ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItemConditionsList;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupList =
+  Array<ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupItem>;
+export type ListTeamFirewallConfigsResponseActiveRulesItemCase1ValidationErrorsList = Array<string>;
+export interface ListTeamFirewallConfigsResponseActiveRulesItemCase1 {
+  action: ListTeamFirewallConfigsResponseActiveRulesItemCase1Action;
+  active: boolean;
+  conditionGroup: ListTeamFirewallConfigsResponseActiveRulesItemCase1ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: ListTeamFirewallConfigsResponseActiveRulesItemCase1ValidationErrorsList;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesItem =
+  | ListTeamFirewallConfigsResponseActiveRulesItemCase0
+  | ListTeamFirewallConfigsResponseActiveRulesItemCase1;
+export type ListTeamFirewallConfigsResponseActiveRulesList =
+  Array<ListTeamFirewallConfigsResponseActiveRulesItem>;
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List;
+export interface ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemOp;
+  type: ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemType;
+  value?:
+    | ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItem>;
+export interface ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItem {
+  conditions: ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItemConditionsList;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupList =
+  Array<ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupItem>;
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateLogHeadersCase1 =
+  "*";
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateLogHeaders =
+  | ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateRateLimit {
+  action?:
+    | ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateRateLimitAlgo;
+  keys: ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigate {
+  action: ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemAction {
+  mitigate?: ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemActionMitigate | undefined;
+}
+export interface ListTeamFirewallConfigsResponseActiveRulesetsCase0Item {
+  active: boolean;
+  conditionGroup: ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  action?: ListTeamFirewallConfigsResponseActiveRulesetsCase0ItemAction | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase0List =
+  Array<ListTeamFirewallConfigsResponseActiveRulesetsCase0Item>;
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueLogHeadersCase0List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueLogHeadersCase1 = "*";
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueLogHeaders =
+  | ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueRateLimitKeysList =
+  Array<string>;
+export interface ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueRateLimit {
+  action?:
+    | ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueRateLimitAction
+    | null
+    | undefined;
+  algo: ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueRateLimitAlgo;
+  keys: ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ListTeamFirewallConfigsResponseActiveRulesetsCase1Value {
+  action: ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueLogHeaders | undefined;
+  rateLimit?: ListTeamFirewallConfigsResponseActiveRulesetsCase1ValueRateLimit | null | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseActiveRulesetsCase1Map = {
+  [key: string]: ListTeamFirewallConfigsResponseActiveRulesetsCase1Value | undefined;
+};
+export type ListTeamFirewallConfigsResponseActiveRulesets =
+  | ListTeamFirewallConfigsResponseActiveRulesetsCase0List
+  | ListTeamFirewallConfigsResponseActiveRulesetsCase1Map;
+export interface ListTeamFirewallConfigsResponseActive {
+  botIdEnabled?: boolean | undefined;
+  botIdRoutes?: ListTeamFirewallConfigsResponseActiveBotIdRoutesList | undefined;
+  changes: ListTeamFirewallConfigsResponseActiveChangesList;
+  conditions?: ListTeamFirewallConfigsResponseActiveConditionsList | undefined;
+  crs?: ListTeamFirewallConfigsResponseActiveCrs | undefined;
+  firewallEnabled: boolean;
+  id: string;
+  ips: ListTeamFirewallConfigsResponseActiveIpsList;
+  logHeaders?: ListTeamFirewallConfigsResponseActiveLogHeaders | undefined;
+  managedRules?: ListTeamFirewallConfigsResponseActiveManagedRules | undefined;
+  ownerId: string;
+  projectKey: string;
+  rules: ListTeamFirewallConfigsResponseActiveRulesList;
+  rulesets?: ListTeamFirewallConfigsResponseActiveRulesets | undefined;
+  updatedAt: string;
+  version: number;
+}
+export type ListTeamFirewallConfigsResponseDraftBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface ListTeamFirewallConfigsResponseDraftBotIdRoutesItem {
+  id: string;
+  method: ListTeamFirewallConfigsResponseDraftBotIdRoutesItemMethod;
+  path: string;
+}
+export type ListTeamFirewallConfigsResponseDraftBotIdRoutesList =
+  Array<ListTeamFirewallConfigsResponseDraftBotIdRoutesItem>;
+export type ListTeamFirewallConfigsResponseDraftChangesItemCreatorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the change. Unset on changes recorded without a creator. */
+export interface ListTeamFirewallConfigsResponseDraftChangesItemCreator {
+  /** The principal's ID; for an integration, its configuration ID. */
+  id: string;
+  type: ListTeamFirewallConfigsResponseDraftChangesItemCreatorType;
+  /** The display name of an app or integration creator, when available. */
+  name?: string | undefined;
+}
+export interface ListTeamFirewallConfigsResponseDraftChangesItem {
+  /** Who made the change. Unset on changes recorded without a creator. */
+  creator?: ListTeamFirewallConfigsResponseDraftChangesItemCreator | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftChangesList =
+  Array<ListTeamFirewallConfigsResponseDraftChangesItem>;
+export type ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsItemValueCase2List;
+export interface ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsItemOp;
+  type: ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsItemType;
+  value?:
+    | ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsItem>;
+export interface ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItem {
+  conditions: ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsList;
+}
+export type ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupList =
+  Array<ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItem>;
+export interface ListTeamFirewallConfigsResponseDraftConditionsItem {
+  active: boolean;
+  conditionGroup: ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+}
+export type ListTeamFirewallConfigsResponseDraftConditionsList =
+  Array<ListTeamFirewallConfigsResponseDraftConditionsItem>;
+export type ListTeamFirewallConfigsResponseDraftCrsGenAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseDraftCrsGen {
+  action: ListTeamFirewallConfigsResponseDraftCrsGenAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseDraftCrsJavaAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseDraftCrsJava {
+  action: ListTeamFirewallConfigsResponseDraftCrsJavaAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseDraftCrsLfiAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseDraftCrsLfi {
+  action: ListTeamFirewallConfigsResponseDraftCrsLfiAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseDraftCrsMaAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseDraftCrsMa {
+  action: ListTeamFirewallConfigsResponseDraftCrsMaAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseDraftCrsPhpAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseDraftCrsPhp {
+  action: ListTeamFirewallConfigsResponseDraftCrsPhpAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseDraftCrsRceAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseDraftCrsRce {
+  action: ListTeamFirewallConfigsResponseDraftCrsRceAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseDraftCrsRfiAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseDraftCrsRfi {
+  action: ListTeamFirewallConfigsResponseDraftCrsRfiAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseDraftCrsSdAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseDraftCrsSd {
+  action: ListTeamFirewallConfigsResponseDraftCrsSdAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseDraftCrsSfAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseDraftCrsSf {
+  action: ListTeamFirewallConfigsResponseDraftCrsSfAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseDraftCrsSqliAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseDraftCrsSqli {
+  action: ListTeamFirewallConfigsResponseDraftCrsSqliAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseDraftCrsXssAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseDraftCrsXss {
+  action: ListTeamFirewallConfigsResponseDraftCrsXssAction;
+  active: boolean;
+}
+export interface ListTeamFirewallConfigsResponseDraftCrs {
+  gen: ListTeamFirewallConfigsResponseDraftCrsGen;
+  java: ListTeamFirewallConfigsResponseDraftCrsJava;
+  lfi: ListTeamFirewallConfigsResponseDraftCrsLfi;
+  ma: ListTeamFirewallConfigsResponseDraftCrsMa;
+  php: ListTeamFirewallConfigsResponseDraftCrsPhp;
+  rce: ListTeamFirewallConfigsResponseDraftCrsRce;
+  rfi: ListTeamFirewallConfigsResponseDraftCrsRfi;
+  sd: ListTeamFirewallConfigsResponseDraftCrsSd;
+  sf: ListTeamFirewallConfigsResponseDraftCrsSf;
+  sqli: ListTeamFirewallConfigsResponseDraftCrsSqli;
+  xss: ListTeamFirewallConfigsResponseDraftCrsXss;
+}
+export type ListTeamFirewallConfigsResponseDraftIpsItemAction =
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseDraftIpsItem {
+  action: ListTeamFirewallConfigsResponseDraftIpsItemAction;
+  hostname: string;
+  id: string;
+  ip: string;
+  notes?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftIpsList =
+  Array<ListTeamFirewallConfigsResponseDraftIpsItem>;
+export type ListTeamFirewallConfigsResponseDraftLogHeadersCase0List = Array<string>;
+export type ListTeamFirewallConfigsResponseDraftLogHeadersCase1 = "*";
+export type ListTeamFirewallConfigsResponseDraftLogHeaders =
+  | ListTeamFirewallConfigsResponseDraftLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseDraftLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseDraftManagedRulesAiBotsAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseDraftManagedRulesAiBots {
+  action?: ListTeamFirewallConfigsResponseDraftManagedRulesAiBotsAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftManagedRulesBotProtectionAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseDraftManagedRulesBotProtection {
+  action?: ListTeamFirewallConfigsResponseDraftManagedRulesBotProtectionAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftManagedRulesOwaspAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseDraftManagedRulesOwasp {
+  action?: ListTeamFirewallConfigsResponseDraftManagedRulesOwaspAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftManagedRulesTrafficSourcesAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseDraftManagedRulesTrafficSources {
+  action?: ListTeamFirewallConfigsResponseDraftManagedRulesTrafficSourcesAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftManagedRulesVercelRulesetAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseDraftManagedRulesVercelRuleset {
+  action?: ListTeamFirewallConfigsResponseDraftManagedRulesVercelRulesetAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export interface ListTeamFirewallConfigsResponseDraftManagedRules {
+  ai_bots?: ListTeamFirewallConfigsResponseDraftManagedRulesAiBots | undefined;
+  bot_protection?: ListTeamFirewallConfigsResponseDraftManagedRulesBotProtection | undefined;
+  owasp?: ListTeamFirewallConfigsResponseDraftManagedRulesOwasp | undefined;
+  traffic_sources?: ListTeamFirewallConfigsResponseDraftManagedRulesTrafficSources | undefined;
+  vercel_ruleset?: ListTeamFirewallConfigsResponseDraftManagedRulesVercelRuleset | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateLogHeadersCase1 = "*";
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateLogHeaders =
+  | ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateRateLimit {
+  action?:
+    | ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateRateLimitAlgo;
+  keys: ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigate {
+  action: ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ListTeamFirewallConfigsResponseDraftRulesItemCase0Action {
+  mitigate?: ListTeamFirewallConfigsResponseDraftRulesItemCase0ActionMitigate | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItemConditionsItemValueCase2List;
+export interface ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItemConditionsItemOp;
+  type: ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItemConditionsItemType;
+  value?:
+    | ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItemConditionsItem>;
+export interface ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItem {
+  conditions: ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItemConditionsList;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupList =
+  Array<ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupItem>;
+export interface ListTeamFirewallConfigsResponseDraftRulesItemCase0 {
+  action: ListTeamFirewallConfigsResponseDraftRulesItemCase0Action;
+  active: boolean;
+  conditionGroup: ListTeamFirewallConfigsResponseDraftRulesItemCase0ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: unknown | null;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateLogHeadersCase1 = "*";
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateLogHeaders =
+  | ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateRateLimit {
+  action?:
+    | ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateRateLimitAlgo;
+  keys: ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigate {
+  action: ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ListTeamFirewallConfigsResponseDraftRulesItemCase1Action {
+  mitigate?: ListTeamFirewallConfigsResponseDraftRulesItemCase1ActionMitigate | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItemConditionsItemValueCase2List;
+export interface ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItemConditionsItemOp;
+  type: ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItemConditionsItemType;
+  value?:
+    | ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItemConditionsItem>;
+export interface ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItem {
+  conditions: ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItemConditionsList;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupList =
+  Array<ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupItem>;
+export type ListTeamFirewallConfigsResponseDraftRulesItemCase1ValidationErrorsList = Array<string>;
+export interface ListTeamFirewallConfigsResponseDraftRulesItemCase1 {
+  action: ListTeamFirewallConfigsResponseDraftRulesItemCase1Action;
+  active: boolean;
+  conditionGroup: ListTeamFirewallConfigsResponseDraftRulesItemCase1ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: ListTeamFirewallConfigsResponseDraftRulesItemCase1ValidationErrorsList;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesItem =
+  | ListTeamFirewallConfigsResponseDraftRulesItemCase0
+  | ListTeamFirewallConfigsResponseDraftRulesItemCase1;
+export type ListTeamFirewallConfigsResponseDraftRulesList =
+  Array<ListTeamFirewallConfigsResponseDraftRulesItem>;
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List;
+export interface ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItemConditionsItemOp;
+  type: ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItemConditionsItemType;
+  value?:
+    | ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItemConditionsItem>;
+export interface ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItem {
+  conditions: ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItemConditionsList;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupList =
+  Array<ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupItem>;
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateLogHeadersCase1 =
+  "*";
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateLogHeaders =
+  | ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateRateLimit {
+  action?:
+    | ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateRateLimitAlgo;
+  keys: ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigate {
+  action: ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemAction {
+  mitigate?: ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemActionMitigate | undefined;
+}
+export interface ListTeamFirewallConfigsResponseDraftRulesetsCase0Item {
+  active: boolean;
+  conditionGroup: ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  action?: ListTeamFirewallConfigsResponseDraftRulesetsCase0ItemAction | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase0List =
+  Array<ListTeamFirewallConfigsResponseDraftRulesetsCase0Item>;
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueLogHeadersCase0List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueLogHeadersCase1 = "*";
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueLogHeaders =
+  | ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueRateLimitKeysList = Array<string>;
+export interface ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueRateLimit {
+  action?: ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueRateLimitAction | null | undefined;
+  algo: ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueRateLimitAlgo;
+  keys: ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ListTeamFirewallConfigsResponseDraftRulesetsCase1Value {
+  action: ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueLogHeaders | undefined;
+  rateLimit?: ListTeamFirewallConfigsResponseDraftRulesetsCase1ValueRateLimit | null | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseDraftRulesetsCase1Map = {
+  [key: string]: ListTeamFirewallConfigsResponseDraftRulesetsCase1Value | undefined;
+};
+export type ListTeamFirewallConfigsResponseDraftRulesets =
+  | ListTeamFirewallConfigsResponseDraftRulesetsCase0List
+  | ListTeamFirewallConfigsResponseDraftRulesetsCase1Map;
+export interface ListTeamFirewallConfigsResponseDraft {
+  botIdEnabled?: boolean | undefined;
+  botIdRoutes?: ListTeamFirewallConfigsResponseDraftBotIdRoutesList | undefined;
+  changes: ListTeamFirewallConfigsResponseDraftChangesList;
+  conditions?: ListTeamFirewallConfigsResponseDraftConditionsList | undefined;
+  crs?: ListTeamFirewallConfigsResponseDraftCrs | undefined;
+  firewallEnabled: boolean;
+  id: string;
+  ips: ListTeamFirewallConfigsResponseDraftIpsList;
+  logHeaders?: ListTeamFirewallConfigsResponseDraftLogHeaders | undefined;
+  managedRules?: ListTeamFirewallConfigsResponseDraftManagedRules | undefined;
+  ownerId: string;
+  projectKey: string;
+  rules: ListTeamFirewallConfigsResponseDraftRulesList;
+  rulesets?: ListTeamFirewallConfigsResponseDraftRulesets | undefined;
+  updatedAt: string;
+  version: number;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface ListTeamFirewallConfigsResponseVersionsItemBotIdRoutesItem {
+  id: string;
+  method: ListTeamFirewallConfigsResponseVersionsItemBotIdRoutesItemMethod;
+  path: string;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemBotIdRoutesList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemBotIdRoutesItem>;
+export type ListTeamFirewallConfigsResponseVersionsItemChangesItemCreatorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the change. Unset on changes recorded without a creator. */
+export interface ListTeamFirewallConfigsResponseVersionsItemChangesItemCreator {
+  /** The principal's ID; for an integration, its configuration ID. */
+  id: string;
+  type: ListTeamFirewallConfigsResponseVersionsItemChangesItemCreatorType;
+  /** The display name of an app or integration creator, when available. */
+  name?: string | undefined;
+}
+export interface ListTeamFirewallConfigsResponseVersionsItemChangesItem {
+  /** Who made the change. Unset on changes recorded without a creator. */
+  creator?: ListTeamFirewallConfigsResponseVersionsItemChangesItemCreator | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemChangesList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemChangesItem>;
+export type ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValueCase2List;
+export interface ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsItemOp;
+  type: ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsItemType;
+  value?:
+    | ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsItem>;
+export interface ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItem {
+  conditions: ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsList;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItem>;
+export interface ListTeamFirewallConfigsResponseVersionsItemConditionsItem {
+  active: boolean;
+  conditionGroup: ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemConditionsItem>;
+export type ListTeamFirewallConfigsResponseVersionsItemCrsGenAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemCrsGen {
+  action: ListTeamFirewallConfigsResponseVersionsItemCrsGenAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemCrsJavaAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemCrsJava {
+  action: ListTeamFirewallConfigsResponseVersionsItemCrsJavaAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemCrsLfiAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemCrsLfi {
+  action: ListTeamFirewallConfigsResponseVersionsItemCrsLfiAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemCrsMaAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemCrsMa {
+  action: ListTeamFirewallConfigsResponseVersionsItemCrsMaAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemCrsPhpAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemCrsPhp {
+  action: ListTeamFirewallConfigsResponseVersionsItemCrsPhpAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemCrsRceAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemCrsRce {
+  action: ListTeamFirewallConfigsResponseVersionsItemCrsRceAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemCrsRfiAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemCrsRfi {
+  action: ListTeamFirewallConfigsResponseVersionsItemCrsRfiAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemCrsSdAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemCrsSd {
+  action: ListTeamFirewallConfigsResponseVersionsItemCrsSdAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemCrsSfAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemCrsSf {
+  action: ListTeamFirewallConfigsResponseVersionsItemCrsSfAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemCrsSqliAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemCrsSqli {
+  action: ListTeamFirewallConfigsResponseVersionsItemCrsSqliAction;
+  active: boolean;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemCrsXssAction = "deny" | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemCrsXss {
+  action: ListTeamFirewallConfigsResponseVersionsItemCrsXssAction;
+  active: boolean;
+}
+export interface ListTeamFirewallConfigsResponseVersionsItemCrs {
+  gen: ListTeamFirewallConfigsResponseVersionsItemCrsGen;
+  java: ListTeamFirewallConfigsResponseVersionsItemCrsJava;
+  lfi: ListTeamFirewallConfigsResponseVersionsItemCrsLfi;
+  ma: ListTeamFirewallConfigsResponseVersionsItemCrsMa;
+  php: ListTeamFirewallConfigsResponseVersionsItemCrsPhp;
+  rce: ListTeamFirewallConfigsResponseVersionsItemCrsRce;
+  rfi: ListTeamFirewallConfigsResponseVersionsItemCrsRfi;
+  sd: ListTeamFirewallConfigsResponseVersionsItemCrsSd;
+  sf: ListTeamFirewallConfigsResponseVersionsItemCrsSf;
+  sqli: ListTeamFirewallConfigsResponseVersionsItemCrsSqli;
+  xss: ListTeamFirewallConfigsResponseVersionsItemCrsXss;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemIpsItemAction =
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemIpsItem {
+  action: ListTeamFirewallConfigsResponseVersionsItemIpsItemAction;
+  hostname: string;
+  id: string;
+  ip: string;
+  notes?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemIpsList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemIpsItem>;
+export type ListTeamFirewallConfigsResponseVersionsItemLogHeadersCase0List = Array<string>;
+export type ListTeamFirewallConfigsResponseVersionsItemLogHeadersCase1 = "*";
+export type ListTeamFirewallConfigsResponseVersionsItemLogHeaders =
+  | ListTeamFirewallConfigsResponseVersionsItemLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseVersionsItemLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseVersionsItemManagedRulesAiBotsAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemManagedRulesAiBots {
+  action?: ListTeamFirewallConfigsResponseVersionsItemManagedRulesAiBotsAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemManagedRulesBotProtectionAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemManagedRulesBotProtection {
+  action?: ListTeamFirewallConfigsResponseVersionsItemManagedRulesBotProtectionAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemManagedRulesOwaspAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemManagedRulesOwasp {
+  action?: ListTeamFirewallConfigsResponseVersionsItemManagedRulesOwaspAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemManagedRulesTrafficSourcesAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemManagedRulesTrafficSources {
+  action?: ListTeamFirewallConfigsResponseVersionsItemManagedRulesTrafficSourcesAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemManagedRulesVercelRulesetAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ListTeamFirewallConfigsResponseVersionsItemManagedRulesVercelRuleset {
+  action?: ListTeamFirewallConfigsResponseVersionsItemManagedRulesVercelRulesetAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export interface ListTeamFirewallConfigsResponseVersionsItemManagedRules {
+  ai_bots?: ListTeamFirewallConfigsResponseVersionsItemManagedRulesAiBots | undefined;
+  bot_protection?: ListTeamFirewallConfigsResponseVersionsItemManagedRulesBotProtection | undefined;
+  owasp?: ListTeamFirewallConfigsResponseVersionsItemManagedRulesOwasp | undefined;
+  traffic_sources?:
+    | ListTeamFirewallConfigsResponseVersionsItemManagedRulesTrafficSources
+    | undefined;
+  vercel_ruleset?: ListTeamFirewallConfigsResponseVersionsItemManagedRulesVercelRuleset | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateLogHeadersCase1 =
+  "*";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateLogHeaders =
+  | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateRateLimit {
+  action?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateRateLimitAlgo;
+  keys: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigate {
+  action: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0Action {
+  mitigate?: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ActionMitigate | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItemConditionsItemValueCase2List;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItemConditionsItemOp;
+  type: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItemConditionsItemType;
+  value?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItemConditionsItem>;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItem {
+  conditions: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItemConditionsList;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupItem>;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0 {
+  action: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0Action;
+  active: boolean;
+  conditionGroup: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: unknown | null;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateLogHeadersCase1 =
+  "*";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateLogHeaders =
+  | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateRateLimit {
+  action?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateRateLimitAlgo;
+  keys: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigate {
+  action: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1Action {
+  mitigate?: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ActionMitigate | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItemConditionsItemValueCase2List;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItemConditionsItemOp;
+  type: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItemConditionsItemType;
+  value?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItemConditionsItem>;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItem {
+  conditions: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItemConditionsList;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupItem>;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ValidationErrorsList =
+  Array<string>;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1 {
+  action: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1Action;
+  active: boolean;
+  conditionGroup: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1ValidationErrorsList;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesItem =
+  | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase0
+  | ListTeamFirewallConfigsResponseVersionsItemRulesItemCase1;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemRulesItem>;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItemConditionsItemOp;
+  type: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItemConditionsItemType;
+  value?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItemConditionsList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItemConditionsItem>;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItem {
+  conditions: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItemConditionsList;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupList =
+  Array<ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupItem>;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateLogHeadersCase1 =
+  "*";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateLogHeaders =
+  | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateRateLimit {
+  action?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateRateLimitAlgo;
+  keys: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigate {
+  action: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemAction {
+  mitigate?: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemActionMitigate | undefined;
+}
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0Item {
+  active: boolean;
+  conditionGroup: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  action?: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0ItemAction | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0List =
+  Array<ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0Item>;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueLogHeadersCase0List =
+  Array<string>;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueLogHeadersCase1 = "*";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueLogHeaders =
+  | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueLogHeadersCase0List
+  | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueLogHeadersCase1;
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueRateLimitKeysList =
+  Array<string>;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueRateLimit {
+  action?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueRateLimitAction
+    | null
+    | undefined;
+  algo: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueRateLimitAlgo;
+  keys: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1Value {
+  action: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueLogHeaders | undefined;
+  rateLimit?:
+    | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1ValueRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export type ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1Map = {
+  [key: string]: ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1Value | undefined;
+};
+export type ListTeamFirewallConfigsResponseVersionsItemRulesets =
+  | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase0List
+  | ListTeamFirewallConfigsResponseVersionsItemRulesetsCase1Map;
+export interface ListTeamFirewallConfigsResponseVersionsItem {
+  botIdEnabled?: boolean | undefined;
+  botIdRoutes?: ListTeamFirewallConfigsResponseVersionsItemBotIdRoutesList | undefined;
+  changes: ListTeamFirewallConfigsResponseVersionsItemChangesList;
+  conditions?: ListTeamFirewallConfigsResponseVersionsItemConditionsList | undefined;
+  crs?: ListTeamFirewallConfigsResponseVersionsItemCrs | undefined;
+  firewallEnabled: boolean;
+  id: string;
+  ips: ListTeamFirewallConfigsResponseVersionsItemIpsList;
+  logHeaders?: ListTeamFirewallConfigsResponseVersionsItemLogHeaders | undefined;
+  managedRules?: ListTeamFirewallConfigsResponseVersionsItemManagedRules | undefined;
+  ownerId: string;
+  projectKey: string;
+  rules: ListTeamFirewallConfigsResponseVersionsItemRulesList;
+  rulesets?: ListTeamFirewallConfigsResponseVersionsItemRulesets | undefined;
+  updatedAt: string;
+  version: number;
+}
+export type ListTeamFirewallConfigsResponseVersionsList =
+  Array<ListTeamFirewallConfigsResponseVersionsItem>;
+export interface ListTeamFirewallConfigsResponse {
+  active: ListTeamFirewallConfigsResponseActive | null;
+  draft: ListTeamFirewallConfigsResponseDraft | null;
+  versions: ListTeamFirewallConfigsResponseVersionsList;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase0Action = "rulesets.insert";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsItemValue =
+  | string
+  | ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsItem {
+  type:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsList =
+  Array<ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsItem>;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItem {
+  conditions: ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsList;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupList =
+  Array<ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItem>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase0ValueActionMitigateAction =
+  | "deny"
+  | "challenge"
+  | "log";
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase0ValueActionMitigate {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase0ValueActionMitigateAction | (string & {});
+}
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase0ValueAction {
+  mitigate?: ModifyTeamFirewallConfigDraftRequestBodyCase0ValueActionMitigate | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase0ValueValidationErrorsList = Array<string>;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase0Value {
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupList;
+  action?: ModifyTeamFirewallConfigDraftRequestBodyCase0ValueAction | undefined;
+  valid?: boolean | undefined;
+  validationErrors?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase0ValueValidationErrorsList
+    | null
+    | undefined;
+}
+/** Add a ruleset */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase0 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase0Action;
+  id?: unknown | null | undefined;
+  value: ModifyTeamFirewallConfigDraftRequestBodyCase0Value;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase1Action = "rulesets.update";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItemConditionsItemValue =
+  | string
+  | ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItemConditionsItem {
+  type:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItemConditionsList =
+  Array<ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItemConditionsItem>;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItem {
+  conditions: ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItemConditionsList;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupList =
+  Array<ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupItem>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase1ValueActionMitigateAction =
+  | "deny"
+  | "challenge"
+  | "log";
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase1ValueActionMitigate {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase1ValueActionMitigateAction | (string & {});
+}
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase1ValueAction {
+  mitigate?: ModifyTeamFirewallConfigDraftRequestBodyCase1ValueActionMitigate | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase1ValueValidationErrorsList = Array<string>;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase1Value {
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: ModifyTeamFirewallConfigDraftRequestBodyCase1ValueConditionGroupList;
+  action?: ModifyTeamFirewallConfigDraftRequestBodyCase1ValueAction | undefined;
+  valid?: boolean | undefined;
+  validationErrors?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase1ValueValidationErrorsList
+    | null
+    | undefined;
+}
+/** Update a ruleset */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase1 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase1Action;
+  id: string;
+  value: ModifyTeamFirewallConfigDraftRequestBodyCase1Value;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase2Action = "rulesets.remove";
+/** Remove a ruleset */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase2 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase2Action;
+  id: string;
+  value?: unknown | null | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase3Action = "rulesets.priority";
+/** Reorder a ruleset */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase3 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase3Action;
+  id: string;
+  value: number;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase4Action = "conditions.insert";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItemConditionsItemValue =
+  | string
+  | ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItemConditionsItem {
+  type:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItemConditionsList =
+  Array<ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItemConditionsItem>;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItem {
+  conditions: ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItemConditionsList;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupList =
+  Array<ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupItem>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase4ValueValidationErrorsList = Array<string>;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase4Value {
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: ModifyTeamFirewallConfigDraftRequestBodyCase4ValueConditionGroupList;
+  valid?: boolean | undefined;
+  validationErrors?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase4ValueValidationErrorsList
+    | null
+    | undefined;
+}
+/** Add a named condition */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase4 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase4Action;
+  id?: unknown | null | undefined;
+  value: ModifyTeamFirewallConfigDraftRequestBodyCase4Value;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase5Action = "conditions.update";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItemConditionsItemValue =
+  | string
+  | ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItemConditionsItem {
+  type:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItemConditionsList =
+  Array<ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItemConditionsItem>;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItem {
+  conditions: ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItemConditionsList;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupList =
+  Array<ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupItem>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase5ValueValidationErrorsList = Array<string>;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase5Value {
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: ModifyTeamFirewallConfigDraftRequestBodyCase5ValueConditionGroupList;
+  valid?: boolean | undefined;
+  validationErrors?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase5ValueValidationErrorsList
+    | null
+    | undefined;
+}
+/** Update a named condition */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase5 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase5Action;
+  id: string;
+  value: ModifyTeamFirewallConfigDraftRequestBodyCase5Value;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase6Action = "conditions.remove";
+/** Remove a named condition */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase6 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase6Action;
+  id: string;
+  value?: unknown | null | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase7Action = "firewallEnabled";
+/** Enable Firewall */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase7 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase7Action;
+  id?: unknown | null | undefined;
+  value: boolean;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8Action = "rules.insert";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItemConditionsItemValue =
+  | string
+  | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItemConditionsItem {
+  type:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItemConditionsList =
+  Array<ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItemConditionsItem>;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItem {
+  conditions: ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItemConditionsList;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupList =
+  Array<ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupItem>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateAction =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "bypass"
+  | "rate_limit"
+  | "redirect";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateRateLimitKeysList =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateRateLimitAction =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "rate_limit";
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateRateLimit {
+  algo:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateRateLimitAlgo
+    | (string & {});
+  window: number;
+  limit: number;
+  keys: ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateRateLimitKeysList;
+  action?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateRateLimitAction
+    | (string & {})
+    | null
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateLogHeadersCase0 = "*";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateLogHeadersCase1List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateLogHeaders =
+  | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateLogHeadersCase0
+  | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateLogHeadersCase1List;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigate {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateAction | (string & {});
+  rateLimit?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateLogHeaders
+    | undefined;
+}
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase8ValueAction {
+  mitigate?: ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigate | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueValidationErrorsList = Array<string>;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase8Value {
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: ModifyTeamFirewallConfigDraftRequestBodyCase8ValueConditionGroupList;
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase8ValueAction;
+  valid?: boolean | undefined;
+  validationErrors?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueValidationErrorsList
+    | null
+    | undefined;
+}
+/** Add a custom rule */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase8 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase8Action;
+  id?: unknown | null | undefined;
+  value: ModifyTeamFirewallConfigDraftRequestBodyCase8Value;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9Action = "rules.update";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItemConditionsItemValue =
+  | string
+  | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItemConditionsItem {
+  type:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItemConditionsList =
+  Array<ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItemConditionsItem>;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItem {
+  conditions: ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItemConditionsList;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupList =
+  Array<ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupItem>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateAction =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "bypass"
+  | "rate_limit"
+  | "redirect";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateRateLimitKeysList =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateRateLimitAction =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "rate_limit";
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateRateLimit {
+  algo:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateRateLimitAlgo
+    | (string & {});
+  window: number;
+  limit: number;
+  keys: ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateRateLimitKeysList;
+  action?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateRateLimitAction
+    | (string & {})
+    | null
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateLogHeadersCase0 = "*";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateLogHeadersCase1List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateLogHeaders =
+  | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateLogHeadersCase0
+  | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateLogHeadersCase1List;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigate {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateAction | (string & {});
+  rateLimit?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateLogHeaders
+    | undefined;
+}
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase9ValueAction {
+  mitigate?: ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigate | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueValidationErrorsList = Array<string>;
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase9Value {
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: ModifyTeamFirewallConfigDraftRequestBodyCase9ValueConditionGroupList;
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase9ValueAction;
+  valid?: boolean | undefined;
+  validationErrors?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueValidationErrorsList
+    | null
+    | undefined;
+}
+/** Update a custom rule */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase9 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase9Action;
+  id: string;
+  value: ModifyTeamFirewallConfigDraftRequestBodyCase9Value;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase10Action = "rules.remove";
+/** Remove a custom rule */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase10 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase10Action;
+  id: string;
+  value?: unknown | null | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase11Action = "rules.priority";
+/** Reorder a custom rule */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase11 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase11Action;
+  id: string;
+  value: number;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase12Action = "crs.update";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase12Id =
+  | "sd"
+  | "ma"
+  | "lfi"
+  | "rfi"
+  | "rce"
+  | "php"
+  | "gen"
+  | "xss"
+  | "sqli"
+  | "sf"
+  | "java";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase12ValueAction = "deny" | "log";
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase12Value {
+  active: boolean;
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase12ValueAction | (string & {});
+}
+/** Enable a managed rule */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase12 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase12Action;
+  id: ModifyTeamFirewallConfigDraftRequestBodyCase12Id | (string & {});
+  value: ModifyTeamFirewallConfigDraftRequestBodyCase12Value;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase13Action = "crs.disable";
+/** Disable a managed rule */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase13 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase13Action;
+  id?: unknown | null | undefined;
+  value?: unknown | null | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase14Action = "ip.insert";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase14ValueAction =
+  | "deny"
+  | "challenge"
+  | "log"
+  | "bypass";
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase14Value {
+  hostname: string;
+  ip: string;
+  notes?: string | undefined;
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase14ValueAction | (string & {});
+}
+/** Add an IP Blocking rule */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase14 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase14Action;
+  id?: unknown | null | undefined;
+  value: ModifyTeamFirewallConfigDraftRequestBodyCase14Value;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase15Action = "ip.update";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase15ValueAction =
+  | "deny"
+  | "challenge"
+  | "log"
+  | "bypass";
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase15Value {
+  hostname: string;
+  ip: string;
+  notes?: string | undefined;
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase15ValueAction | (string & {});
+}
+/** Update an IP Blocking rule */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase15 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase15Action;
+  id: string;
+  value: ModifyTeamFirewallConfigDraftRequestBodyCase15Value;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase16Action = "ip.remove";
+/** Remove an IP Blocking rule */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase16 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase16Action;
+  id: string;
+  value?: unknown | null | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase17Action = "managedRules.update";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase17Id =
+  | "ai_bots"
+  | "bot_filter"
+  | "bot_protection"
+  | "traffic_sources"
+  | "vercel_ruleset"
+  | "owasp";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase17ValueAction =
+  | "log"
+  | "challenge"
+  | "deny";
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase17Value {
+  action?: ModifyTeamFirewallConfigDraftRequestBodyCase17ValueAction | (string & {}) | undefined;
+  active: boolean;
+}
+/** Update a managed ruleset */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase17 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase17Action;
+  id: ModifyTeamFirewallConfigDraftRequestBodyCase17Id | (string & {});
+  value: ModifyTeamFirewallConfigDraftRequestBodyCase17Value;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase18Action = "managedRuleGroup.update";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase18Id =
+  | "ai_bots"
+  | "bot_filter"
+  | "bot_protection"
+  | "traffic_sources"
+  | "vercel_ruleset"
+  | "owasp";
+export type ModifyTeamFirewallConfigDraftRequestBodyCase18ValueValueAction =
+  | "log"
+  | "challenge"
+  | "deny";
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase18ValueValue {
+  active: boolean;
+  action?:
+    | ModifyTeamFirewallConfigDraftRequestBodyCase18ValueValueAction
+    | (string & {})
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase18ValueMap = {
+  [key: string]: ModifyTeamFirewallConfigDraftRequestBodyCase18ValueValue | undefined;
+};
+/** Update a managed rule group */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase18 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase18Action;
+  id: ModifyTeamFirewallConfigDraftRequestBodyCase18Id | (string & {});
+  value: ModifyTeamFirewallConfigDraftRequestBodyCase18ValueMap;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase19Action = "botId.toggle";
+/** Toggle bot ID */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase19 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase19Action;
+  id?: unknown | null | undefined;
+  /** Set to true for Deep Analysis (requires Pro or Enterprise) or false for Basic BotID (available on all plans). */
+  value: boolean;
+}
+export type ModifyTeamFirewallConfigDraftRequestBodyCase20Action = "logHeaders.update";
+/** Clear log headers configuration */
+export interface ModifyTeamFirewallConfigDraftRequestBodyCase20 {
+  action: ModifyTeamFirewallConfigDraftRequestBodyCase20Action;
+  id?: unknown | null | undefined;
+  value: unknown | null;
+}
+export type ModifyTeamFirewallConfigDraftRequestBody =
+  | ModifyTeamFirewallConfigDraftRequestBodyCase0
+  | ModifyTeamFirewallConfigDraftRequestBodyCase1
+  | ModifyTeamFirewallConfigDraftRequestBodyCase2
+  | ModifyTeamFirewallConfigDraftRequestBodyCase3
+  | ModifyTeamFirewallConfigDraftRequestBodyCase4
+  | ModifyTeamFirewallConfigDraftRequestBodyCase5
+  | ModifyTeamFirewallConfigDraftRequestBodyCase6
+  | ModifyTeamFirewallConfigDraftRequestBodyCase7
+  | ModifyTeamFirewallConfigDraftRequestBodyCase8
+  | ModifyTeamFirewallConfigDraftRequestBodyCase9
+  | ModifyTeamFirewallConfigDraftRequestBodyCase10
+  | ModifyTeamFirewallConfigDraftRequestBodyCase11
+  | ModifyTeamFirewallConfigDraftRequestBodyCase12
+  | ModifyTeamFirewallConfigDraftRequestBodyCase13
+  | ModifyTeamFirewallConfigDraftRequestBodyCase14
+  | ModifyTeamFirewallConfigDraftRequestBodyCase15
+  | ModifyTeamFirewallConfigDraftRequestBodyCase16
+  | ModifyTeamFirewallConfigDraftRequestBodyCase17
+  | ModifyTeamFirewallConfigDraftRequestBodyCase18
+  | ModifyTeamFirewallConfigDraftRequestBodyCase19
+  | ModifyTeamFirewallConfigDraftRequestBodyCase20;
+export interface ModifyTeamFirewallConfigDraftRequest {
+  configVersion: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  body: ModifyTeamFirewallConfigDraftRequestBody;
+}
+export type ModifyTeamFirewallConfigDraftResponseBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface ModifyTeamFirewallConfigDraftResponseBotIdRoutesItem {
+  id: string;
+  method: ModifyTeamFirewallConfigDraftResponseBotIdRoutesItemMethod;
+  path: string;
+}
+export type ModifyTeamFirewallConfigDraftResponseBotIdRoutesList =
+  Array<ModifyTeamFirewallConfigDraftResponseBotIdRoutesItem>;
+export type ModifyTeamFirewallConfigDraftResponseChangesItemCreatorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the change. Unset on changes recorded without a creator. */
+export interface ModifyTeamFirewallConfigDraftResponseChangesItemCreator {
+  /** The principal's ID; for an integration, its configuration ID. */
+  id: string;
+  type: ModifyTeamFirewallConfigDraftResponseChangesItemCreatorType;
+  /** The display name of an app or integration creator, when available. */
+  name?: string | undefined;
+}
+export interface ModifyTeamFirewallConfigDraftResponseChangesItem {
+  /** Who made the change. Unset on changes recorded without a creator. */
+  creator?: ModifyTeamFirewallConfigDraftResponseChangesItemCreator | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseChangesList =
+  Array<ModifyTeamFirewallConfigDraftResponseChangesItem>;
+export type ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsItemValueCase2List;
+export interface ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsItemOp;
+  type: ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsItemType;
+  value?:
+    | ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsList =
+  Array<ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsItem>;
+export interface ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItem {
+  conditions: ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsList;
+}
+export type ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupList =
+  Array<ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItem>;
+export interface ModifyTeamFirewallConfigDraftResponseConditionsItem {
+  active: boolean;
+  conditionGroup: ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+}
+export type ModifyTeamFirewallConfigDraftResponseConditionsList =
+  Array<ModifyTeamFirewallConfigDraftResponseConditionsItem>;
+export type ModifyTeamFirewallConfigDraftResponseCrsGenAction = "deny" | "log";
+export interface ModifyTeamFirewallConfigDraftResponseCrsGen {
+  action: ModifyTeamFirewallConfigDraftResponseCrsGenAction;
+  active: boolean;
+}
+export type ModifyTeamFirewallConfigDraftResponseCrsJavaAction = "deny" | "log";
+export interface ModifyTeamFirewallConfigDraftResponseCrsJava {
+  action: ModifyTeamFirewallConfigDraftResponseCrsJavaAction;
+  active: boolean;
+}
+export type ModifyTeamFirewallConfigDraftResponseCrsLfiAction = "deny" | "log";
+export interface ModifyTeamFirewallConfigDraftResponseCrsLfi {
+  action: ModifyTeamFirewallConfigDraftResponseCrsLfiAction;
+  active: boolean;
+}
+export type ModifyTeamFirewallConfigDraftResponseCrsMaAction = "deny" | "log";
+export interface ModifyTeamFirewallConfigDraftResponseCrsMa {
+  action: ModifyTeamFirewallConfigDraftResponseCrsMaAction;
+  active: boolean;
+}
+export type ModifyTeamFirewallConfigDraftResponseCrsPhpAction = "deny" | "log";
+export interface ModifyTeamFirewallConfigDraftResponseCrsPhp {
+  action: ModifyTeamFirewallConfigDraftResponseCrsPhpAction;
+  active: boolean;
+}
+export type ModifyTeamFirewallConfigDraftResponseCrsRceAction = "deny" | "log";
+export interface ModifyTeamFirewallConfigDraftResponseCrsRce {
+  action: ModifyTeamFirewallConfigDraftResponseCrsRceAction;
+  active: boolean;
+}
+export type ModifyTeamFirewallConfigDraftResponseCrsRfiAction = "deny" | "log";
+export interface ModifyTeamFirewallConfigDraftResponseCrsRfi {
+  action: ModifyTeamFirewallConfigDraftResponseCrsRfiAction;
+  active: boolean;
+}
+export type ModifyTeamFirewallConfigDraftResponseCrsSdAction = "deny" | "log";
+export interface ModifyTeamFirewallConfigDraftResponseCrsSd {
+  action: ModifyTeamFirewallConfigDraftResponseCrsSdAction;
+  active: boolean;
+}
+export type ModifyTeamFirewallConfigDraftResponseCrsSfAction = "deny" | "log";
+export interface ModifyTeamFirewallConfigDraftResponseCrsSf {
+  action: ModifyTeamFirewallConfigDraftResponseCrsSfAction;
+  active: boolean;
+}
+export type ModifyTeamFirewallConfigDraftResponseCrsSqliAction = "deny" | "log";
+export interface ModifyTeamFirewallConfigDraftResponseCrsSqli {
+  action: ModifyTeamFirewallConfigDraftResponseCrsSqliAction;
+  active: boolean;
+}
+export type ModifyTeamFirewallConfigDraftResponseCrsXssAction = "deny" | "log";
+export interface ModifyTeamFirewallConfigDraftResponseCrsXss {
+  action: ModifyTeamFirewallConfigDraftResponseCrsXssAction;
+  active: boolean;
+}
+export interface ModifyTeamFirewallConfigDraftResponseCrs {
+  gen: ModifyTeamFirewallConfigDraftResponseCrsGen;
+  java: ModifyTeamFirewallConfigDraftResponseCrsJava;
+  lfi: ModifyTeamFirewallConfigDraftResponseCrsLfi;
+  ma: ModifyTeamFirewallConfigDraftResponseCrsMa;
+  php: ModifyTeamFirewallConfigDraftResponseCrsPhp;
+  rce: ModifyTeamFirewallConfigDraftResponseCrsRce;
+  rfi: ModifyTeamFirewallConfigDraftResponseCrsRfi;
+  sd: ModifyTeamFirewallConfigDraftResponseCrsSd;
+  sf: ModifyTeamFirewallConfigDraftResponseCrsSf;
+  sqli: ModifyTeamFirewallConfigDraftResponseCrsSqli;
+  xss: ModifyTeamFirewallConfigDraftResponseCrsXss;
+}
+export type ModifyTeamFirewallConfigDraftResponseIpsItemAction =
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ModifyTeamFirewallConfigDraftResponseIpsItem {
+  action: ModifyTeamFirewallConfigDraftResponseIpsItemAction;
+  hostname: string;
+  id: string;
+  ip: string;
+  notes?: string | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseIpsList =
+  Array<ModifyTeamFirewallConfigDraftResponseIpsItem>;
+export type ModifyTeamFirewallConfigDraftResponseLogHeadersCase0List = Array<string>;
+export type ModifyTeamFirewallConfigDraftResponseLogHeadersCase1 = "*";
+export type ModifyTeamFirewallConfigDraftResponseLogHeaders =
+  | ModifyTeamFirewallConfigDraftResponseLogHeadersCase0List
+  | ModifyTeamFirewallConfigDraftResponseLogHeadersCase1;
+export type ModifyTeamFirewallConfigDraftResponseManagedRulesAiBotsAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ModifyTeamFirewallConfigDraftResponseManagedRulesAiBots {
+  action?: ModifyTeamFirewallConfigDraftResponseManagedRulesAiBotsAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseManagedRulesBotProtectionAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ModifyTeamFirewallConfigDraftResponseManagedRulesBotProtection {
+  action?: ModifyTeamFirewallConfigDraftResponseManagedRulesBotProtectionAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseManagedRulesOwaspAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ModifyTeamFirewallConfigDraftResponseManagedRulesOwasp {
+  action?: ModifyTeamFirewallConfigDraftResponseManagedRulesOwaspAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseManagedRulesTrafficSourcesAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ModifyTeamFirewallConfigDraftResponseManagedRulesTrafficSources {
+  action?: ModifyTeamFirewallConfigDraftResponseManagedRulesTrafficSourcesAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseManagedRulesVercelRulesetAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface ModifyTeamFirewallConfigDraftResponseManagedRulesVercelRuleset {
+  action?: ModifyTeamFirewallConfigDraftResponseManagedRulesVercelRulesetAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export interface ModifyTeamFirewallConfigDraftResponseManagedRules {
+  ai_bots?: ModifyTeamFirewallConfigDraftResponseManagedRulesAiBots | undefined;
+  bot_protection?: ModifyTeamFirewallConfigDraftResponseManagedRulesBotProtection | undefined;
+  owasp?: ModifyTeamFirewallConfigDraftResponseManagedRulesOwasp | undefined;
+  traffic_sources?: ModifyTeamFirewallConfigDraftResponseManagedRulesTrafficSources | undefined;
+  vercel_ruleset?: ModifyTeamFirewallConfigDraftResponseManagedRulesVercelRuleset | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateLogHeadersCase1 = "*";
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateLogHeaders =
+  | ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateLogHeadersCase0List
+  | ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateLogHeadersCase1;
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateRateLimit {
+  action?:
+    | ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateRateLimitAlgo;
+  keys: ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigate {
+  action: ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ModifyTeamFirewallConfigDraftResponseRulesItemCase0Action {
+  mitigate?: ModifyTeamFirewallConfigDraftResponseRulesItemCase0ActionMitigate | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItemConditionsItemValueCase2List;
+export interface ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItemConditionsItemOp;
+  type: ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItemConditionsItemType;
+  value?:
+    | ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItemConditionsList =
+  Array<ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItemConditionsItem>;
+export interface ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItem {
+  conditions: ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItemConditionsList;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupList =
+  Array<ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupItem>;
+export interface ModifyTeamFirewallConfigDraftResponseRulesItemCase0 {
+  action: ModifyTeamFirewallConfigDraftResponseRulesItemCase0Action;
+  active: boolean;
+  conditionGroup: ModifyTeamFirewallConfigDraftResponseRulesItemCase0ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: unknown | null;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateLogHeadersCase1 = "*";
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateLogHeaders =
+  | ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateLogHeadersCase0List
+  | ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateLogHeadersCase1;
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateRateLimit {
+  action?:
+    | ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateRateLimitAlgo;
+  keys: ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigate {
+  action: ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ModifyTeamFirewallConfigDraftResponseRulesItemCase1Action {
+  mitigate?: ModifyTeamFirewallConfigDraftResponseRulesItemCase1ActionMitigate | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItemConditionsItemValueCase2List;
+export interface ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItemConditionsItemOp;
+  type: ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItemConditionsItemType;
+  value?:
+    | ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItemConditionsList =
+  Array<ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItemConditionsItem>;
+export interface ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItem {
+  conditions: ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItemConditionsList;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupList =
+  Array<ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupItem>;
+export type ModifyTeamFirewallConfigDraftResponseRulesItemCase1ValidationErrorsList = Array<string>;
+export interface ModifyTeamFirewallConfigDraftResponseRulesItemCase1 {
+  action: ModifyTeamFirewallConfigDraftResponseRulesItemCase1Action;
+  active: boolean;
+  conditionGroup: ModifyTeamFirewallConfigDraftResponseRulesItemCase1ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: ModifyTeamFirewallConfigDraftResponseRulesItemCase1ValidationErrorsList;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesItem =
+  | ModifyTeamFirewallConfigDraftResponseRulesItemCase0
+  | ModifyTeamFirewallConfigDraftResponseRulesItemCase1;
+export type ModifyTeamFirewallConfigDraftResponseRulesList =
+  Array<ModifyTeamFirewallConfigDraftResponseRulesItem>;
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List;
+export interface ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItemConditionsItemOp;
+  type: ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItemConditionsItemType;
+  value?:
+    | ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItemConditionsList =
+  Array<ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItemConditionsItem>;
+export interface ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItem {
+  conditions: ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItemConditionsList;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupList =
+  Array<ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupItem>;
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateLogHeadersCase1 =
+  "*";
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateLogHeaders =
+  | ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateLogHeadersCase0List
+  | ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateLogHeadersCase1;
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateRateLimit {
+  action?:
+    | ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateRateLimitAlgo;
+  keys: ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigate {
+  action: ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemAction {
+  mitigate?: ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemActionMitigate | undefined;
+}
+export interface ModifyTeamFirewallConfigDraftResponseRulesetsCase0Item {
+  active: boolean;
+  conditionGroup: ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  action?: ModifyTeamFirewallConfigDraftResponseRulesetsCase0ItemAction | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase0List =
+  Array<ModifyTeamFirewallConfigDraftResponseRulesetsCase0Item>;
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueLogHeadersCase0List =
+  Array<string>;
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueLogHeadersCase1 = "*";
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueLogHeaders =
+  | ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueLogHeadersCase0List
+  | ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueLogHeadersCase1;
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueRateLimitKeysList =
+  Array<string>;
+export interface ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueRateLimit {
+  action?:
+    | ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueRateLimitAction
+    | null
+    | undefined;
+  algo: ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueRateLimitAlgo;
+  keys: ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface ModifyTeamFirewallConfigDraftResponseRulesetsCase1Value {
+  action: ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueLogHeaders | undefined;
+  rateLimit?: ModifyTeamFirewallConfigDraftResponseRulesetsCase1ValueRateLimit | null | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export type ModifyTeamFirewallConfigDraftResponseRulesetsCase1Map = {
+  [key: string]: ModifyTeamFirewallConfigDraftResponseRulesetsCase1Value | undefined;
+};
+export type ModifyTeamFirewallConfigDraftResponseRulesets =
+  | ModifyTeamFirewallConfigDraftResponseRulesetsCase0List
+  | ModifyTeamFirewallConfigDraftResponseRulesetsCase1Map;
+export interface ModifyTeamFirewallConfigDraftResponse {
+  botIdEnabled?: boolean | undefined;
+  botIdRoutes?: ModifyTeamFirewallConfigDraftResponseBotIdRoutesList | undefined;
+  changes: ModifyTeamFirewallConfigDraftResponseChangesList;
+  conditions?: ModifyTeamFirewallConfigDraftResponseConditionsList | undefined;
+  crs?: ModifyTeamFirewallConfigDraftResponseCrs | undefined;
+  firewallEnabled: boolean;
+  id: string;
+  ips: ModifyTeamFirewallConfigDraftResponseIpsList;
+  logHeaders?: ModifyTeamFirewallConfigDraftResponseLogHeaders | undefined;
+  managedRules?: ModifyTeamFirewallConfigDraftResponseManagedRules | undefined;
+  ownerId: string;
+  projectKey: string;
+  rules: ModifyTeamFirewallConfigDraftResponseRulesList;
+  rulesets?: ModifyTeamFirewallConfigDraftResponseRulesets | undefined;
+  updatedAt: string;
+  version: number;
 }
 export type PutFirewallConfigRequestCrsSdAction = "deny" | "log";
 /** Scanner Detection - Detect and prevent reconnaissance activities from network scanning tools. */
@@ -4516,9 +12646,9 @@ export type PutFirewallConfigRequestRulesItemActionMitigateRateLimit =
   | PutFirewallConfigRequestRulesItemActionMitigateRateLimitCase0
   | unknown;
 export type PutFirewallConfigRequestRulesItemActionMitigateRedirectCase0 =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export type PutFirewallConfigRequestRulesItemActionMitigateRedirect =
-  | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+  | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
   | unknown;
 export type PutFirewallConfigRequestRulesItemActionMitigateLogHeadersCase1List = Array<string>;
 export type PutFirewallConfigRequestRulesItemActionMitigateLogHeaders =
@@ -4535,10 +12665,7 @@ export interface PutFirewallConfigRequestRulesItemActionMitigate {
 export interface PutFirewallConfigRequestRulesItemAction {
   mitigate?: PutFirewallConfigRequestRulesItemActionMitigate | undefined;
 }
-export type PutFirewallConfigRequestRulesItemValidationErrorsCase0List = Array<string>;
-export type PutFirewallConfigRequestRulesItemValidationErrors =
-  | PutFirewallConfigRequestRulesItemValidationErrorsCase0List
-  | string;
+export type PutFirewallConfigRequestRulesItemValidationErrorsList = Array<string>;
 export interface PutFirewallConfigRequestRulesItem {
   id?: string | undefined;
   name: string;
@@ -4547,7 +12674,7 @@ export interface PutFirewallConfigRequestRulesItem {
   conditionGroup: PutFirewallConfigRequestRulesItemConditionGroupList;
   action: PutFirewallConfigRequestRulesItemAction;
   valid?: boolean | undefined;
-  validationErrors?: PutFirewallConfigRequestRulesItemValidationErrors | undefined;
+  validationErrors?: PutFirewallConfigRequestRulesItemValidationErrorsList | null | undefined;
 }
 export type PutFirewallConfigRequestRulesList = Array<PutFirewallConfigRequestRulesItem>;
 export type PutFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsItemType =
@@ -4635,10 +12762,7 @@ export interface PutFirewallConfigRequestRulesetsCase0ItemActionMitigate {
 export interface PutFirewallConfigRequestRulesetsCase0ItemAction {
   mitigate?: PutFirewallConfigRequestRulesetsCase0ItemActionMitigate | undefined;
 }
-export type PutFirewallConfigRequestRulesetsCase0ItemValidationErrorsCase0List = Array<string>;
-export type PutFirewallConfigRequestRulesetsCase0ItemValidationErrors =
-  | PutFirewallConfigRequestRulesetsCase0ItemValidationErrorsCase0List
-  | string;
+export type PutFirewallConfigRequestRulesetsCase0ItemValidationErrorsList = Array<string>;
 export interface PutFirewallConfigRequestRulesetsCase0Item {
   id?: string | undefined;
   name: string;
@@ -4647,7 +12771,10 @@ export interface PutFirewallConfigRequestRulesetsCase0Item {
   conditionGroup: PutFirewallConfigRequestRulesetsCase0ItemConditionGroupList;
   action?: PutFirewallConfigRequestRulesetsCase0ItemAction | undefined;
   valid?: boolean | undefined;
-  validationErrors?: PutFirewallConfigRequestRulesetsCase0ItemValidationErrors | undefined;
+  validationErrors?:
+    | PutFirewallConfigRequestRulesetsCase0ItemValidationErrorsList
+    | null
+    | undefined;
 }
 export type PutFirewallConfigRequestRulesetsCase0List =
   Array<PutFirewallConfigRequestRulesetsCase0Item>;
@@ -4691,6 +12818,7 @@ export interface PutFirewallConfigRequest {
   rules?: PutFirewallConfigRequestRulesList | undefined;
   rulesets?: PutFirewallConfigRequestRulesets | undefined;
   ips?: PutFirewallConfigRequestIpsList | undefined;
+  /** Enable BotID Deep Analysis on Pro or Enterprise. When omitted, the existing setting is preserved. This field is ignored on Hobby, where Basic BotID is available. */
   botIdEnabled?: boolean | undefined;
   logHeaders?: PutFirewallConfigRequestLogHeaders | undefined;
 }
@@ -5009,7 +13137,7 @@ export interface PutFirewallConfigResponseActiveRulesItemCase0ActionMitigateRate
   window: number;
 }
 export type PutFirewallConfigResponseActiveRulesItemCase0ActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface PutFirewallConfigResponseActiveRulesItemCase0ActionMitigate {
   action: PutFirewallConfigResponseActiveRulesItemCase0ActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -5020,7 +13148,7 @@ export interface PutFirewallConfigResponseActiveRulesItemCase0ActionMitigate {
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -5146,7 +13274,7 @@ export interface PutFirewallConfigResponseActiveRulesItemCase1ActionMitigateRate
   window: number;
 }
 export type PutFirewallConfigResponseActiveRulesItemCase1ActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface PutFirewallConfigResponseActiveRulesItemCase1ActionMitigate {
   action: PutFirewallConfigResponseActiveRulesItemCase1ActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -5157,7 +13285,7 @@ export interface PutFirewallConfigResponseActiveRulesItemCase1ActionMitigate {
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -5363,7 +13491,7 @@ export interface PutFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateR
   window: number;
 }
 export type PutFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface PutFirewallConfigResponseActiveRulesetsCase0ItemActionMitigate {
   action: PutFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateAction;
   actionDuration?: string | null | undefined;
@@ -5374,7 +13502,7 @@ export interface PutFirewallConfigResponseActiveRulesetsCase0ItemActionMitigate 
     | null
     | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -5421,7 +13549,7 @@ export interface PutFirewallConfigResponseActiveRulesetsCase1ValueRateLimit {
   window: number;
 }
 export type PutFirewallConfigResponseActiveRulesetsCase1ValueRedirect =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
 export interface PutFirewallConfigResponseActiveRulesetsCase1Value {
   action: PutFirewallConfigResponseActiveRulesetsCase1ValueAction;
   actionDuration?: string | null | undefined;
@@ -5429,7 +13557,7 @@ export interface PutFirewallConfigResponseActiveRulesetsCase1Value {
   logHeaders?: PutFirewallConfigResponseActiveRulesetsCase1ValueLogHeaders | undefined;
   rateLimit?: PutFirewallConfigResponseActiveRulesetsCase1ValueRateLimit | null | undefined;
   redirect?:
-    | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
     | null
     | undefined;
 }
@@ -5461,6 +13589,1448 @@ export interface PutFirewallConfigResponseActive {
 export interface PutFirewallConfigResponse {
   active: PutFirewallConfigResponseActive;
 }
+export type PutPageIntegrityConfigRequestMode = "report-only" | "enforce";
+export type PutPageIntegrityConfigRequestEnforcementScope = "all" | "preview";
+export type PutPageIntegrityConfigRequestNewResourceBlockingPolicy = "block" | "allow";
+export type PutPageIntegrityConfigRequestEnabledForPathsItemMatch =
+  | "equals"
+  | "path-to-regexp"
+  | "regex";
+export interface PutPageIntegrityConfigRequestEnabledForPathsItem {
+  match: PutPageIntegrityConfigRequestEnabledForPathsItemMatch | (string & {});
+  value: string;
+}
+export type PutPageIntegrityConfigRequestEnabledForPathsList =
+  Array<PutPageIntegrityConfigRequestEnabledForPathsItem>;
+export interface PutPageIntegrityConfigRequestNotificationsUserPreferencesItem {
+  userId: string;
+  subscribed: boolean;
+}
+export type PutPageIntegrityConfigRequestNotificationsUserPreferencesList =
+  Array<PutPageIntegrityConfigRequestNotificationsUserPreferencesItem>;
+export interface PutPageIntegrityConfigRequestNotifications {
+  enabled: boolean;
+  autosubscribeOwners?: boolean | undefined;
+  connectSrcEnabled?: boolean | undefined;
+  userPreferences?: PutPageIntegrityConfigRequestNotificationsUserPreferencesList | undefined;
+}
+export interface PutPageIntegrityConfigRequestConnectSrcNormalizationRulesUserRulesItem {
+  pattern: string;
+  justification: string;
+}
+export type PutPageIntegrityConfigRequestConnectSrcNormalizationRulesUserRulesList =
+  Array<PutPageIntegrityConfigRequestConnectSrcNormalizationRulesUserRulesItem>;
+export type PutPageIntegrityConfigRequestConnectSrcNormalizationRulesDisabledDefaultsList =
+  Array<string>;
+export interface PutPageIntegrityConfigRequestConnectSrcNormalizationRules {
+  userRules?: PutPageIntegrityConfigRequestConnectSrcNormalizationRulesUserRulesList | undefined;
+  disabledDefaults?:
+    | PutPageIntegrityConfigRequestConnectSrcNormalizationRulesDisabledDefaultsList
+    | undefined;
+}
+export type PutPageIntegrityConfigRequestScriptApprovalRulesRulesItemScope = "all" | "preview";
+export interface PutPageIntegrityConfigRequestScriptApprovalRulesRulesItem {
+  pattern: string;
+  justification: string;
+  scope?:
+    | PutPageIntegrityConfigRequestScriptApprovalRulesRulesItemScope
+    | (string & {})
+    | undefined;
+}
+export type PutPageIntegrityConfigRequestScriptApprovalRulesRulesList =
+  Array<PutPageIntegrityConfigRequestScriptApprovalRulesRulesItem>;
+export interface PutPageIntegrityConfigRequestScriptApprovalRules {
+  rules: PutPageIntegrityConfigRequestScriptApprovalRulesRulesList;
+}
+export interface PutPageIntegrityConfigRequest {
+  projectId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  enabled: boolean;
+  mode: PutPageIntegrityConfigRequestMode | (string & {});
+  enforcementScope?: PutPageIntegrityConfigRequestEnforcementScope | (string & {}) | undefined;
+  enforcePercentage?: number | undefined;
+  newResourceBlockingPolicy?:
+    | PutPageIntegrityConfigRequestNewResourceBlockingPolicy
+    | (string & {})
+    | undefined;
+  allowUnsafeScriptSrcKeywords?: boolean | undefined;
+  omitScriptNonce?: boolean | undefined;
+  enabledForPaths: PutPageIntegrityConfigRequestEnabledForPathsList;
+  notifications?: PutPageIntegrityConfigRequestNotifications | undefined;
+  connectSrcNormalizationRules?:
+    | PutPageIntegrityConfigRequestConnectSrcNormalizationRules
+    | undefined;
+  scriptApprovalRules?: PutPageIntegrityConfigRequestScriptApprovalRules | undefined;
+}
+export type PutPageIntegrityConfigResponseCompiledPathRegexesList = Array<string>;
+/** A built-in default as surfaced by GET config, with its per-project state. */
+export type PutPageIntegrityConfigResponseConnectSrcNormalizationRulesDefaultsItem =
+  GetPageIntegrityConfigResponseConnectSrcNormalizationRulesDefaultsItem;
+export type PutPageIntegrityConfigResponseConnectSrcNormalizationRulesDefaultsList =
+  Array<GetPageIntegrityConfigResponseConnectSrcNormalizationRulesDefaultsItem>;
+/** Ids of the disabled defaults -- duplicated from `defaults[].disabled` so a read-modify-write client can lift `{ userRules, disabledDefaults }` straight out of the GET response and PUT it back without reshaping. */
+export type PutPageIntegrityConfigResponseConnectSrcNormalizationRulesDisabledDefaultsList =
+  Array<string>;
+/** A user rule as surfaced by GET config (the authored glob round-tripped). */
+export type PutPageIntegrityConfigResponseConnectSrcNormalizationRulesUserRulesItem =
+  GetPageIntegrityConfigResponseConnectSrcNormalizationRulesUserRulesItem;
+export type PutPageIntegrityConfigResponseConnectSrcNormalizationRulesUserRulesList =
+  Array<GetPageIntegrityConfigResponseConnectSrcNormalizationRulesUserRulesItem>;
+export interface PutPageIntegrityConfigResponseConnectSrcNormalizationRules {
+  defaults: PutPageIntegrityConfigResponseConnectSrcNormalizationRulesDefaultsList;
+  /** Ids of the disabled defaults -- duplicated from `defaults[].disabled` so a read-modify-write client can lift `{ userRules, disabledDefaults }` straight out of the GET response and PUT it back without reshaping. */
+  disabledDefaults: PutPageIntegrityConfigResponseConnectSrcNormalizationRulesDisabledDefaultsList;
+  userRules: PutPageIntegrityConfigResponseConnectSrcNormalizationRulesUserRulesList;
+}
+export type PutPageIntegrityConfigResponseEnabledForPathsItemMatch =
+  | "equals"
+  | "path-to-regexp"
+  | "regex";
+export interface PutPageIntegrityConfigResponseEnabledForPathsItem {
+  match: PutPageIntegrityConfigResponseEnabledForPathsItemMatch;
+  value: string;
+}
+export type PutPageIntegrityConfigResponseEnabledForPathsList =
+  Array<PutPageIntegrityConfigResponseEnabledForPathsItem>;
+export type PutPageIntegrityConfigResponseEnforcementScope = "all" | "preview";
+export type PutPageIntegrityConfigResponseMode = "enforce" | "report-only";
+export type PutPageIntegrityConfigResponseNewResourceBlockingPolicy = "allow" | "block";
+export type PutPageIntegrityConfigResponseNotificationsMap = { [key: string]: unknown | undefined };
+export interface PutPageIntegrityConfigResponseScriptApprovalRulesReconciliationItem {
+  alreadyApproved: number;
+  approved: number;
+  awaitingContent: number;
+  leftForReview: number;
+  pattern: string;
+  skippedRejected: number;
+}
+export type PutPageIntegrityConfigResponseScriptApprovalRulesReconciliationList =
+  Array<PutPageIntegrityConfigResponseScriptApprovalRulesReconciliationItem>;
+/** The type of the actor. */
+export type PutPageIntegrityConfigResponseScriptApprovalRulesRulesItemCreatorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface PutPageIntegrityConfigResponseScriptApprovalRulesRulesItemCreator {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: PutPageIntegrityConfigResponseScriptApprovalRulesRulesItemCreatorType;
+}
+export type PutPageIntegrityConfigResponseScriptApprovalRulesRulesItemScope = "all" | "preview";
+export interface PutPageIntegrityConfigResponseScriptApprovalRulesRulesItem {
+  approvedRowCount: number;
+  createdAt: number;
+  createdBy: string;
+  creator: PutPageIntegrityConfigResponseScriptApprovalRulesRulesItemCreator;
+  justification: string;
+  pattern: string;
+  reconciliationStatus: string;
+  scope: PutPageIntegrityConfigResponseScriptApprovalRulesRulesItemScope;
+}
+export type PutPageIntegrityConfigResponseScriptApprovalRulesRulesList =
+  Array<PutPageIntegrityConfigResponseScriptApprovalRulesRulesItem>;
+export interface PutPageIntegrityConfigResponseScriptApprovalRules {
+  reconciliation: PutPageIntegrityConfigResponseScriptApprovalRulesReconciliationList;
+  rules: PutPageIntegrityConfigResponseScriptApprovalRulesRulesList;
+}
+/** The type of the actor. */
+export type PutPageIntegrityConfigResponseUpdaterType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface PutPageIntegrityConfigResponseUpdater {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: PutPageIntegrityConfigResponseUpdaterType;
+}
+export interface PutPageIntegrityConfigResponse {
+  allowUnsafeScriptSrcKeywords: boolean;
+  compiledPathRegexes?: PutPageIntegrityConfigResponseCompiledPathRegexesList | undefined;
+  computedScriptSrc: string;
+  connectSrcNormalizationRules: PutPageIntegrityConfigResponseConnectSrcNormalizationRules;
+  enabled: boolean;
+  enabledForPaths: PutPageIntegrityConfigResponseEnabledForPathsList;
+  enforcementScope: PutPageIntegrityConfigResponseEnforcementScope;
+  enforcePercentage: number;
+  mode: PutPageIntegrityConfigResponseMode;
+  newResourceBlockingPolicy: PutPageIntegrityConfigResponseNewResourceBlockingPolicy;
+  notifications?: PutPageIntegrityConfigResponseNotificationsMap | undefined;
+  omitScriptNonce: boolean;
+  scriptApprovalRules: PutPageIntegrityConfigResponseScriptApprovalRules;
+  updatedAt: number;
+  updatedBy: string;
+  updater: PutPageIntegrityConfigResponseUpdater;
+}
+export type PutTeamFirewallConfigRequestManagedRulesValueCase1Action = "log" | "challenge" | "deny";
+export type PutTeamFirewallConfigRequestManagedRulesValueCase1RuleGroupsValueAction =
+  | "log"
+  | "challenge"
+  | "deny";
+export interface PutTeamFirewallConfigRequestManagedRulesValueCase1RuleGroupsValue {
+  active?: boolean | undefined;
+  action?:
+    | PutTeamFirewallConfigRequestManagedRulesValueCase1RuleGroupsValueAction
+    | (string & {})
+    | undefined;
+}
+export type PutTeamFirewallConfigRequestManagedRulesValueCase1RuleGroupsMap = {
+  [key: string]: PutTeamFirewallConfigRequestManagedRulesValueCase1RuleGroupsValue | undefined;
+};
+export interface PutTeamFirewallConfigRequestManagedRulesValueCase1 {
+  active: boolean;
+  action?: PutTeamFirewallConfigRequestManagedRulesValueCase1Action | (string & {}) | undefined;
+  ruleGroups?: PutTeamFirewallConfigRequestManagedRulesValueCase1RuleGroupsMap | undefined;
+}
+export type PutTeamFirewallConfigRequestManagedRulesValue =
+  | unknown
+  | PutTeamFirewallConfigRequestManagedRulesValueCase1;
+export type PutTeamFirewallConfigRequestManagedRulesMap = {
+  [key: string]: PutTeamFirewallConfigRequestManagedRulesValue | undefined;
+};
+export type PutTeamFirewallConfigRequestCrsSdAction = "deny" | "log";
+export interface PutTeamFirewallConfigRequestCrsSd {
+  active: boolean;
+  action: PutTeamFirewallConfigRequestCrsSdAction | (string & {});
+}
+export type PutTeamFirewallConfigRequestCrsMaAction = "deny" | "log";
+export interface PutTeamFirewallConfigRequestCrsMa {
+  active: boolean;
+  action: PutTeamFirewallConfigRequestCrsMaAction | (string & {});
+}
+export type PutTeamFirewallConfigRequestCrsLfiAction = "deny" | "log";
+export interface PutTeamFirewallConfigRequestCrsLfi {
+  active: boolean;
+  action: PutTeamFirewallConfigRequestCrsLfiAction | (string & {});
+}
+export type PutTeamFirewallConfigRequestCrsRfiAction = "deny" | "log";
+export interface PutTeamFirewallConfigRequestCrsRfi {
+  active: boolean;
+  action: PutTeamFirewallConfigRequestCrsRfiAction | (string & {});
+}
+export type PutTeamFirewallConfigRequestCrsRceAction = "deny" | "log";
+export interface PutTeamFirewallConfigRequestCrsRce {
+  active: boolean;
+  action: PutTeamFirewallConfigRequestCrsRceAction | (string & {});
+}
+export type PutTeamFirewallConfigRequestCrsPhpAction = "deny" | "log";
+export interface PutTeamFirewallConfigRequestCrsPhp {
+  active: boolean;
+  action: PutTeamFirewallConfigRequestCrsPhpAction | (string & {});
+}
+export type PutTeamFirewallConfigRequestCrsGenAction = "deny" | "log";
+export interface PutTeamFirewallConfigRequestCrsGen {
+  active: boolean;
+  action: PutTeamFirewallConfigRequestCrsGenAction | (string & {});
+}
+export type PutTeamFirewallConfigRequestCrsXssAction = "deny" | "log";
+export interface PutTeamFirewallConfigRequestCrsXss {
+  active: boolean;
+  action: PutTeamFirewallConfigRequestCrsXssAction | (string & {});
+}
+export type PutTeamFirewallConfigRequestCrsSqliAction = "deny" | "log";
+export interface PutTeamFirewallConfigRequestCrsSqli {
+  active: boolean;
+  action: PutTeamFirewallConfigRequestCrsSqliAction | (string & {});
+}
+export type PutTeamFirewallConfigRequestCrsSfAction = "deny" | "log";
+export interface PutTeamFirewallConfigRequestCrsSf {
+  active: boolean;
+  action: PutTeamFirewallConfigRequestCrsSfAction | (string & {});
+}
+export type PutTeamFirewallConfigRequestCrsJavaAction = "deny" | "log";
+export interface PutTeamFirewallConfigRequestCrsJava {
+  active: boolean;
+  action: PutTeamFirewallConfigRequestCrsJavaAction | (string & {});
+}
+export interface PutTeamFirewallConfigRequestCrs {
+  sd?: PutTeamFirewallConfigRequestCrsSd | undefined;
+  ma?: PutTeamFirewallConfigRequestCrsMa | undefined;
+  lfi?: PutTeamFirewallConfigRequestCrsLfi | undefined;
+  rfi?: PutTeamFirewallConfigRequestCrsRfi | undefined;
+  rce?: PutTeamFirewallConfigRequestCrsRce | undefined;
+  php?: PutTeamFirewallConfigRequestCrsPhp | undefined;
+  gen?: PutTeamFirewallConfigRequestCrsGen | undefined;
+  xss?: PutTeamFirewallConfigRequestCrsXss | undefined;
+  sqli?: PutTeamFirewallConfigRequestCrsSqli | undefined;
+  sf?: PutTeamFirewallConfigRequestCrsSf | undefined;
+  java?: PutTeamFirewallConfigRequestCrsJava | undefined;
+}
+export type PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsItemValue =
+  | string
+  | PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsItem {
+  type: PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsItemType | (string & {});
+  op: PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsItemOp | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?: PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsItemValue | undefined;
+}
+export type PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsList =
+  Array<PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsItem>;
+export interface PutTeamFirewallConfigRequestRulesItemConditionGroupItem {
+  conditions: PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsList;
+}
+export type PutTeamFirewallConfigRequestRulesItemConditionGroupList =
+  Array<PutTeamFirewallConfigRequestRulesItemConditionGroupItem>;
+export type PutTeamFirewallConfigRequestRulesItemActionMitigateAction =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "bypass"
+  | "rate_limit"
+  | "redirect";
+export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Algo =
+  | "fixed_window"
+  | "token_bucket";
+export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0KeysList =
+  Array<string>;
+export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Action =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "rate_limit"
+  | (string & {});
+export interface PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0 {
+  algo: PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Algo | (string & {});
+  window: number;
+  limit: number;
+  keys: PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0KeysList;
+  action?: PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Action | undefined;
+}
+export type PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimit =
+  | PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0
+  | string;
+export type PutTeamFirewallConfigRequestRulesItemActionMitigateRedirectCase0 =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export type PutTeamFirewallConfigRequestRulesItemActionMitigateRedirect =
+  | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+  | string;
+export type PutTeamFirewallConfigRequestRulesItemActionMitigateLogHeadersCase1List = Array<string>;
+export type PutTeamFirewallConfigRequestRulesItemActionMitigateLogHeaders =
+  | string
+  | PutTeamFirewallConfigRequestRulesItemActionMitigateLogHeadersCase1List;
+export interface PutTeamFirewallConfigRequestRulesItemActionMitigate {
+  action: PutTeamFirewallConfigRequestRulesItemActionMitigateAction | (string & {});
+  rateLimit?: PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimit | undefined;
+  redirect?: PutTeamFirewallConfigRequestRulesItemActionMitigateRedirect | undefined;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: PutTeamFirewallConfigRequestRulesItemActionMitigateLogHeaders | undefined;
+}
+export interface PutTeamFirewallConfigRequestRulesItemAction {
+  mitigate?: PutTeamFirewallConfigRequestRulesItemActionMitigate | undefined;
+}
+export type PutTeamFirewallConfigRequestRulesItemValidationErrorsCase0List = Array<string>;
+export type PutTeamFirewallConfigRequestRulesItemValidationErrors =
+  | PutTeamFirewallConfigRequestRulesItemValidationErrorsCase0List
+  | string;
+export interface PutTeamFirewallConfigRequestRulesItem {
+  id?: string | undefined;
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: PutTeamFirewallConfigRequestRulesItemConditionGroupList;
+  action: PutTeamFirewallConfigRequestRulesItemAction;
+  valid?: boolean | undefined;
+  validationErrors?: PutTeamFirewallConfigRequestRulesItemValidationErrors | undefined;
+}
+export type PutTeamFirewallConfigRequestRulesList = Array<PutTeamFirewallConfigRequestRulesItem>;
+export type PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsItemValue =
+  | string
+  | PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsItem {
+  type:
+    | PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsList =
+  Array<PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsItem>;
+export interface PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItem {
+  conditions: PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItemConditionsList;
+}
+export type PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupList =
+  Array<PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupItem>;
+export type PutTeamFirewallConfigRequestRulesetsCase0ItemActionMitigateAction =
+  | "deny"
+  | "challenge"
+  | "log";
+export interface PutTeamFirewallConfigRequestRulesetsCase0ItemActionMitigate {
+  action: PutTeamFirewallConfigRequestRulesetsCase0ItemActionMitigateAction | (string & {});
+}
+export interface PutTeamFirewallConfigRequestRulesetsCase0ItemAction {
+  mitigate?: PutTeamFirewallConfigRequestRulesetsCase0ItemActionMitigate | undefined;
+}
+export type PutTeamFirewallConfigRequestRulesetsCase0ItemValidationErrorsCase0List = Array<string>;
+export type PutTeamFirewallConfigRequestRulesetsCase0ItemValidationErrors =
+  | PutTeamFirewallConfigRequestRulesetsCase0ItemValidationErrorsCase0List
+  | string;
+export interface PutTeamFirewallConfigRequestRulesetsCase0Item {
+  id?: string | undefined;
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: PutTeamFirewallConfigRequestRulesetsCase0ItemConditionGroupList;
+  action?: PutTeamFirewallConfigRequestRulesetsCase0ItemAction | undefined;
+  valid?: boolean | undefined;
+  validationErrors?: PutTeamFirewallConfigRequestRulesetsCase0ItemValidationErrors | undefined;
+}
+export type PutTeamFirewallConfigRequestRulesetsCase0List =
+  Array<PutTeamFirewallConfigRequestRulesetsCase0Item>;
+export type PutTeamFirewallConfigRequestRulesetsCase1ValueAction =
+  | "deny"
+  | "challenge"
+  | "log"
+  | "allow";
+export interface PutTeamFirewallConfigRequestRulesetsCase1Value {
+  action: PutTeamFirewallConfigRequestRulesetsCase1ValueAction | (string & {});
+}
+export type PutTeamFirewallConfigRequestRulesetsCase1Map = {
+  [key: string]: PutTeamFirewallConfigRequestRulesetsCase1Value | undefined;
+};
+export type PutTeamFirewallConfigRequestRulesets =
+  | PutTeamFirewallConfigRequestRulesetsCase0List
+  | PutTeamFirewallConfigRequestRulesetsCase1Map;
+export type PutTeamFirewallConfigRequestIpsItemAction = "deny" | "challenge" | "log" | "bypass";
+export interface PutTeamFirewallConfigRequestIpsItem {
+  id?: string | undefined;
+  hostname: string;
+  ip: string;
+  notes?: string | undefined;
+  action: PutTeamFirewallConfigRequestIpsItemAction | (string & {});
+}
+export type PutTeamFirewallConfigRequestIpsList = Array<PutTeamFirewallConfigRequestIpsItem>;
+export type PutTeamFirewallConfigRequestLogHeadersCase1List = Array<string>;
+export type PutTeamFirewallConfigRequestLogHeaders =
+  | string
+  | PutTeamFirewallConfigRequestLogHeadersCase1List;
+export interface PutTeamFirewallConfigRequest {
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  firewallEnabled: boolean;
+  managedRules?: PutTeamFirewallConfigRequestManagedRulesMap | undefined;
+  crs?: PutTeamFirewallConfigRequestCrs | undefined;
+  rules?: PutTeamFirewallConfigRequestRulesList | undefined;
+  rulesets?: PutTeamFirewallConfigRequestRulesets | undefined;
+  ips?: PutTeamFirewallConfigRequestIpsList | undefined;
+  /** Enable BotID Deep Analysis. Deep Analysis requires Pro or Enterprise. Basic BotID is available on all plans. */
+  botIdEnabled?: boolean | undefined;
+  logHeaders?: PutTeamFirewallConfigRequestLogHeaders | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface PutTeamFirewallConfigResponseActiveBotIdRoutesItem {
+  id: string;
+  method: PutTeamFirewallConfigResponseActiveBotIdRoutesItemMethod;
+  path: string;
+}
+export type PutTeamFirewallConfigResponseActiveBotIdRoutesList =
+  Array<PutTeamFirewallConfigResponseActiveBotIdRoutesItem>;
+export type PutTeamFirewallConfigResponseActiveChangesItemCreatorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the change. Unset on changes recorded without a creator. */
+export interface PutTeamFirewallConfigResponseActiveChangesItemCreator {
+  /** The principal's ID; for an integration, its configuration ID. */
+  id: string;
+  type: PutTeamFirewallConfigResponseActiveChangesItemCreatorType;
+  /** The display name of an app or integration creator, when available. */
+  name?: string | undefined;
+}
+export interface PutTeamFirewallConfigResponseActiveChangesItem {
+  /** Who made the change. Unset on changes recorded without a creator. */
+  creator?: PutTeamFirewallConfigResponseActiveChangesItemCreator | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveChangesList =
+  Array<PutTeamFirewallConfigResponseActiveChangesItem>;
+export type PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemValueCase2List;
+export interface PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemOp;
+  type: PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemType;
+  value?:
+    | PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsList =
+  Array<PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem>;
+export interface PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItem {
+  conditions: PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsList;
+}
+export type PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupList =
+  Array<PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItem>;
+export interface PutTeamFirewallConfigResponseActiveConditionsItem {
+  active: boolean;
+  conditionGroup: PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+}
+export type PutTeamFirewallConfigResponseActiveConditionsList =
+  Array<PutTeamFirewallConfigResponseActiveConditionsItem>;
+export type PutTeamFirewallConfigResponseActiveCrsGenAction = "deny" | "log";
+export interface PutTeamFirewallConfigResponseActiveCrsGen {
+  action: PutTeamFirewallConfigResponseActiveCrsGenAction;
+  active: boolean;
+}
+export type PutTeamFirewallConfigResponseActiveCrsJavaAction = "deny" | "log";
+export interface PutTeamFirewallConfigResponseActiveCrsJava {
+  action: PutTeamFirewallConfigResponseActiveCrsJavaAction;
+  active: boolean;
+}
+export type PutTeamFirewallConfigResponseActiveCrsLfiAction = "deny" | "log";
+export interface PutTeamFirewallConfigResponseActiveCrsLfi {
+  action: PutTeamFirewallConfigResponseActiveCrsLfiAction;
+  active: boolean;
+}
+export type PutTeamFirewallConfigResponseActiveCrsMaAction = "deny" | "log";
+export interface PutTeamFirewallConfigResponseActiveCrsMa {
+  action: PutTeamFirewallConfigResponseActiveCrsMaAction;
+  active: boolean;
+}
+export type PutTeamFirewallConfigResponseActiveCrsPhpAction = "deny" | "log";
+export interface PutTeamFirewallConfigResponseActiveCrsPhp {
+  action: PutTeamFirewallConfigResponseActiveCrsPhpAction;
+  active: boolean;
+}
+export type PutTeamFirewallConfigResponseActiveCrsRceAction = "deny" | "log";
+export interface PutTeamFirewallConfigResponseActiveCrsRce {
+  action: PutTeamFirewallConfigResponseActiveCrsRceAction;
+  active: boolean;
+}
+export type PutTeamFirewallConfigResponseActiveCrsRfiAction = "deny" | "log";
+export interface PutTeamFirewallConfigResponseActiveCrsRfi {
+  action: PutTeamFirewallConfigResponseActiveCrsRfiAction;
+  active: boolean;
+}
+export type PutTeamFirewallConfigResponseActiveCrsSdAction = "deny" | "log";
+export interface PutTeamFirewallConfigResponseActiveCrsSd {
+  action: PutTeamFirewallConfigResponseActiveCrsSdAction;
+  active: boolean;
+}
+export type PutTeamFirewallConfigResponseActiveCrsSfAction = "deny" | "log";
+export interface PutTeamFirewallConfigResponseActiveCrsSf {
+  action: PutTeamFirewallConfigResponseActiveCrsSfAction;
+  active: boolean;
+}
+export type PutTeamFirewallConfigResponseActiveCrsSqliAction = "deny" | "log";
+export interface PutTeamFirewallConfigResponseActiveCrsSqli {
+  action: PutTeamFirewallConfigResponseActiveCrsSqliAction;
+  active: boolean;
+}
+export type PutTeamFirewallConfigResponseActiveCrsXssAction = "deny" | "log";
+export interface PutTeamFirewallConfigResponseActiveCrsXss {
+  action: PutTeamFirewallConfigResponseActiveCrsXssAction;
+  active: boolean;
+}
+export interface PutTeamFirewallConfigResponseActiveCrs {
+  gen: PutTeamFirewallConfigResponseActiveCrsGen;
+  java: PutTeamFirewallConfigResponseActiveCrsJava;
+  lfi: PutTeamFirewallConfigResponseActiveCrsLfi;
+  ma: PutTeamFirewallConfigResponseActiveCrsMa;
+  php: PutTeamFirewallConfigResponseActiveCrsPhp;
+  rce: PutTeamFirewallConfigResponseActiveCrsRce;
+  rfi: PutTeamFirewallConfigResponseActiveCrsRfi;
+  sd: PutTeamFirewallConfigResponseActiveCrsSd;
+  sf: PutTeamFirewallConfigResponseActiveCrsSf;
+  sqli: PutTeamFirewallConfigResponseActiveCrsSqli;
+  xss: PutTeamFirewallConfigResponseActiveCrsXss;
+}
+export type PutTeamFirewallConfigResponseActiveIpsItemAction =
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log";
+export interface PutTeamFirewallConfigResponseActiveIpsItem {
+  action: PutTeamFirewallConfigResponseActiveIpsItemAction;
+  hostname: string;
+  id: string;
+  ip: string;
+  notes?: string | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveIpsList =
+  Array<PutTeamFirewallConfigResponseActiveIpsItem>;
+export type PutTeamFirewallConfigResponseActiveLogHeadersCase0List = Array<string>;
+export type PutTeamFirewallConfigResponseActiveLogHeadersCase1 = "*";
+export type PutTeamFirewallConfigResponseActiveLogHeaders =
+  | PutTeamFirewallConfigResponseActiveLogHeadersCase0List
+  | PutTeamFirewallConfigResponseActiveLogHeadersCase1;
+export type PutTeamFirewallConfigResponseActiveManagedRulesAiBotsAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface PutTeamFirewallConfigResponseActiveManagedRulesAiBots {
+  action?: PutTeamFirewallConfigResponseActiveManagedRulesAiBotsAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveManagedRulesBotProtectionAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface PutTeamFirewallConfigResponseActiveManagedRulesBotProtection {
+  action?: PutTeamFirewallConfigResponseActiveManagedRulesBotProtectionAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveManagedRulesOwaspAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface PutTeamFirewallConfigResponseActiveManagedRulesOwasp {
+  action?: PutTeamFirewallConfigResponseActiveManagedRulesOwaspAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveManagedRulesTrafficSourcesAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface PutTeamFirewallConfigResponseActiveManagedRulesTrafficSources {
+  action?: PutTeamFirewallConfigResponseActiveManagedRulesTrafficSourcesAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveManagedRulesVercelRulesetAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface PutTeamFirewallConfigResponseActiveManagedRulesVercelRuleset {
+  action?: PutTeamFirewallConfigResponseActiveManagedRulesVercelRulesetAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export interface PutTeamFirewallConfigResponseActiveManagedRules {
+  ai_bots?: PutTeamFirewallConfigResponseActiveManagedRulesAiBots | undefined;
+  bot_protection?: PutTeamFirewallConfigResponseActiveManagedRulesBotProtection | undefined;
+  owasp?: PutTeamFirewallConfigResponseActiveManagedRulesOwasp | undefined;
+  traffic_sources?: PutTeamFirewallConfigResponseActiveManagedRulesTrafficSources | undefined;
+  vercel_ruleset?: PutTeamFirewallConfigResponseActiveManagedRulesVercelRuleset | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateLogHeadersCase1 = "*";
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateLogHeaders =
+  | PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateLogHeadersCase0List
+  | PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateLogHeadersCase1;
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateRateLimit {
+  action?:
+    | PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateRateLimitAlgo;
+  keys: PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigate {
+  action: PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface PutTeamFirewallConfigResponseActiveRulesItemCase0Action {
+  mitigate?: PutTeamFirewallConfigResponseActiveRulesItemCase0ActionMitigate | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItemConditionsItemValueCase2List;
+export interface PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItemConditionsItemOp;
+  type: PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItemConditionsItemType;
+  value?:
+    | PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItemConditionsList =
+  Array<PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItemConditionsItem>;
+export interface PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItem {
+  conditions: PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItemConditionsList;
+}
+export type PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupList =
+  Array<PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupItem>;
+export interface PutTeamFirewallConfigResponseActiveRulesItemCase0 {
+  action: PutTeamFirewallConfigResponseActiveRulesItemCase0Action;
+  active: boolean;
+  conditionGroup: PutTeamFirewallConfigResponseActiveRulesItemCase0ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: unknown | null;
+}
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateLogHeadersCase1 = "*";
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateLogHeaders =
+  | PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateLogHeadersCase0List
+  | PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateLogHeadersCase1;
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateRateLimit {
+  action?:
+    | PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateRateLimitAlgo;
+  keys: PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigate {
+  action: PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface PutTeamFirewallConfigResponseActiveRulesItemCase1Action {
+  mitigate?: PutTeamFirewallConfigResponseActiveRulesItemCase1ActionMitigate | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItemConditionsItemValueCase2List;
+export interface PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItemConditionsItemOp;
+  type: PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItemConditionsItemType;
+  value?:
+    | PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItemConditionsList =
+  Array<PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItemConditionsItem>;
+export interface PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItem {
+  conditions: PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItemConditionsList;
+}
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupList =
+  Array<PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupItem>;
+export type PutTeamFirewallConfigResponseActiveRulesItemCase1ValidationErrorsList = Array<string>;
+export interface PutTeamFirewallConfigResponseActiveRulesItemCase1 {
+  action: PutTeamFirewallConfigResponseActiveRulesItemCase1Action;
+  active: boolean;
+  conditionGroup: PutTeamFirewallConfigResponseActiveRulesItemCase1ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: PutTeamFirewallConfigResponseActiveRulesItemCase1ValidationErrorsList;
+}
+export type PutTeamFirewallConfigResponseActiveRulesItem =
+  | PutTeamFirewallConfigResponseActiveRulesItemCase0
+  | PutTeamFirewallConfigResponseActiveRulesItemCase1;
+export type PutTeamFirewallConfigResponseActiveRulesList =
+  Array<PutTeamFirewallConfigResponseActiveRulesItem>;
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List;
+export interface PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemOp;
+  type: PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemType;
+  value?:
+    | PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItemConditionsList =
+  Array<PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItemConditionsItem>;
+export interface PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItem {
+  conditions: PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItemConditionsList;
+}
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupList =
+  Array<PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupItem>;
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateLogHeadersCase1 = "*";
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateLogHeaders =
+  | PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateLogHeadersCase0List
+  | PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateLogHeadersCase1;
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateRateLimit {
+  action?:
+    | PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateRateLimitAlgo;
+  keys: PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigate {
+  action: PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface PutTeamFirewallConfigResponseActiveRulesetsCase0ItemAction {
+  mitigate?: PutTeamFirewallConfigResponseActiveRulesetsCase0ItemActionMitigate | undefined;
+}
+export interface PutTeamFirewallConfigResponseActiveRulesetsCase0Item {
+  active: boolean;
+  conditionGroup: PutTeamFirewallConfigResponseActiveRulesetsCase0ItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  action?: PutTeamFirewallConfigResponseActiveRulesetsCase0ItemAction | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveRulesetsCase0List =
+  Array<PutTeamFirewallConfigResponseActiveRulesetsCase0Item>;
+export type PutTeamFirewallConfigResponseActiveRulesetsCase1ValueAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type PutTeamFirewallConfigResponseActiveRulesetsCase1ValueLogHeadersCase0List =
+  Array<string>;
+export type PutTeamFirewallConfigResponseActiveRulesetsCase1ValueLogHeadersCase1 = "*";
+export type PutTeamFirewallConfigResponseActiveRulesetsCase1ValueLogHeaders =
+  | PutTeamFirewallConfigResponseActiveRulesetsCase1ValueLogHeadersCase0List
+  | PutTeamFirewallConfigResponseActiveRulesetsCase1ValueLogHeadersCase1;
+export type PutTeamFirewallConfigResponseActiveRulesetsCase1ValueRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type PutTeamFirewallConfigResponseActiveRulesetsCase1ValueRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type PutTeamFirewallConfigResponseActiveRulesetsCase1ValueRateLimitKeysList = Array<string>;
+export interface PutTeamFirewallConfigResponseActiveRulesetsCase1ValueRateLimit {
+  action?: PutTeamFirewallConfigResponseActiveRulesetsCase1ValueRateLimitAction | null | undefined;
+  algo: PutTeamFirewallConfigResponseActiveRulesetsCase1ValueRateLimitAlgo;
+  keys: PutTeamFirewallConfigResponseActiveRulesetsCase1ValueRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type PutTeamFirewallConfigResponseActiveRulesetsCase1ValueRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface PutTeamFirewallConfigResponseActiveRulesetsCase1Value {
+  action: PutTeamFirewallConfigResponseActiveRulesetsCase1ValueAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: PutTeamFirewallConfigResponseActiveRulesetsCase1ValueLogHeaders | undefined;
+  rateLimit?: PutTeamFirewallConfigResponseActiveRulesetsCase1ValueRateLimit | null | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export type PutTeamFirewallConfigResponseActiveRulesetsCase1Map = {
+  [key: string]: PutTeamFirewallConfigResponseActiveRulesetsCase1Value | undefined;
+};
+export type PutTeamFirewallConfigResponseActiveRulesets =
+  | PutTeamFirewallConfigResponseActiveRulesetsCase0List
+  | PutTeamFirewallConfigResponseActiveRulesetsCase1Map;
+export interface PutTeamFirewallConfigResponseActive {
+  botIdEnabled?: boolean | undefined;
+  botIdRoutes?: PutTeamFirewallConfigResponseActiveBotIdRoutesList | undefined;
+  changes: PutTeamFirewallConfigResponseActiveChangesList;
+  conditions?: PutTeamFirewallConfigResponseActiveConditionsList | undefined;
+  crs?: PutTeamFirewallConfigResponseActiveCrs | undefined;
+  firewallEnabled: boolean;
+  id: string;
+  ips: PutTeamFirewallConfigResponseActiveIpsList;
+  logHeaders?: PutTeamFirewallConfigResponseActiveLogHeaders | undefined;
+  managedRules?: PutTeamFirewallConfigResponseActiveManagedRules | undefined;
+  ownerId: string;
+  projectKey: string;
+  rules: PutTeamFirewallConfigResponseActiveRulesList;
+  rulesets?: PutTeamFirewallConfigResponseActiveRulesets | undefined;
+  updatedAt: string;
+  version: number;
+}
+export interface PutTeamFirewallConfigResponse {
+  active: PutTeamFirewallConfigResponseActive;
+}
+export type RejectPageIntegrityItemRequestBodyCase0Kind = "script";
+export interface RejectPageIntegrityItemRequestBodyCase0 {
+  kind: RejectPageIntegrityItemRequestBodyCase0Kind;
+  id: string;
+  justification?: string | undefined;
+}
+export type RejectPageIntegrityItemRequestBodyCase1Kind = "header";
+export interface RejectPageIntegrityItemRequestBodyCase1 {
+  kind: RejectPageIntegrityItemRequestBodyCase1Kind;
+  id: string;
+  justification?: string | undefined;
+  hash: string;
+}
+export type RejectPageIntegrityItemRequestBodyCase2Kind = "connectSrc";
+export type RejectPageIntegrityItemRequestBodyCase2AllowlistScope = "origin" | "url";
+export interface RejectPageIntegrityItemRequestBodyCase2 {
+  kind: RejectPageIntegrityItemRequestBodyCase2Kind;
+  id: string;
+  justification?: string | undefined;
+  allowlistScope?:
+    | RejectPageIntegrityItemRequestBodyCase2AllowlistScope
+    | (string & {})
+    | undefined;
+}
+export type RejectPageIntegrityItemRequestBody =
+  | RejectPageIntegrityItemRequestBodyCase0
+  | RejectPageIntegrityItemRequestBodyCase1
+  | RejectPageIntegrityItemRequestBodyCase2;
+export interface RejectPageIntegrityItemRequest {
+  projectId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  body: RejectPageIntegrityItemRequestBody;
+}
+export type RejectPageIntegrityItemResponseBodyCase0ApprovalScope = "all" | "preview";
+export type RejectPageIntegrityItemResponseBodyCase0Kind = "script";
+/** The type of the actor. */
+export type RejectPageIntegrityItemResponseBodyCase0ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface RejectPageIntegrityItemResponseBodyCase0Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: RejectPageIntegrityItemResponseBodyCase0ModifierType;
+}
+export type RejectPageIntegrityItemResponseBodyCase0Status = "approved" | "rejected";
+export interface RejectPageIntegrityItemResponseBodyCase0 {
+  approvalScope?: RejectPageIntegrityItemResponseBodyCase0ApprovalScope | undefined;
+  id: string;
+  justification: string | null;
+  kind: RejectPageIntegrityItemResponseBodyCase0Kind;
+  modifiedBy: string;
+  modifier?: RejectPageIntegrityItemResponseBodyCase0Modifier | undefined;
+  status: RejectPageIntegrityItemResponseBodyCase0Status;
+}
+export type RejectPageIntegrityItemResponseBodyCase1Kind = "header";
+/** The type of the actor. */
+export type RejectPageIntegrityItemResponseBodyCase1ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface RejectPageIntegrityItemResponseBodyCase1Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: RejectPageIntegrityItemResponseBodyCase1ModifierType;
+}
+export type RejectPageIntegrityItemResponseBodyCase1Status = "approved" | "rejected";
+export interface RejectPageIntegrityItemResponseBodyCase1 {
+  hash: string;
+  id: string;
+  justification?: string | null | undefined;
+  kind: RejectPageIntegrityItemResponseBodyCase1Kind;
+  modifiedBy: string | null;
+  modifier?: RejectPageIntegrityItemResponseBodyCase1Modifier | undefined;
+  status: RejectPageIntegrityItemResponseBodyCase1Status;
+}
+export type RejectPageIntegrityItemResponseBodyCase2AllowlistScope = "origin" | "url";
+export type RejectPageIntegrityItemResponseBodyCase2ApprovalScope = "all" | "preview";
+export type RejectPageIntegrityItemResponseBodyCase2Kind = "connectSrc";
+/** The type of the actor. */
+export type RejectPageIntegrityItemResponseBodyCase2ModifierType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+export interface RejectPageIntegrityItemResponseBodyCase2Modifier {
+  /** The ID of the actor. */
+  id: string;
+  /** The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config. */
+  name?: string | undefined;
+  /** The type of the actor. */
+  type: RejectPageIntegrityItemResponseBodyCase2ModifierType;
+}
+export type RejectPageIntegrityItemResponseBodyCase2Status = "approved" | "rejected";
+export interface RejectPageIntegrityItemResponseBodyCase2 {
+  allowlistScope: RejectPageIntegrityItemResponseBodyCase2AllowlistScope;
+  approvalScope?: RejectPageIntegrityItemResponseBodyCase2ApprovalScope | undefined;
+  id: string;
+  justification: string | null;
+  kind: RejectPageIntegrityItemResponseBodyCase2Kind;
+  modifiedBy: string;
+  modifier?: RejectPageIntegrityItemResponseBodyCase2Modifier | undefined;
+  status: RejectPageIntegrityItemResponseBodyCase2Status;
+}
+export type RejectPageIntegrityItemResponseBody =
+  | RejectPageIntegrityItemResponseBodyCase0
+  | RejectPageIntegrityItemResponseBodyCase1
+  | RejectPageIntegrityItemResponseBodyCase2;
+export type RejectPageIntegrityItemResponse = RejectPageIntegrityItemResponseBody;
 export interface RemoveBypassIpRequest {
   projectId: string;
   /** The Team identifier to perform the request on behalf of. */
@@ -5499,113 +15069,37 @@ export interface UpdateAttackChallengeModeResponse {
   attackModeEnabled: boolean;
   attackModeUpdatedAt: number;
 }
-export type UpdateFirewallConfigRequestBodyCase0Action = "firewallEnabled";
-export type UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemType =
-  | "host"
-  | "path"
-  | "method"
-  | "header"
-  | "query"
-  | "cookie"
-  | "target_path"
-  | "route"
-  | "raw_path"
-  | "ip_address"
-  | "region"
-  | "protocol"
-  | "scheme"
-  | "environment"
-  | "domain_environment"
-  | "user_agent"
-  | "geo_continent"
-  | "geo_country"
-  | "geo_country_region"
-  | "geo_city"
-  | "geo_as_number"
-  | "ja4_digest"
-  | "ja3_digest"
-  | "rate_limit_api_id"
-  | "server_action"
-  | "bot_name"
-  | "bot_category"
-  | "bot_status"
-  | "bot_protection"
-  | "shared_condition"
-  | "traffic_source"
-  | "ruleset"
-  | "response_code"
-  | "response_header";
-export type UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemOp =
-  | "re"
-  | "eq"
-  | "neq"
-  | "ex"
-  | "nex"
-  | "inc"
-  | "ninc"
-  | "pre"
-  | "suf"
-  | "sub"
-  | "gt"
-  | "gte"
-  | "lt"
-  | "lte"
-  | "list";
-export type UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemValueCase1List =
-  Array<string>;
-export type UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemValue =
-  | string
-  | UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemValueCase1List
-  | number;
-export interface UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItem {
-  type:
-    | UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemType
-    | (string & {});
-  op: UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemOp | (string & {});
-  neg?: boolean | undefined;
-  key?: string | undefined;
-  value?:
-    | UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemValue
-    | undefined;
-}
-export type UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsList =
-  Array<UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItem>;
-export interface UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItem {
-  conditions: UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsList;
-}
-export type UpdateFirewallConfigRequestBodyCase0ValueConditionGroupList =
-  Array<UpdateFirewallConfigRequestBodyCase0ValueConditionGroupItem>;
-export type UpdateFirewallConfigRequestBodyCase0ValueActionMitigateAction =
+export type UpdateFirewallConfigRequestBodyCase0Action = "rulesetAction.update";
+export type UpdateFirewallConfigRequestBodyCase0ValueAction =
   | "deny"
   | "challenge"
-  | "log";
-export interface UpdateFirewallConfigRequestBodyCase0ValueActionMitigate {
-  action: UpdateFirewallConfigRequestBodyCase0ValueActionMitigateAction | (string & {});
-}
-export interface UpdateFirewallConfigRequestBodyCase0ValueAction {
-  mitigate?: UpdateFirewallConfigRequestBodyCase0ValueActionMitigate | undefined;
-}
-export type UpdateFirewallConfigRequestBodyCase0ValueValidationErrorsCase0List = Array<string>;
-export type UpdateFirewallConfigRequestBodyCase0ValueValidationErrors =
-  | UpdateFirewallConfigRequestBodyCase0ValueValidationErrorsCase0List
-  | string;
+  | "log"
+  | "allow";
 export interface UpdateFirewallConfigRequestBodyCase0Value {
-  name: string;
-  description?: string | undefined;
-  active: boolean;
-  conditionGroup: UpdateFirewallConfigRequestBodyCase0ValueConditionGroupList;
-  action?: UpdateFirewallConfigRequestBodyCase0ValueAction | undefined;
-  valid?: boolean | undefined;
-  validationErrors?: UpdateFirewallConfigRequestBodyCase0ValueValidationErrors | undefined;
+  action: UpdateFirewallConfigRequestBodyCase0ValueAction | (string & {});
 }
-/** Add a ruleset */
+/** Set the action for a consumed ruleset (project scope) */
 export interface UpdateFirewallConfigRequestBodyCase0 {
   action: UpdateFirewallConfigRequestBodyCase0Action;
-  id?: unknown | null | undefined;
+  id: string;
   value: UpdateFirewallConfigRequestBodyCase0Value;
 }
-export type UpdateFirewallConfigRequestBodyCase1Action = "rules.insert";
-export type UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemType =
+export type UpdateFirewallConfigRequestBodyCase1Action = "rulesetAction.remove";
+/** Remove the action for a consumed ruleset (project scope) */
+export interface UpdateFirewallConfigRequestBodyCase1 {
+  action: UpdateFirewallConfigRequestBodyCase1Action;
+  id: string;
+  value?: unknown | null | undefined;
+}
+export type UpdateFirewallConfigRequestBodyCase2Action = "firewallEnabled";
+/** Enable Firewall */
+export interface UpdateFirewallConfigRequestBodyCase2 {
+  action: UpdateFirewallConfigRequestBodyCase2Action;
+  id?: unknown | null | undefined;
+  value: boolean;
+}
+export type UpdateFirewallConfigRequestBodyCase3Action = "rules.insert";
+export type UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItemConditionsItemType =
   | "host"
   | "path"
   | "method"
@@ -5640,7 +15134,7 @@ export type UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemCondition
   | "ruleset"
   | "response_code"
   | "response_header";
-export type UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemOp =
+export type UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItemConditionsItemOp =
   | "re"
   | "eq"
   | "neq"
@@ -5656,74 +15150,100 @@ export type UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemCondition
   | "lt"
   | "lte"
   | "list";
-export type UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemValueCase1List =
+export type UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItemConditionsItemValueCase1List =
   Array<string>;
-export type UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemValue =
+export type UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItemConditionsItemValue =
   | string
-  | UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemValueCase1List
+  | UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItemConditionsItemValueCase1List
   | number;
-export interface UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItem {
+export interface UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItemConditionsItem {
   type:
-    | UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemType
+    | UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItemConditionsItemType
     | (string & {});
-  op: UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemOp | (string & {});
+  op: UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItemConditionsItemOp | (string & {});
   neg?: boolean | undefined;
   key?: string | undefined;
   value?:
-    | UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemValue
+    | UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItemConditionsItemValue
     | undefined;
 }
-export type UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsList =
-  Array<UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItem>;
-export interface UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItem {
-  conditions: UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsList;
+export type UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItemConditionsList =
+  Array<UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItemConditionsItem>;
+export interface UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItem {
+  conditions: UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItemConditionsList;
 }
-export type UpdateFirewallConfigRequestBodyCase1ValueConditionGroupList =
-  Array<UpdateFirewallConfigRequestBodyCase1ValueConditionGroupItem>;
-export type UpdateFirewallConfigRequestBodyCase1ValueActionMitigateAction =
-  | "deny"
+export type UpdateFirewallConfigRequestBodyCase3ValueConditionGroupList =
+  Array<UpdateFirewallConfigRequestBodyCase3ValueConditionGroupItem>;
+export type UpdateFirewallConfigRequestBodyCase3ValueActionMitigateAction =
+  | "log"
   | "challenge"
-  | "log";
-export interface UpdateFirewallConfigRequestBodyCase1ValueActionMitigate {
-  action: UpdateFirewallConfigRequestBodyCase1ValueActionMitigateAction | (string & {});
+  | "deny"
+  | "bypass"
+  | "rate_limit"
+  | "redirect";
+export type UpdateFirewallConfigRequestBodyCase3ValueActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type UpdateFirewallConfigRequestBodyCase3ValueActionMitigateRateLimitKeysList =
+  Array<string>;
+export type UpdateFirewallConfigRequestBodyCase3ValueActionMitigateRateLimitAction =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "rate_limit";
+export interface UpdateFirewallConfigRequestBodyCase3ValueActionMitigateRateLimit {
+  algo: UpdateFirewallConfigRequestBodyCase3ValueActionMitigateRateLimitAlgo | (string & {});
+  window: number;
+  limit: number;
+  keys: UpdateFirewallConfigRequestBodyCase3ValueActionMitigateRateLimitKeysList;
+  action?:
+    | UpdateFirewallConfigRequestBodyCase3ValueActionMitigateRateLimitAction
+    | (string & {})
+    | null
+    | undefined;
 }
-export interface UpdateFirewallConfigRequestBodyCase1ValueAction {
-  mitigate?: UpdateFirewallConfigRequestBodyCase1ValueActionMitigate | undefined;
+export type UpdateFirewallConfigRequestBodyCase3ValueActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export type UpdateFirewallConfigRequestBodyCase3ValueActionMitigateLogHeadersCase0 = "*";
+export type UpdateFirewallConfigRequestBodyCase3ValueActionMitigateLogHeadersCase1List =
+  Array<string>;
+export type UpdateFirewallConfigRequestBodyCase3ValueActionMitigateLogHeaders =
+  | UpdateFirewallConfigRequestBodyCase3ValueActionMitigateLogHeadersCase0
+  | UpdateFirewallConfigRequestBodyCase3ValueActionMitigateLogHeadersCase1List;
+export interface UpdateFirewallConfigRequestBodyCase3ValueActionMitigate {
+  action: UpdateFirewallConfigRequestBodyCase3ValueActionMitigateAction | (string & {});
+  rateLimit?: UpdateFirewallConfigRequestBodyCase3ValueActionMitigateRateLimit | null | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: UpdateFirewallConfigRequestBodyCase3ValueActionMitigateLogHeaders | undefined;
 }
-export type UpdateFirewallConfigRequestBodyCase1ValueValidationErrorsCase0List = Array<string>;
-export type UpdateFirewallConfigRequestBodyCase1ValueValidationErrors =
-  | UpdateFirewallConfigRequestBodyCase1ValueValidationErrorsCase0List
-  | string;
-export interface UpdateFirewallConfigRequestBodyCase1Value {
+export interface UpdateFirewallConfigRequestBodyCase3ValueAction {
+  mitigate?: UpdateFirewallConfigRequestBodyCase3ValueActionMitigate | undefined;
+}
+export type UpdateFirewallConfigRequestBodyCase3ValueValidationErrorsList = Array<string>;
+export interface UpdateFirewallConfigRequestBodyCase3Value {
   name: string;
   description?: string | undefined;
   active: boolean;
-  conditionGroup: UpdateFirewallConfigRequestBodyCase1ValueConditionGroupList;
-  action?: UpdateFirewallConfigRequestBodyCase1ValueAction | undefined;
+  conditionGroup: UpdateFirewallConfigRequestBodyCase3ValueConditionGroupList;
+  action: UpdateFirewallConfigRequestBodyCase3ValueAction;
   valid?: boolean | undefined;
-  validationErrors?: UpdateFirewallConfigRequestBodyCase1ValueValidationErrors | undefined;
+  validationErrors?:
+    | UpdateFirewallConfigRequestBodyCase3ValueValidationErrorsList
+    | null
+    | undefined;
 }
-/** Update a ruleset */
-export interface UpdateFirewallConfigRequestBodyCase1 {
-  action: UpdateFirewallConfigRequestBodyCase1Action;
-  id: unknown | null;
-  value: UpdateFirewallConfigRequestBodyCase1Value;
-}
-export type UpdateFirewallConfigRequestBodyCase2Action = "rules.update";
-/** Remove a ruleset */
-export interface UpdateFirewallConfigRequestBodyCase2 {
-  action: UpdateFirewallConfigRequestBodyCase2Action;
-  id: string;
-  value?: string | undefined;
-}
-export type UpdateFirewallConfigRequestBodyCase3Action = "rules.remove";
-/** Reorder a ruleset */
+/** Add a custom rule */
 export interface UpdateFirewallConfigRequestBodyCase3 {
   action: UpdateFirewallConfigRequestBodyCase3Action;
-  id: string;
-  value: unknown | null;
+  id?: unknown | null | undefined;
+  value: UpdateFirewallConfigRequestBodyCase3Value;
 }
-export type UpdateFirewallConfigRequestBodyCase4Action = "rules.priority";
+export type UpdateFirewallConfigRequestBodyCase4Action = "rules.update";
 export type UpdateFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsItemType =
   | "host"
   | "path"
@@ -5799,458 +15319,91 @@ export interface UpdateFirewallConfigRequestBodyCase4ValueConditionGroupItem {
 }
 export type UpdateFirewallConfigRequestBodyCase4ValueConditionGroupList =
   Array<UpdateFirewallConfigRequestBodyCase4ValueConditionGroupItem>;
-export type UpdateFirewallConfigRequestBodyCase4ValueValidationErrorsCase0List = Array<string>;
-export type UpdateFirewallConfigRequestBodyCase4ValueValidationErrors =
-  | UpdateFirewallConfigRequestBodyCase4ValueValidationErrorsCase0List
-  | string;
+export type UpdateFirewallConfigRequestBodyCase4ValueActionMitigateAction =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "bypass"
+  | "rate_limit"
+  | "redirect";
+export type UpdateFirewallConfigRequestBodyCase4ValueActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type UpdateFirewallConfigRequestBodyCase4ValueActionMitigateRateLimitKeysList =
+  Array<string>;
+export type UpdateFirewallConfigRequestBodyCase4ValueActionMitigateRateLimitAction =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "rate_limit";
+export interface UpdateFirewallConfigRequestBodyCase4ValueActionMitigateRateLimit {
+  algo: UpdateFirewallConfigRequestBodyCase4ValueActionMitigateRateLimitAlgo | (string & {});
+  window: number;
+  limit: number;
+  keys: UpdateFirewallConfigRequestBodyCase4ValueActionMitigateRateLimitKeysList;
+  action?:
+    | UpdateFirewallConfigRequestBodyCase4ValueActionMitigateRateLimitAction
+    | (string & {})
+    | null
+    | undefined;
+}
+export type UpdateFirewallConfigRequestBodyCase4ValueActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export type UpdateFirewallConfigRequestBodyCase4ValueActionMitigateLogHeadersCase0 = "*";
+export type UpdateFirewallConfigRequestBodyCase4ValueActionMitigateLogHeadersCase1List =
+  Array<string>;
+export type UpdateFirewallConfigRequestBodyCase4ValueActionMitigateLogHeaders =
+  | UpdateFirewallConfigRequestBodyCase4ValueActionMitigateLogHeadersCase0
+  | UpdateFirewallConfigRequestBodyCase4ValueActionMitigateLogHeadersCase1List;
+export interface UpdateFirewallConfigRequestBodyCase4ValueActionMitigate {
+  action: UpdateFirewallConfigRequestBodyCase4ValueActionMitigateAction | (string & {});
+  rateLimit?: UpdateFirewallConfigRequestBodyCase4ValueActionMitigateRateLimit | null | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: UpdateFirewallConfigRequestBodyCase4ValueActionMitigateLogHeaders | undefined;
+}
+export interface UpdateFirewallConfigRequestBodyCase4ValueAction {
+  mitigate?: UpdateFirewallConfigRequestBodyCase4ValueActionMitigate | undefined;
+}
+export type UpdateFirewallConfigRequestBodyCase4ValueValidationErrorsList = Array<string>;
 export interface UpdateFirewallConfigRequestBodyCase4Value {
   name: string;
   description?: string | undefined;
   active: boolean;
   conditionGroup: UpdateFirewallConfigRequestBodyCase4ValueConditionGroupList;
+  action: UpdateFirewallConfigRequestBodyCase4ValueAction;
   valid?: boolean | undefined;
-  validationErrors?: UpdateFirewallConfigRequestBodyCase4ValueValidationErrors | undefined;
-}
-/** Add a named condition */
-export interface UpdateFirewallConfigRequestBodyCase4 {
-  action: UpdateFirewallConfigRequestBodyCase4Action;
-  id?: string | undefined;
-  value: UpdateFirewallConfigRequestBodyCase4Value;
-}
-export type UpdateFirewallConfigRequestBodyCase5Action = "crs.update";
-export type UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemType =
-  | "host"
-  | "path"
-  | "method"
-  | "header"
-  | "query"
-  | "cookie"
-  | "target_path"
-  | "route"
-  | "raw_path"
-  | "ip_address"
-  | "region"
-  | "protocol"
-  | "scheme"
-  | "environment"
-  | "domain_environment"
-  | "user_agent"
-  | "geo_continent"
-  | "geo_country"
-  | "geo_country_region"
-  | "geo_city"
-  | "geo_as_number"
-  | "ja4_digest"
-  | "ja3_digest"
-  | "rate_limit_api_id"
-  | "server_action"
-  | "bot_name"
-  | "bot_category"
-  | "bot_status"
-  | "bot_protection"
-  | "shared_condition"
-  | "traffic_source"
-  | "ruleset"
-  | "response_code"
-  | "response_header";
-export type UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemOp =
-  | "re"
-  | "eq"
-  | "neq"
-  | "ex"
-  | "nex"
-  | "inc"
-  | "ninc"
-  | "pre"
-  | "suf"
-  | "sub"
-  | "gt"
-  | "gte"
-  | "lt"
-  | "lte"
-  | "list";
-export type UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemValueCase1List =
-  Array<string>;
-export type UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemValue =
-  | string
-  | UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemValueCase1List
-  | number;
-export interface UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItem {
-  type:
-    | UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemType
-    | (string & {});
-  op: UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemOp | (string & {});
-  neg?: boolean | undefined;
-  key?: string | undefined;
-  value?:
-    | UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemValue
+  validationErrors?:
+    | UpdateFirewallConfigRequestBodyCase4ValueValidationErrorsList
+    | null
     | undefined;
 }
-export type UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsList =
-  Array<UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItem>;
-export interface UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItem {
-  conditions: UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsList;
+/** Update a custom rule */
+export interface UpdateFirewallConfigRequestBodyCase4 {
+  action: UpdateFirewallConfigRequestBodyCase4Action;
+  id: string;
+  value: UpdateFirewallConfigRequestBodyCase4Value;
 }
-export type UpdateFirewallConfigRequestBodyCase5ValueConditionGroupList =
-  Array<UpdateFirewallConfigRequestBodyCase5ValueConditionGroupItem>;
-export type UpdateFirewallConfigRequestBodyCase5ValueValidationErrorsCase0List = Array<string>;
-export type UpdateFirewallConfigRequestBodyCase5ValueValidationErrors =
-  | UpdateFirewallConfigRequestBodyCase5ValueValidationErrorsCase0List
-  | string;
-export interface UpdateFirewallConfigRequestBodyCase5Value {
-  name: string;
-  description?: string | undefined;
-  active: boolean;
-  conditionGroup: UpdateFirewallConfigRequestBodyCase5ValueConditionGroupList;
-  valid?: boolean | undefined;
-  validationErrors?: UpdateFirewallConfigRequestBodyCase5ValueValidationErrors | undefined;
-}
-/** Update a named condition */
+export type UpdateFirewallConfigRequestBodyCase5Action = "rules.remove";
+/** Remove a custom rule */
 export interface UpdateFirewallConfigRequestBodyCase5 {
   action: UpdateFirewallConfigRequestBodyCase5Action;
   id: string;
-  value: UpdateFirewallConfigRequestBodyCase5Value;
-}
-export type UpdateFirewallConfigRequestBodyCase6Action = "crs.disable";
-/** Remove a named condition */
-export interface UpdateFirewallConfigRequestBodyCase6 {
-  action: UpdateFirewallConfigRequestBodyCase6Action;
-  id: unknown | null;
   value?: unknown | null | undefined;
 }
-export type UpdateFirewallConfigRequestBodyCase7Action = "ip.insert";
-export type UpdateFirewallConfigRequestBodyCase7ValueAction =
-  | "deny"
-  | "challenge"
-  | "log"
-  | "allow";
-export interface UpdateFirewallConfigRequestBodyCase7Value {
-  action: UpdateFirewallConfigRequestBodyCase7ValueAction | (string & {});
-}
-/** Set the action for a consumed ruleset (project scope) */
-export interface UpdateFirewallConfigRequestBodyCase7 {
-  action: UpdateFirewallConfigRequestBodyCase7Action;
-  id: unknown | null;
-  value: UpdateFirewallConfigRequestBodyCase7Value;
-}
-export type UpdateFirewallConfigRequestBodyCase8Action = "ip.update";
-/** Remove the action for a consumed ruleset (project scope) */
-export interface UpdateFirewallConfigRequestBodyCase8 {
-  action: UpdateFirewallConfigRequestBodyCase8Action;
-  id: string;
-  value?: string | undefined;
-}
-export type UpdateFirewallConfigRequestBodyCase9Action = "ip.remove";
-/** Enable Firewall */
-export interface UpdateFirewallConfigRequestBodyCase9 {
-  action: UpdateFirewallConfigRequestBodyCase9Action;
-  id?: string | undefined;
-  value: unknown | null;
-}
-export type UpdateFirewallConfigRequestBodyCase10Action = "managedRules.update";
-export type UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItemConditionsItemType =
-  | "host"
-  | "path"
-  | "method"
-  | "header"
-  | "query"
-  | "cookie"
-  | "target_path"
-  | "route"
-  | "raw_path"
-  | "ip_address"
-  | "region"
-  | "protocol"
-  | "scheme"
-  | "environment"
-  | "domain_environment"
-  | "user_agent"
-  | "geo_continent"
-  | "geo_country"
-  | "geo_country_region"
-  | "geo_city"
-  | "geo_as_number"
-  | "ja4_digest"
-  | "ja3_digest"
-  | "rate_limit_api_id"
-  | "server_action"
-  | "bot_name"
-  | "bot_category"
-  | "bot_status"
-  | "bot_protection"
-  | "shared_condition"
-  | "traffic_source"
-  | "ruleset"
-  | "response_code"
-  | "response_header";
-export type UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItemConditionsItemOp =
-  | "re"
-  | "eq"
-  | "neq"
-  | "ex"
-  | "nex"
-  | "inc"
-  | "ninc"
-  | "pre"
-  | "suf"
-  | "sub"
-  | "gt"
-  | "gte"
-  | "lt"
-  | "lte"
-  | "list";
-export type UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItemConditionsItemValueCase1List =
-  Array<string>;
-export type UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItemConditionsItemValue =
-  | string
-  | UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItemConditionsItemValueCase1List
-  | number;
-export interface UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItemConditionsItem {
-  type:
-    | UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItemConditionsItemType
-    | (string & {});
-  op: UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItemConditionsItemOp | (string & {});
-  neg?: boolean | undefined;
-  key?: string | undefined;
-  value?:
-    | UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItemConditionsItemValue
-    | undefined;
-}
-export type UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItemConditionsList =
-  Array<UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItemConditionsItem>;
-export interface UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItem {
-  conditions: UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItemConditionsList;
-}
-export type UpdateFirewallConfigRequestBodyCase10ValueConditionGroupList =
-  Array<UpdateFirewallConfigRequestBodyCase10ValueConditionGroupItem>;
-export type UpdateFirewallConfigRequestBodyCase10ValueActionMitigateAction =
-  | "log"
-  | "challenge"
-  | "deny"
-  | "bypass"
-  | "rate_limit"
-  | "redirect";
-export type UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRateLimitCase0Algo =
-  | "fixed_window"
-  | "token_bucket";
-export type UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRateLimitCase0KeysList =
-  Array<string>;
-export type UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRateLimitCase0ActionCase0 =
-  | "log"
-  | "challenge"
-  | "deny"
-  | "rate_limit";
-export type UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRateLimitCase0Action =
-  | UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRateLimitCase0ActionCase0
-  | string;
-export interface UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRateLimitCase0 {
-  algo: UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRateLimitCase0Algo | (string & {});
-  window: number;
-  limit: number;
-  keys: UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRateLimitCase0KeysList;
-  action?: UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRateLimitCase0Action | undefined;
-}
-export type UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRateLimit =
-  | UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRateLimitCase0
-  | string;
-export type UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRedirectCase0 =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
-export type UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRedirect =
-  | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
-  | string;
-export type UpdateFirewallConfigRequestBodyCase10ValueActionMitigateLogHeadersCase1List =
-  Array<string>;
-export type UpdateFirewallConfigRequestBodyCase10ValueActionMitigateLogHeaders =
-  | string
-  | UpdateFirewallConfigRequestBodyCase10ValueActionMitigateLogHeadersCase1List;
-export interface UpdateFirewallConfigRequestBodyCase10ValueActionMitigate {
-  action: UpdateFirewallConfigRequestBodyCase10ValueActionMitigateAction | (string & {});
-  rateLimit?: UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRateLimit | undefined;
-  redirect?: UpdateFirewallConfigRequestBodyCase10ValueActionMitigateRedirect | undefined;
-  actionDuration?: string | null | undefined;
-  bypassSystem?: boolean | null | undefined;
-  logHeaders?: UpdateFirewallConfigRequestBodyCase10ValueActionMitigateLogHeaders | undefined;
-}
-export interface UpdateFirewallConfigRequestBodyCase10ValueAction {
-  mitigate?: UpdateFirewallConfigRequestBodyCase10ValueActionMitigate | undefined;
-}
-export type UpdateFirewallConfigRequestBodyCase10ValueValidationErrorsCase0List = Array<string>;
-export type UpdateFirewallConfigRequestBodyCase10ValueValidationErrors =
-  | UpdateFirewallConfigRequestBodyCase10ValueValidationErrorsCase0List
-  | string;
-export interface UpdateFirewallConfigRequestBodyCase10Value {
-  name: string;
-  description?: string | undefined;
-  active: boolean;
-  conditionGroup: UpdateFirewallConfigRequestBodyCase10ValueConditionGroupList;
-  action: UpdateFirewallConfigRequestBodyCase10ValueAction;
-  valid?: boolean | undefined;
-  validationErrors?: UpdateFirewallConfigRequestBodyCase10ValueValidationErrors | undefined;
-}
-/** Add a custom rule */
-export interface UpdateFirewallConfigRequestBodyCase10 {
-  action: UpdateFirewallConfigRequestBodyCase10Action;
-  id?: string | undefined;
-  value: UpdateFirewallConfigRequestBodyCase10Value;
-}
-export type UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItemConditionsItemType =
-  | "host"
-  | "path"
-  | "method"
-  | "header"
-  | "query"
-  | "cookie"
-  | "target_path"
-  | "route"
-  | "raw_path"
-  | "ip_address"
-  | "region"
-  | "protocol"
-  | "scheme"
-  | "environment"
-  | "domain_environment"
-  | "user_agent"
-  | "geo_continent"
-  | "geo_country"
-  | "geo_country_region"
-  | "geo_city"
-  | "geo_as_number"
-  | "ja4_digest"
-  | "ja3_digest"
-  | "rate_limit_api_id"
-  | "server_action"
-  | "bot_name"
-  | "bot_category"
-  | "bot_status"
-  | "bot_protection"
-  | "shared_condition"
-  | "traffic_source"
-  | "ruleset"
-  | "response_code"
-  | "response_header";
-export type UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItemConditionsItemOp =
-  | "re"
-  | "eq"
-  | "neq"
-  | "ex"
-  | "nex"
-  | "inc"
-  | "ninc"
-  | "pre"
-  | "suf"
-  | "sub"
-  | "gt"
-  | "gte"
-  | "lt"
-  | "lte"
-  | "list";
-export type UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItemConditionsItemValueCase1List =
-  Array<string>;
-export type UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItemConditionsItemValue =
-  | string
-  | UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItemConditionsItemValueCase1List
-  | number;
-export interface UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItemConditionsItem {
-  type:
-    | UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItemConditionsItemType
-    | (string & {});
-  op: UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItemConditionsItemOp | (string & {});
-  neg?: boolean | undefined;
-  key?: string | undefined;
-  value?:
-    | UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItemConditionsItemValue
-    | undefined;
-}
-export type UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItemConditionsList =
-  Array<UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItemConditionsItem>;
-export interface UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItem {
-  conditions: UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItemConditionsList;
-}
-export type UpdateFirewallConfigRequestBodyCase11ValueConditionGroupList =
-  Array<UpdateFirewallConfigRequestBodyCase11ValueConditionGroupItem>;
-export type UpdateFirewallConfigRequestBodyCase11ValueActionMitigateAction =
-  | "log"
-  | "challenge"
-  | "deny"
-  | "bypass"
-  | "rate_limit"
-  | "redirect";
-export type UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRateLimitCase0Algo =
-  | "fixed_window"
-  | "token_bucket";
-export type UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRateLimitCase0KeysList =
-  Array<string>;
-export type UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRateLimitCase0ActionCase0 =
-  | "log"
-  | "challenge"
-  | "deny"
-  | "rate_limit";
-export type UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRateLimitCase0Action =
-  | UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRateLimitCase0ActionCase0
-  | string;
-export interface UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRateLimitCase0 {
-  algo: UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRateLimitCase0Algo | (string & {});
-  window: number;
-  limit: number;
-  keys: UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRateLimitCase0KeysList;
-  action?: UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRateLimitCase0Action | undefined;
-}
-export type UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRateLimit =
-  | UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRateLimitCase0
-  | string;
-export type UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRedirectCase0 =
-  CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect;
-export type UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRedirect =
-  | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect
-  | string;
-export type UpdateFirewallConfigRequestBodyCase11ValueActionMitigateLogHeadersCase1List =
-  Array<string>;
-export type UpdateFirewallConfigRequestBodyCase11ValueActionMitigateLogHeaders =
-  | string
-  | UpdateFirewallConfigRequestBodyCase11ValueActionMitigateLogHeadersCase1List;
-export interface UpdateFirewallConfigRequestBodyCase11ValueActionMitigate {
-  action: UpdateFirewallConfigRequestBodyCase11ValueActionMitigateAction | (string & {});
-  rateLimit?: UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRateLimit | undefined;
-  redirect?: UpdateFirewallConfigRequestBodyCase11ValueActionMitigateRedirect | undefined;
-  actionDuration?: string | null | undefined;
-  bypassSystem?: boolean | null | undefined;
-  logHeaders?: UpdateFirewallConfigRequestBodyCase11ValueActionMitigateLogHeaders | undefined;
-}
-export interface UpdateFirewallConfigRequestBodyCase11ValueAction {
-  mitigate?: UpdateFirewallConfigRequestBodyCase11ValueActionMitigate | undefined;
-}
-export type UpdateFirewallConfigRequestBodyCase11ValueValidationErrorsCase0List = Array<string>;
-export type UpdateFirewallConfigRequestBodyCase11ValueValidationErrors =
-  | UpdateFirewallConfigRequestBodyCase11ValueValidationErrorsCase0List
-  | string;
-export interface UpdateFirewallConfigRequestBodyCase11Value {
-  name: string;
-  description?: string | undefined;
-  active: boolean;
-  conditionGroup: UpdateFirewallConfigRequestBodyCase11ValueConditionGroupList;
-  action: UpdateFirewallConfigRequestBodyCase11ValueAction;
-  valid?: boolean | undefined;
-  validationErrors?: UpdateFirewallConfigRequestBodyCase11ValueValidationErrors | undefined;
-}
-/** Update a custom rule */
-export interface UpdateFirewallConfigRequestBodyCase11 {
-  action: string;
-  id: string;
-  value: UpdateFirewallConfigRequestBodyCase11Value;
-}
-/** Remove a custom rule */
-export interface UpdateFirewallConfigRequestBodyCase12 {
-  action: string;
-  id: string;
-  value?: string | undefined;
-}
+export type UpdateFirewallConfigRequestBodyCase6Action = "rules.priority";
 /** Reorder a custom rule */
-export interface UpdateFirewallConfigRequestBodyCase13 {
-  action: string;
+export interface UpdateFirewallConfigRequestBodyCase6 {
+  action: UpdateFirewallConfigRequestBodyCase6Action;
   id: string;
   value: number;
 }
-export type UpdateFirewallConfigRequestBodyCase14Id =
+export type UpdateFirewallConfigRequestBodyCase7Action = "crs.update";
+export type UpdateFirewallConfigRequestBodyCase7Id =
   | "sd"
   | "ma"
   | "lfi"
@@ -6262,153 +15415,127 @@ export type UpdateFirewallConfigRequestBodyCase14Id =
   | "sqli"
   | "sf"
   | "java";
-export type UpdateFirewallConfigRequestBodyCase14ValueAction = "deny" | "log";
-export interface UpdateFirewallConfigRequestBodyCase14Value {
+export type UpdateFirewallConfigRequestBodyCase7ValueAction = "deny" | "log";
+export interface UpdateFirewallConfigRequestBodyCase7Value {
   active: boolean;
-  action: UpdateFirewallConfigRequestBodyCase14ValueAction | (string & {});
+  action: UpdateFirewallConfigRequestBodyCase7ValueAction | (string & {});
 }
 /** Enable a managed rule */
-export interface UpdateFirewallConfigRequestBodyCase14 {
-  action: string;
-  id: UpdateFirewallConfigRequestBodyCase14Id | (string & {});
-  value: UpdateFirewallConfigRequestBodyCase14Value;
+export interface UpdateFirewallConfigRequestBodyCase7 {
+  action: UpdateFirewallConfigRequestBodyCase7Action;
+  id: UpdateFirewallConfigRequestBodyCase7Id | (string & {});
+  value: UpdateFirewallConfigRequestBodyCase7Value;
 }
+export type UpdateFirewallConfigRequestBodyCase8Action = "crs.disable";
 /** Disable a managed rule */
-export interface UpdateFirewallConfigRequestBodyCase15 {
-  action: string;
-  id?: string | undefined;
-  value?: string | undefined;
+export interface UpdateFirewallConfigRequestBodyCase8 {
+  action: UpdateFirewallConfigRequestBodyCase8Action;
+  id?: unknown | null | undefined;
+  value?: unknown | null | undefined;
 }
-export type UpdateFirewallConfigRequestBodyCase16ValueAction =
+export type UpdateFirewallConfigRequestBodyCase9Action = "ip.insert";
+export type UpdateFirewallConfigRequestBodyCase9ValueAction =
   | "deny"
   | "challenge"
   | "log"
   | "bypass";
-export interface UpdateFirewallConfigRequestBodyCase16Value {
+export interface UpdateFirewallConfigRequestBodyCase9Value {
   hostname: string;
   ip: string;
   notes?: string | undefined;
-  action: UpdateFirewallConfigRequestBodyCase16ValueAction | (string & {});
+  action: UpdateFirewallConfigRequestBodyCase9ValueAction | (string & {});
 }
 /** Add an IP Blocking rule */
-export interface UpdateFirewallConfigRequestBodyCase16 {
-  action: string;
-  id?: string | undefined;
-  value: UpdateFirewallConfigRequestBodyCase16Value;
+export interface UpdateFirewallConfigRequestBodyCase9 {
+  action: UpdateFirewallConfigRequestBodyCase9Action;
+  id?: unknown | null | undefined;
+  value: UpdateFirewallConfigRequestBodyCase9Value;
 }
-export type UpdateFirewallConfigRequestBodyCase17ValueAction =
+export type UpdateFirewallConfigRequestBodyCase10Action = "ip.update";
+export type UpdateFirewallConfigRequestBodyCase10ValueAction =
   | "deny"
   | "challenge"
   | "log"
   | "bypass";
-export interface UpdateFirewallConfigRequestBodyCase17Value {
+export interface UpdateFirewallConfigRequestBodyCase10Value {
   hostname: string;
   ip: string;
   notes?: string | undefined;
-  action: UpdateFirewallConfigRequestBodyCase17ValueAction | (string & {});
+  action: UpdateFirewallConfigRequestBodyCase10ValueAction | (string & {});
 }
 /** Update an IP Blocking rule */
-export interface UpdateFirewallConfigRequestBodyCase17 {
-  action: string;
+export interface UpdateFirewallConfigRequestBodyCase10 {
+  action: UpdateFirewallConfigRequestBodyCase10Action;
   id: string;
-  value: UpdateFirewallConfigRequestBodyCase17Value;
+  value: UpdateFirewallConfigRequestBodyCase10Value;
 }
+export type UpdateFirewallConfigRequestBodyCase11Action = "ip.remove";
 /** Remove an IP Blocking rule */
-export type UpdateFirewallConfigRequestBodyCase18 = UpdateFirewallConfigRequestBodyCase12;
-export type UpdateFirewallConfigRequestBodyCase19Id =
+export interface UpdateFirewallConfigRequestBodyCase11 {
+  action: UpdateFirewallConfigRequestBodyCase11Action;
+  id: string;
+  value?: unknown | null | undefined;
+}
+export type UpdateFirewallConfigRequestBodyCase12Action = "managedRules.update";
+export type UpdateFirewallConfigRequestBodyCase12Id =
   | "ai_bots"
   | "bot_filter"
   | "bot_protection"
   | "traffic_sources"
   | "vercel_ruleset"
   | "owasp";
-export type UpdateFirewallConfigRequestBodyCase19ValueAction = "log" | "challenge" | "deny";
-export interface UpdateFirewallConfigRequestBodyCase19Value {
-  action?: UpdateFirewallConfigRequestBodyCase19ValueAction | (string & {}) | undefined;
+export type UpdateFirewallConfigRequestBodyCase12ValueAction = "log" | "challenge" | "deny";
+export interface UpdateFirewallConfigRequestBodyCase12Value {
+  action?: UpdateFirewallConfigRequestBodyCase12ValueAction | (string & {}) | undefined;
   active: boolean;
 }
 /** Update a managed ruleset */
-export interface UpdateFirewallConfigRequestBodyCase19 {
-  action: string;
-  id: UpdateFirewallConfigRequestBodyCase19Id | (string & {});
-  value: UpdateFirewallConfigRequestBodyCase19Value;
+export interface UpdateFirewallConfigRequestBodyCase12 {
+  action: UpdateFirewallConfigRequestBodyCase12Action;
+  id: UpdateFirewallConfigRequestBodyCase12Id | (string & {});
+  value: UpdateFirewallConfigRequestBodyCase12Value;
 }
-export type UpdateFirewallConfigRequestBodyCase20Id =
+export type UpdateFirewallConfigRequestBodyCase13Action = "managedRuleGroup.update";
+export type UpdateFirewallConfigRequestBodyCase13Id =
   | "ai_bots"
   | "bot_filter"
   | "bot_protection"
   | "traffic_sources"
   | "vercel_ruleset"
   | "owasp";
-export type UpdateFirewallConfigRequestBodyCase20ValueValueAction = "log" | "challenge" | "deny";
-export interface UpdateFirewallConfigRequestBodyCase20ValueValue {
+export type UpdateFirewallConfigRequestBodyCase13ValueValueAction = "log" | "challenge" | "deny";
+export interface UpdateFirewallConfigRequestBodyCase13ValueValue {
   active: boolean;
-  action?: UpdateFirewallConfigRequestBodyCase20ValueValueAction | (string & {}) | undefined;
+  action?: UpdateFirewallConfigRequestBodyCase13ValueValueAction | (string & {}) | undefined;
 }
-export type UpdateFirewallConfigRequestBodyCase20ValueMap = {
-  [key: string]: UpdateFirewallConfigRequestBodyCase20ValueValue | undefined;
+export type UpdateFirewallConfigRequestBodyCase13ValueMap = {
+  [key: string]: UpdateFirewallConfigRequestBodyCase13ValueValue | undefined;
 };
 /** Update a managed rule group */
-export interface UpdateFirewallConfigRequestBodyCase20 {
-  action: string;
-  id: UpdateFirewallConfigRequestBodyCase20Id | (string & {});
-  value: UpdateFirewallConfigRequestBodyCase20ValueMap;
+export interface UpdateFirewallConfigRequestBodyCase13 {
+  action: UpdateFirewallConfigRequestBodyCase13Action;
+  id: UpdateFirewallConfigRequestBodyCase13Id | (string & {});
+  value: UpdateFirewallConfigRequestBodyCase13ValueMap;
 }
+export type UpdateFirewallConfigRequestBodyCase14Action = "botId.toggle";
 /** Toggle bot ID */
-export interface UpdateFirewallConfigRequestBodyCase21 {
-  action: string;
-  id?: string | undefined;
+export interface UpdateFirewallConfigRequestBodyCase14 {
+  action: UpdateFirewallConfigRequestBodyCase14Action;
+  id?: unknown | null | undefined;
+  /** Set to true for Deep Analysis (requires Pro or Enterprise) or false for Basic BotID (available on all plans). */
   value: boolean;
 }
-export type UpdateFirewallConfigRequestBodyCase22ValueMethod =
-  | "*"
-  | "GET"
-  | "HEAD"
-  | "POST"
-  | "PUT"
-  | "PATCH"
-  | "DELETE"
-  | "OPTIONS";
-export interface UpdateFirewallConfigRequestBodyCase22Value {
-  path: string;
-  method: UpdateFirewallConfigRequestBodyCase22ValueMethod | (string & {});
-}
-/** Add a Bot ID route */
-export interface UpdateFirewallConfigRequestBodyCase22 {
-  action: string;
-  id?: string | undefined;
-  value: UpdateFirewallConfigRequestBodyCase22Value;
-}
-export type UpdateFirewallConfigRequestBodyCase23ValueMethod =
-  | "*"
-  | "GET"
-  | "HEAD"
-  | "POST"
-  | "PUT"
-  | "PATCH"
-  | "DELETE"
-  | "OPTIONS";
-export interface UpdateFirewallConfigRequestBodyCase23Value {
-  path: string;
-  method: UpdateFirewallConfigRequestBodyCase23ValueMethod | (string & {});
-}
-/** Update a Bot ID route */
-export interface UpdateFirewallConfigRequestBodyCase23 {
-  action: string;
-  id: string;
-  value: UpdateFirewallConfigRequestBodyCase23Value;
-}
-/** Remove a Bot ID route */
-export type UpdateFirewallConfigRequestBodyCase24 = UpdateFirewallConfigRequestBodyCase12;
-export type UpdateFirewallConfigRequestBodyCase25ValueCase1List = Array<string>;
-export type UpdateFirewallConfigRequestBodyCase25Value =
-  | string
-  | UpdateFirewallConfigRequestBodyCase25ValueCase1List;
+export type UpdateFirewallConfigRequestBodyCase15Action = "logHeaders.update";
+export type UpdateFirewallConfigRequestBodyCase15ValueCase0 = "*";
+export type UpdateFirewallConfigRequestBodyCase15ValueCase1List = Array<string>;
+export type UpdateFirewallConfigRequestBodyCase15Value =
+  | UpdateFirewallConfigRequestBodyCase15ValueCase0
+  | UpdateFirewallConfigRequestBodyCase15ValueCase1List;
 /** Update log headers configuration */
-export interface UpdateFirewallConfigRequestBodyCase25 {
-  action: string;
-  id?: string | undefined;
-  value: UpdateFirewallConfigRequestBodyCase25Value;
+export interface UpdateFirewallConfigRequestBodyCase15 {
+  action: UpdateFirewallConfigRequestBodyCase15Action;
+  id?: unknown | null | undefined;
+  value: UpdateFirewallConfigRequestBodyCase15Value | null;
 }
 export type UpdateFirewallConfigRequestBody =
   | UpdateFirewallConfigRequestBodyCase0
@@ -6426,17 +15553,7 @@ export type UpdateFirewallConfigRequestBody =
   | UpdateFirewallConfigRequestBodyCase12
   | UpdateFirewallConfigRequestBodyCase13
   | UpdateFirewallConfigRequestBodyCase14
-  | UpdateFirewallConfigRequestBodyCase15
-  | UpdateFirewallConfigRequestBodyCase16
-  | UpdateFirewallConfigRequestBodyCase17
-  | UpdateFirewallConfigRequestBodyCase12
-  | UpdateFirewallConfigRequestBodyCase19
-  | UpdateFirewallConfigRequestBodyCase20
-  | UpdateFirewallConfigRequestBodyCase21
-  | UpdateFirewallConfigRequestBodyCase22
-  | UpdateFirewallConfigRequestBodyCase23
-  | UpdateFirewallConfigRequestBodyCase12
-  | UpdateFirewallConfigRequestBodyCase25;
+  | UpdateFirewallConfigRequestBodyCase15;
 export interface UpdateFirewallConfigRequest {
   projectId: string;
   /** The Team identifier to perform the request on behalf of. */
@@ -6446,6 +15563,1682 @@ export interface UpdateFirewallConfigRequest {
   body: UpdateFirewallConfigRequestBody;
 }
 export type UpdateFirewallConfigResponse = unknown;
+export type UpdateTeamFirewallConfigRequestBodyCase0Action = "rulesets.insert";
+export type UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemValue =
+  | string
+  | UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItem {
+  type:
+    | UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsList =
+  Array<UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsItem>;
+export interface UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItem {
+  conditions: UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItemConditionsList;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupList =
+  Array<UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupItem>;
+export type UpdateTeamFirewallConfigRequestBodyCase0ValueActionMitigateAction =
+  | "deny"
+  | "challenge"
+  | "log";
+export interface UpdateTeamFirewallConfigRequestBodyCase0ValueActionMitigate {
+  action: UpdateTeamFirewallConfigRequestBodyCase0ValueActionMitigateAction | (string & {});
+}
+export interface UpdateTeamFirewallConfigRequestBodyCase0ValueAction {
+  mitigate?: UpdateTeamFirewallConfigRequestBodyCase0ValueActionMitigate | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase0ValueValidationErrorsList = Array<string>;
+export interface UpdateTeamFirewallConfigRequestBodyCase0Value {
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: UpdateTeamFirewallConfigRequestBodyCase0ValueConditionGroupList;
+  action?: UpdateTeamFirewallConfigRequestBodyCase0ValueAction | undefined;
+  valid?: boolean | undefined;
+  validationErrors?:
+    | UpdateTeamFirewallConfigRequestBodyCase0ValueValidationErrorsList
+    | null
+    | undefined;
+}
+/** Add a ruleset */
+export interface UpdateTeamFirewallConfigRequestBodyCase0 {
+  action: UpdateTeamFirewallConfigRequestBodyCase0Action;
+  id?: unknown | null | undefined;
+  value: UpdateTeamFirewallConfigRequestBodyCase0Value;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase1Action = "rulesets.update";
+export type UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemValue =
+  | string
+  | UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItem {
+  type:
+    | UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsList =
+  Array<UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsItem>;
+export interface UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItem {
+  conditions: UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItemConditionsList;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupList =
+  Array<UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupItem>;
+export type UpdateTeamFirewallConfigRequestBodyCase1ValueActionMitigateAction =
+  | "deny"
+  | "challenge"
+  | "log";
+export interface UpdateTeamFirewallConfigRequestBodyCase1ValueActionMitigate {
+  action: UpdateTeamFirewallConfigRequestBodyCase1ValueActionMitigateAction | (string & {});
+}
+export interface UpdateTeamFirewallConfigRequestBodyCase1ValueAction {
+  mitigate?: UpdateTeamFirewallConfigRequestBodyCase1ValueActionMitigate | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase1ValueValidationErrorsList = Array<string>;
+export interface UpdateTeamFirewallConfigRequestBodyCase1Value {
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: UpdateTeamFirewallConfigRequestBodyCase1ValueConditionGroupList;
+  action?: UpdateTeamFirewallConfigRequestBodyCase1ValueAction | undefined;
+  valid?: boolean | undefined;
+  validationErrors?:
+    | UpdateTeamFirewallConfigRequestBodyCase1ValueValidationErrorsList
+    | null
+    | undefined;
+}
+/** Update a ruleset */
+export interface UpdateTeamFirewallConfigRequestBodyCase1 {
+  action: UpdateTeamFirewallConfigRequestBodyCase1Action;
+  id: string;
+  value: UpdateTeamFirewallConfigRequestBodyCase1Value;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase2Action = "rulesets.remove";
+/** Remove a ruleset */
+export interface UpdateTeamFirewallConfigRequestBodyCase2 {
+  action: UpdateTeamFirewallConfigRequestBodyCase2Action;
+  id: string;
+  value?: unknown | null | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase3Action = "rulesets.priority";
+/** Reorder a ruleset */
+export interface UpdateTeamFirewallConfigRequestBodyCase3 {
+  action: UpdateTeamFirewallConfigRequestBodyCase3Action;
+  id: string;
+  value: number;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase4Action = "conditions.insert";
+export type UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsItemValue =
+  | string
+  | UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsItem {
+  type:
+    | UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsList =
+  Array<UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsItem>;
+export interface UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItem {
+  conditions: UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItemConditionsList;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupList =
+  Array<UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupItem>;
+export type UpdateTeamFirewallConfigRequestBodyCase4ValueValidationErrorsList = Array<string>;
+export interface UpdateTeamFirewallConfigRequestBodyCase4Value {
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: UpdateTeamFirewallConfigRequestBodyCase4ValueConditionGroupList;
+  valid?: boolean | undefined;
+  validationErrors?:
+    | UpdateTeamFirewallConfigRequestBodyCase4ValueValidationErrorsList
+    | null
+    | undefined;
+}
+/** Add a named condition */
+export interface UpdateTeamFirewallConfigRequestBodyCase4 {
+  action: UpdateTeamFirewallConfigRequestBodyCase4Action;
+  id?: unknown | null | undefined;
+  value: UpdateTeamFirewallConfigRequestBodyCase4Value;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase5Action = "conditions.update";
+export type UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemValue =
+  | string
+  | UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItem {
+  type:
+    | UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsList =
+  Array<UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsItem>;
+export interface UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItem {
+  conditions: UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItemConditionsList;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupList =
+  Array<UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupItem>;
+export type UpdateTeamFirewallConfigRequestBodyCase5ValueValidationErrorsList = Array<string>;
+export interface UpdateTeamFirewallConfigRequestBodyCase5Value {
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: UpdateTeamFirewallConfigRequestBodyCase5ValueConditionGroupList;
+  valid?: boolean | undefined;
+  validationErrors?:
+    | UpdateTeamFirewallConfigRequestBodyCase5ValueValidationErrorsList
+    | null
+    | undefined;
+}
+/** Update a named condition */
+export interface UpdateTeamFirewallConfigRequestBodyCase5 {
+  action: UpdateTeamFirewallConfigRequestBodyCase5Action;
+  id: string;
+  value: UpdateTeamFirewallConfigRequestBodyCase5Value;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase6Action = "conditions.remove";
+/** Remove a named condition */
+export interface UpdateTeamFirewallConfigRequestBodyCase6 {
+  action: UpdateTeamFirewallConfigRequestBodyCase6Action;
+  id: string;
+  value?: unknown | null | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase7Action = "firewallEnabled";
+/** Enable Firewall */
+export interface UpdateTeamFirewallConfigRequestBodyCase7 {
+  action: UpdateTeamFirewallConfigRequestBodyCase7Action;
+  id?: unknown | null | undefined;
+  value: boolean;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase8Action = "rules.insert";
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItemConditionsItemValue =
+  | string
+  | UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItemConditionsItem {
+  type:
+    | UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItemConditionsList =
+  Array<UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItemConditionsItem>;
+export interface UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItem {
+  conditions: UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItemConditionsList;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupList =
+  Array<UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupItem>;
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateAction =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "bypass"
+  | "rate_limit"
+  | "redirect";
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateRateLimitKeysList =
+  Array<string>;
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateRateLimitAction =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "rate_limit";
+export interface UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateRateLimit {
+  algo: UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateRateLimitAlgo | (string & {});
+  window: number;
+  limit: number;
+  keys: UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateRateLimitKeysList;
+  action?:
+    | UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateRateLimitAction
+    | (string & {})
+    | null
+    | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateLogHeadersCase0 = "*";
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateLogHeadersCase1List =
+  Array<string>;
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateLogHeaders =
+  | UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateLogHeadersCase0
+  | UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateLogHeadersCase1List;
+export interface UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigate {
+  action: UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateAction | (string & {});
+  rateLimit?:
+    | UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateLogHeaders | undefined;
+}
+export interface UpdateTeamFirewallConfigRequestBodyCase8ValueAction {
+  mitigate?: UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigate | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase8ValueValidationErrorsList = Array<string>;
+export interface UpdateTeamFirewallConfigRequestBodyCase8Value {
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: UpdateTeamFirewallConfigRequestBodyCase8ValueConditionGroupList;
+  action: UpdateTeamFirewallConfigRequestBodyCase8ValueAction;
+  valid?: boolean | undefined;
+  validationErrors?:
+    | UpdateTeamFirewallConfigRequestBodyCase8ValueValidationErrorsList
+    | null
+    | undefined;
+}
+/** Add a custom rule */
+export interface UpdateTeamFirewallConfigRequestBodyCase8 {
+  action: UpdateTeamFirewallConfigRequestBodyCase8Action;
+  id?: unknown | null | undefined;
+  value: UpdateTeamFirewallConfigRequestBodyCase8Value;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase9Action = "rules.update";
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItemConditionsItemType =
+  | "host"
+  | "path"
+  | "method"
+  | "header"
+  | "query"
+  | "cookie"
+  | "target_path"
+  | "route"
+  | "raw_path"
+  | "ip_address"
+  | "region"
+  | "protocol"
+  | "scheme"
+  | "environment"
+  | "domain_environment"
+  | "user_agent"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "geo_city"
+  | "geo_as_number"
+  | "ja4_digest"
+  | "ja3_digest"
+  | "rate_limit_api_id"
+  | "server_action"
+  | "bot_name"
+  | "bot_category"
+  | "bot_status"
+  | "bot_protection"
+  | "shared_condition"
+  | "traffic_source"
+  | "ruleset"
+  | "response_code"
+  | "response_header";
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItemConditionsItemOp =
+  | "re"
+  | "eq"
+  | "neq"
+  | "ex"
+  | "nex"
+  | "inc"
+  | "ninc"
+  | "pre"
+  | "suf"
+  | "sub"
+  | "gt"
+  | "gte"
+  | "lt"
+  | "lte"
+  | "list";
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItemConditionsItemValueCase1List =
+  Array<string>;
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItemConditionsItemValue =
+  | string
+  | UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItemConditionsItemValueCase1List
+  | number;
+export interface UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItemConditionsItem {
+  type:
+    | UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItemConditionsItemType
+    | (string & {});
+  op:
+    | UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItemConditionsItemOp
+    | (string & {});
+  neg?: boolean | undefined;
+  key?: string | undefined;
+  value?:
+    | UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItemConditionsList =
+  Array<UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItemConditionsItem>;
+export interface UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItem {
+  conditions: UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItemConditionsList;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupList =
+  Array<UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupItem>;
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateAction =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "bypass"
+  | "rate_limit"
+  | "redirect";
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateRateLimitKeysList =
+  Array<string>;
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateRateLimitAction =
+  | "log"
+  | "challenge"
+  | "deny"
+  | "rate_limit";
+export interface UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateRateLimit {
+  algo: UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateRateLimitAlgo | (string & {});
+  window: number;
+  limit: number;
+  keys: UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateRateLimitKeysList;
+  action?:
+    | UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateRateLimitAction
+    | (string & {})
+    | null
+    | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateLogHeadersCase0 = "*";
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateLogHeadersCase1List =
+  Array<string>;
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateLogHeaders =
+  | UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateLogHeadersCase0
+  | UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateLogHeadersCase1List;
+export interface UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigate {
+  action: UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateAction | (string & {});
+  rateLimit?:
+    | UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateLogHeaders | undefined;
+}
+export interface UpdateTeamFirewallConfigRequestBodyCase9ValueAction {
+  mitigate?: UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigate | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase9ValueValidationErrorsList = Array<string>;
+export interface UpdateTeamFirewallConfigRequestBodyCase9Value {
+  name: string;
+  description?: string | undefined;
+  active: boolean;
+  conditionGroup: UpdateTeamFirewallConfigRequestBodyCase9ValueConditionGroupList;
+  action: UpdateTeamFirewallConfigRequestBodyCase9ValueAction;
+  valid?: boolean | undefined;
+  validationErrors?:
+    | UpdateTeamFirewallConfigRequestBodyCase9ValueValidationErrorsList
+    | null
+    | undefined;
+}
+/** Update a custom rule */
+export interface UpdateTeamFirewallConfigRequestBodyCase9 {
+  action: UpdateTeamFirewallConfigRequestBodyCase9Action;
+  id: string;
+  value: UpdateTeamFirewallConfigRequestBodyCase9Value;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase10Action = "rules.remove";
+/** Remove a custom rule */
+export interface UpdateTeamFirewallConfigRequestBodyCase10 {
+  action: UpdateTeamFirewallConfigRequestBodyCase10Action;
+  id: string;
+  value?: unknown | null | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase11Action = "rules.priority";
+/** Reorder a custom rule */
+export interface UpdateTeamFirewallConfigRequestBodyCase11 {
+  action: UpdateTeamFirewallConfigRequestBodyCase11Action;
+  id: string;
+  value: number;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase12Action = "crs.update";
+export type UpdateTeamFirewallConfigRequestBodyCase12Id =
+  | "sd"
+  | "ma"
+  | "lfi"
+  | "rfi"
+  | "rce"
+  | "php"
+  | "gen"
+  | "xss"
+  | "sqli"
+  | "sf"
+  | "java";
+export type UpdateTeamFirewallConfigRequestBodyCase12ValueAction = "deny" | "log";
+export interface UpdateTeamFirewallConfigRequestBodyCase12Value {
+  active: boolean;
+  action: UpdateTeamFirewallConfigRequestBodyCase12ValueAction | (string & {});
+}
+/** Enable a managed rule */
+export interface UpdateTeamFirewallConfigRequestBodyCase12 {
+  action: UpdateTeamFirewallConfigRequestBodyCase12Action;
+  id: UpdateTeamFirewallConfigRequestBodyCase12Id | (string & {});
+  value: UpdateTeamFirewallConfigRequestBodyCase12Value;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase13Action = "crs.disable";
+/** Disable a managed rule */
+export interface UpdateTeamFirewallConfigRequestBodyCase13 {
+  action: UpdateTeamFirewallConfigRequestBodyCase13Action;
+  id?: unknown | null | undefined;
+  value?: unknown | null | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase14Action = "ip.insert";
+export type UpdateTeamFirewallConfigRequestBodyCase14ValueAction =
+  | "deny"
+  | "challenge"
+  | "log"
+  | "bypass";
+export interface UpdateTeamFirewallConfigRequestBodyCase14Value {
+  hostname: string;
+  ip: string;
+  notes?: string | undefined;
+  action: UpdateTeamFirewallConfigRequestBodyCase14ValueAction | (string & {});
+}
+/** Add an IP Blocking rule */
+export interface UpdateTeamFirewallConfigRequestBodyCase14 {
+  action: UpdateTeamFirewallConfigRequestBodyCase14Action;
+  id?: unknown | null | undefined;
+  value: UpdateTeamFirewallConfigRequestBodyCase14Value;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase15Action = "ip.update";
+export type UpdateTeamFirewallConfigRequestBodyCase15ValueAction =
+  | "deny"
+  | "challenge"
+  | "log"
+  | "bypass";
+export interface UpdateTeamFirewallConfigRequestBodyCase15Value {
+  hostname: string;
+  ip: string;
+  notes?: string | undefined;
+  action: UpdateTeamFirewallConfigRequestBodyCase15ValueAction | (string & {});
+}
+/** Update an IP Blocking rule */
+export interface UpdateTeamFirewallConfigRequestBodyCase15 {
+  action: UpdateTeamFirewallConfigRequestBodyCase15Action;
+  id: string;
+  value: UpdateTeamFirewallConfigRequestBodyCase15Value;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase16Action = "ip.remove";
+/** Remove an IP Blocking rule */
+export interface UpdateTeamFirewallConfigRequestBodyCase16 {
+  action: UpdateTeamFirewallConfigRequestBodyCase16Action;
+  id: string;
+  value?: unknown | null | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase17Action = "managedRules.update";
+export type UpdateTeamFirewallConfigRequestBodyCase17Id =
+  | "ai_bots"
+  | "bot_filter"
+  | "bot_protection"
+  | "traffic_sources"
+  | "vercel_ruleset"
+  | "owasp";
+export type UpdateTeamFirewallConfigRequestBodyCase17ValueAction = "log" | "challenge" | "deny";
+export interface UpdateTeamFirewallConfigRequestBodyCase17Value {
+  action?: UpdateTeamFirewallConfigRequestBodyCase17ValueAction | (string & {}) | undefined;
+  active: boolean;
+}
+/** Update a managed ruleset */
+export interface UpdateTeamFirewallConfigRequestBodyCase17 {
+  action: UpdateTeamFirewallConfigRequestBodyCase17Action;
+  id: UpdateTeamFirewallConfigRequestBodyCase17Id | (string & {});
+  value: UpdateTeamFirewallConfigRequestBodyCase17Value;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase18Action = "managedRuleGroup.update";
+export type UpdateTeamFirewallConfigRequestBodyCase18Id =
+  | "ai_bots"
+  | "bot_filter"
+  | "bot_protection"
+  | "traffic_sources"
+  | "vercel_ruleset"
+  | "owasp";
+export type UpdateTeamFirewallConfigRequestBodyCase18ValueValueAction =
+  | "log"
+  | "challenge"
+  | "deny";
+export interface UpdateTeamFirewallConfigRequestBodyCase18ValueValue {
+  active: boolean;
+  action?: UpdateTeamFirewallConfigRequestBodyCase18ValueValueAction | (string & {}) | undefined;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase18ValueMap = {
+  [key: string]: UpdateTeamFirewallConfigRequestBodyCase18ValueValue | undefined;
+};
+/** Update a managed rule group */
+export interface UpdateTeamFirewallConfigRequestBodyCase18 {
+  action: UpdateTeamFirewallConfigRequestBodyCase18Action;
+  id: UpdateTeamFirewallConfigRequestBodyCase18Id | (string & {});
+  value: UpdateTeamFirewallConfigRequestBodyCase18ValueMap;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase19Action = "botId.toggle";
+/** Toggle bot ID */
+export interface UpdateTeamFirewallConfigRequestBodyCase19 {
+  action: UpdateTeamFirewallConfigRequestBodyCase19Action;
+  id?: unknown | null | undefined;
+  /** Set to true for Deep Analysis (requires Pro or Enterprise) or false for Basic BotID (available on all plans). */
+  value: boolean;
+}
+export type UpdateTeamFirewallConfigRequestBodyCase20Action = "logHeaders.update";
+/** Clear log headers configuration */
+export interface UpdateTeamFirewallConfigRequestBodyCase20 {
+  action: UpdateTeamFirewallConfigRequestBodyCase20Action;
+  id?: unknown | null | undefined;
+  value: unknown | null;
+}
+export type UpdateTeamFirewallConfigRequestBody =
+  | UpdateTeamFirewallConfigRequestBodyCase0
+  | UpdateTeamFirewallConfigRequestBodyCase1
+  | UpdateTeamFirewallConfigRequestBodyCase2
+  | UpdateTeamFirewallConfigRequestBodyCase3
+  | UpdateTeamFirewallConfigRequestBodyCase4
+  | UpdateTeamFirewallConfigRequestBodyCase5
+  | UpdateTeamFirewallConfigRequestBodyCase6
+  | UpdateTeamFirewallConfigRequestBodyCase7
+  | UpdateTeamFirewallConfigRequestBodyCase8
+  | UpdateTeamFirewallConfigRequestBodyCase9
+  | UpdateTeamFirewallConfigRequestBodyCase10
+  | UpdateTeamFirewallConfigRequestBodyCase11
+  | UpdateTeamFirewallConfigRequestBodyCase12
+  | UpdateTeamFirewallConfigRequestBodyCase13
+  | UpdateTeamFirewallConfigRequestBodyCase14
+  | UpdateTeamFirewallConfigRequestBodyCase15
+  | UpdateTeamFirewallConfigRequestBodyCase16
+  | UpdateTeamFirewallConfigRequestBodyCase17
+  | UpdateTeamFirewallConfigRequestBodyCase18
+  | UpdateTeamFirewallConfigRequestBodyCase19
+  | UpdateTeamFirewallConfigRequestBodyCase20;
+export interface UpdateTeamFirewallConfigRequest {
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  body: UpdateTeamFirewallConfigRequestBody;
+}
+export type UpdateTeamFirewallConfigResponseBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface UpdateTeamFirewallConfigResponseBotIdRoutesItem {
+  id: string;
+  method: UpdateTeamFirewallConfigResponseBotIdRoutesItemMethod;
+  path: string;
+}
+export type UpdateTeamFirewallConfigResponseBotIdRoutesList =
+  Array<UpdateTeamFirewallConfigResponseBotIdRoutesItem>;
+export type UpdateTeamFirewallConfigResponseChangesItemCreatorType =
+  | "app"
+  | "integration"
+  | "project"
+  | "system"
+  | "user";
+/** Who made the change. Unset on changes recorded without a creator. */
+export interface UpdateTeamFirewallConfigResponseChangesItemCreator {
+  /** The principal's ID; for an integration, its configuration ID. */
+  id: string;
+  type: UpdateTeamFirewallConfigResponseChangesItemCreatorType;
+  /** The display name of an app or integration creator, when available. */
+  name?: string | undefined;
+}
+export interface UpdateTeamFirewallConfigResponseChangesItem {
+  /** Who made the change. Unset on changes recorded without a creator. */
+  creator?: UpdateTeamFirewallConfigResponseChangesItemCreator | undefined;
+}
+export type UpdateTeamFirewallConfigResponseChangesList =
+  Array<UpdateTeamFirewallConfigResponseChangesItem>;
+export type UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValueCase2List;
+export interface UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemOp;
+  type: UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemType;
+  value?:
+    | UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsList =
+  Array<UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem>;
+export interface UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItem {
+  conditions: UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsList;
+}
+export type UpdateTeamFirewallConfigResponseConditionsItemConditionGroupList =
+  Array<UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItem>;
+export interface UpdateTeamFirewallConfigResponseConditionsItem {
+  active: boolean;
+  conditionGroup: UpdateTeamFirewallConfigResponseConditionsItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+}
+export type UpdateTeamFirewallConfigResponseConditionsList =
+  Array<UpdateTeamFirewallConfigResponseConditionsItem>;
+export type UpdateTeamFirewallConfigResponseCrsGenAction = "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseCrsGen {
+  action: UpdateTeamFirewallConfigResponseCrsGenAction;
+  active: boolean;
+}
+export type UpdateTeamFirewallConfigResponseCrsJavaAction = "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseCrsJava {
+  action: UpdateTeamFirewallConfigResponseCrsJavaAction;
+  active: boolean;
+}
+export type UpdateTeamFirewallConfigResponseCrsLfiAction = "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseCrsLfi {
+  action: UpdateTeamFirewallConfigResponseCrsLfiAction;
+  active: boolean;
+}
+export type UpdateTeamFirewallConfigResponseCrsMaAction = "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseCrsMa {
+  action: UpdateTeamFirewallConfigResponseCrsMaAction;
+  active: boolean;
+}
+export type UpdateTeamFirewallConfigResponseCrsPhpAction = "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseCrsPhp {
+  action: UpdateTeamFirewallConfigResponseCrsPhpAction;
+  active: boolean;
+}
+export type UpdateTeamFirewallConfigResponseCrsRceAction = "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseCrsRce {
+  action: UpdateTeamFirewallConfigResponseCrsRceAction;
+  active: boolean;
+}
+export type UpdateTeamFirewallConfigResponseCrsRfiAction = "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseCrsRfi {
+  action: UpdateTeamFirewallConfigResponseCrsRfiAction;
+  active: boolean;
+}
+export type UpdateTeamFirewallConfigResponseCrsSdAction = "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseCrsSd {
+  action: UpdateTeamFirewallConfigResponseCrsSdAction;
+  active: boolean;
+}
+export type UpdateTeamFirewallConfigResponseCrsSfAction = "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseCrsSf {
+  action: UpdateTeamFirewallConfigResponseCrsSfAction;
+  active: boolean;
+}
+export type UpdateTeamFirewallConfigResponseCrsSqliAction = "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseCrsSqli {
+  action: UpdateTeamFirewallConfigResponseCrsSqliAction;
+  active: boolean;
+}
+export type UpdateTeamFirewallConfigResponseCrsXssAction = "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseCrsXss {
+  action: UpdateTeamFirewallConfigResponseCrsXssAction;
+  active: boolean;
+}
+export interface UpdateTeamFirewallConfigResponseCrs {
+  gen: UpdateTeamFirewallConfigResponseCrsGen;
+  java: UpdateTeamFirewallConfigResponseCrsJava;
+  lfi: UpdateTeamFirewallConfigResponseCrsLfi;
+  ma: UpdateTeamFirewallConfigResponseCrsMa;
+  php: UpdateTeamFirewallConfigResponseCrsPhp;
+  rce: UpdateTeamFirewallConfigResponseCrsRce;
+  rfi: UpdateTeamFirewallConfigResponseCrsRfi;
+  sd: UpdateTeamFirewallConfigResponseCrsSd;
+  sf: UpdateTeamFirewallConfigResponseCrsSf;
+  sqli: UpdateTeamFirewallConfigResponseCrsSqli;
+  xss: UpdateTeamFirewallConfigResponseCrsXss;
+}
+export type UpdateTeamFirewallConfigResponseIpsItemAction = "bypass" | "challenge" | "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseIpsItem {
+  action: UpdateTeamFirewallConfigResponseIpsItemAction;
+  hostname: string;
+  id: string;
+  ip: string;
+  notes?: string | undefined;
+}
+export type UpdateTeamFirewallConfigResponseIpsList =
+  Array<UpdateTeamFirewallConfigResponseIpsItem>;
+export type UpdateTeamFirewallConfigResponseLogHeadersCase0List = Array<string>;
+export type UpdateTeamFirewallConfigResponseLogHeadersCase1 = "*";
+export type UpdateTeamFirewallConfigResponseLogHeaders =
+  | UpdateTeamFirewallConfigResponseLogHeadersCase0List
+  | UpdateTeamFirewallConfigResponseLogHeadersCase1;
+export type UpdateTeamFirewallConfigResponseManagedRulesAiBotsAction = "challenge" | "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseManagedRulesAiBots {
+  action?: UpdateTeamFirewallConfigResponseManagedRulesAiBotsAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type UpdateTeamFirewallConfigResponseManagedRulesBotProtectionAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface UpdateTeamFirewallConfigResponseManagedRulesBotProtection {
+  action?: UpdateTeamFirewallConfigResponseManagedRulesBotProtectionAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type UpdateTeamFirewallConfigResponseManagedRulesOwaspAction = "challenge" | "deny" | "log";
+export interface UpdateTeamFirewallConfigResponseManagedRulesOwasp {
+  action?: UpdateTeamFirewallConfigResponseManagedRulesOwaspAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type UpdateTeamFirewallConfigResponseManagedRulesTrafficSourcesAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface UpdateTeamFirewallConfigResponseManagedRulesTrafficSources {
+  action?: UpdateTeamFirewallConfigResponseManagedRulesTrafficSourcesAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export type UpdateTeamFirewallConfigResponseManagedRulesVercelRulesetAction =
+  | "challenge"
+  | "deny"
+  | "log";
+export interface UpdateTeamFirewallConfigResponseManagedRulesVercelRuleset {
+  action?: UpdateTeamFirewallConfigResponseManagedRulesVercelRulesetAction | undefined;
+  active: boolean;
+  updatedAt?: string | undefined;
+  userId?: string | undefined;
+  username?: string | undefined;
+}
+export interface UpdateTeamFirewallConfigResponseManagedRules {
+  ai_bots?: UpdateTeamFirewallConfigResponseManagedRulesAiBots | undefined;
+  bot_protection?: UpdateTeamFirewallConfigResponseManagedRulesBotProtection | undefined;
+  owasp?: UpdateTeamFirewallConfigResponseManagedRulesOwasp | undefined;
+  traffic_sources?: UpdateTeamFirewallConfigResponseManagedRulesTrafficSources | undefined;
+  vercel_ruleset?: UpdateTeamFirewallConfigResponseManagedRulesVercelRuleset | undefined;
+}
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeadersCase1 = "*";
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeaders =
+  | UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeadersCase0List
+  | UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeadersCase1;
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimit {
+  action?:
+    | UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitAlgo;
+  keys: UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigate {
+  action: UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateLogHeaders | undefined;
+  rateLimit?:
+    | UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface UpdateTeamFirewallConfigResponseRulesItemCase0Action {
+  mitigate?: UpdateTeamFirewallConfigResponseRulesItemCase0ActionMitigate | undefined;
+}
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemValueCase2List;
+export interface UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemOp;
+  type: UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemType;
+  value?:
+    | UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsList =
+  Array<UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsItem>;
+export interface UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItem {
+  conditions: UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItemConditionsList;
+}
+export type UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupList =
+  Array<UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupItem>;
+export interface UpdateTeamFirewallConfigResponseRulesItemCase0 {
+  action: UpdateTeamFirewallConfigResponseRulesItemCase0Action;
+  active: boolean;
+  conditionGroup: UpdateTeamFirewallConfigResponseRulesItemCase0ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: unknown | null;
+}
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeadersCase1 = "*";
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeaders =
+  | UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeadersCase0List
+  | UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeadersCase1;
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimit {
+  action?:
+    | UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitAlgo;
+  keys: UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigate {
+  action: UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateLogHeaders | undefined;
+  rateLimit?:
+    | UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface UpdateTeamFirewallConfigResponseRulesItemCase1Action {
+  mitigate?: UpdateTeamFirewallConfigResponseRulesItemCase1ActionMitigate | undefined;
+}
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemValueCase2List;
+export interface UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemOp;
+  type: UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemType;
+  value?:
+    | UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsList =
+  Array<UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsItem>;
+export interface UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItem {
+  conditions: UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItemConditionsList;
+}
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupList =
+  Array<UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupItem>;
+export type UpdateTeamFirewallConfigResponseRulesItemCase1ValidationErrorsList = Array<string>;
+export interface UpdateTeamFirewallConfigResponseRulesItemCase1 {
+  action: UpdateTeamFirewallConfigResponseRulesItemCase1Action;
+  active: boolean;
+  conditionGroup: UpdateTeamFirewallConfigResponseRulesItemCase1ConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  valid: boolean;
+  validationErrors: UpdateTeamFirewallConfigResponseRulesItemCase1ValidationErrorsList;
+}
+export type UpdateTeamFirewallConfigResponseRulesItem =
+  | UpdateTeamFirewallConfigResponseRulesItemCase0
+  | UpdateTeamFirewallConfigResponseRulesItemCase1;
+export type UpdateTeamFirewallConfigResponseRulesList =
+  Array<UpdateTeamFirewallConfigResponseRulesItem>;
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemOp =
+  | "eq"
+  | "ex"
+  | "gt"
+  | "gte"
+  | "inc"
+  | "list"
+  | "lt"
+  | "lte"
+  | "neq"
+  | "nex"
+  | "ninc"
+  | "pre"
+  | "re"
+  | "sub"
+  | "suf";
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemType =
+  | "bot_category"
+  | "bot_name"
+  | "bot_protection"
+  | "bot_status"
+  | "cookie"
+  | "domain_environment"
+  | "environment"
+  | "geo_as_number"
+  | "geo_city"
+  | "geo_continent"
+  | "geo_country"
+  | "geo_country_region"
+  | "header"
+  | "host"
+  | "ip_address"
+  | "ja3_digest"
+  | "ja4_digest"
+  | "method"
+  | "path"
+  | "protocol"
+  | "query"
+  | "rate_limit_api_id"
+  | "raw_path"
+  | "region"
+  | "response_code"
+  | "response_header"
+  | "route"
+  | "ruleset"
+  | "scheme"
+  | "server_action"
+  | "shared_condition"
+  | "target_path"
+  | "traffic_source"
+  | "trusted_source"
+  | "user_agent";
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List =
+  Array<string>;
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemValue =
+  | string
+  | number
+  | UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemValueCase2List;
+export interface UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItem {
+  key?: string | undefined;
+  neg?: boolean | undefined;
+  op: UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemOp;
+  type: UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemType;
+  value?:
+    | UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItemValue
+    | undefined;
+}
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsList =
+  Array<UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsItem>;
+export interface UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItem {
+  conditions: UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItemConditionsList;
+}
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupList =
+  Array<UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupItem>;
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeadersCase0List =
+  Array<string>;
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeadersCase1 = "*";
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeaders =
+  | UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeadersCase0List
+  | UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeadersCase1;
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitKeysList =
+  Array<string>;
+export interface UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimit {
+  action?:
+    | UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitAction
+    | null
+    | undefined;
+  algo: UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitAlgo;
+  keys: UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigate {
+  action: UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?:
+    | UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateLogHeaders
+    | undefined;
+  rateLimit?:
+    | UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigateRateLimit
+    | null
+    | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export interface UpdateTeamFirewallConfigResponseRulesetsCase0ItemAction {
+  mitigate?: UpdateTeamFirewallConfigResponseRulesetsCase0ItemActionMitigate | undefined;
+}
+export interface UpdateTeamFirewallConfigResponseRulesetsCase0Item {
+  active: boolean;
+  conditionGroup: UpdateTeamFirewallConfigResponseRulesetsCase0ItemConditionGroupList;
+  description?: string | undefined;
+  id: string;
+  name: string;
+  action?: UpdateTeamFirewallConfigResponseRulesetsCase0ItemAction | undefined;
+}
+export type UpdateTeamFirewallConfigResponseRulesetsCase0List =
+  Array<UpdateTeamFirewallConfigResponseRulesetsCase0Item>;
+export type UpdateTeamFirewallConfigResponseRulesetsCase1ValueAction =
+  | "allow"
+  | "bypass"
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit"
+  | "redirect";
+export type UpdateTeamFirewallConfigResponseRulesetsCase1ValueLogHeadersCase0List = Array<string>;
+export type UpdateTeamFirewallConfigResponseRulesetsCase1ValueLogHeadersCase1 = "*";
+export type UpdateTeamFirewallConfigResponseRulesetsCase1ValueLogHeaders =
+  | UpdateTeamFirewallConfigResponseRulesetsCase1ValueLogHeadersCase0List
+  | UpdateTeamFirewallConfigResponseRulesetsCase1ValueLogHeadersCase1;
+export type UpdateTeamFirewallConfigResponseRulesetsCase1ValueRateLimitAction =
+  | "challenge"
+  | "deny"
+  | "log"
+  | "rate_limit";
+export type UpdateTeamFirewallConfigResponseRulesetsCase1ValueRateLimitAlgo =
+  | "fixed_window"
+  | "token_bucket";
+export type UpdateTeamFirewallConfigResponseRulesetsCase1ValueRateLimitKeysList = Array<string>;
+export interface UpdateTeamFirewallConfigResponseRulesetsCase1ValueRateLimit {
+  action?: UpdateTeamFirewallConfigResponseRulesetsCase1ValueRateLimitAction | null | undefined;
+  algo: UpdateTeamFirewallConfigResponseRulesetsCase1ValueRateLimitAlgo;
+  keys: UpdateTeamFirewallConfigResponseRulesetsCase1ValueRateLimitKeysList;
+  limit: number;
+  window: number;
+}
+export type UpdateTeamFirewallConfigResponseRulesetsCase1ValueRedirect =
+  ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect;
+export interface UpdateTeamFirewallConfigResponseRulesetsCase1Value {
+  action: UpdateTeamFirewallConfigResponseRulesetsCase1ValueAction;
+  actionDuration?: string | null | undefined;
+  bypassSystem?: boolean | null | undefined;
+  logHeaders?: UpdateTeamFirewallConfigResponseRulesetsCase1ValueLogHeaders | undefined;
+  rateLimit?: UpdateTeamFirewallConfigResponseRulesetsCase1ValueRateLimit | null | undefined;
+  redirect?:
+    | ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect
+    | null
+    | undefined;
+}
+export type UpdateTeamFirewallConfigResponseRulesetsCase1Map = {
+  [key: string]: UpdateTeamFirewallConfigResponseRulesetsCase1Value | undefined;
+};
+export type UpdateTeamFirewallConfigResponseRulesets =
+  | UpdateTeamFirewallConfigResponseRulesetsCase0List
+  | UpdateTeamFirewallConfigResponseRulesetsCase1Map;
+export interface UpdateTeamFirewallConfigResponse {
+  botIdEnabled?: boolean | undefined;
+  botIdRoutes?: UpdateTeamFirewallConfigResponseBotIdRoutesList | undefined;
+  changes: UpdateTeamFirewallConfigResponseChangesList;
+  conditions?: UpdateTeamFirewallConfigResponseConditionsList | undefined;
+  crs?: UpdateTeamFirewallConfigResponseCrs | undefined;
+  firewallEnabled: boolean;
+  id: string;
+  ips: UpdateTeamFirewallConfigResponseIpsList;
+  logHeaders?: UpdateTeamFirewallConfigResponseLogHeaders | undefined;
+  managedRules?: UpdateTeamFirewallConfigResponseManagedRules | undefined;
+  ownerId: string;
+  projectKey: string;
+  rules: UpdateTeamFirewallConfigResponseRulesList;
+  rulesets?: UpdateTeamFirewallConfigResponseRulesets | undefined;
+  updatedAt: string;
+  version: number;
+}
+export type ActivateTeamFirewallConfigError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | VercelOpError;
+/** Activate Team Firewall Configuration Promotes a team-scoped WAF draft (or a previously published version) to active and projects it to the team security config (`PK=team_<id>`, `SK=v1_sc`) row in the proxy metadata table via {@link applyToTeam}. Team-scoped mirror of activate-firewall-config; there is no project apply or seawall replication. */
+export const activateTeamFirewallConfig: API.OperationMethod<
+  ActivateTeamFirewallConfigRequest,
+  ActivateTeamFirewallConfigResponse,
+  ActivateTeamFirewallConfigError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1120, __c35, 0) as any as S.Schema<ActivateTeamFirewallConfigRequest>,
+  output: __S(1128, __c35, 8) as any as S.Schema<ActivateTeamFirewallConfigResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ActivateTeamFirewallConfig",
+}));
+
 export type AddBypassIpError = BadRequest | PaymentRequired | Forbidden | NotFound | VercelOpError;
 /** Create System Bypass Rule Create new system bypass rules */
 export const addBypassIp: API.OperationMethod<
@@ -6454,14 +17247,131 @@ export const addBypassIp: API.OperationMethod<
   AddBypassIpError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<AddBypassIpRequest>,
-  output: __S(289, __c9, 1) as any as S.Schema<AddBypassIpResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<AddBypassIpRequest>,
+  output: __S(1185, __c37, 1) as any as S.Schema<AddBypassIpResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AddBypassIp",
+}));
+
+export type ApprovePageIntegrityItemError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | VercelOpError;
+/** Approve Page Integrity Inventory Item Approve a Page Integrity inventory item (script or header). */
+export const approvePageIntegrityItem: API.OperationMethod<
+  ApprovePageIntegrityItemRequest,
+  ApprovePageIntegrityItemResponse,
+  ApprovePageIntegrityItemError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1216, __c38, 0) as any as S.Schema<ApprovePageIntegrityItemRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<ApprovePageIntegrityItemResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ApprovePageIntegrityItem",
+}));
+
+export type BatchApprovePageIntegrityItemsError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | VercelOpError;
+/** Batch Approve Page Integrity Inventory Items Approve multiple Page Integrity inventory items of a single kind with one shared justification. Items are processed best-effort: `results` is index-aligned with the request's `items`, and each entry is either the per-item success payload or an `error`. The computed CSP source is recomputed once at the end instead of per item. */
+export const batchApprovePageIntegrityItems: API.OperationMethod<
+  BatchApprovePageIntegrityItemsRequest,
+  BatchApprovePageIntegrityItemsResponse,
+  BatchApprovePageIntegrityItemsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1248, __c39, 0) as any as S.Schema<BatchApprovePageIntegrityItemsRequest>,
+  output: __S(1250, __c39, 2) as any as S.Schema<BatchApprovePageIntegrityItemsResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BatchApprovePageIntegrityItems",
+}));
+
+export type BatchDeletePageIntegrityItemsError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Batch Delete Page Integrity Inventory Items Delete multiple Page Integrity inventory items of a single kind in one request. Items are processed best-effort: `results` is index-aligned with the request's `items`, and each entry is either the per-item success payload or an `error`. The computed CSP source is recomputed once at the end instead of per item. */
+export const batchDeletePageIntegrityItems: API.OperationMethod<
+  BatchDeletePageIntegrityItemsRequest,
+  BatchDeletePageIntegrityItemsResponse,
+  BatchDeletePageIntegrityItemsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1281, __c40, 1) as any as S.Schema<BatchDeletePageIntegrityItemsRequest>,
+  output: __S(1284, __c40, 4) as any as S.Schema<BatchDeletePageIntegrityItemsResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BatchDeletePageIntegrityItems",
+}));
+
+export type BatchRejectPageIntegrityItemsError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Batch Reject Page Integrity Inventory Items Reject multiple Page Integrity inventory items of a single kind with one shared justification. Items are processed best-effort: `results` is index-aligned with the request's `items`, and each entry is either the per-item success payload or an `error`. The computed CSP source is recomputed once at the end instead of per item. */
+export const batchRejectPageIntegrityItems: API.OperationMethod<
+  BatchRejectPageIntegrityItemsRequest,
+  BatchRejectPageIntegrityItemsResponse,
+  BatchRejectPageIntegrityItemsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<BatchRejectPageIntegrityItemsRequest>,
+  output: __S(2, __c0, 2) as any as S.Schema<BatchRejectPageIntegrityItemsResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BatchRejectPageIntegrityItems",
+}));
+
+export type ClearPageIntegrityInventoryError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | VercelOpError;
+/** Clear Page Integrity Inventory Clear all Page Integrity inventory items for a project. Even if the inventory is already empty, this operation deletes saved `connect-src` normalization rules and disables blocking by switching enforcement to `report-only`. */
+export const clearPageIntegrityInventory: API.OperationMethod<
+  ClearPageIntegrityInventoryRequest,
+  ClearPageIntegrityInventoryResponse,
+  ClearPageIntegrityInventoryError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c1, 0) as any as S.Schema<ClearPageIntegrityInventoryRequest>,
+  output: __S(35, __c1, 3) as any as S.Schema<ClearPageIntegrityInventoryResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ClearPageIntegrityInventory",
 }));
 
 export type CreateSecurityFirewallConfigByConfigVersionActivateError =
@@ -6478,13 +17388,13 @@ export const createSecurityFirewallConfigByConfigVersionActivate: API.OperationM
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    320,
-    __c10,
+    64,
+    __c2,
     0,
   ) as any as S.Schema<CreateSecurityFirewallConfigByConfigVersionActivateRequest>,
   output: __S(
-    328,
-    __c10,
+    72,
+    __c2,
     8,
   ) as any as S.Schema<CreateSecurityFirewallConfigByConfigVersionActivateResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
@@ -6495,6 +17405,30 @@ export const createSecurityFirewallConfigByConfigVersionActivate: API.OperationM
   span: "CreateSecurityFirewallConfigByConfigVersionActivate",
 }));
 
+export type DeletePageIntegrityResourceError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Delete Page Integrity Resource Delete a resource (script or header) from the Page Integrity inventory */
+export const deletePageIntegrityResource: API.OperationMethod<
+  DeletePageIntegrityResourceRequest,
+  DeletePageIntegrityResourceResponse,
+  DeletePageIntegrityResourceError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c3, 0) as any as S.Schema<DeletePageIntegrityResourceRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<DeletePageIntegrityResourceResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePageIntegrityResource",
+}));
+
 export type DeleteSecurityFirewallConfigError = BadRequest | Forbidden | NotFound | VercelOpError;
 /** Returns activated WAF config Promotes a draft WAF config to an active config */
 export const deleteSecurityFirewallConfig: API.OperationMethod<
@@ -6503,14 +17437,38 @@ export const deleteSecurityFirewallConfig: API.OperationMethod<
   DeleteSecurityFirewallConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<DeleteSecurityFirewallConfigRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<DeleteSecurityFirewallConfigResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<DeleteSecurityFirewallConfigRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<DeleteSecurityFirewallConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteSecurityFirewallConfig",
+}));
+
+export type DeleteTeamFirewallConfigError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Delete Team Firewall Configuration Version Delete a team-scoped WAF config version -- typically the draft, discarding any staged (unpublished) changes. The active version can never be deleted here. Team-scoped mirror of remove-firewall-config. */
+export const deleteTeamFirewallConfig: API.OperationMethod<
+  DeleteTeamFirewallConfigRequest,
+  DeleteTeamFirewallConfigResponse,
+  DeleteTeamFirewallConfigError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c6, 0) as any as S.Schema<DeleteTeamFirewallConfigRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<DeleteTeamFirewallConfigResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteTeamFirewallConfig",
 }));
 
 export type GenerateFirewallRuleError = BadRequest | Forbidden | NotFound | VercelOpError;
@@ -6521,8 +17479,8 @@ export const generateFirewallRule: API.OperationMethod<
   GenerateFirewallRuleError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(417, __c13, 1) as any as S.Schema<GenerateFirewallRuleRequest>,
-  output: __S(426, __c13, 10) as any as S.Schema<GenerateFirewallRuleResponse>,
+  input: __S(225, __c7, 1) as any as S.Schema<GenerateFirewallRuleRequest>,
+  output: __S(234, __c7, 10) as any as S.Schema<GenerateFirewallRuleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -6539,8 +17497,8 @@ export const getActiveAttackStatus: API.OperationMethod<
   GetActiveAttackStatusError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<GetActiveAttackStatusRequest>,
-  output: __S(481, __c15, 1) as any as S.Schema<GetActiveAttackStatusResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetActiveAttackStatusRequest>,
+  output: __S(297, __c9, 9) as any as S.Schema<GetActiveAttackStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -6557,8 +17515,8 @@ export const getBypassIp: API.OperationMethod<
   GetBypassIpError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(514, __c16, 2) as any as S.Schema<GetBypassIpRequest>,
-  output: __S(516, __c16, 4) as any as S.Schema<GetBypassIpResponse>,
+  input: __S(322, __c10, 2) as any as S.Schema<GetBypassIpRequest>,
+  output: __S(324, __c10, 4) as any as S.Schema<GetBypassIpResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -6575,8 +17533,8 @@ export const getFirewallConfig: API.OperationMethod<
   GetFirewallConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetFirewallConfigRequest>,
-  output: __S(8, __c0, 8) as any as S.Schema<GetFirewallConfigResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetFirewallConfigRequest>,
+  output: __S(360, __c11, 8) as any as S.Schema<GetFirewallConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -6585,16 +17543,57 @@ export const getFirewallConfig: API.OperationMethod<
   span: "GetFirewallConfig",
 }));
 
+export type GetPageIntegrityConfigError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Read Page Integrity Config Retrieve the Page Integrity configuration for a project */
+export const getPageIntegrityConfig: API.OperationMethod<
+  GetPageIntegrityConfigRequest,
+  GetPageIntegrityConfigResponse,
+  GetPageIntegrityConfigError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c12, 0) as any as S.Schema<GetPageIntegrityConfigRequest>,
+  output: __S(393, __c12, 9) as any as S.Schema<GetPageIntegrityConfigResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPageIntegrityConfig",
+}));
+
+export type GetPageIntegrityScriptSrcPreviewError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | VercelOpError;
+/** Preview Page Integrity Enforced CSP Preview the CSP directives Page Integrity would enforce for a project. */
+export const getPageIntegrityScriptSrcPreview: API.OperationMethod<
+  GetPageIntegrityScriptSrcPreviewRequest,
+  GetPageIntegrityScriptSrcPreviewResponse,
+  GetPageIntegrityScriptSrcPreviewError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c14, 0) as any as S.Schema<GetPageIntegrityScriptSrcPreviewRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<GetPageIntegrityScriptSrcPreviewResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPageIntegrityScriptSrcPreview",
+}));
+
 export type GetSecurityFirewallConfigError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Returns activated WAF config Lists WAF configs for a project */
+/** Returns activated WAF config Lists WAF configs for a project. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists. */
 export const getSecurityFirewallConfig: API.OperationMethod<
   GetSecurityFirewallConfigRequest,
   GetSecurityFirewallConfigResponse,
   GetSecurityFirewallConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<GetSecurityFirewallConfigRequest>,
-  output: __S(58, __c1, 26) as any as S.Schema<GetSecurityFirewallConfigResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetSecurityFirewallConfigRequest>,
+  output: __S(506, __c15, 26) as any as S.Schema<GetSecurityFirewallConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -6611,8 +17610,8 @@ export const getSecurityFirewallEvents: API.OperationMethod<
   GetSecurityFirewallEventsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<GetSecurityFirewallEventsRequest>,
-  output: __S(68, __c2, 4) as any as S.Schema<GetSecurityFirewallEventsResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetSecurityFirewallEventsRequest>,
+  output: __S(516, __c16, 4) as any as S.Schema<GetSecurityFirewallEventsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -6633,8 +17632,8 @@ export const getSecurityFirewallEventsSummary: API.OperationMethod<
   GetSecurityFirewallEventsSummaryError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<GetSecurityFirewallEventsSummaryRequest>,
-  output: __S(130, __c4, 2) as any as S.Schema<GetSecurityFirewallEventsSummaryResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetSecurityFirewallEventsSummaryRequest>,
+  output: __S(578, __c18, 2) as any as S.Schema<GetSecurityFirewallEventsSummaryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -6643,11 +17642,159 @@ export const getSecurityFirewallEventsSummary: API.OperationMethod<
   span: "GetSecurityFirewallEventsSummary",
 }));
 
+export type GetTeamFirewallConfigError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Read Team Firewall Configuration Version Read a single team-scoped WAF config version (`active`, `draft`, or `{n}`) from the `:configVersion` path segment. Team-scoped mirror of get-firewall-config; use list-team-firewall-config to fetch active + draft together. */
+export const getTeamFirewallConfig: API.OperationMethod<
+  GetTeamFirewallConfigRequest,
+  GetTeamFirewallConfigResponse,
+  GetTeamFirewallConfigError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(608, __c19, 0) as any as S.Schema<GetTeamFirewallConfigRequest>,
+  output: __S(616, __c19, 8) as any as S.Schema<GetTeamFirewallConfigResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTeamFirewallConfig",
+}));
+
+export type GetTeamFirewallConfigProjectsError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Read Project Firewall Configurations for a Team Batch-read of the active firewall config for a set of the team's projects. Accepts a comma-separated list of project ids and returns a map of project id to the joined project (id, name, slug, avatar) and its public active firewall config (`null` when the project has none). Projects that are unknown to the team, deleted, or not readable by the caller are omitted from the map. */
+export const getTeamFirewallConfigProjects: API.OperationMethod<
+  GetTeamFirewallConfigProjectsRequest,
+  GetTeamFirewallConfigProjectsResponse,
+  GetTeamFirewallConfigProjectsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c20, 0) as any as S.Schema<GetTeamFirewallConfigProjectsRequest>,
+  output: __S(651, __c20, 11) as any as S.Schema<GetTeamFirewallConfigProjectsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTeamFirewallConfigProjects",
+}));
+
+export type ListPageIntegrityItemsError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | VercelOpError;
+/** List Page Integrity Inventory Items List Page Integrity inventory items (scripts and headers) for a project. The optional `environment` query param (`production` | `preview`) filters script and connect-src items by their sticky seen-in flags; header items carry no environment flags and are always returned. */
+export const listPageIntegrityItems: API.OperationMethod<
+  ListPageIntegrityItemsRequest,
+  ListPageIntegrityItemsResponse,
+  ListPageIntegrityItemsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(672, __c21, 0) as any as S.Schema<ListPageIntegrityItemsRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<ListPageIntegrityItemsResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListPageIntegrityItems",
+}));
+
+export type ListSuggestedConnectSrcPatternsError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | VercelOpError;
+/** List Suggested Connect-Src Patterns List suggested connect-src normalization patterns for a project's pending connections, with match counts. Without `url`, returns grouped winners (`count >= 2`). With `url`, returns every selectable alternative for that connection. */
+export const listSuggestedConnectSrcPatterns: API.OperationMethod<
+  ListSuggestedConnectSrcPatternsRequest,
+  ListSuggestedConnectSrcPatternsResponse,
+  ListSuggestedConnectSrcPatternsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(704, __c22, 0) as any as S.Schema<ListSuggestedConnectSrcPatternsRequest>,
+  output: __S(709, __c22, 5) as any as S.Schema<ListSuggestedConnectSrcPatternsResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSuggestedConnectSrcPatterns",
+}));
+
+export type ListSuggestedScriptApprovalPatternsError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | VercelOpError;
+/** List Suggested Script Approval Patterns Suggest tightly-scoped script approval patterns from the full inventory. */
+export const listSuggestedScriptApprovalPatterns: API.OperationMethod<
+  ListSuggestedScriptApprovalPatternsRequest,
+  ListSuggestedScriptApprovalPatternsResponse,
+  ListSuggestedScriptApprovalPatternsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c23, 0) as any as S.Schema<ListSuggestedScriptApprovalPatternsRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<ListSuggestedScriptApprovalPatternsResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSuggestedScriptApprovalPatterns",
+}));
+
+export type ListTeamFirewallConfigsError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Read Team Firewall Configuration Lists WAF configs for a team. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists. */
+export const listTeamFirewallConfigs: API.OperationMethod<
+  ListTeamFirewallConfigsRequest,
+  ListTeamFirewallConfigsResponse,
+  ListTeamFirewallConfigsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c24, 0) as any as S.Schema<ListTeamFirewallConfigsRequest>,
+  output: __S(794, __c24, 26) as any as S.Schema<ListTeamFirewallConfigsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListTeamFirewallConfigs",
+}));
+
+export type ModifyTeamFirewallConfigDraftError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Modify Team Firewall Draft Configuration Modify the team-scoped WAF draft config (e.g. add a custom rule). Mirrors the project-scoped modify-firewall-config endpoint but persists to the team's security config draft (`v1_sc#draft`) instead of a project config. The draft is authored only; it is not projected to the proxy metadata row here. */
+export const modifyTeamFirewallConfigDraft: API.OperationMethod<
+  ModifyTeamFirewallConfigDraftRequest,
+  ModifyTeamFirewallConfigDraftResponse,
+  ModifyTeamFirewallConfigDraftError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(800, __c25, 0) as any as S.Schema<ModifyTeamFirewallConfigDraftRequest>,
+  output: __S(808, __c25, 8) as any as S.Schema<ModifyTeamFirewallConfigDraftResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ModifyTeamFirewallConfigDraft",
+}));
+
 export type PutFirewallConfigError =
   | BadRequest
   | PaymentRequired
   | Forbidden
   | NotFound
+  | Conflict
   | VercelOpError;
 /** Put Firewall Configuration Set the firewall configuration to provided rules and settings. Creates or overwrite the existing firewall configuration. */
 export const putFirewallConfig: API.OperationMethod<
@@ -6656,14 +17803,86 @@ export const putFirewallConfig: API.OperationMethod<
   PutFirewallConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(172, __c5, 12) as any as S.Schema<PutFirewallConfigRequest>,
-  output: __S(181, __c5, 21) as any as S.Schema<PutFirewallConfigResponse>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  input: __S(840, __c26, 8) as any as S.Schema<PutFirewallConfigRequest>,
+  output: __S(849, __c26, 17) as any as S.Schema<PutFirewallConfigResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PutFirewallConfig",
+}));
+
+export type PutPageIntegrityConfigError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Update Page Integrity Config Create or update the Page Integrity configuration for a project */
+export const putPageIntegrityConfig: API.OperationMethod<
+  PutPageIntegrityConfigRequest,
+  PutPageIntegrityConfigResponse,
+  PutPageIntegrityConfigError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(905, __c28, 9) as any as S.Schema<PutPageIntegrityConfigRequest>,
+  output: __S(910, __c28, 14) as any as S.Schema<PutPageIntegrityConfigResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PutPageIntegrityConfig",
+}));
+
+export type PutTeamFirewallConfigError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Put Team Firewall Configuration Replace the team-scoped WAF config with the provided rules and settings, then publish and project it -- the team analog of put-config and the whole-config counterpart to update-team-firewall-config (single patch). Force-applies straight to active, bypassing the draft flow; any existing draft is preserved by re-applying its staged changes on top of the new version. */
+export const putTeamFirewallConfig: API.OperationMethod<
+  PutTeamFirewallConfigRequest,
+  PutTeamFirewallConfigResponse,
+  PutTeamFirewallConfigError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(937, __c29, 9) as any as S.Schema<PutTeamFirewallConfigRequest>,
+  output: __S(946, __c29, 18) as any as S.Schema<PutTeamFirewallConfigResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PutTeamFirewallConfig",
+}));
+
+export type RejectPageIntegrityItemError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Reject Page Integrity Inventory Item Reject a Page Integrity inventory item (script or header). For headers, reject moves the hash into `rejectedHashes` and deletes the embedded pending observation entry in one atomic header-row mutation. */
+export const rejectPageIntegrityItem: API.OperationMethod<
+  RejectPageIntegrityItemRequest,
+  RejectPageIntegrityItemResponse,
+  RejectPageIntegrityItemError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(960, __c30, 0) as any as S.Schema<RejectPageIntegrityItemRequest>,
+  output: __S(961, __c30, 1) as any as S.Schema<RejectPageIntegrityItemResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RejectPageIntegrityItem",
 }));
 
 export type RemoveBypassIpError =
@@ -6679,8 +17898,8 @@ export const removeBypassIp: API.OperationMethod<
   RemoveBypassIpError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<RemoveBypassIpRequest>,
-  output: __S(193, __c6, 1) as any as S.Schema<RemoveBypassIpResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<RemoveBypassIpRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<RemoveBypassIpResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -6697,8 +17916,8 @@ export const updateAttackChallengeMode: API.OperationMethod<
   UpdateAttackChallengeModeError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<UpdateAttackChallengeModeRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<UpdateAttackChallengeModeResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<UpdateAttackChallengeModeRequest>,
+  output: __S(1025, __c32, 1) as any as S.Schema<UpdateAttackChallengeModeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -6712,6 +17931,7 @@ export type UpdateFirewallConfigError =
   | PaymentRequired
   | Forbidden
   | NotFound
+  | Conflict
   | VercelOpError;
 /** Update Firewall Configuration Process updates to modify the existing firewall config for a project */
 export const updateFirewallConfig: API.OperationMethod<
@@ -6720,14 +17940,38 @@ export const updateFirewallConfig: API.OperationMethod<
   UpdateFirewallConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<UpdateFirewallConfigRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<UpdateFirewallConfigResponse>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  input: __S(1056, __c33, 0) as any as S.Schema<UpdateFirewallConfigRequest>,
+  output: __S(1057, __c33, 1) as any as S.Schema<UpdateFirewallConfigResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateFirewallConfig",
+}));
+
+export type UpdateTeamFirewallConfigError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Update Team Firewall Configuration Apply a single patch to the team-scoped WAF config, publishing straight to active and projecting it to the team security config metadata row via {@link applyToTeam} -- bypassing the draft -> modify-team-firewall-config -> activate-team-firewall-config flow. Any existing draft is preserved (its staged changes are re-applied on top of the new version). Team-scoped mirror of update-config (the single-patch counterpart to put-team-firewall-config). */
+export const updateTeamFirewallConfig: API.OperationMethod<
+  UpdateTeamFirewallConfigRequest,
+  UpdateTeamFirewallConfigResponse,
+  UpdateTeamFirewallConfigError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1088, __c34, 0) as any as S.Schema<UpdateTeamFirewallConfigRequest>,
+  output: __S(1096, __c34, 8) as any as S.Schema<UpdateTeamFirewallConfigResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateTeamFirewallConfig",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -6736,622 +17980,69 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          configVersion: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
         }).pipe(
-          T.Http({ method: "GET", uri: "/v1/security/firewall/config/{configVersion}", code: 200 }),
+          T.Http({
+            method: "POST",
+            uri: "/v1/security/page-integrity/resources/reject/batch",
+            code: 200,
+          }),
         ),
-      ).annotate({ identifier: "GetFirewallConfigRequest" });
+      ).annotate({ identifier: "BatchRejectPageIntegrityItemsRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier: "GetFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(2, __c0, 2),
-        }),
-      ).annotate({ identifier: "GetFirewallConfigResponseConditionsItemConditionGroupItem" });
-    case 4:
-      return S.Array(__S(3, __c0, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(4, __c0, 4),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "GetFirewallConfigResponseConditionsItem" });
-    case 6:
-      return S.Array(__S(5, __c0, 5));
-    case 7:
       return S.Array(S.Unknown);
-    case 8:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(353, __c11, 1)),
-          changes: __S(356, __c11, 4),
-          conditions: S.optional(__S(6, __c0, 6)),
-          crs: S.optional(__S(358, __c11, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(360, __c11, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(362, __c11, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(7, __c0, 7),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
+          failed: S.Number,
+          results: __S(1, __c0, 1),
+          succeeded: S.Number,
         }),
-      ).annotate({ identifier: "GetFirewallConfigResponse" });
+      ).annotate({ identifier: "BatchRejectPageIntegrityItemsResponse" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/v1/security/firewall/config", code: 200 }),
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/security/page-integrity/inventory/clear", code: 200 }),
         ),
-      ).annotate({ identifier: "GetSecurityFirewallConfigRequest" });
+      ).annotate({ identifier: "ClearPageIntegrityInventoryRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
+          connectSrcNormalizationRules: S.Boolean,
         }),
-      ).annotate({
-        identifier:
-          "GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem",
-      });
+      ).annotate({ identifier: "ClearPageIntegrityInventoryResponseCleared" });
     case 2:
-      return S.Array(__S(33, __c1, 1));
+      return S.suspend(() =>
+        S.Struct({
+          connectSrc: S.Number,
+          connectSrcOrigin: S.Number,
+          connectSrcUserNormalizationRules: S.Number,
+          header: S.Number,
+          script: S.Number,
+        }),
+      ).annotate({ identifier: "ClearPageIntegrityInventoryResponseDeleted" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          conditions: __S(34, __c1, 2),
+          cleared: __S(33, __c1, 1),
+          deleted: __S(34, __c1, 2),
+          deletedCount: S.Number,
         }),
-      ).annotate({
-        identifier: "GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItem",
-      });
-    case 4:
-      return S.Array(__S(35, __c1, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(36, __c1, 4),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponseActiveConditionsItem" });
-    case 6:
-      return S.Array(__S(37, __c1, 5));
-    case 7:
-      return S.Array(S.Unknown);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(353, __c11, 1)),
-          changes: __S(356, __c11, 4),
-          conditions: S.optional(__S(38, __c1, 6)),
-          crs: S.optional(__S(358, __c11, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(360, __c11, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(362, __c11, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(39, __c1, 7),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponseActive" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 10:
-      return S.Array(__S(41, __c1, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(42, __c1, 10),
-        }),
-      ).annotate({
-        identifier: "GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItem",
-      });
-    case 12:
-      return S.Array(__S(43, __c1, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(44, __c1, 12),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponseDraftConditionsItem" });
-    case 14:
-      return S.Array(__S(45, __c1, 13));
-    case 15:
-      return S.Array(S.Unknown);
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(353, __c11, 1)),
-          changes: __S(356, __c11, 4),
-          conditions: S.optional(__S(46, __c1, 14)),
-          crs: S.optional(__S(358, __c11, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(360, __c11, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(362, __c11, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(47, __c1, 15),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponseDraft" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 18:
-      return S.Array(__S(49, __c1, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(50, __c1, 18),
-        }),
-      ).annotate({
-        identifier: "GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItem",
-      });
-    case 20:
-      return S.Array(__S(51, __c1, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(52, __c1, 20),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponseVersionsItemConditionsItem" });
-    case 22:
-      return S.Array(__S(53, __c1, 21));
-    case 23:
-      return S.Array(S.Unknown);
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(353, __c11, 1)),
-          changes: __S(356, __c11, 4),
-          conditions: S.optional(__S(54, __c1, 22)),
-          crs: S.optional(__S(358, __c11, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(360, __c11, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(362, __c11, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(55, __c1, 23),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponseVersionsItem" });
-    case 25:
-      return S.Array(__S(56, __c1, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.NullOr(__S(40, __c1, 8)),
-          draft: S.NullOr(__S(48, __c1, 16)),
-          versions: __S(57, __c1, 25),
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponse" });
+      ).annotate({ identifier: "ClearPageIntegrityInventoryResponse" });
   }
 }
 function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sort: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          projectId: S.String.pipe(T.Query()),
-          startTimestamp: S.optional(S.Number.pipe(T.Query())),
-          endTimestamp: S.optional(S.Number.pipe(T.Query())),
-          hosts: S.optional(S.String.pipe(T.Query())),
-          ip: S.optional(__S(448, __c14, 0).pipe(T.Query())),
-          isActive: S.optional(S.Boolean.pipe(T.Query())),
-          action: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          actionType: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          ruleKind: S.optional(S.String.pipe(T.Query())),
-          ruleId: S.optional(__S(448, __c14, 0).pipe(T.Query())),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/security/firewall/events", code: 200 })),
-      ).annotate({ identifier: "GetSecurityFirewallEventsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          action_type: S.String,
-          count: S.Number,
-          endTime: S.String,
-          host: S.String,
-          isActive: S.Boolean,
-          public_ip: S.String,
-          ruleId: S.NullOr(S.String),
-          ruleName: S.NullOr(S.String),
-          startTime: S.String,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallEventsResponseActionsItem" });
-    case 2:
-      return S.Array(__S(65, __c2, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          hasMore: S.Boolean,
-          next: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallEventsResponsePagination" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          actions: __S(66, __c2, 2),
-          pagination: __S(67, __c2, 3),
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallEventsResponse" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Query()),
-          startTimestamp: S.optional(S.Number.pipe(T.Query())),
-          endTimestamp: S.optional(S.Number.pipe(T.Query())),
-          hosts: S.optional(S.String.pipe(T.Query())),
-          ip: S.optional(__S(448, __c14, 0).pipe(T.Query())),
-          isActive: S.optional(S.Boolean.pipe(T.Query())),
-          action: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          actionType: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          ruleKind: S.optional(S.String.pipe(T.Query())),
-          ruleId: S.optional(__S(448, __c14, 0).pipe(T.Query())),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/security/firewall/events/summary", code: 200 })),
-      ).annotate({ identifier: "GetSecurityFirewallEventsSummaryRequest" });
-    case 1:
-      return S.Record(S.String, S.Number);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          blockingIps: S.Number,
-          byAction: __S(129, __c4, 1),
-          byActionType: __S(129, __c4, 1),
-          challengingIps: S.Number,
-          other: S.Number,
-          total: S.Number,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallEventsSummaryResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          action: S.String,
-        }),
-      ).annotate({ identifier: "PutFirewallConfigRequestCrsSd" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sd: S.optional(__S(160, __c5, 0)),
-          ma: S.optional(__S(160, __c5, 0)),
-          lfi: S.optional(__S(160, __c5, 0)),
-          rfi: S.optional(__S(160, __c5, 0)),
-          rce: S.optional(__S(160, __c5, 0)),
-          php: S.optional(__S(160, __c5, 0)),
-          gen: S.optional(__S(160, __c5, 0)),
-          xss: S.optional(__S(160, __c5, 0)),
-          sqli: S.optional(__S(160, __c5, 0)),
-          sf: S.optional(__S(160, __c5, 0)),
-          java: S.optional(__S(160, __c5, 0)),
-        }),
-      ).annotate({ identifier: "PutFirewallConfigRequestCrs" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          op: S.String,
-          neg: S.optional(S.Boolean),
-          key: S.optional(S.String),
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier: "PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItem",
-      });
-    case 3:
-      return S.Array(__S(162, __c5, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(163, __c5, 3),
-        }),
-      ).annotate({ identifier: "PutFirewallConfigRequestRulesItemConditionGroupItem" });
-    case 5:
-      return S.Array(__S(164, __c5, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          rateLimit: S.optional(S.NullOr(S.Unknown)),
-          redirect: S.optional(S.NullOr(S.Unknown)),
-          actionDuration: S.optional(S.NullOr(S.String)),
-          bypassSystem: S.optional(S.NullOr(S.Boolean)),
-          logHeaders: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "PutFirewallConfigRequestRulesItemActionMitigate" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          mitigate: S.optional(__S(166, __c5, 6)),
-        }),
-      ).annotate({ identifier: "PutFirewallConfigRequestRulesItemAction" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.String,
-          description: S.optional(S.String),
-          active: S.Boolean,
-          conditionGroup: __S(165, __c5, 5),
-          action: __S(167, __c5, 7),
-          valid: S.optional(S.Boolean),
-          validationErrors: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "PutFirewallConfigRequestRulesItem" });
-    case 9:
-      return S.Array(__S(168, __c5, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          hostname: S.String,
-          ip: S.String,
-          notes: S.optional(S.String),
-          action: S.String,
-        }),
-      ).annotate({ identifier: "PutFirewallConfigRequestIpsItem" });
-    case 11:
-      return S.Array(__S(170, __c5, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Query()),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          firewallEnabled: S.Boolean,
-          managedRules: S.optional(S.Unknown),
-          crs: S.optional(__S(161, __c5, 1)),
-          rules: S.optional(__S(169, __c5, 9)),
-          rulesets: S.optional(S.Unknown),
-          ips: S.optional(__S(171, __c5, 11)),
-          botIdEnabled: S.optional(S.Boolean),
-          logHeaders: S.optional(S.Unknown),
-        }).pipe(T.Http({ method: "PUT", uri: "/v1/security/firewall/config", code: 200 })),
-      ).annotate({ identifier: "PutFirewallConfigRequest" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier: "PutFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 14:
-      return S.Array(__S(173, __c5, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(174, __c5, 14),
-        }),
-      ).annotate({ identifier: "PutFirewallConfigResponseActiveConditionsItemConditionGroupItem" });
-    case 16:
-      return S.Array(__S(175, __c5, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(176, __c5, 16),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "PutFirewallConfigResponseActiveConditionsItem" });
-    case 18:
-      return S.Array(__S(177, __c5, 17));
-    case 19:
-      return S.Array(S.Unknown);
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(353, __c11, 1)),
-          changes: __S(356, __c11, 4),
-          conditions: S.optional(__S(178, __c5, 18)),
-          crs: S.optional(__S(358, __c11, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(360, __c11, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(362, __c11, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(179, __c5, 19),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "PutFirewallConfigResponseActive" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          active: __S(180, __c5, 20),
-        }),
-      ).annotate({ identifier: "PutFirewallConfigResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Query()),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          domain: S.optional(S.String),
-          projectScope: S.optional(S.Boolean),
-          sourceIp: S.optional(S.String),
-          allSources: S.optional(S.Boolean),
-          note: S.optional(S.String),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/security/firewall/bypass", code: 200 })),
-      ).annotate({ identifier: "RemoveBypassIpRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-        }),
-      ).annotate({ identifier: "RemoveBypassIpResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/security/attack-mode", code: 200 })),
-      ).annotate({ identifier: "UpdateAttackChallengeModeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          attackModeEnabled: S.Boolean,
-          attackModeUpdatedAt: S.Number,
-        }),
-      ).annotate({ identifier: "UpdateAttackChallengeModeResponse" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Query()),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "PATCH", uri: "/v1/security/firewall/config", code: 200 })),
-      ).annotate({ identifier: "UpdateFirewallConfigRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "UpdateFirewallConfigResponse",
-      });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Query()),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          domain: S.optional(S.String),
-          projectScope: S.optional(S.Boolean),
-          sourceIp: S.optional(S.String),
-          allSources: S.optional(S.Boolean),
-          ttl: S.optional(S.Number),
-          note: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/security/firewall/bypass", code: 200 })),
-      ).annotate({ identifier: "AddBypassIpRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "AddBypassIpResponse",
-      });
-  }
-}
-function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7381,23 +18072,23 @@ function __c10(j: number): any {
           "CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItemConditionsItem",
       });
     case 2:
-      return S.Array(__S(321, __c10, 1));
+      return S.Array(__S(65, __c2, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          conditions: __S(322, __c10, 2),
+          conditions: __S(66, __c2, 2),
         }),
       ).annotate({
         identifier:
           "CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItem",
       });
     case 4:
-      return S.Array(__S(323, __c10, 3));
+      return S.Array(__S(67, __c2, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           active: S.Boolean,
-          conditionGroup: __S(324, __c10, 4),
+          conditionGroup: __S(68, __c2, 4),
           description: S.optional(S.String),
           id: S.String,
           name: S.String,
@@ -7406,25 +18097,25 @@ function __c10(j: number): any {
         identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItem",
       });
     case 6:
-      return S.Array(__S(325, __c10, 5));
+      return S.Array(__S(69, __c2, 5));
     case 7:
       return S.Array(S.Unknown);
     case 8:
       return S.suspend(() =>
         S.Struct({
           botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(353, __c11, 1)),
-          changes: __S(356, __c11, 4),
-          conditions: S.optional(__S(326, __c10, 6)),
-          crs: S.optional(__S(358, __c11, 6)),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(70, __c2, 6)),
+          crs: S.optional(__S(1158, __c36, 6)),
           firewallEnabled: S.Boolean,
           id: S.String,
-          ips: __S(360, __c11, 8),
+          ips: __S(1160, __c36, 8),
           logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(362, __c11, 10)),
+          managedRules: S.optional(__S(1162, __c36, 10)),
           ownerId: S.String,
           projectKey: S.String,
-          rules: __S(327, __c10, 7),
+          rules: __S(71, __c2, 7),
           rulesets: S.optional(S.Unknown),
           updatedAt: S.String,
           version: S.Number,
@@ -7432,106 +18123,28 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponse" });
   }
 }
-function __c11(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          method: S.String,
-          path: S.String,
-        }),
-      ).annotate({
-        identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseBotIdRoutesItem",
-      });
-    case 1:
-      return S.Array(__S(352, __c11, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
           type: S.String,
-          name: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseChangesItemCreator",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          creator: S.optional(__S(354, __c11, 2)),
-        }),
-      ).annotate({
-        identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseChangesItem",
-      });
-    case 4:
-      return S.Array(__S(355, __c11, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          active: S.Boolean,
-        }),
-      ).annotate({
-        identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsGen",
-      });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          gen: __S(357, __c11, 5),
-          java: __S(357, __c11, 5),
-          lfi: __S(357, __c11, 5),
-          ma: __S(357, __c11, 5),
-          php: __S(357, __c11, 5),
-          rce: __S(357, __c11, 5),
-          rfi: __S(357, __c11, 5),
-          sd: __S(357, __c11, 5),
-          sf: __S(357, __c11, 5),
-          sqli: __S(357, __c11, 5),
-          xss: __S(357, __c11, 5),
-        }),
-      ).annotate({ identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseCrs" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          hostname: S.String,
-          id: S.String,
-          ip: S.String,
-          notes: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseIpsItem",
-      });
-    case 8:
-      return S.Array(__S(359, __c11, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          active: S.Boolean,
-          updatedAt: S.optional(S.String),
-          userId: S.optional(S.String),
-          username: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesAiBots",
-      });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          ai_bots: S.optional(__S(361, __c11, 9)),
-          bot_protection: S.optional(__S(361, __c11, 9)),
-          owasp: S.optional(__S(361, __c11, 9)),
-          traffic_sources: S.optional(__S(361, __c11, 9)),
-          vercel_ruleset: S.optional(__S(361, __c11, 9)),
-        }),
-      ).annotate({
-        identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRules",
+          resourceUrl: S.optional(S.String),
+          headerName: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/v1/security/page-integrity/inventory", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeletePageIntegrityResourceRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "DeletePageIntegrityResourceResponse",
       });
   }
 }
-function __c12(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7547,13 +18160,35 @@ function __c12(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteSecurityFirewallConfigRequest" });
-    case 1:
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() => S.String.pipe(T.RawResponseRoot())).annotate({
         identifier: "DeleteSecurityFirewallConfigResponse",
       });
   }
 }
-function __c13(j: number): any {
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          configVersion: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/security/firewall/team-config/{configVersion}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteTeamFirewallConfigRequest" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7562,8 +18197,7 @@ function __c13(j: number): any {
           permanent: S.Boolean,
         }),
       ).annotate({
-        identifier:
-          "CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemCase0ActionMitigateRedirect",
+        identifier: "ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect",
       });
     case 1:
       return S.suspend(() =>
@@ -7580,7 +18214,7 @@ function __c13(j: number): any {
         S.Struct({
           action: S.optional(S.NullOr(S.String)),
           algo: S.String,
-          keys: __S(448, __c14, 0),
+          keys: __S(256, __c8, 0),
           limit: S.Number,
           window: S.Number,
         }),
@@ -7590,14 +18224,14 @@ function __c13(j: number): any {
         S.Struct({
           action: S.String,
           actionDuration: S.optional(S.NullOr(S.String)),
-          rateLimit: S.optional(S.NullOr(__S(418, __c13, 2))),
-          redirect: S.optional(S.NullOr(__S(416, __c13, 0))),
+          rateLimit: S.optional(S.NullOr(__S(226, __c7, 2))),
+          redirect: S.optional(S.NullOr(__S(224, __c7, 0))),
         }),
       ).annotate({ identifier: "GenerateFirewallRuleResponseRuleActionMitigate" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          mitigate: S.optional(__S(419, __c13, 3)),
+          mitigate: S.optional(__S(227, __c7, 3)),
         }),
       ).annotate({ identifier: "GenerateFirewallRuleResponseRuleAction" });
     case 5:
@@ -7613,21 +18247,21 @@ function __c13(j: number): any {
         identifier: "GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItem",
       });
     case 6:
-      return S.Array(__S(421, __c13, 5));
+      return S.Array(__S(229, __c7, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          conditions: __S(422, __c13, 6),
+          conditions: __S(230, __c7, 6),
         }),
       ).annotate({ identifier: "GenerateFirewallRuleResponseRuleConditionGroupItem" });
     case 8:
-      return S.Array(__S(423, __c13, 7));
+      return S.Array(__S(231, __c7, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          action: __S(420, __c13, 4),
+          action: __S(228, __c7, 4),
           active: S.Boolean,
-          conditionGroup: __S(424, __c13, 8),
+          conditionGroup: __S(232, __c7, 8),
           description: S.optional(S.String),
           name: S.String,
         }),
@@ -7636,18 +18270,18 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           error: S.optional(S.String),
-          rule: S.optional(__S(425, __c13, 9)),
+          rule: S.optional(__S(233, __c7, 9)),
         }),
       ).annotate({ identifier: "GenerateFirewallRuleResponse" });
   }
 }
-function __c14(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c15(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7659,12 +18293,63 @@ function __c15(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/security/firewall/attack-status", code: 200 })),
       ).annotate({ identifier: "GetActiveAttackStatusRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetActiveAttackStatusResponse",
+      return S.suspend(() =>
+        S.Struct({
+          at_minute: S.String,
+          avg_requests: S.Number,
+          stddev_requests: S.Number,
+          total_requests_minute: S.Number,
+          zscore: S.Number,
+        }),
+      ).annotate({
+        identifier:
+          "GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValueAnomalyAlertsValue",
       });
+    case 2:
+      return S.Record(S.String, __S(289, __c9, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          atMinute: S.String,
+          totalReqs: S.Number,
+        }),
+      ).annotate({
+        identifier: "GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValueDdosAlertsValue",
+      });
+    case 4:
+      return S.Record(S.String, __S(291, __c9, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          anomalyAlerts: S.optional(__S(290, __c9, 2)),
+          ddosAlerts: S.optional(__S(292, __c9, 4)),
+        }),
+      ).annotate({ identifier: "GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValue" });
+    case 6:
+      return S.Record(S.String, __S(293, __c9, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          affectedHostMap: __S(294, __c9, 6),
+          atMinute: S.Number,
+          endTime: S.NullOr(S.Number),
+          ownerId: S.String,
+          projectId: S.String,
+          startTime: S.Number,
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetActiveAttackStatusResponseAnomaliesItem" });
+    case 8:
+      return S.Array(__S(295, __c9, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          anomalies: __S(296, __c9, 8),
+        }),
+      ).annotate({ identifier: "GetActiveAttackStatusResponse" });
   }
 }
-function __c16(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7686,7 +18371,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "AddBypassIpResponseBodyCase1ResultItem" });
     case 1:
-      return S.Array(__S(512, __c16, 0));
+      return S.Array(__S(320, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7710,10 +18395,1999 @@ function __c16(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          pagination: S.optional(__S(515, __c16, 3)),
-          result: __S(513, __c16, 1),
+          pagination: S.optional(__S(323, __c10, 3)),
+          result: __S(321, __c10, 1),
         }),
       ).annotate({ identifier: "GetBypassIpResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          configVersion: S.String.pipe(T.Label()),
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/security/firewall/config/{configVersion}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetFirewallConfigRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier: "GetFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 2:
+      return S.Array(__S(353, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(354, __c11, 2),
+        }),
+      ).annotate({ identifier: "GetFirewallConfigResponseConditionsItemConditionGroupItem" });
+    case 4:
+      return S.Array(__S(355, __c11, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(356, __c11, 4),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "GetFirewallConfigResponseConditionsItem" });
+    case 6:
+      return S.Array(__S(357, __c11, 5));
+    case 7:
+      return S.Array(S.Unknown);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(358, __c11, 6)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(359, __c11, 7),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "GetFirewallConfigResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/security/page-integrity/config", code: 200 })),
+      ).annotate({ identifier: "GetPageIntegrityConfigRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          directive: S.NullOr(S.String),
+          firstSeen: S.Number,
+          lastSeen: S.Number,
+          observationCount: S.Number,
+          reason: S.String,
+          sampleDeploymentId: S.NullOr(S.String),
+          samplePath: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetPageIntegrityConfigResponseEnforcementWarningsItem" });
+    case 2:
+      return S.Array(__S(385, __c12, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          subscribed: S.Boolean,
+          userId: S.String,
+        }),
+      ).annotate({ identifier: "GetPageIntegrityConfigResponseNotificationsUserPreferencesItem" });
+    case 4:
+      return S.Array(__S(387, __c12, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          autosubscribeOwners: S.Boolean,
+          connectSrcEnabled: S.optional(S.Boolean),
+          enabled: S.Boolean,
+          userPreferences: __S(388, __c12, 4),
+        }),
+      ).annotate({ identifier: "GetPageIntegrityConfigResponseNotifications" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          directive: S.NullOr(S.String),
+          enforcementSkipped: S.Boolean,
+          firstSeen: S.Number,
+          lastNotifiedAt: S.Number,
+          lastSeen: S.Number,
+          observationCount: S.Number,
+          ownerId: S.String,
+          pageIntegrityMode: S.String,
+          PK: S.String,
+          reason: S.String,
+          sampleDeploymentId: S.NullOr(S.String),
+          samplePath: S.NullOr(S.String),
+          SK: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetPageIntegrityConfigResponseRuntimeFindingsItem" });
+    case 7:
+      return S.Array(__S(390, __c12, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          rules: __S(425, __c13, 9),
+        }),
+      ).annotate({ identifier: "GetPageIntegrityConfigResponseScriptApprovalRules" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          allowUnsafeScriptSrcKeywords: S.Boolean,
+          compiledPathRegexes: S.optional(__S(256, __c8, 0)),
+          computedConnectSrc: S.String,
+          computedScriptSrc: S.String,
+          connectSrcNormalizationRules: __S(421, __c13, 5),
+          enabled: S.Boolean,
+          enabledForPaths: __S(423, __c13, 7),
+          enforcementScope: S.String,
+          enforcementWarnings: __S(386, __c12, 2),
+          enforcePercentage: S.Number,
+          mode: S.String,
+          newResourceBlockingPolicy: S.String,
+          notifications: S.optional(__S(389, __c12, 5)),
+          omitScriptNonce: S.Boolean,
+          runtimeFindings: __S(391, __c12, 7),
+          scriptApprovalRules: __S(392, __c12, 8),
+          updatedAt: S.optional(S.Number),
+          updatedBy: S.optional(S.String),
+          updater: S.optional(__S(416, __c13, 0)),
+        }),
+      ).annotate({ identifier: "GetPageIntegrityConfigResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ApprovePageIntegrityItemResponseBodyCase0Modifier" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          disabled: S.Boolean,
+          id: S.String,
+          justification: S.NullOr(S.String),
+        }),
+      ).annotate({
+        identifier: "GetPageIntegrityConfigResponseConnectSrcNormalizationRulesDefaultsItem",
+      });
+    case 2:
+      return S.Array(__S(417, __c13, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          justification: S.NullOr(S.String),
+          pattern: S.String,
+        }),
+      ).annotate({
+        identifier: "GetPageIntegrityConfigResponseConnectSrcNormalizationRulesUserRulesItem",
+      });
+    case 4:
+      return S.Array(__S(419, __c13, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          defaults: __S(418, __c13, 2),
+          disabledDefaults: __S(256, __c8, 0),
+          userRules: __S(420, __c13, 4),
+        }),
+      ).annotate({ identifier: "GetPageIntegrityConfigResponseConnectSrcNormalizationRules" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          match: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "GetPageIntegrityConfigResponseEnabledForPathsItem" });
+    case 7:
+      return S.Array(__S(422, __c13, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          approvedRowCount: S.Number,
+          createdAt: S.Number,
+          createdBy: S.String,
+          creator: __S(416, __c13, 0),
+          justification: S.String,
+          pattern: S.String,
+          reconciliationStatus: S.String,
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "GetPageIntegrityConfigResponseScriptApprovalRulesRulesItem" });
+    case 9:
+      return S.Array(__S(424, __c13, 8));
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          mode: S.optional(S.String.pipe(T.Query())),
+          newResourceBlockingPolicy: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/security/page-integrity/config/script-src-preview",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPageIntegrityScriptSrcPreviewRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          computedConnectSrc: S.String,
+          computedConnectSrcPreview: S.String,
+          computedScriptSrc: S.String,
+          computedScriptSrcPreview: S.String,
+        }),
+      ).annotate({ identifier: "GetPageIntegrityScriptSrcPreviewResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/v1/security/firewall/config", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetSecurityFirewallConfigRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier:
+          "GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 2:
+      return S.Array(__S(481, __c15, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(482, __c15, 2),
+        }),
+      ).annotate({
+        identifier: "GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItem",
+      });
+    case 4:
+      return S.Array(__S(483, __c15, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(484, __c15, 4),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "GetSecurityFirewallConfigResponseActiveConditionsItem" });
+    case 6:
+      return S.Array(__S(485, __c15, 5));
+    case 7:
+      return S.Array(S.Unknown);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(486, __c15, 6)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(487, __c15, 7),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "GetSecurityFirewallConfigResponseActive" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier:
+          "GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 10:
+      return S.Array(__S(489, __c15, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(490, __c15, 10),
+        }),
+      ).annotate({
+        identifier: "GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItem",
+      });
+    case 12:
+      return S.Array(__S(491, __c15, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(492, __c15, 12),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "GetSecurityFirewallConfigResponseDraftConditionsItem" });
+    case 14:
+      return S.Array(__S(493, __c15, 13));
+    case 15:
+      return S.Array(S.Unknown);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(494, __c15, 14)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(495, __c15, 15),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "GetSecurityFirewallConfigResponseDraft" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier:
+          "GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 18:
+      return S.Array(__S(497, __c15, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(498, __c15, 18),
+        }),
+      ).annotate({
+        identifier: "GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItem",
+      });
+    case 20:
+      return S.Array(__S(499, __c15, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(500, __c15, 20),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "GetSecurityFirewallConfigResponseVersionsItemConditionsItem" });
+    case 22:
+      return S.Array(__S(501, __c15, 21));
+    case 23:
+      return S.Array(S.Unknown);
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(502, __c15, 22)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(503, __c15, 23),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "GetSecurityFirewallConfigResponseVersionsItem" });
+    case 25:
+      return S.Array(__S(504, __c15, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.NullOr(__S(488, __c15, 8)),
+          draft: S.NullOr(__S(496, __c15, 16)),
+          versions: __S(505, __c15, 25),
+        }),
+      ).annotate({ identifier: "GetSecurityFirewallConfigResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sort: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          projectId: S.String.pipe(T.Query()),
+          startTimestamp: S.optional(S.Number.pipe(T.Query())),
+          endTimestamp: S.optional(S.Number.pipe(T.Query())),
+          hosts: S.optional(S.String.pipe(T.Query())),
+          ip: S.optional(__S(256, __c8, 0).pipe(T.Query())),
+          isActive: S.optional(S.Boolean.pipe(T.Query())),
+          action: S.optional(__S(544, __c17, 0).pipe(T.Query())),
+          actionType: S.optional(__S(544, __c17, 0).pipe(T.Query())),
+          ruleKind: S.optional(S.String.pipe(T.Query())),
+          ruleId: S.optional(__S(256, __c8, 0).pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/security/firewall/events", code: 200 })),
+      ).annotate({ identifier: "GetSecurityFirewallEventsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          action_type: S.String,
+          count: S.Number,
+          endTime: S.String,
+          host: S.String,
+          isActive: S.Boolean,
+          public_ip: S.String,
+          ruleId: S.NullOr(S.String),
+          ruleName: S.NullOr(S.String),
+          startTime: S.String,
+        }),
+      ).annotate({ identifier: "GetSecurityFirewallEventsResponseActionsItem" });
+    case 2:
+      return S.Array(__S(513, __c16, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          hasMore: S.Boolean,
+          next: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetSecurityFirewallEventsResponsePagination" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          actions: __S(514, __c16, 2),
+          pagination: __S(515, __c16, 3),
+        }),
+      ).annotate({ identifier: "GetSecurityFirewallEventsResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          startTimestamp: S.optional(S.Number.pipe(T.Query())),
+          endTimestamp: S.optional(S.Number.pipe(T.Query())),
+          hosts: S.optional(S.String.pipe(T.Query())),
+          ip: S.optional(__S(256, __c8, 0).pipe(T.Query())),
+          isActive: S.optional(S.Boolean.pipe(T.Query())),
+          action: S.optional(__S(544, __c17, 0).pipe(T.Query())),
+          actionType: S.optional(__S(544, __c17, 0).pipe(T.Query())),
+          ruleKind: S.optional(S.String.pipe(T.Query())),
+          ruleId: S.optional(__S(256, __c8, 0).pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/security/firewall/events/summary", code: 200 })),
+      ).annotate({ identifier: "GetSecurityFirewallEventsSummaryRequest" });
+    case 1:
+      return S.Record(S.String, S.Number);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          blockingIps: S.Number,
+          byAction: __S(577, __c18, 1),
+          byActionType: __S(577, __c18, 1),
+          challengingIps: S.Number,
+          other: S.Number,
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "GetSecurityFirewallEventsSummaryResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          configVersion: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/security/firewall/team-config/{configVersion}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTeamFirewallConfigRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier: "GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 2:
+      return S.Array(__S(609, __c19, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(610, __c19, 2),
+        }),
+      ).annotate({ identifier: "GetTeamFirewallConfigResponseConditionsItemConditionGroupItem" });
+    case 4:
+      return S.Array(__S(611, __c19, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(612, __c19, 4),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "GetTeamFirewallConfigResponseConditionsItem" });
+    case 6:
+      return S.Array(__S(613, __c19, 5));
+    case 7:
+      return S.Array(S.Unknown);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(614, __c19, 6)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(615, __c19, 7),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "GetTeamFirewallConfigResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectIds: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/security/firewall/team-config/projects", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetTeamFirewallConfigProjectsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier:
+          "GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 2:
+      return S.Array(__S(641, __c20, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(642, __c20, 2),
+        }),
+      ).annotate({
+        identifier:
+          "GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItem",
+      });
+    case 4:
+      return S.Array(__S(643, __c20, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(644, __c20, 4),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({
+        identifier: "GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItem",
+      });
+    case 6:
+      return S.Array(__S(645, __c20, 5));
+    case 7:
+      return S.Array(S.Unknown);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(646, __c20, 6)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(647, __c20, 7),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "GetTeamFirewallConfigProjectsResponseBodyValueConfig" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          avatarDarkModeUrl: S.optional(S.NullOr(S.String)),
+          avatarUrl: S.NullOr(S.String),
+          config: S.NullOr(__S(648, __c20, 8)),
+          id: S.String,
+          name: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "GetTeamFirewallConfigProjectsResponseBodyValue" });
+    case 10:
+      return S.Record(S.String, __S(649, __c20, 9));
+    case 11:
+      return S.suspend(() => __S(650, __c20, 10).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetTeamFirewallConfigProjectsResponse",
+      });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          kind: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          approvalScope: S.optional(S.String.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
+          approvalRuleKey: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/security/page-integrity/resources", code: 200 })),
+      ).annotate({ identifier: "ListPageIntegrityItemsRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListPageIntegrityItemsResponse",
+      });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          url: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/security/page-integrity/resources/connect-src/pattern-suggestions",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSuggestedConnectSrcPatternsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          apex: S.String,
+          count: S.Number,
+          host: S.String,
+          lossy: S.Boolean,
+          pathSegmentsWildcarded: S.Number,
+          pattern: S.String,
+          pinnedPath: S.String,
+          subLabelsWildcarded: S.Number,
+        }),
+      ).annotate({
+        identifier: "ListSuggestedConnectSrcPatternsResponseSuggestionsItemAlternativesItem",
+      });
+    case 2:
+      return S.Array(__S(705, __c22, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          alternatives: S.optional(__S(706, __c22, 2)),
+          apex: S.String,
+          count: S.Number,
+          host: S.String,
+          lossy: S.Boolean,
+          pathSegmentsWildcarded: S.Number,
+          pattern: S.String,
+          pinnedPath: S.String,
+          sampleUrl: S.String,
+          subLabelsWildcarded: S.Number,
+        }),
+      ).annotate({ identifier: "ListSuggestedConnectSrcPatternsResponseSuggestionsItem" });
+    case 4:
+      return S.Array(__S(707, __c22, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          suggestions: __S(708, __c22, 4),
+        }),
+      ).annotate({ identifier: "ListSuggestedConnectSrcPatternsResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          url: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/security/page-integrity/resources/script-src/pattern-suggestions",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSuggestedScriptApprovalPatternsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          suggestions: S.Unknown,
+        }),
+      ).annotate({ identifier: "ListSuggestedScriptApprovalPatternsResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/security/firewall/team-config", code: 200 })),
+      ).annotate({ identifier: "ListTeamFirewallConfigsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier:
+          "ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 2:
+      return S.Array(__S(769, __c24, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(770, __c24, 2),
+        }),
+      ).annotate({
+        identifier: "ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItem",
+      });
+    case 4:
+      return S.Array(__S(771, __c24, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(772, __c24, 4),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ListTeamFirewallConfigsResponseActiveConditionsItem" });
+    case 6:
+      return S.Array(__S(773, __c24, 5));
+    case 7:
+      return S.Array(S.Unknown);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(774, __c24, 6)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(775, __c24, 7),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "ListTeamFirewallConfigsResponseActive" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier:
+          "ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 10:
+      return S.Array(__S(777, __c24, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(778, __c24, 10),
+        }),
+      ).annotate({
+        identifier: "ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItem",
+      });
+    case 12:
+      return S.Array(__S(779, __c24, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(780, __c24, 12),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ListTeamFirewallConfigsResponseDraftConditionsItem" });
+    case 14:
+      return S.Array(__S(781, __c24, 13));
+    case 15:
+      return S.Array(S.Unknown);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(782, __c24, 14)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(783, __c24, 15),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "ListTeamFirewallConfigsResponseDraft" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier:
+          "ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 18:
+      return S.Array(__S(785, __c24, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(786, __c24, 18),
+        }),
+      ).annotate({
+        identifier: "ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItem",
+      });
+    case 20:
+      return S.Array(__S(787, __c24, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(788, __c24, 20),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ListTeamFirewallConfigsResponseVersionsItemConditionsItem" });
+    case 22:
+      return S.Array(__S(789, __c24, 21));
+    case 23:
+      return S.Array(S.Unknown);
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(790, __c24, 22)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(791, __c24, 23),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "ListTeamFirewallConfigsResponseVersionsItem" });
+    case 25:
+      return S.Array(__S(792, __c24, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.NullOr(__S(776, __c24, 8)),
+          draft: S.NullOr(__S(784, __c24, 16)),
+          versions: __S(793, __c24, 25),
+        }),
+      ).annotate({ identifier: "ListTeamFirewallConfigsResponse" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          configVersion: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v1/security/firewall/team-config/{configVersion}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier:
+          "ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 2:
+      return S.Array(__S(801, __c25, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(802, __c25, 2),
+        }),
+      ).annotate({
+        identifier: "ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItem",
+      });
+    case 4:
+      return S.Array(__S(803, __c25, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(804, __c25, 4),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftResponseConditionsItem" });
+    case 6:
+      return S.Array(__S(805, __c25, 5));
+    case 7:
+      return S.Array(S.Unknown);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(806, __c25, 6)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(807, __c25, 7),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          op: S.String,
+          neg: S.optional(S.Boolean),
+          key: S.optional(S.String),
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier: "PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItem",
+      });
+    case 1:
+      return S.Array(__S(832, __c26, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(833, __c26, 1),
+        }),
+      ).annotate({ identifier: "PutFirewallConfigRequestRulesItemConditionGroupItem" });
+    case 3:
+      return S.Array(__S(834, __c26, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          rateLimit: S.optional(S.NullOr(S.Unknown)),
+          redirect: S.optional(S.NullOr(S.Unknown)),
+          actionDuration: S.optional(S.NullOr(S.String)),
+          bypassSystem: S.optional(S.NullOr(S.Boolean)),
+          logHeaders: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "PutFirewallConfigRequestRulesItemActionMitigate" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          mitigate: S.optional(__S(836, __c26, 4)),
+        }),
+      ).annotate({ identifier: "PutFirewallConfigRequestRulesItemAction" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.String,
+          description: S.optional(S.String),
+          active: S.Boolean,
+          conditionGroup: __S(835, __c26, 3),
+          action: __S(837, __c26, 5),
+          valid: S.optional(S.Boolean),
+          validationErrors: S.optional(S.NullOr(__S(256, __c8, 0))),
+        }),
+      ).annotate({ identifier: "PutFirewallConfigRequestRulesItem" });
+    case 7:
+      return S.Array(__S(838, __c26, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          firewallEnabled: S.Boolean,
+          managedRules: S.optional(S.Unknown),
+          crs: S.optional(__S(865, __c27, 1)),
+          rules: S.optional(__S(839, __c26, 7)),
+          rulesets: S.optional(S.Unknown),
+          ips: S.optional(__S(867, __c27, 3)),
+          botIdEnabled: S.optional(S.Boolean),
+          logHeaders: S.optional(S.Unknown),
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/security/firewall/config", code: 200 })),
+      ).annotate({ identifier: "PutFirewallConfigRequest" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier: "PutFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 10:
+      return S.Array(__S(841, __c26, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(842, __c26, 10),
+        }),
+      ).annotate({ identifier: "PutFirewallConfigResponseActiveConditionsItemConditionGroupItem" });
+    case 12:
+      return S.Array(__S(843, __c26, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(844, __c26, 12),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "PutFirewallConfigResponseActiveConditionsItem" });
+    case 14:
+      return S.Array(__S(845, __c26, 13));
+    case 15:
+      return S.Array(S.Unknown);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(846, __c26, 14)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(847, __c26, 15),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "PutFirewallConfigResponseActive" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          active: __S(848, __c26, 16),
+        }),
+      ).annotate({ identifier: "PutFirewallConfigResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          action: S.String,
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase12Value" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sd: S.optional(__S(864, __c27, 0)),
+          ma: S.optional(__S(864, __c27, 0)),
+          lfi: S.optional(__S(864, __c27, 0)),
+          rfi: S.optional(__S(864, __c27, 0)),
+          rce: S.optional(__S(864, __c27, 0)),
+          php: S.optional(__S(864, __c27, 0)),
+          gen: S.optional(__S(864, __c27, 0)),
+          xss: S.optional(__S(864, __c27, 0)),
+          sqli: S.optional(__S(864, __c27, 0)),
+          sf: S.optional(__S(864, __c27, 0)),
+          java: S.optional(__S(864, __c27, 0)),
+        }),
+      ).annotate({ identifier: "PutFirewallConfigRequestCrs" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          hostname: S.String,
+          ip: S.String,
+          notes: S.optional(S.String),
+          action: S.String,
+        }),
+      ).annotate({ identifier: "PutFirewallConfigRequestIpsItem" });
+    case 3:
+      return S.Array(__S(866, __c27, 2));
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String,
+          subscribed: S.Boolean,
+        }),
+      ).annotate({ identifier: "PutPageIntegrityConfigRequestNotificationsUserPreferencesItem" });
+    case 1:
+      return S.Array(__S(896, __c28, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          autosubscribeOwners: S.optional(S.Boolean),
+          connectSrcEnabled: S.optional(S.Boolean),
+          userPreferences: S.optional(__S(897, __c28, 1)),
+        }),
+      ).annotate({ identifier: "PutPageIntegrityConfigRequestNotifications" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          pattern: S.String,
+          justification: S.String,
+        }),
+      ).annotate({
+        identifier: "PutPageIntegrityConfigRequestConnectSrcNormalizationRulesUserRulesItem",
+      });
+    case 4:
+      return S.Array(__S(899, __c28, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          userRules: S.optional(__S(900, __c28, 4)),
+          disabledDefaults: S.optional(__S(256, __c8, 0)),
+        }),
+      ).annotate({ identifier: "PutPageIntegrityConfigRequestConnectSrcNormalizationRules" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          pattern: S.String,
+          justification: S.String,
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PutPageIntegrityConfigRequestScriptApprovalRulesRulesItem" });
+    case 7:
+      return S.Array(__S(902, __c28, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          rules: __S(903, __c28, 7),
+        }),
+      ).annotate({ identifier: "PutPageIntegrityConfigRequestScriptApprovalRules" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          enabled: S.Boolean,
+          mode: S.String,
+          enforcementScope: S.optional(S.String),
+          enforcePercentage: S.optional(S.Number),
+          newResourceBlockingPolicy: S.optional(S.String),
+          allowUnsafeScriptSrcKeywords: S.optional(S.Boolean),
+          omitScriptNonce: S.optional(S.Boolean),
+          enabledForPaths: __S(423, __c13, 7),
+          notifications: S.optional(__S(898, __c28, 2)),
+          connectSrcNormalizationRules: S.optional(__S(901, __c28, 5)),
+          scriptApprovalRules: S.optional(__S(904, __c28, 8)),
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/security/page-integrity/config", code: 200 })),
+      ).annotate({ identifier: "PutPageIntegrityConfigRequest" });
+    case 10:
+      return S.Record(S.String, S.Unknown);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          alreadyApproved: S.Number,
+          approved: S.Number,
+          awaitingContent: S.Number,
+          leftForReview: S.Number,
+          pattern: S.String,
+          skippedRejected: S.Number,
+        }),
+      ).annotate({
+        identifier: "PutPageIntegrityConfigResponseScriptApprovalRulesReconciliationItem",
+      });
+    case 12:
+      return S.Array(__S(907, __c28, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          reconciliation: __S(908, __c28, 12),
+          rules: __S(425, __c13, 9),
+        }),
+      ).annotate({ identifier: "PutPageIntegrityConfigResponseScriptApprovalRules" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          allowUnsafeScriptSrcKeywords: S.Boolean,
+          compiledPathRegexes: S.optional(__S(256, __c8, 0)),
+          computedScriptSrc: S.String,
+          connectSrcNormalizationRules: __S(421, __c13, 5),
+          enabled: S.Boolean,
+          enabledForPaths: __S(423, __c13, 7),
+          enforcementScope: S.String,
+          enforcePercentage: S.Number,
+          mode: S.String,
+          newResourceBlockingPolicy: S.String,
+          notifications: S.optional(__S(906, __c28, 10)),
+          omitScriptNonce: S.Boolean,
+          scriptApprovalRules: __S(909, __c28, 13),
+          updatedAt: S.Number,
+          updatedBy: S.String,
+          updater: __S(416, __c13, 0),
+        }),
+      ).annotate({ identifier: "PutPageIntegrityConfigResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          op: S.String,
+          neg: S.optional(S.Boolean),
+          key: S.optional(S.String),
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier: "PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsItem",
+      });
+    case 2:
+      return S.Array(__S(929, __c29, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(930, __c29, 2),
+        }),
+      ).annotate({ identifier: "PutTeamFirewallConfigRequestRulesItemConditionGroupItem" });
+    case 4:
+      return S.Array(__S(931, __c29, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          rateLimit: S.optional(S.Unknown),
+          redirect: S.optional(S.Unknown),
+          actionDuration: S.optional(S.NullOr(S.String)),
+          bypassSystem: S.optional(S.NullOr(S.Boolean)),
+          logHeaders: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "PutTeamFirewallConfigRequestRulesItemActionMitigate" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          mitigate: S.optional(__S(933, __c29, 5)),
+        }),
+      ).annotate({ identifier: "PutTeamFirewallConfigRequestRulesItemAction" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.String,
+          description: S.optional(S.String),
+          active: S.Boolean,
+          conditionGroup: __S(932, __c29, 4),
+          action: __S(934, __c29, 6),
+          valid: S.optional(S.Boolean),
+          validationErrors: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "PutTeamFirewallConfigRequestRulesItem" });
+    case 8:
+      return S.Array(__S(935, __c29, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          firewallEnabled: S.Boolean,
+          managedRules: S.optional(__S(928, __c29, 0)),
+          crs: S.optional(__S(865, __c27, 1)),
+          rules: S.optional(__S(936, __c29, 8)),
+          rulesets: S.optional(S.Unknown),
+          ips: S.optional(__S(867, __c27, 3)),
+          botIdEnabled: S.optional(S.Boolean),
+          logHeaders: S.optional(S.Unknown),
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/security/firewall/team-config", code: 200 })),
+      ).annotate({ identifier: "PutTeamFirewallConfigRequest" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier:
+          "PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 11:
+      return S.Array(__S(938, __c29, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(939, __c29, 11),
+        }),
+      ).annotate({
+        identifier: "PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItem",
+      });
+    case 13:
+      return S.Array(__S(940, __c29, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(941, __c29, 13),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "PutTeamFirewallConfigResponseActiveConditionsItem" });
+    case 15:
+      return S.Array(__S(942, __c29, 14));
+    case 16:
+      return S.Array(S.Unknown);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(943, __c29, 15)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(944, __c29, 16),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "PutTeamFirewallConfigResponseActive" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          active: __S(945, __c29, 17),
+        }),
+      ).annotate({ identifier: "PutTeamFirewallConfigResponse" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/security/page-integrity/resources/reject",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RejectPageIntegrityItemRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "RejectPageIntegrityItemResponse",
+      });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          domain: S.optional(S.String),
+          projectScope: S.optional(S.Boolean),
+          sourceIp: S.optional(S.String),
+          allSources: S.optional(S.Boolean),
+          note: S.optional(S.String),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/security/firewall/bypass", code: 200 })),
+      ).annotate({ identifier: "RemoveBypassIpRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+        }),
+      ).annotate({ identifier: "RemoveBypassIpResponse" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/security/attack-mode", code: 200 })),
+      ).annotate({ identifier: "UpdateAttackChallengeModeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          attackModeEnabled: S.Boolean,
+          attackModeUpdatedAt: S.Number,
+        }),
+      ).annotate({ identifier: "UpdateAttackChallengeModeResponse" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/security/firewall/config", code: 200 })),
+      ).annotate({ identifier: "UpdateFirewallConfigRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "UpdateFirewallConfigResponse",
+      });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/security/firewall/team-config", code: 200 })),
+      ).annotate({ identifier: "UpdateTeamFirewallConfigRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier:
+          "UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 2:
+      return S.Array(__S(1089, __c34, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(1090, __c34, 2),
+        }),
+      ).annotate({
+        identifier: "UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItem",
+      });
+    case 4:
+      return S.Array(__S(1091, __c34, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(1092, __c34, 4),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UpdateTeamFirewallConfigResponseConditionsItem" });
+    case 6:
+      return S.Array(__S(1093, __c34, 5));
+    case 7:
+      return S.Array(S.Unknown);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(1094, __c34, 6)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(1095, __c34, 7),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "UpdateTeamFirewallConfigResponse" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          configVersion: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/security/firewall/team-config/{configVersion}/activate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({
+        identifier:
+          "ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 2:
+      return S.Array(__S(1121, __c35, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(1122, __c35, 2),
+        }),
+      ).annotate({
+        identifier: "ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItem",
+      });
+    case 4:
+      return S.Array(__S(1123, __c35, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(1124, __c35, 4),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseConditionsItem" });
+    case 6:
+      return S.Array(__S(1125, __c35, 5));
+    case 7:
+      return S.Array(S.Unknown);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1153, __c36, 1)),
+          changes: __S(1156, __c36, 4),
+          conditions: S.optional(__S(1126, __c35, 6)),
+          crs: S.optional(__S(1158, __c36, 6)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1160, __c36, 8),
+          logHeaders: S.optional(S.Unknown),
+          managedRules: S.optional(__S(1162, __c36, 10)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(1127, __c35, 7),
+          rulesets: S.optional(S.Unknown),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponse" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          method: S.String,
+          path: S.String,
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseBotIdRoutesItem" });
+    case 1:
+      return S.Array(__S(1152, __c36, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          type: S.String,
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseChangesItemCreator" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          creator: S.optional(__S(1154, __c36, 2)),
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseChangesItem" });
+    case 4:
+      return S.Array(__S(1155, __c36, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          active: S.Boolean,
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseCrsGen" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          gen: __S(1157, __c36, 5),
+          java: __S(1157, __c36, 5),
+          lfi: __S(1157, __c36, 5),
+          ma: __S(1157, __c36, 5),
+          php: __S(1157, __c36, 5),
+          rce: __S(1157, __c36, 5),
+          rfi: __S(1157, __c36, 5),
+          sd: __S(1157, __c36, 5),
+          sf: __S(1157, __c36, 5),
+          sqli: __S(1157, __c36, 5),
+          xss: __S(1157, __c36, 5),
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseCrs" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          hostname: S.String,
+          id: S.String,
+          ip: S.String,
+          notes: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseIpsItem" });
+    case 8:
+      return S.Array(__S(1159, __c36, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          active: S.Boolean,
+          updatedAt: S.optional(S.String),
+          userId: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseManagedRulesAiBots" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          ai_bots: S.optional(__S(1161, __c36, 9)),
+          bot_protection: S.optional(__S(1161, __c36, 9)),
+          owasp: S.optional(__S(1161, __c36, 9)),
+          traffic_sources: S.optional(__S(1161, __c36, 9)),
+          vercel_ruleset: S.optional(__S(1161, __c36, 9)),
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseManagedRules" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          domain: S.optional(S.String),
+          projectScope: S.optional(S.Boolean),
+          sourceIp: S.optional(S.String),
+          allSources: S.optional(S.Boolean),
+          ttl: S.optional(S.Number),
+          note: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/security/firewall/bypass", code: 200 })),
+      ).annotate({ identifier: "AddBypassIpRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "AddBypassIpResponse",
+      });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/security/page-integrity/resources/approve",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ApprovePageIntegrityItemRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "ApprovePageIntegrityItemResponse",
+      });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/security/page-integrity/resources/approve/batch",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BatchApprovePageIntegrityItemsRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          failed: S.Number,
+          results: __S(1249, __c39, 1),
+          succeeded: S.Number,
+        }),
+      ).annotate({ identifier: "BatchApprovePageIntegrityItemsResponse" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "BatchApprovePageIntegrityItemsResponseResultsItemCase3Error" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/security/page-integrity/resources/delete/batch",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BatchDeletePageIntegrityItemsRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(__S(1280, __c40, 0)),
+          id: S.String,
+        }),
+      ).annotate({ identifier: "BatchDeletePageIntegrityItemsResponseResultsItem" });
+    case 3:
+      return S.Array(__S(1282, __c40, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          failed: S.Number,
+          results: __S(1283, __c40, 3),
+          succeeded: S.Number,
+        }),
+      ).annotate({ identifier: "BatchDeletePageIntegrityItemsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

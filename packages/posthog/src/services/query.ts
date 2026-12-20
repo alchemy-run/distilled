@@ -317,8 +317,11 @@ export interface CohortPropertyFilter {
   type?: string | undefined;
   value?: number | undefined;
 }
-export type DurationType = "duration" | "active_seconds" | "inactive_seconds";
-export type RecordingPropertyFilterKey = DurationType | string;
+export type RecordingPropertyFilterKey =
+  | "duration"
+  | "active_seconds"
+  | "inactive_seconds"
+  | (string & {});
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -1183,7 +1186,7 @@ export interface HogQLQueryModifiers {
   /** Remove provably redundant casts and nullability wrappers (e.g. `toString(String)`, `assumeNotNull(non_nullable)`, dead `ifNull` fallbacks) using inferred expression types */
   typeAwareCastSimplification?: boolean | null | undefined;
   useMaterializedViews?: boolean | null | undefined;
-  /** Read events from the native JSON events table (`true`) or the legacy events table (`false`). When unset, a staff person's tab switch or `ph_new_events_schema` cookie applies, then the project. A project reads the native table once PostHog has moved it there. Before that, it can opt in early by storing `true` here in its project settings. A stored `false` is ignored. */
+  /** Has no effect. Every query reads the events table of its project. The field stays so that requests and saved queries that still send it remain valid. */
   useNewEventsSchema?: boolean | null | undefined;
   usePreaggregatedIntermediateResults?: boolean | null | undefined;
   /** Try to automatically convert HogQL queries to use preaggregated tables at the AST level * */
@@ -1791,6 +1794,8 @@ export interface DataWarehouseSyncWarning {
   data_is_current?: boolean | null | undefined;
   /** Human-readable warning shown to the user */
   message: string;
+  /** ID of the materialized view (saved query) whose stored results the warning describes, used to link to the model. Set only on a view's refresh warning. Null on a warehouse source sync warning. */
+  saved_query_id?: string | null | undefined;
   /** Name of the ExternalDataSchema responsible for syncing the table */
   schema_name: string;
   /** ID of the ExternalDataSource, used to link to its management page. Null for self-managed tables. */
@@ -4638,6 +4643,7 @@ export interface HogQLFilters {
   interval?: IntervalType | (string & {}) | null | undefined;
   properties?: HogQLFiltersPropertiesList | null | undefined;
 }
+export type HogQLQueryResponseColumnDescriptionsList = Array<string | null>;
 export type HogQLQueryResponseColumnFormatsList = Array<string | null>;
 export type HogQLQueryResponseColumnsList = Array<unknown>;
 export type HogQLQueryResponseExplainList = Array<string>;
@@ -4733,6 +4739,8 @@ export type HogQLQueryResponseWarningsList = Array<HogQLQueryResponseWarningsIte
 export interface HogQLQueryResponse {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: HogQLQueryResponseColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: HogQLQueryResponseColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -5111,6 +5119,8 @@ export interface AutocompleteCompletionItem {
   detail?: string | null | undefined;
   /** A human-readable string that represents a doc-comment. */
   documentation?: string | null | undefined;
+  /** The text the editor matches the typed word against, when it differs from the label. Set when the label carries a prefix the user may not type, for example a model listed under `models.`. */
+  filterText?: string | null | undefined;
   /** A string or snippet that should be inserted in a document when selecting this completion. */
   insertText?: string | undefined;
   /** The kind of this completion item. Based on the kind an icon is chosen by the editor. */
@@ -5455,8 +5465,7 @@ export interface IntegrationFilter {
   /** Selected integration source IDs to filter by (e.g., table IDs or source map IDs) */
   integrationSourceIds?: IntegrationFilterIntegrationSourceIdsList | null | undefined;
 }
-export type MarketingAnalyticsOrderByEnum = "ASC" | "DESC";
-export type MarketingAnalyticsTableQueryOrderByItemItem = string | MarketingAnalyticsOrderByEnum;
+export type MarketingAnalyticsTableQueryOrderByItemItem = "ASC" | "DESC" | (string & {});
 export type MarketingAnalyticsTableQueryOrderByItemList =
   Array<MarketingAnalyticsTableQueryOrderByItemItem>;
 export type MarketingAnalyticsTableQueryOrderByList =
@@ -6291,7 +6300,11 @@ export type MarketingAnalyticsRecommendationRule =
   | "keyword_tracking"
   | "conversion_mismatch"
   | "search_settings"
-  | "ad_copy";
+  | "ad_copy"
+  | "auto_apply"
+  | "ad_assets"
+  | "review_ad_group"
+  | "blocked_keywords";
 export type MarketingAnalyticsRecommendationIdentitySourceType = "google_ads";
 export interface MarketingAnalyticsRecommendationIdentity {
   /** The Google Ads campaign id. Empty when the recommendation is not about one campaign. */
@@ -6363,6 +6376,17 @@ export interface MarketingAnalyticsRecommendation {
 }
 export type MarketingAnalyticsRecommendationsQueryResponseResultsList =
   Array<MarketingAnalyticsRecommendation>;
+export type MarketingAnalyticsRecommendationRuleCategory = "waste" | "grow" | "organic" | "fix";
+export interface MarketingAnalyticsRecommendationRuleDescription {
+  category: MarketingAnalyticsRecommendationRuleCategory | (string & {});
+  /** What the rule checks. */
+  description: string;
+  /** The name the app shows for the rule. */
+  label: string;
+  rule: MarketingAnalyticsRecommendationRule | (string & {});
+}
+export type MarketingAnalyticsRecommendationsQueryResponseRuleDescriptionsList =
+  Array<MarketingAnalyticsRecommendationRuleDescription>;
 export type MarketingAnalyticsRecommendationsQueryResponseTimingsList = Array<QueryTiming>;
 export type MarketingAnalyticsRecommendationsQueryResponseUsedDataWarehouseSourcesList =
   Array<DataWarehouseSourceUsage>;
@@ -6394,6 +6418,11 @@ export interface MarketingAnalyticsRecommendationsQueryResponse {
   /** The date range used for the query */
   resolved_date_range?: ResolvedDateRangeResponse | null | undefined;
   results: MarketingAnalyticsRecommendationsQueryResponseResultsList;
+  /** What each rule in `results` checks. */
+  ruleDescriptions?:
+    | MarketingAnalyticsRecommendationsQueryResponseRuleDescriptionsList
+    | null
+    | undefined;
   /** Measured timings for different parts of the query generation process */
   timings?: MarketingAnalyticsRecommendationsQueryResponseTimingsList | null | undefined;
   /** Connector-synced data warehouse sources referenced by this query, if any. */
@@ -6411,20 +6440,30 @@ export interface MarketingAnalyticsRecommendationsQueryResponse {
 }
 export type MarketingAnalyticsRecommendationsSourceType = "GoogleAds" | "GoogleSearchConsole";
 export interface MarketingAnalyticsRecommendationsSource {
+  /** Google Ads daily ad group conversions split by conversion action. */
+  adGroupConversionActionTable?: string | null | undefined;
+  /** Google Ads ad group criteria, used to read the negative keywords of each ad group. */
+  adGroupCriterionTable?: string | null | undefined;
   /** Google Ads daily ad group stats table, used for the spend of each ad group. */
   adGroupStatsTable?: string | null | undefined;
   /** Google Ads ad group table, used for the name and status of each ad group. */
   adGroupTable?: string | null | undefined;
   /** Google Ads ad table, used to read the ad copy and landing pages of each ad group. */
   adTable?: string | null | undefined;
+  /** Google Ads assets linked to each campaign, used to count its own sitelinks and callouts. */
+  campaignAssetTable?: string | null | undefined;
   /** Google Ads daily campaign conversions split by conversion action. */
   campaignConversionActionTable?: string | null | undefined;
+  /** Google Ads campaign criteria, used to read the negative keywords of each campaign. */
+  campaignCriterionTable?: string | null | undefined;
   /** Google Ads daily campaign impression share table. */
   campaignImpressionShareTable?: string | null | undefined;
   /** Google Ads daily campaign stats table. */
   campaignStatsTable?: string | null | undefined;
   /** Google Ads campaign table. */
   campaignTable?: string | null | undefined;
+  /** Google Ads assets linked to the account, used to count the sitelinks and callouts every campaign can show. */
+  customerAssetTable?: string | null | undefined;
   /** Google Ads customer table, used for the account currency. */
   customerTable?: string | null | undefined;
   /** Google Ads keyword table, used to tell which searches are already keywords. */
@@ -6435,6 +6474,8 @@ export interface MarketingAnalyticsRecommendationsSource {
   queryPageTable?: string | null | undefined;
   /** Google Search Console table with one row per query, or per query and page. */
   queryTable?: string | null | undefined;
+  /** Google Ads recommendation types the account auto-applies, used to flag changes made without review. */
+  recommendationSubscriptionTable?: string | null | undefined;
   /** Google Ads daily search term conversions split by conversion action. */
   searchTermConversionActionTable?: string | null | undefined;
   /** Google Ads search term table split by the keyword that matched each term. */
@@ -7648,7 +7689,13 @@ export interface ErrorTrackingQueryResponse {
   warnings?: ErrorTrackingQueryResponseWarningsList | null | undefined;
 }
 /** Filter by issue status. */
-export type ErrorTrackingQueryStatus = ErrorTrackingIssueStatus | string;
+export type ErrorTrackingQueryStatus =
+  | "archived"
+  | "active"
+  | "resolved"
+  | "pending_release"
+  | "suppressed"
+  | (string & {});
 export interface ErrorTrackingQuery {
   assignee?: ErrorTrackingIssueAssignee | null | undefined;
   /** Date range to filter results. */
@@ -9165,6 +9212,32 @@ export type RecordingsQueryPropertiesItem =
   | WorkflowVariablePropertyFilter
   | BehavioralPropertyFilter;
 export type RecordingsQueryPropertiesList = Array<RecordingsQueryPropertiesItem>;
+export type RecordingsQueryRequiredPropertiesItem =
+  | EventPropertyFilter
+  | PersonPropertyFilter
+  | PersonMetadataPropertyFilter
+  | ElementPropertyFilter
+  | EventMetadataPropertyFilter
+  | SessionPropertyFilter
+  | CohortPropertyFilter
+  | RecordingPropertyFilter
+  | LogEntryPropertyFilter
+  | GroupPropertyFilter
+  | FeaturePropertyFilter
+  | FlagPropertyFilter
+  | HogQLPropertyFilter
+  | EmptyPropertyFilter
+  | DataWarehousePropertyFilter
+  | DataWarehousePersonPropertyFilter
+  | ErrorTrackingIssueFilter
+  | LogPropertyFilter
+  | MetricPropertyFilter
+  | SpanPropertyFilter
+  | RevenueAnalyticsPropertyFilter
+  | AccountCustomPropertyFilter
+  | WorkflowVariablePropertyFilter
+  | BehavioralPropertyFilter;
+export type RecordingsQueryRequiredPropertiesList = Array<RecordingsQueryRequiredPropertiesItem>;
 export type Integration = ErrorTrackingExternalReferenceIntegration;
 export type RecordingsQueryExternalReferenceMetadataMap = { [key: string]: string | undefined };
 export interface RecordingsQueryExternalReference {
@@ -9289,6 +9362,12 @@ export interface RecordingsQueryResponse {
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: RecordingsQueryResponseWarningsList | null | undefined;
 }
+export interface RecordingsQueryScope {
+  /** Short id of a collection: only its pinned recordings. */
+  collection?: string | null | undefined;
+  /** Short id of a saved filter: its filters, under this query's own order, limit and set fields. */
+  saved_filter?: string | null | undefined;
+}
 export type RecordingsQuerySessionIdsList = Array<string>;
 export type RecordingsQueryUserModifiedFiltersMap = { [key: string]: unknown | undefined };
 export interface RecordingsQuery {
@@ -9320,7 +9399,10 @@ export interface RecordingsQuery {
   order_direction?: RecordingOrderDirection | (string & {}) | null | undefined;
   person_uuid?: string | null | undefined;
   properties?: RecordingsQueryPropertiesList | null | undefined;
+  /** Property filters every recording must match, whatever the operand. A dashboard's filters land here on a match-any query. */
+  required_properties?: RecordingsQueryRequiredPropertiesList | null | undefined;
   response?: RecordingsQueryResponse | null | undefined;
+  scope?: RecordingsQueryScope | null | undefined;
   session_ids?: RecordingsQuerySessionIdsList | null | undefined;
   /** If provided, this recording will be fetched and prepended to the results, even if it doesn't match the filters */
   session_recording_id?: string | null | undefined;
@@ -9356,7 +9438,7 @@ export type TracesQueryPropertiesItem =
   | BehavioralPropertyFilter;
 export type TracesQueryPropertiesList = Array<TracesQueryPropertiesItem>;
 export type TracesQueryResponseColumnsList = Array<string>;
-export type AIEventType =
+export type LLMTraceEventEvent =
   | "$ai_generation"
   | "$ai_embedding"
   | "$ai_span"
@@ -9368,8 +9450,8 @@ export type AIEventType =
   | "$ai_trace_summary"
   | "$ai_generation_summary"
   | "$ai_trace_clusters"
-  | "$ai_generation_clusters";
-export type LLMTraceEventEvent = AIEventType | string;
+  | "$ai_generation_clusters"
+  | (string & {});
 export type LLMTraceEventPropertiesMap = { [key: string]: unknown | undefined };
 export type LLMSentimentMessageScoresMap = { [key: string]: number | undefined };
 export interface LLMSentimentMessage {
@@ -9554,6 +9636,8 @@ export interface TraceQuery {
   dateRange?: DateRange | null | undefined;
   /** Return only the earliest events of the trace by timestamp. The latency, token and cost totals still cover every matching event. Leave unset to return every event. */
   eventsLimit?: number | null | undefined;
+  /** Skip this many of the earliest events before `eventsLimit` applies, to read a long trace page by page. With `hasMore` true, the next page starts at `eventsOffset + eventsLimit`. */
+  eventsOffset?: number | null | undefined;
   /** Include stored sentiment evaluation results for the trace and its generations. */
   includeSentiment?: boolean | null | undefined;
   kind?: string | undefined;
@@ -12602,6 +12686,7 @@ export type ExperimentExposureQueryFeatureFlagMap = { [key: string]: unknown | u
 export type HedgehogActorAccessoryOption =
   | "beret"
   | "cap"
+  | "catherine-wheel"
   | "chef"
   | "cowboy"
   | "eyepatch"
@@ -12616,9 +12701,6 @@ export type HedgehogActorAccessoryOption =
   | "xmas-hat"
   | "xmas-antlers"
   | "xmas-scarf";
-export type MinimalHedgehogConfigAccessoriesList = Array<
-  HedgehogActorAccessoryOption | (string & {})
->;
 export type HedgehogActorColorOption =
   | "green"
   | "red"
@@ -12630,6 +12712,15 @@ export type HedgehogActorColorOption =
   | "sepia"
   | "invert"
   | "rainbow";
+export interface HedgehogActorAccessory1 {
+  /** One of the hedgehog's colours; see accessory-colors.ts. */
+  color?: HedgehogActorColorOption | (string & {}) | null | undefined;
+  id: HedgehogActorAccessoryOption | (string & {});
+}
+export type MinimalHedgehogConfigAccessoriesItem =
+  | HedgehogActorAccessoryOption
+  | HedgehogActorAccessory1;
+export type MinimalHedgehogConfigAccessoriesList = Array<MinimalHedgehogConfigAccessoriesItem>;
 export type HedgehogActorSkinOption =
   | "default"
   | "spiderhog"
@@ -12638,6 +12729,7 @@ export type HedgehogActorSkinOption =
   | "ghost"
   | "pig";
 export interface MinimalHedgehogConfig {
+  /** Read with `wornAccessories`, write with `toAccessory`. */
   accessories?: MinimalHedgehogConfigAccessoriesList | null | undefined;
   color?: HedgehogActorColorOption | (string & {}) | null | undefined;
   skin?: HedgehogActorSkinOption | (string & {}) | null | undefined;
@@ -13582,6 +13674,7 @@ export interface Response2 {
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: Response2WarningsList | null | undefined;
 }
+export type Response3ColumnDescriptionsList = Array<string | null>;
 export type Response3ColumnFormatsList = Array<string | null>;
 export type Response3ColumnsList = Array<unknown>;
 export type Response3ExplainList = Array<string>;
@@ -13595,6 +13688,8 @@ export type Response3WarningsList = Array<Response3WarningsItem>;
 export interface Response3 {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: Response3ColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: Response3ColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -15480,6 +15575,7 @@ export interface QueryResponseAlternative7 {
   results?: unknown | undefined;
   stdout?: string | null | undefined;
 }
+export type QueryResponseAlternative8ColumnDescriptionsList = Array<string | null>;
 export type QueryResponseAlternative8ColumnFormatsList = Array<string | null>;
 export type QueryResponseAlternative8ColumnsList = Array<unknown>;
 export type QueryResponseAlternative8ExplainList = Array<string>;
@@ -15495,6 +15591,8 @@ export type QueryResponseAlternative8WarningsList = Array<QueryResponseAlternati
 export interface QueryResponseAlternative8 {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: QueryResponseAlternative8ColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: QueryResponseAlternative8ColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -16694,6 +16792,8 @@ export interface QueryResponseAlternative38 {
 export type QueryResponseAlternative39DataGapsList =
   Array<MarketingAnalyticsRecommendationsDataGap>;
 export type QueryResponseAlternative39ResultsList = Array<MarketingAnalyticsRecommendation>;
+export type QueryResponseAlternative39RuleDescriptionsList =
+  Array<MarketingAnalyticsRecommendationRuleDescription>;
 export type QueryResponseAlternative39TimingsList = Array<QueryTiming>;
 export type QueryResponseAlternative39UsedDataWarehouseSourcesList =
   Array<DataWarehouseSourceUsage>;
@@ -16723,6 +16823,8 @@ export interface QueryResponseAlternative39 {
   /** The date range used for the query */
   resolved_date_range?: ResolvedDateRangeResponse | null | undefined;
   results?: QueryResponseAlternative39ResultsList | undefined;
+  /** What each rule in `results` checks. */
+  ruleDescriptions?: QueryResponseAlternative39RuleDescriptionsList | null | undefined;
   /** Measured timings for different parts of the query generation process */
   timings?: QueryResponseAlternative39TimingsList | null | undefined;
   /** Connector-synced data warehouse sources referenced by this query, if any. */
@@ -16874,6 +16976,7 @@ export interface QueryResponseAlternative42 {
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: QueryResponseAlternative42WarningsList | null | undefined;
 }
+export type QueryResponseAlternative43ColumnDescriptionsList = Array<string | null>;
 export type QueryResponseAlternative43ColumnFormatsList = Array<string | null>;
 export type QueryResponseAlternative43ColumnsList = Array<unknown>;
 export type QueryResponseAlternative43ExplainList = Array<string>;
@@ -16890,6 +16993,8 @@ export type QueryResponseAlternative43WarningsList = Array<QueryResponseAlternat
 export interface QueryResponseAlternative43 {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: QueryResponseAlternative43ColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: QueryResponseAlternative43ColumnFormatsList | null | undefined;
   /** Returned columns */

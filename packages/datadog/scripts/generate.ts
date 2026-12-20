@@ -65,6 +65,7 @@ const datadogSpec: SdkSpec = {
     serviceErrors: "DatadogServiceErrors",
     protocol: "DatadogProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "DatadogPublicProtocol", contextType: "DatadogPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-datadog)",

@@ -138,14 +138,18 @@ export class Unauthenticated
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type RevokableTokenScope = "SCOPE_UNKNOWN" | "TENANT_SCOPE" | "TENANT_MEMBERSHIP_SCOPE";
+export type RevokableTokenScope =
+  | "SCOPE_UNKNOWN"
+  | "TENANT_SCOPE"
+  | "TENANT_MEMBERSHIP_SCOPE"
+  | (string & {});
 export interface BatchRevokeRevokableTokenRequest {
   /** Revoke tokens created before this timestamp. If not set, no time-based filtering is applied. */
   before?: string | undefined;
   /** Revoke tokens created by this actor_id (only applies to user actors). If not set, no actor-based filtering is applied. */
   createdByActorId?: string | undefined;
   /** Revoke tokens with the selected scope only. If not set, no scope-based filtering is applied. */
-  scope?: RevokableTokenScope | (string & {}) | undefined;
+  scope?: RevokableTokenScope | undefined;
 }
 export type StringList = Array<string>;
 export interface BatchRevokeRevokableTokenResponse {
@@ -185,9 +189,14 @@ export interface CreateRevokableTokenRequest {
   /** Configure the access permissions available with this token. */
   access?: AccessPolicy | undefined;
   /** Allows restricting the scope of the issued token. */
-  scope?: RevokableTokenScope | (string & {}) | undefined;
+  scope?: RevokableTokenScope | undefined;
 }
-export type RevokableTokenState = "STATE_UNKNOWN" | "ACTIVE" | "REVOKED" | "EXPIRED";
+export type RevokableTokenState =
+  | "STATE_UNKNOWN"
+  | "ACTIVE"
+  | "REVOKED"
+  | "EXPIRED"
+  | (string & {});
 export interface RevokableToken {
   /** The unique identifier for this token, prefixed with "tok_". This is used for revocation. */
   tokenId: string;

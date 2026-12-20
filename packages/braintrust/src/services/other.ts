@@ -5,7 +5,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { BraintrustServiceErrors } from "../errors.ts";
 import {
-  BraintrustProtocol,
+  BraintrustPublicProtocol,
+  type BraintrustPublicOpContext,
   type BraintrustOpError,
   type BraintrustOpContext,
 } from "../protocol.ts";
@@ -53,13 +54,13 @@ export const getIndex: API.OperationMethod<
   GetIndexRequest,
   GetIndexResponse,
   GetIndexError,
-  BraintrustOpContext
+  BraintrustPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetIndexRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<GetIndexResponse>,
   errors: [BadRequest],
   serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
+  protocol: BraintrustPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetIndex",

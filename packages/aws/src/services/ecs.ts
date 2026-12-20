@@ -306,8 +306,12 @@ export interface ManagedInstancesNetworkConfiguration {
   securityGroups?: string[] | undefined;
 }
 export type TaskVolumeStorageGiB = number;
+export type BoxedInteger = number;
 export interface ManagedInstancesStorageConfiguration {
   storageSizeGiB?: number | undefined;
+  volumeType?: string | undefined;
+  iops?: number | undefined;
+  throughputMiBps?: number | undefined;
 }
 export interface ManagedInstancesLocalStorageConfiguration {
   useLocalStorage?: boolean | undefined;
@@ -315,7 +319,6 @@ export interface ManagedInstancesLocalStorageConfiguration {
 export type ManagedInstancesMonitoringOptions = "BASIC" | "DETAILED" | (string & {});
 export type CapacityOptionType = "ON_DEMAND" | "SPOT" | "RESERVED" | (string & {});
 export type BoxedBoolean = boolean;
-export type BoxedInteger = number;
 export interface VCpuCountRangeRequest {
   min: number;
   max?: number | undefined;
@@ -7414,9 +7417,14 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "ManagedInstancesNetworkConfiguration" });
     case 3:
-      return S.suspend(() => S.Struct({ storageSizeGiB: S.optional(S.Number) })).annotate({
-        identifier: "ManagedInstancesStorageConfiguration",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          storageSizeGiB: S.optional(S.Number),
+          volumeType: S.optional(S.String),
+          iops: S.optional(S.Number),
+          throughputMiBps: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ManagedInstancesStorageConfiguration" });
     case 4:
       return S.suspend(() => S.Struct({ useLocalStorage: S.optional(S.Boolean) })).annotate({
         identifier: "ManagedInstancesLocalStorageConfiguration",

@@ -356,6 +356,41 @@ export class R2BucketNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The Worker's top-level code used more CPU at startup than Cloudflare allows. Cloudflare measures startup CPU on every upload and the reading varies between uploads of one bundle, so a Worker near the limit can pass on another upload. */
+export class ScriptStartupCpuLimitExceeded
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ScriptStartupCpuLimitExceeded>()("ScriptStartupCpuLimitExceeded", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10021, message: { includes: "exceeded CPU time limit" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class ScriptStartupError
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ScriptStartupError>()("ScriptStartupError", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10021 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class SecretNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<SecretNotFound>()("SecretNotFound", {
@@ -2587,6 +2622,55 @@ export interface PutDispatchNamespaceScriptBindingK2 {
   stream: string;
   type: PutDispatchNamespaceScriptBindingK2Type;
 }
+export type PutDispatchNamespaceScriptBindingFederatedCredentialProvider =
+  | "aws"
+  | "gcp"
+  | "anthropic"
+  | "openai";
+export type PutDispatchNamespaceScriptBindingFederatedCredentialScopes = Array<string>;
+export type PutDispatchNamespaceScriptBindingFederatedCredentialType = "federated_credential";
+export interface PutDispatchNamespaceScriptBindingFederatedCredential {
+  name: string;
+  /** Provider the binding exchanges the Worker's OIDC token with. Each provider requires its own fields. */
+  provider: PutDispatchNamespaceScriptBindingFederatedCredentialProvider | (string & {});
+  /** `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience. */
+  audience?: string | undefined;
+  /** aws: IAM role to assume, such as `arn:aws:iam::123456789012:role/orders-worker`. */
+  roleArn?: string | undefined;
+  /** aws: AWS region of the STS endpoint the role is assumed in, such as `us-east-1`. */
+  region?: string | undefined;
+  /** gcp: workload identity pool provider that trusts the Worker. */
+  workloadIdentityProvider?: string | undefined;
+  /** gcp: service account to impersonate. */
+  serviceAccount?: string | undefined;
+  /** gcp: OAuth scopes of the access token. */
+  scopes?: PutDispatchNamespaceScriptBindingFederatedCredentialScopes | undefined;
+  /** gcp: Google Workspace user to act as through domain-wide delegation. */
+  subject?: string | undefined;
+  /** gcp: private Cloud Run service URL to call with the service account's ID token. */
+  targetUrl?: string | undefined;
+  /** anthropic: organization the federation rule belongs to. */
+  organizationId?: string | undefined;
+  /** anthropic: federation rule that trusts the Worker. */
+  federationRuleId?: string | undefined;
+  /** anthropic, openai: service account the token is issued for. */
+  serviceAccountId?: string | undefined;
+  /** anthropic: workspace to scope the token to. */
+  workspaceId?: string | undefined;
+  /** openai: identity provider that trusts the Worker. */
+  identityProviderId?: string | undefined;
+  type: PutDispatchNamespaceScriptBindingFederatedCredentialType;
+}
+export type PutDispatchNamespaceScriptBindingOidcTokenAlg = "ES256" | "RS256";
+export type PutDispatchNamespaceScriptBindingOidcTokenType = "oidc_token";
+export interface PutDispatchNamespaceScriptBindingOidcToken {
+  name: string;
+  /** The `aud` of every token the binding issues: 1 to 2048 printable ASCII characters, no whitespace. */
+  audience: string;
+  /** The JWS algorithm that signs the tokens. Defaults to ES256. */
+  alg?: PutDispatchNamespaceScriptBindingOidcTokenAlg | (string & {}) | undefined;
+  type: PutDispatchNamespaceScriptBindingOidcTokenType;
+}
 export type PutDispatchNamespaceScriptBinding =
   | PutDispatchNamespaceScriptBindingAi
   | PutDispatchNamespaceScriptBindingAiSearch
@@ -2626,7 +2710,9 @@ export type PutDispatchNamespaceScriptBinding =
   | PutDispatchNamespaceScriptBindingWorkerLoader
   | PutDispatchNamespaceScriptBindingArtifacts
   | PutDispatchNamespaceScriptBindingStream
-  | PutDispatchNamespaceScriptBindingK2;
+  | PutDispatchNamespaceScriptBindingK2
+  | PutDispatchNamespaceScriptBindingFederatedCredential
+  | PutDispatchNamespaceScriptBindingOidcToken;
 export type PutDispatchNamespaceScriptMetadataBindingsList =
   Array<PutDispatchNamespaceScriptBinding>;
 export type ContainerImageMap = { [key: string]: string | undefined };
@@ -3566,6 +3652,8 @@ export type UpdateDispatchNamespaceScriptError =
   | DurableObjectNamespaceNameInUse
   | DurableObjectExportsOrphaned
   | DurableObjectRenamedToOccupied
+  | ScriptStartupCpuLimitExceeded
+  | ScriptStartupError
   | CloudflareOpError;
 /** Upload Workers for Platforms Script Upload Worker code and configuration to a Workers for Platforms dispatch namespace. For ES module and other module-based Workers, use `multipart/form-data` with a JSON `metadata` part whose `main_module` field names the entrypoint file. Upload each module as a separate file part; JavaScript ES module parts use the `application/javascript+module` content type. Raw `application/javascript` and `text/javascript` request bodies accept only legacy service-worker syntax using `addEventListener`. They do not accept ES module syntax such as `export default`. To upload a module Worker, use the multipart request format instead. Learn more about multipart metadata in the [documentation](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/). */
 export const updateDispatchNamespaceScript: API.OperationMethod<
@@ -3574,8 +3662,8 @@ export const updateDispatchNamespaceScript: API.OperationMethod<
   UpdateDispatchNamespaceScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1354, __c42, 10) as any as S.Schema<UpdateDispatchNamespaceScriptRequest>,
-  output: __S(1355, __c42, 11) as any as S.Schema<UpdateDispatchNamespaceScriptResponse>,
+  input: __S(1356, __c42, 12) as any as S.Schema<UpdateDispatchNamespaceScriptRequest>,
+  output: __S(1357, __c42, 13) as any as S.Schema<UpdateDispatchNamespaceScriptResponse>,
   errors: [
     DispatchNamespaceNotFound,
     Forbidden,
@@ -3593,6 +3681,8 @@ export const updateDispatchNamespaceScript: API.OperationMethod<
     DurableObjectNamespaceNameInUse,
     DurableObjectExportsOrphaned,
     DurableObjectRenamedToOccupied,
+    ScriptStartupCpuLimitExceeded,
+    ScriptStartupError,
   ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5433,6 +5523,36 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptBindingVpcNetwork" });
     case 19:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          provider: S.String,
+          audience: S.optional(S.String),
+          roleArn: S.optional(S.String.pipe(T.Body("role_arn"))),
+          region: S.optional(S.String),
+          workloadIdentityProvider: S.optional(S.String.pipe(T.Body("workload_identity_provider"))),
+          serviceAccount: S.optional(S.String.pipe(T.Body("service_account"))),
+          scopes: S.optional(__S(288, __c9, 0)),
+          subject: S.optional(S.String),
+          targetUrl: S.optional(S.String.pipe(T.Body("target_url"))),
+          organizationId: S.optional(S.String.pipe(T.Body("organization_id"))),
+          federationRuleId: S.optional(S.String.pipe(T.Body("federation_rule_id"))),
+          serviceAccountId: S.optional(S.String.pipe(T.Body("service_account_id"))),
+          workspaceId: S.optional(S.String.pipe(T.Body("workspace_id"))),
+          identityProviderId: S.optional(S.String.pipe(T.Body("identity_provider_id"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutDispatchNamespaceScriptBindingFederatedCredential" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          audience: S.String,
+          alg: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutDispatchNamespaceScriptBindingOidcToken" });
+    case 21:
       return S.Union([
         __S(97, __c3, 1),
         __S(1316, __c41, 4),
@@ -5473,10 +5593,12 @@ function __c41(j: number): any {
         __S(704, __c22, 0),
         __S(97, __c3, 1),
         __S(715, __c22, 11),
+        __S(1331, __c41, 19),
+        __S(1332, __c41, 20),
       ]);
-    case 20:
-      return S.Array(__S(1331, __c41, 19));
-    case 21:
+    case 22:
+      return S.Array(__S(1333, __c41, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
@@ -5484,16 +5606,16 @@ function __c41(j: number): any {
           images: S.optional(__S(512, __c16, 0).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptContainer" });
-    case 22:
-      return S.Array(__S(1333, __c41, 21));
-    case 23:
+    case 24:
+      return S.Array(__S(1335, __c41, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           cpuMs: S.optional(S.Number.pipe(T.Body("cpu_ms"))),
           subrequests: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataLimits" });
-    case 24:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           deletedClasses: S.optional(__S(288, __c9, 0).pipe(T.Body("deleted_classes"))),
@@ -5505,9 +5627,9 @@ function __c41(j: number): any {
           transferredClasses: S.optional(__S(771, __c24, 3).pipe(T.Body("transferred_classes"))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptSingleStepMigration" });
-    case 25:
-      return S.Union([__S(1336, __c41, 24), __S(774, __c24, 6)]);
-    case 26:
+    case 27:
+      return S.Union([__S(1338, __c41, 26), __S(774, __c24, 6)]);
+    case 28:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
@@ -5517,7 +5639,7 @@ function __c41(j: number): any {
           persist: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptObservabilityLogs" });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           destinations: S.optional(__S(288, __c9, 0)),
@@ -5527,37 +5649,23 @@ function __c41(j: number): any {
           propagationPolicy: S.optional(S.String.pipe(T.Body("propagation_policy"))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptObservabilityTraces" });
-    case 28:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          logs: S.optional(S.NullOr(__S(1338, __c41, 26))),
-          traces: S.optional(S.NullOr(__S(1339, __c41, 27))),
+          logs: S.optional(S.NullOr(__S(1340, __c41, 28))),
+          traces: S.optional(S.NullOr(__S(1341, __c41, 29))),
           issues: S.optional(__S(640, __c20, 0)),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataObservability" });
-    case 29:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptPlacementSmart" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          region: S.String,
-        }),
-      ).annotate({ identifier: "PutDispatchNamespaceScriptPlacementTargetedRegion" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          hostname: S.String,
-          mode: S.String,
-        }),
-      ).annotate({ identifier: "PutDispatchNamespaceScriptPlacementTargetedHostname" });
   }
 }
 function __c42(j: number): any {
@@ -5565,29 +5673,43 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          mode: S.String,
+          region: S.String,
+        }),
+      ).annotate({ identifier: "PutDispatchNamespaceScriptPlacementTargetedRegion" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.String,
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "PutDispatchNamespaceScriptPlacementTargetedHostname" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           host: S.String,
           mode: S.String,
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptPlacementTargetedHost" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
           target: __S(617, __c19, 9),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptPlacementTargetedList" });
-    case 2:
+    case 4:
       return S.Union([
-        __S(1341, __c41, 29),
+        __S(1343, __c41, 31),
         __S(613, __c19, 5),
         __S(614, __c19, 6),
         __S(615, __c19, 7),
-        __S(1342, __c41, 30),
-        __S(1343, __c41, 31),
         __S(1344, __c42, 0),
         __S(1345, __c42, 1),
+        __S(1346, __c42, 2),
+        __S(1347, __c42, 3),
       ]);
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           service: S.String,
@@ -5595,27 +5717,27 @@ function __c42(j: number): any {
           namespace: S.optional(S.String),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptTailConsumer" });
-    case 4:
-      return S.Array(__S(1347, __c42, 3));
-    case 5:
+    case 6:
+      return S.Array(__S(1349, __c42, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           crossVersionCache: S.optional(S.Boolean.pipe(T.Body("cross_version_cache"))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataCache" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
           maxDelay: S.optional(S.Number.pipe(T.Body("max_delay"))),
         }),
       ).annotate({ identifier: "CodeUpdateStrategy" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          cache: S.optional(__S(1349, __c42, 5)),
+          cache: S.optional(__S(1351, __c42, 7)),
           storage: S.optional(S.String),
           container: S.optional(S.String),
           state: S.optional(S.String),
@@ -5624,38 +5746,38 @@ function __c42(j: number): any {
           transferFrom: S.optional(S.String.pipe(T.Body("transfer_from"))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataExport" });
-    case 8:
-      return S.Record(S.String, __S(1351, __c42, 7));
-    case 9:
+    case 10:
+      return S.Record(S.String, __S(1353, __c42, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           annotations: S.optional(__S(1312, __c41, 0)),
           assets: S.optional(__S(1315, __c41, 3)),
-          bindings: S.optional(__S(1332, __c41, 20)),
+          bindings: S.optional(__S(1334, __c41, 22)),
           bodyPart: S.optional(S.String.pipe(T.Body("body_part"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(__S(288, __c9, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(1334, __c41, 22)),
+          containers: S.optional(__S(1336, __c41, 24)),
           keepAssets: S.optional(S.Boolean.pipe(T.Body("keep_assets"))),
           keepBindings: S.optional(__S(288, __c9, 0).pipe(T.Body("keep_bindings"))),
-          limits: S.optional(__S(1335, __c41, 23)),
+          limits: S.optional(__S(1337, __c41, 25)),
           logpush: S.optional(S.Boolean),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
-          migrations: S.optional(__S(1337, __c41, 25)),
-          observability: S.optional(__S(1340, __c41, 28)),
-          placement: S.optional(__S(1346, __c42, 2)),
+          migrations: S.optional(__S(1339, __c41, 27)),
+          observability: S.optional(__S(1342, __c41, 30)),
+          placement: S.optional(__S(1348, __c42, 4)),
           tags: S.optional(__S(288, __c9, 0)),
-          tailConsumers: S.optional(S.NullOr(__S(1348, __c42, 4)).pipe(T.Body("tail_consumers"))),
+          tailConsumers: S.optional(S.NullOr(__S(1350, __c42, 6)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          cacheOptions: S.optional(__S(1349, __c42, 5).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(__S(1351, __c42, 7).pipe(T.Body("cache_options"))),
           streamingTailConsumers: S.optional(
-            S.NullOr(__S(1348, __c42, 4)).pipe(T.Body("streaming_tail_consumers")),
+            S.NullOr(__S(1350, __c42, 6)).pipe(T.Body("streaming_tail_consumers")),
           ),
-          codeUpdateStrategy: S.optional(__S(1350, __c42, 6).pipe(T.Body("code_update_strategy"))),
-          exports: S.optional(__S(1352, __c42, 8).pipe(T.KeyDictionary({}))),
+          codeUpdateStrategy: S.optional(__S(1352, __c42, 8).pipe(T.Body("code_update_strategy"))),
+          exports: S.optional(__S(1354, __c42, 10).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadata" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -5663,7 +5785,7 @@ function __c42(j: number): any {
           scriptName: S.String.pipe(T.Label("script_name")),
           bindingsInherit: S.optional(S.String.pipe(T.Query("bindings_inherit"))),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
-          metadata: __S(1353, __c42, 9).pipe(
+          metadata: __S(1355, __c42, 11).pipe(
             T.KeyDictionary({
               abrLevel: "abr_level",
               allowedDestinationAddresses: "allowed_destination_addresses",
@@ -5781,7 +5903,7 @@ function __c42(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateDispatchNamespaceScriptRequest" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           cacheOptions: S.optional(S.NullOr(__S(608, __c19, 0)).pipe(T.Body("cache_options"))),

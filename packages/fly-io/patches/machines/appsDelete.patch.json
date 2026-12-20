@@ -1,0 +1,16 @@
+{
+  "description": "Add the force query parameter to appsDelete. Fly's OpenAPI spec omits it, but DELETE /v1/apps/{app_name}?force=true stops the App's running Machines before deleting it; without it Fly holds the DELETE open while any Machine runs.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#AppsDeleteRequest/members/force",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#httpQuery": "force",
+          "smithy.api#documentation": "Stop the App's running Machines first, then delete the App"
+        }
+      }
+    }
+  ]
+}

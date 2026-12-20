@@ -323,8 +323,11 @@ export interface EventMetadataPropertyFilter {
   type?: string | undefined;
   value?: EventMetadataPropertyFilterValue | null | undefined;
 }
-export type DurationType = "duration" | "active_seconds" | "inactive_seconds";
-export type RecordingPropertyFilterKey = DurationType | string;
+export type RecordingPropertyFilterKey =
+  | "duration"
+  | "active_seconds"
+  | "inactive_seconds"
+  | (string & {});
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -1043,7 +1046,7 @@ export interface HogQLQueryModifiers {
   /** Remove provably redundant casts and nullability wrappers (e.g. `toString(String)`, `assumeNotNull(non_nullable)`, dead `ifNull` fallbacks) using inferred expression types */
   typeAwareCastSimplification?: boolean | null | undefined;
   useMaterializedViews?: boolean | null | undefined;
-  /** Read events from the native JSON events table (`true`) or the legacy events table (`false`). When unset, a staff person's tab switch or `ph_new_events_schema` cookie applies, then the project. A project reads the native table once PostHog has moved it there. Before that, it can opt in early by storing `true` here in its project settings. A stored `false` is ignored. */
+  /** Has no effect. Every query reads the events table of its project. The field stays so that requests and saved queries that still send it remain valid. */
   useNewEventsSchema?: boolean | null | undefined;
   usePreaggregatedIntermediateResults?: boolean | null | undefined;
   /** Try to automatically convert HogQL queries to use preaggregated tables at the AST level * */
@@ -1271,6 +1274,8 @@ export interface DataWarehouseSyncWarning {
   data_is_current?: boolean | null | undefined;
   /** Human-readable warning shown to the user */
   message: string;
+  /** ID of the materialized view (saved query) whose stored results the warning describes, used to link to the model. Set only on a view's refresh warning. Null on a warehouse source sync warning. */
+  saved_query_id?: string | null | undefined;
   /** Name of the ExternalDataSchema responsible for syncing the table */
   schema_name: string;
   /** ID of the ExternalDataSource, used to link to its management page. Null for self-managed tables. */
@@ -3549,6 +3554,7 @@ export interface Response2 {
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: Response2WarningsList | null | undefined;
 }
+export type Response3ColumnDescriptionsList = Array<string | null>;
 export type Response3ColumnFormatsList = Array<string | null>;
 export type Response3ColumnsList = Array<unknown>;
 export type Response3ExplainList = Array<string>;
@@ -3644,6 +3650,8 @@ export type Response3WarningsList = Array<Response3WarningsItem>;
 export interface Response3 {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: Response3ColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: Response3ColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -4373,7 +4381,7 @@ export interface Response15 {
   warnings?: Response15WarningsList | null | undefined;
 }
 export type Response16ColumnsList = Array<string>;
-export type AIEventType =
+export type LLMTraceEventEvent =
   | "$ai_generation"
   | "$ai_embedding"
   | "$ai_span"
@@ -4385,8 +4393,8 @@ export type AIEventType =
   | "$ai_trace_summary"
   | "$ai_generation_summary"
   | "$ai_trace_clusters"
-  | "$ai_generation_clusters";
-export type LLMTraceEventEvent = AIEventType | string;
+  | "$ai_generation_clusters"
+  | (string & {});
 export type LLMTraceEventPropertiesMap = { [key: string]: unknown | undefined };
 export type LLMSentimentMessageScoresMap = { [key: string]: number | undefined };
 export interface LLMSentimentMessage {
@@ -5845,6 +5853,7 @@ export interface HogQLFilters {
   interval?: IntervalType | (string & {}) | null | undefined;
   properties?: HogQLFiltersPropertiesList | null | undefined;
 }
+export type HogQLQueryResponseColumnDescriptionsList = Array<string | null>;
 export type HogQLQueryResponseColumnFormatsList = Array<string | null>;
 export type HogQLQueryResponseColumnsList = Array<unknown>;
 export type HogQLQueryResponseExplainList = Array<string>;
@@ -5858,6 +5867,8 @@ export type HogQLQueryResponseWarningsList = Array<HogQLQueryResponseWarningsIte
 export interface HogQLQueryResponse {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: HogQLQueryResponseColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: HogQLQueryResponseColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -7011,8 +7022,7 @@ export interface IntegrationFilter {
   /** Selected integration source IDs to filter by (e.g., table IDs or source map IDs) */
   integrationSourceIds?: IntegrationFilterIntegrationSourceIdsList | null | undefined;
 }
-export type MarketingAnalyticsOrderByEnum = "ASC" | "DESC";
-export type MarketingAnalyticsTableQueryOrderByItemItem = string | MarketingAnalyticsOrderByEnum;
+export type MarketingAnalyticsTableQueryOrderByItemItem = "ASC" | "DESC" | (string & {});
 export type MarketingAnalyticsTableQueryOrderByItemList =
   Array<MarketingAnalyticsTableQueryOrderByItemItem>;
 export type MarketingAnalyticsTableQueryOrderByList =
@@ -7309,7 +7319,13 @@ export interface ErrorTrackingQueryResponse {
   warnings?: ErrorTrackingQueryResponseWarningsList | null | undefined;
 }
 /** Filter by issue status. */
-export type ErrorTrackingQueryStatus = ErrorTrackingIssueStatus | string;
+export type ErrorTrackingQueryStatus =
+  | "archived"
+  | "active"
+  | "resolved"
+  | "pending_release"
+  | "suppressed"
+  | (string & {});
 export interface ErrorTrackingQuery {
   assignee?: ErrorTrackingIssueAssignee | null | undefined;
   /** Date range to filter results. */
@@ -7570,6 +7586,8 @@ export interface TraceQuery {
   dateRange?: DateRange | null | undefined;
   /** Return only the earliest events of the trace by timestamp. The latency, token and cost totals still cover every matching event. Leave unset to return every event. */
   eventsLimit?: number | null | undefined;
+  /** Skip this many of the earliest events before `eventsLimit` applies, to read a long trace page by page. With `hasMore` true, the next page starts at `eventsOffset + eventsLimit`. */
+  eventsOffset?: number | null | undefined;
   /** Include stored sentiment evaluation results for the trace and its generations. */
   includeSentiment?: boolean | null | undefined;
   kind?: string | undefined;
@@ -8590,31 +8608,12 @@ export interface BIVisualizationNode {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
-export type HogQueryResponseBytecodeList = Array<unknown>;
-export type HogQueryResponseColoredBytecodeList = Array<unknown>;
-export interface HogQueryResponse {
-  bytecode?: HogQueryResponseBytecodeList | null | undefined;
-  coloredBytecode?: HogQueryResponseColoredBytecodeList | null | undefined;
-  results?: unknown | undefined;
-  stdout?: string | null | undefined;
-}
-export interface HogQuery {
-  code?: string | null | undefined;
-  kind?: string | undefined;
-  /** Modifiers used when performing the query */
-  modifiers?: HogQLQueryModifiers | null | undefined;
-  response?: HogQueryResponse | null | undefined;
-  tags?: QueryLogTags | null | undefined;
-  /** version of the node, used for schema migrations */
-  version?: number | null | undefined;
-}
-/** The query definition for this insight. The `kind` field determines the query type: - `InsightVizNode` -- product analytics (trends, funnels, retention, paths, stickiness, lifecycle) - `DataVisualizationNode` -- SQL insights using HogQL - `BIVisualizationNode` -- business intelligence worksheets with a HogQL source - `DataTableNode` -- raw data tables - `HogQuery` -- Hog language queries */
+/** The query definition for this insight. The `kind` field determines the query type: - `InsightVizNode` -- product analytics (trends, funnels, retention, paths, stickiness, lifecycle) - `DataVisualizationNode` -- SQL insights using HogQL - `BIVisualizationNode` -- business intelligence worksheets with a HogQL source - `DataTableNode` -- raw data tables */
 export type InsightQuerySchema =
   | InsightVizNode
   | DataTableNode
   | DataVisualizationNode
-  | BIVisualizationNode
-  | HogQuery;
+  | BIVisualizationNode;
 /** DEPRECATED. Will be removed in a future release. Use dashboard_tiles instead. A dashboard ID for each of the dashboards that this insight is displayed on. This field is omitted from session-authenticated responses unless `include_dashboards=true` is passed. Once opt-in enforcement is enabled, API-token callers (personal API keys, OAuth) must opt in the same way. Do not rely on it being present. */
 export type CreateInsightRequestDashboardsList = Array<number>;
 export type CreateInsightRequestTagsList = Array<unknown>;
@@ -9053,14 +9052,6 @@ export type StoryChapterRangeList = Array<number>;
 export type StoryConfidenceEnum = "high" | "medium" | "low";
 /** The query that shows the fact. The page links to it. */
 export type StoryEvidenceQueryMap = { [key: string]: unknown | undefined };
-/** * `query-trends` - Trends * `query-funnel` - Funnel * `query-retention` - Retention * `query-stickiness` - Stickiness * `query-paths` - Paths * `query-lifecycle` - Lifecycle */
-export type StoryEvidenceQueryToolEnum =
-  | "query-trends"
-  | "query-funnel"
-  | "query-retention"
-  | "query-stickiness"
-  | "query-paths"
-  | "query-lifecycle";
 /** * `line` - Line * `bar` - Bar */
 export type StoryEvidenceChartTypeEnum = "line" | "bar";
 /** The x-axis points. */
@@ -9098,8 +9089,8 @@ export interface StoryEvidence {
   insightShortId?: string | null | undefined;
   /** A link to the GitHub pull request or commit behind the fact. No other links are accepted. */
   url?: string | null | undefined;
-  /** The MCP query tool that can redraw `query`. The page redraws the query only when this is set. * `query-trends` - Trends * `query-funnel` - Funnel * `query-retention` - Retention * `query-stickiness` - Stickiness * `query-paths` - Paths * `query-lifecycle` - Lifecycle */
-  queryTool?: StoryEvidenceQueryToolEnum | (string & {}) | null | undefined;
+  /** Whether the page can redraw `query` as an insight. The page redraws the query only when this is true. */
+  redrawable?: boolean | undefined;
   /** The fact drawn as a chart, from its SQL. */
   chart?: StoryEvidenceChart | null | undefined;
 }
@@ -9282,6 +9273,8 @@ export interface Detail {
   name?: string | undefined;
   short_id?: string | undefined;
   type?: string | undefined;
+  /** Scope-specific facts about the change, such as the summary of a feature flag configuration change. Absent when the change has none. */
+  context?: unknown | undefined;
 }
 export interface ActivityLogEntry {
   id?: string | undefined;
@@ -11730,7 +11723,7 @@ function __c35(j: number): any {
           query: S.optional(S.NullOr(__S(800, __c25, 0))),
           insightShortId: S.optional(S.NullOr(S.String)),
           url: S.optional(S.NullOr(S.String)),
-          queryTool: S.optional(S.NullOr(S.String)),
+          redrawable: S.optional(S.Boolean),
           chart: S.optional(S.NullOr(__S(1127, __c35, 7))),
         }),
       ).annotate({ identifier: "StoryEvidence" });
@@ -11935,6 +11928,7 @@ function __c42(j: number): any {
           name: S.optional(S.String),
           short_id: S.optional(S.String),
           type: S.optional(S.String),
+          context: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Detail" });
     case 5:

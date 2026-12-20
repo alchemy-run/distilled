@@ -107,7 +107,8 @@ export type ImageStatus =
   | "READY"
   | "ERROR"
   | "DELETING"
-  | "UPDATING";
+  | "UPDATING"
+  | (string & {});
 export interface GetImageResponse {
   /** ID of the image. */
   id: string;

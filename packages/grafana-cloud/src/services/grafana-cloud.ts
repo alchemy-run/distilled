@@ -8,6 +8,8 @@ import { GrafanaCloudServiceErrors } from "../errors.ts";
 import { paginateCursor, paginatePageNumber } from "../pagination.ts";
 import {
   GrafanaCloudProtocol,
+  GrafanaCloudPublicProtocol,
+  type GrafanaCloudPublicOpContext,
   type GrafanaCloudOpError,
   type GrafanaCloudOpContext,
 } from "../protocol.ts";
@@ -3927,13 +3929,13 @@ export const renewMarketplaceLicense: API.OperationMethod<
   RenewMarketplaceLicenseRequest,
   MarketplaceLicenseRenewalResponse,
   RenewMarketplaceLicenseError,
-  GrafanaCloudOpContext
+  GrafanaCloudPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<RenewMarketplaceLicenseRequest>,
   output: __S(1729, __c54, 1) as any as S.Schema<MarketplaceLicenseRenewalResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
-  protocol: GrafanaCloudProtocol,
+  protocol: GrafanaCloudPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RenewMarketplaceLicense",

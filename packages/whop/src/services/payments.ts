@@ -607,7 +607,7 @@ export interface CreateDirectPaymentRequestVariant {
   billing_type?: CreateDirectPaymentRequestVariantBillingType | (string & {}) | null | undefined;
   /** Currency code for the variant prices. */
   currency: CreateDirectPaymentRequestVariantCurrency | (string & {});
-  /** Variant description. */
+  /** Variant description. Maximum 1000 characters. */
   description?: string | null | undefined;
   /** Days until access expires. */
   expiration_days?: number | null | undefined;
@@ -859,7 +859,7 @@ export interface CreateDirectPaymentRequestPlan {
   billing_period?: number | null | undefined;
   /** Currency code for the variant prices. */
   currency: CreateDirectPaymentRequestPlanCurrency | (string & {});
-  /** Variant description. */
+  /** Variant description. Maximum 1000 characters. */
   description?: string | null | undefined;
   /** Days until access expires. */
   expiration_days?: number | null | undefined;
@@ -1272,6 +1272,26 @@ export interface PaymentInstrument {
   /** The payment method type identifier, e.g. `card`, `klarna`, `apple_pay`. */
   payment_method_type: string;
 }
+export interface PaymentPaymentMethodDetails {
+  /** The issuing bank's currency, as an ISO 4217 code. Null when it is not known. */
+  card_issuer_currency: string | null;
+  /** Whether the card is prepaid. Null when it is not known. */
+  card_prepaid: boolean | null;
+  /** Whether the card's interchange fees are regulated. Null when it is not known. */
+  card_regulated: boolean | null;
+  /** Whether the issuer requires Strong Customer Authentication. Null when it is not known. */
+  card_sca_required: boolean | null;
+  /** The card product segment, such as consumer or commercial. Null when it is not known. */
+  card_segment: string | null;
+  /** Whether 3D Secure shifted fraud liability to the issuer, based on the PARes status and then the electronic commerce indicator for the card network. Null when the result is unknown, such as an unfinished challenge (PARes `C`). */
+  liability_shifted: boolean | null;
+  /** The 3D Secure electronic commerce indicator, such as `05` or `06`. Null when the processor did not return one. */
+  three_ds_electronic_commerce_indicator: string | null;
+  /** The 3D Secure PARes status of the charge, such as `Y` or `N`. Null when the processor did not return one. */
+  three_ds_pares_status: string | null;
+  /** The 3D Secure version of the charge. Null when the processor did not return one. */
+  three_ds_version: string | null;
+}
 /** The different types of payment methods that can be used. */
 export type PaymentMethodTypes =
   | "acss_debit"
@@ -1412,6 +1432,7 @@ export type PaymentMethodTypes =
   | "vipps"
   | "webpay"
   | "wechat_pay"
+  | "wero"
   | "whop_pay"
   | "yape"
   | "zip"
@@ -1436,6 +1457,32 @@ export type PaymentResolutionCenterIneligibleReason =
   | "not_paid"
   | "free"
   | "already_refunded";
+export interface PaymentRiskAnalysis {
+  /** Share of this buyer's charge attempts at this account that succeeded, from 0 to 100. An attempt is a payment at this account whose status is succeeded or failed. Null when this buyer has no such attempt here. Payments at other accounts are not included. */
+  authorization_rate: number | null;
+  /** True when the billing address country and the checkout IP country are the same. Null when either country is unknown. */
+  billing_country_matches_ip: boolean | null;
+  /** IP address Whop captured from the buyer's browser at checkout. Null when the buyer was not present, or when the merchant's server supplied the address. */
+  ip_address: string | null;
+  /** City derived from the checkout IP. Null when it was not resolved. */
+  ip_city: string | null;
+  /** Country derived from the checkout IP, as an ISO 3166-1 alpha-2 code. Null when it was not resolved. */
+  ip_country: string | null;
+  /** Latitude of the checkout IP. Taken from the edge capture when it has one, otherwise from the local IP geolocation file for this browser IP. Null when neither has coordinates. */
+  ip_latitude: number | null;
+  /** Longitude of the checkout IP. Taken from the edge capture when it has one, otherwise from the local IP geolocation file for this browser IP. Null when neither has coordinates. */
+  ip_longitude: number | null;
+  /** Region or state derived from the checkout IP. Null when it was not resolved. */
+  ip_region: string | null;
+  /** How closely this buyer's name matches the local part of their email, from 0 to 1. 1 means the letters and digits are the same string, using edit distance. Computed only from this payment. Null when the payment has no name or no email. */
+  name_email_similarity: number | null;
+  /** How many other buyers at this account paid with the same card as this payment. Capped at 100, which means 100 or more. Buyers at other accounts are not included. */
+  related_customers_count: number | null;
+  /** How many other payments at this account share this customer account or card. Capped at 100, which means 100 or more. Payments at other accounts are not included. */
+  related_payments_count: number | null;
+  /** True when the shipping address country and the checkout IP country are the same. Null when the payment has no shipping address, or when either country is unknown. */
+  shipping_country_matches_ip: boolean | null;
+}
 /** The status of a receipt */
 export type ReceiptStatus =
   | "draft"
@@ -1576,6 +1623,8 @@ export interface Payment {
   checkout_configuration_id: string | null;
   /** The scheme and host of the website where the buyer opened the checkout, such as `https://store.example.com`. Use it to tell apart payments from different websites on one account. Null when the website was not recorded, including for payments made without the buyer present. */
   checkout_origin: string | null;
+  /** The checkout session the buyer paid through, prefixed `chs_`. The `checkout_started` event for that session ends its `id` with this ID. Null when the payment did not come from a checkout session, such as a renewal. */
+  checkout_session_id: string | null;
   /** The checkout experience that produced this payment, such as `embedded_checkout` for a checkout on the account's own website or `off_session` for a subscription renewal. Null when the checkout was not recorded. */
   checkout_surface: PaymentCheckoutSurface | null;
   /** The credential a buyer's surface presents to poll this payment, set its return URL and resume it when the bank asked the customer to authenticate. Only on payments created from a confirmation token or waiting on that authentication, null when you read the payment as its buyer, and always null in list responses -- retrieve the payment for it. */
@@ -1614,7 +1663,7 @@ export interface Payment {
   member_id: string | null;
   /** The membership this payment is billed against, prefixed `mem_`. Null for one-off purchases, or without the member:basic:read permission unless you are the buyer. */
   membership_id: string | null;
-  /** Your own key-value data attached when the payment was created. Null when you read the payment as its buyer. */
+  /** Your own key-value data on the payment, as it is now. You set it when you create the payment and change it with Update Payment. Null when you read the payment as its buyer. */
   metadata: unknown | null;
   /** True for a paid payment with a shipping address, no shipment, and no full refund. Null without the shipment:basic:read permission. */
   missing_tracking: boolean | null;
@@ -1626,6 +1675,8 @@ export interface Payment {
   paid_at: string | null;
   /** The instrument shaped for display: a buyer-facing name, the standard icon set, and when it was a card, the card's brand, last four, issuer identification number, and the network transaction id the account uses for the card. The network transaction id is null when you read the payment as its buyer. */
   payment_instrument: PaymentInstrument | null;
+  /** Card facts for the payment method and the charge's 3D Secure result. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses. */
+  payment_method_details?: PaymentPaymentMethodDetails | undefined;
   /** The stored payment method that was charged, prefixed `payt_`. Null when the method was not saved. */
   payment_method_id: string | null;
   /** The kind of instrument used, for example `card`, `apple_pay`, `klarna`, or `us_bank_account`. */
@@ -1657,6 +1708,8 @@ export interface Payment {
   response_due_at: string | null;
   /** True when the payment can be retried by hand with `POST /payments/{id}/retry`. The payment must be `open` and not paid through an invoice payment link. Its membership must be `active`, `trialing`, or `past_due`, or the payment must be a failed first payment on a `drafted` membership. Its one manual retry must not be used up. A retry can still be refused when the account cannot currently accept payments. */
   retryable: boolean;
+  /** This payment's customer and location risk facts for the account. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses. */
+  risk_analysis?: PaymentRiskAnalysis | undefined;
   /** Whop's published risk index from 0 (lowest) to 100 (highest), including enforced decision floors. This is not a fraud probability. Null when no score is available or you read the payment as its buyer. */
   risk_score: number | null;
   /** Deprecated. Risk score explanations are no longer provided; always null. DEPRECATED: Risk score explanations are no longer provided. Always null. */
@@ -1854,7 +1907,7 @@ export interface CreatePaymentRequestVariant {
   billing_type?: CreatePaymentRequestVariantBillingType | (string & {}) | null | undefined;
   /** Currency code for the variant prices. */
   currency: CreatePaymentRequestVariantCurrency | (string & {});
-  /** Variant description. */
+  /** Variant description. Maximum 1000 characters. */
   description?: string | null | undefined;
   /** Days until access expires. */
   expiration_days?: number | null | undefined;
@@ -2018,7 +2071,7 @@ export interface CreatePaymentRequest {
   line_items?: CreatePaymentRequestLineItemsList | undefined;
   /** The member to charge, prefixed `mber_`. Required with `payment_method_id` unless `confirmation_token` is provided. With a `paypal` `payment_method` it names the buyer instead of `email`, and must belong to a user; omit both to take the buyer from the PayPal account that approves. */
   member_id?: string | null | undefined;
-  /** The order to add this payment to as a one-time add-on, prefixed `mem_`. Only with `member_id` and `payment_method_id`. The membership must belong to the member and be `active`, `trialing` or `completed`. A membership that renews, expires or has no items is not supported yet. Every variant must be one-time, in stock, not free, without `expiration_days`, and priced in the membership's currency. The membership's first paid payment must be less than 24 hours old. Once the payment is paid, each item becomes a line on the membership. An item whose variant the membership already has adds to that line's quantity. The membership's status, renewal dates and payment method do not change. When `shipping_address` is left out, the payment ships to the address of the membership's last paid payment. Cannot be combined with `promo_code`, `promo_code_id`, `affiliate_code` or `quote_id`. */
+  /** The order to add this payment to as a one-time add-on, prefixed `mem_`. Only with `member_id` and `payment_method_id`. The membership must belong to the member and be `active`, `trialing` or `completed`. The membership must have items and no expiration date. If the membership renews, it must charge automatically. Subscriptions with invoices, split payments, a creator affiliate or revenue sharing do not support add-ons. One-time add-ons do not renew. Every variant must be one-time, in stock, not free, without `expiration_days`, and priced in the membership's currency. The membership's first paid payment must be less than 24 hours old. Once the payment is paid, each item becomes a line on the membership. An item whose variant the membership already has adds to that line's quantity. The membership's status, renewal dates and payment method do not change. When `shipping_address` is left out, the payment ships to the address of the membership's last paid payment. Cannot be combined with `promo_code`, `promo_code_id`, `affiliate_code` or `quote_id`. */
   membership_id?: string | null | undefined;
   /** Custom metadata to attach to the payment. */
   metadata?: CreatePaymentRequestMetadataMap | null | undefined;
@@ -2372,6 +2425,7 @@ export type GetPaymentSummaryRequestPaymentMethodsItem =
   | "vipps"
   | "webpay"
   | "wechat_pay"
+  | "wero"
   | "whop_pay"
   | "yape"
   | "zip"
@@ -2841,6 +2895,7 @@ export type ListPaymentsRequestPaymentMethodsItem =
   | "vipps"
   | "webpay"
   | "wechat_pay"
+  | "wero"
   | "whop_pay"
   | "yape"
   | "zip"
@@ -2999,6 +3054,8 @@ export interface RetryPaymentRequest {
 }
 /** The payment's line items. Send every line already on the payment back by `id`. On a paid payment that isn't `card_present`, `variant_id` moves a line to another variant of the same product. The payment must have a `shipping_address`. Lines can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. The new variant must be one-time. It must have the same `initial_price`, `currency`, `application_fee_amount`, `tax_type` and `expiration_days` as the line's variant. When the payment has a promo code, the promo code must apply to both variants or to neither of them. The line keeps the amounts it was charged. The new variant gives up stock for the line's quantity, and the old variant gets that stock back. The membership's items move to the new variant too. A paid payment can't add or remove lines. A paid payment with a refund, a dispute or a shipment can't change its lines. A `card_present` payment taken in the US in USD adds lines with `variant` after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed. */
 export type UpdatePaymentRequestLineItemsList = Array<unknown>;
+/** Changes to the payment's own key-value data, merged key by key: a value sets the key and null removes it. Keys left out are unchanged. At most 50 keys, with keys up to 100 characters and text values up to 500. Keys Whop manages are refused. */
+export type UpdatePaymentRequestMetadataMap = { [key: string]: unknown | null | undefined };
 /** The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. */
 export type UpdatePaymentRequestShippingAddress = CreatePaymentRequestShippingAddress;
 export interface UpdatePaymentRequest {
@@ -3006,6 +3063,8 @@ export interface UpdatePaymentRequest {
   id: string;
   /** The payment's line items. Send every line already on the payment back by `id`. On a paid payment that isn't `card_present`, `variant_id` moves a line to another variant of the same product. The payment must have a `shipping_address`. Lines can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. The new variant must be one-time. It must have the same `initial_price`, `currency`, `application_fee_amount`, `tax_type` and `expiration_days` as the line's variant. When the payment has a promo code, the promo code must apply to both variants or to neither of them. The line keeps the amounts it was charged. The new variant gives up stock for the line's quantity, and the old variant gets that stock back. The membership's items move to the new variant too. A paid payment can't add or remove lines. A paid payment with a refund, a dispute or a shipment can't change its lines. A `card_present` payment taken in the US in USD adds lines with `variant` after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed. */
   line_items?: UpdatePaymentRequestLineItemsList | undefined;
+  /** Changes to the payment's own key-value data, merged key by key: a value sets the key and null removes it. Keys left out are unchanged. At most 50 keys, with keys up to 100 characters and text values up to 500. Keys Whop manages are refused. */
+  metadata?: UpdatePaymentRequestMetadataMap | undefined;
   /** Where the buyer continues after completing an off-site step. An absolute https URL without credentials, at most 2,048 characters. Only for payments created with a `confirmation_token`, and only until the buyer has returned. Omit it to leave it unchanged. */
   return_url?: string | undefined;
   /** The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. */
@@ -3081,7 +3140,7 @@ export const createDirectPayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(552, __c17, 8) as any as S.Schema<CreateDirectPaymentRequest>,
-  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
+  output: __S(663, __c20, 23) as any as S.Schema<Payment>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3099,7 +3158,7 @@ export const createPayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(675, __c21, 3) as any as S.Schema<CreatePaymentRequest>,
-  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
+  output: __S(663, __c20, 23) as any as S.Schema<Payment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3135,7 +3194,7 @@ export const getPayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<GetPaymentRequest>,
-  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
+  output: __S(663, __c20, 23) as any as S.Schema<Payment>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3255,7 +3314,7 @@ export const refundPayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<RefundPaymentRequest>,
-  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
+  output: __S(663, __c20, 23) as any as S.Schema<Payment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3291,7 +3350,7 @@ export const retryPayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<RetryPaymentRequest>,
-  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
+  output: __S(663, __c20, 23) as any as S.Schema<Payment>,
   errors: [NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3301,15 +3360,15 @@ export const retryPayment: API.OperationMethod<
 }));
 
 export type UpdatePaymentError = BadRequest | Forbidden | NotFound | WhopOpError;
-/** Update Payment Updates a payment's `shipping_address`, `return_url` or `line_items`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment. */
+/** Update Payment Updates a payment's `shipping_address`, `return_url`, `line_items` or `metadata`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment. An in-person payment that the reader has not collected adds new text `metadata` keys, such as the file of the buyer's signature, with only `payment:charge`. */
 export const updatePayment: API.OperationMethod<
   UpdatePaymentRequest,
   Payment,
   UpdatePaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<UpdatePaymentRequest>,
-  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
+  input: __S(321, __c10, 1) as any as S.Schema<UpdatePaymentRequest>,
+  output: __S(663, __c20, 23) as any as S.Schema<Payment>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3345,7 +3404,7 @@ export const voidPayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<VoidPaymentRequest>,
-  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
+  output: __S(663, __c20, 23) as any as S.Schema<Payment>,
   errors: [NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3595,7 +3654,7 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/payments", code: 200 })),
       ).annotate({ identifier: "ListPaymentsRequest" });
     case 1:
-      return S.Array(__S(661, __c20, 21));
+      return S.Array(__S(663, __c20, 23));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3663,10 +3722,13 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           line_items: S.optional(__S(705, __c22, 1)),
+          metadata: S.optional(__S(320, __c10, 0)),
           return_url: S.optional(S.String),
           shipping_address: S.optional(S.NullOr(__S(704, __c22, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/payments/{id}", code: 200 })),
@@ -4044,14 +4106,45 @@ function __c20(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          card_issuer_currency: S.NullOr(S.String),
+          card_prepaid: S.NullOr(S.Boolean),
+          card_regulated: S.NullOr(S.Boolean),
+          card_sca_required: S.NullOr(S.Boolean),
+          card_segment: S.NullOr(S.String),
+          liability_shifted: S.NullOr(S.Boolean),
+          three_ds_electronic_commerce_indicator: S.NullOr(S.String),
+          three_ds_pares_status: S.NullOr(S.String),
+          three_ds_version: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "PaymentPaymentMethodDetails" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           action: S.String,
           id: S.String,
           name: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PaymentRuleMatch" });
-    case 12:
-      return S.Array(__S(651, __c20, 11));
     case 13:
+      return S.Array(__S(652, __c20, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          authorization_rate: S.NullOr(S.Number),
+          billing_country_matches_ip: S.NullOr(S.Boolean),
+          ip_address: S.NullOr(S.String),
+          ip_city: S.NullOr(S.String),
+          ip_country: S.NullOr(S.String),
+          ip_latitude: S.NullOr(S.Number),
+          ip_longitude: S.NullOr(S.Number),
+          ip_region: S.NullOr(S.String),
+          name_email_similarity: S.NullOr(S.Number),
+          related_customers_count: S.NullOr(S.Number),
+          related_payments_count: S.NullOr(S.Number),
+          shipping_country_matches_ip: S.NullOr(S.Boolean),
+        }),
+      ).annotate({ identifier: "PaymentRiskAnalysis" });
+    case 15:
       return S.suspend(() =>
         S.Struct({
           amount: __S(608, __c19, 0),
@@ -4063,44 +4156,44 @@ function __c20(j: number): any {
           taxable_amount: __S(608, __c19, 0),
         }),
       ).annotate({ identifier: "PaymentTaxJurisdiction" });
-    case 14:
-      return S.Array(__S(653, __c20, 13));
-    case 15:
+    case 16:
+      return S.Array(__S(655, __c20, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           amount: S.NullOr(__S(608, __c19, 0)),
           behavior: S.NullOr(S.String),
-          breakdown: S.NullOr(__S(654, __c20, 14)),
+          breakdown: S.NullOr(__S(656, __c20, 16)),
           charged_amount: S.NullOr(__S(608, __c19, 0)),
           presentment_amount: S.NullOr(__S(608, __c19, 0)),
           refunded_amount: __S(608, __c19, 0),
         }),
       ).annotate({ identifier: "PaymentTax" });
-    case 16:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
         }),
       ).annotate({ identifier: "UserBadge" });
-    case 17:
-      return S.Array(__S(656, __c20, 16));
-    case 18:
+    case 19:
+      return S.Array(__S(658, __c20, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           url: S.String,
         }),
       ).annotate({ identifier: "UserProfilePicture" });
-    case 19:
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(657, __c20, 17),
+          badges: __S(659, __c20, 19),
           id: S.String,
           name: S.NullOr(S.String),
-          profile_picture: __S(658, __c20, 18),
+          profile_picture: __S(660, __c20, 20),
           username: S.String,
         }),
       ).annotate({ identifier: "UserSummary" });
-    case 20:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           address_line1: S.NullOr(S.String),
@@ -4111,7 +4204,7 @@ function __c20(j: number): any {
           zip_code: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PaymentVerificationChecks" });
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           account_id: S.NullOr(S.String),
@@ -4124,6 +4217,7 @@ function __c20(j: number): any {
           capture_expires_at: S.NullOr(S.String),
           checkout_configuration_id: S.NullOr(S.String),
           checkout_origin: S.NullOr(S.String),
+          checkout_session_id: S.NullOr(S.String),
           checkout_surface: S.NullOr(S.String),
           client_secret: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           created_at: S.String,
@@ -4150,9 +4244,10 @@ function __c20(j: number): any {
           next_payment_attempt_at: S.NullOr(S.String),
           paid_at: S.NullOr(S.String),
           payment_instrument: S.NullOr(__S(650, __c20, 10)),
+          payment_method_details: S.optional(__S(651, __c20, 11)),
           payment_method_id: S.NullOr(S.String),
           payment_method_type: S.NullOr(S.String),
-          payment_rule_matches: __S(652, __c20, 12),
+          payment_rule_matches: __S(653, __c20, 13),
           payments_failed: S.Number,
           presentment_refunded_amount: S.NullOr(__S(608, __c19, 0)),
           presentment_total: S.NullOr(__S(608, __c19, 0)),
@@ -4166,6 +4261,7 @@ function __c20(j: number): any {
           resolution_center_ineligible_reason: S.NullOr(S.String),
           response_due_at: S.NullOr(S.String),
           retryable: S.Boolean,
+          risk_analysis: S.optional(__S(654, __c20, 14)),
           risk_score: S.NullOr(S.Number),
           risk_signals: S.NullOr(S.Unknown),
           settlement_time_at: S.NullOr(S.String),
@@ -4176,15 +4272,15 @@ function __c20(j: number): any {
           substatus: S.String,
           subtotal: S.NullOr(__S(608, __c19, 0)),
           surcharge: S.NullOr(__S(608, __c19, 0)),
-          tax: __S(655, __c20, 15),
+          tax: __S(657, __c20, 17),
           three_ds_verified: S.Boolean,
           total: S.NullOr(__S(608, __c19, 0)),
           updated_at: S.String,
           usd_total: S.NullOr(__S(608, __c19, 0)),
-          user: S.NullOr(__S(659, __c20, 19)),
+          user: S.NullOr(__S(661, __c20, 21)),
           user_agent: S.NullOr(S.String),
           variant_id: S.NullOr(S.String),
-          verification_checks: S.NullOr(__S(660, __c20, 20)),
+          verification_checks: S.NullOr(__S(662, __c20, 22)),
           voidable: S.Boolean,
           wuid: S.NullOr(S.String),
         }),

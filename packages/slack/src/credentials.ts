@@ -13,9 +13,8 @@
  * The header is the same for all of them, so there is no token-type knob.
  *
  * The OAuth exchange methods (`oauth.v2.access`, `openid.connect.token`, ...)
- * authenticate with `client_id`/`client_secret` args instead of a token -- for
- * those, an empty-string token is allowed and the protocol simply omits the
- * Authorization header.
+ * authenticate with `client_id`/`client_secret` args instead of a token, so
+ * they need no `Credentials` layer.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
@@ -73,10 +72,7 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
   ),
 );
 
-/**
- * Convenience layer from a redacted token + optional base URL. Pass an empty
- * token (`""`) for the credential-less OAuth exchange methods.
- */
+/** Convenience layer from a redacted token + optional base URL. */
 export const credentials = (config: {
   readonly token: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;

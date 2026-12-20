@@ -4,7 +4,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { SlackServiceErrors } from "../errors.ts";
-import { SlackProtocol, type SlackOpError, type SlackOpContext } from "../protocol.ts";
+import {
+  SlackProtocol,
+  SlackPublicProtocol,
+  type SlackPublicOpContext,
+  type SlackOpError,
+  type SlackOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -351,31 +357,31 @@ export const oauthAccess: API.OperationMethod<
   OauthAccessRequest,
   OauthAccessResponse,
   OauthAccessError,
-  SlackOpContext
+  SlackPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<OauthAccessRequest>,
   output: __S(40, __c2, 8) as any as S.Schema<OauthAccessResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
-  protocol: SlackProtocol,
+  protocol: SlackPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "OauthAccess",
 }));
 
 export type V2AccessError = SlackOpError;
-/** Exchanges a temporary OAuth verifier code for an access token. Rate limit tier: 5 Method-specific errors (the `error` slug on the SlackError): - `bad_client_secret` -- Value passed for `client_secret` was invalid. - `bad_redirect_uri` -- Value passed for `redirect_uri` did not match the `redirect_uri` in the original request. - `cannot_install_an_org_installed_app` -- Returned when the the org-installed app cannot be installed on a workspace. - `workspace_denied_app` -- Returned when the org-installed app is denied for a workspace the install would add it to, by that workspace or by the org, so it can't be added there. - `invalid_client_id` -- Value passed for `client_id` was invalid. - `invalid_code` -- Value passed for `code` was invalid. - `invalid_grant_type` -- Value passed for `grant_type` was invalid. - `invalid_refresh_token` -- The given refresh token is invalid. - `no_scopes` -- Missing `scope` in the request. - `oauth_authorization_url_mismatch` -- The OAuth flow was initiated on an incorrect version of the authorization url. The flow must be initiated via /oauth/v2/authorize. - `preview_feature_not_available` -- Returned when the API method is not yet available on the team in context. - `user_email_unverified` -- The users email is unverified. - `pkce_not_allowed` -- The app is not allowed to use the PKCE flow. - `invalid_code_verifier` -- The code_verifier is invalid. See https://docs.slack.dev/reference/methods/oauth.v2.access */
+/** Exchanges a temporary OAuth verifier code for an access token. Rate limit tier: 5 Method-specific errors (the `error` slug on the SlackError): - `bad_client_secret` -- Value passed for `client_secret` was invalid. - `bad_redirect_uri` -- Value passed for `redirect_uri` did not match the `redirect_uri` in the original request. - `cannot_install_an_org_installed_app` -- Returned when the the org-installed app cannot be installed on a workspace. - `workspace_denied_app` -- Returned when the org-installed app is denied for a workspace the install would add it to, by that workspace or by the org, so it can't be added there. - `invalid_client_id` -- Value passed for `client_id` was invalid. - `invalid_code` -- Value passed for `code` was invalid. - `invalid_grant_type` -- Value passed for `grant_type` was invalid. - `invalid_refresh_token` -- The given refresh token is invalid. - `no_scopes` -- Missing `scope` in the request. - `oauth_authorization_url_mismatch` -- The OAuth flow was initiated on an incorrect version of the authorization url. The flow must be initiated via /oauth/v2/authorize. - `preview_feature_not_available` -- Returned when the API method is not yet available on the team in context. - `user_email_unverified` -- The users email is unverified. - `pkce_not_allowed` -- The app is not allowed to use the PKCE flow. - `invalid_code_verifier` -- The code_verifier is invalid. - `code_expired` -- Value passed for `code` has expired. Codes are valid for 10 minutes after the user approves the install; start the OAuth flow again to get a new one. See https://docs.slack.dev/reference/methods/oauth.v2.access */
 export const v2Access: API.OperationMethod<
   V2AccessRequest,
   V2AccessResponse,
   V2AccessError,
-  SlackOpContext
+  SlackPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<V2AccessRequest>,
   output: __S(51, __c3, 3) as any as S.Schema<V2AccessResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
-  protocol: SlackProtocol,
+  protocol: SlackPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "V2Access",
@@ -405,13 +411,13 @@ export const v2UserAccess: API.OperationMethod<
   V2UserAccessRequest,
   V2UserAccessResponse,
   V2UserAccessError,
-  SlackOpContext
+  SlackPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<V2UserAccessRequest>,
   output: __S(97, __c6, 1) as any as S.Schema<V2UserAccessResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
-  protocol: SlackProtocol,
+  protocol: SlackPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "V2UserAccess",

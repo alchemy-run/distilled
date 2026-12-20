@@ -13,8 +13,10 @@ export * as T from "./traits.ts";
 export {
   CloudflareProtocol,
   CloudflarePaginatedProtocol,
+  CloudflarePublicProtocol,
   type CloudflareOpError,
   type CloudflareOpContext,
+  type CloudflarePublicOpContext,
 } from "./protocol.ts";
 export { cloudflarePaginate, ResultInfo } from "./pagination.ts";
 export * as Retry from "./retry.ts";

@@ -78,6 +78,7 @@ const boatSpec: SdkSpec = {
     serviceErrors: "BoatServiceErrors",
     protocol: "BoatProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "BoatPublicProtocol", contextType: "BoatPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-boat-dev)",

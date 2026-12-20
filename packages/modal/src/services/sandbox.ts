@@ -72,10 +72,11 @@ export type GPUType =
   | "GPU_TYPE_L4"
   | "GPU_TYPE_H100"
   | "GPU_TYPE_L40S"
-  | "GPU_TYPE_H200";
+  | "GPU_TYPE_H200"
+  | (string & {});
 export interface GPUConfig {
   /** Deprecated, at some point */
-  type?: GPUType | (string & {}) | undefined;
+  type?: GPUType | undefined;
   count?: number | undefined;
   gpuType?: string | undefined;
 }
@@ -101,11 +102,12 @@ export type CloudProvider =
   | "CLOUD_PROVIDER_AWS"
   | "CLOUD_PROVIDER_GCP"
   | "CLOUD_PROVIDER_AUTO"
-  | "CLOUD_PROVIDER_OCI";
+  | "CLOUD_PROVIDER_OCI"
+  | (string & {});
 export interface SharedVolumeMount {
   mountPath?: string | undefined;
   sharedVolumeId?: string | undefined;
-  cloudProvider?: CloudProvider | (string & {}) | undefined;
+  cloudProvider?: CloudProvider | undefined;
 }
 export type SharedVolumeMountList = Array<SharedVolumeMount>;
 export interface S3Mount {
@@ -115,23 +117,24 @@ export interface S3Mount {
   readOnly?: boolean | undefined;
 }
 export type S3MountList = Array<S3Mount>;
-export type CloudBucketMountBucketType = "UNSPECIFIED" | "S3" | "R2" | "GCP";
+export type CloudBucketMountBucketType = "UNSPECIFIED" | "S3" | "R2" | "GCP" | (string & {});
 export type CloudBucketMountMetadataTTLType =
   | "METADATA_TTL_TYPE_UNSPECIFIED"
   | "METADATA_TTL_TYPE_MINIMAL"
-  | "METADATA_TTL_TYPE_INDEFINITE";
+  | "METADATA_TTL_TYPE_INDEFINITE"
+  | (string & {});
 export interface CloudBucketMount {
   bucketName?: string | undefined;
   mountPath?: string | undefined;
   credentialsSecretId?: string | undefined;
   readOnly?: boolean | undefined;
-  bucketType?: CloudBucketMountBucketType | (string & {}) | undefined;
+  bucketType?: CloudBucketMountBucketType | undefined;
   requesterPays?: boolean | undefined;
   bucketEndpointUrl?: string | undefined;
   keyPrefix?: string | undefined;
   oidcAuthRoleArn?: string | undefined;
   forcePathStyle?: boolean | undefined;
-  metadataTtlType?: CloudBucketMountMetadataTTLType | (string & {}) | undefined;
+  metadataTtlType?: CloudBucketMountMetadataTTLType | undefined;
   metadataTtlSeconds?: string | undefined;
 }
 export type CloudBucketMountList = Array<CloudBucketMount>;
@@ -143,7 +146,11 @@ export interface VolumeMount {
   subPath?: string | undefined;
 }
 export type VolumeMountList = Array<VolumeMount>;
-export type PTYInfoPTYType = "PTY_TYPE_UNSPECIFIED" | "PTY_TYPE_FUNCTION" | "PTY_TYPE_SHELL";
+export type PTYInfoPTYType =
+  | "PTY_TYPE_UNSPECIFIED"
+  | "PTY_TYPE_FUNCTION"
+  | "PTY_TYPE_SHELL"
+  | (string & {});
 export interface PTYInfo {
   /** Soon deprecated */
   enabled?: boolean | undefined;
@@ -152,7 +159,7 @@ export interface PTYInfo {
   envTerm?: string | undefined;
   envColorterm?: string | undefined;
   envTermProgram?: string | undefined;
-  ptyType?: PTYInfoPTYType | (string & {}) | undefined;
+  ptyType?: PTYInfoPTYType | undefined;
   noTerminateOnIdleStdin?: boolean | undefined;
 }
 /** Scheduling constraints for Functions and Sandboxes. */
@@ -164,19 +171,28 @@ export interface SchedulerPlacement {
   /** Functions only */
   nonpreemptible?: boolean | undefined;
 }
-export type TunnelType = "TUNNEL_TYPE_UNSPECIFIED" | "TUNNEL_TYPE_H2" | "TUNNEL_TYPE_H3";
+export type TunnelType =
+  | "TUNNEL_TYPE_UNSPECIFIED"
+  | "TUNNEL_TYPE_H2"
+  | "TUNNEL_TYPE_H3"
+  | (string & {});
 export interface PortSpec {
   port?: number | undefined;
   unencrypted?: boolean | undefined;
-  tunnelType?: TunnelType | (string & {}) | undefined;
+  tunnelType?: TunnelType | undefined;
 }
 export type PortSpecList = Array<PortSpec>;
 export interface PortSpecs {
   ports?: PortSpecList | undefined;
 }
-export type NetworkAccessNetworkAccessType = "UNSPECIFIED" | "OPEN" | "BLOCKED" | "ALLOWLIST";
+export type NetworkAccessNetworkAccessType =
+  | "UNSPECIFIED"
+  | "OPEN"
+  | "BLOCKED"
+  | "ALLOWLIST"
+  | (string & {});
 export interface NetworkAccess {
-  networkAccessType?: NetworkAccessNetworkAccessType | (string & {}) | undefined;
+  networkAccessType?: NetworkAccessNetworkAccessType | undefined;
   allowedCidrs?: StringList | undefined;
   allowedDomains?: StringList | undefined;
 }
@@ -217,7 +233,8 @@ export type OutboundPolicyTransport =
   | "TRANSPORT_UNSPECIFIED"
   | "TRANSPORT_ANY"
   | "TRANSPORT_TCP"
-  | "TRANSPORT_UDP";
+  | "TRANSPORT_UDP"
+  | (string & {});
 /** An inclusive range of ports. A single port has start == end. */
 export interface OutboundPolicyPortRange {
   start?: number | undefined;
@@ -239,7 +256,7 @@ export interface OutboundPolicyRedirect {
 /** Traffic to these CIDRs. */
 export interface OutboundPolicyIPRoute {
   /** Unspecified means any transport. */
-  transport?: OutboundPolicyTransport | (string & {}) | undefined;
+  transport?: OutboundPolicyTransport | undefined;
   /** Empty means every port. */
   ports?: OutboundPolicyPortRangeList | undefined;
   cidrs?: StringList | undefined;
@@ -248,7 +265,7 @@ export interface OutboundPolicyIPRoute {
 /** Connections that carry TLS from the first byte to these domains. Never decrypted. */
 export interface OutboundPolicyTLSRoute {
   /** Unspecified means TCP. */
-  transport?: OutboundPolicyTransport | (string & {}) | undefined;
+  transport?: OutboundPolicyTransport | undefined;
   /** Empty means port 443. */
   ports?: OutboundPolicyPortRangeList | undefined;
   /** Supports `*.` wildcard prefixes and a bare `*`. */
@@ -267,7 +284,7 @@ export type OutboundPolicyHeaderReplacementList = Array<OutboundPolicyHeaderRepl
 /** HTTPS connections to these domains. Always decrypted, which requires TLS decryption to be allowed. */
 export interface OutboundPolicyHTTPSRoute {
   /** Unspecified means TCP. */
-  transport?: OutboundPolicyTransport | (string & {}) | undefined;
+  transport?: OutboundPolicyTransport | undefined;
   /** Empty means port 443. */
   ports?: OutboundPolicyPortRangeList | undefined;
   /** Supports `*.` wildcard prefixes and a bare `*`. */
@@ -292,7 +309,10 @@ export interface OutboundPolicy {
   routes?: OutboundPolicyRouteList | undefined;
 }
 /** Layout of the `sub` claim in a sandbox's OIDC identity tokens. Customer trust policies match on the layout, so each value's layout is fixed once released. See server/modal_server/oidc/README.md. */
-export type OidcSubjectVersion = "OIDC_SUBJECT_VERSION_LEGACY" | "OIDC_SUBJECT_VERSION_V2";
+export type OidcSubjectVersion =
+  | "OIDC_SUBJECT_VERSION_LEGACY"
+  | "OIDC_SUBJECT_VERSION_V2"
+  | (string & {});
 export type GPUConfigList = Array<GPUConfig>;
 export interface Sandbox {
   entrypointArgs?: StringList | undefined;
@@ -301,7 +321,7 @@ export interface Sandbox {
   secretIds?: StringList | undefined;
   resources?: Resources | undefined;
   /** Deprecated at some point */
-  cloudProvider?: CloudProvider | (string & {}) | undefined;
+  cloudProvider?: CloudProvider | undefined;
   /** The max lifetime of a sandbox in seconds. */
   timeoutSecs?: number | undefined;
   workdir?: string | undefined;
@@ -364,7 +384,7 @@ export interface Sandbox {
   /** Route-based outbound policy. Mutually exclusive with experimental_outbound_policy (superseded, experimental API) and with any network_access other than OPEN. */
   outboundPolicy?: OutboundPolicy | undefined;
   /** Layout of the `sub` claim in the sandbox's OIDC identity tokens. Values other than those of OidcSubjectVersion are rejected. Sidecars added to a sandbox use the value from the sandbox's create request, and the value on a sidecar's own definition is ignored. */
-  oidcSubjectVersion?: OidcSubjectVersion | (string & {}) | undefined;
+  oidcSubjectVersion?: OidcSubjectVersion | undefined;
   /** How long the Sandbox drains before it stops at its timeout or when idle: it refuses new exec commands and lets running ones finish for up to this long. Only persistent Sandboxes accept it for now. */
   drainTimeoutSecs?: number | undefined;
   /** GPUs the Sandbox may run on, in order of preference. When set, `resources.gpu_config` must be one of the entries and every entry must request a GPU. */
@@ -397,7 +417,8 @@ export type GenericResultGenericStatus =
   | "GENERIC_STATUS_IDLE_TIMEOUT"
   | "GENERIC_STATUS_MEMORY_MANAGER_EVICTION"
   | "GENERIC_STATUS_MEMORY_THRASHING_EVICTION"
-  | "GENERIC_STATUS_KERNEL_OOM_KILL";
+  | "GENERIC_STATUS_KERNEL_OOM_KILL"
+  | (string & {});
 /** Used for both tasks and function outputs */
 export interface GenericResult {
   /** Status of the task or function output. */
@@ -445,6 +466,10 @@ export interface GetSandboxSnapshotFsAsyncRequest {
   imageId?: string | undefined;
   timeout?: number | undefined;
 }
+/** CPU architecture an image is built for and must run on. */
+export type Arch = "ARCH_UNSPECIFIED" | "ARCH_X86_64" | "ARCH_AARCH64" | (string & {});
+/** OS that an image is built for and runs on. */
+export type Os = "OS_UNSPECIFIED" | "OS_LINUX" | "OS_WINDOWS_SERVER" | "OS_DARWIN" | (string & {});
 export interface ImageMetadata {
   /** The output of `python -VV. Not set if missing */
   pythonVersionInfo?: string | undefined;
@@ -460,6 +485,10 @@ export interface ImageMetadata {
   entrypoint: StringList;
   /** The image's CMD: the default arguments to the entrypoint when a container is started without any, including a CMD inherited from a base image. Empty if unset. */
   cmd: StringList;
+  /** CPU architecture the image runs on. ARCH_UNSPECIFIED means x86_64. */
+  arch: Arch;
+  /** Operating system the image runs. OS_UNSPECIFIED means Linux. */
+  os: Os;
 }
 export interface GetSandboxSnapshotFsAsyncResponse {
   imageId: string;
@@ -484,7 +513,8 @@ export type TaskSnapshotBehavior =
   | "TASK_SNAPSHOT_BEHAVIOR_UNSPECIFIED"
   | "TASK_SNAPSHOT_BEHAVIOR_SNAPSHOT"
   | "TASK_SNAPSHOT_BEHAVIOR_RESTORE"
-  | "TASK_SNAPSHOT_BEHAVIOR_NONE";
+  | "TASK_SNAPSHOT_BEHAVIOR_NONE"
+  | (string & {});
 export interface TaskInfo {
   id: string;
   /** For Function containers, this corresponds to the "ready" time, after startup phase */
@@ -529,7 +559,8 @@ export type SandboxStatusState =
   | "STATE_STARTING"
   | "STATE_READY"
   | "STATE_TERMINATING"
-  | "STATE_TERMINATED";
+  | "STATE_TERMINATED"
+  | (string & {});
 export type SandboxStatusStateList = Array<SandboxStatusState>;
 export type SandboxStatusTerminationReason =
   | "TERMINATION_REASON_UNSPECIFIED"
@@ -547,7 +578,8 @@ export type SandboxStatusTerminationReason =
   | "TERMINATION_REASON_SECURITY_POLICY"
   | "TERMINATION_REASON_SPEND_LIMIT"
   | "TERMINATION_REASON_APP_STOPPED"
-  | "TERMINATION_REASON_SCHEDULING_TIMEOUT";
+  | "TERMINATION_REASON_SCHEDULING_TIMEOUT"
+  | (string & {});
 export type SandboxStatusTerminationReasonList = Array<SandboxStatusTerminationReason>;
 /** The public-facing Sandbox Status taxonomy. Computed server-side from the task's lifecycle timestamps and its TaskTerminationReason; clients should never reconstruct it themselves. New states/reasons carry their older classification in the *_fallbacks lists so older clients keep working. */
 export interface SandboxStatus {
@@ -599,14 +631,12 @@ export interface ListSandboxResponse {
 export type RestoreSandboxRequestSandboxNameOverrideType =
   | "SANDBOX_NAME_OVERRIDE_TYPE_UNSPECIFIED"
   | "SANDBOX_NAME_OVERRIDE_TYPE_NONE"
-  | "SANDBOX_NAME_OVERRIDE_TYPE_STRING";
+  | "SANDBOX_NAME_OVERRIDE_TYPE_STRING"
+  | (string & {});
 export interface RestoreSandboxRequest {
   snapshotId?: string | undefined;
   sandboxNameOverride?: string | undefined;
-  sandboxNameOverrideType?:
-    | RestoreSandboxRequestSandboxNameOverrideType
-    | (string & {})
-    | undefined;
+  sandboxNameOverrideType?: RestoreSandboxRequestSandboxNameOverrideType | undefined;
   /** For internal debugging use only. */
   workerId?: string | undefined;
   replaceVolumeMounts?: boolean | undefined;
@@ -744,19 +774,21 @@ export type SandboxEventType =
   | "SANDBOX_EVENT_TYPE_UNSPECIFIED"
   | "SANDBOX_EVENT_TYPE_EXEC"
   | "SANDBOX_EVENT_TYPE_TCP"
-  | "SANDBOX_EVENT_TYPE_HTTP";
+  | "SANDBOX_EVENT_TYPE_HTTP"
+  | (string & {});
 export type SandboxEventState =
   | "SANDBOX_EVENT_STATE_UNSPECIFIED"
   | "SANDBOX_EVENT_STATE_IN_PROGRESS"
-  | "SANDBOX_EVENT_STATE_COMPLETED";
+  | "SANDBOX_EVENT_STATE_COMPLETED"
+  | (string & {});
 export interface SandboxGetEventsRequest {
   sandboxId?: string | undefined;
   tail?: SandboxGetEventsRequestTail | undefined;
   range?: SandboxGetEventsRequestRange | undefined;
   /** Unspecified means all types. */
-  eventType?: SandboxEventType | (string & {}) | undefined;
+  eventType?: SandboxEventType | undefined;
   /** Unspecified means any state. */
-  state?: SandboxEventState | (string & {}) | undefined;
+  state?: SandboxEventState | undefined;
   /** Range queries only; from a previous response's next_page_token. */
   pageToken?: string | undefined;
 }
@@ -820,7 +852,8 @@ export type SandboxGetExitSnapshotResponseErrorCode =
   | "ERROR_CODE_UNSPECIFIED"
   | "ERROR_CODE_TIMEOUT"
   | "ERROR_CODE_INTERNAL"
-  | "ERROR_CODE_FILESYSTEM_INCONSISTENT";
+  | "ERROR_CODE_FILESYSTEM_INCONSISTENT"
+  | (string & {});
 export interface SandboxGetExitSnapshotResponseError {
   errorCode: SandboxGetExitSnapshotResponseErrorCode;
   message: string;
@@ -865,10 +898,11 @@ export type FileDescriptor =
   | "FILE_DESCRIPTOR_UNSPECIFIED"
   | "FILE_DESCRIPTOR_STDOUT"
   | "FILE_DESCRIPTOR_STDERR"
-  | "FILE_DESCRIPTOR_INFO";
+  | "FILE_DESCRIPTOR_INFO"
+  | (string & {});
 export interface SandboxGetLogsRequest {
   sandboxId?: string | undefined;
-  fileDescriptor?: FileDescriptor | (string & {}) | undefined;
+  fileDescriptor?: FileDescriptor | undefined;
   timeout?: number | undefined;
   lastEntryId?: string | undefined;
 }
@@ -884,8 +918,9 @@ export type TaskState =
   | "TASK_STATE_IDLE"
   | "TASK_STATE_PREEMPTIBLE"
   | "TASK_STATE_PREEMPTED"
-  | "TASK_STATE_LOADING_CHECKPOINT_IMAGE";
-export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED";
+  | "TASK_STATE_LOADING_CHECKPOINT_IMAGE"
+  | (string & {});
+export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED" | (string & {});
 export interface TaskProgress {
   len: string;
   pos: string;
@@ -1109,10 +1144,7 @@ export interface SandboxListV2Response {
 export interface SandboxRestoreV2Request {
   snapshotId?: string | undefined;
   sandboxNameOverride?: string | undefined;
-  sandboxNameOverrideType?:
-    | RestoreSandboxRequestSandboxNameOverrideType
-    | (string & {})
-    | undefined;
+  sandboxNameOverrideType?: RestoreSandboxRequestSandboxNameOverrideType | undefined;
   /** For internal debugging use only. */
   workerId?: string | undefined;
 }
@@ -3535,6 +3567,8 @@ function __c64(j: number): any {
           imageBuilderVersion: S.optional(S.String),
           entrypoint: __S(608, __c19, 0),
           cmd: __S(608, __c19, 0),
+          arch: S.String,
+          os: S.String,
         }),
       ).annotate({ identifier: "ImageMetadata" });
     case 1:

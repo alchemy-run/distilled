@@ -954,11 +954,33 @@ export interface CapabilityConfiguration {
 export type AssociationCapabilities = {
   [key in CapabilityType]?: CapabilityConfiguration | undefined;
 };
+export type NotificationDeliveryStatus = "ENABLED" | "DISABLED" | (string & {});
+export type NotificationFilterPriority =
+  | "CRITICAL"
+  | "HIGH"
+  | "MEDIUM"
+  | "LOW"
+  | "MINIMAL"
+  | (string & {});
+export type NotificationFilterPriorityList = NotificationFilterPriority[];
+export type NotificationFilterAssociationIdList = string[];
+export type NotificationFilterTriageOutcome = "LINKED" | "SKIPPED" | (string & {});
+export type NotificationFilterTriageOutcomeList = NotificationFilterTriageOutcome[];
+export interface NotificationFilter {
+  priorities?: NotificationFilterPriority[] | undefined;
+  sourceAssociationIds?: string[] | undefined;
+  excludedTriageOutcomes?: NotificationFilterTriageOutcome[] | undefined;
+}
+export interface NotificationPolicy {
+  delivery?: NotificationDeliveryStatus | undefined;
+  filter?: NotificationFilter | undefined;
+}
 export interface AssociateServiceInput {
   agentSpaceId: string;
   serviceId: string;
   configuration: ServiceConfiguration;
   capabilities?: { [key: string]: CapabilityConfiguration | undefined } | undefined;
+  notificationPolicy?: NotificationPolicy | undefined;
 }
 export interface Association {
   agentSpaceId: string;
@@ -969,6 +991,7 @@ export interface Association {
   serviceId: string;
   configuration: ServiceConfiguration;
   capabilities?: { [key: string]: CapabilityConfiguration | undefined } | undefined;
+  notificationPolicy?: NotificationPolicy | undefined;
 }
 export type WebhookType = "hmac" | "apikey" | "gitlab" | "pagerduty" | (string & {});
 export type WebhookSecret = redacted.Redacted<string>;
@@ -3063,6 +3086,7 @@ export interface UpdateAssociationInput {
   associationId: string;
   configuration: ServiceConfiguration;
   capabilities?: { [key: string]: CapabilityConfiguration | undefined } | undefined;
+  notificationPolicy?: NotificationPolicy | undefined;
 }
 export interface UpdateAssociationOutput {
   association: Association;
@@ -5091,7 +5115,7 @@ export type ListTagsForResourceError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Lists tags for the specified AWS DevOps Agent resource.
+ * Lists tags for the specified AWS Ops Agent resource.
  */
 export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceRequest & RegionInput,
@@ -5303,7 +5327,7 @@ export type TagResourceError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Adds or overwrites tags for the specified AWS DevOps Agent resource.
+ * Adds or overwrites tags for the specified AWS Ops Agent resource.
  */
 export const tagResource: API.OperationMethod<
   TagResourceRequest & RegionInput,
@@ -5344,7 +5368,7 @@ export type UntagResourceError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Removes tags from the specified AWS DevOps Agent resource.
+ * Removes tags from the specified AWS Ops Agent resource.
  */
 export const untagResource: API.OperationMethod<
   UntagResourceRequest & RegionInput,
@@ -5918,6 +5942,7 @@ function __c0(j: number): any {
           serviceId: S.String,
           configuration: __S(159, __c4, 31),
           capabilities: S.optional(__S(164, __c5, 4)),
+          notificationPolicy: S.optional(__S(166, __c5, 6)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/agentspaces/{agentSpaceId}/associations" }),
@@ -6191,6 +6216,18 @@ function __c5(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          priorities: S.optional(__S(96, __c3, 0)),
+          sourceAssociationIds: S.optional(__S(32, __c1, 0)),
+          excludedTriageOutcomes: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "NotificationFilter" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({ delivery: S.optional(S.String), filter: S.optional(__S(165, __c5, 5)) }),
+      ).annotate({ identifier: "NotificationPolicy" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           agentSpaceId: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -6199,6 +6236,7 @@ function __c5(j: number): any {
           serviceId: S.String,
           configuration: __S(159, __c4, 31),
           capabilities: S.optional(__S(164, __c5, 4)),
+          notificationPolicy: S.optional(__S(166, __c5, 6)),
         }),
       ).annotate({ identifier: "Association" });
   }
@@ -6217,7 +6255,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GenericWebhook" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ association: __S(165, __c5, 5), webhook: S.optional(__S(192, __c6, 0)) }),
+        S.Struct({ association: __S(167, __c5, 7), webhook: S.optional(__S(192, __c6, 0)) }),
       ).annotate({ identifier: "AssociateServiceOutput" });
   }
 }
@@ -7041,7 +7079,7 @@ function __c45(j: number): any {
         ),
       ).annotate({ identifier: "GetAssociationInput" });
     case 1:
-      return S.suspend(() => S.Struct({ association: __S(165, __c5, 5) })).annotate({
+      return S.suspend(() => S.Struct({ association: __S(167, __c5, 7) })).annotate({
         identifier: "GetAssociationOutput",
       });
   }
@@ -7554,7 +7592,7 @@ function __c61(j: number): any {
         ),
       ).annotate({ identifier: "ListAssociationsInput" });
     case 1:
-      return S.Array(__S(165, __c5, 5));
+      return S.Array(__S(167, __c5, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({ nextToken: S.optional(S.String), associations: __S(1953, __c61, 1) }),
@@ -8556,6 +8594,7 @@ function __c84(j: number): any {
           associationId: S.String.pipe(T.HttpLabel("associationId")),
           configuration: __S(159, __c4, 31),
           capabilities: S.optional(__S(164, __c5, 4)),
+          notificationPolicy: S.optional(__S(166, __c5, 6)),
         }).pipe(
           T.all(
             T.Http({

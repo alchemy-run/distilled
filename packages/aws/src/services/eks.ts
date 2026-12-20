@@ -266,6 +266,7 @@ export type UpdateType =
   | "VersionRollback"
   | "ControlPlaneComponentConfigUpdate"
   | "CertificateAuthorityUpdate"
+  | "PlatformVersionUpdate"
   | (string & {});
 export type UpdateParamType =
   | "Version"
@@ -328,6 +329,7 @@ export type UpdateParamType =
   | "TrustedCertificateAuthorities"
   | "CertificateAuthorityId"
   | "SigningStatus"
+  | "PreviousPlatformVersion"
   | (string & {});
 export interface UpdateParam {
   type?: UpdateParamType | undefined;

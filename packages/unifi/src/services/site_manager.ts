@@ -185,6 +185,14 @@ export interface GetSDWanConfigRequest {
   /** Unique identifier of the SD-WAN configuration */
   id: string;
 }
+/** Type of SD-WAN config - Currently only supports sdwan-hbsp */
+export type GetSDWanConfigResponseDataType = "sdwan-hbsp";
+/** Variant of SD-WAN configuration */
+export type GetSDWanConfigResponseDataVariant = "distributed" | "failover" | "single";
+export type GetSDWanConfigResponseDataSettingsSpokeToHubTunnelsMode =
+  | "maxResiliency"
+  | "redundant"
+  | "scalable";
 /** Spoke standard settings */
 export interface GetSDWanConfigResponseDataSettingsSpokeStandardSettingsValues {
   /** Example: 'WAN' */
@@ -192,10 +200,11 @@ export interface GetSDWanConfigResponseDataSettingsSpokeStandardSettingsValues {
   /** Use fail over WAN. */
   wanFailover?: boolean | null | undefined;
 }
+export type GetSDWanConfigResponseDataSettingsSpokeToHubRouting = "custom" | "geo";
 /** Advanced settings */
 export interface GetSDWanConfigResponseDataSettings {
   hubsInterconnect?: boolean | null | undefined;
-  spokeToHubTunnelsMode?: unknown | undefined;
+  spokeToHubTunnelsMode?: GetSDWanConfigResponseDataSettingsSpokeToHubTunnelsMode | undefined;
   /** Auto-assigns subnet and routes; otherwise, users enter them manually. */
   spokesAutoScaleAndNatEnabled?: boolean | undefined;
   /** Subnet in CIDR format, Example: 172.16.0.0/12 */
@@ -209,7 +218,7 @@ export interface GetSDWanConfigResponseDataSettings {
     | GetSDWanConfigResponseDataSettingsSpokeStandardSettingsValues
     | null
     | undefined;
-  spokeToHubRouting?: unknown | null | undefined;
+  spokeToHubRouting?: GetSDWanConfigResponseDataSettingsSpokeToHubRouting | null | undefined;
 }
 /** Ids of networks belonging to the hub */
 export type GetSDWanConfigResponseDataHubsItemNetworkIdsList = Array<string>;
@@ -258,9 +267,9 @@ export interface GetSDWanConfigResponseData {
   /** Name of the SD-WAN config */
   name?: string | undefined;
   /** Type of SD-WAN config - Currently only supports sdwan-hbsp */
-  type?: unknown | undefined;
+  type?: GetSDWanConfigResponseDataType | undefined;
   /** Variant of SD-WAN configuration */
-  variant?: unknown | undefined;
+  variant?: GetSDWanConfigResponseDataVariant | undefined;
   /** Advanced settings */
   settings?: GetSDWanConfigResponseDataSettings | undefined;
   hubs?: GetSDWanConfigResponseDataHubsList | undefined;
@@ -358,6 +367,15 @@ export interface GetSDWanConfigStatusResponseDataHubsItemRoutesItem {
 }
 export type GetSDWanConfigStatusResponseDataHubsItemRoutesList =
   Array<GetSDWanConfigStatusResponseDataHubsItemRoutesItem>;
+/** The current status of the hub configuration application. */
+export type GetSDWanConfigStatusResponseDataHubsItemApplyStatus =
+  | "ok"
+  | "creating"
+  | "updating"
+  | "removing"
+  | "createFailed"
+  | "updateFailed"
+  | "removeFailed";
 /** List of hubs in SD-WAN configuration */
 export interface GetSDWanConfigStatusResponseDataHubsItem {
   /** Unique identifier of the hub */
@@ -373,7 +391,7 @@ export interface GetSDWanConfigStatusResponseDataHubsItem {
   networks?: GetSDWanConfigStatusResponseDataHubsItemNetworksList | undefined;
   routes?: GetSDWanConfigStatusResponseDataHubsItemRoutesList | undefined;
   /** The current status of the hub configuration application. */
-  applyStatus?: unknown | undefined;
+  applyStatus?: GetSDWanConfigStatusResponseDataHubsItemApplyStatus | undefined;
 }
 /** List of hubs in SD-WAN configuration */
 export type GetSDWanConfigStatusResponseDataHubsList =
@@ -464,11 +482,16 @@ export interface GetSDWanConfigStatusResponseDataSpokesItemRoutesItem {
 }
 export type GetSDWanConfigStatusResponseDataSpokesItemRoutesList =
   Array<GetSDWanConfigStatusResponseDataSpokesItemRoutesItem>;
+/** The current status of the tunnel connection. */
+export type GetSDWanConfigStatusResponseDataSpokesItemConnectionsItemTunnelsItemStatus =
+  | "connected"
+  | "disconnected"
+  | "pending";
 export interface GetSDWanConfigStatusResponseDataSpokesItemConnectionsItemTunnelsItem {
   spokeWanId?: string | undefined;
   hubWanId?: string | undefined;
   /** The current status of the tunnel connection. */
-  status?: unknown | undefined;
+  status?: GetSDWanConfigStatusResponseDataSpokesItemConnectionsItemTunnelsItemStatus | undefined;
 }
 export type GetSDWanConfigStatusResponseDataSpokesItemConnectionsItemTunnelsList =
   Array<GetSDWanConfigStatusResponseDataSpokesItemConnectionsItemTunnelsItem>;
@@ -478,6 +501,15 @@ export interface GetSDWanConfigStatusResponseDataSpokesItemConnectionsItem {
 }
 export type GetSDWanConfigStatusResponseDataSpokesItemConnectionsList =
   Array<GetSDWanConfigStatusResponseDataSpokesItemConnectionsItem>;
+/** The current status of the hub configuration application. */
+export type GetSDWanConfigStatusResponseDataSpokesItemApplyStatus =
+  | "ok"
+  | "creating"
+  | "updating"
+  | "removing"
+  | "createFailed"
+  | "updateFailed"
+  | "removeFailed";
 /** A list of spokes associated with the SD-WAN config. */
 export interface GetSDWanConfigStatusResponseDataSpokesItem {
   id?: string | undefined;
@@ -493,11 +525,16 @@ export interface GetSDWanConfigStatusResponseDataSpokesItem {
   routes?: GetSDWanConfigStatusResponseDataSpokesItemRoutesList | undefined;
   connections?: GetSDWanConfigStatusResponseDataSpokesItemConnectionsList | undefined;
   /** The current status of the hub configuration application. */
-  applyStatus?: unknown | undefined;
+  applyStatus?: GetSDWanConfigStatusResponseDataSpokesItemApplyStatus | undefined;
 }
 /** A list of spokes associated with the SD-WAN config. */
 export type GetSDWanConfigStatusResponseDataSpokesList =
   Array<GetSDWanConfigStatusResponseDataSpokesItem>;
+/** The status of the configuration generation process. */
+export type GetSDWanConfigStatusResponseDataGenerateStatus =
+  | "OK"
+  | "GENERATING"
+  | "GENERATE_FAILED";
 /** A list of error messages related to the configuration, if any. */
 export type GetSDWanConfigStatusResponseDataErrorsItemMap = { [key: string]: unknown | undefined };
 /** A list of error messages related to the configuration, if any. */
@@ -525,7 +562,7 @@ export interface GetSDWanConfigStatusResponseData {
   /** The timestamp of the last generation of the SD-WAN configuration. */
   lastGeneratedAt?: number | undefined;
   /** The status of the configuration generation process. */
-  generateStatus?: unknown | undefined;
+  generateStatus?: GetSDWanConfigStatusResponseDataGenerateStatus | undefined;
   /** A list of error messages related to the configuration, if any. */
   errors?: GetSDWanConfigStatusResponseDataErrorsList | undefined;
   /** A list of warning messages related to the configuration, if any. */
@@ -638,6 +675,8 @@ export interface ListHostsResponse {
   nextToken?: string | undefined;
 }
 export interface ListSDWanConfigsRequest {}
+/** Type of SD-WAN config - Currently only supports sdwan-hbsp */
+export type ListSDWanConfigsResponseDataItemType = "sdwan-hbsp";
 /** Generic response data, specific schema depends on the endpoint */
 export interface ListSDWanConfigsResponseDataItem {
   /** Unique identifier of the SD-WAN config */
@@ -645,7 +684,7 @@ export interface ListSDWanConfigsResponseDataItem {
   /** Name of the SD-WAN config */
   name?: string | undefined;
   /** Type of SD-WAN config - Currently only supports sdwan-hbsp */
-  type?: unknown | undefined;
+  type?: ListSDWanConfigsResponseDataItemType | undefined;
 }
 /** Generic response data, specific schema depends on the endpoint */
 export type ListSDWanConfigsResponseDataList = Array<ListSDWanConfigsResponseDataItem>;
@@ -758,6 +797,113 @@ export interface QueryISPMetricsResponse {
   /** Request trace identifier */
   traceId?: string | undefined;
 }
+export interface WhoamiRequest {}
+/** API key type. */
+export type WhoamiResponseDataKeyType = "SITE_MANAGER" | "ORG" | "MOBILITY" | "ISP";
+export interface WhoamiResponseDataKey {
+  /** Display id of the calling key. Never the secret. */
+  id?: string | undefined;
+  /** API key type. */
+  type?: WhoamiResponseDataKeyType | undefined;
+  /** Expiry, or null when the key never expires. */
+  expiresAt?: string | null | undefined;
+}
+export interface WhoamiResponseDataPrincipal {
+  /** Owning organization, or null for a personal key. */
+  orgId?: string | null | undefined;
+  /** Owning user, when the key resolves to one. */
+  userId?: string | null | undefined;
+}
+/** Application scopes granted to the key. */
+export type WhoamiResponseDataGrantsAppScopeList = Array<string>;
+/** Console scope. Summarised, not enumerated. */
+export interface WhoamiResponseDataGrantsHosts {
+  /** True when the scope is unrestricted rather than an enumerated set. */
+  wildcard?: boolean | undefined;
+  /** Number of entries. Zero when Wildcard is true, or when nothing is scoped. */
+  count?: number | undefined;
+}
+/** Permission scopes. Enforced only on the Mobility and Carrier surfaces. */
+export type WhoamiResponseDataGrantsScopeList = Array<string>;
+/** Subscriber-group scope of an ISP key. Summarised, not enumerated. */
+export type WhoamiResponseDataGrantsSubscriberGroups = WhoamiResponseDataGrantsHosts;
+/** v1 authorization state. Empty for a v2 key, which reports keyGrants instead. */
+export interface WhoamiResponseDataGrants {
+  /** Application scopes granted to the key. */
+  appScope?: WhoamiResponseDataGrantsAppScopeList | undefined;
+  /** Console scope. Summarised, not enumerated. */
+  hosts?: WhoamiResponseDataGrantsHosts | undefined;
+  /** Permission scopes. Enforced only on the Mobility and Carrier surfaces. */
+  scope?: WhoamiResponseDataGrantsScopeList | undefined;
+  /** Subscriber-group scope of an ISP key. Summarised, not enumerated. */
+  subscriberGroups?: WhoamiResponseDataGrantsHosts | undefined;
+}
+export type WhoamiResponseDataKeyGrantsItemSurface =
+  | "site-manager"
+  | "connector"
+  | "mobility"
+  | "carrier";
+export type WhoamiResponseDataKeyGrantsItemAccess = "read" | "full";
+export type WhoamiResponseDataKeyGrantsItemAppsList = Array<string>;
+/** connector: console scope. Summarised, not enumerated. */
+export type WhoamiResponseDataKeyGrantsItemHosts = WhoamiResponseDataGrantsHosts;
+export type WhoamiResponseDataKeyGrantsItemScopeList = Array<string>;
+/** carrier: subscriber-group scope. Summarised, not enumerated. */
+export type WhoamiResponseDataKeyGrantsItemSubscriberGroups = WhoamiResponseDataGrantsHosts;
+/** Per-surface grants of a v2 key; absent for a v1 key. */
+export interface WhoamiResponseDataKeyGrantsItem {
+  surface?: WhoamiResponseDataKeyGrantsItemSurface | undefined;
+  access?: WhoamiResponseDataKeyGrantsItemAccess | undefined;
+  apps?: WhoamiResponseDataKeyGrantsItemAppsList | undefined;
+  /** connector: console scope. Summarised, not enumerated. */
+  hosts?: WhoamiResponseDataGrantsHosts | null | undefined;
+  scope?: WhoamiResponseDataKeyGrantsItemScopeList | undefined;
+  /** carrier: subscriber-group scope. Summarised, not enumerated. */
+  subscriberGroups?: WhoamiResponseDataGrantsHosts | null | undefined;
+}
+/** Per-surface grants of a v2 key; absent for a v1 key. */
+export type WhoamiResponseDataKeyGrantsList = Array<WhoamiResponseDataKeyGrantsItem>;
+export type WhoamiResponseDataReachItemSurface =
+  | "site-manager"
+  | "connector"
+  | "mobility"
+  | "carrier";
+/** Connector applications this credential may proxy to. */
+export type WhoamiResponseDataReachItemApplicationsList = Array<string>;
+/** Granted Carrier operation scopes. */
+export type WhoamiResponseDataReachItemVerbsList = Array<string>;
+export interface WhoamiResponseDataReachItem {
+  surface?: WhoamiResponseDataReachItemSurface | undefined;
+  /** Whether this credential can reach the surface for at least one operation. */
+  allowed?: boolean | undefined;
+  /** Attributes a refusal to the grant that is missing. May be present alongside allowed=true. An empty value does not mean nothing is refused. */
+  reason?: string | undefined;
+  /** Connector applications this credential may proxy to. */
+  applications?: WhoamiResponseDataReachItemApplicationsList | undefined;
+  /** Granted Carrier operation scopes. */
+  verbs?: WhoamiResponseDataReachItemVerbsList | undefined;
+  /** Whether the read/write axis permits writes. Absent only when not established, i.e. the surface is not reached. */
+  writes?: boolean | null | undefined;
+}
+export type WhoamiResponseDataReachList = Array<WhoamiResponseDataReachItem>;
+/** Generic response data, specific schema depends on the endpoint */
+export interface WhoamiResponseData {
+  key?: WhoamiResponseDataKey | undefined;
+  principal?: WhoamiResponseDataPrincipal | undefined;
+  /** v1 authorization state. Empty for a v2 key, which reports keyGrants instead. */
+  grants?: WhoamiResponseDataGrants | undefined;
+  /** Per-surface grants of a v2 key; absent for a v1 key. */
+  keyGrants?: WhoamiResponseDataKeyGrantsList | undefined;
+  reach?: WhoamiResponseDataReachList | undefined;
+}
+export interface WhoamiResponse {
+  /** Generic response data, specific schema depends on the endpoint */
+  data?: WhoamiResponseData | undefined;
+  /** HTTP status code */
+  httpStatusCode?: number | undefined;
+  /** Request trace identifier */
+  traceId?: string | undefined;
+}
 export interface Error400Body {
   /** Error code from upstream */
   code?: unknown | undefined;
@@ -776,8 +922,8 @@ export const deleteConnector: API.OperationMethod<
   DeleteConnectorError,
   UniFiCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<DeleteConnectorRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<DeleteConnectorResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<DeleteConnectorRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeleteConnectorResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UniFiServiceErrors,
   protocol: UniFiCloudProtocol,
@@ -794,8 +940,8 @@ export const getConnector: API.OperationMethod<
   GetConnectorError,
   UniFiCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<GetConnectorRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<GetConnectorResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetConnectorRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetConnectorResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UniFiServiceErrors,
   protocol: UniFiCloudProtocol,
@@ -812,8 +958,8 @@ export const getHost: API.OperationMethod<
   GetHostError,
   UniFiCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetHostRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<GetHostResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetHostRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<GetHostResponse>,
   errors: [NotFound],
   serviceErrors: UniFiServiceErrors,
   protocol: UniFiCloudProtocol,
@@ -830,8 +976,8 @@ export const getISPMetrics: API.OperationMethod<
   GetISPMetricsError,
   UniFiCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetISPMetricsRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<GetISPMetricsResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetISPMetricsRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<GetISPMetricsResponse>,
   errors: [BadRequest],
   serviceErrors: UniFiServiceErrors,
   protocol: UniFiCloudProtocol,
@@ -848,8 +994,8 @@ export const getSDWanConfig: API.OperationMethod<
   GetSDWanConfigError,
   UniFiCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<GetSDWanConfigRequest>,
-  output: __S(488, __c15, 8) as any as S.Schema<GetSDWanConfigResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetSDWanConfigRequest>,
+  output: __S(520, __c16, 8) as any as S.Schema<GetSDWanConfigResponse>,
   errors: [NotFound],
   serviceErrors: UniFiServiceErrors,
   protocol: UniFiCloudProtocol,
@@ -866,8 +1012,8 @@ export const getSDWanConfigStatus: API.OperationMethod<
   GetSDWanConfigStatusError,
   UniFiCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetSDWanConfigStatusRequest>,
-  output: __S(561, __c17, 17) as any as S.Schema<GetSDWanConfigStatusResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetSDWanConfigStatusRequest>,
+  output: __S(593, __c18, 17) as any as S.Schema<GetSDWanConfigStatusResponse>,
   errors: [NotFound],
   serviceErrors: UniFiServiceErrors,
   protocol: UniFiCloudProtocol,
@@ -885,8 +1031,8 @@ export const listDevices: API.PaginatedOperationMethod<
   UniFiCloudOpContext,
   ListDevicesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<ListDevicesRequest>,
-  output: __S(581, __c18, 5) as any as S.Schema<ListDevicesResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<ListDevicesRequest>,
+  output: __S(613, __c19, 5) as any as S.Schema<ListDevicesResponse>,
   errors: [BadRequest],
   serviceErrors: UniFiServiceErrors,
   protocol: UniFiCloudProtocol,
@@ -978,7 +1124,7 @@ export const patchConnector: API.OperationMethod<
   UniFiCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<PatchConnectorRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<PatchConnectorResponse>,
+  output: __S(320, __c10, 0) as any as S.Schema<PatchConnectorResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UniFiServiceErrors,
   protocol: UniFiCloudProtocol,
@@ -996,7 +1142,7 @@ export const postConnector: API.OperationMethod<
   UniFiCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<PostConnectorRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<PostConnectorResponse>,
+  output: __S(320, __c10, 0) as any as S.Schema<PostConnectorResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UniFiServiceErrors,
   protocol: UniFiCloudProtocol,
@@ -1014,7 +1160,7 @@ export const putConnector: API.OperationMethod<
   UniFiCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<PutConnectorRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<PutConnectorResponse>,
+  output: __S(320, __c10, 0) as any as S.Schema<PutConnectorResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UniFiServiceErrors,
   protocol: UniFiCloudProtocol,
@@ -1041,6 +1187,24 @@ export const queryISPMetrics: API.OperationMethod<
   span: "QueryISPMetrics",
 }));
 
+export type WhoamiError = UniFiOpError;
+/** Get API Key Access Returns the calling key's type, owner, granted scopes, and the API surfaces it can actually reach. Requires a valid key but no particular permission, so a caller can always establish what it is allowed to do instead of inferring it from denials. Reports only the credential presented on the request -- it is not a listing of the account's other keys, which remains the SSO-authenticated keys API. The secret itself is never returned. */
+export const whoami: API.OperationMethod<
+  WhoamiRequest,
+  WhoamiResponse,
+  WhoamiError,
+  UniFiCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c8, 0) as any as S.Schema<WhoamiRequest>,
+  output: __S(266, __c8, 10) as any as S.Schema<WhoamiResponse>,
+  errors: [],
+  serviceErrors: UniFiServiceErrors,
+  protocol: UniFiCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "Whoami",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
@@ -1065,7 +1229,7 @@ function __c1(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/hosts", code: 200 })),
       ).annotate({ identifier: "ListHostsRequest" });
     case 1:
-      return S.Array(__S(384, __c12, 0));
+      return S.Array(__S(416, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1089,7 +1253,7 @@ function __c2(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
-          type: S.optional(S.Unknown),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSDWanConfigsResponseDataItem" });
     case 2:
@@ -1197,7 +1361,7 @@ function __c7(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(453, __c14, 5)),
+          metrics: S.optional(__S(485, __c15, 5)),
           message: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
         }),
@@ -1216,6 +1380,89 @@ function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/whoami", code: 200 })),
+      ).annotate({ identifier: "WhoamiRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          type: S.optional(S.String),
+          expiresAt: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "WhoamiResponseDataKey" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          orgId: S.optional(S.NullOr(S.String)),
+          userId: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "WhoamiResponseDataPrincipal" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          wildcard: S.optional(S.Boolean),
+          count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "WhoamiResponseDataGrantsHosts" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          appScope: S.optional(__S(544, __c17, 0)),
+          hosts: S.optional(__S(259, __c8, 3)),
+          scope: S.optional(__S(544, __c17, 0)),
+          subscriberGroups: S.optional(__S(259, __c8, 3)),
+        }),
+      ).annotate({ identifier: "WhoamiResponseDataGrants" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          surface: S.optional(S.String),
+          access: S.optional(S.String),
+          apps: S.optional(__S(544, __c17, 0)),
+          hosts: S.optional(S.NullOr(__S(259, __c8, 3))),
+          scope: S.optional(__S(544, __c17, 0)),
+          subscriberGroups: S.optional(S.NullOr(__S(259, __c8, 3))),
+        }),
+      ).annotate({ identifier: "WhoamiResponseDataKeyGrantsItem" });
+    case 6:
+      return S.Array(__S(261, __c8, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          surface: S.optional(S.String),
+          allowed: S.optional(S.Boolean),
+          reason: S.optional(S.String),
+          applications: S.optional(__S(544, __c17, 0)),
+          verbs: S.optional(__S(544, __c17, 0)),
+          writes: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "WhoamiResponseDataReachItem" });
+    case 8:
+      return S.Array(__S(263, __c8, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(__S(257, __c8, 1)),
+          principal: S.optional(__S(258, __c8, 2)),
+          grants: S.optional(__S(260, __c8, 4)),
+          keyGrants: S.optional(__S(262, __c8, 6)),
+          reach: S.optional(__S(264, __c8, 8)),
+        }),
+      ).annotate({ identifier: "WhoamiResponseData" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(265, __c8, 9)),
+          httpStatusCode: S.optional(S.Number),
+          traceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WhoamiResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
@@ -1225,7 +1472,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteConnectorRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -1233,7 +1480,7 @@ function __c9(j: number): any {
       });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1244,7 +1491,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetConnectorRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1255,14 +1502,14 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(384, __c12, 0)),
+          data: S.optional(__S(416, __c13, 0)),
           httpStatusCode: S.optional(S.Number),
           traceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetHostResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1282,7 +1529,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetHostResponseData" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1296,14 +1543,14 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(453, __c14, 5)),
+          data: S.optional(__S(485, __c15, 5)),
           httpStatusCode: S.optional(S.Number),
           traceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetISPMetricsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1322,33 +1569,33 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          wan: S.optional(__S(448, __c14, 0)),
+          wan: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "GetISPMetricsResponseDataItemPeriodsItemData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(449, __c14, 1)),
+          data: S.optional(__S(481, __c15, 1)),
           metricTime: S.optional(S.String),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetISPMetricsResponseDataItemPeriodsItem" });
     case 3:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(450, __c14, 2)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(482, __c15, 2)));
     case 4:
       return S.suspend(() =>
         S.Struct({
           metricType: S.optional(S.String),
-          periods: S.optional(__S(451, __c14, 3)),
+          periods: S.optional(__S(483, __c15, 3)),
           hostId: S.optional(S.String),
           siteId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetISPMetricsResponseDataItem" });
     case 5:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(452, __c14, 4)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(484, __c15, 4)));
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1367,13 +1614,13 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hubsInterconnect: S.optional(S.NullOr(S.Boolean)),
-          spokeToHubTunnelsMode: S.optional(S.Unknown),
+          spokeToHubTunnelsMode: S.optional(S.String),
           spokesAutoScaleAndNatEnabled: S.optional(S.Boolean),
           spokesAutoScaleAndNatRange: S.optional(S.NullOr(S.String)),
           spokesIsolate: S.optional(S.Boolean),
           spokeStandardSettingsEnabled: S.optional(S.Boolean),
-          spokeStandardSettingsValues: S.optional(S.NullOr(__S(481, __c15, 1))),
-          spokeToHubRouting: S.optional(S.NullOr(S.Unknown)),
+          spokeStandardSettingsValues: S.optional(S.NullOr(__S(513, __c16, 1))),
+          spokeToHubRouting: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetSDWanConfigResponseDataSettings" });
     case 3:
@@ -1382,58 +1629,58 @@ function __c15(j: number): any {
           id: S.optional(S.String),
           hostId: S.optional(S.String),
           siteId: S.optional(S.String),
-          networkIds: S.optional(__S(512, __c16, 0)),
-          routes: S.optional(__S(512, __c16, 0)),
+          networkIds: S.optional(__S(544, __c17, 0)),
+          routes: S.optional(__S(544, __c17, 0)),
           primaryWan: S.optional(S.String),
           wanFailover: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetSDWanConfigResponseDataHubsItem" });
     case 4:
-      return S.Array(__S(483, __c15, 3));
+      return S.Array(__S(515, __c16, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           hostId: S.optional(S.String),
           siteId: S.optional(S.String),
-          networkIds: S.optional(__S(512, __c16, 0)),
-          routes: S.optional(__S(512, __c16, 0)),
+          networkIds: S.optional(__S(544, __c17, 0)),
+          routes: S.optional(__S(544, __c17, 0)),
           primaryWan: S.optional(S.String),
           wanFailover: S.optional(S.Boolean),
-          hubsPriority: S.optional(__S(512, __c16, 0)),
+          hubsPriority: S.optional(__S(544, __c17, 0)),
         }),
       ).annotate({ identifier: "GetSDWanConfigResponseDataSpokesItem" });
     case 6:
-      return S.Array(__S(485, __c15, 5));
+      return S.Array(__S(517, __c16, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
-          type: S.optional(S.Unknown),
-          variant: S.optional(S.Unknown),
-          settings: S.optional(__S(482, __c15, 2)),
-          hubs: S.optional(__S(484, __c15, 4)),
-          spokes: S.optional(__S(486, __c15, 6)),
+          type: S.optional(S.String),
+          variant: S.optional(S.String),
+          settings: S.optional(__S(514, __c16, 2)),
+          hubs: S.optional(__S(516, __c16, 4)),
+          spokes: S.optional(__S(518, __c16, 6)),
         }),
       ).annotate({ identifier: "GetSDWanConfigResponseData" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(487, __c15, 7))),
+          data: S.optional(S.NullOr(__S(519, __c16, 7))),
           httpStatusCode: S.optional(S.Number),
           traceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSDWanConfigResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1444,13 +1691,13 @@ function __c17(j: number): any {
     case 1:
       return S.Record(S.String, S.Unknown);
     case 2:
-      return S.Array(__S(545, __c17, 1));
+      return S.Array(__S(577, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ip: S.optional(S.String),
           latency: S.optional(S.NullOr(S.Number)),
-          internetIssues: S.optional(__S(546, __c17, 2)),
+          internetIssues: S.optional(__S(578, __c18, 2)),
           wanId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSDWanConfigStatusResponseDataHubsItemPrimaryWanStatus" });
@@ -1459,22 +1706,22 @@ function __c17(j: number): any {
         S.Struct({
           networkId: S.optional(S.String),
           name: S.optional(S.String),
-          errors: S.optional(__S(546, __c17, 2)),
-          warnings: S.optional(__S(546, __c17, 2)),
+          errors: S.optional(__S(578, __c18, 2)),
+          warnings: S.optional(__S(578, __c18, 2)),
         }),
       ).annotate({ identifier: "GetSDWanConfigStatusResponseDataHubsItemNetworksItem" });
     case 5:
-      return S.Array(__S(548, __c17, 4));
+      return S.Array(__S(580, __c18, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           routeValue: S.optional(S.String),
-          errors: S.optional(__S(546, __c17, 2)),
-          warnings: S.optional(__S(546, __c17, 2)),
+          errors: S.optional(__S(578, __c18, 2)),
+          warnings: S.optional(__S(578, __c18, 2)),
         }),
       ).annotate({ identifier: "GetSDWanConfigStatusResponseDataHubsItemRoutesItem" });
     case 7:
-      return S.Array(__S(550, __c17, 6));
+      return S.Array(__S(582, __c18, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -1482,39 +1729,39 @@ function __c17(j: number): any {
           hostId: S.optional(S.String),
           siteId: S.optional(S.String),
           name: S.optional(S.String),
-          primaryWanStatus: S.optional(__S(547, __c17, 3)),
-          secondaryWanStatus: S.optional(__S(547, __c17, 3)),
-          errors: S.optional(__S(546, __c17, 2)),
-          warnings: S.optional(__S(546, __c17, 2)),
+          primaryWanStatus: S.optional(__S(579, __c18, 3)),
+          secondaryWanStatus: S.optional(__S(579, __c18, 3)),
+          errors: S.optional(__S(578, __c18, 2)),
+          warnings: S.optional(__S(578, __c18, 2)),
           numberOfTunnelsUsedByOtherFeatures: S.optional(S.Number),
-          networks: S.optional(__S(549, __c17, 5)),
-          routes: S.optional(__S(551, __c17, 7)),
-          applyStatus: S.optional(S.Unknown),
+          networks: S.optional(__S(581, __c18, 5)),
+          routes: S.optional(__S(583, __c18, 7)),
+          applyStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSDWanConfigStatusResponseDataHubsItem" });
     case 9:
-      return S.Array(__S(552, __c17, 8));
+      return S.Array(__S(584, __c18, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           spokeWanId: S.optional(S.String),
           hubWanId: S.optional(S.String),
-          status: S.optional(S.Unknown),
+          status: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GetSDWanConfigStatusResponseDataSpokesItemConnectionsItemTunnelsItem",
       });
     case 11:
-      return S.Array(__S(554, __c17, 10));
+      return S.Array(__S(586, __c18, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           hubId: S.optional(S.String),
-          tunnels: S.optional(__S(555, __c17, 11)),
+          tunnels: S.optional(__S(587, __c18, 11)),
         }),
       ).annotate({ identifier: "GetSDWanConfigStatusResponseDataSpokesItemConnectionsItem" });
     case 13:
-      return S.Array(__S(556, __c17, 12));
+      return S.Array(__S(588, __c18, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -1522,49 +1769,49 @@ function __c17(j: number): any {
           hostId: S.optional(S.String),
           siteId: S.optional(S.String),
           name: S.optional(S.String),
-          primaryWanStatus: S.optional(__S(547, __c17, 3)),
-          secondaryWanStatus: S.optional(__S(547, __c17, 3)),
-          errors: S.optional(__S(546, __c17, 2)),
-          warnings: S.optional(__S(546, __c17, 2)),
+          primaryWanStatus: S.optional(__S(579, __c18, 3)),
+          secondaryWanStatus: S.optional(__S(579, __c18, 3)),
+          errors: S.optional(__S(578, __c18, 2)),
+          warnings: S.optional(__S(578, __c18, 2)),
           numberOfTunnelsUsedByOtherFeatures: S.optional(S.Number),
-          networks: S.optional(__S(549, __c17, 5)),
-          routes: S.optional(__S(551, __c17, 7)),
-          connections: S.optional(__S(557, __c17, 13)),
-          applyStatus: S.optional(S.Unknown),
+          networks: S.optional(__S(581, __c18, 5)),
+          routes: S.optional(__S(583, __c18, 7)),
+          connections: S.optional(__S(589, __c18, 13)),
+          applyStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSDWanConfigStatusResponseDataSpokesItem" });
     case 15:
-      return S.Array(__S(558, __c17, 14));
+      return S.Array(__S(590, __c18, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           fingerprint: S.optional(S.String),
           updatedAt: S.optional(S.Number),
-          hubs: S.optional(__S(553, __c17, 9)),
-          spokes: S.optional(__S(559, __c17, 15)),
+          hubs: S.optional(__S(585, __c18, 9)),
+          spokes: S.optional(__S(591, __c18, 15)),
           lastGeneratedAt: S.optional(S.Number),
-          generateStatus: S.optional(S.Unknown),
-          errors: S.optional(__S(546, __c17, 2)),
-          warnings: S.optional(__S(546, __c17, 2)),
+          generateStatus: S.optional(S.String),
+          errors: S.optional(__S(578, __c18, 2)),
+          warnings: S.optional(__S(578, __c18, 2)),
         }),
       ).annotate({ identifier: "GetSDWanConfigStatusResponseData" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(560, __c17, 16))),
+          data: S.optional(S.NullOr(__S(592, __c18, 16))),
           httpStatusCode: S.optional(S.Number),
           traceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSDWanConfigStatusResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hostIds__: S.optional(__S(512, __c16, 0).pipe(T.Query("hostIds[]"))),
+          hostIds__: S.optional(__S(544, __c17, 0).pipe(T.Query("hostIds[]"))),
           time: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.String.pipe(T.Query())),
           nextToken: S.optional(S.String.pipe(T.Query())),
@@ -1593,23 +1840,23 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "ListDevicesResponseDataItemDevicesItem" });
     case 2:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(577, __c18, 1)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(609, __c19, 1)));
     case 3:
       return S.suspend(() =>
         S.Struct({
           hostId: S.optional(S.String),
           hostName: S.optional(S.String),
-          devices: S.optional(__S(578, __c18, 2)),
+          devices: S.optional(__S(610, __c19, 2)),
           updatedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDevicesResponseDataItem" });
     case 4:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(579, __c18, 3)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(611, __c19, 3)));
     case 5:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Unknown),
-          data: __S(580, __c18, 4),
+          data: __S(612, __c19, 4),
           httpStatusCode: S.optional(S.Number),
           traceId: S.optional(S.String),
           nextToken: S.optional(S.String),

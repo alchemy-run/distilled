@@ -42,14 +42,14 @@ export interface TrailCloudLogging {
   /** ID of the Cloud Logging destination group */
   logGroupId?: string | undefined;
 }
-export type TrailCodec = "CODEC_UNSPECIFIED" | "RAW" | "GZIP" | "ZSTD";
+export type TrailCodec = "CODEC_UNSPECIFIED" | "RAW" | "GZIP" | "ZSTD" | (string & {});
 export interface TrailDataStream {
   /** ID of the database hosting the destination YDS */
   databaseId?: string | undefined;
   /** Name of the destination YDS */
   streamName?: string | undefined;
   /** Codec for compressing events */
-  codec?: TrailCodec | (string & {}) | undefined;
+  codec?: TrailCodec | undefined;
 }
 export interface TrailEventRouter {
   /** ID of the EventRouter Connector */
@@ -99,13 +99,18 @@ export interface TrailPathFilter {
 export type TrailEventCategoryFilter =
   | "EVENT_CATEGORY_FILTER_UNSPECIFIED"
   | "CONTROL_PLANE"
-  | "DATA_PLANE";
-export type TrailEventAccessTypeFilter = "EVENT_ACCESS_TYPE_FILTER_UNSPECIFIED" | "WRITE" | "READ";
+  | "DATA_PLANE"
+  | (string & {});
+export type TrailEventAccessTypeFilter =
+  | "EVENT_ACCESS_TYPE_FILTER_UNSPECIFIED"
+  | "WRITE"
+  | "READ"
+  | (string & {});
 export interface TrailEventFilterElementCategory {
   /** Plane of the gathered category */
-  plane?: TrailEventCategoryFilter | (string & {}) | undefined;
+  plane?: TrailEventCategoryFilter | undefined;
   /** Type of the gathered category */
-  type?: TrailEventAccessTypeFilter | (string & {}) | undefined;
+  type?: TrailEventAccessTypeFilter | undefined;
 }
 export type TrailEventFilterElementCategoryList = Array<TrailEventFilterElementCategory>;
 export interface TrailEventFilterElement {
@@ -128,13 +133,13 @@ export interface TrailFilter {
   eventFilter?: TrailEventFilter | undefined;
 }
 export type TrailResourceList = Array<TrailResource>;
-export type TrailFieldConditionOperator = "OPERATOR_UNSPECIFIED" | "IN" | "IP_IN";
+export type TrailFieldConditionOperator = "OPERATOR_UNSPECIFIED" | "IN" | "IP_IN" | (string & {});
 export type StringList = Array<string>;
 export interface TrailFieldCondition {
   /** Path to a scalar field. Examples: $.details.kind $.details.user.groups[0] $.details.items[2].metadata['name'] */
   field?: string | undefined;
   /** Condition operator. Controls how values array is interpreted */
-  operator?: TrailFieldConditionOperator | (string & {}) | undefined;
+  operator?: TrailFieldConditionOperator | undefined;
   /** Textual operands interpreted according to the selected field and operator. */
   values?: StringList | undefined;
 }
@@ -263,7 +268,7 @@ export interface GetTrailRequest {
   /** ID of the trail to return. To get a trail ID make a [List] request. */
   trailId: string;
 }
-export type TrailStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "ERROR" | "DELETED";
+export type TrailStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "ERROR" | "DELETED" | (string & {});
 export interface GetTrailResponse {
   /** ID of the trail */
   id: string;
@@ -436,10 +441,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

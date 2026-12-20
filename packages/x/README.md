@@ -96,13 +96,15 @@ each response and `.items(input)` streams the entries of `data`.
 
 The streaming endpoints (filtered stream `streamPosts`, the sample and
 firehose streams, the compliance streams and `activityStream`) hold the
-connection open and write one JSON object per line. Call them with
-`.stream(input)`, which emits each message as X writes it:
+connection open and write one JSON object per line. Calling one returns a
+stream that emits each message as X writes it. The connection closes when
+the stream stops, here after 10 messages:
 
 ```ts
-yield* X.streamPosts
-  .stream({ tweet_fields: ["created_at"] })
-  .pipe(Stream.take(10), Stream.runForEach((message) => Effect.log(message.data?.text)));
+yield* X.streamPosts({ tweet_fields: ["created_at"] }).pipe(
+  Stream.take(10),
+  Stream.runForEach((message) => Effect.log(message.data?.text)),
+);
 ```
 
 ## Errors

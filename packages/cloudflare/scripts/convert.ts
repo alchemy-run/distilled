@@ -17,7 +17,7 @@
  *      a request body that is a union of objects becomes one object (enum
  *      values merged); an `allOf` with one union branch is distributed over
  *      that union; descriptions on a `$ref`'s target are copied to the
- *      property or parameter; an object query parameter is exploded.
+ *      property or parameter.
  *   1. The v4 envelope. Every Cloudflare JSON response is
  *      `{ success, errors, messages, result, result_info }`; the protocol
  *      (src/protocol.ts) unwraps it, so an operation's output describes
@@ -742,44 +742,6 @@ const parameterDescriptions = (spec: any): number => {
   walk(spec.components);
   walk(spec.paths);
   return copied;
-};
-
-/**
- * A query parameter whose schema is an object is sent the OpenAPI default
- * way (`style: form`, `explode: true`): one query key per property
- * (`start_end_params` → `start=…&end=…`). Each property becomes its own
- * parameter.
- */
-const explodeObjectQueryParams = (spec: any): number => {
-  let exploded = 0;
-  for (const item of Object.values<any>(spec.paths)) {
-    for (const method of HTTP_METHODS) {
-      const op = item?.[method];
-      if (!op?.parameters) continue;
-      const out: any[] = [];
-      for (const raw of op.parameters) {
-        const p = deref(spec, raw);
-        const schema = deref(spec, p?.schema);
-        const form = (p?.style ?? "form") === "form" && p?.explode !== false;
-        if (p?.in !== "query" || !form || !schema?.properties) {
-          out.push(raw);
-          continue;
-        }
-        const required = new Set<string>(Array.isArray(schema.required) ? schema.required : []);
-        for (const [name, prop] of Object.entries<any>(schema.properties)) {
-          out.push({
-            in: "query",
-            name,
-            required: p.required === true && required.has(name),
-            schema: prop,
-          });
-        }
-        exploded++;
-      }
-      op.parameters = out;
-    }
-  }
-  return exploded;
 };
 
 /**
@@ -1657,7 +1619,6 @@ export const convert = async ({ resource }: { resource?: string } = {}): Promise
   const titledArms = nameUnionArmsByTitle(spec);
   const hosts = operationHosts(spec);
   const described = parameterDescriptions(spec);
-  const exploded = explodeObjectQueryParams(spec);
   const deepQueries = foldDottedQuery(spec);
   const envelopes = unwrapEnvelopes(spec);
   const modules = placeOperations(spec);
@@ -1707,7 +1668,7 @@ export const convert = async ({ resource }: { resource?: string } = {}): Promise
       ` ${distributed} allOf unions distributed, ${narrowed} allOf properties narrowed,` +
       ` ${titledArms.size} union arms named by title,` +
       ` ${described} parameter descriptions copied, ${typedFromExamples} strings typed from examples,` +
-      ` ${deepQueries.size} operations with filter families, ${exploded} object query parameters exploded)`,
+      ` ${deepQueries.size} operations with filter families)`,
   );
 
   await finalizeConvert({

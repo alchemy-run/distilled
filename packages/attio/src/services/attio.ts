@@ -1651,11 +1651,7 @@ export type CreateAttributeRequestDataType =
   | "email-address"
   | "phone-number";
 export type CreateAttributeRequestDataDefaultValueCase0Type = "dynamic";
-/** For actor reference attributes, you may pass a dynamic value of `"current-user"`. When creating new records or entries, this will cause the actor reference value to be populated with either the workspace member or API token that created the record/entry. */
-export type CreateAttributeRequestDataDefaultValueCase0TemplateCase0 = "current-user";
-export type CreateAttributeRequestDataDefaultValueCase0Template =
-  | CreateAttributeRequestDataDefaultValueCase0TemplateCase0
-  | string;
+export type CreateAttributeRequestDataDefaultValueCase0Template = "current-user" | (string & {});
 export interface CreateAttributeRequestDataDefaultValueCase0 {
   type: CreateAttributeRequestDataDefaultValueCase0Type;
   template: CreateAttributeRequestDataDefaultValueCase0Template;
@@ -2748,9 +2744,7 @@ export type AttributeType =
   | "interaction"
   | "personal-name";
 export type AttributeDefaultValueCase0Type = "dynamic";
-/** For actor reference attributes, you may pass a dynamic value of `"current-user"`. When creating new records or entries, this will cause the actor reference value to be populated with either the workspace member or API token that created the record/entry. */
-export type AttributeDefaultValueCase0TemplateCase0 = "current-user";
-export type AttributeDefaultValueCase0Template = AttributeDefaultValueCase0TemplateCase0 | string;
+export type AttributeDefaultValueCase0Template = "current-user" | (string & {});
 export interface AttributeDefaultValueCase0 {
   type: AttributeDefaultValueCase0Type;
   template: AttributeDefaultValueCase0Template;
@@ -22716,11 +22710,7 @@ export interface UpdateActivityRecordResponse {
 /** Whether the attribute is on an object, a list or an activity. */
 export type UpdateAttributeRequestTarget = "objects" | "lists" | "activities";
 export type UpdateAttributeRequestDataDefaultValueCase0Type = "dynamic";
-/** For actor reference attributes, you may pass a dynamic value of `"current-user"`. When creating new records or entries, this will cause the actor reference value to be populated with either the workspace member or API token that created the record/entry. */
-export type UpdateAttributeRequestDataDefaultValueCase0TemplateCase0 = "current-user";
-export type UpdateAttributeRequestDataDefaultValueCase0Template =
-  | UpdateAttributeRequestDataDefaultValueCase0TemplateCase0
-  | string;
+export type UpdateAttributeRequestDataDefaultValueCase0Template = "current-user" | (string & {});
 export interface UpdateAttributeRequestDataDefaultValueCase0 {
   type: UpdateAttributeRequestDataDefaultValueCase0Type;
   template: UpdateAttributeRequestDataDefaultValueCase0Template;

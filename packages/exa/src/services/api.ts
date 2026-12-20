@@ -279,6 +279,8 @@ export type BatchMonitorsRequestFilterStatus = "active" | "paused" | "disabled";
 export type BatchMonitorsRequestFilterMetadataMap = { [key: string]: string | undefined };
 /** At least one filter field must be provided to prevent accidental bulk operations. */
 export interface BatchMonitorsRequestFilter {
+  /** Defaults to search monitors. Pass url for URL monitors or all for both. */
+  type?: string | undefined;
   /** Filter by name (case-insensitive substring match) */
   name?: string | undefined;
   /** Filter by monitor status */
@@ -309,7 +311,7 @@ export interface BatchMonitorsResponse {
   ids: BatchMonitorsResponseIdsList;
   /** Whether this was a dry run */
   dry_run: boolean;
-  /** Whether there are more monitors matching the filter. If `true`, repeat the request to process the next batch. */
+  /** Whether there are more monitors matching the filter. If `true`, repeat the request to process the next batch (for `pause` or `unpause`, include `filter.status` so each repeat advances past already-updated monitors). */
   has_more: boolean;
 }
 export interface CancelAgentRunRequest {
@@ -317,6 +319,16 @@ export interface CancelAgentRunRequest {
   id: string;
 }
 export type AgentRunStatus = "queued" | "running" | "completed" | "failed" | "cancelled";
+export type AgentStopReason =
+  | "schema_satisfied"
+  | "budget_reached"
+  | "time_limit_reached"
+  | "iteration_limit_reached"
+  | "token_limit_reached"
+  | "stopped"
+  | "error"
+  | "cancelled"
+  | (string & {});
 /** Cost and reasoning effort preference for the run. `auto` lets Exa choose the appropriate effort. `ultra` is the highest-effort tier for work where completeness and thoroughness matter more than latency or cost, including large list building, deep multi-source research, and criteria that are hard to verify. */
 export type AgentEffort = "minimal" | "low" | "medium" | "high" | "xhigh" | "auto" | "ultra";
 /** A JSON object record. */
@@ -441,7 +453,7 @@ export interface AgentRun {
   object: string;
   status: AgentRunStatus;
   /** Why the run stopped. `null` while the run is queued or running. Every reason except `error` and `cancelled` means the run completed and returned what it found. Clients should accept values not listed here. */
-  stopReason: string | null;
+  stopReason: AgentStopReason | null;
   /** When the run was created */
   createdAt: string;
   completedAt: string | null;
@@ -1094,7 +1106,7 @@ export interface OutputSchemaObject {
 /** JSON schema for synthesized output. Supported root types are "text" and "object". When provided, the response includes an output object whose content matches this schema. Works with every search type except `lite` and adds about 2 seconds of synthesis latency on top of the selected search type. Object schemas are limited to 10 properties in total (nested and array items properties count toward the limit) and 2 levels of nesting, and every array must define items. */
 export type SearchMonitorOutputSchema = OutputSchemaText | OutputSchemaObject;
 /** Optional key-value metadata. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
-export type CreateMonitorRequestMetadataMap = { [key: string]: string | undefined };
+export type CreateSearchMonitorParametersMetadataMap = { [key: string]: string | undefined };
 export type SearchMonitorWebhookEventsItem =
   | "monitor.created"
   | "monitor.updated"
@@ -1109,17 +1121,60 @@ export interface SearchMonitorWebhook {
   /** Which events to subscribe to. Defaults to all events if not specified. */
   events?: SearchMonitorWebhookEventsList | undefined;
 }
-export interface CreateMonitorRequest {
+export interface CreateSearchMonitorParameters {
+  type?: string | undefined;
+  url?: unknown | undefined;
   /** An optional name for the monitor */
   name?: string | undefined;
   search: SearchMonitorSearch;
   trigger?: SearchMonitorTrigger | undefined;
   outputSchema?: SearchMonitorOutputSchema | null | undefined;
   /** Optional key-value metadata. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
-  metadata?: CreateMonitorRequestMetadataMap | undefined;
+  metadata?: CreateSearchMonitorParametersMetadataMap | undefined;
   webhook: SearchMonitorWebhook;
 }
-/** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors can only be triggered manually. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
+/** Optional key-value metadata. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
+export type CreateUrlMonitorParametersCase0MetadataMap = { [key: string]: string | undefined };
+export interface CreateUrlMonitorParametersCase0 {
+  /** An optional name for the monitor */
+  name?: string | undefined;
+  trigger?: SearchMonitorTrigger | undefined;
+  /** Optional key-value metadata. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
+  metadata?: CreateUrlMonitorParametersCase0MetadataMap | undefined;
+  webhook: SearchMonitorWebhook;
+  type: string;
+  /** The HTTP or HTTPS URL to check. */
+  url: string;
+  /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
+  instructions?: string | undefined;
+  outputSchema?: SearchMonitorOutputSchema | null | undefined;
+}
+/** Optional key-value metadata. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
+export type CreateUrlMonitorParametersCase1MetadataMap = { [key: string]: string | undefined };
+/** Unique pages to check, in response order. Send either url or urls, not both. */
+export type CreateUrlMonitorParametersCase1UrlsList = Array<string>;
+export interface CreateUrlMonitorParametersCase1 {
+  /** An optional name for the monitor */
+  name?: string | undefined;
+  trigger?: SearchMonitorTrigger | undefined;
+  /** Optional key-value metadata. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
+  metadata?: CreateUrlMonitorParametersCase1MetadataMap | undefined;
+  webhook: SearchMonitorWebhook;
+  type: string;
+  /** Unique pages to check, in response order. Send either url or urls, not both. */
+  urls: CreateUrlMonitorParametersCase1UrlsList;
+  /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
+  instructions?: string | undefined;
+  outputSchema?: SearchMonitorOutputSchema | null | undefined;
+}
+export type CreateUrlMonitorParameters =
+  | CreateUrlMonitorParametersCase0
+  | CreateUrlMonitorParametersCase1;
+export type CreateMonitorRequestBody = CreateSearchMonitorParameters | CreateUrlMonitorParameters;
+export interface CreateMonitorRequest {
+  body: CreateMonitorRequestBody;
+}
+/** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
 export type CreateSearchMonitorResponseStatus = "active" | "paused" | "disabled";
 /** Restrict search results to these domains. */
 export type SearchMonitorSearchOutputIncludeDomainsList = Array<string>;
@@ -1256,9 +1311,11 @@ export interface SearchMonitorWebhookOutput {
 export interface CreateSearchMonitorResponse {
   /** The unique identifier for the monitor */
   id: string;
+  /** The type of monitor. */
+  type: string;
   /** An optional display name */
   name: string | null;
-  /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors can only be triggered manually. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
+  /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
   status: CreateSearchMonitorResponseStatus;
   search: SearchMonitorSearchOutput;
   /** The interval-based schedule for automatic runs. Null if no schedule is set. */
@@ -1276,6 +1333,77 @@ export interface CreateSearchMonitorResponse {
   /** The secret used to verify webhook signatures. This is only returned once at creation time. Store it securely. */
   webhookSecret: Redacted.Redacted<string>;
 }
+/** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
+export type CreateUrlMonitorResponseCase0Status = "active" | "paused" | "disabled";
+/** Caller-provided key-value metadata for your own tracking. */
+export type CreateUrlMonitorResponseCase0MetadataMap = { [key: string]: string | undefined };
+export interface CreateUrlMonitorResponseCase0 {
+  /** The unique identifier for the monitor */
+  id: string;
+  /** The type of monitor. */
+  type: string;
+  /** An optional display name */
+  name: string | null;
+  /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
+  status: CreateUrlMonitorResponseCase0Status;
+  /** The interval-based schedule for automatic runs. Null if no schedule is set. */
+  trigger: SearchMonitorTrigger | null;
+  /** Optional key-value metadata for your own tracking. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
+  metadata: CreateUrlMonitorResponseCase0MetadataMap | null;
+  webhook: SearchMonitorWebhookOutput;
+  /** When the next scheduled run will occur. Null if no trigger is set. */
+  nextRunAt: string | null;
+  /** When the monitor was created */
+  createdAt: string;
+  /** When the monitor was last updated */
+  updatedAt: string;
+  /** The HTTP or HTTPS URL to check. */
+  url: string;
+  /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
+  instructions?: string | undefined;
+  outputSchema?: SearchMonitorOutputSchemaOutput | null | undefined;
+  /** The secret used to verify webhook signatures. This is only returned once at creation time. Store it securely. */
+  webhookSecret: Redacted.Redacted<string>;
+}
+/** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
+export type CreateUrlMonitorResponseCase1Status = "active" | "paused" | "disabled";
+/** Caller-provided key-value metadata for your own tracking. */
+export type CreateUrlMonitorResponseCase1MetadataMap = { [key: string]: string | undefined };
+/** Unique pages to check, in response order. Send either url or urls, not both. */
+export type CreateUrlMonitorResponseCase1UrlsList = Array<string>;
+export interface CreateUrlMonitorResponseCase1 {
+  /** The unique identifier for the monitor */
+  id: string;
+  /** The type of monitor. */
+  type: string;
+  /** An optional display name */
+  name: string | null;
+  /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
+  status: CreateUrlMonitorResponseCase1Status;
+  /** The interval-based schedule for automatic runs. Null if no schedule is set. */
+  trigger: SearchMonitorTrigger | null;
+  /** Optional key-value metadata for your own tracking. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
+  metadata: CreateUrlMonitorResponseCase1MetadataMap | null;
+  webhook: SearchMonitorWebhookOutput;
+  /** When the next scheduled run will occur. Null if no trigger is set. */
+  nextRunAt: string | null;
+  /** When the monitor was created */
+  createdAt: string;
+  /** When the monitor was last updated */
+  updatedAt: string;
+  /** Unique pages to check, in response order. Send either url or urls, not both. */
+  urls: CreateUrlMonitorResponseCase1UrlsList;
+  /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
+  instructions?: string | undefined;
+  outputSchema?: SearchMonitorOutputSchemaOutput | null | undefined;
+  /** The secret used to verify webhook signatures. This is only returned once at creation time. Store it securely. */
+  webhookSecret: Redacted.Redacted<string>;
+}
+export type CreateUrlMonitorResponse =
+  | CreateUrlMonitorResponseCase0
+  | CreateUrlMonitorResponseCase1;
+export type CreateMonitorResponseBody = CreateSearchMonitorResponse | CreateUrlMonitorResponse;
+export type CreateMonitorResponse = CreateMonitorResponseBody;
 export type EventType =
   | "webset.created"
   | "webset.deleted"
@@ -1520,16 +1648,18 @@ export interface DeleteMonitorRequest {
   /** The monitor ID */
   id: string;
 }
-/** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors can only be triggered manually. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
+/** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
 export type SearchMonitorStatus = "active" | "paused" | "disabled";
 /** Caller-provided key-value metadata for your own tracking. */
 export type SearchMonitorMetadataMap = { [key: string]: string | undefined };
 export interface SearchMonitor {
   /** The unique identifier for the monitor */
   id: string;
+  /** The type of monitor. */
+  type: string;
   /** An optional display name */
   name: string | null;
-  /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors can only be triggered manually. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
+  /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
   status: SearchMonitorStatus;
   search: SearchMonitorSearchOutput;
   /** The interval-based schedule for automatic runs. Null if no schedule is set. */
@@ -1545,6 +1675,71 @@ export interface SearchMonitor {
   /** When the monitor was last updated */
   updatedAt: string;
 }
+/** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
+export type UrlMonitorCase0Status = "active" | "paused" | "disabled";
+/** Caller-provided key-value metadata for your own tracking. */
+export type UrlMonitorCase0MetadataMap = { [key: string]: string | undefined };
+export interface UrlMonitorCase0 {
+  /** The unique identifier for the monitor */
+  id: string;
+  /** The type of monitor. */
+  type: string;
+  /** An optional display name */
+  name: string | null;
+  /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
+  status: UrlMonitorCase0Status;
+  /** The interval-based schedule for automatic runs. Null if no schedule is set. */
+  trigger: SearchMonitorTrigger | null;
+  /** Optional key-value metadata for your own tracking. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
+  metadata: UrlMonitorCase0MetadataMap | null;
+  webhook: SearchMonitorWebhookOutput;
+  /** When the next scheduled run will occur. Null if no trigger is set. */
+  nextRunAt: string | null;
+  /** When the monitor was created */
+  createdAt: string;
+  /** When the monitor was last updated */
+  updatedAt: string;
+  /** The HTTP or HTTPS URL to check. */
+  url: string;
+  /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
+  instructions?: string | undefined;
+  outputSchema?: SearchMonitorOutputSchemaOutput | null | undefined;
+}
+/** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
+export type UrlMonitorCase1Status = "active" | "paused" | "disabled";
+/** Caller-provided key-value metadata for your own tracking. */
+export type UrlMonitorCase1MetadataMap = { [key: string]: string | undefined };
+/** Unique pages to check, in response order. Send either url or urls, not both. */
+export type UrlMonitorCase1UrlsList = Array<string>;
+export interface UrlMonitorCase1 {
+  /** The unique identifier for the monitor */
+  id: string;
+  /** The type of monitor. */
+  type: string;
+  /** An optional display name */
+  name: string | null;
+  /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
+  status: UrlMonitorCase1Status;
+  /** The interval-based schedule for automatic runs. Null if no schedule is set. */
+  trigger: SearchMonitorTrigger | null;
+  /** Optional key-value metadata for your own tracking. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
+  metadata: UrlMonitorCase1MetadataMap | null;
+  webhook: SearchMonitorWebhookOutput;
+  /** When the next scheduled run will occur. Null if no trigger is set. */
+  nextRunAt: string | null;
+  /** When the monitor was created */
+  createdAt: string;
+  /** When the monitor was last updated */
+  updatedAt: string;
+  /** Unique pages to check, in response order. Send either url or urls, not both. */
+  urls: UrlMonitorCase1UrlsList;
+  /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
+  instructions?: string | undefined;
+  outputSchema?: SearchMonitorOutputSchemaOutput | null | undefined;
+}
+export type UrlMonitor = UrlMonitorCase0 | UrlMonitorCase1;
+export type DeleteMonitorResponseBody = SearchMonitor | UrlMonitor;
+export type DeleteMonitorResponse = DeleteMonitorResponseBody;
 export interface DeleteWebhookRequest {
   /** The id of the webhook */
   id: string;
@@ -2502,11 +2697,19 @@ export interface GetMonitorRequest {
   /** The monitor ID */
   id: string;
 }
+export type GetMonitorResponseBody = SearchMonitor | UrlMonitor;
+export type GetMonitorResponse = GetMonitorResponseBody;
 export interface GetRunRequest {
   /** The monitor ID */
   id: string;
   /** The run ID */
   runId: string;
+  /** Maximum number of URL monitor results to return. */
+  limit?: number | undefined;
+  /** The nextCursor from the same run and hasChange filter. */
+  cursor?: string | undefined;
+  /** Filter results by change status. Set to true for changed URLs only, or false for unchanged and errored URLs. Omit to return all results. */
+  hasChange?: boolean | undefined;
 }
 /** The status of the run */
 export type SearchMonitorRunStatus = "pending" | "running" | "completed" | "failed" | "cancelled";
@@ -2553,6 +2756,8 @@ export interface SearchMonitorRun {
   id: string;
   /** The monitor this run belongs to */
   monitorId: string;
+  /** The type of monitor that produced the run. */
+  type: string;
   /** The status of the run */
   status: SearchMonitorRunStatus;
   /** The output of the run. Null until the run completes. */
@@ -2574,6 +2779,90 @@ export interface SearchMonitorRun {
   /** When the run was last updated */
   updatedAt: string;
 }
+/** The status of the run */
+export type UrlMonitorRunStatus = "pending" | "running" | "completed" | "failed" | "cancelled";
+export interface UrlChangeOutputResultsItemCase0Error {
+  tag: string;
+}
+export interface UrlChangeOutputResultsItemCase0 {
+  url: string;
+  /** HTTP response status when known. Null when the fetch does not provide an HTTP status. */
+  statusCode: number | null;
+  /** When this page copy was fetched. Null when the fetch failed without returning a copy. */
+  fetchedAt: string | null;
+  /** When the baseline copy compared against was fetched. Null on the first check. */
+  previousFetchedAt: string | null;
+  hasChange: boolean;
+  error?: UrlChangeOutputResultsItemCase0Error | undefined;
+}
+export type UrlChangeOutputResultsItemCase1ContentCase1Map = {
+  [key: string]: JsonValue | null | undefined;
+};
+export type UrlChangeOutputResultsItemCase1Content =
+  | string
+  | UrlChangeOutputResultsItemCase1ContentCase1Map;
+export interface UrlChangeOutputResultsItemCase1 {
+  url: string;
+  /** HTTP response status when known. Null when the fetch does not provide an HTTP status. */
+  statusCode: number | null;
+  /** When this page copy was fetched. Null when the fetch failed without returning a copy. */
+  fetchedAt: string | null;
+  /** When the baseline copy compared against was fetched. Null on the first check. */
+  previousFetchedAt: string | null;
+  hasChange: boolean;
+  content: UrlChangeOutputResultsItemCase1Content;
+  diff: string;
+}
+export type UrlChangeOutputResultsItem =
+  | UrlChangeOutputResultsItemCase0
+  | UrlChangeOutputResultsItemCase1;
+export type UrlChangeOutputResultsList = Array<UrlChangeOutputResultsItem>;
+/** URL check results in target order. Quiet checks and page errors return hasChange: false with no content or diff. Extracted text must be nonblank. Summaries are limited to 4000 characters. Structured content and complete raw diffs are limited to 24 KiB each. Comparisons also fail above 4096 edits or 1 second of computation. These diff limits apply before instruction filtering. Diff-limit errors advance the baseline after reporting the failure. Other fetch or analysis errors preserve the last successful baseline. Runs complete even if every page has an error. Request-level failures fail the run. Follow nextCursor with GET of the same run to read more results. */
+export interface UrlChangeOutput {
+  results: UrlChangeOutputResultsList;
+  hasMore: boolean;
+  nextCursor: string | null;
+}
+export type UrlMonitorRunFailReason =
+  | "api_key_invalid"
+  | "insufficient_credits"
+  | "invalid_params"
+  | "rate_limited"
+  | "source_not_available"
+  | "forbidden"
+  | "search_unavailable"
+  | "search_failed"
+  | "internal_error";
+export interface UrlMonitorRun {
+  /** The unique identifier for the run */
+  id: string;
+  /** The monitor this run belongs to */
+  monitorId: string;
+  /** The type of monitor that produced the run. */
+  type: string;
+  /** The status of the run */
+  status: UrlMonitorRunStatus;
+  /** The output of the run. Null until the run completes. */
+  output: UrlChangeOutput | null;
+  /** The reason the run failed. Null unless status is `failed`. `source_not_available` means the search requested a domain Exa cannot return (remove it from the search), and `forbidden` means the request was otherwise not permitted. */
+  failReason: UrlMonitorRunFailReason | null;
+  /** When the run started executing */
+  startedAt: string | null;
+  /** When the run completed successfully */
+  completedAt: string | null;
+  /** When the run failed */
+  failedAt: string | null;
+  /** When the run was cancelled */
+  cancelledAt: string | null;
+  /** Total execution time in milliseconds */
+  durationMs: number | null;
+  /** When the run was created */
+  createdAt: string;
+  /** When the run was last updated */
+  updatedAt: string;
+}
+export type GetRunResponseBody = SearchMonitorRun | UrlMonitorRun;
+export type GetRunResponse = GetRunResponseBody;
 export interface GetTeamsMeRequest {}
 /** Current concurrency usage. */
 export interface WebsetsTeamInfoConcurrency {
@@ -2803,6 +3092,8 @@ export type ListMonitorsRequestStatus = "active" | "paused" | "disabled";
 /** Filter monitors by metadata key-value pairs (exact match, AND semantics). Use bracket notation: `metadata[key]=value`. */
 export type ListMonitorsRequestMetadataMap = { [key: string]: string | undefined };
 export interface ListMonitorsRequest {
+  /** Defaults to search monitors. Pass url for URL monitors or all for both. */
+  type?: string | undefined;
   status?: ListMonitorsRequestStatus | (string & {}) | undefined;
   cursor?: string | undefined;
   limit?: number | undefined;
@@ -2810,8 +3101,9 @@ export interface ListMonitorsRequest {
   /** Filter monitors by metadata key-value pairs (exact match, AND semantics). Use bracket notation: `metadata[key]=value`. */
   metadata?: ListMonitorsRequestMetadataMap | undefined;
 }
+export type ListSearchMonitorsResponseDataItem = SearchMonitor | UrlMonitor;
 /** The list of monitors */
-export type ListSearchMonitorsResponseDataList = Array<SearchMonitor>;
+export type ListSearchMonitorsResponseDataList = Array<ListSearchMonitorsResponseDataItem>;
 export interface ListSearchMonitorsResponse {
   /** The list of monitors */
   data: ListSearchMonitorsResponseDataList;
@@ -2826,8 +3118,9 @@ export interface ListRunsRequest {
   cursor?: string | undefined;
   limit?: number | undefined;
 }
+export type ListSearchMonitorRunsResponseDataItem = SearchMonitorRun | UrlMonitorRun;
 /** The list of runs */
-export type ListSearchMonitorRunsResponseDataList = Array<SearchMonitorRun>;
+export type ListSearchMonitorRunsResponseDataList = Array<ListSearchMonitorRunsResponseDataItem>;
 export interface ListSearchMonitorRunsResponse {
   /** The list of runs */
   data: ListSearchMonitorRunsResponseDataList;
@@ -3132,6 +3425,16 @@ export interface ContentsOptions {
 }
 /** Additional query variations for deep-search variants. Only works with a deep-search type. When provided, these queries are used alongside the main query for broader results. */
 export type SearchRequestAdditionalQueriesList = Array<string>;
+/** The search mode to use. Defaults to `auto`, a balanced mode recommended for most applications. - `auto`: The default. A balanced mode that optimizes for both quality and speed and is recommended for most applications. - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, `compliance`, and `decisions`. A request that sets any other parameter is rejected. Lite serves content directly from Exa's regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported. - `deep-lite`: Performs lightweight research with synthesized results and a consistent 4-second latency, lower than full deep search. - `deep`: Conducts comprehensive multi-step research with synthesis. - `instant`: Legacy. Use `lite` instead. Runs a minimum-latency search that trades some search depth for speed. Unlike `lite`, it accepts every search parameter. - `fast`: Legacy. Use `lite` instead. Runs a reduced-latency search for user-facing and interactive workflows. Unlike `lite`, it accepts every search parameter. - `deep-reasoning`: Legacy. Use `deep` instead. Runs `deep` with stronger reasoning at each step, for complex analysis and decision-making tasks. For agentic, multi-step research, use the Agent API. */
+export type SearchRequestType =
+  | "auto"
+  | "lite"
+  | "deep-lite"
+  | "deep"
+  | "instant"
+  | "fast"
+  | "deep-reasoning"
+  | (string & {});
 /** A data category to focus on. Other strings are accepted and used as category hints. `people` and `company` return higher-quality people profiles and company pages. `publication` returns scholarly publications such as research papers, preprints, and journal articles, with metadata like authors, venue, and citations. `company` and `people` do not support `startPublishedDate` or `endPublishedDate`, and `people` also does not support `excludeDomains`. Requests that set an unsupported filter return a 400 error. */
 export type SearchRequestCategory =
   | "company"
@@ -3219,7 +3522,7 @@ export interface SearchRequest {
   query: string;
   additionalQueries?: SearchRequestAdditionalQueriesList | null | undefined;
   /** The search mode to use. Defaults to `auto`, a balanced mode recommended for most applications. - `auto`: The default. A balanced mode that optimizes for both quality and speed and is recommended for most applications. - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, `compliance`, and `decisions`. A request that sets any other parameter is rejected. Lite serves content directly from Exa's regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported. - `deep-lite`: Performs lightweight research with synthesized results and a consistent 4-second latency, lower than full deep search. - `deep`: Conducts comprehensive multi-step research with synthesis. - `instant`: Legacy. Use `lite` instead. Runs a minimum-latency search that trades some search depth for speed. Unlike `lite`, it accepts every search parameter. - `fast`: Legacy. Use `lite` instead. Runs a reduced-latency search for user-facing and interactive workflows. Unlike `lite`, it accepts every search parameter. - `deep-reasoning`: Legacy. Use `deep` instead. Runs `deep` with stronger reasoning at each step, for complex analysis and decision-making tasks. For agentic, multi-step research, use the Agent API. */
-  type?: string | null | undefined;
+  type?: SearchRequestType | null | undefined;
   category?: SearchRequestCategory | (string & {}) | null | undefined;
   userLocation?: SearchRequestUserLocation | null | undefined;
   compliance?: SearchRequestCompliance | (string & {}) | null | undefined;
@@ -3410,65 +3713,196 @@ export interface UpdateImportRequest {
   title?: string | undefined;
 }
 /** Update the monitor status (can only set to `active` or `paused`) */
-export type UpdateMonitorRequestStatus = "active" | "paused";
+export type UpdateSearchMonitorParametersStatus = "active" | "paused";
 /** Restrict search results to these domains. */
-export type UpdateMonitorRequestSearchIncludeDomainsList = Array<string>;
+export type UpdateSearchMonitorParametersSearchIncludeDomainsList = Array<string>;
 /** Exclude these domains from search results. */
-export type UpdateMonitorRequestSearchExcludeDomainsList = Array<string>;
+export type UpdateSearchMonitorParametersSearchExcludeDomainsList = Array<string>;
 /** Partial search params to merge. All fields are optional for updates. */
-export interface UpdateMonitorRequestSearch {
+export interface UpdateSearchMonitorParametersSearch {
   /** The query string for the search. */
   query?: string | undefined;
   /** Number of results to return. Limits vary by search type. The maximum public limit is 100 results. Contact support@exa.ai to discuss higher limits. */
   numResults?: number | undefined;
   /** Restrict search results to these domains. */
-  includeDomains?: UpdateMonitorRequestSearchIncludeDomainsList | undefined;
+  includeDomains?: UpdateSearchMonitorParametersSearchIncludeDomainsList | undefined;
   /** Exclude these domains from search results. */
-  excludeDomains?: UpdateMonitorRequestSearchExcludeDomainsList | undefined;
+  excludeDomains?: UpdateSearchMonitorParametersSearchExcludeDomainsList | undefined;
   contents?: SearchMonitorContents | undefined;
 }
-export interface UpdateMonitorRequestTrigger {
+export interface UpdateSearchMonitorParametersTrigger {
   /** The type of trigger. Currently only `interval` is supported. */
   type?: string | undefined;
   /** A duration string specifying how often the monitor runs (e.g., "1h", "6h", "1d", "7d"). Single-unit only. Minimum interval is 1 hour. */
   period?: string | undefined;
 }
 /** Caller-provided key-value metadata for your own tracking. */
-export type UpdateMonitorRequestMetadataMap = { [key: string]: string | undefined };
-export type UpdateMonitorRequestWebhookEventsItem =
+export type UpdateSearchMonitorParametersMetadataMap = { [key: string]: string | undefined };
+export type UpdateSearchMonitorParametersWebhookEventsItem =
   | "monitor.created"
   | "monitor.updated"
   | "monitor.deleted"
   | "monitor.run.created"
   | "monitor.run.completed";
 /** Which events to subscribe to. Defaults to all events if not specified. */
-export type UpdateMonitorRequestWebhookEventsList = Array<
-  UpdateMonitorRequestWebhookEventsItem | (string & {})
+export type UpdateSearchMonitorParametersWebhookEventsList = Array<
+  UpdateSearchMonitorParametersWebhookEventsItem | (string & {})
 >;
 /** Partial webhook params to merge. All fields are optional for updates. */
-export interface UpdateMonitorRequestWebhook {
+export interface UpdateSearchMonitorParametersWebhook {
   /** The HTTPS URL to receive webhook events. Must be a public host. Localhost, private IP ranges, `.local` domains, `example.com` and its subdomains are rejected. */
   url?: string | undefined;
   /** Which events to subscribe to. Defaults to all events if not specified. */
-  events?: UpdateMonitorRequestWebhookEventsList | undefined;
+  events?: UpdateSearchMonitorParametersWebhookEventsList | undefined;
 }
-export interface UpdateMonitorRequest {
-  /** The monitor ID */
-  id: string;
+export interface UpdateSearchMonitorParameters {
+  type?: unknown | undefined;
+  url?: unknown | undefined;
   /** Update the monitor name */
   name?: string | null | undefined;
   /** Update the monitor status (can only set to `active` or `paused`) */
-  status?: UpdateMonitorRequestStatus | (string & {}) | undefined;
+  status?: UpdateSearchMonitorParametersStatus | (string & {}) | undefined;
   /** Partial search params to merge. All fields are optional for updates. */
-  search?: UpdateMonitorRequestSearch | undefined;
+  search?: UpdateSearchMonitorParametersSearch | undefined;
   /** Update the schedule. Set to null to remove the schedule. */
-  trigger?: UpdateMonitorRequestTrigger | null | undefined;
+  trigger?: UpdateSearchMonitorParametersTrigger | null | undefined;
   outputSchema?: SearchMonitorOutputSchema | null | undefined;
   /** Update metadata. Set to null to remove. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
-  metadata?: UpdateMonitorRequestMetadataMap | null | undefined;
+  metadata?: UpdateSearchMonitorParametersMetadataMap | null | undefined;
   /** Partial webhook params to merge. All fields are optional for updates. */
-  webhook?: UpdateMonitorRequestWebhook | undefined;
+  webhook?: UpdateSearchMonitorParametersWebhook | undefined;
+  urls?: unknown | undefined;
+  instructions?: unknown | undefined;
 }
+/** Update the monitor status (can only set to `active` or `paused`) */
+export type UpdateUrlMonitorParametersStatus = "active" | "paused";
+/** Caller-provided key-value metadata for your own tracking. */
+export type UpdateUrlMonitorParametersMetadataMap = { [key: string]: string | undefined };
+export type UpdateUrlMonitorParametersWebhookEventsItem =
+  | "monitor.created"
+  | "monitor.updated"
+  | "monitor.deleted"
+  | "monitor.run.created"
+  | "monitor.run.completed";
+/** Which events to subscribe to. Defaults to all events if not specified. */
+export type UpdateUrlMonitorParametersWebhookEventsList = Array<
+  UpdateUrlMonitorParametersWebhookEventsItem | (string & {})
+>;
+/** Partial webhook params to merge. All fields are optional for updates. */
+export interface UpdateUrlMonitorParametersWebhook {
+  /** The HTTPS URL to receive webhook events. Must be a public host. Localhost, private IP ranges, `.local` domains, `example.com` and its subdomains are rejected. */
+  url?: string | undefined;
+  /** Which events to subscribe to. Defaults to all events if not specified. */
+  events?: UpdateUrlMonitorParametersWebhookEventsList | undefined;
+}
+/** Updates a URL monitor. The monitor type cannot be changed. */
+export interface UpdateUrlMonitorParameters {
+  /** Update the monitor status (can only set to `active` or `paused`) */
+  status?: UpdateUrlMonitorParametersStatus | (string & {}) | undefined;
+  /** Update metadata. Set to null to remove. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
+  metadata?: UpdateUrlMonitorParametersMetadataMap | null | undefined;
+  /** Partial webhook params to merge. All fields are optional for updates. */
+  webhook?: UpdateUrlMonitorParametersWebhook | undefined;
+  /** Update the monitor name */
+  name?: string | undefined;
+  /** The HTTP or HTTPS URL to check. */
+  url: string;
+  /** What changes to report. Set to null to clear the instructions. */
+  instructions?: string | null | undefined;
+  /** Update the schedule. Set to null to remove the schedule. */
+  trigger?: SearchMonitorTrigger | null | undefined;
+  outputSchema?: SearchMonitorOutputSchema | null | undefined;
+}
+/** Update the monitor status (can only set to `active` or `paused`) */
+export type UpdateUrlMonitorTargetsParametersStatus = "active" | "paused";
+/** Caller-provided key-value metadata for your own tracking. */
+export type UpdateUrlMonitorTargetsParametersMetadataMap = { [key: string]: string | undefined };
+export type UpdateUrlMonitorTargetsParametersWebhookEventsItem =
+  | "monitor.created"
+  | "monitor.updated"
+  | "monitor.deleted"
+  | "monitor.run.created"
+  | "monitor.run.completed";
+/** Which events to subscribe to. Defaults to all events if not specified. */
+export type UpdateUrlMonitorTargetsParametersWebhookEventsList = Array<
+  UpdateUrlMonitorTargetsParametersWebhookEventsItem | (string & {})
+>;
+/** Partial webhook params to merge. All fields are optional for updates. */
+export interface UpdateUrlMonitorTargetsParametersWebhook {
+  /** The HTTPS URL to receive webhook events. Must be a public host. Localhost, private IP ranges, `.local` domains, `example.com` and its subdomains are rejected. */
+  url?: string | undefined;
+  /** Which events to subscribe to. Defaults to all events if not specified. */
+  events?: UpdateUrlMonitorTargetsParametersWebhookEventsList | undefined;
+}
+/** Unique pages to check, in response order. Send either url or urls, not both. */
+export type UpdateUrlMonitorTargetsParametersUrlsList = Array<string>;
+export interface UpdateUrlMonitorTargetsParameters {
+  /** Update the monitor status (can only set to `active` or `paused`) */
+  status?: UpdateUrlMonitorTargetsParametersStatus | (string & {}) | undefined;
+  /** Update metadata. Set to null to remove. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
+  metadata?: UpdateUrlMonitorTargetsParametersMetadataMap | null | undefined;
+  /** Partial webhook params to merge. All fields are optional for updates. */
+  webhook?: UpdateUrlMonitorTargetsParametersWebhook | undefined;
+  /** Update the monitor name */
+  name?: string | undefined;
+  /** Unique pages to check, in response order. Send either url or urls, not both. */
+  urls: UpdateUrlMonitorTargetsParametersUrlsList;
+  /** What changes to report. Set to null to clear the instructions. */
+  instructions?: string | null | undefined;
+  /** Update the schedule. Set to null to remove the schedule. */
+  trigger?: SearchMonitorTrigger | null | undefined;
+  outputSchema?: SearchMonitorOutputSchema | null | undefined;
+}
+/** Update the monitor status (can only set to `active` or `paused`) */
+export type UpdateUrlMonitorInstructionsParametersStatus = "active" | "paused";
+/** Caller-provided key-value metadata for your own tracking. */
+export type UpdateUrlMonitorInstructionsParametersMetadataMap = {
+  [key: string]: string | undefined;
+};
+export type UpdateUrlMonitorInstructionsParametersWebhookEventsItem =
+  | "monitor.created"
+  | "monitor.updated"
+  | "monitor.deleted"
+  | "monitor.run.created"
+  | "monitor.run.completed";
+/** Which events to subscribe to. Defaults to all events if not specified. */
+export type UpdateUrlMonitorInstructionsParametersWebhookEventsList = Array<
+  UpdateUrlMonitorInstructionsParametersWebhookEventsItem | (string & {})
+>;
+/** Partial webhook params to merge. All fields are optional for updates. */
+export interface UpdateUrlMonitorInstructionsParametersWebhook {
+  /** The HTTPS URL to receive webhook events. Must be a public host. Localhost, private IP ranges, `.local` domains, `example.com` and its subdomains are rejected. */
+  url?: string | undefined;
+  /** Which events to subscribe to. Defaults to all events if not specified. */
+  events?: UpdateUrlMonitorInstructionsParametersWebhookEventsList | undefined;
+}
+export interface UpdateUrlMonitorInstructionsParameters {
+  /** Update the monitor status (can only set to `active` or `paused`) */
+  status?: UpdateUrlMonitorInstructionsParametersStatus | (string & {}) | undefined;
+  /** Update metadata. Set to null to remove. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
+  metadata?: UpdateUrlMonitorInstructionsParametersMetadataMap | null | undefined;
+  /** Partial webhook params to merge. All fields are optional for updates. */
+  webhook?: UpdateUrlMonitorInstructionsParametersWebhook | undefined;
+  /** Update the monitor name */
+  name?: string | undefined;
+  /** What changes to report. Set to null to clear the instructions. */
+  instructions: string | null;
+  /** Update the schedule. Set to null to remove the schedule. */
+  trigger?: SearchMonitorTrigger | null | undefined;
+  outputSchema?: SearchMonitorOutputSchema | null | undefined;
+}
+export type UpdateMonitorRequestBody =
+  | UpdateSearchMonitorParameters
+  | UpdateUrlMonitorParameters
+  | UpdateUrlMonitorTargetsParameters
+  | UpdateUrlMonitorInstructionsParameters;
+export interface UpdateMonitorRequest {
+  /** The monitor ID */
+  id: string;
+  body: UpdateMonitorRequestBody;
+}
+export type UpdateMonitorResponseBody = SearchMonitor | UrlMonitor;
+export type UpdateMonitorResponse = UpdateMonitorResponseBody;
 /** The events to trigger the webhook */
 export type UpdateWebhookRequestEventsList = Array<EventType | (string & {})>;
 /** Set of key-value pairs you want to associate with this object. */
@@ -3587,8 +4021,8 @@ export type AnswerError = BadRequest | PaymentRequired | Forbidden | ExaOpError;
 /** Answer Performs a search based on the query and generates either a direct answer or a detailed summary with citations, depending on the query type. */
 export const answer: API.OperationMethod<AnswerRequest, AnswerResponse, AnswerError, ExaOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(1985, __c62, 1) as any as S.Schema<AnswerRequest>,
-    output: __S(1988, __c62, 4) as any as S.Schema<AnswerResponse>,
+    input: __S(1825, __c57, 1) as any as S.Schema<AnswerRequest>,
+    output: __S(1828, __c57, 4) as any as S.Schema<AnswerResponse>,
     errors: [BadRequest, PaymentRequired, Forbidden],
     serviceErrors: ExaServiceErrors,
     protocol: ExaProtocol,
@@ -3598,15 +4032,15 @@ export const answer: API.OperationMethod<AnswerRequest, AnswerResponse, AnswerEr
   }));
 
 export type BatchMonitorsError = BadRequest | Forbidden | ExaOpError;
-/** Batch action on monitors Deletes, pauses, or unpauses the monitors that match the filter. Deletion is permanent. `dry_run` defaults to `true`, so a request only previews the affected monitors unless you set it to `false`. Repeat the request until `has_more` is `false` to process all matches. */
+/** Batch action on monitors Deletes, pauses, or unpauses the monitors that match the filter. Deletion is permanent. `dry_run` defaults to `true`, so a request only previews the first matching batch without modifying monitors. With `dry_run` set to `false`, repeat the request until `has_more` is `false` to process all matches (for `pause` or `unpause`, include `filter.status` such as `active` or `paused` so each repeat advances past already-updated monitors). */
 export const batchMonitors: API.OperationMethod<
   BatchMonitorsRequest,
   BatchMonitorsResponse,
   BatchMonitorsError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2241, __c70, 1) as any as S.Schema<BatchMonitorsRequest>,
-  output: __S(2242, __c70, 2) as any as S.Schema<BatchMonitorsResponse>,
+  input: __S(2081, __c65, 1) as any as S.Schema<BatchMonitorsRequest>,
+  output: __S(2082, __c65, 2) as any as S.Schema<BatchMonitorsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3623,8 +4057,8 @@ export const cancelAgentRun: API.OperationMethod<
   CancelAgentRunError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<CancelAgentRunRequest>,
-  output: __S(2381, __c74, 13) as any as S.Schema<AgentRun>,
+  input: __S(2144, __c67, 0) as any as S.Schema<CancelAgentRunRequest>,
+  output: __S(2190, __c68, 14) as any as S.Schema<AgentRun>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3641,8 +4075,8 @@ export const cancelWebset: API.OperationMethod<
   CancelWebsetError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<CancelWebsetRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<Webset>,
+  input: __S(2208, __c69, 0) as any as S.Schema<CancelWebsetRequest>,
+  output: __S(2560, __c80, 0) as any as S.Schema<Webset>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3660,7 +4094,7 @@ export const cancelWebsetsEnrichment: API.OperationMethod<
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<CancelWebsetsEnrichmentRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<WebsetEnrichment>,
+  output: __S(2272, __c71, 0) as any as S.Schema<WebsetEnrichment>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3678,7 +4112,7 @@ export const cancelWebsetsSearch: API.OperationMethod<
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<CancelWebsetsSearchRequest>,
-  output: __S(2508, __c78, 12) as any as S.Schema<WebsetSearch>,
+  output: __S(2316, __c72, 12) as any as S.Schema<WebsetSearch>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3696,7 +4130,7 @@ export const createAgentRun: API.OperationMethod<
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<CreateAgentRunRequest>,
-  output: __S(2381, __c74, 13) as any as S.Schema<AgentRun>,
+  output: __S(2190, __c68, 14) as any as S.Schema<AgentRun>,
   errors: [BadRequest, PaymentRequired, Forbidden],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3727,12 +4161,12 @@ export type CreateMonitorError = BadRequest | Forbidden | ExaOpError;
 /** Create a monitor Creates a Monitor that runs an Exa search on a schedule and sends new results to your webhook. Each run searches recent content and drops results that match what earlier runs already returned, so your webhook receives only new developments. The response includes a `webhookSecret` for verifying webhook signatures. It is returned only once, so store it securely. */
 export const createMonitor: API.OperationMethod<
   CreateMonitorRequest,
-  CreateSearchMonitorResponse,
+  CreateMonitorResponse,
   CreateMonitorError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(193, __c6, 1) as any as S.Schema<CreateMonitorRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<CreateSearchMonitorResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<CreateMonitorRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<CreateMonitorResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3749,8 +4183,8 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<Webhook>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<Webhook>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3767,8 +4201,8 @@ export const createWebset: API.OperationMethod<
   CreateWebsetError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(421, __c13, 5) as any as S.Schema<CreateWebsetRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<Webset>,
+  input: __S(325, __c10, 5) as any as S.Schema<CreateWebsetRequest>,
+  output: __S(2560, __c80, 0) as any as S.Schema<Webset>,
   errors: [Conflict],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3785,8 +4219,8 @@ export const createWebsetMonitor: API.OperationMethod<
   CreateWebsetMonitorError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<CreateWebsetMonitorRequest>,
-  output: __S(2595, __c81, 3) as any as S.Schema<Monitor>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateWebsetMonitorRequest>,
+  output: __S(2403, __c75, 3) as any as S.Schema<Monitor>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3803,8 +4237,8 @@ export const createWebsetsEnrichment: API.OperationMethod<
   CreateWebsetsEnrichmentError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<CreateWebsetsEnrichmentRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<WebsetEnrichment>,
+  input: __S(384, __c12, 0) as any as S.Schema<CreateWebsetsEnrichmentRequest>,
+  output: __S(2272, __c71, 0) as any as S.Schema<WebsetEnrichment>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3821,8 +4255,8 @@ export const createWebsetsSearch: API.OperationMethod<
   CreateWebsetsSearchError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<CreateWebsetsSearchRequest>,
-  output: __S(2508, __c78, 12) as any as S.Schema<WebsetSearch>,
+  input: __S(416, __c13, 0) as any as S.Schema<CreateWebsetsSearchRequest>,
+  output: __S(2316, __c72, 12) as any as S.Schema<WebsetSearch>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3839,8 +4273,8 @@ export const deleteAgentRun: API.OperationMethod<
   DeleteAgentRunError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<DeleteAgentRunRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<DeleteAgentRunResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<DeleteAgentRunRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<DeleteAgentRunResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3857,8 +4291,8 @@ export const deleteImport: API.OperationMethod<
   DeleteImportError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<DeleteImportRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<Import>,
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteImportRequest>,
+  output: __S(2432, __c76, 0) as any as S.Schema<Import>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3871,12 +4305,12 @@ export type DeleteMonitorError = BadRequest | Forbidden | NotFound | ExaOpError;
 /** Delete a monitor Deletes a monitor. This cannot be undone. */
 export const deleteMonitor: API.OperationMethod<
   DeleteMonitorRequest,
-  SearchMonitor,
+  DeleteMonitorResponse,
   DeleteMonitorError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<DeleteMonitorRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<SearchMonitor>,
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteMonitorRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<DeleteMonitorResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3893,8 +4327,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<Webhook>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<Webhook>,
   errors: [NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3911,8 +4345,8 @@ export const deleteWebset: API.OperationMethod<
   DeleteWebsetError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<DeleteWebsetRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<Webset>,
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteWebsetRequest>,
+  output: __S(2560, __c80, 0) as any as S.Schema<Webset>,
   errors: [NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3929,8 +4363,8 @@ export const deleteWebsetMonitor: API.OperationMethod<
   DeleteWebsetMonitorError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<DeleteWebsetMonitorRequest>,
-  output: __S(2595, __c81, 3) as any as S.Schema<Monitor>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteWebsetMonitorRequest>,
+  output: __S(2403, __c75, 3) as any as S.Schema<Monitor>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3947,8 +4381,8 @@ export const deleteWebsetsEnrichment: API.OperationMethod<
   DeleteWebsetsEnrichmentError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<DeleteWebsetsEnrichmentRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<WebsetEnrichment>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteWebsetsEnrichmentRequest>,
+  output: __S(2272, __c71, 0) as any as S.Schema<WebsetEnrichment>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3965,8 +4399,8 @@ export const deleteWebsetsItem: API.OperationMethod<
   DeleteWebsetsItemError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeleteWebsetsItemRequest>,
-  output: __S(838, __c26, 6) as any as S.Schema<WebsetItem>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteWebsetsItemRequest>,
+  output: __S(710, __c22, 6) as any as S.Schema<WebsetItem>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -3983,8 +4417,8 @@ export const getAgentRun: API.OperationMethod<
   GetAgentRunError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetAgentRunRequest>,
-  output: __S(2381, __c74, 13) as any as S.Schema<AgentRun>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetAgentRunRequest>,
+  output: __S(2190, __c68, 14) as any as S.Schema<AgentRun>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4001,8 +4435,8 @@ export const getContents: API.OperationMethod<
   GetContentsError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetContentsRequest>,
-  output: __S(912, __c28, 16) as any as S.Schema<ContentsResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetContentsRequest>,
+  output: __S(784, __c24, 16) as any as S.Schema<ContentsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4019,8 +4453,8 @@ export const getEvent: API.OperationMethod<
   GetEventError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetEventRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<GetEventResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetEventRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<GetEventResponse>,
   errors: [NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4037,8 +4471,8 @@ export const getImport: API.OperationMethod<
   GetImportError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetImportRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<Import>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetImportRequest>,
+  output: __S(2432, __c76, 0) as any as S.Schema<Import>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4051,12 +4485,12 @@ export type GetMonitorError = BadRequest | Forbidden | NotFound | ExaOpError;
 /** Get a monitor Retrieves a single monitor by its ID. */
 export const getMonitor: API.OperationMethod<
   GetMonitorRequest,
-  SearchMonitor,
+  GetMonitorResponse,
   GetMonitorError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<GetMonitorRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<SearchMonitor>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetMonitorRequest>,
+  output: __S(897, __c28, 1) as any as S.Schema<GetMonitorResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4066,22 +4500,18 @@ export const getMonitor: API.OperationMethod<
 }));
 
 export type GetRunError = BadRequest | Forbidden | NotFound | ExaOpError;
-/** Get a run Retrieves a single run by its ID, including the full output if the run is completed. */
-export const getRun: API.OperationMethod<
-  GetRunRequest,
-  SearchMonitorRun,
-  GetRunError,
-  ExaOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetRunRequest>,
-  output: __S(1093, __c34, 5) as any as S.Schema<SearchMonitorRun>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: ExaServiceErrors,
-  protocol: ExaProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetRun",
-}));
+/** Get a run Retrieves a single run by its ID, including its output if the run is completed. For URL monitors, results are paginated (up to `limit`, default 25) with `hasMore` and `nextCursor`. */
+export const getRun: API.OperationMethod<GetRunRequest, GetRunResponse, GetRunError, ExaOpContext> =
+  /*@__PURE__*/ API.make(() => ({
+    input: __S(928, __c29, 0) as any as S.Schema<GetRunRequest>,
+    output: __S(929, __c29, 1) as any as S.Schema<GetRunResponse>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: ExaServiceErrors,
+    protocol: ExaProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetRun",
+  }));
 
 export type GetTeamsMeError = ExaOpError;
 /** Get team info Returns information about the authenticated team, including current concurrency usage and limits. */
@@ -4091,8 +4521,8 @@ export const getTeamsMe: API.OperationMethod<
   GetTeamsMeError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetTeamsMeRequest>,
-  output: __S(1123, __c35, 3) as any as S.Schema<WebsetsTeamInfo>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetTeamsMeRequest>,
+  output: __S(963, __c30, 3) as any as S.Schema<WebsetsTeamInfo>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4109,8 +4539,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<Webhook>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<Webhook>,
   errors: [NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4127,8 +4557,8 @@ export const getWebset: API.OperationMethod<
   GetWebsetError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetWebsetRequest>,
-  output: __S(1185, __c37, 1) as any as S.Schema<GetWebsetResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetWebsetRequest>,
+  output: __S(1025, __c32, 1) as any as S.Schema<GetWebsetResponse>,
   errors: [NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4145,8 +4575,8 @@ export const getWebsetMonitor: API.OperationMethod<
   GetWebsetMonitorError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetWebsetMonitorRequest>,
-  output: __S(2595, __c81, 3) as any as S.Schema<Monitor>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetWebsetMonitorRequest>,
+  output: __S(2403, __c75, 3) as any as S.Schema<Monitor>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4163,8 +4593,8 @@ export const getWebsetMonitorRun: API.OperationMethod<
   GetWebsetMonitorRunError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetWebsetMonitorRunRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<MonitorRun>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetWebsetMonitorRunRequest>,
+  output: __S(2368, __c74, 0) as any as S.Schema<MonitorRun>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4181,8 +4611,8 @@ export const getWebsetsEnrichment: API.OperationMethod<
   GetWebsetsEnrichmentError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<GetWebsetsEnrichmentRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<WebsetEnrichment>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetWebsetsEnrichmentRequest>,
+  output: __S(2272, __c71, 0) as any as S.Schema<WebsetEnrichment>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4199,8 +4629,8 @@ export const getWebsetsItem: API.OperationMethod<
   GetWebsetsItemError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<GetWebsetsItemRequest>,
-  output: __S(838, __c26, 6) as any as S.Schema<WebsetItem>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetWebsetsItemRequest>,
+  output: __S(710, __c22, 6) as any as S.Schema<WebsetItem>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4217,8 +4647,8 @@ export const getWebsetsSearch: API.OperationMethod<
   GetWebsetsSearchError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<GetWebsetsSearchRequest>,
-  output: __S(2508, __c78, 12) as any as S.Schema<WebsetSearch>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetWebsetsSearchRequest>,
+  output: __S(2316, __c72, 12) as any as S.Schema<WebsetSearch>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4242,8 +4672,8 @@ export const listAgentRunEvents: API.PaginatedOperationMethod<
   AgentRunEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1408, __c44, 0) as any as S.Schema<ListAgentRunEventsRequest>,
-    output: __S(1411, __c44, 3) as any as S.Schema<AgentRunEventList>,
+    input: __S(1248, __c39, 0) as any as S.Schema<ListAgentRunEventsRequest>,
+    output: __S(1251, __c39, 3) as any as S.Schema<AgentRunEventList>,
     errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
     serviceErrors: ExaServiceErrors,
     protocol: ExaProtocol,
@@ -4271,8 +4701,8 @@ export const listAgentRuns: API.PaginatedOperationMethod<
   AgentRun
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1440, __c45, 0) as any as S.Schema<ListAgentRunsRequest>,
-    output: __S(1442, __c45, 2) as any as S.Schema<AgentRunList>,
+    input: __S(1280, __c40, 0) as any as S.Schema<ListAgentRunsRequest>,
+    output: __S(1282, __c40, 2) as any as S.Schema<AgentRunList>,
     errors: [BadRequest, PaymentRequired, Forbidden],
     serviceErrors: ExaServiceErrors,
     protocol: ExaProtocol,
@@ -4300,8 +4730,8 @@ export const listEvents: API.PaginatedOperationMethod<
   Event
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1472, __c46, 0) as any as S.Schema<ListEventsRequest>,
-    output: __S(1474, __c46, 2) as any as S.Schema<ListEventsResponse>,
+    input: __S(1312, __c41, 0) as any as S.Schema<ListEventsRequest>,
+    output: __S(1314, __c41, 2) as any as S.Schema<ListEventsResponse>,
     errors: [],
     serviceErrors: ExaServiceErrors,
     protocol: ExaProtocol,
@@ -4329,8 +4759,8 @@ export const listImports: API.PaginatedOperationMethod<
   Import
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1504, __c47, 0) as any as S.Schema<ListImportsRequest>,
-    output: __S(1505, __c47, 1) as any as S.Schema<ListImportsResponse>,
+    input: __S(1344, __c42, 0) as any as S.Schema<ListImportsRequest>,
+    output: __S(1345, __c42, 1) as any as S.Schema<ListImportsResponse>,
     errors: [],
     serviceErrors: ExaServiceErrors,
     protocol: ExaProtocol,
@@ -4355,11 +4785,11 @@ export const listMonitors: API.PaginatedOperationMethod<
   ListSearchMonitorsResponse,
   ListMonitorsError,
   ExaOpContext,
-  SearchMonitor
+  ListSearchMonitorsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1536, __c48, 0) as any as S.Schema<ListMonitorsRequest>,
-    output: __S(1538, __c48, 2) as any as S.Schema<ListSearchMonitorsResponse>,
+    input: __S(1376, __c43, 0) as any as S.Schema<ListMonitorsRequest>,
+    output: __S(1378, __c43, 2) as any as S.Schema<ListSearchMonitorsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: ExaServiceErrors,
     protocol: ExaProtocol,
@@ -4384,11 +4814,11 @@ export const listRuns: API.PaginatedOperationMethod<
   ListSearchMonitorRunsResponse,
   ListRunsError,
   ExaOpContext,
-  SearchMonitorRun
+  ListSearchMonitorRunsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1568, __c49, 0) as any as S.Schema<ListRunsRequest>,
-    output: __S(1570, __c49, 2) as any as S.Schema<ListSearchMonitorRunsResponse>,
+    input: __S(1408, __c44, 0) as any as S.Schema<ListRunsRequest>,
+    output: __S(1410, __c44, 2) as any as S.Schema<ListSearchMonitorRunsResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: ExaServiceErrors,
     protocol: ExaProtocol,
@@ -4416,8 +4846,8 @@ export const listWebhooks: API.PaginatedOperationMethod<
   Webhook
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1600, __c50, 0) as any as S.Schema<ListWebhooksRequest>,
-    output: __S(1602, __c50, 2) as any as S.Schema<ListWebhooksResponse>,
+    input: __S(1440, __c45, 0) as any as S.Schema<ListWebhooksRequest>,
+    output: __S(1442, __c45, 2) as any as S.Schema<ListWebhooksResponse>,
     errors: [],
     serviceErrors: ExaServiceErrors,
     protocol: ExaProtocol,
@@ -4445,8 +4875,8 @@ export const listWebhooksAttempts: API.PaginatedOperationMethod<
   WebhookAttempt
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1632, __c51, 0) as any as S.Schema<ListWebhooksAttemptsRequest>,
-    output: __S(1635, __c51, 3) as any as S.Schema<ListWebhookAttemptsResponse>,
+    input: __S(1472, __c46, 0) as any as S.Schema<ListWebhooksAttemptsRequest>,
+    output: __S(1475, __c46, 3) as any as S.Schema<ListWebhookAttemptsResponse>,
     errors: [],
     serviceErrors: ExaServiceErrors,
     protocol: ExaProtocol,
@@ -4472,8 +4902,8 @@ export const listWebsetMonitorRuns: API.OperationMethod<
   ListWebsetMonitorRunsError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<ListWebsetMonitorRunsRequest>,
-  output: __S(1666, __c52, 2) as any as S.Schema<ListMonitorRunsResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<ListWebsetMonitorRunsRequest>,
+  output: __S(1506, __c47, 2) as any as S.Schema<ListMonitorRunsResponse>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4492,8 +4922,8 @@ export const listWebsetMonitors: API.PaginatedOperationMethod<
   Monitor
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1696, __c53, 0) as any as S.Schema<ListWebsetMonitorsRequest>,
-    output: __S(1697, __c53, 1) as any as S.Schema<ListMonitorsResponse>,
+    input: __S(1536, __c48, 0) as any as S.Schema<ListWebsetMonitorsRequest>,
+    output: __S(1537, __c48, 1) as any as S.Schema<ListMonitorsResponse>,
     errors: [],
     serviceErrors: ExaServiceErrors,
     protocol: ExaProtocol,
@@ -4521,8 +4951,8 @@ export const listWebsets: API.PaginatedOperationMethod<
   Webset
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1728, __c54, 0) as any as S.Schema<ListWebsetsRequest>,
-    output: __S(1730, __c54, 2) as any as S.Schema<ListWebsetsResponse>,
+    input: __S(1568, __c49, 0) as any as S.Schema<ListWebsetsRequest>,
+    output: __S(1570, __c49, 2) as any as S.Schema<ListWebsetsResponse>,
     errors: [],
     serviceErrors: ExaServiceErrors,
     protocol: ExaProtocol,
@@ -4550,8 +4980,8 @@ export const listWebsetsItems: API.PaginatedOperationMethod<
   WebsetItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1760, __c55, 0) as any as S.Schema<ListWebsetsItemsRequest>,
-    output: __S(1761, __c55, 1) as any as S.Schema<ListWebsetItemResponse>,
+    input: __S(1600, __c50, 0) as any as S.Schema<ListWebsetsItemsRequest>,
+    output: __S(1601, __c50, 1) as any as S.Schema<ListWebsetItemResponse>,
     errors: [],
     serviceErrors: ExaServiceErrors,
     protocol: ExaProtocol,
@@ -4577,8 +5007,8 @@ export const previewWebset: API.OperationMethod<
   PreviewWebsetError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<PreviewWebsetRequest>,
-  output: __S(1798, __c56, 6) as any as S.Schema<PreviewWebsetResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<PreviewWebsetRequest>,
+  output: __S(1638, __c51, 6) as any as S.Schema<PreviewWebsetResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4595,8 +5025,8 @@ export const search: API.OperationMethod<
   SearchError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1827, __c57, 3) as any as S.Schema<SearchRequest>,
-  output: __S(1828, __c57, 4) as any as S.Schema<SearchResponse2>,
+  input: __S(1667, __c52, 3) as any as S.Schema<SearchRequest>,
+  output: __S(1668, __c52, 4) as any as S.Schema<SearchResponse2>,
   errors: [BadRequest, PaymentRequired, Forbidden],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4613,8 +5043,8 @@ export const stopAgentRun: API.OperationMethod<
   StopAgentRunError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<StopAgentRunRequest>,
-  output: __S(2381, __c74, 13) as any as S.Schema<AgentRun>,
+  input: __S(1696, __c53, 0) as any as S.Schema<StopAgentRunRequest>,
+  output: __S(2190, __c68, 14) as any as S.Schema<AgentRun>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4624,15 +5054,15 @@ export const stopAgentRun: API.OperationMethod<
 }));
 
 export type TriggerMonitorError = BadRequest | Forbidden | NotFound | ExaOpError;
-/** Trigger a monitor Triggers a run immediately, regardless of the schedule. Works for monitors with status `active` or `paused`. */
+/** Trigger a monitor Triggers a run immediately, regardless of the schedule. Requires monitor status `active`. */
 export const triggerMonitor: API.OperationMethod<
   TriggerMonitorRequest,
   TriggerSearchMonitorResponse,
   TriggerMonitorError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<TriggerMonitorRequest>,
-  output: __S(1889, __c59, 1) as any as S.Schema<TriggerSearchMonitorResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<TriggerMonitorRequest>,
+  output: __S(1729, __c54, 1) as any as S.Schema<TriggerSearchMonitorResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4649,8 +5079,8 @@ export const updateImport: API.OperationMethod<
   UpdateImportError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<UpdateImportRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<Import>,
+  input: __S(1760, __c55, 0) as any as S.Schema<UpdateImportRequest>,
+  output: __S(2432, __c76, 0) as any as S.Schema<Import>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4663,12 +5093,12 @@ export type UpdateMonitorError = BadRequest | Forbidden | NotFound | ExaOpError;
 /** Update a monitor Updates an existing monitor. All fields are optional. For `search`, you can send a partial object containing only the fields you want to change. Set `trigger` to `null` to remove the schedule. */
 export const updateMonitor: API.OperationMethod<
   UpdateMonitorRequest,
-  SearchMonitor,
+  UpdateMonitorResponse,
   UpdateMonitorError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1955, __c61, 3) as any as S.Schema<UpdateMonitorRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<SearchMonitor>,
+  input: __S(1792, __c56, 0) as any as S.Schema<UpdateMonitorRequest>,
+  output: __S(1793, __c56, 1) as any as S.Schema<UpdateMonitorResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4685,8 +5115,8 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<Webhook>,
+  input: __S(1952, __c61, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<Webhook>,
   errors: [NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4703,8 +5133,8 @@ export const updateWebset: API.OperationMethod<
   UpdateWebsetError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<UpdateWebsetRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<Webset>,
+  input: __S(1984, __c62, 0) as any as S.Schema<UpdateWebsetRequest>,
+  output: __S(2560, __c80, 0) as any as S.Schema<Webset>,
   errors: [NotFound],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4721,8 +5151,8 @@ export const updateWebsetMonitor: API.OperationMethod<
   UpdateWebsetMonitorError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<UpdateWebsetMonitorRequest>,
-  output: __S(2595, __c81, 3) as any as S.Schema<Monitor>,
+  input: __S(2016, __c63, 0) as any as S.Schema<UpdateWebsetMonitorRequest>,
+  output: __S(2403, __c75, 3) as any as S.Schema<Monitor>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4739,8 +5169,8 @@ export const updateWebsetsEnrichment: API.OperationMethod<
   UpdateWebsetsEnrichmentError,
   ExaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<UpdateWebsetsEnrichmentRequest>,
-  output: __S(2209, __c69, 1) as any as S.Schema<UpdateWebsetsEnrichmentResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<UpdateWebsetsEnrichmentRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<UpdateWebsetsEnrichmentResponse>,
   errors: [],
   serviceErrors: ExaServiceErrors,
   protocol: ExaProtocol,
@@ -4827,12 +5257,12 @@ function __c4(j: number): any {
           query: S.String,
           systemPrompt: S.optional(S.String),
           effort: S.optional(S.String),
-          input: S.optional(__S(2368, __c74, 0)),
-          outputSchema: S.optional(S.NullOr(__S(2080, __c65, 0))),
+          input: S.optional(__S(2177, __c68, 1)),
+          outputSchema: S.optional(S.NullOr(__S(1920, __c60, 0))),
           previousRunId: S.optional(S.String),
-          metadata: S.optional(__S(2272, __c71, 0)),
-          dataSources: S.optional(__S(2370, __c74, 2)),
-          budget: S.optional(__S(2371, __c74, 3)),
+          metadata: S.optional(__S(2112, __c66, 0)),
+          dataSources: S.optional(__S(2179, __c68, 3)),
+          budget: S.optional(__S(2180, __c68, 4)),
           userIdentifier: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/agent/runs", code: 200 })),
       ).annotate({ identifier: "CreateAgentRunRequest" });
@@ -4853,7 +5283,7 @@ function __c5(j: number): any {
           count: S.Number,
           title: S.optional(S.String),
           format: S.String,
-          metadata: S.optional(__S(2272, __c71, 0)),
+          metadata: S.optional(__S(2112, __c66, 0)),
           entity: S.Unknown,
           csv: S.optional(__S(160, __c5, 0)),
         }),
@@ -4874,7 +5304,7 @@ function __c5(j: number): any {
           entity: S.NullOr(S.Unknown),
           title: S.String,
           count: S.Number,
-          metadata: __S(2272, __c71, 0),
+          metadata: __S(2112, __c66, 0),
           failedReason: S.NullOr(S.String),
           failedAt: S.NullOr(S.String),
           failedMessage: S.NullOr(S.String),
@@ -4891,61 +5321,31 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.String,
-          numResults: S.optional(S.Number),
-          includeDomains: S.optional(__S(2048, __c64, 0)),
-          excludeDomains: S.optional(__S(2048, __c64, 0)),
-          contents: S.optional(__S(320, __c10, 0)),
-        }),
-      ).annotate({ identifier: "SearchMonitorSearch" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          search: __S(192, __c6, 0),
-          trigger: S.optional(__S(288, __c9, 0)),
-          outputSchema: S.optional(S.NullOr(S.Unknown)),
-          metadata: S.optional(__S(2272, __c71, 0)),
-          webhook: __S(289, __c9, 1),
+          body: S.Unknown.pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/monitors", code: 200 })),
       ).annotate({ identifier: "CreateMonitorRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.NullOr(S.String),
-          status: S.String,
-          search: __S(291, __c9, 3),
-          trigger: S.NullOr(__S(288, __c9, 0)),
-          outputSchema: S.NullOr(S.Unknown),
-          metadata: S.NullOr(__S(2272, __c71, 0)),
-          webhook: __S(289, __c9, 1),
-          nextRunAt: S.NullOr(S.String),
-          createdAt: S.String,
-          updatedAt: S.String,
-          webhookSecret: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "CreateSearchMonitorResponse" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateMonitorResponse",
+      });
   }
 }
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          events: __S(256, __c8, 0),
+          url: S.String,
+          metadata: S.optional(__S(2112, __c66, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/websets/v0/webhooks", code: 200 })),
+      ).annotate({ identifier: "CreateWebhookRequest" });
   }
 }
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(S.Number)),
-          imageLinks: S.optional(S.NullOr(S.Number)),
-          richImageLinks: S.optional(S.NullOr(S.Number)),
-          richLinks: S.optional(S.NullOr(S.Number)),
-          codeBlocks: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "SearchMonitorContentsExtras" });
+      return S.Array(S.String);
   }
 }
 function __c9(j: number): any {
@@ -4953,43 +5353,17 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          period: S.String,
-        }),
-      ).annotate({ identifier: "SearchMonitorTrigger" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
+          id: S.String,
+          object: S.String,
+          status: S.String,
+          events: __S(256, __c8, 0),
           url: S.String,
-          events: S.optional(__S(224, __c7, 0)),
+          secret: S.NullOr(S.String).pipe(T.SensitiveValue({})),
+          metadata: S.optional(__S(2112, __c66, 0)),
+          createdAt: S.String,
+          updatedAt: S.String,
         }),
-      ).annotate({ identifier: "SearchMonitorWebhook" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          text: S.optional(S.Unknown),
-          highlights: S.optional(S.Unknown),
-          summary: S.optional(S.Unknown),
-          extras: S.optional(__S(256, __c8, 0)),
-          livecrawlTimeout: S.optional(S.Number),
-          maxAgeHours: S.optional(S.Number),
-          filterEmptyResults: S.optional(S.Boolean),
-          subpages: S.optional(S.Number),
-          subpageTarget: S.optional(S.Unknown),
-          context: S.optional(S.Unknown),
-          livecrawl: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "SearchMonitorContentsOutput" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.String,
-          numResults: S.optional(S.Number),
-          includeDomains: S.optional(__S(2048, __c64, 0)),
-          excludeDomains: S.optional(__S(2048, __c64, 0)),
-          contents: S.optional(__S(290, __c9, 2)),
-        }),
-      ).annotate({ identifier: "SearchMonitorSearchOutput" });
+      ).annotate({ identifier: "Webhook" });
   }
 }
 function __c10(j: number): any {
@@ -4997,64 +5371,14 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          text: S.optional(S.Unknown),
-          highlights: S.optional(S.Unknown),
-          summary: S.optional(S.Unknown),
-          extras: S.optional(__S(256, __c8, 0)),
-          livecrawlTimeout: S.optional(S.Number),
-          maxAgeHours: S.optional(S.Number),
-          filterEmptyResults: S.optional(S.Boolean),
-          subpages: S.optional(S.Number),
-          subpageTarget: S.optional(S.Unknown),
-          context: S.optional(S.Unknown),
-          livecrawl: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "SearchMonitorContents" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          events: __S(224, __c7, 0),
-          url: S.String,
-          metadata: S.optional(__S(2272, __c71, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/websets/v0/webhooks", code: 200 })),
-      ).annotate({ identifier: "CreateWebhookRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          object: S.String,
-          status: S.String,
-          events: __S(224, __c7, 0),
-          url: S.String,
-          secret: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          metadata: S.optional(__S(2272, __c71, 0)),
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "Webhook" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           query: S.String,
           count: S.optional(S.Number),
           entity: S.optional(S.Unknown),
-          criteria: S.optional(__S(2529, __c79, 1)),
+          criteria: S.optional(__S(2337, __c73, 1)),
           maxPeoplePerCompany: S.optional(S.Number),
           recall: S.optional(S.Boolean),
-          exclude: S.optional(__S(2499, __c78, 3)),
-          scope: S.optional(__S(2502, __c78, 6)),
+          exclude: S.optional(__S(2307, __c72, 3)),
+          scope: S.optional(__S(2310, __c72, 6)),
         }),
       ).annotate({ identifier: "CreateWebsetRequestSearch" });
     case 1:
@@ -5066,46 +5390,46 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "CreateWebsetRequestImportItem" });
     case 2:
-      return S.Array(__S(417, __c13, 1));
+      return S.Array(__S(321, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
           format: S.optional(S.String),
-          options: S.optional(__S(2433, __c76, 1)),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          options: S.optional(__S(2241, __c70, 1)),
+          metadata: S.optional(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "CreateEnrichmentParameters" });
     case 4:
-      return S.Array(__S(419, __c13, 3));
+      return S.Array(__S(323, __c10, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.NullOr(S.String)),
-          search: S.optional(__S(416, __c13, 0)),
-          import: S.optional(__S(418, __c13, 2)),
-          enrichments: S.optional(__S(420, __c13, 4)),
-          exclude: S.optional(__S(2499, __c78, 3)),
+          search: S.optional(__S(320, __c10, 0)),
+          import: S.optional(__S(322, __c10, 2)),
+          enrichments: S.optional(__S(324, __c10, 4)),
+          exclude: S.optional(__S(2307, __c72, 3)),
           externalId: S.optional(S.String),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          metadata: S.optional(__S(2112, __c66, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/websets/v0/websets", code: 200 })),
       ).annotate({ identifier: "CreateWebsetRequest" });
   }
 }
-function __c14(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           websetId: S.String,
-          cadence: __S(2592, __c81, 0),
-          behavior: __S(2594, __c81, 2),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          cadence: __S(2400, __c75, 0),
+          behavior: __S(2402, __c75, 2),
+          metadata: S.optional(__S(2112, __c66, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/websets/v0/monitors", code: 200 })),
       ).annotate({ identifier: "CreateWebsetMonitorRequest" });
   }
 }
-function __c15(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5113,15 +5437,15 @@ function __c15(j: number): any {
           webset: S.String.pipe(T.Label()),
           description: S.String,
           format: S.optional(S.String),
-          options: S.optional(__S(2433, __c76, 1)),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          options: S.optional(__S(2241, __c70, 1)),
+          metadata: S.optional(__S(2112, __c66, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/websets/v0/websets/{webset}/enrichments", code: 200 }),
         ),
       ).annotate({ identifier: "CreateWebsetsEnrichmentRequest" });
   }
 }
-function __c16(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5130,20 +5454,20 @@ function __c16(j: number): any {
           count: S.Number,
           query: S.String,
           entity: S.optional(S.Unknown),
-          criteria: S.optional(__S(2529, __c79, 1)),
+          criteria: S.optional(__S(2337, __c73, 1)),
           maxPeoplePerCompany: S.optional(S.Number),
-          exclude: S.optional(__S(2499, __c78, 3)),
-          scope: S.optional(__S(2502, __c78, 6)),
+          exclude: S.optional(__S(2307, __c72, 3)),
+          scope: S.optional(__S(2310, __c72, 6)),
           recall: S.optional(S.Boolean),
           behavior: S.optional(S.String),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          metadata: S.optional(__S(2112, __c66, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/websets/v0/websets/{webset}/searches", code: 200 }),
         ),
       ).annotate({ identifier: "CreateWebsetsSearchRequest" });
   }
 }
-function __c17(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5161,7 +5485,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteAgentRunResponse" });
   }
 }
-function __c18(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5171,7 +5495,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteImportRequest" });
   }
 }
-function __c19(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5179,29 +5503,13 @@ function __c19(j: number): any {
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "DELETE", uri: "/monitors/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteMonitorRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "DeleteMonitorResponse",
+      });
   }
 }
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.NullOr(S.String),
-          status: S.String,
-          search: __S(291, __c9, 3),
-          trigger: S.NullOr(__S(288, __c9, 0)),
-          outputSchema: S.NullOr(S.Unknown),
-          metadata: S.NullOr(__S(2272, __c71, 0)),
-          webhook: __S(289, __c9, 1),
-          nextRunAt: S.NullOr(S.String),
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "SearchMonitor" });
-  }
-}
-function __c21(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5211,7 +5519,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c22(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5221,7 +5529,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteWebsetRequest" });
   }
 }
-function __c23(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5231,7 +5539,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteWebsetMonitorRequest" });
   }
 }
-function __c24(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5248,7 +5556,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteWebsetsEnrichmentRequest" });
   }
 }
-function __c25(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5261,7 +5569,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteWebsetsItemRequest" });
   }
 }
-function __c26(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5272,32 +5580,32 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "WebsetItemEvaluationReferencesItem" });
     case 1:
-      return S.Array(__S(832, __c26, 0));
+      return S.Array(__S(704, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           criterion: S.String,
           reasoning: S.String,
           satisfied: S.String,
-          references: S.optional(__S(833, __c26, 1)),
+          references: S.optional(__S(705, __c22, 1)),
         }),
       ).annotate({ identifier: "WebsetItemEvaluation" });
     case 3:
-      return S.Array(__S(834, __c26, 2));
+      return S.Array(__S(706, __c22, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
           status: S.String,
           format: S.String,
-          result: S.NullOr(__S(2048, __c64, 0)),
+          result: S.NullOr(__S(1888, __c59, 0)),
           reasoning: S.NullOr(S.String),
-          references: __S(833, __c26, 1),
+          references: __S(705, __c22, 1),
           enrichmentId: S.String,
         }),
       ).annotate({ identifier: "EnrichmentResult" });
     case 5:
-      return S.Array(__S(836, __c26, 4));
+      return S.Array(__S(708, __c22, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -5309,15 +5617,15 @@ function __c26(j: number): any {
           scopeId: S.optional(S.String),
           websetId: S.String,
           properties: S.Unknown,
-          evaluations: __S(835, __c26, 3),
-          enrichments: S.NullOr(__S(837, __c26, 5)),
+          evaluations: __S(707, __c22, 3),
+          enrichments: S.NullOr(__S(709, __c22, 5)),
           createdAt: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "WebsetItem" });
   }
 }
-function __c27(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5327,19 +5635,19 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetAgentRunRequest" });
   }
 }
-function __c28(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(2048, __c64, 0)),
-          urls: S.optional(__S(2048, __c64, 0)),
+          ids: S.optional(__S(1888, __c59, 0)),
+          urls: S.optional(__S(1888, __c59, 0)),
           compliance: S.optional(S.NullOr(S.String)),
           userIdentifier: S.optional(S.NullOr(S.String)),
           text: S.optional(S.NullOr(S.Unknown)),
           highlights: S.optional(S.NullOr(S.Unknown)),
-          summary: S.optional(S.NullOr(__S(928, __c29, 0))),
-          extras: S.optional(S.NullOr(__S(256, __c8, 0))),
+          summary: S.optional(S.NullOr(__S(801, __c25, 1))),
+          extras: S.optional(S.NullOr(__S(800, __c25, 0))),
           livecrawlTimeout: S.optional(S.NullOr(S.Number)),
           maxAgeHours: S.optional(S.NullOr(S.Number)),
           snapshotAsOf: S.optional(S.NullOr(S.String)),
@@ -5363,7 +5671,7 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "SearchResultOutputSubpagesItem" });
     case 2:
-      return S.Array(__S(897, __c28, 1));
+      return S.Array(__S(769, __c24, 1));
     case 3:
       return S.Array(S.Unknown);
     case 4:
@@ -5374,7 +5682,7 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "SearchResultOutputExtrasRichImageLinksItem" });
     case 5:
-      return S.Array(__S(900, __c28, 4));
+      return S.Array(__S(772, __c24, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -5383,7 +5691,7 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "SearchResultOutputExtrasRichLinksItem" });
     case 7:
-      return S.Array(__S(902, __c28, 6));
+      return S.Array(__S(774, __c24, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -5392,15 +5700,15 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "SearchResultOutputExtrasCodeBlocksItem" });
     case 9:
-      return S.Array(__S(904, __c28, 8));
+      return S.Array(__S(776, __c24, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(2048, __c64, 0)),
-          imageLinks: S.optional(__S(2048, __c64, 0)),
-          richImageLinks: S.optional(__S(901, __c28, 5)),
-          richLinks: S.optional(__S(903, __c28, 7)),
-          codeBlocks: S.optional(__S(905, __c28, 9)),
+          links: S.optional(__S(1888, __c59, 0)),
+          imageLinks: S.optional(__S(1888, __c59, 0)),
+          richImageLinks: S.optional(__S(773, __c24, 5)),
+          richLinks: S.optional(__S(775, __c24, 7)),
+          codeBlocks: S.optional(__S(777, __c24, 9)),
         }),
       ).annotate({ identifier: "SearchResultOutputExtras" });
     case 11:
@@ -5414,15 +5722,15 @@ function __c28(j: number): any {
           image: S.optional(S.String),
           favicon: S.optional(S.String),
           text: S.optional(S.String),
-          highlights: S.optional(__S(2048, __c64, 0)),
+          highlights: S.optional(__S(1888, __c59, 0)),
           summary: S.optional(S.String),
-          subpages: S.optional(__S(898, __c28, 2)),
-          entities: S.optional(__S(899, __c28, 3)),
-          extras: S.optional(__S(906, __c28, 10)),
+          subpages: S.optional(__S(770, __c24, 2)),
+          entities: S.optional(__S(771, __c24, 3)),
+          extras: S.optional(__S(778, __c24, 10)),
         }),
       ).annotate({ identifier: "SearchResultOutput" });
     case 12:
-      return S.Array(__S(907, __c28, 11));
+      return S.Array(__S(779, __c24, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -5436,36 +5744,46 @@ function __c28(j: number): any {
           id: S.String,
           status: S.String,
           source: S.optional(S.String),
-          error: S.optional(S.NullOr(__S(909, __c28, 13))),
+          error: S.optional(S.NullOr(__S(781, __c24, 13))),
         }),
       ).annotate({ identifier: "ContentsResponseStatusesItem" });
     case 15:
-      return S.Array(__S(910, __c28, 14));
+      return S.Array(__S(782, __c24, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
-          results: S.optional(__S(908, __c28, 12)),
-          statuses: S.optional(__S(911, __c28, 15)),
-          costDollars: S.optional(__S(2018, __c63, 2)),
+          results: S.optional(__S(780, __c24, 12)),
+          statuses: S.optional(__S(783, __c24, 15)),
+          costDollars: S.optional(__S(1858, __c58, 2)),
           searchTime: S.optional(S.Number),
           context: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContentsResponse" });
   }
 }
-function __c29(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          links: S.optional(S.NullOr(S.Number)),
+          imageLinks: S.optional(S.NullOr(S.Number)),
+          richImageLinks: S.optional(S.NullOr(S.Number)),
+          richLinks: S.optional(S.NullOr(S.Number)),
+          codeBlocks: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "SearchMonitorContentsExtras" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           query: S.optional(S.NullOr(S.String)),
-          schema: S.optional(S.NullOr(__S(2080, __c65, 0))),
+          schema: S.optional(S.NullOr(__S(1920, __c60, 0))),
         }),
       ).annotate({ identifier: "GetContentsRequestSummary" });
   }
 }
-function __c30(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5479,7 +5797,7 @@ function __c30(j: number): any {
       });
   }
 }
-function __c31(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5489,7 +5807,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetImportRequest" });
   }
 }
-function __c32(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5497,68 +5815,31 @@ function __c32(j: number): any {
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/monitors/{id}", code: 200 })),
       ).annotate({ identifier: "GetMonitorRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetMonitorResponse",
+      });
   }
 }
-function __c33(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           runId: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          hasChange: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/monitors/{id}/runs/{runId}", code: 200 })),
       ).annotate({ identifier: "GetRunRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.String,
-          title: S.String,
-        }),
-      ).annotate({ identifier: "SearchMonitorRunOutputGroundingItemCitationsItem" });
     case 1:
-      return S.Array(__S(1088, __c34, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.String,
-          citations: __S(1089, __c34, 1),
-          confidence: S.String,
-        }),
-      ).annotate({ identifier: "SearchMonitorRunOutputGroundingItem" });
-    case 3:
-      return S.Array(__S(1090, __c34, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          results: S.optional(S.NullOr(__S(2336, __c73, 0))),
-          content: S.optional(S.NullOr(S.Unknown)),
-          grounding: S.optional(S.NullOr(__S(1091, __c34, 3))),
-        }),
-      ).annotate({ identifier: "SearchMonitorRunOutput" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          monitorId: S.String,
-          status: S.String,
-          output: S.NullOr(__S(1092, __c34, 4)),
-          failReason: S.NullOr(S.String),
-          startedAt: S.NullOr(S.String),
-          completedAt: S.NullOr(S.String),
-          failedAt: S.NullOr(S.String),
-          cancelledAt: S.NullOr(S.String),
-          durationMs: S.NullOr(S.Number),
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "SearchMonitorRun" });
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetRunResponse",
+      });
   }
 }
-function __c35(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5584,13 +5865,13 @@ function __c35(j: number): any {
           object: S.String,
           id: S.String,
           name: S.String,
-          concurrency: __S(1121, __c35, 1),
-          limits: __S(1122, __c35, 2),
+          concurrency: __S(961, __c30, 1),
+          limits: __S(962, __c30, 2),
         }),
       ).annotate({ identifier: "WebsetsTeamInfo" });
   }
 }
-function __c36(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5600,13 +5881,13 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c37(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          expand: S.optional(__S(224, __c7, 0).pipe(T.Query())),
+          expand: S.optional(__S(256, __c8, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/websets/v0/websets/{id}", code: 200 })),
       ).annotate({ identifier: "GetWebsetRequest" });
     case 1:
@@ -5617,27 +5898,27 @@ function __c37(j: number): any {
           status: S.String,
           externalId: S.NullOr(S.String),
           title: S.NullOr(S.String),
-          searches: __S(2720, __c85, 0),
-          imports: __S(2656, __c83, 0),
-          enrichments: __S(2721, __c85, 1),
-          monitors: __S(2688, __c84, 0),
-          excludes: S.optional(__S(2499, __c78, 3)),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          searches: __S(2528, __c79, 0),
+          imports: __S(2464, __c77, 0),
+          enrichments: __S(2529, __c79, 1),
+          monitors: __S(2496, __c78, 0),
+          excludes: S.optional(__S(2307, __c72, 3)),
+          metadata: S.optional(__S(2112, __c66, 0)),
           dashboardUrl: S.String,
           createdAt: S.String,
           updatedAt: S.String,
-          items: S.optional(__S(1216, __c38, 0)),
+          items: S.optional(__S(1056, __c33, 0)),
         }),
       ).annotate({ identifier: "GetWebsetResponse" });
   }
 }
-function __c38(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(838, __c26, 6));
+      return S.Array(__S(710, __c22, 6));
   }
 }
-function __c39(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5647,7 +5928,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetWebsetMonitorRequest" });
   }
 }
-function __c40(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5660,7 +5941,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetWebsetMonitorRunRequest" });
   }
 }
-function __c41(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5677,7 +5958,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetWebsetsEnrichmentRequest" });
   }
 }
-function __c42(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5690,7 +5971,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetWebsetsItemRequest" });
   }
 }
-function __c43(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5703,7 +5984,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetWebsetsSearchRequest" });
   }
 }
-function __c44(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5725,19 +6006,19 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "AgentRunEvent" });
     case 2:
-      return S.Array(__S(1409, __c44, 1));
+      return S.Array(__S(1249, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(1410, __c44, 2),
+          data: __S(1250, __c39, 2),
           hasMore: S.Boolean,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AgentRunEventList" });
   }
 }
-function __c45(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5747,26 +6028,26 @@ function __c45(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/agent/runs", code: 200 })),
       ).annotate({ identifier: "ListAgentRunsRequest" });
     case 1:
-      return S.Array(__S(2381, __c74, 13));
+      return S.Array(__S(2190, __c68, 14));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(1441, __c45, 1),
+          data: __S(1281, __c40, 1),
           hasMore: S.Boolean,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AgentRunList" });
   }
 }
-function __c46(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          types: S.optional(__S(224, __c7, 0).pipe(T.Query())),
+          types: S.optional(__S(256, __c8, 0).pipe(T.Query())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/websets/v0/events", code: 200 })),
@@ -5776,14 +6057,14 @@ function __c46(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1473, __c46, 1),
+          data: __S(1313, __c41, 1),
           hasMore: S.Boolean,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListEventsResponse" });
   }
 }
-function __c47(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5795,38 +6076,39 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2656, __c83, 0),
+          data: __S(2464, __c77, 0),
           hasMore: S.Boolean,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListImportsResponse" });
   }
 }
-function __c48(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          metadata: S.optional(__S(2272, __c71, 0).pipe(T.Query())),
+          metadata: S.optional(__S(2112, __c66, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/monitors", code: 200 })),
       ).annotate({ identifier: "ListMonitorsRequest" });
     case 1:
-      return S.Array(__S(640, __c20, 0));
+      return S.Array(S.Unknown);
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1537, __c48, 1),
+          data: __S(1377, __c43, 1),
           hasMore: S.Boolean,
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListSearchMonitorsResponse" });
   }
 }
-function __c49(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5837,18 +6119,18 @@ function __c49(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/monitors/{id}/runs", code: 200 })),
       ).annotate({ identifier: "ListRunsRequest" });
     case 1:
-      return S.Array(__S(1093, __c34, 5));
+      return S.Array(S.Unknown);
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1569, __c49, 1),
+          data: __S(1409, __c44, 1),
           hasMore: S.Boolean,
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListSearchMonitorRunsResponse" });
   }
 }
-function __c50(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5858,18 +6140,18 @@ function __c50(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/websets/v0/webhooks", code: 200 })),
       ).annotate({ identifier: "ListWebhooksRequest" });
     case 1:
-      return S.Array(__S(384, __c12, 0));
+      return S.Array(__S(288, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1601, __c50, 1),
+          data: __S(1441, __c45, 1),
           hasMore: S.Boolean,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListWebhooksResponse" });
   }
 }
-function __c51(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5891,7 +6173,7 @@ function __c51(j: number): any {
           webhookId: S.String,
           url: S.String,
           successful: S.Boolean,
-          responseHeaders: __S(2272, __c71, 0),
+          responseHeaders: __S(2112, __c66, 0),
           responseBody: S.NullOr(S.String),
           responseStatusCode: S.Number,
           attempt: S.Number,
@@ -5899,18 +6181,18 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "WebhookAttempt" });
     case 2:
-      return S.Array(__S(1633, __c51, 1));
+      return S.Array(__S(1473, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1634, __c51, 2),
+          data: __S(1474, __c46, 2),
           hasMore: S.Boolean,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListWebhookAttemptsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5919,18 +6201,18 @@ function __c52(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/websets/v0/monitors/{monitor}/runs", code: 200 })),
       ).annotate({ identifier: "ListWebsetMonitorRunsRequest" });
     case 1:
-      return S.Array(__S(2560, __c80, 0));
+      return S.Array(__S(2368, __c74, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1665, __c52, 1),
+          data: __S(1505, __c47, 1),
           hasMore: S.Boolean,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListMonitorRunsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5943,14 +6225,14 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2688, __c84, 0),
+          data: __S(2496, __c78, 0),
           hasMore: S.Boolean,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListMonitorsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5961,18 +6243,18 @@ function __c54(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/websets/v0/websets", code: 200 })),
       ).annotate({ identifier: "ListWebsetsRequest" });
     case 1:
-      return S.Array(__S(2752, __c86, 0));
+      return S.Array(__S(2560, __c80, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1729, __c54, 1),
+          data: __S(1569, __c49, 1),
           hasMore: S.Boolean,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListWebsetsResponse" });
   }
 }
-function __c55(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5986,14 +6268,14 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1216, __c38, 0),
+          data: __S(1056, __c33, 0),
           hasMore: S.Boolean,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListWebsetItemResponse" });
   }
 }
-function __c56(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6005,7 +6287,7 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           entity: S.Unknown,
-          criteria: __S(2529, __c79, 1),
+          criteria: __S(2337, __c73, 1),
         }),
       ).annotate({ identifier: "PreviewWebsetResponseSearch" });
     case 2:
@@ -6013,11 +6295,11 @@ function __c56(j: number): any {
         S.Struct({
           description: S.String,
           format: S.String,
-          options: S.optional(__S(2433, __c76, 1)),
+          options: S.optional(__S(2241, __c70, 1)),
         }),
       ).annotate({ identifier: "PreviewWebsetResponseEnrichmentsItem" });
     case 3:
-      return S.Array(__S(1794, __c56, 2));
+      return S.Array(__S(1634, __c51, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -6027,26 +6309,26 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "WebsetItemPreview" });
     case 5:
-      return S.Array(__S(1796, __c56, 4));
+      return S.Array(__S(1636, __c51, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          search: __S(1793, __c56, 1),
-          enrichments: __S(1795, __c56, 3),
-          items: __S(1797, __c56, 5),
+          search: __S(1633, __c51, 1),
+          enrichments: __S(1635, __c51, 3),
+          items: __S(1637, __c51, 5),
         }),
       ).annotate({ identifier: "PreviewWebsetResponse" });
   }
 }
-function __c57(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.NullOr(S.Unknown)),
           highlights: S.optional(S.NullOr(S.Unknown)),
-          summary: S.optional(S.NullOr(__S(928, __c29, 0))),
-          extras: S.optional(S.NullOr(__S(256, __c8, 0))),
+          summary: S.optional(S.NullOr(__S(801, __c25, 1))),
+          extras: S.optional(S.NullOr(__S(800, __c25, 0))),
           livecrawlTimeout: S.optional(S.NullOr(S.Number)),
           maxAgeHours: S.optional(S.NullOr(S.Number)),
           snapshotAsOf: S.optional(S.NullOr(S.String)),
@@ -6062,22 +6344,22 @@ function __c57(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          questions: __S(1825, __c57, 1),
+          questions: __S(1665, __c52, 1),
           decisionPrompt: S.optional(S.String),
         }),
       ).annotate({ identifier: "DecisionsInput" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          includeDomains: S.optional(S.NullOr(__S(2048, __c64, 0))),
-          excludeDomains: S.optional(S.NullOr(__S(2048, __c64, 0))),
+          includeDomains: S.optional(S.NullOr(__S(1888, __c59, 0))),
+          excludeDomains: S.optional(S.NullOr(__S(1888, __c59, 0))),
           startPublishedDate: S.optional(S.NullOr(S.String)),
           endPublishedDate: S.optional(S.NullOr(S.String)),
           numResults: S.optional(S.NullOr(S.Number)),
           moderation: S.optional(S.NullOr(S.Boolean)),
-          contents: S.optional(S.NullOr(__S(1824, __c57, 0))),
+          contents: S.optional(S.NullOr(__S(1664, __c52, 0))),
           query: S.String,
-          additionalQueries: S.optional(S.NullOr(__S(2048, __c64, 0))),
+          additionalQueries: S.optional(S.NullOr(__S(1888, __c59, 0))),
           type: S.optional(S.NullOr(S.String)),
           category: S.optional(S.NullOr(S.String)),
           userLocation: S.optional(S.NullOr(S.Unknown)),
@@ -6086,12 +6368,12 @@ function __c57(j: number): any {
           objective: S.optional(S.NullOr(S.String)),
           userIdentifier: S.optional(S.NullOr(S.String)),
           systemPrompt: S.optional(S.NullOr(S.String)),
-          decisions: S.optional(S.NullOr(__S(1826, __c57, 2))),
+          decisions: S.optional(S.NullOr(__S(1666, __c52, 2))),
           stream: S.optional(S.NullOr(S.Boolean)),
           startCrawlDate: S.optional(S.NullOr(S.String)),
           endCrawlDate: S.optional(S.NullOr(S.String)),
-          includeText: S.optional(S.NullOr(__S(2048, __c64, 0))),
-          excludeText: S.optional(S.NullOr(__S(2048, __c64, 0))),
+          includeText: S.optional(S.NullOr(__S(1888, __c59, 0))),
+          excludeText: S.optional(S.NullOr(__S(1888, __c59, 0))),
           context: S.optional(S.NullOr(S.Unknown)),
         }).pipe(T.Http({ method: "POST", uri: "/search", code: 200 })),
       ).annotate({ identifier: "SearchRequest" });
@@ -6101,7 +6383,7 @@ function __c57(j: number): any {
       });
   }
 }
-function __c58(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6111,7 +6393,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "StopAgentRunRequest" });
   }
 }
-function __c59(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6127,68 +6409,42 @@ function __c59(j: number): any {
       ).annotate({ identifier: "TriggerSearchMonitorResponse" });
   }
 }
-function __c60(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          metadata: S.optional(__S(2112, __c66, 0)),
           title: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/websets/v0/imports/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateImportRequest" });
   }
 }
-function __c61(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String),
-          numResults: S.optional(S.Number),
-          includeDomains: S.optional(__S(2048, __c64, 0)),
-          excludeDomains: S.optional(__S(2048, __c64, 0)),
-          contents: S.optional(__S(320, __c10, 0)),
-        }),
-      ).annotate({ identifier: "UpdateMonitorRequestSearch" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          period: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateMonitorRequestTrigger" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          events: S.optional(__S(224, __c7, 0)),
-        }),
-      ).annotate({ identifier: "UpdateMonitorRequestWebhook" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          name: S.optional(S.NullOr(S.String)),
-          status: S.optional(S.String),
-          search: S.optional(__S(1952, __c61, 0)),
-          trigger: S.optional(S.NullOr(__S(1953, __c61, 1))),
-          outputSchema: S.optional(S.NullOr(S.Unknown)),
-          metadata: S.optional(S.NullOr(__S(2272, __c71, 0))),
-          webhook: S.optional(__S(1954, __c61, 2)),
+          body: S.Unknown.pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PATCH", uri: "/monitors/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateMonitorRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "UpdateMonitorResponse",
+      });
   }
 }
-function __c62(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             type: S.optional(S.String),
-            properties: S.optional(__S(2080, __c65, 0)),
-            required: S.optional(__S(2048, __c64, 0)),
+            properties: S.optional(__S(1920, __c60, 0)),
+            required: S.optional(__S(1888, __c59, 0)),
             description: S.optional(S.String),
             additionalProperties: S.optional(S.Boolean),
           }),
@@ -6204,7 +6460,7 @@ function __c62(j: number): any {
           model: S.optional(S.String),
           systemPrompt: S.optional(S.String),
           userLocation: S.optional(S.NullOr(S.Unknown)),
-          outputSchema: S.optional(__S(1984, __c62, 0)),
+          outputSchema: S.optional(__S(1824, __c57, 0)),
           userIdentifier: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/answer", code: 200 })),
       ).annotate({ identifier: "AnswerRequest" });
@@ -6222,19 +6478,19 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "AnswerResponseCitationsItem" });
     case 3:
-      return S.Array(__S(1986, __c62, 2));
+      return S.Array(__S(1826, __c57, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
           answer: S.Unknown,
-          citations: S.optional(__S(1987, __c62, 3)),
-          costDollars: S.optional(__S(2018, __c63, 2)),
+          citations: S.optional(__S(1827, __c57, 3)),
+          costDollars: S.optional(__S(1858, __c58, 2)),
         }),
       ).annotate({ identifier: "AnswerResponse" });
   }
 }
-function __c63(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6255,65 +6511,65 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           total: S.optional(S.Number),
-          search: S.optional(__S(2016, __c63, 0)),
+          search: S.optional(__S(1856, __c58, 0)),
           summary: S.optional(S.Number),
-          contents: S.optional(__S(2017, __c63, 1)),
+          contents: S.optional(__S(1857, __c58, 1)),
         }),
       ).annotate({ identifier: "CostDollarsOutput" });
   }
 }
-function __c64(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c65(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
   }
 }
-function __c66(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          events: S.optional(__S(224, __c7, 0)),
+          events: S.optional(__S(256, __c8, 0)),
           url: S.optional(S.String),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          metadata: S.optional(__S(2112, __c66, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/websets/v0/webhooks/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c67(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          metadata: S.optional(S.NullOr(__S(2272, __c71, 0))),
+          metadata: S.optional(S.NullOr(__S(2112, __c66, 0))),
           title: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/websets/v0/websets/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateWebsetRequest" });
   }
 }
-function __c68(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          metadata: S.optional(__S(2112, __c66, 0)),
           status: S.optional(S.String),
-          cadence: S.optional(__S(2592, __c81, 0)),
-          behavior: S.optional(__S(2594, __c81, 2)),
+          cadence: S.optional(__S(2400, __c75, 0)),
+          behavior: S.optional(__S(2402, __c75, 2)),
         }).pipe(T.Http({ method: "PATCH", uri: "/websets/v0/monitors/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateWebsetMonitorRequest" });
   }
 }
-function __c69(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6322,8 +6578,8 @@ function __c69(j: number): any {
           id: S.String.pipe(T.Label()),
           description: S.optional(S.String),
           format: S.optional(S.String),
-          options: S.optional(__S(2433, __c76, 1)),
-          metadata: S.optional(S.NullOr(__S(2272, __c71, 0))),
+          options: S.optional(__S(2241, __c70, 1)),
+          metadata: S.optional(S.NullOr(__S(2112, __c66, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -6338,21 +6594,22 @@ function __c69(j: number): any {
       });
   }
 }
-function __c70(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.optional(S.String),
           name: S.optional(S.String),
           status: S.optional(S.String),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          metadata: S.optional(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "BatchMonitorsRequestFilter" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          filter: __S(2240, __c70, 0),
+          filter: __S(2080, __c65, 0),
           dry_run: S.optional(S.Boolean),
           limit: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/monitors/batch", code: 200 })),
@@ -6362,20 +6619,20 @@ function __c70(j: number): any {
         S.Struct({
           action: S.String,
           affected: S.Number,
-          ids: __S(2048, __c64, 0),
+          ids: __S(1888, __c59, 0),
           dry_run: S.Boolean,
           has_more: S.Boolean,
         }),
       ).annotate({ identifier: "BatchMonitorsResponse" });
   }
 }
-function __c71(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c72(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6385,93 +6642,89 @@ function __c72(j: number): any {
       ).annotate({ identifier: "CancelAgentRunRequest" });
   }
 }
-function __c73(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2080, __c65, 0));
-  }
-}
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
+      return S.Array(__S(1920, __c60, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(2336, __c73, 0)),
-          exclusion: S.optional(__S(2336, __c73, 0)),
+          data: S.optional(__S(2176, __c68, 0)),
+          exclusion: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "AgentRunRequestInput" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           provider: S.String,
         }),
       ).annotate({ identifier: "AgentDataSourceOutput" });
-    case 2:
-      return S.Array(__S(2369, __c74, 1));
     case 3:
+      return S.Array(__S(2178, __c68, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           maxCostDollars: S.optional(S.Number),
           maxDurationSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AgentBudgetOutput" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             query: S.optional(S.String),
             systemPrompt: S.optional(S.String),
             effort: S.optional(S.String),
-            input: S.optional(__S(2368, __c74, 0)),
-            outputSchema: S.optional(S.NullOr(__S(2080, __c65, 0))),
+            input: S.optional(__S(2177, __c68, 1)),
+            outputSchema: S.optional(S.NullOr(__S(1920, __c60, 0))),
             previousRunId: S.optional(S.String),
-            metadata: S.optional(__S(2272, __c71, 0)),
-            dataSources: S.optional(__S(2370, __c74, 2)),
-            budget: S.optional(__S(2371, __c74, 3)),
+            metadata: S.optional(__S(2112, __c66, 0)),
+            dataSources: S.optional(__S(2179, __c68, 3)),
+            budget: S.optional(__S(2180, __c68, 4)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "AgentRunRequest" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           url: S.String,
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentCitation" });
-    case 6:
-      return S.Array(__S(2373, __c74, 5));
     case 7:
+      return S.Array(__S(2182, __c68, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           field: S.String,
-          citations: __S(2374, __c74, 6),
+          citations: __S(2183, __c68, 7),
           confidence: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AgentGrounding" });
-    case 8:
-      return S.Array(__S(2375, __c74, 7));
     case 9:
+      return S.Array(__S(2184, __c68, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           text: S.String,
           structured: S.NullOr(S.Unknown),
-          grounding: __S(2376, __c74, 8),
+          grounding: __S(2185, __c68, 9),
         }),
       ).annotate({ identifier: "AgentRunOutput" });
-    case 10:
-      return S.Record(S.String, S.Number);
     case 11:
+      return S.Record(S.String, S.Number);
+    case 12:
       return S.suspend(() =>
         S.Struct({
           agentComputeUnits: S.Number,
           searches: S.Number,
           emails: S.Number,
           phoneNumbers: S.Number,
-          dataSources: S.optional(__S(2378, __c74, 10)),
+          dataSources: S.optional(__S(2187, __c68, 11)),
         }),
       ).annotate({ identifier: "AgentUsage" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
@@ -6479,10 +6732,10 @@ function __c74(j: number): any {
           search: S.Number,
           emails: S.Number,
           phoneNumbers: S.Number,
-          dataSources: S.optional(__S(2378, __c74, 10)),
+          dataSources: S.optional(__S(2187, __c68, 11)),
         }),
       ).annotate({ identifier: "AgentCostDollars" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -6491,16 +6744,16 @@ function __c74(j: number): any {
           stopReason: S.NullOr(S.String),
           createdAt: S.String,
           completedAt: S.NullOr(S.String),
-          request: S.NullOr(__S(2372, __c74, 4)),
+          request: S.NullOr(__S(2181, __c68, 5)),
           error: S.NullOr(__S(32, __c1, 0)),
-          output: __S(2377, __c74, 9),
-          usage: __S(2379, __c74, 11),
-          costDollars: __S(2380, __c74, 12),
+          output: __S(2186, __c68, 10),
+          usage: __S(2188, __c68, 12),
+          costDollars: __S(2189, __c68, 13),
         }),
       ).annotate({ identifier: "AgentRun" });
   }
 }
-function __c75(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6510,7 +6763,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "CancelWebsetRequest" });
   }
 }
-function __c76(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6519,10 +6772,10 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "WebsetEnrichmentOptionsItem" });
     case 1:
-      return S.Array(__S(2432, __c76, 0));
+      return S.Array(__S(2240, __c70, 0));
   }
 }
-function __c77(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6534,16 +6787,16 @@ function __c77(j: number): any {
           title: S.NullOr(S.String),
           description: S.String,
           format: S.NullOr(S.String),
-          options: S.NullOr(__S(2433, __c76, 1)),
+          options: S.NullOr(__S(2241, __c70, 1)),
           instructions: S.NullOr(S.String),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          metadata: S.optional(__S(2112, __c66, 0)),
           createdAt: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "WebsetEnrichment" });
   }
 }
-function __c78(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6553,7 +6806,7 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "WebsetSearchCriteriaItem" });
     case 1:
-      return S.Array(__S(2496, __c78, 0));
+      return S.Array(__S(2304, __c72, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6562,7 +6815,7 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "WebsetSearchExcludeItem" });
     case 3:
-      return S.Array(__S(2498, __c78, 2));
+      return S.Array(__S(2306, __c72, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -6575,11 +6828,11 @@ function __c78(j: number): any {
         S.Struct({
           source: S.String,
           id: S.String,
-          relationship: S.optional(__S(2500, __c78, 4)),
+          relationship: S.optional(__S(2308, __c72, 4)),
         }),
       ).annotate({ identifier: "WebsetSearchScopeItem" });
     case 6:
-      return S.Array(__S(2501, __c78, 5));
+      return S.Array(__S(2309, __c72, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -6601,13 +6854,13 @@ function __c78(j: number): any {
         S.Struct({
           total: S.Number,
           confidence: S.String,
-          bounds: __S(2504, __c78, 8),
+          bounds: __S(2312, __c72, 8),
         }),
       ).annotate({ identifier: "WebsetSearchRecallExpected" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          expected: __S(2505, __c78, 9),
+          expected: __S(2313, __c72, 9),
           reasoning: S.String,
         }),
       ).annotate({ identifier: "WebsetSearchRecall" });
@@ -6630,16 +6883,16 @@ function __c78(j: number): any {
           status: S.String,
           query: S.String,
           entity: S.NullOr(S.Unknown),
-          criteria: __S(2497, __c78, 1),
+          criteria: __S(2305, __c72, 1),
           count: S.Number,
           maxPeoplePerCompany: S.NullOr(S.Number),
           behavior: S.optional(S.String),
-          exclude: __S(2499, __c78, 3),
-          scope: __S(2502, __c78, 6),
-          progress: __S(2503, __c78, 7),
-          recall: S.NullOr(__S(2506, __c78, 10)),
-          costDollars: S.optional(__S(2507, __c78, 11)),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          exclude: __S(2307, __c72, 3),
+          scope: __S(2310, __c72, 6),
+          progress: __S(2311, __c72, 7),
+          recall: S.NullOr(__S(2314, __c72, 10)),
+          costDollars: S.optional(__S(2315, __c72, 11)),
+          metadata: S.optional(__S(2112, __c66, 0)),
           canceledAt: S.NullOr(S.String),
           canceledReason: S.NullOr(S.String),
           createdAt: S.String,
@@ -6648,7 +6901,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "WebsetSearch" });
   }
 }
-function __c79(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6657,10 +6910,10 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "MonitorBehaviorConfigCriteriaItem" });
     case 1:
-      return S.Array(__S(2528, __c79, 0));
+      return S.Array(__S(2336, __c73, 0));
   }
 }
-function __c80(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6680,7 +6933,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "MonitorRun" });
   }
 }
-function __c81(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6693,7 +6946,7 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           query: S.optional(S.String),
-          criteria: S.optional(__S(2529, __c79, 1)),
+          criteria: S.optional(__S(2337, __c73, 1)),
           entity: S.optional(S.Unknown),
           count: S.Number,
           behavior: S.optional(S.String),
@@ -6702,7 +6955,7 @@ function __c81(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          config: __S(2593, __c81, 1),
+          config: __S(2401, __c75, 1),
           type: S.String,
         }),
       ).annotate({ identifier: "MonitorBehavior" });
@@ -6713,18 +6966,18 @@ function __c81(j: number): any {
           object: S.String,
           status: S.String,
           websetId: S.String,
-          cadence: __S(2592, __c81, 0),
-          behavior: __S(2594, __c81, 2),
-          lastRun: S.NullOr(__S(2560, __c80, 0)),
+          cadence: __S(2400, __c75, 0),
+          behavior: __S(2402, __c75, 2),
+          lastRun: S.NullOr(__S(2368, __c74, 0)),
           nextRunAt: S.NullOr(S.String),
-          metadata: __S(2272, __c71, 0),
+          metadata: __S(2112, __c66, 0),
           createdAt: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "Monitor" });
   }
 }
-function __c82(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6736,7 +6989,7 @@ function __c82(j: number): any {
           entity: S.NullOr(S.Unknown),
           title: S.String,
           count: S.Number,
-          metadata: __S(2272, __c71, 0),
+          metadata: __S(2112, __c66, 0),
           failedReason: S.NullOr(S.String),
           failedAt: S.NullOr(S.String),
           failedMessage: S.NullOr(S.String),
@@ -6746,27 +6999,27 @@ function __c82(j: number): any {
       ).annotate({ identifier: "Import" });
   }
 }
-function __c83(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2624, __c82, 0));
+      return S.Array(__S(2432, __c76, 0));
   }
 }
-function __c84(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2595, __c81, 3));
+      return S.Array(__S(2403, __c75, 3));
   }
 }
-function __c85(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2508, __c78, 12));
+      return S.Array(__S(2316, __c72, 12));
     case 1:
-      return S.Array(__S(2464, __c77, 0));
+      return S.Array(__S(2272, __c71, 0));
   }
 }
-function __c86(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6776,12 +7029,12 @@ function __c86(j: number): any {
           status: S.String,
           externalId: S.NullOr(S.String),
           title: S.NullOr(S.String),
-          searches: __S(2720, __c85, 0),
-          imports: __S(2656, __c83, 0),
-          enrichments: __S(2721, __c85, 1),
-          monitors: __S(2688, __c84, 0),
-          excludes: S.optional(__S(2499, __c78, 3)),
-          metadata: S.optional(__S(2272, __c71, 0)),
+          searches: __S(2528, __c79, 0),
+          imports: __S(2464, __c77, 0),
+          enrichments: __S(2529, __c79, 1),
+          monitors: __S(2496, __c78, 0),
+          excludes: S.optional(__S(2307, __c72, 3)),
+          metadata: S.optional(__S(2112, __c66, 0)),
           dashboardUrl: S.String,
           createdAt: S.String,
           updatedAt: S.String,

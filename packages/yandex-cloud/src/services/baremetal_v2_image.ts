@@ -42,7 +42,8 @@ export type ImageStatus =
   | "IMPORTED"
   | "PUBLISHED"
   | "DISABLED"
-  | "ERROR";
+  | "ERROR"
+  | (string & {});
 export interface GetImageResponse {
   /** ID of the image. */
   imageId: string;
@@ -77,10 +78,10 @@ export interface UserCPU {
   threads?: string | undefined;
 }
 /** Disk drive type. */
-export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME";
+export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME" | (string & {});
 export interface DiskDriveConfiguration {
   /** Type of the disk drive. */
-  type?: DiskDriveType | (string & {}) | undefined;
+  type?: DiskDriveType | undefined;
   /** Number of disk drives. */
   count?: string | undefined;
   /** Size of a single disk drive. */
@@ -97,10 +98,10 @@ export interface UserRAM {
 export type ConfigurationNetworkInterfaceInterfaceMode =
   | "INTERFACE_MODE_UNSPECIFIED"
   | "PRIVATE"
-  | "PUBLIC";
-export type ConfigurationNetworkInterfaceInterfaceModeList = Array<
-  ConfigurationNetworkInterfaceInterfaceMode | (string & {})
->;
+  | "PUBLIC"
+  | (string & {});
+export type ConfigurationNetworkInterfaceInterfaceModeList =
+  Array<ConfigurationNetworkInterfaceInterfaceMode>;
 /** MC-LAG aggregation options for the network interface. */
 export interface ConfigurationNetworkInterfaceMCLagAggregationOptions {
   /** Number of interfaces in the MC-LAG aggregation. */
@@ -120,18 +121,20 @@ export interface ConfigurationNetworkInterface {
   /** MC-LAG configuration options for aggregated interfaces */
   mcLagOptions?: ConfigurationNetworkInterfaceMCLagAggregationOptions | undefined;
   /** Primary mode of the network interface. */
-  mainMode?: ConfigurationNetworkInterfaceInterfaceMode | (string & {}) | undefined;
+  mainMode?: ConfigurationNetworkInterfaceInterfaceMode | undefined;
 }
 export type ConfigurationNetworkInterfaceList = Array<ConfigurationNetworkInterface>;
 export type MountingAvailability =
   | "MOUNTING_AVAILABILITY_UNSPECIFIED"
   | "AVAILABLE"
-  | "UNAVAILABLE";
+  | "UNAVAILABLE"
+  | (string & {});
 /** Type of servers represented by a configuration. */
 export type ServerType =
   | "SERVER_TYPE_UNSPECIFIED"
   | "SERVER_TYPE_BAREMETAL"
-  | "SERVER_TYPE_MAC_MINI";
+  | "SERVER_TYPE_MAC_MINI"
+  | (string & {});
 /** Device orders are identified by device_id and server_type. Physical characteristics may be absent; separate component selections must not accompany device_id. */
 export interface UserConfiguration {
   /** ID of the configuration. */
@@ -147,11 +150,11 @@ export interface UserConfiguration {
   /** Network interfaces of the custom configuration. */
   networkInterfaces?: ConfigurationNetworkInterfaceList | undefined;
   /** Availability of boot image mounting for this configuration. */
-  mountingAvailability?: MountingAvailability | (string & {}) | undefined;
+  mountingAvailability?: MountingAvailability | undefined;
   /** Selects one device instead of CPU, RAM, disks, NIC, PSU and GPU components. */
   deviceId?: string | undefined;
   /** Type of server determined by the selected configuration. Ignored on input. */
-  serverType?: ServerType | (string & {}) | undefined;
+  serverType?: ServerType | undefined;
 }
 export interface ListCompatibleImagesRequest {
   /** Folder of the server being configured. Used to check configuration access. */

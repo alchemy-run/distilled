@@ -29,14 +29,14 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type PrivateKeyFormat = "PRIVATE_KEY_FORMAT_UNSPECIFIED" | "PKCS1" | "PKCS8";
+export type PrivateKeyFormat = "PRIVATE_KEY_FORMAT_UNSPECIFIED" | "PKCS1" | "PKCS8" | (string & {});
 export interface GetCertificateContentRequest {
   /** ID of the certificate to download content. */
   certificateId: string;
   /** Optional ID of the version. */
   versionId?: string | undefined;
   /** Desired format of private key */
-  privateKeyFormat?: PrivateKeyFormat | (string & {}) | undefined;
+  privateKeyFormat?: PrivateKeyFormat | undefined;
 }
 export type StringList = Array<string>;
 export interface GetCertificateContentResponse {
@@ -55,7 +55,7 @@ export interface GetExRequest {
   certificateId?: string | undefined;
   folderAndName?: FolderAndName | undefined;
   versionId?: string | undefined;
-  privateKeyFormat?: PrivateKeyFormat | (string & {}) | undefined;
+  privateKeyFormat?: PrivateKeyFormat | undefined;
 }
 export interface GetExResponse {
   certificateId: string;

@@ -87,7 +87,7 @@ describe("primitive union generation", () => {
         const primitive = kind === "enum" ? "string" : "number";
         expect(code).toContain(`export type Value = Mode | (${primitive} & {}) | boolean;`);
         expect(code).toContain(
-          "export const Value: S.Codec<Value> = /*@__PURE__*/ S.Union([Mode, S.Boolean]);",
+          "export const Value: S.Schema<Value> = /*@__PURE__*/ S.Union([Mode, S.Boolean]);",
         );
         expect(code).toContain(
           kind === "enum" ? "export const Mode = S.String;" : "export const Mode = S.Number;",

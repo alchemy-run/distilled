@@ -1,8 +1,11 @@
 # @distilled.cloud/jira
 
 Effect-native [Jira Cloud](https://www.atlassian.com/software/jira) SDK, generated from Atlassian's
-[OpenAPI description](https://dac-static.atlassian.com/cloud/jira/platform/swagger-v3.v3.json) of
-the [Jira Cloud platform REST API v3](https://developer.atlassian.com/cloud/jira/platform/rest/v3/).
+OpenAPI descriptions of the
+[Jira Cloud platform REST API v3](https://developer.atlassian.com/cloud/jira/platform/rest/v3/)
+([spec](https://dac-static.atlassian.com/cloud/jira/platform/swagger-v3.v3.json)) and the
+[Jira Software Cloud REST API](https://developer.atlassian.com/cloud/jira/software/rest/intro/)
+([spec](https://developer.atlassian.com/cloud/jira/software/swagger.v3.json)).
 
 ## Installation
 
@@ -86,8 +89,7 @@ versions, filters and dashboards, fields and custom field contexts, screens, wor
 statuses, schemes (issue type, permission, notification, priority, security), users and groups,
 plans, webhooks, app properties and the Atlassian Connect routes.
 
-The Jira Software (agile: boards, sprints) and Jira Service Management APIs have their own specs
-and are not in this package.
+The Jira Service Management API has its own spec and is not in this package.
 
 Atlassian marks 126 of these operations experimental (`x-experimental: true`), for example
 `createDashboard`, `getPlans` and `getSecurityLevels`. They import from `unstable/jira`; the
@@ -98,6 +100,54 @@ import * as JiraUnstable from "@distilled.cloud/jira/unstable/jira";
 
 const plans = yield* JiraUnstable.getPlans({});
 ```
+
+## Jira Software: boards and sprints
+
+The Jira Software Cloud REST API imports from `@distilled.cloud/jira/software`. It takes the same
+credentials and base URL as the platform API. It has every operation in its spec that is not marked
+deprecated (97): boards and board configuration, backlogs, sprints, epics, quick filters, ranking
+and estimation, board and sprint properties, and the development-information routes (builds,
+deployments, feature flags, remote links, security and operations data) that Atlassian apps call.
+
+Plan the next sprint for an agent: find the project's scrum board, read its column setup, then
+move the top of the backlog into the next future sprint.
+
+```ts
+import { Effect, Layer, Stream } from "effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as Jira from "@distilled.cloud/jira";
+import * as Software from "@distilled.cloud/jira/software";
+
+const program = Effect.gen(function* () {
+  const boards = yield* Software.getAllBoards({ projectKeyOrId: "ACME", type: "scrum" });
+  const board = boards.values![0]!;
+
+  const config = yield* Software.getConfiguration({ boardId: board.id! });
+  const columns = config.columnConfig?.columns?.map((column) => column.name);
+
+  // `.items` walks the pages: `startAt` for sprints, `nextPageToken` for issues.
+  const [next] = yield* Software.getAllSprints
+    .items({ boardId: board.id!, state: "future" })
+    .pipe(Stream.take(1), Stream.runCollect);
+  const top = yield* Software.getIssuesForBacklog
+    .items({ boardId: board.id!, fields: ["summary"] })
+    .pipe(Stream.take(5), Stream.runCollect);
+
+  yield* Software.moveIssuesToSprintAndRank({
+    sprintId: next!.id!,
+    issues: top.map((issue) => issue.key!),
+  });
+  return { board: board.name, columns, sprint: next!.name, moved: top.map((issue) => issue.key) };
+});
+
+const Live = Jira.CredentialsFromEnv.pipe(Layer.provideMerge(FetchHttpClient.layer));
+
+program.pipe(Effect.provide(Live), Effect.runPromise).then(console.log);
+```
+
+The spec gives no response schema for some of these operations. Sprints are typed (`Sprint`, from
+the spec's `SprintBean`); epics, versions, board projects, properties and the agile `getIssue`
+return `{}` in the types, and the body comes back as Jira sent it.
 
 ## Pagination
 

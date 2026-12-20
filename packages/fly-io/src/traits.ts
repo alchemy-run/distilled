@@ -35,6 +35,7 @@ export {
 } from "@distilled.cloud/core/trait";
 
 export {
+  BinaryResponse,
   RawResponse,
   RawResponseRoot,
   SensitiveValue,

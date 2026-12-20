@@ -17,6 +17,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { streamMediaTypeOf } from "@distilled.cloud/dev/codegen/members";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
@@ -90,7 +91,10 @@ const spec: SdkSpec = {
 
   sourceNote: ".generated-specs (specs/spec-mirror-anthropic/specs/openapi.json)",
 
+  streams: true,
   operationDecl: {
+    extraConfig: (ctx) =>
+      streamMediaTypeOf(ctx.op.def.traits) === "text/event-stream" ? ["framing: T.sse"] : [],
     contextType: "AnthropicOpContext",
     commonErrorType: "AnthropicOpError",
     serviceErrors: "AnthropicServiceErrors",

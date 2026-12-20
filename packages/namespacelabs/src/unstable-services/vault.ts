@@ -203,11 +203,16 @@ export interface DescribeObjectResponse {
   /** A few most recent previous versions of the object, for audit purposes. */
   previous: VaultObjectMetadataList;
 }
-export type LabelFilterEntryLabelFilterOp = "UNKNOWN" | "EQUAL" | "NOT_EQUAL" | "EXIST";
+export type LabelFilterEntryLabelFilterOp =
+  | "UNKNOWN"
+  | "EQUAL"
+  | "NOT_EQUAL"
+  | "EXIST"
+  | (string & {});
 export interface LabelFilterEntry {
   name?: string | undefined;
   value?: string | undefined;
-  op?: LabelFilterEntryLabelFilterOp | (string & {}) | undefined;
+  op?: LabelFilterEntryLabelFilterOp | undefined;
 }
 export type LabelFilterEntryList = Array<LabelFilterEntry>;
 export interface ListObjectsRequest {

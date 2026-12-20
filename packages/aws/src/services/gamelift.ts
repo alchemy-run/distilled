@@ -5778,6 +5778,9 @@ export type DescribeComputeError =
  * - For a managed EC2 fleet, this operation returns information about the EC2
  * instance.
  *
+ * - For a managed container fleet, this operation returns information about the
+ * container group and the instance it's running on.
+ *
  * - For an Anywhere fleet, this operation returns information about the registered
  * compute.
  */
@@ -7512,6 +7515,11 @@ export type GetComputeAccessError =
  * credentials with Amazon EC2 Systems Manager (SSM) to start a session with the compute. For more
  * details, see Starting a session (CLI) in the Amazon EC2 Systems Manager User
  * Guide.
+ *
+ * - With a managed container fleet, use these credentials and the target value
+ * with SSM to connect to the fleet instance with the container group. When
+ * connected to the instance, use Docker commands to interact with the container
+ * using the container name and runtime ID.
  */
 export const getComputeAccess: API.OperationMethod<
   GetComputeAccessInput & RegionInput,
@@ -7563,6 +7571,11 @@ export type GetComputeAuthTokenError =
  * compute where the Agent is running. If you're not using
  * the Agent, create a mechanism to retrieve and refresh auth tokens for computes
  * that are running game server processes.
+ *
+ * - For managed container fleets, if you're using the Amazon GameLift Servers Agent, auth token
+ * retrieval and refresh is handled automatically for any container or Anywhere
+ * compute where the Agent is running. If you're not using the Agent, use the
+ * alternative authentication method instead of using this operation.
  *
  * **Learn more**
  *
@@ -7856,6 +7869,9 @@ export type ListComputeError =
  * - Retrieve a list of all computes in a specific fleet location. Specify a fleet
  * ID and location.
  *
+ * - Retrieve a list of managed container fleets based on compute status. Specify a
+ * fleet ID, status, and (optionally) location.
+ *
  * **Results**
  *
  * If successful, this operation returns information on a set of computes. Depending on
@@ -7870,6 +7886,11 @@ export type ListComputeError =
  * `RegisterCompute`. This includes
  * `GameLiftServiceSdkEndpoint` or
  * `GameLiftAgentEndpoint`.
+ *
+ * - For a managed container fleet, this operation returns information about the
+ * fleet's container groups and the instances they're running on. Compute names
+ * refer to game server container groups, which can include multiple
+ * containers.
  */
 export const listCompute: API.PaginatedOperationMethod<
   ListComputeInput & RegionInput,

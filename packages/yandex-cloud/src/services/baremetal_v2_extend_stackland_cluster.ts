@@ -36,9 +36,14 @@ export type StacklandClusterState =
   | "UPDATING"
   | "RUNNING"
   | "DELETING"
-  | "ERROR";
+  | "ERROR"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
-export type StacklandClusterStacklandPreset = "STACKLAND_PRESET_UNSPECIFIED" | "MINIMAL" | "FULL";
+export type StacklandClusterStacklandPreset =
+  | "STACKLAND_PRESET_UNSPECIFIED"
+  | "MINIMAL"
+  | "FULL"
+  | (string & {});
 export interface Node {
   /** ID of the server. */
   serverId?: string | undefined;
@@ -104,11 +109,15 @@ export interface BastionSpec {
 export type StacklandClusterSettingsPublicNetworkAccess =
   | "PUBLIC_NETWORK_ACCESS_UNSPECIFIED"
   | "ENABLED"
-  | "DISABLED";
-export type StacklandComponentSettingsComponent = "COMPONENT_UNSPECIFIED" | "STORAGE";
+  | "DISABLED"
+  | (string & {});
+export type StacklandComponentSettingsComponent =
+  | "COMPONENT_UNSPECIFIED"
+  | "STORAGE"
+  | (string & {});
 export interface StacklandComponentSettings {
   /** Component to configure. Must be specified and unique within the settings. */
-  component?: StacklandComponentSettingsComponent | (string & {}) | undefined;
+  component?: StacklandComponentSettingsComponent | undefined;
   /** Explicit component state. If omitted in a supplied entry, defaults to false. */
   enabled?: boolean | undefined;
 }
@@ -116,7 +125,7 @@ export type StacklandComponentSettingsList = Array<StacklandComponentSettings>;
 /** Settings of the Stackland cluster. */
 export interface StacklandClusterSettings {
   /** Access of the cluster to the public network. Disabled by default. Can be set only at cluster creation. */
-  publicNetworkAccess?: StacklandClusterSettingsPublicNetworkAccess | (string & {}) | undefined;
+  publicNetworkAccess?: StacklandClusterSettingsPublicNetworkAccess | undefined;
   /** Explicit component settings. Omitted components use their individual defaults. Each component may appear at most once. Can be set only at cluster creation. */
   components?: StacklandComponentSettingsList | undefined;
 }
@@ -132,7 +141,7 @@ export interface StacklandCluster {
   /** Description of the server. */
   description?: string | undefined;
   /** State of the cluster. */
-  state?: StacklandClusterState | (string & {}) | undefined;
+  state?: StacklandClusterState | undefined;
   /** Creation timestamp. */
   createTime?: string | undefined;
   /** Update timestamp. */
@@ -142,7 +151,7 @@ export interface StacklandCluster {
   /** ID of the hardware pool that the cluster belongs to. */
   hardwarePoolId?: string | undefined;
   /** Preset of the cluster. */
-  preset?: StacklandClusterStacklandPreset | (string & {}) | undefined;
+  preset?: StacklandClusterStacklandPreset | undefined;
   /** Which node types are to be used for cluster roles. */
   hostRoles?: StacklandHostRoles | undefined;
   /** Bastion node. */

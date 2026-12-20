@@ -1,0 +1,32 @@
+{
+  "description": "Allow a null response body on updateTailnetSettings: PATCH /tailnet/{tailnet}/settings returns HTTP 200 with Content-Type application/json and body null instead of a TailnetSettings object (live, 2026-10-03). Wrap the whole-body TailnetSettings response as nullable so both null and a TailnetSettings object pass strict response validation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#UpdateTailnetSettingsResponse",
+      "value": {
+        "type": "structure",
+        "traits": {
+          "smithy.api#output": {}
+        },
+        "members": {
+          "body": {
+            "target": "com.tailscale.api#TailnetSettings",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "com.distilled.openapi#nullable": {},
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.tailscale.api#UpdateTailnetSettings/output",
+      "value": {
+        "target": "com.tailscale.api#UpdateTailnetSettingsResponse"
+      }
+    }
+  ]
+}

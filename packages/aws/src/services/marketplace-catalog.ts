@@ -842,6 +842,76 @@ export interface OfferFilters {
   TargetAgreementIntent?: OfferTargetAgreementIntentFilter | undefined;
   CreatedBySource?: OfferCreatedBySourceFilter | undefined;
 }
+export type PrincipalOfferEntityIdString = string;
+export type PrincipalOfferEntityIdFilterValueList = string[];
+export interface PrincipalOfferEntityIdFilter {
+  ValueList?: string[] | undefined;
+}
+export type PrincipalOfferNameString = string;
+export type PrincipalOfferNameFilterValueList = string[];
+export interface PrincipalOfferNameFilter {
+  ValueList?: string[] | undefined;
+  WildCardValue?: string | undefined;
+}
+export interface PrincipalOfferReleaseDateFilterDateRange {
+  AfterValue?: string | undefined;
+  BeforeValue?: string | undefined;
+}
+export interface PrincipalOfferReleaseDateFilter {
+  DateRange?: PrincipalOfferReleaseDateFilterDateRange | undefined;
+}
+export interface PrincipalOfferAvailabilityEndDateFilterDateRange {
+  AfterValue?: string | undefined;
+  BeforeValue?: string | undefined;
+}
+export interface PrincipalOfferAvailabilityEndDateFilter {
+  DateRange?: PrincipalOfferAvailabilityEndDateFilterDateRange | undefined;
+}
+export type PrincipalOfferBuyerAccountsFilterWildcard = string;
+export interface PrincipalOfferBuyerAccountsFilter {
+  WildCardValue?: string | undefined;
+}
+export type PrincipalOfferStateString = "Draft" | "Released" | (string & {});
+export type PrincipalOfferStateFilterValueList = PrincipalOfferStateString[];
+export interface PrincipalOfferStateFilter {
+  ValueList?: PrincipalOfferStateString[] | undefined;
+}
+export interface PrincipalOfferLastModifiedDateFilterDateRange {
+  AfterValue?: string | undefined;
+  BeforeValue?: string | undefined;
+}
+export interface PrincipalOfferLastModifiedDateFilter {
+  DateRange?: PrincipalOfferLastModifiedDateFilterDateRange | undefined;
+}
+export type PrincipalOfferTargetAgreementIdString = string;
+export type PrincipalOfferTargetAgreementIdFilterValueList = string[];
+export interface PrincipalOfferTargetAgreementIdFilter {
+  ValueList?: string[] | undefined;
+}
+export type PrincipalOfferTargetAgreementIntentString = "Amend" | (string & {});
+export type PrincipalOfferTargetAgreementIntentFilterValueList =
+  PrincipalOfferTargetAgreementIntentString[];
+export interface PrincipalOfferTargetAgreementIntentFilter {
+  ValueList?: PrincipalOfferTargetAgreementIntentString[] | undefined;
+}
+export type PrincipalOfferAcceptanceStrategyString = "AutoAcceptance" | (string & {});
+export type PrincipalOfferAcceptanceStrategyFilterValueList =
+  PrincipalOfferAcceptanceStrategyString[];
+export interface PrincipalOfferAcceptanceStrategyFilter {
+  ValueList?: PrincipalOfferAcceptanceStrategyString[] | undefined;
+}
+export interface PrincipalOfferFilters {
+  EntityId?: PrincipalOfferEntityIdFilter | undefined;
+  Name?: PrincipalOfferNameFilter | undefined;
+  ReleaseDate?: PrincipalOfferReleaseDateFilter | undefined;
+  AvailabilityEndDate?: PrincipalOfferAvailabilityEndDateFilter | undefined;
+  BuyerAccounts?: PrincipalOfferBuyerAccountsFilter | undefined;
+  State?: PrincipalOfferStateFilter | undefined;
+  LastModifiedDate?: PrincipalOfferLastModifiedDateFilter | undefined;
+  TargetAgreementId?: PrincipalOfferTargetAgreementIdFilter | undefined;
+  TargetAgreementIntent?: PrincipalOfferTargetAgreementIntentFilter | undefined;
+  AcceptanceStrategy?: PrincipalOfferAcceptanceStrategyFilter | undefined;
+}
 export type ContainerProductEntityIdString = string;
 export type ContainerProductEntityIdFilterValueList = string[];
 export interface ContainerProductEntityIdFilter {
@@ -1170,6 +1240,7 @@ export type EntityTypeFilters =
       SaaSProductFilters?: undefined;
       AmiProductFilters?: undefined;
       OfferFilters?: undefined;
+      PrincipalOfferFilters?: undefined;
       ContainerProductFilters?: undefined;
       ResaleAuthorizationFilters?: undefined;
       MachineLearningProductFilters?: undefined;
@@ -1182,6 +1253,7 @@ export type EntityTypeFilters =
       SaaSProductFilters: SaaSProductFilters;
       AmiProductFilters?: undefined;
       OfferFilters?: undefined;
+      PrincipalOfferFilters?: undefined;
       ContainerProductFilters?: undefined;
       ResaleAuthorizationFilters?: undefined;
       MachineLearningProductFilters?: undefined;
@@ -1194,6 +1266,7 @@ export type EntityTypeFilters =
       SaaSProductFilters?: undefined;
       AmiProductFilters: AmiProductFilters;
       OfferFilters?: undefined;
+      PrincipalOfferFilters?: undefined;
       ContainerProductFilters?: undefined;
       ResaleAuthorizationFilters?: undefined;
       MachineLearningProductFilters?: undefined;
@@ -1206,6 +1279,7 @@ export type EntityTypeFilters =
       SaaSProductFilters?: undefined;
       AmiProductFilters?: undefined;
       OfferFilters: OfferFilters;
+      PrincipalOfferFilters?: undefined;
       ContainerProductFilters?: undefined;
       ResaleAuthorizationFilters?: undefined;
       MachineLearningProductFilters?: undefined;
@@ -1218,6 +1292,20 @@ export type EntityTypeFilters =
       SaaSProductFilters?: undefined;
       AmiProductFilters?: undefined;
       OfferFilters?: undefined;
+      PrincipalOfferFilters: PrincipalOfferFilters;
+      ContainerProductFilters?: undefined;
+      ResaleAuthorizationFilters?: undefined;
+      MachineLearningProductFilters?: undefined;
+      OfferSetFilters?: undefined;
+      ExpressPrivateOfferConfigurationFilters?: undefined;
+      SubsidiaryAuthorizationFilters?: undefined;
+    }
+  | {
+      DataProductFilters?: undefined;
+      SaaSProductFilters?: undefined;
+      AmiProductFilters?: undefined;
+      OfferFilters?: undefined;
+      PrincipalOfferFilters?: undefined;
       ContainerProductFilters: ContainerProductFilters;
       ResaleAuthorizationFilters?: undefined;
       MachineLearningProductFilters?: undefined;
@@ -1230,6 +1318,7 @@ export type EntityTypeFilters =
       SaaSProductFilters?: undefined;
       AmiProductFilters?: undefined;
       OfferFilters?: undefined;
+      PrincipalOfferFilters?: undefined;
       ContainerProductFilters?: undefined;
       ResaleAuthorizationFilters: ResaleAuthorizationFilters;
       MachineLearningProductFilters?: undefined;
@@ -1242,6 +1331,7 @@ export type EntityTypeFilters =
       SaaSProductFilters?: undefined;
       AmiProductFilters?: undefined;
       OfferFilters?: undefined;
+      PrincipalOfferFilters?: undefined;
       ContainerProductFilters?: undefined;
       ResaleAuthorizationFilters?: undefined;
       MachineLearningProductFilters: MachineLearningProductFilters;
@@ -1254,6 +1344,7 @@ export type EntityTypeFilters =
       SaaSProductFilters?: undefined;
       AmiProductFilters?: undefined;
       OfferFilters?: undefined;
+      PrincipalOfferFilters?: undefined;
       ContainerProductFilters?: undefined;
       ResaleAuthorizationFilters?: undefined;
       MachineLearningProductFilters?: undefined;
@@ -1266,6 +1357,7 @@ export type EntityTypeFilters =
       SaaSProductFilters?: undefined;
       AmiProductFilters?: undefined;
       OfferFilters?: undefined;
+      PrincipalOfferFilters?: undefined;
       ContainerProductFilters?: undefined;
       ResaleAuthorizationFilters?: undefined;
       MachineLearningProductFilters?: undefined;
@@ -1278,6 +1370,7 @@ export type EntityTypeFilters =
       SaaSProductFilters?: undefined;
       AmiProductFilters?: undefined;
       OfferFilters?: undefined;
+      PrincipalOfferFilters?: undefined;
       ContainerProductFilters?: undefined;
       ResaleAuthorizationFilters?: undefined;
       MachineLearningProductFilters?: undefined;
@@ -1335,6 +1428,22 @@ export type OfferSortBy =
   | (string & {});
 export interface OfferSort {
   SortBy?: OfferSortBy | undefined;
+  SortOrder?: SortOrder | undefined;
+}
+export type PrincipalOfferSortBy =
+  | "EntityId"
+  | "Name"
+  | "ReleaseDate"
+  | "AvailabilityEndDate"
+  | "BuyerAccounts"
+  | "State"
+  | "LastModifiedDate"
+  | "TargetAgreementId"
+  | "TargetAgreementIntent"
+  | "AcceptanceStrategy"
+  | (string & {});
+export interface PrincipalOfferSort {
+  SortBy?: PrincipalOfferSortBy | undefined;
   SortOrder?: SortOrder | undefined;
 }
 export type ContainerProductSortBy =
@@ -1420,6 +1529,7 @@ export type EntityTypeSort =
       SaaSProductSort?: undefined;
       AmiProductSort?: undefined;
       OfferSort?: undefined;
+      PrincipalOfferSort?: undefined;
       ContainerProductSort?: undefined;
       ResaleAuthorizationSort?: undefined;
       MachineLearningProductSort?: undefined;
@@ -1432,6 +1542,7 @@ export type EntityTypeSort =
       SaaSProductSort: SaaSProductSort;
       AmiProductSort?: undefined;
       OfferSort?: undefined;
+      PrincipalOfferSort?: undefined;
       ContainerProductSort?: undefined;
       ResaleAuthorizationSort?: undefined;
       MachineLearningProductSort?: undefined;
@@ -1444,6 +1555,7 @@ export type EntityTypeSort =
       SaaSProductSort?: undefined;
       AmiProductSort: AmiProductSort;
       OfferSort?: undefined;
+      PrincipalOfferSort?: undefined;
       ContainerProductSort?: undefined;
       ResaleAuthorizationSort?: undefined;
       MachineLearningProductSort?: undefined;
@@ -1456,6 +1568,7 @@ export type EntityTypeSort =
       SaaSProductSort?: undefined;
       AmiProductSort?: undefined;
       OfferSort: OfferSort;
+      PrincipalOfferSort?: undefined;
       ContainerProductSort?: undefined;
       ResaleAuthorizationSort?: undefined;
       MachineLearningProductSort?: undefined;
@@ -1468,6 +1581,20 @@ export type EntityTypeSort =
       SaaSProductSort?: undefined;
       AmiProductSort?: undefined;
       OfferSort?: undefined;
+      PrincipalOfferSort: PrincipalOfferSort;
+      ContainerProductSort?: undefined;
+      ResaleAuthorizationSort?: undefined;
+      MachineLearningProductSort?: undefined;
+      OfferSetSort?: undefined;
+      ExpressPrivateOfferConfigurationSort?: undefined;
+      SubsidiaryAuthorizationSort?: undefined;
+    }
+  | {
+      DataProductSort?: undefined;
+      SaaSProductSort?: undefined;
+      AmiProductSort?: undefined;
+      OfferSort?: undefined;
+      PrincipalOfferSort?: undefined;
       ContainerProductSort: ContainerProductSort;
       ResaleAuthorizationSort?: undefined;
       MachineLearningProductSort?: undefined;
@@ -1480,6 +1607,7 @@ export type EntityTypeSort =
       SaaSProductSort?: undefined;
       AmiProductSort?: undefined;
       OfferSort?: undefined;
+      PrincipalOfferSort?: undefined;
       ContainerProductSort?: undefined;
       ResaleAuthorizationSort: ResaleAuthorizationSort;
       MachineLearningProductSort?: undefined;
@@ -1492,6 +1620,7 @@ export type EntityTypeSort =
       SaaSProductSort?: undefined;
       AmiProductSort?: undefined;
       OfferSort?: undefined;
+      PrincipalOfferSort?: undefined;
       ContainerProductSort?: undefined;
       ResaleAuthorizationSort?: undefined;
       MachineLearningProductSort: MachineLearningProductSort;
@@ -1504,6 +1633,7 @@ export type EntityTypeSort =
       SaaSProductSort?: undefined;
       AmiProductSort?: undefined;
       OfferSort?: undefined;
+      PrincipalOfferSort?: undefined;
       ContainerProductSort?: undefined;
       ResaleAuthorizationSort?: undefined;
       MachineLearningProductSort?: undefined;
@@ -1516,6 +1646,7 @@ export type EntityTypeSort =
       SaaSProductSort?: undefined;
       AmiProductSort?: undefined;
       OfferSort?: undefined;
+      PrincipalOfferSort?: undefined;
       ContainerProductSort?: undefined;
       ResaleAuthorizationSort?: undefined;
       MachineLearningProductSort?: undefined;
@@ -1528,6 +1659,7 @@ export type EntityTypeSort =
       SaaSProductSort?: undefined;
       AmiProductSort?: undefined;
       OfferSort?: undefined;
+      PrincipalOfferSort?: undefined;
       ContainerProductSort?: undefined;
       ResaleAuthorizationSort?: undefined;
       MachineLearningProductSort?: undefined;
@@ -1581,6 +1713,18 @@ export interface OfferSummary {
   TargetAgreementId?: string | undefined;
   TargetAgreementIntent?: OfferTargetAgreementIntentString | undefined;
   CreatedBySource?: OfferCreatedBySourceString | undefined;
+}
+export type PrincipalOfferBuyerAccountsString = string;
+export type PrincipalOfferBuyerAccountsList = string[];
+export interface PrincipalOfferSummary {
+  Name?: string | undefined;
+  ReleaseDate?: string | undefined;
+  AvailabilityEndDate?: string | undefined;
+  BuyerAccounts?: string[] | undefined;
+  State?: PrincipalOfferStateString | undefined;
+  TargetAgreementId?: string | undefined;
+  TargetAgreementIntent?: PrincipalOfferTargetAgreementIntentString | undefined;
+  AcceptanceStrategy?: PrincipalOfferAcceptanceStrategyString | undefined;
 }
 export interface ResaleAuthorizationSummary {
   Name?: string | undefined;
@@ -1639,6 +1783,7 @@ export interface EntitySummary {
   DataProductSummary?: DataProductSummary | undefined;
   SaaSProductSummary?: SaaSProductSummary | undefined;
   OfferSummary?: OfferSummary | undefined;
+  PrincipalOfferSummary?: PrincipalOfferSummary | undefined;
   ResaleAuthorizationSummary?: ResaleAuthorizationSummary | undefined;
   MachineLearningProductSummary?: MachineLearningProductSummary | undefined;
   OfferSetSummary?: OfferSetSummary | undefined;
@@ -2094,8 +2239,8 @@ export const listEntities: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   EntitySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(434, __c13, 18) as any as S.Schema<ListEntitiesRequest>,
-  output: __S(443, __c13, 27) as any as S.Schema<ListEntitiesResponse>,
+  input: __S(435, __c13, 19) as any as S.Schema<ListEntitiesRequest>,
+  output: __S(445, __c13, 29) as any as S.Schema<ListEntitiesResponse>,
   errors: [
     AccessDeniedException,
     InternalServiceException,
@@ -2875,18 +3020,33 @@ function __c13(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
+          EntityId: S.optional(__S(416, __c13, 0)),
+          Name: S.optional(__S(417, __c13, 1)),
+          ReleaseDate: S.optional(__S(421, __c13, 5)),
+          AvailabilityEndDate: S.optional(__S(421, __c13, 5)),
+          BuyerAccounts: S.optional(__S(424, __c13, 8)),
+          State: S.optional(__S(419, __c13, 3)),
+          LastModifiedDate: S.optional(__S(421, __c13, 5)),
+          TargetAgreementId: S.optional(__S(416, __c13, 0)),
+          TargetAgreementIntent: S.optional(__S(419, __c13, 3)),
+          AcceptanceStrategy: S.optional(__S(419, __c13, 3)),
+        }),
+      ).annotate({ identifier: "PrincipalOfferFilters" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           DateRange: S.optional(__S(420, __c13, 4)),
           ValueList: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "ResaleAuthorizationCreatedDateFilter" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           EntityId: S.optional(__S(416, __c13, 0)),
           Name: S.optional(__S(417, __c13, 1)),
           ProductId: S.optional(__S(417, __c13, 1)),
-          CreatedDate: S.optional(__S(426, __c13, 10)),
-          AvailabilityEndDate: S.optional(__S(426, __c13, 10)),
+          CreatedDate: S.optional(__S(427, __c13, 11)),
+          AvailabilityEndDate: S.optional(__S(427, __c13, 11)),
           ManufacturerAccountId: S.optional(__S(417, __c13, 1)),
           ProductName: S.optional(__S(417, __c13, 1)),
           ManufacturerLegalName: S.optional(__S(417, __c13, 1)),
@@ -2900,7 +3060,7 @@ function __c13(j: number): any {
           IssuerAccountId: S.optional(__S(416, __c13, 0)),
         }),
       ).annotate({ identifier: "ResaleAuthorizationFilters" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           EntityId: S.optional(__S(416, __c13, 0)),
@@ -2912,7 +3072,7 @@ function __c13(j: number): any {
           LastModifiedDate: S.optional(__S(421, __c13, 5)),
         }),
       ).annotate({ identifier: "OfferSetFilters" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           EntityId: S.optional(__S(416, __c13, 0)),
@@ -2920,7 +3080,7 @@ function __c13(j: number): any {
           State: S.optional(__S(419, __c13, 3)),
         }),
       ).annotate({ identifier: "ExpressPrivateOfferConfigurationFilters" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           EntityId: S.optional(__S(416, __c13, 0)),
@@ -2933,37 +3093,39 @@ function __c13(j: number): any {
           LastModifiedDate: S.optional(__S(421, __c13, 5)),
         }),
       ).annotate({ identifier: "SubsidiaryAuthorizationFilters" });
-    case 15:
+    case 16:
       return S.Union([
         /*@__PURE__*/ S.Struct({ DataProductFilters: __S(422, __c13, 6) }),
         /*@__PURE__*/ S.Struct({ SaaSProductFilters: __S(422, __c13, 6) }),
         /*@__PURE__*/ S.Struct({ AmiProductFilters: __S(423, __c13, 7) }),
         /*@__PURE__*/ S.Struct({ OfferFilters: __S(425, __c13, 9) }),
+        /*@__PURE__*/ S.Struct({ PrincipalOfferFilters: __S(426, __c13, 10) }),
         /*@__PURE__*/ S.Struct({ ContainerProductFilters: __S(423, __c13, 7) }),
-        /*@__PURE__*/ S.Struct({ ResaleAuthorizationFilters: __S(427, __c13, 11) }),
+        /*@__PURE__*/ S.Struct({ ResaleAuthorizationFilters: __S(428, __c13, 12) }),
         /*@__PURE__*/ S.Struct({ MachineLearningProductFilters: __S(423, __c13, 7) }),
-        /*@__PURE__*/ S.Struct({ OfferSetFilters: __S(428, __c13, 12) }),
-        /*@__PURE__*/ S.Struct({ ExpressPrivateOfferConfigurationFilters: __S(429, __c13, 13) }),
-        /*@__PURE__*/ S.Struct({ SubsidiaryAuthorizationFilters: __S(430, __c13, 14) }),
+        /*@__PURE__*/ S.Struct({ OfferSetFilters: __S(429, __c13, 13) }),
+        /*@__PURE__*/ S.Struct({ ExpressPrivateOfferConfigurationFilters: __S(430, __c13, 14) }),
+        /*@__PURE__*/ S.Struct({ SubsidiaryAuthorizationFilters: __S(431, __c13, 15) }),
       ]);
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({ SortBy: S.optional(S.String), SortOrder: S.optional(S.String) }),
       ).annotate({ identifier: "DataProductSort" });
-    case 17:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ DataProductSort: __S(432, __c13, 16) }),
-        /*@__PURE__*/ S.Struct({ SaaSProductSort: __S(432, __c13, 16) }),
-        /*@__PURE__*/ S.Struct({ AmiProductSort: __S(432, __c13, 16) }),
-        /*@__PURE__*/ S.Struct({ OfferSort: __S(432, __c13, 16) }),
-        /*@__PURE__*/ S.Struct({ ContainerProductSort: __S(432, __c13, 16) }),
-        /*@__PURE__*/ S.Struct({ ResaleAuthorizationSort: __S(432, __c13, 16) }),
-        /*@__PURE__*/ S.Struct({ MachineLearningProductSort: __S(432, __c13, 16) }),
-        /*@__PURE__*/ S.Struct({ OfferSetSort: __S(432, __c13, 16) }),
-        /*@__PURE__*/ S.Struct({ ExpressPrivateOfferConfigurationSort: __S(432, __c13, 16) }),
-        /*@__PURE__*/ S.Struct({ SubsidiaryAuthorizationSort: __S(432, __c13, 16) }),
-      ]);
     case 18:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ DataProductSort: __S(433, __c13, 17) }),
+        /*@__PURE__*/ S.Struct({ SaaSProductSort: __S(433, __c13, 17) }),
+        /*@__PURE__*/ S.Struct({ AmiProductSort: __S(433, __c13, 17) }),
+        /*@__PURE__*/ S.Struct({ OfferSort: __S(433, __c13, 17) }),
+        /*@__PURE__*/ S.Struct({ PrincipalOfferSort: __S(433, __c13, 17) }),
+        /*@__PURE__*/ S.Struct({ ContainerProductSort: __S(433, __c13, 17) }),
+        /*@__PURE__*/ S.Struct({ ResaleAuthorizationSort: __S(433, __c13, 17) }),
+        /*@__PURE__*/ S.Struct({ MachineLearningProductSort: __S(433, __c13, 17) }),
+        /*@__PURE__*/ S.Struct({ OfferSetSort: __S(433, __c13, 17) }),
+        /*@__PURE__*/ S.Struct({ ExpressPrivateOfferConfigurationSort: __S(433, __c13, 17) }),
+        /*@__PURE__*/ S.Struct({ SubsidiaryAuthorizationSort: __S(433, __c13, 17) }),
+      ]);
+    case 19:
       return S.suspend(() =>
         S.Struct({
           Catalog: S.String,
@@ -2973,17 +3135,17 @@ function __c13(j: number): any {
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
           OwnershipType: S.optional(S.String),
-          EntityTypeFilters: S.optional(__S(431, __c13, 15)),
-          EntityTypeSort: S.optional(__S(433, __c13, 17)),
+          EntityTypeFilters: S.optional(__S(432, __c13, 16)),
+          EntityTypeSort: S.optional(__S(434, __c13, 18)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/ListEntities" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "ListEntitiesRequest" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({ ProductTitle: S.optional(S.String), Visibility: S.optional(S.String) }),
       ).annotate({ identifier: "AmiProductSummary" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
@@ -3001,7 +3163,20 @@ function __c13(j: number): any {
           CreatedBySource: S.optional(S.String),
         }),
       ).annotate({ identifier: "OfferSummary" });
-    case 21:
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          ReleaseDate: S.optional(S.String),
+          AvailabilityEndDate: S.optional(S.String),
+          BuyerAccounts: S.optional(__S(160, __c5, 0)),
+          State: S.optional(S.String),
+          TargetAgreementId: S.optional(S.String),
+          TargetAgreementIntent: S.optional(S.String),
+          AcceptanceStrategy: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PrincipalOfferSummary" });
+    case 23:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
@@ -3020,7 +3195,7 @@ function __c13(j: number): any {
           IssuerAccountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResaleAuthorizationSummary" });
-    case 22:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
@@ -3030,11 +3205,11 @@ function __c13(j: number): any {
           SolutionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OfferSetSummary" });
-    case 23:
+    case 25:
       return S.suspend(() =>
         S.Struct({ ProductId: S.optional(S.String), State: S.optional(S.String) }),
       ).annotate({ identifier: "ExpressPrivateOfferConfigurationSummary" });
-    case 24:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
@@ -3045,7 +3220,7 @@ function __c13(j: number): any {
           CreatedDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "SubsidiaryAuthorizationSummary" });
-    case 25:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
@@ -3054,24 +3229,25 @@ function __c13(j: number): any {
           EntityArn: S.optional(S.String),
           LastModifiedDate: S.optional(S.String),
           Visibility: S.optional(S.String),
-          AmiProductSummary: S.optional(__S(435, __c13, 19)),
-          ContainerProductSummary: S.optional(__S(435, __c13, 19)),
-          DataProductSummary: S.optional(__S(435, __c13, 19)),
-          SaaSProductSummary: S.optional(__S(435, __c13, 19)),
-          OfferSummary: S.optional(__S(436, __c13, 20)),
-          ResaleAuthorizationSummary: S.optional(__S(437, __c13, 21)),
-          MachineLearningProductSummary: S.optional(__S(435, __c13, 19)),
-          OfferSetSummary: S.optional(__S(438, __c13, 22)),
-          ExpressPrivateOfferConfigurationSummary: S.optional(__S(439, __c13, 23)),
-          SubsidiaryAuthorizationSummary: S.optional(__S(440, __c13, 24)),
+          AmiProductSummary: S.optional(__S(436, __c13, 20)),
+          ContainerProductSummary: S.optional(__S(436, __c13, 20)),
+          DataProductSummary: S.optional(__S(436, __c13, 20)),
+          SaaSProductSummary: S.optional(__S(436, __c13, 20)),
+          OfferSummary: S.optional(__S(437, __c13, 21)),
+          PrincipalOfferSummary: S.optional(__S(438, __c13, 22)),
+          ResaleAuthorizationSummary: S.optional(__S(439, __c13, 23)),
+          MachineLearningProductSummary: S.optional(__S(436, __c13, 20)),
+          OfferSetSummary: S.optional(__S(440, __c13, 24)),
+          ExpressPrivateOfferConfigurationSummary: S.optional(__S(441, __c13, 25)),
+          SubsidiaryAuthorizationSummary: S.optional(__S(442, __c13, 26)),
         }),
       ).annotate({ identifier: "EntitySummary" });
-    case 26:
-      return S.Array(__S(441, __c13, 25));
-    case 27:
+    case 28:
+      return S.Array(__S(443, __c13, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          EntitySummaryList: S.optional(__S(442, __c13, 26)),
+          EntitySummaryList: S.optional(__S(444, __c13, 28)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEntitiesResponse" });

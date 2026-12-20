@@ -121,6 +121,8 @@ export interface AdsCertification {
   url: string | null;
 }
 export type AdCampaignAccountAdsCertificationsList = Array<AdsCertification>;
+/** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`. */
+export type AdCampaignBidType = "minimum_cost" | "average_target" | "maximum_target";
 /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). */
 export type AdCampaignBudgetOptimization = "ad_campaign" | "ad_group";
 /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). */
@@ -223,6 +225,8 @@ export interface AdCampaign {
   added_to_carts: number;
   /** Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval. */
   allows_optimizations: boolean;
+  /** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`. */
+  bid_type?: AdCampaignBidType | null | undefined;
   /** The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead. */
   budget_amount: number | null;
   /** The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is. */
@@ -283,7 +287,7 @@ export interface AdCampaign {
   delivery_schedule: AdGroupDeliverySchedule | null;
   /** Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned. */
   delivery_status: AdCampaignDeliveryStatus;
-  /** The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set. */
+  /** The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set. */
   desired_cost_per_result?: number | null | undefined;
   /** When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule. */
   ends_at: string | null;
@@ -352,9 +356,11 @@ export interface AdCampaign {
   /** Whop pixel-attributed view-content events, last-click. */
   viewed_contents: number;
 }
+/** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`. */
+export type CreateAdCampaignRequestBidType = "minimum_cost" | "average_target" | "maximum_target";
 /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`. */
 export type CreateAdCampaignRequestBudgetOptimization = "ad_campaign" | "ad_group";
-/** Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`. */
+/** Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches. */
 export type CreateAdCampaignRequestBudgetType = "daily" | "lifetime";
 /** The type of campaign. Defaults to `standard`. It can't change after the campaign is created. */
 export type CreateAdCampaignRequestCampaignType = "standard" | "search" | "physical";
@@ -430,19 +436,21 @@ export interface CreateAdCampaignRequest {
   account_id?: string | undefined;
   /** Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval. */
   allows_optimizations?: boolean | undefined;
+  /** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`. */
+  bid_type?: CreateAdCampaignRequestBidType | (string & {}) | undefined;
   /** The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget. */
   budget_amount?: number | undefined;
   /** The campaign's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount. Provide this or budget_amount, not both. */
   budget_amount_local?: number | undefined;
   /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`. */
   budget_optimization?: CreateAdCampaignRequestBudgetOptimization | (string & {}) | undefined;
-  /** Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`. */
+  /** Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches. */
   budget_type?: CreateAdCampaignRequestBudgetType | (string & {}) | undefined;
   /** The type of campaign. Defaults to `standard`. It can't change after the campaign is created. */
   campaign_type?: CreateAdCampaignRequestCampaignType | (string & {}) | undefined;
   /** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves. */
   delivery_schedule?: CreateAdCampaignRequestDeliverySchedule | null | undefined;
-  /** The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target. */
+  /** The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target. */
   desired_cost_per_result?: number | null | undefined;
   /** When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. */
   ends_at?: string | undefined;
@@ -569,9 +577,11 @@ export interface UnpauseAdCampaignRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
+/** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`. */
+export type UpdateAdCampaignRequestBidType = "minimum_cost" | "average_target" | "maximum_target";
 /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget. */
 export type UpdateAdCampaignRequestBudgetOptimization = "ad_campaign" | "ad_group";
-/** Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`. */
+/** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget. */
 export type UpdateAdCampaignRequestBudgetType = "daily" | "lifetime";
 /** Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation. */
 export type UpdateAdCampaignRequestCampaignType = "standard" | "search" | "physical";
@@ -643,19 +653,21 @@ export interface UpdateAdCampaignRequest {
   id: string;
   /** Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval. */
   allows_optimizations?: boolean | undefined;
+  /** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`. */
+  bid_type?: UpdateAdCampaignRequestBidType | (string & {}) | undefined;
   /** The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`. */
   budget_amount?: number | undefined;
   /** The campaign budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both. */
   budget_amount_local?: number | undefined;
   /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget. */
   budget_optimization?: UpdateAdCampaignRequestBudgetOptimization | (string & {}) | undefined;
-  /** Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`. */
+  /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget. */
   budget_type?: UpdateAdCampaignRequestBudgetType | (string & {}) | undefined;
   /** Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation. */
   campaign_type?: UpdateAdCampaignRequestCampaignType | (string & {}) | undefined;
   /** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves. */
   delivery_schedule?: UpdateAdCampaignRequestDeliverySchedule | null | undefined;
-  /** The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it. */
+  /** The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it. */
   desired_cost_per_result?: number | null | undefined;
   /** When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. */
   ends_at?: string | undefined;
@@ -734,7 +746,7 @@ export const deleteAdCampaign: API.OperationMethod<
 }));
 
 export type DuplicateAdCampaignError = BadRequest | NotFound | Conflict | WhopOpError;
-/** Duplicate an Ad Campaign Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated. */
+/** Duplicate an Ad Campaign Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404. */
 export const duplicateAdCampaign: API.OperationMethod<
   DuplicateAdCampaignRequest,
   DuplicateAdCampaignResponse,
@@ -892,6 +904,7 @@ function __c2(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           allows_optimizations: S.optional(S.Boolean),
+          bid_type: S.optional(S.String),
           budget_amount: S.optional(S.Number),
           budget_amount_local: S.optional(S.Number),
           budget_optimization: S.optional(S.String),
@@ -991,6 +1004,7 @@ function __c4(j: number): any {
           added_to_cart_value: S.Number,
           added_to_carts: S.Number,
           allows_optimizations: S.Boolean,
+          bid_type: S.optional(S.NullOr(S.String)),
           budget_amount: S.NullOr(S.Number),
           budget_amount_local: S.NullOr(S.Number),
           budget_currency: S.String,
@@ -1067,6 +1081,7 @@ function __c5(j: number): any {
         S.Struct({
           account_id: S.optional(S.String),
           allows_optimizations: S.optional(S.Boolean),
+          bid_type: S.optional(S.String),
           budget_amount: S.optional(S.Number),
           budget_amount_local: S.optional(S.Number),
           budget_optimization: S.optional(S.String),

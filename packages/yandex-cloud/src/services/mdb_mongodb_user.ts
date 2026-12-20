@@ -38,7 +38,11 @@ export interface Permission {
   roles?: StringList | undefined;
 }
 export type PermissionList = Array<Permission>;
-export type AuthType = "AUTH_TYPE_UNSPECIFIED" | "AUTH_TYPE_PASSWORD" | "AUTH_TYPE_IAM";
+export type AuthType =
+  | "AUTH_TYPE_UNSPECIFIED"
+  | "AUTH_TYPE_PASSWORD"
+  | "AUTH_TYPE_IAM"
+  | (string & {});
 export interface UserSpec {
   /** Name of the StoreDoc user. */
   name?: string | undefined;
@@ -49,7 +53,7 @@ export interface UserSpec {
   /** Generate password using Connection Manager */
   generatePassword?: boolean | undefined;
   /** Authentication type for the user. Defaults to AUTH_TYPE_PASSWORD. */
-  authType?: AuthType | (string & {}) | undefined;
+  authType?: AuthType | undefined;
   /** Deletion Protection inhibits deletion of the user */
   deletionProtection?: boolean | undefined;
 }

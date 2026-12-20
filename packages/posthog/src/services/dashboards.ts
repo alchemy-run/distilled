@@ -600,8 +600,11 @@ export interface EventMetadataPropertyFilter {
   type?: string | undefined;
   value?: EventMetadataPropertyFilterValue | null | undefined;
 }
-export type DurationType = "duration" | "active_seconds" | "inactive_seconds";
-export type RecordingPropertyFilterKey = DurationType | string;
+export type RecordingPropertyFilterKey =
+  | "duration"
+  | "active_seconds"
+  | "inactive_seconds"
+  | (string & {});
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -1316,7 +1319,7 @@ export interface HogQLQueryModifiers {
   /** Remove provably redundant casts and nullability wrappers (e.g. `toString(String)`, `assumeNotNull(non_nullable)`, dead `ifNull` fallbacks) using inferred expression types */
   typeAwareCastSimplification?: boolean | null | undefined;
   useMaterializedViews?: boolean | null | undefined;
-  /** Read events from the native JSON events table (`true`) or the legacy events table (`false`). When unset, a staff person's tab switch or `ph_new_events_schema` cookie applies, then the project. A project reads the native table once PostHog has moved it there. Before that, it can opt in early by storing `true` here in its project settings. A stored `false` is ignored. */
+  /** Has no effect. Every query reads the events table of its project. The field stays so that requests and saved queries that still send it remain valid. */
   useNewEventsSchema?: boolean | null | undefined;
   usePreaggregatedIntermediateResults?: boolean | null | undefined;
   /** Try to automatically convert HogQL queries to use preaggregated tables at the AST level * */
@@ -1544,6 +1547,8 @@ export interface DataWarehouseSyncWarning {
   data_is_current?: boolean | null | undefined;
   /** Human-readable warning shown to the user */
   message: string;
+  /** ID of the materialized view (saved query) whose stored results the warning describes, used to link to the model. Set only on a view's refresh warning. Null on a warehouse source sync warning. */
+  saved_query_id?: string | null | undefined;
   /** Name of the ExternalDataSchema responsible for syncing the table */
   schema_name: string;
   /** ID of the ExternalDataSource, used to link to its management page. Null for self-managed tables. */
@@ -3818,6 +3823,7 @@ export interface Response2 {
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: Response2WarningsList | null | undefined;
 }
+export type Response3ColumnDescriptionsList = Array<string | null>;
 export type Response3ColumnFormatsList = Array<string | null>;
 export type Response3ColumnsList = Array<unknown>;
 export type Response3ExplainList = Array<string>;
@@ -3913,6 +3919,8 @@ export type Response3WarningsList = Array<Response3WarningsItem>;
 export interface Response3 {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: Response3ColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: Response3ColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -4642,7 +4650,7 @@ export interface Response15 {
   warnings?: Response15WarningsList | null | undefined;
 }
 export type Response16ColumnsList = Array<string>;
-export type AIEventType =
+export type LLMTraceEventEvent =
   | "$ai_generation"
   | "$ai_embedding"
   | "$ai_span"
@@ -4654,8 +4662,8 @@ export type AIEventType =
   | "$ai_trace_summary"
   | "$ai_generation_summary"
   | "$ai_trace_clusters"
-  | "$ai_generation_clusters";
-export type LLMTraceEventEvent = AIEventType | string;
+  | "$ai_generation_clusters"
+  | (string & {});
 export type LLMTraceEventPropertiesMap = { [key: string]: unknown | undefined };
 export type LLMSentimentMessageScoresMap = { [key: string]: number | undefined };
 export interface LLMSentimentMessage {
@@ -6109,6 +6117,7 @@ export interface HogQLFilters {
   interval?: IntervalType | null | undefined;
   properties?: HogQLFiltersPropertiesList | null | undefined;
 }
+export type HogQLQueryResponseColumnDescriptionsList = Array<string | null>;
 export type HogQLQueryResponseColumnFormatsList = Array<string | null>;
 export type HogQLQueryResponseColumnsList = Array<unknown>;
 export type HogQLQueryResponseExplainList = Array<string>;
@@ -6122,6 +6131,8 @@ export type HogQLQueryResponseWarningsList = Array<HogQLQueryResponseWarningsIte
 export interface HogQLQueryResponse {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: HogQLQueryResponseColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: HogQLQueryResponseColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -7273,8 +7284,7 @@ export interface IntegrationFilter {
   /** Selected integration source IDs to filter by (e.g., table IDs or source map IDs) */
   integrationSourceIds?: IntegrationFilterIntegrationSourceIdsList | null | undefined;
 }
-export type MarketingAnalyticsOrderByEnum = "ASC" | "DESC";
-export type MarketingAnalyticsTableQueryOrderByItemItem = string | MarketingAnalyticsOrderByEnum;
+export type MarketingAnalyticsTableQueryOrderByItemItem = "ASC" | "DESC" | (string & {});
 export type MarketingAnalyticsTableQueryOrderByItemList =
   Array<MarketingAnalyticsTableQueryOrderByItemItem>;
 export type MarketingAnalyticsTableQueryOrderByList =
@@ -7571,7 +7581,13 @@ export interface ErrorTrackingQueryResponse {
   warnings?: ErrorTrackingQueryResponseWarningsList | null | undefined;
 }
 /** Filter by issue status. */
-export type ErrorTrackingQueryStatus = ErrorTrackingIssueStatus | string;
+export type ErrorTrackingQueryStatus =
+  | "archived"
+  | "active"
+  | "resolved"
+  | "pending_release"
+  | "suppressed"
+  | (string & {});
 export interface ErrorTrackingQuery {
   assignee?: ErrorTrackingIssueAssignee | null | undefined;
   /** Date range to filter results. */
@@ -7832,6 +7848,8 @@ export interface TraceQuery {
   dateRange?: DateRange | null | undefined;
   /** Return only the earliest events of the trace by timestamp. The latency, token and cost totals still cover every matching event. Leave unset to return every event. */
   eventsLimit?: number | null | undefined;
+  /** Skip this many of the earliest events before `eventsLimit` applies, to read a long trace page by page. With `hasMore` true, the next page starts at `eventsOffset + eventsLimit`. */
+  eventsOffset?: number | null | undefined;
   /** Include stored sentiment evaluation results for the trace and its generations. */
   includeSentiment?: boolean | null | undefined;
   kind?: string | undefined;
@@ -8852,31 +8870,12 @@ export interface BIVisualizationNode {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
-export type HogQueryResponseBytecodeList = Array<unknown>;
-export type HogQueryResponseColoredBytecodeList = Array<unknown>;
-export interface HogQueryResponse {
-  bytecode?: HogQueryResponseBytecodeList | null | undefined;
-  coloredBytecode?: HogQueryResponseColoredBytecodeList | null | undefined;
-  results?: unknown | undefined;
-  stdout?: string | null | undefined;
-}
-export interface HogQuery {
-  code?: string | null | undefined;
-  kind?: string | undefined;
-  /** Modifiers used when performing the query */
-  modifiers?: HogQLQueryModifiers | null | undefined;
-  response?: HogQueryResponse | null | undefined;
-  tags?: QueryLogTags | null | undefined;
-  /** version of the node, used for schema migrations */
-  version?: number | null | undefined;
-}
-/** The query definition for this insight. The `kind` field determines the query type: - `InsightVizNode` -- product analytics (trends, funnels, retention, paths, stickiness, lifecycle) - `DataVisualizationNode` -- SQL insights using HogQL - `BIVisualizationNode` -- business intelligence worksheets with a HogQL source - `DataTableNode` -- raw data tables - `HogQuery` -- Hog language queries */
+/** The query definition for this insight. The `kind` field determines the query type: - `InsightVizNode` -- product analytics (trends, funnels, retention, paths, stickiness, lifecycle) - `DataVisualizationNode` -- SQL insights using HogQL - `BIVisualizationNode` -- business intelligence worksheets with a HogQL source - `DataTableNode` -- raw data tables */
 export type InsightQuerySchema =
   | InsightVizNode
   | DataTableNode
   | DataVisualizationNode
-  | BIVisualizationNode
-  | HogQuery;
+  | BIVisualizationNode;
 /** DEPRECATED. Will be removed in a future release. Use dashboard_tiles instead. A dashboard ID for each of the dashboards that this insight is displayed on. This field is omitted from session-authenticated responses unless `include_dashboards=true` is passed. Once opt-in enforcement is enabled, API-token callers (personal API keys, OAuth) must opt in the same way. Do not rely on it being present. */
 export type InsightOutputDashboardsList = Array<number>;
 export interface DashboardTileBasic {
@@ -8940,7 +8939,7 @@ export interface MetricsDashboardVariable {
   query?: string | null | undefined;
   /** RE2 pattern that options must match. When it has a capture group, the option is the first group. */
   regex?: string | null | undefined;
-  source: MetricsDashboardVariableSource;
+  source: MetricsDashboardVariableSource | (string & {});
 }
 export type DashboardFilterMetricVariablesList = Array<MetricsDashboardVariable>;
 export type DashboardFilterPropertiesItem =
@@ -9824,6 +9823,8 @@ export interface InsightResult {
   result?: unknown | undefined;
   /** Warnings from the run that produced these results. A `warehouse_sync` warning means the query read a data warehouse table whose sync failed, is paused, or is overdue, so the results can be out of date. Reflects the sync state when the results were computed. Null for shared insights. */
   warnings?: InsightResultWarnings | null | undefined;
+  /** Why the insight returned no result, for example a feature flag that gates its product or a failed query. Null when the run succeeded or the insight is shared. */
+  error?: string | null | undefined;
   /** The effective access level the user has for this object */
   user_access_level?: string | null | undefined;
 }
@@ -10228,6 +10229,8 @@ export type IntervalTypeEnum =
   | "month"
   | "quarter"
   | "year";
+/** Variables for PromQL metrics tiles, referenced in a query as `$name`. Each has a name, a source and a current value. Replaces the stored list; null clears it. */
+export type DashboardFiltersOpenApiMetricVariablesList = Array<MetricsDashboardVariable>;
 /** OpenAPI-only shape for a dashboard's filters object (agents/MCP). Documents the dashboard-level filters that act as the single source of truth for the dashboard's tiles. Runtime persistence reads the raw ``filters`` dict from the request body, so extra keys are accepted, but these are the ones agents should set. */
 export interface DashboardFiltersOpenApi {
   /** Dashboard-level start of the date range, e.g. '-30d', '-7d', or an ISO date. Applies to all tiles. */
@@ -10244,6 +10247,8 @@ export interface DashboardFiltersOpenApi {
   compareFilter?: CompareFilter | null | undefined;
   /** True forces test accounts out of every tile, false forces them in, null keeps each tile's setting. */
   filterTestAccounts?: boolean | null | undefined;
+  /** Variables for PromQL metrics tiles, referenced in a query as `$name`. Each has a name, a source and a current value. Replaces the stored list; null clears it. */
+  metricVariables?: DashboardFiltersOpenApiMetricVariablesList | null | undefined;
 }
 /** Colors pinned to specific breakdown values across the dashboard's tiles. A list of entries, not an object keyed by breakdown value. Send an empty list to clear them. */
 export type UpdateDashboardsPartialRequestBreakdownColorsList = Array<BreakdownColorConfig>;
@@ -10530,7 +10535,7 @@ export const dashboardsCreateTextTileCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<DashboardsCreateTextTileCreateRequest>,
-  output: __S(607, __c37, 15) as any as S.Schema<DashboardTileOutput>,
+  output: __S(604, __c37, 12) as any as S.Schema<DashboardTileOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -10640,7 +10645,7 @@ export const dashboardsUpdateTextTileCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<DashboardsUpdateTextTileCreateRequest>,
-  output: __S(607, __c37, 15) as any as S.Schema<DashboardTileOutput>,
+  output: __S(604, __c37, 12) as any as S.Schema<DashboardTileOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11266,6 +11271,7 @@ function __c13(j: number): any {
           derived_name: S.optional(S.NullOr(S.String)),
           result: S.optional(S.Unknown),
           warnings: S.optional(S.NullOr(__S(544, __c34, 0))),
+          error: S.optional(S.NullOr(S.String)),
           user_access_level: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "InsightResult" });
@@ -11377,7 +11383,7 @@ function __c17(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
-          widget_type: S.optional(__S(272, __c17, 0).pipe(T.Query())),
+          widget_type: S.optional(__S(272, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11665,6 +11671,7 @@ function __c27(j: number): any {
           interval: S.optional(S.NullOr(S.String)),
           compareFilter: S.optional(S.NullOr(__S(579, __c36, 3))),
           filterTestAccounts: S.optional(S.NullOr(S.Boolean)),
+          metricVariables: S.optional(S.NullOr(__S(582, __c36, 6))),
         }),
       ).annotate({ identifier: "DashboardFiltersOpenApi" });
     case 1:
@@ -11945,6 +11952,30 @@ function __c36(j: number): any {
           compare_to: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CompareFilter" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          all: S.optional(S.NullOr(S.Boolean)),
+          values: __S(400, __c25, 0),
+        }),
+      ).annotate({ identifier: "MetricsDashboardVariableSelection" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          allValue: S.optional(S.NullOr(S.String)),
+          current: S.optional(S.NullOr(__S(580, __c36, 4))),
+          customValues: S.optional(S.NullOr(__S(400, __c25, 0))),
+          includeAll: S.optional(S.NullOr(S.Boolean)),
+          label: S.optional(S.NullOr(S.String)),
+          multi: S.optional(S.NullOr(S.Boolean)),
+          name: S.String,
+          query: S.optional(S.NullOr(S.String)),
+          regex: S.optional(S.NullOr(S.String)),
+          source: S.String,
+        }),
+      ).annotate({ identifier: "MetricsDashboardVariable" });
+    case 6:
+      return S.Array(__S(581, __c36, 5));
   }
 }
 function __c37(j: number): any {
@@ -11963,32 +11994,8 @@ function __c37(j: number): any {
     case 2:
       return S.Array(__S(593, __c37, 1));
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          all: S.optional(S.NullOr(S.Boolean)),
-          values: __S(400, __c25, 0),
-        }),
-      ).annotate({ identifier: "MetricsDashboardVariableSelection" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          allValue: S.optional(S.NullOr(S.String)),
-          current: S.optional(S.NullOr(__S(595, __c37, 3))),
-          customValues: S.optional(S.NullOr(__S(400, __c25, 0))),
-          includeAll: S.optional(S.NullOr(S.Boolean)),
-          label: S.optional(S.NullOr(S.String)),
-          multi: S.optional(S.NullOr(S.Boolean)),
-          name: S.String,
-          query: S.optional(S.NullOr(S.String)),
-          regex: S.optional(S.NullOr(S.String)),
-          source: S.String,
-        }),
-      ).annotate({ identifier: "MetricsDashboardVariable" });
-    case 5:
-      return S.Array(__S(596, __c37, 4));
-    case 6:
       return S.Array(S.Unknown);
-    case 7:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           breakdown_filter: S.optional(S.NullOr(__S(578, __c36, 2))),
@@ -11999,13 +12006,13 @@ function __c37(j: number): any {
           filterTestAccounts: S.optional(S.NullOr(S.Boolean)),
           interval: S.optional(S.NullOr(S.String)),
           metricFilters: S.optional(S.NullOr(__S(594, __c37, 2))),
-          metricVariables: S.optional(S.NullOr(__S(597, __c37, 5))),
-          properties: S.optional(S.NullOr(__S(598, __c37, 6))),
+          metricVariables: S.optional(S.NullOr(__S(582, __c36, 6))),
+          properties: S.optional(S.NullOr(__S(595, __c37, 3))),
         }),
       ).annotate({ identifier: "DashboardFilter" });
-    case 8:
+    case 5:
       return S.Array(S.Unknown);
-    case 9:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           breakdown_filter: S.optional(S.NullOr(__S(578, __c36, 2))),
@@ -12016,18 +12023,18 @@ function __c37(j: number): any {
           filterTestAccounts: S.optional(S.NullOr(S.Boolean)),
           ignoreDashboardFilters: S.optional(S.NullOr(S.Boolean)),
           interval: S.optional(S.NullOr(S.String)),
-          properties: S.optional(S.NullOr(__S(600, __c37, 8))),
+          properties: S.optional(S.NullOr(__S(597, __c37, 5))),
         }),
       ).annotate({ identifier: "TileFilters" });
-    case 10:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          dashboard: S.optional(S.NullOr(__S(599, __c37, 7))),
-          tile: S.optional(S.NullOr(__S(601, __c37, 9))),
-          overridden_dashboard: S.optional(S.NullOr(__S(599, __c37, 7))),
+          dashboard: S.optional(S.NullOr(__S(596, __c37, 4))),
+          tile: S.optional(S.NullOr(__S(598, __c37, 6))),
+          overridden_dashboard: S.optional(S.NullOr(__S(596, __c37, 4))),
         }),
       ).annotate({ identifier: "InsightFilterOverrideContext" });
-    case 11:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
@@ -12066,12 +12073,12 @@ function __c37(j: number): any {
           query_scan: S.optional(S.Unknown),
           warnings: S.optional(S.NullOr(__S(544, __c34, 0))),
           alerts: S.optional(__S(384, __c24, 0)),
-          filter_override_context: S.optional(S.NullOr(__S(602, __c37, 10))),
+          filter_override_context: S.optional(S.NullOr(__S(599, __c37, 7))),
           last_viewed_at: S.optional(S.NullOr(S.String)),
           search_match_type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "InsightOutput" });
-    case 12:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
@@ -12084,7 +12091,7 @@ function __c37(j: number): any {
           team: S.Number,
         }),
       ).annotate({ identifier: "Text" });
-    case 13:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -12099,7 +12106,7 @@ function __c37(j: number): any {
           team: S.Number,
         }),
       ).annotate({ identifier: "ButtonTile" });
-    case 14:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -12114,14 +12121,14 @@ function __c37(j: number): any {
           team: S.Number,
         }),
       ).annotate({ identifier: "DashboardWidget" });
-    case 15:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          insight: __S(603, __c37, 11),
-          text: __S(604, __c37, 12),
-          button_tile: __S(605, __c37, 13),
-          widget: S.optional(S.NullOr(__S(606, __c37, 14))),
+          insight: __S(600, __c37, 8),
+          text: __S(601, __c37, 9),
+          button_tile: __S(602, __c37, 10),
+          widget: S.optional(S.NullOr(__S(603, __c37, 11))),
           layouts: S.optional(S.Unknown),
           color: S.optional(S.NullOr(S.String)),
           filters_overrides: S.optional(S.Unknown),
@@ -12136,7 +12143,7 @@ function __c37(j: number): any {
 function __c38(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(607, __c37, 15));
+      return S.Array(__S(604, __c37, 12));
     case 1:
       return S.suspend(() =>
         S.Struct({

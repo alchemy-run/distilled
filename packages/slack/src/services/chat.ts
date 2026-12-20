@@ -248,6 +248,8 @@ export interface PostMessageRequest {
   /** Pass true to unfurl links from installed apps, or false to prevent app links from unfurling. When omitted, app links follow the `unfurl_links` setting. */
   unfurl_app_links?: boolean | undefined;
 }
+/** Timestamps of all messages posted when the message was split into multiple messages due to length, in send order. Omitted when the message was not split. */
+export type PostMessageResponseSplitMessageTimestampsList = Array<string>;
 export interface PostMessageResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
@@ -256,6 +258,8 @@ export interface PostMessageResponse {
   message?: unknown | undefined;
   /** Pass true if duplicate message is attempted to be sent. */
   is_duplicate?: boolean | undefined;
+  /** Timestamps of all messages posted when the message was split into multiple messages due to length, in send order. Omitted when the message was not split. */
+  split_message_timestamps?: PostMessageResponseSplitMessageTimestampsList | undefined;
 }
 export type ScheduleMessageRequestAttachmentsCase1ItemMap = { [key: string]: unknown | undefined };
 export type ScheduleMessageRequestAttachmentsCase1List =
@@ -434,7 +438,7 @@ export const appendStream: API.OperationMethod<
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AppendStreamRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<AppendStreamResponse>,
+  output: __S(16, __c2, 0) as any as S.Schema<AppendStreamResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -451,8 +455,8 @@ export const chatUnfurl: API.OperationMethod<
   ChatUnfurlError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<ChatUnfurlRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<ChatUnfurlResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<ChatUnfurlRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<ChatUnfurlResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -469,8 +473,8 @@ export const deleteChat: API.OperationMethod<
   DeleteChatError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<DeleteChatRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<DeleteChatResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<DeleteChatRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<DeleteChatResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -487,8 +491,8 @@ export const deleteScheduledMessage: API.OperationMethod<
   DeleteScheduledMessageError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<DeleteScheduledMessageRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<DeleteScheduledMessageResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<DeleteScheduledMessageRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<DeleteScheduledMessageResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -505,8 +509,8 @@ export const getPermalink: API.OperationMethod<
   GetPermalinkError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetPermalinkRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<GetPermalinkResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetPermalinkRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<GetPermalinkResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -525,8 +529,8 @@ export const listScheduledMessages: API.PaginatedOperationMethod<
   ListScheduledMessagesResponseScheduledMessagesItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c11, 0) as any as S.Schema<ListScheduledMessagesRequest>,
-    output: __S(180, __c11, 4) as any as S.Schema<ListScheduledMessagesResponse>,
+    input: __S(88, __c11, 0) as any as S.Schema<ListScheduledMessagesRequest>,
+    output: __S(92, __c11, 4) as any as S.Schema<ListScheduledMessagesResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -552,8 +556,8 @@ export const meMessage: API.OperationMethod<
   MeMessageError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<MeMessageRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<MeMessageResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<MeMessageRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<MeMessageResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -570,8 +574,8 @@ export const postEphemeral: API.OperationMethod<
   PostEphemeralError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(210, __c13, 2) as any as S.Schema<PostEphemeralRequest>,
-  output: __S(211, __c13, 3) as any as S.Schema<PostEphemeralResponse>,
+  input: __S(106, __c13, 2) as any as S.Schema<PostEphemeralRequest>,
+  output: __S(107, __c13, 3) as any as S.Schema<PostEphemeralResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -588,8 +592,8 @@ export const postMessage: API.OperationMethod<
   PostMessageError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(226, __c14, 2) as any as S.Schema<PostMessageRequest>,
-  output: __S(227, __c14, 3) as any as S.Schema<PostMessageResponse>,
+  input: __S(114, __c14, 2) as any as S.Schema<PostMessageRequest>,
+  output: __S(115, __c14, 3) as any as S.Schema<PostMessageResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -606,8 +610,8 @@ export const scheduleMessage: API.OperationMethod<
   ScheduleMessageError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(242, __c15, 2) as any as S.Schema<ScheduleMessageRequest>,
-  output: __S(243, __c15, 3) as any as S.Schema<ScheduleMessageResponse>,
+  input: __S(130, __c16, 2) as any as S.Schema<ScheduleMessageRequest>,
+  output: __S(131, __c16, 3) as any as S.Schema<ScheduleMessageResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -624,8 +628,8 @@ export const startStream: API.OperationMethod<
   StartStreamError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<StartStreamRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<StartStreamResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<StartStreamRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<StartStreamResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -642,8 +646,8 @@ export const stopStream: API.OperationMethod<
   StopStreamError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<StopStreamRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<StopStreamResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<StopStreamRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<StopStreamResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -660,8 +664,8 @@ export const updateChat: API.OperationMethod<
   UpdateChatError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(118, __c7, 6) as any as S.Schema<UpdateChatRequest>,
-  output: __S(120, __c7, 8) as any as S.Schema<UpdateChatResponse>,
+  input: __S(61, __c7, 5) as any as S.Schema<UpdateChatRequest>,
+  output: __S(63, __c7, 7) as any as S.Schema<UpdateChatResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -677,7 +681,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channel: S.String,
-          chunks: S.optional(__S(16, __c1, 0)),
+          chunks: S.optional(__S(8, __c1, 0)),
           ts: S.String,
           markdown_text: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/chat.appendStream", code: 200 })),
@@ -736,7 +740,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channel: S.String,
-          chunks: S.optional(__S(16, __c1, 0)),
+          chunks: S.optional(__S(8, __c1, 0)),
           markdown_text: S.optional(S.String),
           thread_ts: S.optional(S.String),
           recipient_user_id: S.optional(S.String),
@@ -777,7 +781,7 @@ function __c6(j: number): any {
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(256, __c16, 0));
+      return S.Array(__S(136, __c17, 0));
     case 1:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 2:
@@ -787,42 +791,40 @@ function __c7(j: number): any {
     case 4:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 5:
-      return S.Array(S.String);
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          as_user: S.optional(S.NullOr(__S(113, __c7, 1))),
-          attachments: S.optional(__S(114, __c7, 2)),
+          as_user: S.optional(S.NullOr(__S(57, __c7, 1))),
+          attachments: S.optional(__S(58, __c7, 2)),
           unfurled_attachments: S.optional(S.NullOr(S.String)),
-          blocks: S.optional(__S(115, __c7, 3)),
+          blocks: S.optional(__S(59, __c7, 3)),
           markdown_text: S.optional(S.String),
           metadata: S.optional(S.NullOr(S.String)),
           channel: S.String,
-          link_names: S.optional(S.NullOr(__S(116, __c7, 4))),
+          link_names: S.optional(S.NullOr(__S(60, __c7, 4))),
           parse: S.optional(S.NullOr(S.String)),
           text: S.optional(S.NullOr(S.String)),
           ts: S.String,
           reply_broadcast: S.optional(S.Boolean),
-          file_ids: S.optional(__S(117, __c7, 5)),
+          file_ids: S.optional(__S(120, __c15, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/chat.update", code: 200 })),
       ).annotate({ identifier: "UpdateChatRequest" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           text: S.String,
           blocks: S.optional(S.Unknown),
-          attachments: S.optional(__S(112, __c7, 0)),
-          metadata: S.optional(__S(256, __c16, 0)),
+          attachments: S.optional(__S(56, __c7, 0)),
+          metadata: S.optional(__S(136, __c17, 0)),
         }),
       ).annotate({ identifier: "UpdateChatResponseMessage" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           channel: S.String,
           ts: S.String,
           text: S.String,
-          message: __S(119, __c7, 7),
+          message: __S(62, __c7, 6),
         }),
       ).annotate({ identifier: "UpdateChatResponse" });
   }
@@ -894,7 +896,7 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "ListScheduledMessagesResponseScheduledMessagesItem" });
     case 2:
-      return S.Array(__S(177, __c11, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -905,8 +907,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          scheduled_messages: __S(178, __c11, 2),
-          response_metadata: S.optional(__S(179, __c11, 3)),
+          scheduled_messages: __S(90, __c11, 2),
+          response_metadata: S.optional(__S(91, __c11, 3)),
         }),
       ).annotate({ identifier: "ListScheduledMessagesResponse" });
   }
@@ -940,8 +942,8 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           as_user: S.optional(S.Boolean),
-          attachments: S.optional(__S(208, __c13, 0)),
-          blocks: S.optional(__S(209, __c13, 1)),
+          attachments: S.optional(__S(104, __c13, 0)),
+          blocks: S.optional(__S(105, __c13, 1)),
           channel: S.String,
           icon_emoji: S.optional(S.String),
           icon_url: S.optional(S.String),
@@ -974,8 +976,8 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           as_user: S.optional(S.Boolean),
-          attachments: S.optional(__S(224, __c14, 0)),
-          blocks: S.optional(__S(225, __c14, 1)),
+          attachments: S.optional(__S(112, __c14, 0)),
+          blocks: S.optional(__S(113, __c14, 1)),
           channel: S.String,
           current_draft_last_updated_ts: S.optional(S.String),
           icon_emoji: S.optional(S.String),
@@ -1002,11 +1004,18 @@ function __c14(j: number): any {
           ts: S.String,
           message: S.optional(S.Unknown),
           is_duplicate: S.optional(S.Boolean),
+          split_message_timestamps: S.optional(__S(120, __c15, 0)),
         }),
       ).annotate({ identifier: "PostMessageResponse" });
   }
 }
 function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
@@ -1016,8 +1025,8 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           as_user: S.optional(S.Boolean),
-          attachments: S.optional(__S(240, __c15, 0)),
-          blocks: S.optional(__S(241, __c15, 1)),
+          attachments: S.optional(__S(128, __c16, 0)),
+          blocks: S.optional(__S(129, __c16, 1)),
           channel: S.String,
           link_names: S.optional(S.Boolean),
           markdown_text: S.optional(S.String),
@@ -1038,12 +1047,12 @@ function __c15(j: number): any {
           channel: S.String,
           post_at: S.Number,
           scheduled_message_id: S.String,
-          message: __S(256, __c16, 0),
+          message: __S(136, __c17, 0),
         }),
       ).annotate({ identifier: "ScheduleMessageResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);

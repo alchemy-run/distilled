@@ -206,7 +206,7 @@ export interface FinalizeArtifactRequest {
   /** Unused, upload_id is sufficient. */
   namespace?: string | undefined;
 }
-export type ArtifactStatus = "STATE_UNKNOWN" | "LIVE" | "EXPIRED";
+export type ArtifactStatus = "STATE_UNKNOWN" | "LIVE" | "EXPIRED" | (string & {});
 export interface Artifact {
   /** The unique identifier of this artifact. */
   id: string;
@@ -230,24 +230,29 @@ export interface FinalizeArtifactResponse {
   description?: Artifact | undefined;
 }
 export type StringList = Array<string>;
-export type LabelFilterEntryLabelFilterOp = "UNKNOWN" | "EQUAL" | "NOT_EQUAL" | "EXIST";
+export type LabelFilterEntryLabelFilterOp =
+  | "UNKNOWN"
+  | "EQUAL"
+  | "NOT_EQUAL"
+  | "EXIST"
+  | (string & {});
 export interface LabelFilterEntry {
   name?: string | undefined;
   value?: string | undefined;
-  op?: LabelFilterEntryLabelFilterOp | (string & {}) | undefined;
+  op?: LabelFilterEntryLabelFilterOp | undefined;
 }
 export type LabelFilterEntryList = Array<LabelFilterEntry>;
-export type ListArtifactsRequestOrderBy = "ORDER_BY_UNKNOWN" | "CreatedAt_Desc";
+export type ListArtifactsRequestOrderBy = "ORDER_BY_UNKNOWN" | "CreatedAt_Desc" | (string & {});
 export interface Int64Range {
   /** Inclusive. */
   low?: string | undefined;
   /** Inclusive. */
   high?: string | undefined;
 }
-export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT";
+export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT" | (string & {});
 export interface StringMatcher {
   values?: StringList | undefined;
-  op?: StringMatcherOperator | (string & {}) | undefined;
+  op?: StringMatcherOperator | undefined;
 }
 export interface ListArtifactsRequest {
   /** If set, only return artifacts that belong to any of these namespaces. */
@@ -260,7 +265,7 @@ export interface ListArtifactsRequest {
   skipExpired?: boolean | undefined;
   /** If provided, produces additional entries based on a previous list. In this case, `namespaces` and `label_filter` are ignored. */
   paginationCursor?: string | undefined;
-  orderBy?: ListArtifactsRequestOrderBy | (string & {}) | undefined;
+  orderBy?: ListArtifactsRequestOrderBy | undefined;
   /** Filter artifacts by size in bytes. */
   sizeRange?: Int64Range | undefined;
   /** Filter artifacts by path regular expressions. IS_ANY_OF matches any regex; IS_NOT excludes paths matching any regex. */

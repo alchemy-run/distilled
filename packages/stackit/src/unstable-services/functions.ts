@@ -187,6 +187,8 @@ export interface Revision {
   oci_pull_credential_id?: string | undefined;
   /** OCI reference for the revision. */
   oci_reference: string;
+  /** Pinned OCI reference used for the revision. */
+  pinned_oci_reference?: string | undefined;
   /** Status of this revision. */
   state?: RevisionState | undefined;
   /** Error message related to this revision. */
@@ -864,6 +866,7 @@ function __c11(j: number): any {
           name: S.optional(S.String),
           oci_pull_credential_id: S.optional(S.String),
           oci_reference: S.String,
+          pinned_oci_reference: S.optional(S.String),
           state: S.optional(S.String),
           state_error: S.optional(S.String),
           updated_at: S.optional(S.String),

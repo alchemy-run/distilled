@@ -58,6 +58,7 @@ const clerkSpec: SdkSpec = {
     serviceErrors: "ClerkServiceErrors",
     protocol: "ClerkProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "ClerkPublicProtocol", contextType: "ClerkPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-clerk)",

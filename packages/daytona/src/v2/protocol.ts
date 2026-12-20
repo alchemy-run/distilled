@@ -34,13 +34,15 @@ import {
   getAnn,
   getProps,
   getPropAnn,
+  checkLabel,
   InvalidInput,
-  invalidLabel,
   resolveNode,
 } from "@distilled.cloud/core/protocol-http";
 import {
   rawResponseRootSymbol,
   restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
 import { headerSymbol, httpSymbol } from "@distilled.cloud/core/trait";
@@ -48,7 +50,13 @@ import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
-import { CallSandbox, Credentials, resolveToolboxBaseUrl, type Config } from "./credentials.ts";
+import {
+  ApiBaseUrl,
+  CallSandbox,
+  Credentials,
+  resolveToolboxBaseUrl,
+  type Config,
+} from "./credentials.ts";
 import {
   DaytonaParseError,
   TokenRequestFailed,
@@ -66,10 +74,15 @@ import {
  * `API.OperationMethod<I, O, DaytonaOpError, DaytonaOpContext>` explicitly so
  * the compiler never infers these back out of the schema generics.
  */
-export type DaytonaOpError = DaytonaServiceError | ErrorOf<typeof DaytonaProtocol>;
+export type DaytonaOpError =
+  | DaytonaServiceError
+  | ErrorOf<typeof DaytonaProtocol | typeof DaytonaPublicProtocol>;
 
-/** Context (requirements) shared by every generated Daytona operation. */
+/** Context (requirements) of every Daytona operation that sends credentials. */
 export type DaytonaOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type DaytonaPublicOpContext = HttpClient.HttpClient;
 
 /** The `T.Http({ server })` name of the toolbox operations (`scripts/convert.ts`). */
 export const TOOLBOX_SERVER = "toolbox";
@@ -84,10 +97,12 @@ const noSandbox = /*@__PURE__*/ Effect.fail(
   }),
 );
 
+const sourceHeaders = { "X-Daytona-Source": "distilled" };
+
 /** The headers every Daytona request carries: the bearer credential and the SDK source. */
 export const requestHeaders = (creds: Config): Record<string, string> => ({
   Authorization: `Bearer ${Redacted.value(creds.token)}`,
-  "X-Daytona-Source": "distilled",
+  ...sourceHeaders,
 });
 
 /**
@@ -138,9 +153,8 @@ export const withCallSandbox = (
       }),
     );
   }
-  const refused = invalidLabel(SANDBOX_MEMBER, sandboxId);
-  if (refused !== undefined) return Effect.fail(refused);
-  return resolve.pipe(
+  return checkLabel(SANDBOX_MEMBER, sandboxId).pipe(
+    Effect.andThen(resolve),
     Effect.provideService(CallSandbox, sandboxId),
     Effect.map((creds) => ({ ...creds, sandboxId }) as Checked<Config>),
   );
@@ -170,6 +184,11 @@ const withInputSandbox = <A, E, R>(
   );
 };
 
+const failures = {
+  unknownError: (info: RestErrorInfo) => new UnknownDaytonaError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new DaytonaParseError({ body, cause }),
+};
+
 const rest = /*@__PURE__*/ restProtocol({
   // Resolved on the CALLING fiber per request; the Credentials service holds
   // an effect, so a refreshed token is picked up.
@@ -181,8 +200,14 @@ const rest = /*@__PURE__*/ restProtocol({
         ? noSandbox
         : resolveToolboxBaseUrl(creds.toolboxBaseUrl, creds.sandboxId),
   headers: requestHeaders,
-  unknownError: (info) => new UnknownDaytonaError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new DaytonaParseError({ body, cause }),
+  ...failures,
+});
+
+export const DaytonaPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => sourceHeaders,
+  ...failures,
 });
 
 /** The input member bound to `x-daytona-region`, per input schema. */

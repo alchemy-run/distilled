@@ -438,7 +438,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           agreementAcceptanceId: S.String.pipe(T.Label()),
-          select: S.optional(__S(16, __c4, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          select: S.optional(__S(16, __c4, 0).pipe(T.Query("$select"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -465,9 +465,9 @@ function __c5(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(16, __c4, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(16, __c4, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(16, __c4, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(16, __c4, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(16, __c4, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c4, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/agreementAcceptances", code: 200 })),
       ).annotate({ identifier: "ListAgreementAcceptanceRequest" });

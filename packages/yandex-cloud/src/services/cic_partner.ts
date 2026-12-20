@@ -34,12 +34,13 @@ export interface GetPartnerRequest {
   partnerId: string;
 }
 export type StringList = Array<string>;
-export type PartnerStatus = "STATUS_UNSPECIFIED" | "UP" | "DOWN";
+export type PartnerStatus = "STATUS_UNSPECIFIED" | "UP" | "DOWN" | (string & {});
 export type PartnerBandwidth =
   | "BANDWIDTH_UNSPECIFIED"
   | "BANDWIDTH_1G"
   | "BANDWIDTH_10G"
-  | "BANDWIDTH_UNLIMITED";
+  | "BANDWIDTH_UNLIMITED"
+  | (string & {});
 export interface GetPartnerResponse {
   /** ID of the partner. */
   id: string;
