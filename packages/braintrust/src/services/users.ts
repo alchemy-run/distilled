@@ -64,6 +64,24 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export interface GetUserRequest {
+  /** User id */
+  user_id: string;
+}
+export interface User {
+  /** Unique identifier for the user */
+  id: string;
+  /** Given name of the user */
+  given_name?: string | null | undefined;
+  /** Family name of the user */
+  family_name?: string | null | undefined;
+  /** The user's email */
+  email?: string | null | undefined;
+  /** URL of the user's Avatar image */
+  avatar_url?: string | null | undefined;
+  /** Date of user creation */
+  created?: string | null | undefined;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
@@ -76,7 +94,7 @@ export type UserFamilyName = string | UserFamilyNameCase1List;
 export type UserEmailCase1List = Array<string>;
 /** Email of the user to search for. You may pass the param multiple times to filter for more than one email */
 export type UserEmail = string | UserEmailCase1List;
-export interface GetUserRequest {
+export interface ListUsersRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -94,48 +112,44 @@ export interface GetUserRequest {
   /** Filter search results to within a particular organization */
   org_name?: string | undefined;
 }
-export interface User {
-  /** Unique identifier for the user */
-  id: string;
-  /** Given name of the user */
-  given_name?: string | null | undefined;
-  /** Family name of the user */
-  family_name?: string | null | undefined;
-  /** The user's email */
-  email?: string | null | undefined;
-  /** URL of the user's Avatar image */
-  avatar_url?: string | null | undefined;
-  /** Date of user creation */
-  created?: string | null | undefined;
-}
 /** A list of user objects */
-export type GetUserResponseObjectsList = Array<User>;
-export interface GetUserResponse {
+export type ListUsersResponseObjectsList = Array<User>;
+export interface ListUsersResponse {
   /** A list of user objects */
-  objects: GetUserResponseObjectsList;
-}
-export interface GetUserByUserIdRequest {
-  /** User id */
-  user_id: string;
+  objects: ListUsersResponseObjectsList;
 }
 export type GetUserError = BadRequest | Forbidden | BraintrustOpError;
-/** List users List out all users. The users are sorted by creation date, with the most recently-created users coming first */
-export const getUser: API.PaginatedOperationMethod<
-  GetUserRequest,
-  GetUserResponse,
-  GetUserError,
-  BraintrustOpContext,
-  User
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(2, __c0, 2) as any as S.Schema<GetUserRequest>,
-    output: __S(4, __c0, 4) as any as S.Schema<GetUserResponse>,
+/** Get user Get a user object by its id */
+export const getUser: API.OperationMethod<GetUserRequest, User, GetUserError, BraintrustOpContext> =
+  /*@__PURE__*/ API.make(() => ({
+    input: __S(0, __c0, 0) as any as S.Schema<GetUserRequest>,
+    output: __S(8, __c1, 0) as any as S.Schema<User>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "GetUser",
+  }));
+
+export type ListUsersError = BadRequest | Forbidden | BraintrustOpError;
+/** List users List out all users. The users are sorted by creation date, with the most recently-created users coming first */
+export const listUsers: API.PaginatedOperationMethod<
+  ListUsersRequest,
+  ListUsersResponse,
+  ListUsersError,
+  BraintrustOpContext,
+  User
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(18, __c2, 2) as any as S.Schema<ListUsersRequest>,
+    output: __S(20, __c2, 4) as any as S.Schema<ListUsersResponse>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: BraintrustServiceErrors,
+    protocol: BraintrustProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListUsers",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -147,52 +161,15 @@ export const getUser: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetUserByUserIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get user Get a user object by its id */
-export const getUserByUserId: API.OperationMethod<
-  GetUserByUserIdRequest,
-  User,
-  GetUserByUserIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetUserByUserIdRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<User>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetUserByUserId",
-}));
-
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.Union([S.String, __S(0, __c0, 0)]);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(1, __c0, 1).pipe(T.Query())),
-          given_name: S.optional(__S(1, __c0, 1).pipe(T.Query())),
-          family_name: S.optional(__S(1, __c0, 1).pipe(T.Query())),
-          email: S.optional(__S(1, __c0, 1).pipe(T.Query())),
-          org_name: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/user", code: 200 })),
+          user_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/user/{user_id}", code: 200 })),
       ).annotate({ identifier: "GetUserRequest" });
-    case 3:
-      return S.Array(__S(8, __c1, 0));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(3, __c0, 3),
-        }),
-      ).annotate({ identifier: "GetUserResponse" });
   }
 }
 function __c1(j: number): any {
@@ -213,11 +190,30 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(16, __c2, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          user_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/user/{user_id}", code: 200 })),
-      ).annotate({ identifier: "GetUserByUserIdRequest" });
+          limit: S.optional(S.Number.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(17, __c2, 1).pipe(T.Query())),
+          given_name: S.optional(__S(17, __c2, 1).pipe(T.Query())),
+          family_name: S.optional(__S(17, __c2, 1).pipe(T.Query())),
+          email: S.optional(__S(17, __c2, 1).pipe(T.Query())),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/user", code: 200 })),
+      ).annotate({ identifier: "ListUsersRequest" });
+    case 3:
+      return S.Array(__S(8, __c1, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(19, __c2, 3),
+        }),
+      ).annotate({ identifier: "ListUsersResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

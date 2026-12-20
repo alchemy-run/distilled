@@ -739,274 +739,281 @@ export interface GetProtectedFieldPolicyResponse {
   rules: GetProtectedFieldPolicyResponseRulesList;
 }
 /** Policy scope: 'organization' (applies to every project in the organization) or 'project'. */
-export type PutProtectedFieldPolicyRequestScopeObjectType = "organization" | "project";
+export type ReplaceProtectedFieldPolicyRequestScopeObjectType = "organization" | "project";
 /** Object type the policy applies to: 'project_log' (default; supports ingest and read rules) or 'dataset' (read rules only). */
-export type PutProtectedFieldPolicyRequestRestrictObjectType = "project_log" | "dataset";
+export type ReplaceProtectedFieldPolicyRequestRestrictObjectType = "project_log" | "dataset";
 /** Expression language version (1). */
-export type PutProtectedFieldPolicyRequestRulesItemCase0ExpressionVersion = 1;
-export type PutProtectedFieldPolicyRequestRulesItemCase0FieldPathsItemItem = string | number;
-export type PutProtectedFieldPolicyRequestRulesItemCase0FieldPathsItemList =
-  Array<PutProtectedFieldPolicyRequestRulesItemCase0FieldPathsItemItem>;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0ExpressionVersion = 1;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0FieldPathsItemItem = string | number;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0FieldPathsItemList =
+  Array<ReplaceProtectedFieldPolicyRequestRulesItemCase0FieldPathsItemItem>;
 /** Field paths to protect as arrays of keys or array indexes, starting with one of: input, output, expected, error, metadata, comments, context. Example: [["input"], ["metadata", "email"]]. */
-export type PutProtectedFieldPolicyRequestRulesItemCase0FieldPathsList =
-  Array<PutProtectedFieldPolicyRequestRulesItemCase0FieldPathsItemList>;
-export type PutProtectedFieldPolicyRequestRulesItemCase0ExcludedFieldPathsItemItem =
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0FieldPathsList =
+  Array<ReplaceProtectedFieldPolicyRequestRulesItemCase0FieldPathsItemList>;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0ExcludedFieldPathsItemItem =
   | string
   | number;
-export type PutProtectedFieldPolicyRequestRulesItemCase0ExcludedFieldPathsItemList =
-  Array<PutProtectedFieldPolicyRequestRulesItemCase0ExcludedFieldPathsItemItem>;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0ExcludedFieldPathsItemList =
+  Array<ReplaceProtectedFieldPolicyRequestRulesItemCase0ExcludedFieldPathsItemItem>;
 /** Optional field paths excluded from this rule (same path format as field_paths). */
-export type PutProtectedFieldPolicyRequestRulesItemCase0ExcludedFieldPathsList =
-  Array<PutProtectedFieldPolicyRequestRulesItemCase0ExcludedFieldPathsItemList>;
-export type PutProtectedFieldPolicyRequestRulesItemCase0Stage = "ingest";
-export type PutProtectedFieldPolicyRequestRulesItemCase0Action = "redact";
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0ExcludedFieldPathsList =
+  Array<ReplaceProtectedFieldPolicyRequestRulesItemCase0ExcludedFieldPathsItemList>;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0Stage = "ingest";
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0Action = "redact";
 /** PII entity types to detect and redact (required when action is 'redact'; omit or null when action is 'hide'). Valid values: person, full_name, first_name, middle_name, last_name, email, phone_number, address, street_address, city, state_or_region, postal_code, country, government_id, national_id_number, passport_number, drivers_license_number, license_number, tax_id, tax_number, bank_account, payment_card, account_number, routing_number, iban, card_number, card_expiry, card_cvv, password, secret, api_key, access_token, recovery_code, username, ip_address, account_id, sensitive_account_id, date_of_birth, sensitive_date, document_date, expiration_date, transaction_date. Catch-all values (person, address, government_id, bank_account, payment_card) expand to their subtypes. */
-export type PutProtectedFieldPolicyRequestRulesItemCase0EntityTypesList = Array<string>;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityTypesList = Array<string>;
 /** Optional case-insensitive allowlist of values to never redact (redact rules only). */
-export type PutProtectedFieldPolicyRequestRulesItemCase0AllowedValuesList = Array<string>;
-export type PutProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase0Type = "replace";
-export interface PutProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase0 {
-  type: PutProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase0Type;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0AllowedValuesList = Array<string>;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase0Type =
+  "replace";
+export interface ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase0 {
+  type: ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase0Type;
 }
-export type PutProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase1Type = "hash";
-export interface PutProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase1 {
-  type: PutProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase1Type;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase1Type = "hash";
+export interface ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase1 {
+  type: ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase1Type;
   salt?: string | undefined;
 }
-export type PutProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValue =
-  | PutProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase0
-  | PutProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase1;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValue =
+  | ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase0
+  | ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValueCase1;
 /** Optional per-entity ingest redaction operators (keys are entity types or 'DEFAULT'), mapping to { type: 'replace' } or { type: 'hash', salt?: '<16-256 chars>' }. Only valid on ingest redact rules. */
-export type PutProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsMap = {
-  [key: string]: PutProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValue | undefined;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsMap = {
+  [key: string]: ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsValue | undefined;
 };
-export interface PutProtectedFieldPolicyRequestRulesItemCase0 {
+export interface ReplaceProtectedFieldPolicyRequestRulesItemCase0 {
   /** Human-readable rule name. */
   name: string;
   /** Expression language version (1). */
   expression_version?:
-    | PutProtectedFieldPolicyRequestRulesItemCase0ExpressionVersion
+    | ReplaceProtectedFieldPolicyRequestRulesItemCase0ExpressionVersion
     | (number & {})
     | undefined;
   /** Field paths to protect as arrays of keys or array indexes, starting with one of: input, output, expected, error, metadata, comments, context. Example: [["input"], ["metadata", "email"]]. */
-  field_paths: PutProtectedFieldPolicyRequestRulesItemCase0FieldPathsList;
+  field_paths: ReplaceProtectedFieldPolicyRequestRulesItemCase0FieldPathsList;
   /** Optional field paths excluded from this rule (same path format as field_paths). */
   excluded_field_paths?:
-    | PutProtectedFieldPolicyRequestRulesItemCase0ExcludedFieldPathsList
+    | ReplaceProtectedFieldPolicyRequestRulesItemCase0ExcludedFieldPathsList
     | undefined;
   /** Condition expression controlling when the rule applies. For ingest rules, defaults to "true" and supports row, partition, principal, and credential fields. For read rules, required and supports "true", principal.user_id / principal.group_ids checks, and comparisons on row fields such as row.metadata.env == "prod" or row.created < now() - days(30). A read rule with row comparisons protects its fields only on the rows that match. */
   protect_when?: string | undefined;
-  stage: PutProtectedFieldPolicyRequestRulesItemCase0Stage;
-  action: PutProtectedFieldPolicyRequestRulesItemCase0Action;
+  stage: ReplaceProtectedFieldPolicyRequestRulesItemCase0Stage;
+  action: ReplaceProtectedFieldPolicyRequestRulesItemCase0Action;
   /** PII entity types to detect and redact (required when action is 'redact'; omit or null when action is 'hide'). Valid values: person, full_name, first_name, middle_name, last_name, email, phone_number, address, street_address, city, state_or_region, postal_code, country, government_id, national_id_number, passport_number, drivers_license_number, license_number, tax_id, tax_number, bank_account, payment_card, account_number, routing_number, iban, card_number, card_expiry, card_cvv, password, secret, api_key, access_token, recovery_code, username, ip_address, account_id, sensitive_account_id, date_of_birth, sensitive_date, document_date, expiration_date, transaction_date. Catch-all values (person, address, government_id, bank_account, payment_card) expand to their subtypes. */
-  entity_types: PutProtectedFieldPolicyRequestRulesItemCase0EntityTypesList;
+  entity_types: ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityTypesList;
   /** Optional case-insensitive allowlist of values to never redact (redact rules only). */
-  allowed_values?: PutProtectedFieldPolicyRequestRulesItemCase0AllowedValuesList | undefined;
+  allowed_values?: ReplaceProtectedFieldPolicyRequestRulesItemCase0AllowedValuesList | undefined;
   /** Optional PII detection confidence threshold in [0, 1] (default 0.9; lower values redact more aggressively). Only valid when action is 'redact'. */
   threshold?: number | undefined;
   /** Optional per-entity ingest redaction operators (keys are entity types or 'DEFAULT'), mapping to { type: 'replace' } or { type: 'hash', salt?: '<16-256 chars>' }. Only valid on ingest redact rules. */
-  entity_operators?: PutProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsMap | undefined;
+  entity_operators?: ReplaceProtectedFieldPolicyRequestRulesItemCase0EntityOperatorsMap | undefined;
   enabled?: boolean | undefined;
 }
 /** Expression language version (1). */
-export type PutProtectedFieldPolicyRequestRulesItemCase1ExpressionVersion = 1;
-export type PutProtectedFieldPolicyRequestRulesItemCase1FieldPathsItemItem = string | number;
-export type PutProtectedFieldPolicyRequestRulesItemCase1FieldPathsItemList =
-  Array<PutProtectedFieldPolicyRequestRulesItemCase1FieldPathsItemItem>;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase1ExpressionVersion = 1;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase1FieldPathsItemItem = string | number;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase1FieldPathsItemList =
+  Array<ReplaceProtectedFieldPolicyRequestRulesItemCase1FieldPathsItemItem>;
 /** Field paths to protect as arrays of keys or array indexes, starting with one of: input, output, expected, error, metadata, comments, context. Example: [["input"], ["metadata", "email"]]. */
-export type PutProtectedFieldPolicyRequestRulesItemCase1FieldPathsList =
-  Array<PutProtectedFieldPolicyRequestRulesItemCase1FieldPathsItemList>;
-export type PutProtectedFieldPolicyRequestRulesItemCase1ExcludedFieldPathsItemItem =
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase1FieldPathsList =
+  Array<ReplaceProtectedFieldPolicyRequestRulesItemCase1FieldPathsItemList>;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase1ExcludedFieldPathsItemItem =
   | string
   | number;
-export type PutProtectedFieldPolicyRequestRulesItemCase1ExcludedFieldPathsItemList =
-  Array<PutProtectedFieldPolicyRequestRulesItemCase1ExcludedFieldPathsItemItem>;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase1ExcludedFieldPathsItemList =
+  Array<ReplaceProtectedFieldPolicyRequestRulesItemCase1ExcludedFieldPathsItemItem>;
 /** Optional field paths excluded from this rule (same path format as field_paths). */
-export type PutProtectedFieldPolicyRequestRulesItemCase1ExcludedFieldPathsList =
-  Array<PutProtectedFieldPolicyRequestRulesItemCase1ExcludedFieldPathsItemList>;
-export type PutProtectedFieldPolicyRequestRulesItemCase1Stage = "read";
-export type PutProtectedFieldPolicyRequestRulesItemCase1Action = "hide" | "redact";
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase1ExcludedFieldPathsList =
+  Array<ReplaceProtectedFieldPolicyRequestRulesItemCase1ExcludedFieldPathsItemList>;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase1Stage = "read";
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase1Action = "hide" | "redact";
 /** PII entity types to detect and redact (required when action is 'redact'; omit or null when action is 'hide'). Valid values: person, full_name, first_name, middle_name, last_name, email, phone_number, address, street_address, city, state_or_region, postal_code, country, government_id, national_id_number, passport_number, drivers_license_number, license_number, tax_id, tax_number, bank_account, payment_card, account_number, routing_number, iban, card_number, card_expiry, card_cvv, password, secret, api_key, access_token, recovery_code, username, ip_address, account_id, sensitive_account_id, date_of_birth, sensitive_date, document_date, expiration_date, transaction_date. Catch-all values (person, address, government_id, bank_account, payment_card) expand to their subtypes. */
-export type PutProtectedFieldPolicyRequestRulesItemCase1EntityTypesList = Array<string>;
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase1EntityTypesList = Array<string>;
 /** Optional case-insensitive allowlist of values to never redact (redact rules only). */
-export type PutProtectedFieldPolicyRequestRulesItemCase1AllowedValuesList = Array<string>;
-export interface PutProtectedFieldPolicyRequestRulesItemCase1 {
+export type ReplaceProtectedFieldPolicyRequestRulesItemCase1AllowedValuesList = Array<string>;
+export interface ReplaceProtectedFieldPolicyRequestRulesItemCase1 {
   /** Human-readable rule name. */
   name: string;
   /** Expression language version (1). */
   expression_version?:
-    | PutProtectedFieldPolicyRequestRulesItemCase1ExpressionVersion
+    | ReplaceProtectedFieldPolicyRequestRulesItemCase1ExpressionVersion
     | (number & {})
     | undefined;
   /** Field paths to protect as arrays of keys or array indexes, starting with one of: input, output, expected, error, metadata, comments, context. Example: [["input"], ["metadata", "email"]]. */
-  field_paths: PutProtectedFieldPolicyRequestRulesItemCase1FieldPathsList;
+  field_paths: ReplaceProtectedFieldPolicyRequestRulesItemCase1FieldPathsList;
   /** Optional field paths excluded from this rule (same path format as field_paths). */
   excluded_field_paths?:
-    | PutProtectedFieldPolicyRequestRulesItemCase1ExcludedFieldPathsList
+    | ReplaceProtectedFieldPolicyRequestRulesItemCase1ExcludedFieldPathsList
     | undefined;
   /** Condition expression controlling when the rule applies. For ingest rules, defaults to "true" and supports row, partition, principal, and credential fields. For read rules, required and supports "true", principal.user_id / principal.group_ids checks, and comparisons on row fields such as row.metadata.env == "prod" or row.created < now() - days(30). A read rule with row comparisons protects its fields only on the rows that match. */
   protect_when: string;
-  stage: PutProtectedFieldPolicyRequestRulesItemCase1Stage;
-  action: PutProtectedFieldPolicyRequestRulesItemCase1Action | (string & {});
+  stage: ReplaceProtectedFieldPolicyRequestRulesItemCase1Stage;
+  action: ReplaceProtectedFieldPolicyRequestRulesItemCase1Action | (string & {});
   /** Optional read-stage condition expression exempting matching readers or rows from the rule, using principal.user_id, principal.group_ids, or row fields. Pass null on update to clear. */
   allow_when?: string | null | undefined;
   /** PII entity types to detect and redact (required when action is 'redact'; omit or null when action is 'hide'). Valid values: person, full_name, first_name, middle_name, last_name, email, phone_number, address, street_address, city, state_or_region, postal_code, country, government_id, national_id_number, passport_number, drivers_license_number, license_number, tax_id, tax_number, bank_account, payment_card, account_number, routing_number, iban, card_number, card_expiry, card_cvv, password, secret, api_key, access_token, recovery_code, username, ip_address, account_id, sensitive_account_id, date_of_birth, sensitive_date, document_date, expiration_date, transaction_date. Catch-all values (person, address, government_id, bank_account, payment_card) expand to their subtypes. */
-  entity_types?: PutProtectedFieldPolicyRequestRulesItemCase1EntityTypesList | null | undefined;
+  entity_types?: ReplaceProtectedFieldPolicyRequestRulesItemCase1EntityTypesList | null | undefined;
   /** Optional case-insensitive allowlist of values to never redact (redact rules only). */
-  allowed_values?: PutProtectedFieldPolicyRequestRulesItemCase1AllowedValuesList | undefined;
+  allowed_values?: ReplaceProtectedFieldPolicyRequestRulesItemCase1AllowedValuesList | undefined;
   /** Optional PII detection confidence threshold in [0, 1] (default 0.9; lower values redact more aggressively). Only valid when action is 'redact'. */
   threshold?: number | undefined;
   enabled?: boolean | undefined;
 }
-export type PutProtectedFieldPolicyRequestRulesItem =
-  | PutProtectedFieldPolicyRequestRulesItemCase0
-  | PutProtectedFieldPolicyRequestRulesItemCase1;
-export type PutProtectedFieldPolicyRequestRulesList =
-  Array<PutProtectedFieldPolicyRequestRulesItem>;
-export interface PutProtectedFieldPolicyRequest {
+export type ReplaceProtectedFieldPolicyRequestRulesItem =
+  | ReplaceProtectedFieldPolicyRequestRulesItemCase0
+  | ReplaceProtectedFieldPolicyRequestRulesItemCase1;
+export type ReplaceProtectedFieldPolicyRequestRulesList =
+  Array<ReplaceProtectedFieldPolicyRequestRulesItem>;
+export interface ReplaceProtectedFieldPolicyRequest {
   /** Policy scope: 'organization' (applies to every project in the organization) or 'project'. */
-  scope_object_type: PutProtectedFieldPolicyRequestScopeObjectType | (string & {});
+  scope_object_type: ReplaceProtectedFieldPolicyRequestScopeObjectType | (string & {});
   /** UUID of the organization or project that owns the policy. */
   scope_object_id: string;
   /** Object type the policy applies to: 'project_log' (default; supports ingest and read rules) or 'dataset' (read rules only). */
   restrict_object_type?:
-    | PutProtectedFieldPolicyRequestRestrictObjectType
+    | ReplaceProtectedFieldPolicyRequestRestrictObjectType
     | (string & {})
     | undefined;
-  rules: PutProtectedFieldPolicyRequestRulesList;
+  rules: ReplaceProtectedFieldPolicyRequestRulesList;
 }
 /** The object type that the ACL applies to */
-export type PutProtectedFieldPolicyResponseScopeObjectType =
+export type ReplaceProtectedFieldPolicyResponseScopeObjectType =
   | "organization"
   | "project_group_projects"
   | "project";
 /** Expression language version (1). */
-export type PutProtectedFieldPolicyResponseRulesItemCase0ExpressionVersion = 1;
-export type PutProtectedFieldPolicyResponseRulesItemCase0FieldPathsItemItem = string | number;
-export type PutProtectedFieldPolicyResponseRulesItemCase0FieldPathsItemList =
-  Array<PutProtectedFieldPolicyResponseRulesItemCase0FieldPathsItemItem>;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0ExpressionVersion = 1;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0FieldPathsItemItem = string | number;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0FieldPathsItemList =
+  Array<ReplaceProtectedFieldPolicyResponseRulesItemCase0FieldPathsItemItem>;
 /** Field paths to protect as arrays of keys or array indexes, starting with one of: input, output, expected, error, metadata, comments, context. Example: [["input"], ["metadata", "email"]]. */
-export type PutProtectedFieldPolicyResponseRulesItemCase0FieldPathsList =
-  Array<PutProtectedFieldPolicyResponseRulesItemCase0FieldPathsItemList>;
-export type PutProtectedFieldPolicyResponseRulesItemCase0ExcludedFieldPathsItemItem =
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0FieldPathsList =
+  Array<ReplaceProtectedFieldPolicyResponseRulesItemCase0FieldPathsItemList>;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0ExcludedFieldPathsItemItem =
   | string
   | number;
-export type PutProtectedFieldPolicyResponseRulesItemCase0ExcludedFieldPathsItemList =
-  Array<PutProtectedFieldPolicyResponseRulesItemCase0ExcludedFieldPathsItemItem>;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0ExcludedFieldPathsItemList =
+  Array<ReplaceProtectedFieldPolicyResponseRulesItemCase0ExcludedFieldPathsItemItem>;
 /** Optional field paths excluded from this rule (same path format as field_paths). */
-export type PutProtectedFieldPolicyResponseRulesItemCase0ExcludedFieldPathsList =
-  Array<PutProtectedFieldPolicyResponseRulesItemCase0ExcludedFieldPathsItemList>;
-export type PutProtectedFieldPolicyResponseRulesItemCase0Stage = "ingest";
-export type PutProtectedFieldPolicyResponseRulesItemCase0Action = "redact";
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0ExcludedFieldPathsList =
+  Array<ReplaceProtectedFieldPolicyResponseRulesItemCase0ExcludedFieldPathsItemList>;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0Stage = "ingest";
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0Action = "redact";
 /** PII entity types to detect and redact (required when action is 'redact'; omit or null when action is 'hide'). Valid values: person, full_name, first_name, middle_name, last_name, email, phone_number, address, street_address, city, state_or_region, postal_code, country, government_id, national_id_number, passport_number, drivers_license_number, license_number, tax_id, tax_number, bank_account, payment_card, account_number, routing_number, iban, card_number, card_expiry, card_cvv, password, secret, api_key, access_token, recovery_code, username, ip_address, account_id, sensitive_account_id, date_of_birth, sensitive_date, document_date, expiration_date, transaction_date. Catch-all values (person, address, government_id, bank_account, payment_card) expand to their subtypes. */
-export type PutProtectedFieldPolicyResponseRulesItemCase0EntityTypesList = Array<string>;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityTypesList = Array<string>;
 /** Optional case-insensitive allowlist of values to never redact (redact rules only). */
-export type PutProtectedFieldPolicyResponseRulesItemCase0AllowedValuesList = Array<string>;
-export type PutProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase0Type = "replace";
-export interface PutProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase0 {
-  type: PutProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase0Type;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0AllowedValuesList = Array<string>;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase0Type =
+  "replace";
+export interface ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase0 {
+  type: ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase0Type;
 }
-export type PutProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase1Type = "hash";
-export interface PutProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase1 {
-  type: PutProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase1Type;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase1Type = "hash";
+export interface ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase1 {
+  type: ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase1Type;
   salt?: string | undefined;
 }
-export type PutProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValue =
-  | PutProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase0
-  | PutProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase1;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValue =
+  | ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase0
+  | ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValueCase1;
 /** Optional per-entity ingest redaction operators (keys are entity types or 'DEFAULT'), mapping to { type: 'replace' } or { type: 'hash', salt?: '<16-256 chars>' }. Only valid on ingest redact rules. */
-export type PutProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsMap = {
-  [key: string]: PutProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValue | undefined;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsMap = {
+  [key: string]: ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsValue | undefined;
 };
-export interface PutProtectedFieldPolicyResponseRulesItemCase0 {
+export interface ReplaceProtectedFieldPolicyResponseRulesItemCase0 {
   /** Human-readable rule name. */
   name: string;
   /** Expression language version (1). */
-  expression_version: PutProtectedFieldPolicyResponseRulesItemCase0ExpressionVersion;
+  expression_version: ReplaceProtectedFieldPolicyResponseRulesItemCase0ExpressionVersion;
   /** Field paths to protect as arrays of keys or array indexes, starting with one of: input, output, expected, error, metadata, comments, context. Example: [["input"], ["metadata", "email"]]. */
-  field_paths: PutProtectedFieldPolicyResponseRulesItemCase0FieldPathsList;
+  field_paths: ReplaceProtectedFieldPolicyResponseRulesItemCase0FieldPathsList;
   /** Optional field paths excluded from this rule (same path format as field_paths). */
   excluded_field_paths?:
-    | PutProtectedFieldPolicyResponseRulesItemCase0ExcludedFieldPathsList
+    | ReplaceProtectedFieldPolicyResponseRulesItemCase0ExcludedFieldPathsList
     | undefined;
   /** Condition expression controlling when the rule applies. For ingest rules, defaults to "true" and supports row, partition, principal, and credential fields. For read rules, required and supports "true", principal.user_id / principal.group_ids checks, and comparisons on row fields such as row.metadata.env == "prod" or row.created < now() - days(30). A read rule with row comparisons protects its fields only on the rows that match. */
   protect_when: string;
-  stage: PutProtectedFieldPolicyResponseRulesItemCase0Stage;
-  action: PutProtectedFieldPolicyResponseRulesItemCase0Action;
+  stage: ReplaceProtectedFieldPolicyResponseRulesItemCase0Stage;
+  action: ReplaceProtectedFieldPolicyResponseRulesItemCase0Action;
   /** PII entity types to detect and redact (required when action is 'redact'; omit or null when action is 'hide'). Valid values: person, full_name, first_name, middle_name, last_name, email, phone_number, address, street_address, city, state_or_region, postal_code, country, government_id, national_id_number, passport_number, drivers_license_number, license_number, tax_id, tax_number, bank_account, payment_card, account_number, routing_number, iban, card_number, card_expiry, card_cvv, password, secret, api_key, access_token, recovery_code, username, ip_address, account_id, sensitive_account_id, date_of_birth, sensitive_date, document_date, expiration_date, transaction_date. Catch-all values (person, address, government_id, bank_account, payment_card) expand to their subtypes. */
-  entity_types: PutProtectedFieldPolicyResponseRulesItemCase0EntityTypesList;
+  entity_types: ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityTypesList;
   /** Optional case-insensitive allowlist of values to never redact (redact rules only). */
-  allowed_values?: PutProtectedFieldPolicyResponseRulesItemCase0AllowedValuesList | undefined;
+  allowed_values?: ReplaceProtectedFieldPolicyResponseRulesItemCase0AllowedValuesList | undefined;
   /** Optional PII detection confidence threshold in [0, 1] (default 0.9; lower values redact more aggressively). Only valid when action is 'redact'. */
   threshold?: number | undefined;
   /** Optional per-entity ingest redaction operators (keys are entity types or 'DEFAULT'), mapping to { type: 'replace' } or { type: 'hash', salt?: '<16-256 chars>' }. Only valid on ingest redact rules. */
-  entity_operators?: PutProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsMap | undefined;
+  entity_operators?:
+    | ReplaceProtectedFieldPolicyResponseRulesItemCase0EntityOperatorsMap
+    | undefined;
   enabled?: boolean | undefined;
   id: string;
   policy_id: string;
 }
 /** Expression language version (1). */
-export type PutProtectedFieldPolicyResponseRulesItemCase1ExpressionVersion = 1;
-export type PutProtectedFieldPolicyResponseRulesItemCase1FieldPathsItemItem = string | number;
-export type PutProtectedFieldPolicyResponseRulesItemCase1FieldPathsItemList =
-  Array<PutProtectedFieldPolicyResponseRulesItemCase1FieldPathsItemItem>;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase1ExpressionVersion = 1;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase1FieldPathsItemItem = string | number;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase1FieldPathsItemList =
+  Array<ReplaceProtectedFieldPolicyResponseRulesItemCase1FieldPathsItemItem>;
 /** Field paths to protect as arrays of keys or array indexes, starting with one of: input, output, expected, error, metadata, comments, context. Example: [["input"], ["metadata", "email"]]. */
-export type PutProtectedFieldPolicyResponseRulesItemCase1FieldPathsList =
-  Array<PutProtectedFieldPolicyResponseRulesItemCase1FieldPathsItemList>;
-export type PutProtectedFieldPolicyResponseRulesItemCase1ExcludedFieldPathsItemItem =
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase1FieldPathsList =
+  Array<ReplaceProtectedFieldPolicyResponseRulesItemCase1FieldPathsItemList>;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase1ExcludedFieldPathsItemItem =
   | string
   | number;
-export type PutProtectedFieldPolicyResponseRulesItemCase1ExcludedFieldPathsItemList =
-  Array<PutProtectedFieldPolicyResponseRulesItemCase1ExcludedFieldPathsItemItem>;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase1ExcludedFieldPathsItemList =
+  Array<ReplaceProtectedFieldPolicyResponseRulesItemCase1ExcludedFieldPathsItemItem>;
 /** Optional field paths excluded from this rule (same path format as field_paths). */
-export type PutProtectedFieldPolicyResponseRulesItemCase1ExcludedFieldPathsList =
-  Array<PutProtectedFieldPolicyResponseRulesItemCase1ExcludedFieldPathsItemList>;
-export type PutProtectedFieldPolicyResponseRulesItemCase1Stage = "read";
-export type PutProtectedFieldPolicyResponseRulesItemCase1Action = "hide" | "redact";
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase1ExcludedFieldPathsList =
+  Array<ReplaceProtectedFieldPolicyResponseRulesItemCase1ExcludedFieldPathsItemList>;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase1Stage = "read";
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase1Action = "hide" | "redact";
 /** PII entity types to detect and redact (required when action is 'redact'; omit or null when action is 'hide'). Valid values: person, full_name, first_name, middle_name, last_name, email, phone_number, address, street_address, city, state_or_region, postal_code, country, government_id, national_id_number, passport_number, drivers_license_number, license_number, tax_id, tax_number, bank_account, payment_card, account_number, routing_number, iban, card_number, card_expiry, card_cvv, password, secret, api_key, access_token, recovery_code, username, ip_address, account_id, sensitive_account_id, date_of_birth, sensitive_date, document_date, expiration_date, transaction_date. Catch-all values (person, address, government_id, bank_account, payment_card) expand to their subtypes. */
-export type PutProtectedFieldPolicyResponseRulesItemCase1EntityTypesList = Array<string>;
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase1EntityTypesList = Array<string>;
 /** Optional case-insensitive allowlist of values to never redact (redact rules only). */
-export type PutProtectedFieldPolicyResponseRulesItemCase1AllowedValuesList = Array<string>;
-export interface PutProtectedFieldPolicyResponseRulesItemCase1 {
+export type ReplaceProtectedFieldPolicyResponseRulesItemCase1AllowedValuesList = Array<string>;
+export interface ReplaceProtectedFieldPolicyResponseRulesItemCase1 {
   /** Human-readable rule name. */
   name: string;
   /** Expression language version (1). */
-  expression_version: PutProtectedFieldPolicyResponseRulesItemCase1ExpressionVersion;
+  expression_version: ReplaceProtectedFieldPolicyResponseRulesItemCase1ExpressionVersion;
   /** Field paths to protect as arrays of keys or array indexes, starting with one of: input, output, expected, error, metadata, comments, context. Example: [["input"], ["metadata", "email"]]. */
-  field_paths: PutProtectedFieldPolicyResponseRulesItemCase1FieldPathsList;
+  field_paths: ReplaceProtectedFieldPolicyResponseRulesItemCase1FieldPathsList;
   /** Optional field paths excluded from this rule (same path format as field_paths). */
   excluded_field_paths?:
-    | PutProtectedFieldPolicyResponseRulesItemCase1ExcludedFieldPathsList
+    | ReplaceProtectedFieldPolicyResponseRulesItemCase1ExcludedFieldPathsList
     | undefined;
   /** Condition expression controlling when the rule applies. For ingest rules, defaults to "true" and supports row, partition, principal, and credential fields. For read rules, required and supports "true", principal.user_id / principal.group_ids checks, and comparisons on row fields such as row.metadata.env == "prod" or row.created < now() - days(30). A read rule with row comparisons protects its fields only on the rows that match. */
   protect_when: string;
-  stage: PutProtectedFieldPolicyResponseRulesItemCase1Stage;
-  action: PutProtectedFieldPolicyResponseRulesItemCase1Action;
+  stage: ReplaceProtectedFieldPolicyResponseRulesItemCase1Stage;
+  action: ReplaceProtectedFieldPolicyResponseRulesItemCase1Action;
   /** Optional read-stage condition expression exempting matching readers or rows from the rule, using principal.user_id, principal.group_ids, or row fields. Pass null on update to clear. */
   allow_when?: string | null | undefined;
   /** PII entity types to detect and redact (required when action is 'redact'; omit or null when action is 'hide'). Valid values: person, full_name, first_name, middle_name, last_name, email, phone_number, address, street_address, city, state_or_region, postal_code, country, government_id, national_id_number, passport_number, drivers_license_number, license_number, tax_id, tax_number, bank_account, payment_card, account_number, routing_number, iban, card_number, card_expiry, card_cvv, password, secret, api_key, access_token, recovery_code, username, ip_address, account_id, sensitive_account_id, date_of_birth, sensitive_date, document_date, expiration_date, transaction_date. Catch-all values (person, address, government_id, bank_account, payment_card) expand to their subtypes. */
-  entity_types?: PutProtectedFieldPolicyResponseRulesItemCase1EntityTypesList | null | undefined;
+  entity_types?:
+    | ReplaceProtectedFieldPolicyResponseRulesItemCase1EntityTypesList
+    | null
+    | undefined;
   /** Optional case-insensitive allowlist of values to never redact (redact rules only). */
-  allowed_values?: PutProtectedFieldPolicyResponseRulesItemCase1AllowedValuesList | undefined;
+  allowed_values?: ReplaceProtectedFieldPolicyResponseRulesItemCase1AllowedValuesList | undefined;
   /** Optional PII detection confidence threshold in [0, 1] (default 0.9; lower values redact more aggressively). Only valid when action is 'redact'. */
   threshold?: number | undefined;
   enabled?: boolean | undefined;
   id: string;
   policy_id: string;
 }
-export type PutProtectedFieldPolicyResponseRulesItem =
-  | PutProtectedFieldPolicyResponseRulesItemCase0
-  | PutProtectedFieldPolicyResponseRulesItemCase1;
-export type PutProtectedFieldPolicyResponseRulesList =
-  Array<PutProtectedFieldPolicyResponseRulesItem>;
-export interface PutProtectedFieldPolicyResponse {
+export type ReplaceProtectedFieldPolicyResponseRulesItem =
+  | ReplaceProtectedFieldPolicyResponseRulesItemCase0
+  | ReplaceProtectedFieldPolicyResponseRulesItemCase1;
+export type ReplaceProtectedFieldPolicyResponseRulesList =
+  Array<ReplaceProtectedFieldPolicyResponseRulesItem>;
+export interface ReplaceProtectedFieldPolicyResponse {
   /** The object type that the ACL applies to */
-  scope_object_type: PutProtectedFieldPolicyResponseScopeObjectType;
+  scope_object_type: ReplaceProtectedFieldPolicyResponseScopeObjectType;
   scope_object_id: string;
   restrict_object_type?: unknown | undefined;
   id: string;
   org_id: string;
-  rules: PutProtectedFieldPolicyResponseRulesList;
+  rules: ReplaceProtectedFieldPolicyResponseRulesList;
 }
 /** Policy scope: 'organization' (applies to every project in the organization) or 'project'. */
 export type UpdateProtectedFieldRuleRequestScopeObjectType = "organization" | "project";
@@ -1289,22 +1296,22 @@ export const getProtectedFieldPolicy: API.OperationMethod<
   span: "GetProtectedFieldPolicy",
 }));
 
-export type PutProtectedFieldPolicyError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceProtectedFieldPolicyError = BadRequest | Forbidden | BraintrustOpError;
 /** Replace protected field policy Create or replace all protected field and PII redaction rules for a scope. Requires organization owner permissions and update access on the scope. Field paths must be arrays of keys or indexes starting with one of: input, output, expected, error, metadata, comments, context. Supported PII redaction entity types: person, full_name, first_name, middle_name, last_name, email, phone_number, address, street_address, city, state_or_region, postal_code, country, government_id, national_id_number, passport_number, drivers_license_number, license_number, tax_id, tax_number, bank_account, payment_card, account_number, routing_number, iban, card_number, card_expiry, card_cvv, password, secret, api_key, access_token, recovery_code, username, ip_address, account_id, sensitive_account_id, date_of_birth, sensitive_date, document_date, expiration_date, transaction_date. */
-export const putProtectedFieldPolicy: API.OperationMethod<
-  PutProtectedFieldPolicyRequest,
-  PutProtectedFieldPolicyResponse,
-  PutProtectedFieldPolicyError,
+export const replaceProtectedFieldPolicy: API.OperationMethod<
+  ReplaceProtectedFieldPolicyRequest,
+  ReplaceProtectedFieldPolicyResponse,
+  ReplaceProtectedFieldPolicyError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(57, __c7, 1) as any as S.Schema<PutProtectedFieldPolicyRequest>,
-  output: __S(20, __c2, 4) as any as S.Schema<PutProtectedFieldPolicyResponse>,
+  input: __S(57, __c7, 1) as any as S.Schema<ReplaceProtectedFieldPolicyRequest>,
+  output: __S(20, __c2, 4) as any as S.Schema<ReplaceProtectedFieldPolicyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutProtectedFieldPolicy",
+  span: "ReplaceProtectedFieldPolicy",
 }));
 
 export type UpdateProtectedFieldRuleError = BadRequest | Forbidden | BraintrustOpError;
@@ -1546,7 +1553,7 @@ function __c7(j: number): any {
           restrict_object_type: S.optional(S.String),
           rules: __S(56, __c7, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/protected_field_policy", code: 200 })),
-      ).annotate({ identifier: "PutProtectedFieldPolicyRequest" });
+      ).annotate({ identifier: "ReplaceProtectedFieldPolicyRequest" });
   }
 }
 function __c8(j: number): any {

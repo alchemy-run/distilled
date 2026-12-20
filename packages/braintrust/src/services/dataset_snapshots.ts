@@ -91,10 +91,14 @@ export interface DeleteDatasetSnapshotRequest {
   /** DatasetSnapshot id */
   dataset_snapshot_id: string;
 }
+export interface GetDatasetSnapshotRequest {
+  /** DatasetSnapshot id */
+  dataset_snapshot_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetDatasetSnapshotRequest {
+export interface ListDatasetSnapshotsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -109,16 +113,12 @@ export interface GetDatasetSnapshotRequest {
   org_name?: string | undefined;
 }
 /** A list of dataset snapshot objects */
-export type GetDatasetSnapshotResponseObjectsList = Array<DatasetSnapshot>;
-export interface GetDatasetSnapshotResponse {
+export type ListDatasetSnapshotsResponseObjectsList = Array<DatasetSnapshot>;
+export interface ListDatasetSnapshotsResponse {
   /** A list of dataset snapshot objects */
-  objects: GetDatasetSnapshotResponseObjectsList;
+  objects: ListDatasetSnapshotsResponseObjectsList;
 }
-export interface GetDatasetSnapshotByDatasetSnapshotIdRequest {
-  /** DatasetSnapshot id */
-  dataset_snapshot_id: string;
-}
-export interface PutDatasetSnapshotRequest {
+export interface ReplaceDatasetSnapshotRequest {
   /** Unique identifier for the dataset that this snapshot belongs to */
   dataset_id: string;
   /** Name of the dataset snapshot */
@@ -173,23 +173,41 @@ export const deleteDatasetSnapshot: API.OperationMethod<
 }));
 
 export type GetDatasetSnapshotError = BadRequest | Forbidden | BraintrustOpError;
-/** List dataset snapshots List out all dataset snapshots. The dataset snapshots are sorted by creation date, with the most recently-created dataset snapshots coming first */
-export const getDatasetSnapshot: API.PaginatedOperationMethod<
+/** Get dataset snapshot Get a dataset snapshot object by its id */
+export const getDatasetSnapshot: API.OperationMethod<
   GetDatasetSnapshotRequest,
-  GetDatasetSnapshotResponse,
+  DatasetSnapshot,
   GetDatasetSnapshotError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<GetDatasetSnapshotRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<DatasetSnapshot>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDatasetSnapshot",
+}));
+
+export type ListDatasetSnapshotsError = BadRequest | Forbidden | BraintrustOpError;
+/** List dataset snapshots List out all dataset snapshots. The dataset snapshots are sorted by creation date, with the most recently-created dataset snapshots coming first */
+export const listDatasetSnapshots: API.PaginatedOperationMethod<
+  ListDatasetSnapshotsRequest,
+  ListDatasetSnapshotsResponse,
+  ListDatasetSnapshotsError,
   BraintrustOpContext,
   DatasetSnapshot
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(26, __c3, 2) as any as S.Schema<GetDatasetSnapshotRequest>,
-    output: __S(28, __c3, 4) as any as S.Schema<GetDatasetSnapshotResponse>,
+    input: __S(34, __c4, 2) as any as S.Schema<ListDatasetSnapshotsRequest>,
+    output: __S(36, __c4, 4) as any as S.Schema<ListDatasetSnapshotsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetDatasetSnapshot",
+    span: "ListDatasetSnapshots",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -201,40 +219,22 @@ export const getDatasetSnapshot: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetDatasetSnapshotByDatasetSnapshotIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get dataset snapshot Get a dataset snapshot object by its id */
-export const getDatasetSnapshotByDatasetSnapshotId: API.OperationMethod<
-  GetDatasetSnapshotByDatasetSnapshotIdRequest,
-  DatasetSnapshot,
-  GetDatasetSnapshotByDatasetSnapshotIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetDatasetSnapshotByDatasetSnapshotIdRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DatasetSnapshot>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetDatasetSnapshotByDatasetSnapshotId",
-}));
-
-export type PutDatasetSnapshotError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceDatasetSnapshotError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace dataset snapshot Create or replace dataset snapshot. If there is an existing dataset snapshot with the same name as the one specified in the request, will replace the existing dataset snapshot with the provided fields */
-export const putDatasetSnapshot: API.OperationMethod<
-  PutDatasetSnapshotRequest,
+export const replaceDatasetSnapshot: API.OperationMethod<
+  ReplaceDatasetSnapshotRequest,
   DatasetSnapshot,
-  PutDatasetSnapshotError,
+  ReplaceDatasetSnapshotError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<PutDatasetSnapshotRequest>,
+  input: __S(40, __c5, 0) as any as S.Schema<ReplaceDatasetSnapshotRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DatasetSnapshot>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutDatasetSnapshot",
+  span: "ReplaceDatasetSnapshot",
 }));
 
 export type UpdateDatasetSnapshotError = BadRequest | Forbidden | BraintrustOpError;
@@ -303,40 +303,40 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.Union([S.String, __S(24, __c3, 0)]);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(25, __c3, 1).pipe(T.Query())),
-          dataset_snapshot_name: S.optional(S.String.pipe(T.Query())),
-          org_name: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/dataset_snapshot", code: 200 })),
-      ).annotate({ identifier: "GetDatasetSnapshotRequest" });
-    case 3:
-      return S.Array(__S(8, __c1, 0));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(27, __c3, 3),
-        }),
-      ).annotate({ identifier: "GetDatasetSnapshotResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           dataset_snapshot_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/dataset_snapshot/{dataset_snapshot_id}", code: 200 }),
         ),
-      ).annotate({ identifier: "GetDatasetSnapshotByDatasetSnapshotIdRequest" });
+      ).annotate({ identifier: "GetDatasetSnapshotRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(32, __c4, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(33, __c4, 1).pipe(T.Query())),
+          dataset_snapshot_name: S.optional(S.String.pipe(T.Query())),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/dataset_snapshot", code: 200 })),
+      ).annotate({ identifier: "ListDatasetSnapshotsRequest" });
+    case 3:
+      return S.Array(__S(8, __c1, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(35, __c4, 3),
+        }),
+      ).annotate({ identifier: "ListDatasetSnapshotsResponse" });
   }
 }
 function __c5(j: number): any {
@@ -349,7 +349,7 @@ function __c5(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           xact_id: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/v1/dataset_snapshot", code: 200 })),
-      ).annotate({ identifier: "PutDatasetSnapshotRequest" });
+      ).annotate({ identifier: "ReplaceDatasetSnapshotRequest" });
   }
 }
 function __c6(j: number): any {

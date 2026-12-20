@@ -287,6 +287,14 @@ export interface DeleteViewRequest {
   /** The id of the object the view applies to */
   object_id: string;
 }
+export interface GetViewRequest {
+  /** View id */
+  view_id: string;
+  /** The object type that the ACL applies to */
+  object_type: AclObjectType | (string & {});
+  /** The id of the object the ACL applies to */
+  object_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
@@ -310,7 +318,7 @@ export type ViewType =
   | "for_review_project_log"
   | "for_review_experiments"
   | "for_review_datasets";
-export interface GetViewRequest {
+export interface ListViewsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -329,21 +337,13 @@ export interface GetViewRequest {
   object_id: string;
 }
 /** A list of view objects */
-export type GetViewResponseObjectsList = Array<View>;
-export interface GetViewResponse {
+export type ListViewsResponseObjectsList = Array<View>;
+export interface ListViewsResponse {
   /** A list of view objects */
-  objects: GetViewResponseObjectsList;
-}
-export interface GetViewByViewIdRequest {
-  /** View id */
-  view_id: string;
-  /** The object type that the ACL applies to */
-  object_type: AclObjectType | (string & {});
-  /** The id of the object the ACL applies to */
-  object_id: string;
+  objects: ListViewsResponseObjectsList;
 }
 /** Type of object that the view corresponds to. */
-export type PutViewRequestViewType =
+export type ReplaceViewRequestViewType =
   | "projects"
   | "experiments"
   | "experiment"
@@ -362,12 +362,12 @@ export type PutViewRequestViewType =
   | "for_review_project_log"
   | "for_review_experiments"
   | "for_review_datasets";
-export interface PutViewRequest {
+export interface ReplaceViewRequest {
   object_type: AclObjectType | (string & {});
   /** The id of the object the view applies to */
   object_id: string;
   /** Type of object that the view corresponds to. */
-  view_type: PutViewRequestViewType | (string & {});
+  view_type: ReplaceViewRequestViewType | (string & {});
   /** Name of the view */
   name: string;
   /** Textual description of the view */
@@ -455,23 +455,37 @@ export const deleteView: API.OperationMethod<
 }));
 
 export type GetViewError = BadRequest | Forbidden | BraintrustOpError;
-/** List views List out all views. The views are sorted by creation date, with the most recently-created views coming first */
-export const getView: API.PaginatedOperationMethod<
-  GetViewRequest,
-  GetViewResponse,
-  GetViewError,
-  BraintrustOpContext,
-  View
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(97, __c3, 1) as any as S.Schema<GetViewRequest>,
-    output: __S(99, __c3, 3) as any as S.Schema<GetViewResponse>,
+/** Get view Get a view object by its id */
+export const getView: API.OperationMethod<GetViewRequest, View, GetViewError, BraintrustOpContext> =
+  /*@__PURE__*/ API.make(() => ({
+    input: __S(96, __c3, 0) as any as S.Schema<GetViewRequest>,
+    output: __S(51, __c1, 19) as any as S.Schema<View>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "GetView",
+  }));
+
+export type ListViewsError = BadRequest | Forbidden | BraintrustOpError;
+/** List views List out all views. The views are sorted by creation date, with the most recently-created views coming first */
+export const listViews: API.PaginatedOperationMethod<
+  ListViewsRequest,
+  ListViewsResponse,
+  ListViewsError,
+  BraintrustOpContext,
+  View
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(129, __c4, 1) as any as S.Schema<ListViewsRequest>,
+    output: __S(131, __c4, 3) as any as S.Schema<ListViewsResponse>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: BraintrustServiceErrors,
+    protocol: BraintrustProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListViews",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -483,37 +497,23 @@ export const getView: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetViewByViewIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get view Get a view object by its id */
-export const getViewByViewId: API.OperationMethod<
-  GetViewByViewIdRequest,
+export type ReplaceViewError = BadRequest | Forbidden | BraintrustOpError;
+/** Create or replace view Create or replace view. If there is an existing view with the same name as the one specified in the request, will replace the existing view with the provided fields */
+export const replaceView: API.OperationMethod<
+  ReplaceViewRequest,
   View,
-  GetViewByViewIdError,
+  ReplaceViewError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<GetViewByViewIdRequest>,
+  input: __S(160, __c5, 0) as any as S.Schema<ReplaceViewRequest>,
   output: __S(51, __c1, 19) as any as S.Schema<View>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetViewByViewId",
+  span: "ReplaceView",
 }));
-
-export type PutViewError = BadRequest | Forbidden | BraintrustOpError;
-/** Create or replace view Create or replace view. If there is an existing view with the same name as the one specified in the request, will replace the existing view with the provided fields */
-export const putView: API.OperationMethod<PutViewRequest, View, PutViewError, BraintrustOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(160, __c5, 0) as any as S.Schema<PutViewRequest>,
-    output: __S(51, __c1, 19) as any as S.Schema<View>,
-    errors: [BadRequest, Forbidden],
-    serviceErrors: BraintrustServiceErrors,
-    protocol: BraintrustProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "PutView",
-  }));
 
 export type UpdateViewError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update view Partially update a view object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
@@ -703,6 +703,18 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          view_id: S.String.pipe(T.Label()),
+          object_type: S.String.pipe(T.Query()),
+          object_id: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/view/{view_id}", code: 200 })),
+      ).annotate({ identifier: "GetViewRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.Union([S.String, __S(41, __c1, 9)]);
     case 1:
       return S.suspend(() =>
@@ -710,33 +722,21 @@ function __c3(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          ids: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           view_name: S.optional(S.String.pipe(T.Query())),
           view_type: S.optional(S.String.pipe(T.Query())),
           object_type: S.String.pipe(T.Query()),
           object_id: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/view", code: 200 })),
-      ).annotate({ identifier: "GetViewRequest" });
+      ).annotate({ identifier: "ListViewsRequest" });
     case 2:
       return S.Array(__S(51, __c1, 19));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(98, __c3, 2),
+          objects: __S(130, __c4, 2),
         }),
-      ).annotate({ identifier: "GetViewResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          view_id: S.String.pipe(T.Label()),
-          object_type: S.String.pipe(T.Query()),
-          object_id: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/view/{view_id}", code: 200 })),
-      ).annotate({ identifier: "GetViewByViewIdRequest" });
+      ).annotate({ identifier: "ListViewsResponse" });
   }
 }
 function __c5(j: number): any {
@@ -754,7 +754,7 @@ function __c5(j: number): any {
           user_id: S.optional(S.NullOr(S.String)),
           deleted_at: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/view", code: 200 })),
-      ).annotate({ identifier: "PutViewRequest" });
+      ).annotate({ identifier: "ReplaceViewRequest" });
   }
 }
 function __c6(j: number): any {

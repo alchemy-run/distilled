@@ -1,5 +1,5 @@
 {
-  "description": "Add the environment assignment operations the spec leaves out: `/environment-object/{object_type}/{object_id}[/{environment_slug}]`, which pins a version of a prompt or dataset in an environment. Source: the official Rust client braintrustdata/braintrust-sdk-rust `crates/braintrust-api-client/src/backend/extensions.rs` (33d53d9) L338-347 `EnvironmentObject`, L349-352 `EnvironmentAssignment { object_version, org_name }`, L710-738 `assign_prompt` (`PUT /environment-object/prompt/{prompt_id}/{environment}`) and `unassign_prompt` (`DELETE …?org_name=`), used by `bt prompts assign` / `bt prompts unassign` in braintrustdata/bt `src/prompts/assign.rs`. Observed live 2026-12-19 against api.braintrust.dev with prompt and dataset objects in a throwaway project and environment `distilled-p3-eo-1797658715-env`: `PUT …/prompt/{id}/{slug}` `{\"object_version\":\"<_xact_id>\"}` → 200 `{\"id\",\"object_type\":\"prompt\",\"object_id\",\"object_version\",\"environment_slug\",\"created\"}` (a second PUT keeps the `id` and moves `created`; `org_name` in the body is accepted, any other key is 400 `Extraneous key`, and no `object_version` is 400 `Required`); `GET …/{slug}` → 200 the same object; `GET /environment-object/prompt/{id}` → 200 `{\"objects\":[…]}` with every assignment (`limit` is 400 `Extraneous key`, so it is one page; `org_name` is accepted); `DELETE …/{slug}` (with or without `?org_name=`) → 200 the removed object. The same four calls on a dataset (`object_type` `dataset`, version a row `_xact_id`) behave the same. Any other type answers 400 `Environments are only supported for prompt and dataset objects, but got \"function\"`, so `object_type` is a path member with those two values. `environment_id` is never returned live; it is optional because the Rust client declares it. Errors: a missing prompt answers 403 `Missing read access to prompt id <id>, or the prompt does not exist`, and a missing assignment or environment the 400s that src/errors.ts matches as `ResourceInaccessible`. Names: the spec names a create-or-replace `PUT` `put<Object>` (`putPrompt`, `putAiSecret`) and this tag's own operations `listEnvironments`, `getEnvironment`, `deleteEnvironment`, so these are `putEnvironmentObject`, `getEnvironmentObject`, `listEnvironmentObjects` and `deleteEnvironmentObject`.",
+  "description": "Add the environment assignment operations the spec leaves out: `/environment-object/{object_type}/{object_id}[/{environment_slug}]`, which pins a version of a prompt or dataset in an environment. Source: the official Rust client braintrustdata/braintrust-sdk-rust `crates/braintrust-api-client/src/backend/extensions.rs` (33d53d9) L338-347 `EnvironmentObject`, L349-352 `EnvironmentAssignment { object_version, org_name }`, L710-738 `assign_prompt` (`PUT /environment-object/prompt/{prompt_id}/{environment}`) and `unassign_prompt` (`DELETE …?org_name=`), used by `bt prompts assign` / `bt prompts unassign` in braintrustdata/bt `src/prompts/assign.rs`. Observed live 2026-12-19 against api.braintrust.dev with prompt and dataset objects in a throwaway project and environment `distilled-p3-eo-1797658715-env`: `PUT …/prompt/{id}/{slug}` `{\"object_version\":\"<_xact_id>\"}` → 200 `{\"id\",\"object_type\":\"prompt\",\"object_id\",\"object_version\",\"environment_slug\",\"created\"}` (a second PUT keeps the `id` and moves `created`; `org_name` in the body is accepted, any other key is 400 `Extraneous key`, and no `object_version` is 400 `Required`); `GET …/{slug}` → 200 the same object; `GET /environment-object/prompt/{id}` → 200 `{\"objects\":[…]}` with every assignment (`limit` is 400 `Extraneous key`, so it is one page; `org_name` is accepted); `DELETE …/{slug}` (with or without `?org_name=`) → 200 the removed object. The same four calls on a dataset (`object_type` `dataset`, version a row `_xact_id`) behave the same. Any other type answers 400 `Environments are only supported for prompt and dataset objects, but got \"function\"`, so `object_type` is a path member with those two values. `environment_id` is never returned live; it is optional because the Rust client declares it. Errors: a missing prompt answers 403 `Missing read access to prompt id <id>, or the prompt does not exist`, and a missing assignment or environment the 400s that src/errors.ts matches as `ResourceInaccessible`. Names: these are the names scripts/convert.ts `operationName` gives these routes, which it never sees because a patch adds them. `pathToVerbNoun` names each `<verb>EnvironmentObject`; a GET whose 200 is `{ objects }` becomes `list<Noun>s` and every PUT `replace<Noun>` (`replacePrompt`, `replaceAiSecret`), so they are `listEnvironmentObjects`, `getEnvironmentObject`, `replaceEnvironmentObject` and `deleteEnvironmentObject`.",
   "patches": [
     {
       "op": "add",
@@ -117,7 +117,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/dev.braintrust.environments#PutEnvironmentObjectRequest",
+      "path": "/shapes/dev.braintrust.environments#ReplaceEnvironmentObjectRequest",
       "value": {
         "type": "structure",
         "members": {
@@ -287,11 +287,11 @@
     },
     {
       "op": "add",
-      "path": "/shapes/dev.braintrust.environments#PutEnvironmentObject",
+      "path": "/shapes/dev.braintrust.environments#ReplaceEnvironmentObject",
       "value": {
         "type": "operation",
         "input": {
-          "target": "dev.braintrust.environments#PutEnvironmentObjectRequest"
+          "target": "dev.braintrust.environments#ReplaceEnvironmentObjectRequest"
         },
         "output": {
           "target": "dev.braintrust.environments#EnvironmentObject"
@@ -412,7 +412,7 @@
       "op": "add",
       "path": "/shapes/dev.braintrust.environments#Environments/operations/-",
       "value": {
-        "target": "dev.braintrust.environments#PutEnvironmentObject"
+        "target": "dev.braintrust.environments#ReplaceEnvironmentObject"
       }
     },
     {

@@ -89,83 +89,6 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type IdsCase1List = Array<string>;
-/** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
-export type Ids = string | IdsCase1List;
-/** The object type that the ACL applies to */
-export type AclListOrgObjectType =
-  | "organization"
-  | "project"
-  | "experiment"
-  | "dataset"
-  | "prompt"
-  | "prompt_session"
-  | "group"
-  | "role"
-  | "org_member"
-  | "project_log"
-  | "org_project"
-  | "org_audit_logs"
-  | "project_group"
-  | "project_group_projects"
-  | "ai_secret"
-  | "org_ai_secret"
-  | "org_account";
-/** Each permission permits a certain type of operation on an object in the system Permissions can be assigned to objects on an individual basis, or grouped into roles */
-export type AclListPermission =
-  | "create"
-  | "read"
-  | "update"
-  | "delete"
-  | "create_acls"
-  | "read_acls"
-  | "update_acls"
-  | "delete_acls";
-/** The object type that the ACL applies to */
-export type AclListRestrictObjectType =
-  | "organization"
-  | "project"
-  | "experiment"
-  | "dataset"
-  | "prompt"
-  | "prompt_session"
-  | "group"
-  | "role"
-  | "org_member"
-  | "project_log"
-  | "org_project"
-  | "org_audit_logs"
-  | "project_group"
-  | "project_group_projects"
-  | "ai_secret"
-  | "org_ai_secret"
-  | "org_account";
-export interface AclListOrgRequest {
-  /** Limit the number of objects to return */
-  limit?: number | undefined;
-  /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
-  ids?: Ids | undefined;
-  /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
-  starting_after?: string | undefined;
-  /** Pagination cursor id. For example, if the initial item in the last page you fetched had an id of `foo`, pass `ending_before=foo` to fetch the previous page. Note: you may only pass one of `starting_after` and `ending_before` */
-  ending_before?: string | undefined;
-  /** The object type that the ACL applies to */
-  object_type?: AclListOrgObjectType | (string & {}) | undefined;
-  /** The id of the object the ACL applies to */
-  object_id?: string | undefined;
-  /** Id of the user the ACL applies to. Exactly one of `user_id` and `group_id` will be provided */
-  user_id?: string | undefined;
-  /** Id of the group the ACL applies to. Exactly one of `user_id` and `group_id` will be provided */
-  group_id?: string | undefined;
-  /** Each permission permits a certain type of operation on an object in the system Permissions can be assigned to objects on an individual basis, or grouped into roles */
-  permission?: AclListPermission | (string & {}) | undefined;
-  /** The object type that the ACL applies to */
-  restrict_object_type?: AclListRestrictObjectType | (string & {}) | undefined;
-  /** Id of the role the ACL grants. Exactly one of `permission` and `role_id` will be provided */
-  role_id?: string | undefined;
-  /** Filter search results to within a particular organization */
-  org_name?: string | undefined;
-}
 /** The object type that the ACL applies to */
 export type AclObjectType =
   | "organization"
@@ -196,6 +119,28 @@ export type Permission =
   | "update_acls"
   | "delete_acls";
 /** An ACL grants a certain permission or role to a certain user or group on an object. ACLs are inherited across the object hierarchy. So for example, if a user has read permissions on a project, they will also have read permissions on any experiment, dataset, etc. created within that project. To restrict a grant to a particular sub-object, you may specify `restrict_object_type` in the ACL, as part of a direct permission grant or as part of a role. */
+export interface AclItem {
+  object_type: AclObjectType | (string & {});
+  /** The id of the object the ACL applies to */
+  object_id: string;
+  /** Id of the user the ACL applies to. Exactly one of `user_id` and `group_id` will be provided */
+  user_id?: string | null | undefined;
+  /** Id of the group the ACL applies to. Exactly one of `user_id` and `group_id` will be provided */
+  group_id?: string | null | undefined;
+  /** Permission the ACL grants. Exactly one of `permission` and `role_id` will be provided */
+  permission?: Permission | (string & {}) | null | undefined;
+  /** When setting a permission directly, optionally restricts the permission grant to just the specified object type. Cannot be set alongside a `role_id`. */
+  restrict_object_type?: AclObjectType | (string & {}) | null | undefined;
+  /** Id of the role the ACL grants. Exactly one of `permission` and `role_id` will be provided */
+  role_id?: string | null | undefined;
+}
+export type BatchUpdateAclsRequestAddAclsList = Array<AclItem>;
+export type BatchUpdateAclsRequestRemoveAclsList = Array<AclItem>;
+export interface BatchUpdateAclsRequest {
+  add_acls?: BatchUpdateAclsRequestAddAclsList | null | undefined;
+  remove_acls?: BatchUpdateAclsRequestRemoveAclsList | null | undefined;
+}
+/** An ACL grants a certain permission or role to a certain user or group on an object. ACLs are inherited across the object hierarchy. So for example, if a user has read permissions on a project, they will also have read permissions on any experiment, dataset, etc. created within that project. To restrict a grant to a particular sub-object, you may specify `restrict_object_type` in the ACL, as part of a direct permission grant or as part of a role. */
 export interface Acl {
   /** Unique identifier for the acl */
   id: string;
@@ -217,9 +162,11 @@ export interface Acl {
   /** Date of acl creation */
   created?: string | null | undefined;
 }
-export type AclListOrgResponseBodyList = Array<Acl>;
-export interface AclListOrgResponse {
-  objects: AclListOrgResponseBodyList;
+export type AclBatchUpdateResponseAddedAclsList = Array<Acl>;
+export type AclBatchUpdateResponseRemovedAclsList = Array<Acl>;
+export interface AclBatchUpdateResponse {
+  added_acls: AclBatchUpdateResponseAddedAclsList;
+  removed_acls: AclBatchUpdateResponseRemovedAclsList;
 }
 export interface CreateAclRequest {
   object_type: AclObjectType | (string & {});
@@ -237,6 +184,10 @@ export interface CreateAclRequest {
   role_id?: string | null | undefined;
 }
 export interface DeleteAclRequest {
+  /** Acl id */
+  acl_id: string;
+}
+export interface FindAndDeleteAclRequest {
   object_type: AclObjectType | (string & {});
   /** The id of the object the ACL applies to */
   object_id: string;
@@ -251,11 +202,43 @@ export interface DeleteAclRequest {
   /** Id of the role the ACL grants. Exactly one of `permission` and `role_id` will be provided */
   role_id?: string | null | undefined;
 }
-export interface DeleteAclByAclIdRequest {
+export interface GetAclRequest {
   /** Acl id */
   acl_id: string;
 }
-export interface GetAclRequest {
+export type IdsCase1List = Array<string>;
+/** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
+export type Ids = string | IdsCase1List;
+/** Each permission permits a certain type of operation on an object in the system Permissions can be assigned to objects on an individual basis, or grouped into roles */
+export type AclListPermission =
+  | "create"
+  | "read"
+  | "update"
+  | "delete"
+  | "create_acls"
+  | "read_acls"
+  | "update_acls"
+  | "delete_acls";
+/** The object type that the ACL applies to */
+export type AclListRestrictObjectType =
+  | "organization"
+  | "project"
+  | "experiment"
+  | "dataset"
+  | "prompt"
+  | "prompt_session"
+  | "group"
+  | "role"
+  | "org_member"
+  | "project_log"
+  | "org_project"
+  | "org_audit_logs"
+  | "project_group"
+  | "project_group_projects"
+  | "ai_secret"
+  | "org_ai_secret"
+  | "org_account";
+export interface ListAclsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -280,71 +263,77 @@ export interface GetAclRequest {
   role_id?: string | undefined;
 }
 /** A list of ACL objects */
-export type GetAclResponseObjectsList = Array<Acl>;
-export interface GetAclResponse {
+export type ListAclsResponseObjectsList = Array<Acl>;
+export interface ListAclsResponse {
   /** A list of ACL objects */
-  objects: GetAclResponseObjectsList;
+  objects: ListAclsResponseObjectsList;
 }
-export interface GetAclByAclIdRequest {
-  /** Acl id */
-  acl_id: string;
-}
-/** An ACL grants a certain permission or role to a certain user or group on an object. ACLs are inherited across the object hierarchy. So for example, if a user has read permissions on a project, they will also have read permissions on any experiment, dataset, etc. created within that project. To restrict a grant to a particular sub-object, you may specify `restrict_object_type` in the ACL, as part of a direct permission grant or as part of a role. */
-export interface AclItem {
-  object_type: AclObjectType | (string & {});
+/** The object type that the ACL applies to */
+export type AclListOrgObjectType =
+  | "organization"
+  | "project"
+  | "experiment"
+  | "dataset"
+  | "prompt"
+  | "prompt_session"
+  | "group"
+  | "role"
+  | "org_member"
+  | "project_log"
+  | "org_project"
+  | "org_audit_logs"
+  | "project_group"
+  | "project_group_projects"
+  | "ai_secret"
+  | "org_ai_secret"
+  | "org_account";
+export interface ListOrgAclsRequest {
+  /** Limit the number of objects to return */
+  limit?: number | undefined;
+  /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
+  ids?: Ids | undefined;
+  /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
+  starting_after?: string | undefined;
+  /** Pagination cursor id. For example, if the initial item in the last page you fetched had an id of `foo`, pass `ending_before=foo` to fetch the previous page. Note: you may only pass one of `starting_after` and `ending_before` */
+  ending_before?: string | undefined;
+  /** The object type that the ACL applies to */
+  object_type?: AclListOrgObjectType | (string & {}) | undefined;
   /** The id of the object the ACL applies to */
-  object_id: string;
+  object_id?: string | undefined;
   /** Id of the user the ACL applies to. Exactly one of `user_id` and `group_id` will be provided */
-  user_id?: string | null | undefined;
+  user_id?: string | undefined;
   /** Id of the group the ACL applies to. Exactly one of `user_id` and `group_id` will be provided */
-  group_id?: string | null | undefined;
-  /** Permission the ACL grants. Exactly one of `permission` and `role_id` will be provided */
-  permission?: Permission | (string & {}) | null | undefined;
-  /** When setting a permission directly, optionally restricts the permission grant to just the specified object type. Cannot be set alongside a `role_id`. */
-  restrict_object_type?: AclObjectType | (string & {}) | null | undefined;
+  group_id?: string | undefined;
+  /** Each permission permits a certain type of operation on an object in the system Permissions can be assigned to objects on an individual basis, or grouped into roles */
+  permission?: AclListPermission | (string & {}) | undefined;
+  /** The object type that the ACL applies to */
+  restrict_object_type?: AclListRestrictObjectType | (string & {}) | undefined;
   /** Id of the role the ACL grants. Exactly one of `permission` and `role_id` will be provided */
-  role_id?: string | null | undefined;
+  role_id?: string | undefined;
+  /** Filter search results to within a particular organization */
+  org_name?: string | undefined;
 }
-export type UpdateAclBatchRequestAddAclsList = Array<AclItem>;
-export type UpdateAclBatchRequestRemoveAclsList = Array<AclItem>;
-export interface UpdateAclBatchRequest {
-  add_acls?: UpdateAclBatchRequestAddAclsList | null | undefined;
-  remove_acls?: UpdateAclBatchRequestRemoveAclsList | null | undefined;
+export type ListOrgAclsResponseBodyList = Array<Acl>;
+export interface ListOrgAclsResponse {
+  objects: ListOrgAclsResponseBodyList;
 }
-export type AclBatchUpdateResponseAddedAclsList = Array<Acl>;
-export type AclBatchUpdateResponseRemovedAclsList = Array<Acl>;
-export interface AclBatchUpdateResponse {
-  added_acls: AclBatchUpdateResponseAddedAclsList;
-  removed_acls: AclBatchUpdateResponseRemovedAclsList;
-}
-export type AclListOrgError = BadRequest | Forbidden | CloudFrontRejected | BraintrustOpError;
-/** List org ACLs List all ACLs in the org. This query requires the caller to have `read_acls` permission at the organization level */
-export const aclListOrg: API.PaginatedOperationMethod<
-  AclListOrgRequest,
-  AclListOrgResponse,
-  AclListOrgError,
-  BraintrustOpContext,
-  Acl
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(0, __c0, 0) as any as S.Schema<AclListOrgRequest>,
-    output: __S(10, __c2, 2) as any as S.Schema<AclListOrgResponse>,
-    errors: [BadRequest, Forbidden, CloudFrontRejected],
-    serviceErrors: BraintrustServiceErrors,
-    protocol: BraintrustProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "AclListOrg",
-    pagination: {
-      mode: "keyset",
-      inputToken: "starting_after",
-      outputToken: "id",
-      items: "objects",
-      pageSize: "limit",
-    } as const,
-  }),
-  paginateKeyset,
-) as any;
+export type BatchUpdateAclsError = BadRequest | Forbidden | BraintrustOpError;
+/** Batch update ACLs Batch update ACLs. This operation is idempotent, so adding ACLs which already exist will have no effect, and removing ACLs which do not exist will have no effect. */
+export const batchUpdateAcls: API.OperationMethod<
+  BatchUpdateAclsRequest,
+  AclBatchUpdateResponse,
+  BatchUpdateAclsError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2, __c0, 2) as any as S.Schema<BatchUpdateAclsRequest>,
+  output: __S(3, __c0, 3) as any as S.Schema<AclBatchUpdateResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BatchUpdateAcls",
+}));
 
 export type CreateAclError = BadRequest | Forbidden | BraintrustOpError;
 /** Create ACL Create a new ACL. If there is an existing ACL with the same contents as the one specified in the request, will return the existing ACL unmodified */
@@ -354,7 +343,7 @@ export const createAcl: API.OperationMethod<
   CreateAclError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<CreateAclRequest>,
+  input: __S(12, __c3, 0) as any as S.Schema<CreateAclRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<Acl>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
@@ -365,14 +354,14 @@ export const createAcl: API.OperationMethod<
 }));
 
 export type DeleteAclError = BadRequest | Forbidden | BraintrustOpError;
-/** Delete single ACL Delete a single ACL */
+/** Delete ACL Delete an ACL object by its id */
 export const deleteAcl: API.OperationMethod<
   DeleteAclRequest,
   Acl,
   DeleteAclError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DeleteAclRequest>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteAclRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<Acl>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
@@ -382,42 +371,56 @@ export const deleteAcl: API.OperationMethod<
   span: "DeleteAcl",
 }));
 
-export type DeleteAclByAclIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Delete ACL Delete an ACL object by its id */
-export const deleteAclByAclId: API.OperationMethod<
-  DeleteAclByAclIdRequest,
+export type FindAndDeleteAclError = BadRequest | Forbidden | BraintrustOpError;
+/** Delete single ACL Delete a single ACL */
+export const findAndDeleteAcl: API.OperationMethod<
+  FindAndDeleteAclRequest,
   Acl,
-  DeleteAclByAclIdError,
+  FindAndDeleteAclError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DeleteAclByAclIdRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<FindAndDeleteAclRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<Acl>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteAclByAclId",
+  span: "FindAndDeleteAcl",
 }));
 
 export type GetAclError = BadRequest | Forbidden | BraintrustOpError;
-/** List ACLs List out all ACLs. The ACLs are sorted by creation date, with the most recently-created ACLs coming first */
-export const getAcl: API.PaginatedOperationMethod<
-  GetAclRequest,
-  GetAclResponse,
-  GetAclError,
-  BraintrustOpContext,
-  Acl
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(28, __c7, 0) as any as S.Schema<GetAclRequest>,
-    output: __S(10, __c2, 2) as any as S.Schema<GetAclResponse>,
+/** Get ACL Get an ACL object by its id */
+export const getAcl: API.OperationMethod<GetAclRequest, Acl, GetAclError, BraintrustOpContext> =
+  /*@__PURE__*/ API.make(() => ({
+    input: __S(24, __c6, 0) as any as S.Schema<GetAclRequest>,
+    output: __S(4, __c1, 0) as any as S.Schema<Acl>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "GetAcl",
+  }));
+
+export type ListAclsError = BadRequest | Forbidden | BraintrustOpError;
+/** List ACLs List out all ACLs. The ACLs are sorted by creation date, with the most recently-created ACLs coming first */
+export const listAcls: API.PaginatedOperationMethod<
+  ListAclsRequest,
+  ListAclsResponse,
+  ListAclsError,
+  BraintrustOpContext,
+  Acl
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(28, __c7, 0) as any as S.Schema<ListAclsRequest>,
+    output: __S(34, __c8, 2) as any as S.Schema<ListAclsResponse>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: BraintrustServiceErrors,
+    protocol: BraintrustProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAcls",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -429,41 +432,34 @@ export const getAcl: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetAclByAclIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get ACL Get an ACL object by its id */
-export const getAclByAclId: API.OperationMethod<
-  GetAclByAclIdRequest,
-  Acl,
-  GetAclByAclIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetAclByAclIdRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<Acl>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetAclByAclId",
-}));
-
-export type UpdateAclBatchError = BadRequest | Forbidden | BraintrustOpError;
-/** Batch update ACLs Batch update ACLs. This operation is idempotent, so adding ACLs which already exist will have no effect, and removing ACLs which do not exist will have no effect. */
-export const updateAclBatch: API.OperationMethod<
-  UpdateAclBatchRequest,
-  AclBatchUpdateResponse,
-  UpdateAclBatchError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(38, __c9, 2) as any as S.Schema<UpdateAclBatchRequest>,
-  output: __S(39, __c9, 3) as any as S.Schema<AclBatchUpdateResponse>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateAclBatch",
-}));
+export type ListOrgAclsError = BadRequest | Forbidden | CloudFrontRejected | BraintrustOpError;
+/** List org ACLs List all ACLs in the org. This query requires the caller to have `read_acls` permission at the organization level */
+export const listOrgAcls: API.PaginatedOperationMethod<
+  ListOrgAclsRequest,
+  ListOrgAclsResponse,
+  ListOrgAclsError,
+  BraintrustOpContext,
+  Acl
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(36, __c9, 0) as any as S.Schema<ListOrgAclsRequest>,
+    output: __S(34, __c8, 2) as any as S.Schema<ListOrgAclsResponse>,
+    errors: [BadRequest, Forbidden, CloudFrontRejected],
+    serviceErrors: BraintrustServiceErrors,
+    protocol: BraintrustProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListOrgAcls",
+    pagination: {
+      mode: "keyset",
+      inputToken: "starting_after",
+      outputToken: "id",
+      items: "objects",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateKeyset,
+) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -471,20 +467,31 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(9, __c2, 1).pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          ending_before: S.optional(S.String.pipe(T.Query())),
-          object_type: S.optional(S.String.pipe(T.Query())),
-          object_id: S.optional(S.String.pipe(T.Query())),
-          user_id: S.optional(S.String.pipe(T.Query())),
-          group_id: S.optional(S.String.pipe(T.Query())),
-          permission: S.optional(S.String.pipe(T.Query())),
-          restrict_object_type: S.optional(S.String.pipe(T.Query())),
-          role_id: S.optional(S.String.pipe(T.Query())),
-          org_name: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/acl/list_org", code: 200 })),
-      ).annotate({ identifier: "AclListOrgRequest" });
+          object_type: S.String,
+          object_id: S.String,
+          user_id: S.optional(S.NullOr(S.String)),
+          group_id: S.optional(S.NullOr(S.String)),
+          permission: S.optional(S.NullOr(S.String)),
+          restrict_object_type: S.optional(S.NullOr(S.String)),
+          role_id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AclItem" });
+    case 1:
+      return S.Array(__S(0, __c0, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          add_acls: S.optional(S.NullOr(__S(1, __c0, 1))),
+          remove_acls: S.optional(S.NullOr(__S(1, __c0, 1))),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/acl/batch_update", code: 200 })),
+      ).annotate({ identifier: "BatchUpdateAclsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          added_acls: __S(8, __c2, 0),
+          removed_acls: __S(8, __c2, 0),
+        }),
+      ).annotate({ identifier: "AclBatchUpdateResponse" });
   }
 }
 function __c1(j: number): any {
@@ -509,24 +516,10 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.Union([S.String, __S(8, __c2, 0)]);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(12, __c3, 0),
-        }),
-      ).annotate({ identifier: "AclListOrgResponse" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(__S(4, __c1, 0));
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -542,6 +535,16 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CreateAclRequest" });
   }
 }
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          acl_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/acl/{acl_id}", code: 200 })),
+      ).annotate({ identifier: "DeleteAclRequest" });
+  }
+}
 function __c5(j: number): any {
   switch (j) {
     case 0:
@@ -555,7 +558,7 @@ function __c5(j: number): any {
           restrict_object_type: S.optional(S.NullOr(S.String)),
           role_id: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/acl", code: 200 })),
-      ).annotate({ identifier: "DeleteAclRequest" });
+      ).annotate({ identifier: "FindAndDeleteAclRequest" });
   }
 }
 function __c6(j: number): any {
@@ -564,8 +567,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           acl_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/acl/{acl_id}", code: 200 })),
-      ).annotate({ identifier: "DeleteAclByAclIdRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/v1/acl/{acl_id}", code: 200 })),
+      ).annotate({ identifier: "GetAclRequest" });
   }
 }
 function __c7(j: number): any {
@@ -576,7 +579,7 @@ function __c7(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(9, __c2, 1).pipe(T.Query())),
+          ids: S.optional(__S(33, __c8, 1).pipe(T.Query())),
           object_type: S.String.pipe(T.Query()),
           object_id: S.String.pipe(T.Query()),
           user_id: S.optional(S.String.pipe(T.Query())),
@@ -585,17 +588,21 @@ function __c7(j: number): any {
           restrict_object_type: S.optional(S.String.pipe(T.Query())),
           role_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/acl", code: 200 })),
-      ).annotate({ identifier: "GetAclRequest" });
+      ).annotate({ identifier: "ListAclsRequest" });
   }
 }
 function __c8(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(32, __c8, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          acl_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/acl/{acl_id}", code: 200 })),
-      ).annotate({ identifier: "GetAclByAclIdRequest" });
+          objects: __S(8, __c2, 0),
+        }),
+      ).annotate({ identifier: "ListAclsResponse" });
   }
 }
 function __c9(j: number): any {
@@ -603,31 +610,20 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          object_type: S.String,
-          object_id: S.String,
-          user_id: S.optional(S.NullOr(S.String)),
-          group_id: S.optional(S.NullOr(S.String)),
-          permission: S.optional(S.NullOr(S.String)),
-          restrict_object_type: S.optional(S.NullOr(S.String)),
-          role_id: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AclItem" });
-    case 1:
-      return S.Array(__S(36, __c9, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          add_acls: S.optional(S.NullOr(__S(37, __c9, 1))),
-          remove_acls: S.optional(S.NullOr(__S(37, __c9, 1))),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/acl/batch_update", code: 200 })),
-      ).annotate({ identifier: "UpdateAclBatchRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          added_acls: __S(12, __c3, 0),
-          removed_acls: __S(12, __c3, 0),
-        }),
-      ).annotate({ identifier: "AclBatchUpdateResponse" });
+          limit: S.optional(S.Number.pipe(T.Query())),
+          ids: S.optional(__S(33, __c8, 1).pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          object_type: S.optional(S.String.pipe(T.Query())),
+          object_id: S.optional(S.String.pipe(T.Query())),
+          user_id: S.optional(S.String.pipe(T.Query())),
+          group_id: S.optional(S.String.pipe(T.Query())),
+          permission: S.optional(S.String.pipe(T.Query())),
+          restrict_object_type: S.optional(S.String.pipe(T.Query())),
+          role_id: S.optional(S.String.pipe(T.Query())),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/acl/list_org", code: 200 })),
+      ).annotate({ identifier: "ListOrgAclsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

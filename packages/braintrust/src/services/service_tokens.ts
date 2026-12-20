@@ -115,8 +115,8 @@ export interface CreateServiceTokenOutput {
   key: Redacted.Redacted<string>;
 }
 export interface DeleteServiceTokenRequest {
-  /** Unique identifier for the service token. */
-  id: string;
+  /** ServiceToken id */
+  service_token_id: string;
 }
 export interface ServiceToken {
   /** Unique identifier for the service token */
@@ -140,14 +140,18 @@ export interface ServiceToken {
   /** Date and time at which the service token expires. If null, the token never expires. */
   expires_at?: string | null | undefined;
 }
-export interface DeleteServiceTokenByServiceTokenIdRequest {
+export interface FindAndDeleteServiceTokenRequest {
+  /** Unique identifier for the service token. */
+  id: string;
+}
+export interface GetServiceTokenRequest {
   /** ServiceToken id */
   service_token_id: string;
 }
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetServiceTokenRequest {
+export interface ListServiceTokensRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -162,16 +166,12 @@ export interface GetServiceTokenRequest {
   org_name?: string | undefined;
 }
 /** A list of service token objects */
-export type GetServiceTokenResponseObjectsList = Array<ServiceToken>;
-export interface GetServiceTokenResponse {
+export type ListServiceTokensResponseObjectsList = Array<ServiceToken>;
+export interface ListServiceTokensResponse {
   /** A list of service token objects */
-  objects: GetServiceTokenResponseObjectsList;
+  objects: ListServiceTokensResponseObjectsList;
 }
-export interface GetServiceTokenByServiceTokenIdRequest {
-  /** ServiceToken id */
-  service_token_id: string;
-}
-export interface PutServiceTokenRequest {
+export interface ReplaceServiceTokenRequest {
   /** Name of the service token. Does not have to be unique */
   name: string;
   /** For nearly all users, this parameter should be unnecessary. But in the rare case that your API key belongs to multiple organizations, you may specify the name of the organization the Service token belongs in. */
@@ -204,7 +204,7 @@ export const createServiceToken: API.OperationMethod<
 }));
 
 export type DeleteServiceTokenError = BadRequest | Forbidden | BraintrustOpError;
-/** Delete single service token Delete a single service token */
+/** Delete service token Delete a service token object by its id */
 export const deleteServiceToken: API.OperationMethod<
   DeleteServiceTokenRequest,
   ServiceToken,
@@ -221,78 +221,78 @@ export const deleteServiceToken: API.OperationMethod<
   span: "DeleteServiceToken",
 }));
 
-export type DeleteServiceTokenByServiceTokenIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Delete service token Delete a service token object by its id */
-export const deleteServiceTokenByServiceTokenId: API.OperationMethod<
-  DeleteServiceTokenByServiceTokenIdRequest,
+export type FindAndDeleteServiceTokenError = BadRequest | Forbidden | BraintrustOpError;
+/** Delete single service token Delete a single service token */
+export const findAndDeleteServiceToken: API.OperationMethod<
+  FindAndDeleteServiceTokenRequest,
   ServiceToken,
-  DeleteServiceTokenByServiceTokenIdError,
+  FindAndDeleteServiceTokenError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DeleteServiceTokenByServiceTokenIdRequest>,
+  input: __S(32, __c4, 0) as any as S.Schema<FindAndDeleteServiceTokenRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<ServiceToken>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteServiceTokenByServiceTokenId",
+  span: "FindAndDeleteServiceToken",
 }));
 
 export type GetServiceTokenError = BadRequest | Forbidden | BraintrustOpError;
-/** List service tokens List out all service tokens. They are sorted by creation date, with the most recently-created tokens coming first. To create a service token, visit [**Settings > Service tokens**](https://www.braintrust.dev/app/~/configuration/org/service-tokens) as an organization owner or an Owner of an active project group in the organization, or call [`POST /v1/service_token`](https://docs.braintrust.dev/api-reference/servicetokens/create-service_token) with a service token. Results include only service tokens you can manage. */
-export const getServiceToken: API.PaginatedOperationMethod<
+/** Get service token Get a service token object by its id */
+export const getServiceToken: API.OperationMethod<
   GetServiceTokenRequest,
-  GetServiceTokenResponse,
+  ServiceToken,
   GetServiceTokenError,
-  BraintrustOpContext,
-  ServiceToken
-> = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(42, __c5, 2) as any as S.Schema<GetServiceTokenRequest>,
-  output: __S(44, __c5, 4) as any as S.Schema<GetServiceTokenResponse>,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c5, 0) as any as S.Schema<GetServiceTokenRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<ServiceToken>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetServiceToken",
-  pagination: { mode: "single", items: "objects" } as const,
-})) as any;
+}));
 
-export type GetServiceTokenByServiceTokenIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get service token Get a service token object by its id */
-export const getServiceTokenByServiceTokenId: API.OperationMethod<
-  GetServiceTokenByServiceTokenIdRequest,
-  ServiceToken,
-  GetServiceTokenByServiceTokenIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetServiceTokenByServiceTokenIdRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<ServiceToken>,
+export type ListServiceTokensError = BadRequest | Forbidden | BraintrustOpError;
+/** List service tokens List out all service tokens. They are sorted by creation date, with the most recently-created tokens coming first. To create a service token, visit [**Settings > Service tokens**](https://www.braintrust.dev/app/~/configuration/org/service-tokens) as an organization owner or an Owner of an active project group in the organization, or call [`POST /v1/service_token`](https://docs.braintrust.dev/api-reference/servicetokens/create-service_token) with a service token. Results include only service tokens you can manage. */
+export const listServiceTokens: API.PaginatedOperationMethod<
+  ListServiceTokensRequest,
+  ListServiceTokensResponse,
+  ListServiceTokensError,
+  BraintrustOpContext,
+  ServiceToken
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(50, __c6, 2) as any as S.Schema<ListServiceTokensRequest>,
+  output: __S(52, __c6, 4) as any as S.Schema<ListServiceTokensResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetServiceTokenByServiceTokenId",
-}));
+  span: "ListServiceTokens",
+  pagination: { mode: "single", items: "objects" } as const,
+})) as any;
 
-export type PutServiceTokenError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceServiceTokenError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace service token Create or replace service token. If there is an existing service token with the same name as the one specified in the request, will replace the existing service token with the provided fields */
-export const putServiceToken: API.OperationMethod<
-  PutServiceTokenRequest,
+export const replaceServiceToken: API.OperationMethod<
+  ReplaceServiceTokenRequest,
   CreateServiceTokenOutput,
-  PutServiceTokenError,
+  ReplaceServiceTokenError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<PutServiceTokenRequest>,
+  input: __S(56, __c7, 0) as any as S.Schema<ReplaceServiceTokenRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<CreateServiceTokenOutput>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutServiceToken",
+  span: "ReplaceServiceToken",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -334,8 +334,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/service_token", code: 200 })),
+          service_token_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/v1/service_token/{service_token_id}", code: 200 }),
+        ),
       ).annotate({ identifier: "DeleteServiceTokenRequest" });
   }
 }
@@ -363,48 +365,46 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          service_token_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "DELETE", uri: "/v1/service_token/{service_token_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "DeleteServiceTokenByServiceTokenIdRequest" });
+          id: S.String,
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/service_token", code: 200 })),
+      ).annotate({ identifier: "FindAndDeleteServiceTokenRequest" });
   }
 }
 function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.Union([S.String, __S(40, __c5, 0)]);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(41, __c5, 1).pipe(T.Query())),
-          service_token_name: S.optional(S.String.pipe(T.Query())),
-          org_name: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/service_token", code: 200 })),
-      ).annotate({ identifier: "GetServiceTokenRequest" });
-    case 3:
-      return S.Array(__S(24, __c3, 0));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(43, __c5, 3),
-        }),
-      ).annotate({ identifier: "GetServiceTokenResponse" });
-  }
-}
-function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           service_token_id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/service_token/{service_token_id}", code: 200 })),
-      ).annotate({ identifier: "GetServiceTokenByServiceTokenIdRequest" });
+      ).annotate({ identifier: "GetServiceTokenRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(48, __c6, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(49, __c6, 1).pipe(T.Query())),
+          service_token_name: S.optional(S.String.pipe(T.Query())),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/service_token", code: 200 })),
+      ).annotate({ identifier: "ListServiceTokensRequest" });
+    case 3:
+      return S.Array(__S(24, __c3, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(51, __c6, 3),
+        }),
+      ).annotate({ identifier: "ListServiceTokensResponse" });
   }
 }
 function __c7(j: number): any {
@@ -417,7 +417,7 @@ function __c7(j: number): any {
           service_account_id: S.String,
           expires_in_seconds: S.optional(S.NullOr(S.Number)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/service_token", code: 200 })),
-      ).annotate({ identifier: "PutServiceTokenRequest" });
+      ).annotate({ identifier: "ReplaceServiceTokenRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

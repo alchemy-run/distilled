@@ -109,10 +109,14 @@ export interface DeleteGroupRequest {
   /** Group id */
   group_id: string;
 }
+export interface GetGroupRequest {
+  /** Group id */
+  group_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetGroupRequest {
+export interface ListGroupsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -127,28 +131,24 @@ export interface GetGroupRequest {
   org_name?: string | undefined;
 }
 /** A list of group objects */
-export type GetGroupResponseObjectsList = Array<Group>;
-export interface GetGroupResponse {
+export type ListGroupsResponseObjectsList = Array<Group>;
+export interface ListGroupsResponse {
   /** A list of group objects */
-  objects: GetGroupResponseObjectsList;
-}
-export interface GetGroupByGroupIdRequest {
-  /** Group id */
-  group_id: string;
+  objects: ListGroupsResponseObjectsList;
 }
 /** Ids of users which belong to this group */
-export type PutGroupRequestMemberUsersList = Array<string>;
+export type ReplaceGroupRequestMemberUsersList = Array<string>;
 /** Ids of the groups this group inherits from An inheriting group has all the users contained in its member groups, as well as all of their inherited users */
-export type PutGroupRequestMemberGroupsList = Array<string>;
-export interface PutGroupRequest {
+export type ReplaceGroupRequestMemberGroupsList = Array<string>;
+export interface ReplaceGroupRequest {
   /** Name of the group */
   name: string;
   /** Textual description of the group */
   description?: string | null | undefined;
   /** Ids of users which belong to this group */
-  member_users?: PutGroupRequestMemberUsersList | null | undefined;
+  member_users?: ReplaceGroupRequestMemberUsersList | null | undefined;
   /** Ids of the groups this group inherits from An inheriting group has all the users contained in its member groups, as well as all of their inherited users */
-  member_groups?: PutGroupRequestMemberGroupsList | null | undefined;
+  member_groups?: ReplaceGroupRequestMemberGroupsList | null | undefined;
   /** For nearly all users, this parameter should be unnecessary. But in the rare case that your API key belongs to multiple organizations, you may specify the name of the organization the group belongs in. */
   org_name?: string | null | undefined;
 }
@@ -213,23 +213,41 @@ export const deleteGroup: API.OperationMethod<
 }));
 
 export type GetGroupError = BadRequest | Forbidden | BraintrustOpError;
-/** List groups List out all groups. The groups are sorted by creation date, with the most recently-created groups coming first */
-export const getGroup: API.PaginatedOperationMethod<
+/** Get group Get a group object by its id */
+export const getGroup: API.OperationMethod<
   GetGroupRequest,
-  GetGroupResponse,
+  Group,
   GetGroupError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<GetGroupRequest>,
+  output: __S(5, __c1, 1) as any as S.Schema<Group>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetGroup",
+}));
+
+export type ListGroupsError = BadRequest | Forbidden | BraintrustOpError;
+/** List groups List out all groups. The groups are sorted by creation date, with the most recently-created groups coming first */
+export const listGroups: API.PaginatedOperationMethod<
+  ListGroupsRequest,
+  ListGroupsResponse,
+  ListGroupsError,
   BraintrustOpContext,
   Group
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13, __c3, 1) as any as S.Schema<GetGroupRequest>,
-    output: __S(15, __c3, 3) as any as S.Schema<GetGroupResponse>,
+    input: __S(17, __c4, 1) as any as S.Schema<ListGroupsRequest>,
+    output: __S(19, __c4, 3) as any as S.Schema<ListGroupsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetGroup",
+    span: "ListGroups",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -241,40 +259,22 @@ export const getGroup: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetGroupByGroupIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get group Get a group object by its id */
-export const getGroupByGroupId: API.OperationMethod<
-  GetGroupByGroupIdRequest,
-  Group,
-  GetGroupByGroupIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetGroupByGroupIdRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<Group>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetGroupByGroupId",
-}));
-
-export type PutGroupError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceGroupError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace group Create or replace group. If there is an existing group with the same name as the one specified in the request, will replace the existing group with the provided fields */
-export const putGroup: API.OperationMethod<
-  PutGroupRequest,
+export const replaceGroup: API.OperationMethod<
+  ReplaceGroupRequest,
   Group,
-  PutGroupError,
+  ReplaceGroupError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<PutGroupRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<ReplaceGroupRequest>,
   output: __S(5, __c1, 1) as any as S.Schema<Group>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutGroup",
+  span: "ReplaceGroup",
 }));
 
 export type UpdateGroupError = BadRequest | Forbidden | BraintrustOpError;
@@ -343,6 +343,16 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          group_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/group/{group_id}", code: 200 })),
+      ).annotate({ identifier: "GetGroupRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.Union([S.String, __S(4, __c1, 0)]);
     case 1:
       return S.suspend(() =>
@@ -350,29 +360,19 @@ function __c3(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(12, __c3, 0).pipe(T.Query())),
+          ids: S.optional(__S(16, __c4, 0).pipe(T.Query())),
           group_name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/group", code: 200 })),
-      ).annotate({ identifier: "GetGroupRequest" });
+      ).annotate({ identifier: "ListGroupsRequest" });
     case 2:
       return S.Array(__S(5, __c1, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(14, __c3, 2),
+          objects: __S(18, __c4, 2),
         }),
-      ).annotate({ identifier: "GetGroupResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          group_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/group/{group_id}", code: 200 })),
-      ).annotate({ identifier: "GetGroupByGroupIdRequest" });
+      ).annotate({ identifier: "ListGroupsResponse" });
   }
 }
 function __c5(j: number): any {
@@ -386,7 +386,7 @@ function __c5(j: number): any {
           member_groups: S.optional(S.NullOr(__S(4, __c1, 0))),
           org_name: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/group", code: 200 })),
-      ).annotate({ identifier: "PutGroupRequest" });
+      ).annotate({ identifier: "ReplaceGroupRequest" });
   }
 }
 function __c6(j: number): any {
