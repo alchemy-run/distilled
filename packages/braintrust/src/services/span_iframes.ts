@@ -100,10 +100,14 @@ export interface DeleteSpanIframeRequest {
   /** SpanIframe id */
   span_iframe_id: string;
 }
+export interface GetSpanIframeRequest {
+  /** SpanIframe id */
+  span_iframe_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetSpanIframeRequest {
+export interface ListSpanIframesRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -120,16 +124,12 @@ export interface GetSpanIframeRequest {
   org_name?: string | undefined;
 }
 /** A list of span iframe objects */
-export type GetSpanIframeResponseObjectsList = Array<SpanIFrame>;
-export interface GetSpanIframeResponse {
+export type ListSpanIframesResponseObjectsList = Array<SpanIFrame>;
+export interface ListSpanIframesResponse {
   /** A list of span iframe objects */
-  objects: GetSpanIframeResponseObjectsList;
+  objects: ListSpanIframesResponseObjectsList;
 }
-export interface GetSpanIframeBySpanIframeIdRequest {
-  /** SpanIframe id */
-  span_iframe_id: string;
-}
-export interface PutSpanIframeRequest {
+export interface ReplaceSpanIframeRequest {
   /** Unique identifier for the project that the span iframe belongs under */
   project_id: string;
   /** Name of the span iframe */
@@ -190,23 +190,41 @@ export const deleteSpanIframe: API.OperationMethod<
 }));
 
 export type GetSpanIframeError = BadRequest | Forbidden | BraintrustOpError;
-/** List span iframes List out all span iframes. The span iframes are sorted by creation date, with the most recently-created span iframes coming first */
-export const getSpanIframe: API.PaginatedOperationMethod<
+/** Get span iframe Get a span iframe object by its id */
+export const getSpanIframe: API.OperationMethod<
   GetSpanIframeRequest,
-  GetSpanIframeResponse,
+  SpanIFrame,
   GetSpanIframeError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<GetSpanIframeRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<SpanIFrame>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSpanIframe",
+}));
+
+export type ListSpanIframesError = BadRequest | Forbidden | BraintrustOpError;
+/** List span iframes List out all span iframes. The span iframes are sorted by creation date, with the most recently-created span iframes coming first */
+export const listSpanIframes: API.PaginatedOperationMethod<
+  ListSpanIframesRequest,
+  ListSpanIframesResponse,
+  ListSpanIframesError,
   BraintrustOpContext,
   SpanIFrame
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(26, __c3, 2) as any as S.Schema<GetSpanIframeRequest>,
-    output: __S(28, __c3, 4) as any as S.Schema<GetSpanIframeResponse>,
+    input: __S(34, __c4, 2) as any as S.Schema<ListSpanIframesRequest>,
+    output: __S(36, __c4, 4) as any as S.Schema<ListSpanIframesResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetSpanIframe",
+    span: "ListSpanIframes",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -218,40 +236,22 @@ export const getSpanIframe: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetSpanIframeBySpanIframeIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get span iframe Get a span iframe object by its id */
-export const getSpanIframeBySpanIframeId: API.OperationMethod<
-  GetSpanIframeBySpanIframeIdRequest,
-  SpanIFrame,
-  GetSpanIframeBySpanIframeIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetSpanIframeBySpanIframeIdRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<SpanIFrame>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetSpanIframeBySpanIframeId",
-}));
-
-export type PutSpanIframeError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceSpanIframeError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace span iframe Create or replace span iframe. If there is an existing span iframe with the same name as the one specified in the request, will replace the existing span iframe with the provided fields */
-export const putSpanIframe: API.OperationMethod<
-  PutSpanIframeRequest,
+export const replaceSpanIframe: API.OperationMethod<
+  ReplaceSpanIframeRequest,
   SpanIFrame,
-  PutSpanIframeError,
+  ReplaceSpanIframeError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<PutSpanIframeRequest>,
+  input: __S(40, __c5, 0) as any as S.Schema<ReplaceSpanIframeRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SpanIFrame>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutSpanIframe",
+  span: "ReplaceSpanIframe",
 }));
 
 export type UpdateSpanIframeError = BadRequest | Forbidden | BraintrustOpError;
@@ -318,39 +318,39 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          span_iframe_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/span_iframe/{span_iframe_id}", code: 200 })),
+      ).annotate({ identifier: "GetSpanIframeRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.String);
     case 1:
-      return S.Union([S.String, __S(24, __c3, 0)]);
+      return S.Union([S.String, __S(32, __c4, 0)]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(25, __c3, 1).pipe(T.Query())),
+          ids: S.optional(__S(33, __c4, 1).pipe(T.Query())),
           span_iframe_name: S.optional(S.String.pipe(T.Query())),
           project_id: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/span_iframe", code: 200 })),
-      ).annotate({ identifier: "GetSpanIframeRequest" });
+      ).annotate({ identifier: "ListSpanIframesRequest" });
     case 3:
       return S.Array(__S(8, __c1, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(27, __c3, 3),
+          objects: __S(35, __c4, 3),
         }),
-      ).annotate({ identifier: "GetSpanIframeResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          span_iframe_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/span_iframe/{span_iframe_id}", code: 200 })),
-      ).annotate({ identifier: "GetSpanIframeBySpanIframeIdRequest" });
+      ).annotate({ identifier: "ListSpanIframesResponse" });
   }
 }
 function __c5(j: number): any {
@@ -364,7 +364,7 @@ function __c5(j: number): any {
           url: S.String,
           post_message: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/span_iframe", code: 200 })),
-      ).annotate({ identifier: "PutSpanIframeRequest" });
+      ).annotate({ identifier: "ReplaceSpanIframeRequest" });
   }
 }
 function __c6(j: number): any {

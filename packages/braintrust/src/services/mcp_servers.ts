@@ -96,10 +96,14 @@ export interface DeleteMcpServerRequest {
   /** McpServer id */
   mcp_server_id: string;
 }
+export interface GetMcpServerRequest {
+  /** McpServer id */
+  mcp_server_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetMcpServerRequest {
+export interface ListMcpServersRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -116,16 +120,12 @@ export interface GetMcpServerRequest {
   org_name?: string | undefined;
 }
 /** A list of MCP server objects */
-export type GetMcpServerResponseObjectsList = Array<MCPServer>;
-export interface GetMcpServerResponse {
+export type ListMcpServersResponseObjectsList = Array<MCPServer>;
+export interface ListMcpServersResponse {
   /** A list of MCP server objects */
-  objects: GetMcpServerResponseObjectsList;
+  objects: ListMcpServersResponseObjectsList;
 }
-export interface GetMcpServerByMcpServerIdRequest {
-  /** McpServer id */
-  mcp_server_id: string;
-}
-export interface PutMcpServerRequest {
+export interface ReplaceMcpServerRequest {
   /** Unique identifier for the project that the MCP server belongs under */
   project_id: string;
   /** Name of the MCP server. Within a project, MCP server names are unique */
@@ -182,23 +182,41 @@ export const deleteMcpServer: API.OperationMethod<
 }));
 
 export type GetMcpServerError = BadRequest | Forbidden | BraintrustOpError;
-/** List MCP servers List out all MCP servers. The MCP servers are sorted by creation date, with the most recently-created MCP servers coming first */
-export const getMcpServer: API.PaginatedOperationMethod<
+/** Get MCP server Get an MCP server object by its id */
+export const getMcpServer: API.OperationMethod<
   GetMcpServerRequest,
-  GetMcpServerResponse,
+  MCPServer,
   GetMcpServerError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<GetMcpServerRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<MCPServer>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetMcpServer",
+}));
+
+export type ListMcpServersError = BadRequest | Forbidden | BraintrustOpError;
+/** List MCP servers List out all MCP servers. The MCP servers are sorted by creation date, with the most recently-created MCP servers coming first */
+export const listMcpServers: API.PaginatedOperationMethod<
+  ListMcpServersRequest,
+  ListMcpServersResponse,
+  ListMcpServersError,
   BraintrustOpContext,
   MCPServer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(26, __c3, 2) as any as S.Schema<GetMcpServerRequest>,
-    output: __S(28, __c3, 4) as any as S.Schema<GetMcpServerResponse>,
+    input: __S(34, __c4, 2) as any as S.Schema<ListMcpServersRequest>,
+    output: __S(36, __c4, 4) as any as S.Schema<ListMcpServersResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetMcpServer",
+    span: "ListMcpServers",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -210,40 +228,22 @@ export const getMcpServer: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetMcpServerByMcpServerIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get MCP server Get an MCP server object by its id */
-export const getMcpServerByMcpServerId: API.OperationMethod<
-  GetMcpServerByMcpServerIdRequest,
-  MCPServer,
-  GetMcpServerByMcpServerIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetMcpServerByMcpServerIdRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<MCPServer>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetMcpServerByMcpServerId",
-}));
-
-export type PutMcpServerError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceMcpServerError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace MCP server Create or replace MCP server. If there is an existing MCP server with the same name as the one specified in the request, will replace the existing MCP server with the provided fields */
-export const putMcpServer: API.OperationMethod<
-  PutMcpServerRequest,
+export const replaceMcpServer: API.OperationMethod<
+  ReplaceMcpServerRequest,
   MCPServer,
-  PutMcpServerError,
+  ReplaceMcpServerError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<PutMcpServerRequest>,
+  input: __S(40, __c5, 0) as any as S.Schema<ReplaceMcpServerRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<MCPServer>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutMcpServer",
+  span: "ReplaceMcpServer",
 }));
 
 export type UpdateMcpServerError = BadRequest | Forbidden | BraintrustOpError;
@@ -308,39 +308,39 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          mcp_server_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/mcp_server/{mcp_server_id}", code: 200 })),
+      ).annotate({ identifier: "GetMcpServerRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.String);
     case 1:
-      return S.Union([S.String, __S(24, __c3, 0)]);
+      return S.Union([S.String, __S(32, __c4, 0)]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(25, __c3, 1).pipe(T.Query())),
+          ids: S.optional(__S(33, __c4, 1).pipe(T.Query())),
           mcp_server_name: S.optional(S.String.pipe(T.Query())),
           project_id: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/mcp_server", code: 200 })),
-      ).annotate({ identifier: "GetMcpServerRequest" });
+      ).annotate({ identifier: "ListMcpServersRequest" });
     case 3:
       return S.Array(__S(8, __c1, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(27, __c3, 3),
+          objects: __S(35, __c4, 3),
         }),
-      ).annotate({ identifier: "GetMcpServerResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          mcp_server_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/mcp_server/{mcp_server_id}", code: 200 })),
-      ).annotate({ identifier: "GetMcpServerByMcpServerIdRequest" });
+      ).annotate({ identifier: "ListMcpServersResponse" });
   }
 }
 function __c5(j: number): any {
@@ -353,7 +353,7 @@ function __c5(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           url: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/v1/mcp_server", code: 200 })),
-      ).annotate({ identifier: "PutMcpServerRequest" });
+      ).annotate({ identifier: "ReplaceMcpServerRequest" });
   }
 }
 function __c6(j: number): any {

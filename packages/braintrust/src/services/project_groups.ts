@@ -97,10 +97,14 @@ export interface DeleteProjectGroupRequest {
   /** ProjectGroup id */
   project_group_id: string;
 }
+export interface GetProjectGroupRequest {
+  /** ProjectGroup id */
+  project_group_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetProjectGroupRequest {
+export interface ListProjectGroupsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -115,16 +119,12 @@ export interface GetProjectGroupRequest {
   org_name?: string | undefined;
 }
 /** A list of project group objects */
-export type GetProjectGroupResponseObjectsList = Array<ProjectGroup>;
-export interface GetProjectGroupResponse {
+export type ListProjectGroupsResponseObjectsList = Array<ProjectGroup>;
+export interface ListProjectGroupsResponse {
   /** A list of project group objects */
-  objects: GetProjectGroupResponseObjectsList;
+  objects: ListProjectGroupsResponseObjectsList;
 }
-export interface GetProjectGroupByProjectGroupIdRequest {
-  /** ProjectGroup id */
-  project_group_id: string;
-}
-export interface PutProjectGroupRequest {
+export interface ReplaceProjectGroupRequest {
   /** Name of the project group */
   name: string;
   /** Textual description of the project group */
@@ -185,23 +185,41 @@ export const deleteProjectGroup: API.OperationMethod<
 }));
 
 export type GetProjectGroupError = BadRequest | Forbidden | BraintrustOpError;
-/** List project groups List out all project groups. The project groups are sorted by creation date, with the most recently-created project groups coming first */
-export const getProjectGroup: API.PaginatedOperationMethod<
+/** Get project group Get a project group object by its id */
+export const getProjectGroup: API.OperationMethod<
   GetProjectGroupRequest,
-  GetProjectGroupResponse,
+  ProjectGroup,
   GetProjectGroupError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<GetProjectGroupRequest>,
+  output: __S(5, __c1, 1) as any as S.Schema<ProjectGroup>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProjectGroup",
+}));
+
+export type ListProjectGroupsError = BadRequest | Forbidden | BraintrustOpError;
+/** List project groups List out all project groups. The project groups are sorted by creation date, with the most recently-created project groups coming first */
+export const listProjectGroups: API.PaginatedOperationMethod<
+  ListProjectGroupsRequest,
+  ListProjectGroupsResponse,
+  ListProjectGroupsError,
   BraintrustOpContext,
   ProjectGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(13, __c3, 1) as any as S.Schema<GetProjectGroupRequest>,
-    output: __S(15, __c3, 3) as any as S.Schema<GetProjectGroupResponse>,
+    input: __S(17, __c4, 1) as any as S.Schema<ListProjectGroupsRequest>,
+    output: __S(19, __c4, 3) as any as S.Schema<ListProjectGroupsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetProjectGroup",
+    span: "ListProjectGroups",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -213,40 +231,22 @@ export const getProjectGroup: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetProjectGroupByProjectGroupIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get project group Get a project group object by its id */
-export const getProjectGroupByProjectGroupId: API.OperationMethod<
-  GetProjectGroupByProjectGroupIdRequest,
-  ProjectGroup,
-  GetProjectGroupByProjectGroupIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetProjectGroupByProjectGroupIdRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ProjectGroup>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetProjectGroupByProjectGroupId",
-}));
-
-export type PutProjectGroupError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceProjectGroupError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace project group Create or replace project group. If there is an existing project group with the same name as the one specified in the request, will replace the existing project group with the provided fields */
-export const putProjectGroup: API.OperationMethod<
-  PutProjectGroupRequest,
+export const replaceProjectGroup: API.OperationMethod<
+  ReplaceProjectGroupRequest,
   ProjectGroup,
-  PutProjectGroupError,
+  ReplaceProjectGroupError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<PutProjectGroupRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<ReplaceProjectGroupRequest>,
   output: __S(5, __c1, 1) as any as S.Schema<ProjectGroup>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutProjectGroup",
+  span: "ReplaceProjectGroup",
 }));
 
 export type UpdateProjectGroupError = BadRequest | Forbidden | BraintrustOpError;
@@ -314,6 +314,16 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_group_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/project_group/{project_group_id}", code: 200 })),
+      ).annotate({ identifier: "GetProjectGroupRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.Union([S.String, __S(4, __c1, 0)]);
     case 1:
       return S.suspend(() =>
@@ -321,29 +331,19 @@ function __c3(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(12, __c3, 0).pipe(T.Query())),
+          ids: S.optional(__S(16, __c4, 0).pipe(T.Query())),
           project_group_name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/project_group", code: 200 })),
-      ).annotate({ identifier: "GetProjectGroupRequest" });
+      ).annotate({ identifier: "ListProjectGroupsRequest" });
     case 2:
       return S.Array(__S(5, __c1, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(14, __c3, 2),
+          objects: __S(18, __c4, 2),
         }),
-      ).annotate({ identifier: "GetProjectGroupResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_group_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/project_group/{project_group_id}", code: 200 })),
-      ).annotate({ identifier: "GetProjectGroupByProjectGroupIdRequest" });
+      ).annotate({ identifier: "ListProjectGroupsResponse" });
   }
 }
 function __c5(j: number): any {
@@ -355,7 +355,7 @@ function __c5(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           org_name: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/project_group", code: 200 })),
-      ).annotate({ identifier: "PutProjectGroupRequest" });
+      ).annotate({ identifier: "ReplaceProjectGroupRequest" });
   }
 }
 function __c6(j: number): any {

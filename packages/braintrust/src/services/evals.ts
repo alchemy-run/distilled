@@ -29,21 +29,21 @@ const TELEMETRY = {
 } as const;
 
 /** Internal BTQL query overrides in parsed JSON form that select which dataset rows to evaluate. `filter` is a BTQL expression object, `sort` is an array of BTQL sort expressions, and `limit` is an integer. */
-export type EvalLaunchRequestDataCase0InternalBtqlMap = { [key: string]: unknown | undefined };
+export type CreateEvalRequestDataCase0InternalBtqlMap = { [key: string]: unknown | undefined };
 /** Dataset id */
-export interface EvalLaunchRequestDataCase0 {
+export interface CreateEvalRequestDataCase0 {
   dataset_id: string;
   /** The version of the dataset to evaluate */
   dataset_version?: string | null | undefined;
   /** The environment tag that resolves to the dataset version to evaluate */
   dataset_environment?: string | null | undefined;
   /** Internal BTQL query overrides in parsed JSON form that select which dataset rows to evaluate. `filter` is a BTQL expression object, `sort` is an array of BTQL sort expressions, and `limit` is an integer. */
-  _internal_btql?: EvalLaunchRequestDataCase0InternalBtqlMap | null | undefined;
+  _internal_btql?: CreateEvalRequestDataCase0InternalBtqlMap | null | undefined;
 }
 /** Internal BTQL query overrides in parsed JSON form that select which dataset rows to evaluate. `filter` is a BTQL expression object, `sort` is an array of BTQL sort expressions, and `limit` is an integer. */
-export type EvalLaunchRequestDataCase1InternalBtqlMap = { [key: string]: unknown | undefined };
+export type CreateEvalRequestDataCase1InternalBtqlMap = { [key: string]: unknown | undefined };
 /** Project and dataset name */
-export interface EvalLaunchRequestDataCase1 {
+export interface CreateEvalRequestDataCase1 {
   project_name: string;
   dataset_name: string;
   /** The version of the dataset to evaluate */
@@ -51,27 +51,27 @@ export interface EvalLaunchRequestDataCase1 {
   /** The environment tag that resolves to the dataset version to evaluate */
   dataset_environment?: string | null | undefined;
   /** Internal BTQL query overrides in parsed JSON form that select which dataset rows to evaluate. `filter` is a BTQL expression object, `sort` is an array of BTQL sort expressions, and `limit` is an integer. */
-  _internal_btql?: EvalLaunchRequestDataCase1InternalBtqlMap | null | undefined;
+  _internal_btql?: CreateEvalRequestDataCase1InternalBtqlMap | null | undefined;
 }
-export type EvalLaunchRequestDataCase2DataList = Array<unknown>;
+export type CreateEvalRequestDataCase2DataList = Array<unknown>;
 /** Dataset rows */
-export interface EvalLaunchRequestDataCase2 {
-  data: EvalLaunchRequestDataCase2DataList;
+export interface CreateEvalRequestDataCase2 {
+  data: CreateEvalRequestDataCase2DataList;
   /** The saved dataset these rows came from. Its project scopes saved simulated-user references; the caller must have read access to the dataset and source project. */
   source_dataset_id?: string | undefined;
 }
 /** Experiment whose inputs and outputs should be used as dataset inputs and expected values */
-export interface EvalLaunchRequestDataCase3 {
+export interface CreateEvalRequestDataCase3 {
   experiment_name: string;
 }
 /** The dataset to use */
-export type EvalLaunchRequestData =
-  | EvalLaunchRequestDataCase0
-  | EvalLaunchRequestDataCase1
-  | EvalLaunchRequestDataCase2
-  | EvalLaunchRequestDataCase3;
+export type CreateEvalRequestData =
+  | CreateEvalRequestDataCase0
+  | CreateEvalRequestDataCase1
+  | CreateEvalRequestDataCase2
+  | CreateEvalRequestDataCase3;
 /** Values for any parameters used in the eval */
-export type EvalLaunchRequestParametersMap = { [key: string]: unknown | undefined };
+export type CreateEvalRequestParametersMap = { [key: string]: unknown | undefined };
 /** Function id */
 export interface FunctionIdCase0 {
   /** The ID of the function */
@@ -636,25 +636,25 @@ export type FunctionId =
   | FunctionIdCase4
   | FunctionIdCase5
   | FunctionIdCase6;
-export type EvalLaunchRequestScoresItemInlineContextRuntime =
+export type CreateEvalRequestScoresItemInlineContextRuntime =
   | "node"
   | "python"
   | "browser"
   | "quickjs";
-export type EvalLaunchRequestScoresItemInlineContextSdkMajorVersionCase0 = 3;
-export type EvalLaunchRequestScoresItemInlineContextSdkMajorVersionCase1 = 4;
-export type EvalLaunchRequestScoresItemInlineContextSdkMajorVersion =
-  | EvalLaunchRequestScoresItemInlineContextSdkMajorVersionCase0
+export type CreateEvalRequestScoresItemInlineContextSdkMajorVersionCase0 = 3;
+export type CreateEvalRequestScoresItemInlineContextSdkMajorVersionCase1 = 4;
+export type CreateEvalRequestScoresItemInlineContextSdkMajorVersion =
+  | CreateEvalRequestScoresItemInlineContextSdkMajorVersionCase0
   | (number & {})
-  | EvalLaunchRequestScoresItemInlineContextSdkMajorVersionCase1
+  | CreateEvalRequestScoresItemInlineContextSdkMajorVersionCase1
   | (number & {});
-export interface EvalLaunchRequestScoresItemInlineContext {
-  runtime: EvalLaunchRequestScoresItemInlineContextRuntime | (string & {});
+export interface CreateEvalRequestScoresItemInlineContext {
+  runtime: CreateEvalRequestScoresItemInlineContextRuntime | (string & {});
   version: string;
-  sdk_major_version?: EvalLaunchRequestScoresItemInlineContextSdkMajorVersion | undefined;
+  sdk_major_version?: CreateEvalRequestScoresItemInlineContextSdkMajorVersion | undefined;
 }
-export type EvalLaunchRequestScoresItemInlineFunctionMap = { [key: string]: unknown | undefined };
-export interface EvalLaunchRequestScoresItem {
+export type CreateEvalRequestScoresItemInlineFunctionMap = { [key: string]: unknown | undefined };
+export interface CreateEvalRequestScoresItem {
   /** The ID of the function */
   function_id?: string | undefined;
   /** The version of the function */
@@ -670,21 +670,21 @@ export interface EvalLaunchRequestScoresItem {
   prompt_session_id?: string | undefined;
   /** The ID of the function in the prompt session */
   prompt_session_function_id?: string | undefined;
-  inline_context?: EvalLaunchRequestScoresItemInlineContext | undefined;
+  inline_context?: CreateEvalRequestScoresItemInlineContext | undefined;
   /** The inline code to execute */
   code?: string | undefined;
   /** The name of the inline code function */
   name?: string | null | undefined;
   inline_prompt?: PromptData | undefined;
-  inline_function?: EvalLaunchRequestScoresItemInlineFunctionMap | undefined;
+  inline_function?: CreateEvalRequestScoresItemInlineFunctionMap | undefined;
 }
 /** The functions to score the eval on */
-export type EvalLaunchRequestScoresList = Array<EvalLaunchRequestScoresItem>;
+export type CreateEvalRequestScoresList = Array<CreateEvalRequestScoresItem>;
 /** Optional experiment-level metadata to store about the evaluation. You can later use this to slice & dice across experiments. */
-export type EvalLaunchRequestMetadataMap = { [key: string]: unknown | undefined };
-export type EvalLaunchRequestParentObjectType = "project_logs" | "experiment" | "playground_logs";
+export type CreateEvalRequestMetadataMap = { [key: string]: unknown | undefined };
+export type CreateEvalRequestParentObjectType = "project_logs" | "experiment" | "playground_logs";
 /** Identifiers for the row to log a subspan under */
-export interface EvalLaunchRequestParentRowIds {
+export interface CreateEvalRequestParentRowIds {
   /** The id of the row */
   id: string;
   /** The span_id of the row */
@@ -693,15 +693,15 @@ export interface EvalLaunchRequestParentRowIds {
   root_span_id: string;
 }
 /** Include these properties in every span created under this parent */
-export type EvalLaunchRequestParentPropagatedEventMap = { [key: string]: unknown | undefined };
-export interface EvalLaunchRequestParent {
-  object_type?: EvalLaunchRequestParentObjectType | (string & {}) | undefined;
+export type CreateEvalRequestParentPropagatedEventMap = { [key: string]: unknown | undefined };
+export interface CreateEvalRequestParent {
+  object_type?: CreateEvalRequestParentObjectType | (string & {}) | undefined;
   /** The id of the container object you are logging to */
   object_id?: string | undefined;
   /** Identifiers for the row to log a subspan under */
-  row_ids?: EvalLaunchRequestParentRowIds | null | undefined;
+  row_ids?: CreateEvalRequestParentRowIds | null | undefined;
   /** Include these properties in every span created under this parent */
-  propagated_event?: EvalLaunchRequestParentPropagatedEventMap | null | undefined;
+  propagated_event?: CreateEvalRequestParentPropagatedEventMap | null | undefined;
 }
 export type GitMetadataSettingsCollect = "all" | "none" | "some";
 export type GitMetadataSettingsFieldsItem =
@@ -720,7 +720,7 @@ export interface GitMetadataSettings {
   collect: GitMetadataSettingsCollect | (string & {});
   fields?: GitMetadataSettingsFieldsList | undefined;
 }
-export interface EvalLaunchRequestRepoInfo {
+export interface CreateEvalRequestRepoInfo {
   /** SHA of most recent commit */
   commit?: string | null | undefined;
   /** Name of the branch the most recent commit belongs to */
@@ -741,32 +741,32 @@ export interface EvalLaunchRequestRepoInfo {
   git_diff?: string | null | undefined;
 }
 /** Optional tags that will be added to the experiment. */
-export type EvalLaunchRequestTagsList = Array<string>;
-export interface EvalLaunchRequestMcpAuthValue {
+export type CreateEvalRequestTagsList = Array<string>;
+export interface CreateEvalRequestMcpAuthValue {
   /** The OAuth token to use */
   oauth_token?: Redacted.Redacted<string> | undefined;
 }
-export type EvalLaunchRequestMcpAuthMap = {
-  [key: string]: EvalLaunchRequestMcpAuthValue | undefined;
+export type CreateEvalRequestMcpAuthMap = {
+  [key: string]: CreateEvalRequestMcpAuthValue | undefined;
 };
-export interface EvalLaunchRequest {
+export interface CreateEvalRequest {
   /** Unique identifier for the project to run the eval in */
   project_id: string;
   /** The dataset to use */
-  data: EvalLaunchRequestData;
+  data: CreateEvalRequestData;
   /** The name of the eval to run when multiple evals available */
   name?: string | undefined;
   /** Values for any parameters used in the eval */
-  parameters?: EvalLaunchRequestParametersMap | undefined;
+  parameters?: CreateEvalRequestParametersMap | undefined;
   task: FunctionId;
   /** The functions to score the eval on */
-  scores: EvalLaunchRequestScoresList;
+  scores: CreateEvalRequestScoresList;
   /** An optional name for the experiment created by this eval. If it conflicts with an existing experiment, it will be suffixed with a unique identifier. */
   experiment_name?: string | undefined;
   /** Optional experiment-level metadata to store about the evaluation. You can later use this to slice & dice across experiments. */
-  metadata?: EvalLaunchRequestMetadataMap | undefined;
-  parent?: EvalLaunchRequestParent | undefined;
-  /** Stream the eval as Server-Sent Events instead of one JSON summary. Only `evalLaunch.stream(input)` sends it, and emits each `EvalLaunchStreamEvent` as it arrives, ending with `summary`; the plain call's input leaves it out. */
+  metadata?: CreateEvalRequestMetadataMap | undefined;
+  parent?: CreateEvalRequestParent | undefined;
+  /** Stream the eval as Server-Sent Events instead of one JSON summary. Only `createEval.stream(input)` sends it, and emits each `CreateEvalStreamEvent` as it arrives, ending with `summary`; the plain call's input leaves it out. */
   stream?: boolean | undefined;
   /** The number of times to run the evaluator per input. This is useful for evaluating applications that have non-deterministic behavior and gives you both a stronger aggregate measure and a sense of the variance in the results. */
   trial_count?: number | null | undefined;
@@ -781,7 +781,7 @@ export interface EvalLaunchRequest {
   /** An optional experiment id to use as a base. If specified, the new experiment will be summarized and compared to this experiment. */
   base_experiment_id?: string | null | undefined;
   git_metadata_settings?: GitMetadataSettings | null | undefined;
-  repo_info?: EvalLaunchRequestRepoInfo | undefined;
+  repo_info?: CreateEvalRequestRepoInfo | undefined;
   /** If true, throw an error if one of the variables in the prompt is not present in the input */
   strict?: boolean | null | undefined;
   /** The token to stop the run */
@@ -789,8 +789,8 @@ export interface EvalLaunchRequest {
   /** A template path of extra messages to append to the conversion. These messages will be appended to the end of the conversation, after the last message. */
   extra_messages?: string | undefined;
   /** Optional tags that will be added to the experiment. */
-  tags?: EvalLaunchRequestTagsList | undefined;
-  mcp_auth?: EvalLaunchRequestMcpAuthMap | undefined;
+  tags?: CreateEvalRequestTagsList | undefined;
+  mcp_auth?: CreateEvalRequestMcpAuthMap | undefined;
   /** Name of the AI provider secret to pin this run to. */
   endpoint_name?: string | null | undefined;
 }
@@ -848,28 +848,28 @@ export interface SummarizeExperimentResponse {
   experimentId: string;
 }
 /** The event names an eval stream carries (`start`, `done` and `error` are handled by the framing) */
-export type EvalLaunchStreamEventName =
+export type CreateEvalStreamEventName =
   | "progress_bar_start"
   | "progress_bar_total"
   | "progress"
   | "summary";
 /** One Server-Sent Event of a streamed eval */
-export interface EvalLaunchStreamEvent {
+export interface CreateEvalStreamEvent {
   /** The event's name */
-  event: EvalLaunchStreamEventName;
+  event: CreateEvalStreamEventName;
   /** The event's data: `{ name, total }` for `progress_bar_start` and `progress_bar_total`, a task or scorer progress record for `progress`, and the camelCase eval summary for `summary` */
   data: unknown;
 }
-export type EvalLaunchError = BraintrustOpError;
+export type CreateEvalError = BraintrustOpError;
 /** Launch an eval Launch an evaluation. This is the API-equivalent of the `Eval` function that is built into the Braintrust SDK. In the Eval API, you provide pointers to a dataset, task function, and scoring functions. The API will then run the evaluation, create an experiment, and return the results along with a link to the experiment. To learn more about evals, see the [Evals guide](https://docs.braintrust.dev/evaluate). */
-export const evalLaunch: API.StreamableOperationMethod<
-  Omit<EvalLaunchRequest, "stream">,
+export const createEval: API.StreamableOperationMethod<
+  Omit<CreateEvalRequest, "stream">,
   SummarizeExperimentResponse,
-  EvalLaunchError,
+  CreateEvalError,
   BraintrustOpContext,
-  EvalLaunchStreamEvent
+  CreateEvalStreamEvent
 > = /*@__PURE__*/ API.makeStreamable(() => ({
-  input: __S(99, __c3, 3) as any as S.Schema<EvalLaunchRequest>,
+  input: __S(99, __c3, 3) as any as S.Schema<CreateEvalRequest>,
   output: __S(104, __c3, 8) as any as S.Schema<SummarizeExperimentResponse>,
   errors: [],
   serviceErrors: BraintrustServiceErrors,
@@ -879,7 +879,7 @@ export const evalLaunch: API.StreamableOperationMethod<
   items: __S(105, __c3, 9),
   streamInput: { stream: true },
   telemetry: TELEMETRY,
-  span: "EvalLaunch",
+  span: "CreateEval",
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -895,7 +895,7 @@ function __c0(j: number): any {
           dataset_environment: S.optional(S.NullOr(S.String)),
           _internal_btql: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
-      ).annotate({ identifier: "EvalLaunchRequestDataCase0" });
+      ).annotate({ identifier: "CreateEvalRequestDataCase0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -905,7 +905,7 @@ function __c0(j: number): any {
           dataset_environment: S.optional(S.NullOr(S.String)),
           _internal_btql: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
-      ).annotate({ identifier: "EvalLaunchRequestDataCase1" });
+      ).annotate({ identifier: "CreateEvalRequestDataCase1" });
     case 3:
       return S.Array(S.Unknown);
     case 4:
@@ -914,13 +914,13 @@ function __c0(j: number): any {
           data: __S(3, __c0, 3),
           source_dataset_id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EvalLaunchRequestDataCase2" });
+      ).annotate({ identifier: "CreateEvalRequestDataCase2" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           experiment_name: S.String,
         }),
-      ).annotate({ identifier: "EvalLaunchRequestDataCase3" });
+      ).annotate({ identifier: "CreateEvalRequestDataCase3" });
     case 6:
       return S.Union([__S(1, __c0, 1), __S(2, __c0, 2), __S(4, __c0, 4), __S(5, __c0, 5)]);
     case 7:
@@ -1505,7 +1505,7 @@ function __c2(j: number): any {
           inline_prompt: S.optional(__S(86, __c2, 22)),
           inline_function: S.optional(__S(0, __c0, 0)),
         }),
-      ).annotate({ identifier: "EvalLaunchRequestScoresItem" });
+      ).annotate({ identifier: "CreateEvalRequestScoresItem" });
     case 27:
       return S.Array(__S(90, __c2, 26));
     case 28:
@@ -1515,7 +1515,7 @@ function __c2(j: number): any {
           span_id: S.String,
           root_span_id: S.String,
         }),
-      ).annotate({ identifier: "EvalLaunchRequestParentRowIds" });
+      ).annotate({ identifier: "CreateEvalRequestParentRowIds" });
     case 29:
       return S.suspend(() =>
         S.Struct({
@@ -1524,7 +1524,7 @@ function __c2(j: number): any {
           row_ids: S.optional(S.NullOr(__S(92, __c2, 28))),
           propagated_event: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
-      ).annotate({ identifier: "EvalLaunchRequestParent" });
+      ).annotate({ identifier: "CreateEvalRequestParent" });
     case 30:
       return S.Array(S.String);
     case 31:
@@ -1551,13 +1551,13 @@ function __c3(j: number): any {
           commit_time: S.optional(S.NullOr(S.String)),
           git_diff: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "EvalLaunchRequestRepoInfo" });
+      ).annotate({ identifier: "CreateEvalRequestRepoInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           oauth_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "EvalLaunchRequestMcpAuthValue" });
+      ).annotate({ identifier: "CreateEvalRequestMcpAuthValue" });
     case 2:
       return S.Record(S.String, __S(97, __c3, 1));
     case 3:
@@ -1588,7 +1588,7 @@ function __c3(j: number): any {
           mcp_auth: S.optional(__S(98, __c3, 2)),
           endpoint_name: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/eval", code: 200 })),
-      ).annotate({ identifier: "EvalLaunchRequest" });
+      ).annotate({ identifier: "CreateEvalRequest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -1634,7 +1634,7 @@ function __c3(j: number): any {
           event: S.String,
           data: S.Unknown,
         }),
-      ).annotate({ identifier: "EvalLaunchStreamEvent" });
+      ).annotate({ identifier: "CreateEvalStreamEvent" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

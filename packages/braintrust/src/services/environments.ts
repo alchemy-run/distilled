@@ -179,7 +179,7 @@ export type ListEnvironmentsResponseObjectsList = Array<Environment>;
 export interface ListEnvironmentsResponse {
   objects: ListEnvironmentsResponseObjectsList;
 }
-export interface PutEnvironmentObjectRequest {
+export interface ReplaceEnvironmentObjectRequest {
   /** The type of the object: `prompt` or `dataset` */
   object_type: EnvironmentObjectType | (string & {});
   /** Id of the prompt or dataset */
@@ -331,22 +331,22 @@ export const listEnvironments: API.OperationMethod<
   span: "ListEnvironments",
 }));
 
-export type PutEnvironmentObjectError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceEnvironmentObjectError = BadRequest | Forbidden | BraintrustOpError;
 /** Assign an object version to an environment Pin a version of a prompt or dataset in an environment, replacing the version pinned there before. */
-export const putEnvironmentObject: API.OperationMethod<
-  PutEnvironmentObjectRequest,
+export const replaceEnvironmentObject: API.OperationMethod<
+  ReplaceEnvironmentObjectRequest,
   EnvironmentObject,
-  PutEnvironmentObjectError,
+  ReplaceEnvironmentObjectError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<PutEnvironmentObjectRequest>,
+  input: __S(0, __c0, 0) as any as S.Schema<ReplaceEnvironmentObjectRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<EnvironmentObject>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutEnvironmentObject",
+  span: "ReplaceEnvironmentObject",
 }));
 
 export type UpdateEnvironmentError =
@@ -389,7 +389,7 @@ function __c0(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "PutEnvironmentObjectRequest" });
+      ).annotate({ identifier: "ReplaceEnvironmentObjectRequest" });
   }
 }
 function __c1(j: number): any {

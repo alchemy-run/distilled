@@ -83,7 +83,7 @@ const events = /*@__PURE__*/ makeSse({
 });
 
 /**
- * The framing of `.stream()` on `createFunctionInvoke` and `evalLaunch`:
+ * The framing of `.stream()` on `invokeFunction` and `createEval`:
  * each event is one `{ event, data }`, with `data` a JSON string for
  * `text_delta`, `reasoning_delta` and `error`, the raw text of a fragment
  * for `json_delta`, and an object for `console`, `progress`,

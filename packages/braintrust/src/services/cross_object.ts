@@ -219,7 +219,7 @@ export interface InsertExperimentEvent {
   span_parents?: InsertExperimentEventSpanParentsList | null | undefined;
 }
 /** A list of experiment events to insert */
-export type PostCrossObjectInsertRequestExperimentValueEventsList = Array<InsertExperimentEvent>;
+export type InsertCrossObjectRequestExperimentValueEventsList = Array<InsertExperimentEvent>;
 /** A dictionary of numeric values (between 0 and 1) to log. These scores will be merged into the existing scores for the experiment event */
 export type FeedbackExperimentItemScoresMap = { [key: string]: number | null | undefined };
 /** A dictionary with additional data about the feedback. If you have a `user_id`, you can log it here and access it in the Braintrust UI. Note, this metadata does not correspond to the main event itself, but rather the audit log attached to the event. */
@@ -245,16 +245,16 @@ export interface FeedbackExperimentItem {
   tags?: FeedbackExperimentItemTagsList | null | undefined;
 }
 /** A list of experiment feedback items */
-export type PostCrossObjectInsertRequestExperimentValueFeedbackList = Array<FeedbackExperimentItem>;
-export interface PostCrossObjectInsertRequestExperimentValue {
+export type InsertCrossObjectRequestExperimentValueFeedbackList = Array<FeedbackExperimentItem>;
+export interface InsertCrossObjectRequestExperimentValue {
   /** A list of experiment events to insert */
-  events?: PostCrossObjectInsertRequestExperimentValueEventsList | null | undefined;
+  events?: InsertCrossObjectRequestExperimentValueEventsList | null | undefined;
   /** A list of experiment feedback items */
-  feedback?: PostCrossObjectInsertRequestExperimentValueFeedbackList | null | undefined;
+  feedback?: InsertCrossObjectRequestExperimentValueFeedbackList | null | undefined;
 }
 /** A mapping from experiment id to a set of log events and feedback items to insert */
-export type PostCrossObjectInsertRequestExperimentMap = {
-  [key: string]: PostCrossObjectInsertRequestExperimentValue | undefined;
+export type InsertCrossObjectRequestExperimentMap = {
+  [key: string]: InsertCrossObjectRequestExperimentValue | undefined;
 };
 /** A dictionary with additional data about the test example, model outputs, or just about anything else that's relevant, that you can use to help find and analyze examples later. For example, you could log the `prompt`, example's `id`, or anything else that would be useful to slice/dice later. The values in `metadata` can be any JSON-serializable type, but its keys must be strings */
 export type InsertDatasetEventMetadata = InsertExperimentEventMetadata;
@@ -310,7 +310,7 @@ export interface InsertDatasetEvent {
   span_parents?: InsertDatasetEventSpanParentsList | null | undefined;
 }
 /** A list of dataset events to insert */
-export type PostCrossObjectInsertRequestDatasetValueEventsList = Array<InsertDatasetEvent>;
+export type InsertCrossObjectRequestDatasetValueEventsList = Array<InsertDatasetEvent>;
 /** A dictionary with additional data about the feedback. If you have a `user_id`, you can log it here and access it in the Braintrust UI. Note, this metadata does not correspond to the main event itself, but rather the audit log attached to the event. */
 export type FeedbackDatasetItemMetadataMap = { [key: string]: unknown | undefined };
 /** The source of the feedback. Must be one of "external" (default), "app", or "api" */
@@ -330,16 +330,16 @@ export interface FeedbackDatasetItem {
   tags?: FeedbackDatasetItemTagsList | null | undefined;
 }
 /** A list of dataset feedback items */
-export type PostCrossObjectInsertRequestDatasetValueFeedbackList = Array<FeedbackDatasetItem>;
-export interface PostCrossObjectInsertRequestDatasetValue {
+export type InsertCrossObjectRequestDatasetValueFeedbackList = Array<FeedbackDatasetItem>;
+export interface InsertCrossObjectRequestDatasetValue {
   /** A list of dataset events to insert */
-  events?: PostCrossObjectInsertRequestDatasetValueEventsList | null | undefined;
+  events?: InsertCrossObjectRequestDatasetValueEventsList | null | undefined;
   /** A list of dataset feedback items */
-  feedback?: PostCrossObjectInsertRequestDatasetValueFeedbackList | null | undefined;
+  feedback?: InsertCrossObjectRequestDatasetValueFeedbackList | null | undefined;
 }
 /** A mapping from dataset id to a set of log events and feedback items to insert */
-export type PostCrossObjectInsertRequestDatasetMap = {
-  [key: string]: PostCrossObjectInsertRequestDatasetValue | undefined;
+export type InsertCrossObjectRequestDatasetMap = {
+  [key: string]: InsertCrossObjectRequestDatasetValue | undefined;
 };
 /** A dictionary of numeric values (between 0 and 1) to log. The scores should give you a variety of signals that help you determine how accurate the outputs are compared to what you expect and diagnose failures. For example, a summarization app might have one score that tells you how accurate the summary is, and another that measures the word similarity between the generated and ground truth summary. The word similarity score could help you determine whether the summarization was covering similar concepts or not. You can use these scores to help you sort, filter, and compare logs. */
 export type InsertProjectLogsEventScoresMap = { [key: string]: number | null | undefined };
@@ -438,7 +438,7 @@ export interface InsertProjectLogsEvent {
   span_parents?: InsertProjectLogsEventSpanParentsList | null | undefined;
 }
 /** A list of project logs events to insert */
-export type PostCrossObjectInsertRequestProjectLogsValueEventsList = Array<InsertProjectLogsEvent>;
+export type InsertCrossObjectRequestProjectLogsValueEventsList = Array<InsertProjectLogsEvent>;
 /** A dictionary of numeric values (between 0 and 1) to log. These scores will be merged into the existing scores for the project logs event */
 export type FeedbackProjectLogsItemScoresMap = { [key: string]: number | null | undefined };
 /** A dictionary with additional data about the feedback. If you have a `user_id`, you can log it here and access it in the Braintrust UI. Note, this metadata does not correspond to the main event itself, but rather the audit log attached to the event. */
@@ -464,25 +464,24 @@ export interface FeedbackProjectLogsItem {
   tags?: FeedbackProjectLogsItemTagsList | null | undefined;
 }
 /** A list of project logs feedback items */
-export type PostCrossObjectInsertRequestProjectLogsValueFeedbackList =
-  Array<FeedbackProjectLogsItem>;
-export interface PostCrossObjectInsertRequestProjectLogsValue {
+export type InsertCrossObjectRequestProjectLogsValueFeedbackList = Array<FeedbackProjectLogsItem>;
+export interface InsertCrossObjectRequestProjectLogsValue {
   /** A list of project logs events to insert */
-  events?: PostCrossObjectInsertRequestProjectLogsValueEventsList | null | undefined;
+  events?: InsertCrossObjectRequestProjectLogsValueEventsList | null | undefined;
   /** A list of project logs feedback items */
-  feedback?: PostCrossObjectInsertRequestProjectLogsValueFeedbackList | null | undefined;
+  feedback?: InsertCrossObjectRequestProjectLogsValueFeedbackList | null | undefined;
 }
 /** A mapping from project id to a set of log events and feedback items to insert */
-export type PostCrossObjectInsertRequestProjectLogsMap = {
-  [key: string]: PostCrossObjectInsertRequestProjectLogsValue | undefined;
+export type InsertCrossObjectRequestProjectLogsMap = {
+  [key: string]: InsertCrossObjectRequestProjectLogsValue | undefined;
 };
-export interface PostCrossObjectInsertRequest {
+export interface InsertCrossObjectRequest {
   /** A mapping from experiment id to a set of log events and feedback items to insert */
-  experiment?: PostCrossObjectInsertRequestExperimentMap | null | undefined;
+  experiment?: InsertCrossObjectRequestExperimentMap | null | undefined;
   /** A mapping from dataset id to a set of log events and feedback items to insert */
-  dataset?: PostCrossObjectInsertRequestDatasetMap | null | undefined;
+  dataset?: InsertCrossObjectRequestDatasetMap | null | undefined;
   /** A mapping from project id to a set of log events and feedback items to insert */
-  project_logs?: PostCrossObjectInsertRequestProjectLogsMap | null | undefined;
+  project_logs?: InsertCrossObjectRequestProjectLogsMap | null | undefined;
 }
 /** The ids of all rows that were inserted, aligning one-to-one with the rows provided as input */
 export type InsertEventsResponseRowIdsList = Array<string>;
@@ -510,22 +509,22 @@ export interface CrossObjectInsertResponse {
   /** A mapping from project id to row ids for inserted `events` */
   project_logs?: CrossObjectInsertResponseProjectLogsMap | null | undefined;
 }
-export type PostCrossObjectInsertError = BadRequest | Forbidden | BraintrustOpError;
+export type InsertCrossObjectError = BadRequest | Forbidden | BraintrustOpError;
 /** Cross-object insert Insert events and feedback across object types */
-export const postCrossObjectInsert: API.OperationMethod<
-  PostCrossObjectInsertRequest,
+export const insertCrossObject: API.OperationMethod<
+  InsertCrossObjectRequest,
   CrossObjectInsertResponse,
-  PostCrossObjectInsertError,
+  InsertCrossObjectError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25, __c0, 25) as any as S.Schema<PostCrossObjectInsertRequest>,
+  input: __S(25, __c0, 25) as any as S.Schema<InsertCrossObjectRequest>,
   output: __S(28, __c0, 28) as any as S.Schema<CrossObjectInsertResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PostCrossObjectInsert",
+  span: "InsertCrossObject",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -661,7 +660,7 @@ function __c0(j: number): any {
           events: S.optional(S.NullOr(__S(13, __c0, 13))),
           feedback: S.optional(S.NullOr(__S(16, __c0, 16))),
         }),
-      ).annotate({ identifier: "PostCrossObjectInsertRequestExperimentValue" });
+      ).annotate({ identifier: "InsertCrossObjectRequestExperimentValue" });
     case 18:
       return S.Record(S.String, __S(17, __c0, 17));
     case 19:
@@ -705,7 +704,7 @@ function __c0(j: number): any {
           events: S.optional(S.NullOr(__S(20, __c0, 20))),
           feedback: S.optional(S.NullOr(__S(22, __c0, 22))),
         }),
-      ).annotate({ identifier: "PostCrossObjectInsertRequestDatasetValue" });
+      ).annotate({ identifier: "InsertCrossObjectRequestDatasetValue" });
     case 24:
       return S.Record(S.String, __S(23, __c0, 23));
     case 25:
@@ -715,7 +714,7 @@ function __c0(j: number): any {
           dataset: S.optional(S.NullOr(__S(24, __c0, 24))),
           project_logs: S.optional(S.NullOr(__S(18, __c0, 18))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/insert", code: 200 })),
-      ).annotate({ identifier: "PostCrossObjectInsertRequest" });
+      ).annotate({ identifier: "InsertCrossObjectRequest" });
     case 26:
       return S.suspend(() =>
         S.Struct({

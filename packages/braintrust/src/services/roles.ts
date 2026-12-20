@@ -146,10 +146,14 @@ export interface DeleteRoleRequest {
   /** Role id */
   role_id: string;
 }
+export interface GetRoleRequest {
+  /** Role id */
+  role_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetRoleRequest {
+export interface ListRolesRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -164,29 +168,25 @@ export interface GetRoleRequest {
   org_name?: string | undefined;
 }
 /** A list of role objects */
-export type GetRoleResponseObjectsList = Array<Role>;
-export interface GetRoleResponse {
+export type ListRolesResponseObjectsList = Array<Role>;
+export interface ListRolesResponse {
   /** A list of role objects */
-  objects: GetRoleResponseObjectsList;
+  objects: ListRolesResponseObjectsList;
 }
-export interface GetRoleByRoleIdRequest {
-  /** Role id */
-  role_id: string;
-}
-export type PutRoleRequestMemberPermissionsItem = CreateRoleRequestMemberPermissionsItem;
+export type ReplaceRoleRequestMemberPermissionsItem = CreateRoleRequestMemberPermissionsItem;
 /** (permission, restrict_object_type) tuples which belong to this role */
-export type PutRoleRequestMemberPermissionsList = Array<CreateRoleRequestMemberPermissionsItem>;
+export type ReplaceRoleRequestMemberPermissionsList = Array<CreateRoleRequestMemberPermissionsItem>;
 /** Ids of the roles this role inherits from An inheriting role has all the permissions contained in its member roles, as well as all of their inherited permissions */
-export type PutRoleRequestMemberRolesList = Array<string>;
-export interface PutRoleRequest {
+export type ReplaceRoleRequestMemberRolesList = Array<string>;
+export interface ReplaceRoleRequest {
   /** Name of the role */
   name: string;
   /** Textual description of the role */
   description?: string | null | undefined;
   /** (permission, restrict_object_type) tuples which belong to this role */
-  member_permissions?: PutRoleRequestMemberPermissionsList | null | undefined;
+  member_permissions?: ReplaceRoleRequestMemberPermissionsList | null | undefined;
   /** Ids of the roles this role inherits from An inheriting role has all the permissions contained in its member roles, as well as all of their inherited permissions */
-  member_roles?: PutRoleRequestMemberRolesList | null | undefined;
+  member_roles?: ReplaceRoleRequestMemberRolesList | null | undefined;
   /** For nearly all users, this parameter should be unnecessary. But in the rare case that your API key belongs to multiple organizations, you may specify the name of the organization the role belongs in. */
   org_name?: string | null | undefined;
 }
@@ -255,23 +255,37 @@ export const deleteRole: API.OperationMethod<
 }));
 
 export type GetRoleError = BadRequest | Forbidden | BraintrustOpError;
-/** List roles List out all roles. The roles are sorted by creation date, with the most recently-created roles coming first */
-export const getRole: API.PaginatedOperationMethod<
-  GetRoleRequest,
-  GetRoleResponse,
-  GetRoleError,
-  BraintrustOpContext,
-  Role
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(13, __c3, 1) as any as S.Schema<GetRoleRequest>,
-    output: __S(15, __c3, 3) as any as S.Schema<GetRoleResponse>,
+/** Get role Get a role object by its id */
+export const getRole: API.OperationMethod<GetRoleRequest, Role, GetRoleError, BraintrustOpContext> =
+  /*@__PURE__*/ API.make(() => ({
+    input: __S(12, __c3, 0) as any as S.Schema<GetRoleRequest>,
+    output: __S(7, __c1, 3) as any as S.Schema<Role>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "GetRole",
+  }));
+
+export type ListRolesError = BadRequest | Forbidden | BraintrustOpError;
+/** List roles List out all roles. The roles are sorted by creation date, with the most recently-created roles coming first */
+export const listRoles: API.PaginatedOperationMethod<
+  ListRolesRequest,
+  ListRolesResponse,
+  ListRolesError,
+  BraintrustOpContext,
+  Role
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(17, __c4, 1) as any as S.Schema<ListRolesRequest>,
+    output: __S(19, __c4, 3) as any as S.Schema<ListRolesResponse>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: BraintrustServiceErrors,
+    protocol: BraintrustProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListRoles",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -283,37 +297,23 @@ export const getRole: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetRoleByRoleIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get role Get a role object by its id */
-export const getRoleByRoleId: API.OperationMethod<
-  GetRoleByRoleIdRequest,
+export type ReplaceRoleError = BadRequest | Forbidden | BraintrustOpError;
+/** Create or replace role Create or replace role. If there is an existing role with the same name as the one specified in the request, will replace the existing role with the provided fields */
+export const replaceRole: API.OperationMethod<
+  ReplaceRoleRequest,
   Role,
-  GetRoleByRoleIdError,
+  ReplaceRoleError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetRoleByRoleIdRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<ReplaceRoleRequest>,
   output: __S(7, __c1, 3) as any as S.Schema<Role>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetRoleByRoleId",
+  span: "ReplaceRole",
 }));
-
-export type PutRoleError = BadRequest | Forbidden | BraintrustOpError;
-/** Create or replace role Create or replace role. If there is an existing role with the same name as the one specified in the request, will replace the existing role with the provided fields */
-export const putRole: API.OperationMethod<PutRoleRequest, Role, PutRoleError, BraintrustOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(20, __c5, 0) as any as S.Schema<PutRoleRequest>,
-    output: __S(7, __c1, 3) as any as S.Schema<Role>,
-    errors: [BadRequest, Forbidden],
-    serviceErrors: BraintrustServiceErrors,
-    protocol: BraintrustProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "PutRole",
-  }));
 
 export type UpdateRoleError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update role Partially update a role object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
@@ -390,6 +390,16 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          role_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/role/{role_id}", code: 200 })),
+      ).annotate({ identifier: "GetRoleRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.Union([S.String, __S(6, __c1, 2)]);
     case 1:
       return S.suspend(() =>
@@ -397,29 +407,19 @@ function __c3(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(12, __c3, 0).pipe(T.Query())),
+          ids: S.optional(__S(16, __c4, 0).pipe(T.Query())),
           role_name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/role", code: 200 })),
-      ).annotate({ identifier: "GetRoleRequest" });
+      ).annotate({ identifier: "ListRolesRequest" });
     case 2:
       return S.Array(__S(7, __c1, 3));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(14, __c3, 2),
+          objects: __S(18, __c4, 2),
         }),
-      ).annotate({ identifier: "GetRoleResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          role_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/role/{role_id}", code: 200 })),
-      ).annotate({ identifier: "GetRoleByRoleIdRequest" });
+      ).annotate({ identifier: "ListRolesResponse" });
   }
 }
 function __c5(j: number): any {
@@ -433,7 +433,7 @@ function __c5(j: number): any {
           member_roles: S.optional(S.NullOr(__S(6, __c1, 2))),
           org_name: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/role", code: 200 })),
-      ).annotate({ identifier: "PutRoleRequest" });
+      ).annotate({ identifier: "ReplaceRoleRequest" });
   }
 }
 function __c6(j: number): any {

@@ -1264,12 +1264,43 @@ export interface Function {
   /** JSON schema for the function's parameters and return type */
   function_schema?: CreateFunctionRequestFunctionSchema | null | undefined;
 }
+export interface DeleteFunctionRequest {
+  /** Function id */
+  function_id: string;
+}
+/** The deletion record `DELETE /v1/function/{id}` returns. It carries no `name`, `prompt_data` or `function_data`. */
+export interface DeleteFunctionResponse {
+  /** Unique identifier for the deleted function */
+  id: string;
+  /** The transaction id of the delete */
+  _xact_id: string;
+  /** Unique identifier for the project that the function belonged under */
+  project_id: string;
+  /** A literal 'p' which identifies the object as a project prompt or function */
+  log_id: FunctionLogId;
+  /** Unique identifier for the organization */
+  org_id: string;
+  /** Slug of the deleted function */
+  slug: string;
+  /** When the delete was recorded */
+  created: string;
+  /** Always true: the record marks the object deleted */
+  _object_delete: boolean;
+}
+export interface GetFunctionRequest {
+  /** Function id */
+  function_id: string;
+  /** Retrieve prompt at a specific version. The version id can either be a transaction id (e.g. '1000192656880881099') or a version identifier (e.g. '81cd05ee665fdfb3'). */
+  version?: string | undefined;
+  /** Filter by environment slug. Cannot be used together with `version`. For `GET /v1/prompt`, return prompts associated with the environment at their assigned versions. Pagination applies to the matching prompts. */
+  environment?: string | undefined;
+}
 /** Any relevant metadata to log on the span. For prompts, this is available as the `metadata` template variable. For code functions, this is passed through hooks and is not added to `input`. */
-export type CreateFunctionInvokeRequestMetadataMap = { [key: string]: unknown | undefined };
+export type InvokeFunctionRequestMetadataMap = { [key: string]: unknown | undefined };
 /** Any relevant tags to log on the span. */
-export type CreateFunctionInvokeRequestTagsList = Array<string>;
+export type InvokeFunctionRequestTagsList = Array<string>;
 /** If the function is an LLM, additional messages to pass along to it */
-export type CreateFunctionInvokeRequestMessagesList = Array<ChatCompletionMessageParam>;
+export type InvokeFunctionRequestMessagesList = Array<ChatCompletionMessageParam>;
 export type InvokeParentCase0ObjectType = "project_logs" | "experiment" | "playground_logs";
 /** Identifiers for the row to log a subspan under */
 export interface InvokeParentCase0RowIds {
@@ -1296,17 +1327,17 @@ export interface InvokeParentCase0 {
 export type InvokeParent = InvokeParentCase0 | string;
 /** The mode format of the returned value (defaults to 'auto') */
 export type StreamingMode = "auto" | "parallel" | "json" | "text";
-export interface CreateFunctionInvokeRequestMcpAuthValue {
+export interface InvokeFunctionRequestMcpAuthValue {
   /** The OAuth token to use */
   oauth_token?: Redacted.Redacted<string> | undefined;
 }
 /** Map of MCP server URL to auth credentials */
-export type CreateFunctionInvokeRequestMcpAuthMap = {
-  [key: string]: CreateFunctionInvokeRequestMcpAuthValue | undefined;
+export type InvokeFunctionRequestMcpAuthMap = {
+  [key: string]: InvokeFunctionRequestMcpAuthValue | undefined;
 };
 /** Partial function definition to merge with the function being invoked. Fields are validated against the function type's schema at runtime. For facets: { preprocessor?, prompt?, model? }. For prompts: { model?, ... }. */
-export type CreateFunctionInvokeRequestOverridesMap = { [key: string]: unknown | undefined };
-export interface CreateFunctionInvokeRequest {
+export type InvokeFunctionRequestOverridesMap = { [key: string]: unknown | undefined };
+export interface InvokeFunctionRequest {
   /** Function id */
   function_id: string;
   /** A label identifying the caller, used to attribute usage */
@@ -1318,68 +1349,45 @@ export interface CreateFunctionInvokeRequest {
   /** The expected output of the function */
   expected?: unknown | undefined;
   /** Any relevant metadata to log on the span. For prompts, this is available as the `metadata` template variable. For code functions, this is passed through hooks and is not added to `input`. */
-  metadata?: CreateFunctionInvokeRequestMetadataMap | null | undefined;
+  metadata?: InvokeFunctionRequestMetadataMap | null | undefined;
   /** Any relevant tags to log on the span. */
-  tags?: CreateFunctionInvokeRequestTagsList | null | undefined;
+  tags?: InvokeFunctionRequestTagsList | null | undefined;
   /** If the function is an LLM, additional messages to pass along to it */
-  messages?: CreateFunctionInvokeRequestMessagesList | undefined;
+  messages?: InvokeFunctionRequestMessagesList | undefined;
   parent?: InvokeParent | undefined;
-  /** Stream the result as Server-Sent Events instead of one JSON body. Only `createFunctionInvoke.stream(input)` sends it, and emits each `CreateFunctionInvokeStreamEvent` as it arrives; the plain call's input leaves it out. */
+  /** Stream the result as Server-Sent Events instead of one JSON body. Only `invokeFunction.stream(input)` sends it, and emits each `InvokeFunctionStreamEvent` as it arrives; the plain call's input leaves it out. */
   stream?: boolean | null | undefined;
   mode?: StreamingMode | (string & {}) | null | undefined;
   /** If true, throw an error if one of the variables in the prompt is not present in the input */
   strict?: boolean | null | undefined;
   /** Map of MCP server URL to auth credentials */
-  mcp_auth?: CreateFunctionInvokeRequestMcpAuthMap | undefined;
+  mcp_auth?: InvokeFunctionRequestMcpAuthMap | undefined;
   /** Partial function definition to merge with the function being invoked. Fields are validated against the function type's schema at runtime. For facets: { preprocessor?, prompt?, model? }. For prompts: { model?, ... }. */
-  overrides?: CreateFunctionInvokeRequestOverridesMap | null | undefined;
+  overrides?: InvokeFunctionRequestOverridesMap | null | undefined;
   /** Name of the AI provider secret to pin this invocation to. */
   endpoint_name?: string | null | undefined;
   /** The version of the function */
   version?: string | undefined;
 }
-export type CreateFunctionInvokeResponse = unknown;
+export type InvokeFunctionResponse = unknown;
 /** The event names an invoke stream carries (`start`, `done` and `error` are handled by the framing) */
-export type CreateFunctionInvokeStreamEventName =
+export type InvokeFunctionStreamEventName =
   | "text_delta"
   | "reasoning_delta"
   | "json_delta"
   | "console"
   | "progress";
 /** One Server-Sent Event of a streamed invoke */
-export interface CreateFunctionInvokeStreamEvent {
+export interface InvokeFunctionStreamEvent {
   /** The event's name */
-  event: CreateFunctionInvokeStreamEventName;
+  event: InvokeFunctionStreamEventName;
   /** The event's data: a string for `text_delta` and `reasoning_delta` (a chunk of text), a string for `json_delta` (the raw text of a fragment of the function's JSON result; concatenate them and parse the whole), `{ stream, message }` for `console`, a progress record for `progress` */
   data: unknown;
-}
-export interface DeleteFunctionRequest {
-  /** Function id */
-  function_id: string;
-}
-/** The deletion record `DELETE /v1/function/{id}` returns. It carries no `name`, `prompt_data` or `function_data`. */
-export interface DeleteFunctionResponse {
-  /** Unique identifier for the deleted function */
-  id: string;
-  /** The transaction id of the delete */
-  _xact_id: string;
-  /** Unique identifier for the project that the function belonged under */
-  project_id: string;
-  /** A literal 'p' which identifies the object as a project prompt or function */
-  log_id: FunctionLogId;
-  /** Unique identifier for the organization */
-  org_id: string;
-  /** Slug of the deleted function */
-  slug: string;
-  /** When the delete was recorded */
-  created: string;
-  /** Always true: the record marks the object deleted */
-  _object_delete: boolean;
 }
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetFunctionRequest {
+export interface ListFunctionsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -1404,25 +1412,17 @@ export interface GetFunctionRequest {
   org_name?: string | undefined;
 }
 /** A list of function objects */
-export type GetFunctionResponseObjectsList = Array<Function>;
-export interface GetFunctionResponse {
+export type ListFunctionsResponseObjectsList = Array<Function>;
+export interface ListFunctionsResponse {
   /** A list of function objects */
-  objects: GetFunctionResponseObjectsList;
-}
-export interface GetFunctionByFunctionIdRequest {
-  /** Function id */
-  function_id: string;
-  /** Retrieve prompt at a specific version. The version id can either be a transaction id (e.g. '1000192656880881099') or a version identifier (e.g. '81cd05ee665fdfb3'). */
-  version?: string | undefined;
-  /** Filter by environment slug. Cannot be used together with `version`. For `GET /v1/prompt`, return prompts associated with the environment at their assigned versions. Pagination applies to the matching prompts. */
-  environment?: string | undefined;
+  objects: ListFunctionsResponseObjectsList;
 }
 /** A list of tags for the prompt */
-export type PutFunctionRequestTagsList = Array<string>;
-export type PutFunctionRequestOrigin = CreateFunctionRequestOrigin;
+export type ReplaceFunctionRequestTagsList = Array<string>;
+export type ReplaceFunctionRequestOrigin = CreateFunctionRequestOrigin;
 /** JSON schema for the function's parameters and return type */
-export type PutFunctionRequestFunctionSchema = CreateFunctionRequestFunctionSchema;
-export interface PutFunctionRequest {
+export type ReplaceFunctionRequestFunctionSchema = CreateFunctionRequestFunctionSchema;
+export interface ReplaceFunctionRequest {
   /** Unique identifier for the project that the prompt belongs under */
   project_id: string;
   /** Name of the prompt */
@@ -1433,7 +1433,7 @@ export interface PutFunctionRequest {
   description?: string | null | undefined;
   prompt_data?: PromptDataNullish | null | undefined;
   /** A list of tags for the prompt */
-  tags?: PutFunctionRequestTagsList | null | undefined;
+  tags?: ReplaceFunctionRequestTagsList | null | undefined;
   function_type?: FunctionTypeEnumNullish | (string & {}) | null | undefined;
   function_data: FunctionData;
   origin?: CreateFunctionRequestOrigin | null | undefined;
@@ -1784,28 +1784,6 @@ export const createFunction: API.OperationMethod<
   span: "CreateFunction",
 }));
 
-export type CreateFunctionInvokeError = BraintrustOpError;
-/** Invoke function Run the specified function with the provided input and return its result. Use `version` to select a specific function version, `parent` to attach the call to a trace, and `stream` to receive results in the Braintrust SSE format. */
-export const createFunctionInvoke: API.StreamableOperationMethod<
-  Omit<CreateFunctionInvokeRequest, "stream">,
-  CreateFunctionInvokeResponse,
-  CreateFunctionInvokeError,
-  BraintrustOpContext,
-  CreateFunctionInvokeStreamEvent
-> = /*@__PURE__*/ API.makeStreamable(() => ({
-  input: __S(197, __c6, 5) as any as S.Schema<CreateFunctionInvokeRequest>,
-  output: __S(198, __c6, 6) as any as S.Schema<CreateFunctionInvokeResponse>,
-  errors: [],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  framing: T.sse,
-  items: __S(199, __c6, 7),
-  streamInput: { stream: true },
-  telemetry: TELEMETRY,
-  span: "CreateFunctionInvoke",
-})) as any;
-
 export type DeleteFunctionError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete function Delete a function object by its id */
 export const deleteFunction: API.OperationMethod<
@@ -1814,8 +1792,8 @@ export const deleteFunction: API.OperationMethod<
   DeleteFunctionError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<DeleteFunctionRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<DeleteFunctionResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<DeleteFunctionRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<DeleteFunctionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1825,23 +1803,63 @@ export const deleteFunction: API.OperationMethod<
 }));
 
 export type GetFunctionError = BadRequest | Forbidden | BraintrustOpError;
-/** List functions List out all functions. The functions are sorted by creation date, with the most recently-created functions coming first */
-export const getFunction: API.PaginatedOperationMethod<
+/** Get function Get a function object by its id */
+export const getFunction: API.OperationMethod<
   GetFunctionRequest,
-  GetFunctionResponse,
+  Function,
   GetFunctionError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c7, 0) as any as S.Schema<GetFunctionRequest>,
+  output: __S(166, __c5, 6) as any as S.Schema<Function>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetFunction",
+}));
+
+export type InvokeFunctionError = BraintrustOpError;
+/** Invoke function Run the specified function with the provided input and return its result. Use `version` to select a specific function version, `parent` to attach the call to a trace, and `stream` to receive results in the Braintrust SSE format. */
+export const invokeFunction: API.StreamableOperationMethod<
+  Omit<InvokeFunctionRequest, "stream">,
+  InvokeFunctionResponse,
+  InvokeFunctionError,
+  BraintrustOpContext,
+  InvokeFunctionStreamEvent
+> = /*@__PURE__*/ API.makeStreamable(() => ({
+  input: __S(261, __c8, 5) as any as S.Schema<InvokeFunctionRequest>,
+  output: __S(262, __c8, 6) as any as S.Schema<InvokeFunctionResponse>,
+  errors: [],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  framing: T.sse,
+  items: __S(263, __c8, 7),
+  streamInput: { stream: true },
+  telemetry: TELEMETRY,
+  span: "InvokeFunction",
+})) as any;
+
+export type ListFunctionsError = BadRequest | Forbidden | BraintrustOpError;
+/** List functions List out all functions. The functions are sorted by creation date, with the most recently-created functions coming first */
+export const listFunctions: API.PaginatedOperationMethod<
+  ListFunctionsRequest,
+  ListFunctionsResponse,
+  ListFunctionsError,
   BraintrustOpContext,
   Function
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(257, __c8, 1) as any as S.Schema<GetFunctionRequest>,
-    output: __S(259, __c8, 3) as any as S.Schema<GetFunctionResponse>,
+    input: __S(289, __c9, 1) as any as S.Schema<ListFunctionsRequest>,
+    output: __S(291, __c9, 3) as any as S.Schema<ListFunctionsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetFunction",
+    span: "ListFunctions",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -1853,40 +1871,22 @@ export const getFunction: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetFunctionByFunctionIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get function Get a function object by its id */
-export const getFunctionByFunctionId: API.OperationMethod<
-  GetFunctionByFunctionIdRequest,
-  Function,
-  GetFunctionByFunctionIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetFunctionByFunctionIdRequest>,
-  output: __S(166, __c5, 6) as any as S.Schema<Function>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetFunctionByFunctionId",
-}));
-
-export type PutFunctionError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceFunctionError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace function Create or replace function. If there is an existing function in the project with the same slug as the one specified in the request, a new version of the function will be appended and returned */
-export const putFunction: API.OperationMethod<
-  PutFunctionRequest,
+export const replaceFunction: API.OperationMethod<
+  ReplaceFunctionRequest,
   Function,
-  PutFunctionError,
+  ReplaceFunctionError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<PutFunctionRequest>,
+  input: __S(320, __c10, 0) as any as S.Schema<ReplaceFunctionRequest>,
   output: __S(166, __c5, 6) as any as S.Schema<Function>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutFunction",
+  span: "ReplaceFunction",
 }));
 
 export type UpdateFunctionError = BadRequest | Forbidden | BraintrustOpError;
@@ -2864,69 +2864,6 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          span_id: S.String,
-          root_span_id: S.String,
-        }),
-      ).annotate({ identifier: "InvokeParentCase0RowIds" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object_type: S.String,
-          object_id: S.String,
-          row_ids: S.optional(S.NullOr(__S(192, __c6, 0))),
-          propagated_event: S.optional(S.NullOr(__S(59, __c1, 27))),
-        }),
-      ).annotate({ identifier: "InvokeParentCase0" });
-    case 2:
-      return S.Union([__S(193, __c6, 1), S.String]);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          oauth_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "CreateFunctionInvokeRequestMcpAuthValue" });
-    case 4:
-      return S.Record(S.String, __S(195, __c6, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          function_id: S.String.pipe(T.Label()),
-          request_source: S.optional(S.String),
-          input: S.optional(S.Unknown),
-          input_is_row: S.optional(S.Boolean),
-          expected: S.optional(S.Unknown),
-          metadata: S.optional(S.NullOr(__S(59, __c1, 27))),
-          tags: S.optional(S.NullOr(__S(60, __c1, 28))),
-          messages: S.optional(__S(58, __c1, 26)),
-          parent: S.optional(__S(194, __c6, 2)),
-          stream: S.optional(S.NullOr(S.Boolean)),
-          mode: S.optional(S.NullOr(S.String)),
-          strict: S.optional(S.NullOr(S.Boolean)),
-          mcp_auth: S.optional(__S(196, __c6, 4)),
-          overrides: S.optional(S.NullOr(__S(59, __c1, 27))),
-          endpoint_name: S.optional(S.NullOr(S.String)),
-          version: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/function/{function_id}/invoke", code: 200 })),
-      ).annotate({ identifier: "CreateFunctionInvokeRequest" });
-    case 6:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreateFunctionInvokeResponse",
-      });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          event: S.String,
-          data: S.Unknown,
-        }),
-      ).annotate({ identifier: "CreateFunctionInvokeStreamEvent" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           function_id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/function/{function_id}", code: 200 })),
       ).annotate({ identifier: "DeleteFunctionRequest" });
@@ -2945,7 +2882,82 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteFunctionResponse" });
   }
 }
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          function_id: S.String.pipe(T.Label()),
+          version: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/function/{function_id}", code: 200 })),
+      ).annotate({ identifier: "GetFunctionRequest" });
+  }
+}
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          span_id: S.String,
+          root_span_id: S.String,
+        }),
+      ).annotate({ identifier: "InvokeParentCase0RowIds" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object_type: S.String,
+          object_id: S.String,
+          row_ids: S.optional(S.NullOr(__S(256, __c8, 0))),
+          propagated_event: S.optional(S.NullOr(__S(59, __c1, 27))),
+        }),
+      ).annotate({ identifier: "InvokeParentCase0" });
+    case 2:
+      return S.Union([__S(257, __c8, 1), S.String]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          oauth_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "InvokeFunctionRequestMcpAuthValue" });
+    case 4:
+      return S.Record(S.String, __S(259, __c8, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          function_id: S.String.pipe(T.Label()),
+          request_source: S.optional(S.String),
+          input: S.optional(S.Unknown),
+          input_is_row: S.optional(S.Boolean),
+          expected: S.optional(S.Unknown),
+          metadata: S.optional(S.NullOr(__S(59, __c1, 27))),
+          tags: S.optional(S.NullOr(__S(60, __c1, 28))),
+          messages: S.optional(__S(58, __c1, 26)),
+          parent: S.optional(__S(258, __c8, 2)),
+          stream: S.optional(S.NullOr(S.Boolean)),
+          mode: S.optional(S.NullOr(S.String)),
+          strict: S.optional(S.NullOr(S.Boolean)),
+          mcp_auth: S.optional(__S(260, __c8, 4)),
+          overrides: S.optional(S.NullOr(__S(59, __c1, 27))),
+          endpoint_name: S.optional(S.NullOr(S.String)),
+          version: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/function/{function_id}/invoke", code: 200 })),
+      ).annotate({ identifier: "InvokeFunctionRequest" });
+    case 6:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "InvokeFunctionResponse",
+      });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          event: S.String,
+          data: S.Unknown,
+        }),
+      ).annotate({ identifier: "InvokeFunctionStreamEvent" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Union([S.String, __S(60, __c1, 28)]);
@@ -2955,7 +2967,7 @@ function __c8(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(256, __c8, 0).pipe(T.Query())),
+          ids: S.optional(__S(288, __c9, 0).pipe(T.Query())),
           function_name: S.optional(S.String.pipe(T.Query())),
           project_name: S.optional(S.String.pipe(T.Query())),
           project_id: S.optional(S.String.pipe(T.Query())),
@@ -2964,27 +2976,15 @@ function __c8(j: number): any {
           environment: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/function", code: 200 })),
-      ).annotate({ identifier: "GetFunctionRequest" });
+      ).annotate({ identifier: "ListFunctionsRequest" });
     case 2:
       return S.Array(__S(166, __c5, 6));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(258, __c8, 2),
+          objects: __S(290, __c9, 2),
         }),
-      ).annotate({ identifier: "GetFunctionResponse" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          function_id: S.String.pipe(T.Label()),
-          version: S.optional(S.String.pipe(T.Query())),
-          environment: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/function/{function_id}", code: 200 })),
-      ).annotate({ identifier: "GetFunctionByFunctionIdRequest" });
+      ).annotate({ identifier: "ListFunctionsResponse" });
   }
 }
 function __c10(j: number): any {
@@ -3003,7 +3003,7 @@ function __c10(j: number): any {
           origin: S.optional(S.NullOr(__S(164, __c5, 4))),
           function_schema: S.optional(S.NullOr(__S(165, __c5, 5))),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/function", code: 200 })),
-      ).annotate({ identifier: "PutFunctionRequest" });
+      ).annotate({ identifier: "ReplaceFunctionRequest" });
   }
 }
 function __c11(j: number): any {

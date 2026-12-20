@@ -97,12 +97,16 @@ export interface AISecret {
   preview_secret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface DeleteAiSecretRequest {
+  /** AiSecret id */
+  ai_secret_id: string;
+}
+export interface FindAndDeleteAiSecretRequest {
   /** Name of the AI secret */
   name: string;
   /** For nearly all users, this parameter should be unnecessary. But in the rare case that your API key belongs to multiple organizations, you may specify the name of the organization the AI Secret belongs in. */
   org_name?: string | null | undefined;
 }
-export interface DeleteAiSecretByAiSecretIdRequest {
+export interface GetAiSecretRequest {
   /** AiSecret id */
   ai_secret_id: string;
 }
@@ -111,7 +115,7 @@ export type IdsCase1List = Array<string>;
 export type Ids = string | IdsCase1List;
 export type AISecretTypeCase1List = Array<string>;
 export type AISecretType = string | AISecretTypeCase1List;
-export interface GetAiSecretRequest {
+export interface ListAiSecretsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -127,21 +131,17 @@ export interface GetAiSecretRequest {
   ai_secret_type?: AISecretType | undefined;
 }
 /** A list of AI secret objects */
-export type GetAiSecretResponseObjectsList = Array<AISecret>;
-export interface GetAiSecretResponse {
+export type ListAiSecretsResponseObjectsList = Array<AISecret>;
+export interface ListAiSecretsResponse {
   /** A list of AI secret objects */
-  objects: GetAiSecretResponseObjectsList;
+  objects: ListAiSecretsResponseObjectsList;
 }
-export interface GetAiSecretByAiSecretIdRequest {
-  /** AiSecret id */
-  ai_secret_id: string;
-}
-export type PutAiSecretRequestMetadataMap = { [key: string]: unknown | undefined };
-export interface PutAiSecretRequest {
+export type ReplaceAiSecretRequestMetadataMap = { [key: string]: unknown | undefined };
+export interface ReplaceAiSecretRequest {
   /** Name of the AI secret */
   name: string;
   type?: string | null | undefined;
-  metadata?: PutAiSecretRequestMetadataMap | null | undefined;
+  metadata?: ReplaceAiSecretRequestMetadataMap | null | undefined;
   /** Secret value. If omitted in a PUT request, the existing secret value will be left intact, not replaced with null. */
   secret?: Redacted.Redacted<string> | null | undefined;
   /** For nearly all users, this parameter should be unnecessary. But in the rare case that your API key belongs to multiple organizations, you may specify the name of the organization the AI Secret belongs in. */
@@ -176,7 +176,7 @@ export const createAiSecret: API.OperationMethod<
 }));
 
 export type DeleteAiSecretError = BadRequest | Forbidden | BraintrustOpError;
-/** Delete single AI secret Delete a single AI secret */
+/** Delete AI secret Delete an AI secret object by its id */
 export const deleteAiSecret: API.OperationMethod<
   DeleteAiSecretRequest,
   AISecret,
@@ -193,42 +193,60 @@ export const deleteAiSecret: API.OperationMethod<
   span: "DeleteAiSecret",
 }));
 
-export type DeleteAiSecretByAiSecretIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Delete AI secret Delete an AI secret object by its id */
-export const deleteAiSecretByAiSecretId: API.OperationMethod<
-  DeleteAiSecretByAiSecretIdRequest,
+export type FindAndDeleteAiSecretError = BadRequest | Forbidden | BraintrustOpError;
+/** Delete single AI secret Delete a single AI secret */
+export const findAndDeleteAiSecret: API.OperationMethod<
+  FindAndDeleteAiSecretRequest,
   AISecret,
-  DeleteAiSecretByAiSecretIdError,
+  FindAndDeleteAiSecretError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteAiSecretByAiSecretIdRequest>,
+  input: __S(24, __c3, 0) as any as S.Schema<FindAndDeleteAiSecretRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteAiSecretByAiSecretId",
+  span: "FindAndDeleteAiSecret",
 }));
 
 export type GetAiSecretError = BadRequest | Forbidden | BraintrustOpError;
-/** List AI secrets List out all AI secrets. The AI secrets are sorted by creation date, with the most recently-created AI secrets coming first */
-export const getAiSecret: API.PaginatedOperationMethod<
+/** Get AI secret Get an AI secret object by its id */
+export const getAiSecret: API.OperationMethod<
   GetAiSecretRequest,
-  GetAiSecretResponse,
+  AISecret,
   GetAiSecretError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<GetAiSecretRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAiSecret",
+}));
+
+export type ListAiSecretsError = BadRequest | Forbidden | BraintrustOpError;
+/** List AI secrets List out all AI secrets. The AI secrets are sorted by creation date, with the most recently-created AI secrets coming first */
+export const listAiSecrets: API.PaginatedOperationMethod<
+  ListAiSecretsRequest,
+  ListAiSecretsResponse,
+  ListAiSecretsError,
   BraintrustOpContext,
   AISecret
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(34, __c4, 2) as any as S.Schema<GetAiSecretRequest>,
-    output: __S(36, __c4, 4) as any as S.Schema<GetAiSecretResponse>,
+    input: __S(42, __c5, 2) as any as S.Schema<ListAiSecretsRequest>,
+    output: __S(44, __c5, 4) as any as S.Schema<ListAiSecretsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetAiSecret",
+    span: "ListAiSecrets",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -240,40 +258,22 @@ export const getAiSecret: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetAiSecretByAiSecretIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get AI secret Get an AI secret object by its id */
-export const getAiSecretByAiSecretId: API.OperationMethod<
-  GetAiSecretByAiSecretIdRequest,
-  AISecret,
-  GetAiSecretByAiSecretIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetAiSecretByAiSecretIdRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetAiSecretByAiSecretId",
-}));
-
-export type PutAiSecretError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceAiSecretError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace AI secret Create or replace AI secret. If there is an existing AI secret with the same name as the one specified in the request, will replace the existing AI secret with the provided fields */
-export const putAiSecret: API.OperationMethod<
-  PutAiSecretRequest,
+export const replaceAiSecret: API.OperationMethod<
+  ReplaceAiSecretRequest,
   AISecret,
-  PutAiSecretError,
+  ReplaceAiSecretError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<PutAiSecretRequest>,
+  input: __S(48, __c6, 0) as any as S.Schema<ReplaceAiSecretRequest>,
   output: __S(9, __c1, 1) as any as S.Schema<AISecret>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutAiSecret",
+  span: "ReplaceAiSecret",
 }));
 
 export type UpdateAiSecretError = BadRequest | Forbidden | BraintrustOpError;
@@ -335,9 +335,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          org_name: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/ai_secret", code: 200 })),
+          ai_secret_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/ai_secret/{ai_secret_id}", code: 200 })),
       ).annotate({ identifier: "DeleteAiSecretRequest" });
   }
 }
@@ -346,47 +345,48 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ai_secret_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/ai_secret/{ai_secret_id}", code: 200 })),
-      ).annotate({ identifier: "DeleteAiSecretByAiSecretIdRequest" });
+          name: S.String,
+          org_name: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/ai_secret", code: 200 })),
+      ).annotate({ identifier: "FindAndDeleteAiSecretRequest" });
   }
 }
 function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.Union([S.String, __S(32, __c4, 0)]);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(33, __c4, 1).pipe(T.Query())),
-          ai_secret_name: S.optional(S.String.pipe(T.Query())),
-          org_name: S.optional(S.String.pipe(T.Query())),
-          ai_secret_type: S.optional(__S(33, __c4, 1).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/ai_secret", code: 200 })),
-      ).annotate({ identifier: "GetAiSecretRequest" });
-    case 3:
-      return S.Array(__S(9, __c1, 1));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(35, __c4, 3),
-        }),
-      ).annotate({ identifier: "GetAiSecretResponse" });
-  }
-}
-function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ai_secret_id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/ai_secret/{ai_secret_id}", code: 200 })),
-      ).annotate({ identifier: "GetAiSecretByAiSecretIdRequest" });
+      ).annotate({ identifier: "GetAiSecretRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(40, __c5, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(41, __c5, 1).pipe(T.Query())),
+          ai_secret_name: S.optional(S.String.pipe(T.Query())),
+          org_name: S.optional(S.String.pipe(T.Query())),
+          ai_secret_type: S.optional(__S(41, __c5, 1).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/ai_secret", code: 200 })),
+      ).annotate({ identifier: "ListAiSecretsRequest" });
+    case 3:
+      return S.Array(__S(9, __c1, 1));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(43, __c5, 3),
+        }),
+      ).annotate({ identifier: "ListAiSecretsResponse" });
   }
 }
 function __c6(j: number): any {
@@ -400,7 +400,7 @@ function __c6(j: number): any {
           secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           org_name: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/ai_secret", code: 200 })),
-      ).annotate({ identifier: "PutAiSecretRequest" });
+      ).annotate({ identifier: "ReplaceAiSecretRequest" });
   }
 }
 function __c7(j: number): any {

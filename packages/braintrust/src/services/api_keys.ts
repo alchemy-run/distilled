@@ -91,10 +91,14 @@ export interface ApiKey {
   /** Date at which the API key expires. If null, the key never expires. */
   expires_at?: string | null | undefined;
 }
+export interface GetApiKeyRequest {
+  /** ApiKey id */
+  api_key_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetApiKeyRequest {
+export interface ListApiKeysRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -109,14 +113,10 @@ export interface GetApiKeyRequest {
   org_name?: string | undefined;
 }
 /** A list of API key objects */
-export type GetApiKeyResponseObjectsList = Array<ApiKey>;
-export interface GetApiKeyResponse {
+export type ListApiKeysResponseObjectsList = Array<ApiKey>;
+export interface ListApiKeysResponse {
   /** A list of API key objects */
-  objects: GetApiKeyResponseObjectsList;
-}
-export interface GetApiKeyByApiKeyIdRequest {
-  /** ApiKey id */
-  api_key_id: string;
+  objects: ListApiKeysResponseObjectsList;
 }
 export type DeleteApiKeyError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete API key Delete an API key object by its id */
@@ -137,42 +137,42 @@ export const deleteApiKey: API.OperationMethod<
 }));
 
 export type GetApiKeyError = BadRequest | Forbidden | BraintrustOpError;
-/** List API keys List out all API keys. They are sorted by creation date, with the most recently-created keys coming first. To create new API keys, visit [**Settings > API keys**](https://www.braintrust.dev/app/~/configuration/org/api-keys) in the Braintrust UI. */
-export const getApiKey: API.PaginatedOperationMethod<
-  GetApiKeyRequest,
-  GetApiKeyResponse,
-  GetApiKeyError,
-  BraintrustOpContext,
-  ApiKey
-> = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(18, __c2, 2) as any as S.Schema<GetApiKeyRequest>,
-  output: __S(20, __c2, 4) as any as S.Schema<GetApiKeyResponse>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetApiKey",
-  pagination: { mode: "single", items: "objects" } as const,
-})) as any;
-
-export type GetApiKeyByApiKeyIdError = BadRequest | Forbidden | BraintrustOpError;
 /** Get API key Get an API key object by its id */
-export const getApiKeyByApiKeyId: API.OperationMethod<
-  GetApiKeyByApiKeyIdRequest,
+export const getApiKey: API.OperationMethod<
+  GetApiKeyRequest,
   ApiKey,
-  GetApiKeyByApiKeyIdError,
+  GetApiKeyError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetApiKeyByApiKeyIdRequest>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetApiKeyRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ApiKey>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetApiKeyByApiKeyId",
+  span: "GetApiKey",
 }));
+
+export type ListApiKeysError = BadRequest | Forbidden | BraintrustOpError;
+/** List API keys List out all API keys. They are sorted by creation date, with the most recently-created keys coming first. To create new API keys, visit [**Settings > API keys**](https://www.braintrust.dev/app/~/configuration/org/api-keys) in the Braintrust UI. */
+export const listApiKeys: API.PaginatedOperationMethod<
+  ListApiKeysRequest,
+  ListApiKeysResponse,
+  ListApiKeysError,
+  BraintrustOpContext,
+  ApiKey
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(26, __c3, 2) as any as S.Schema<ListApiKeysRequest>,
+  output: __S(28, __c3, 4) as any as S.Schema<ListApiKeysResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListApiKeys",
+  pagination: { mode: "single", items: "objects" } as const,
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -208,38 +208,38 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          api_key_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/api_key/{api_key_id}", code: 200 })),
+      ).annotate({ identifier: "GetApiKeyRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.String);
     case 1:
-      return S.Union([S.String, __S(16, __c2, 0)]);
+      return S.Union([S.String, __S(24, __c3, 0)]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(17, __c2, 1).pipe(T.Query())),
+          ids: S.optional(__S(25, __c3, 1).pipe(T.Query())),
           api_key_name: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/api_key", code: 200 })),
-      ).annotate({ identifier: "GetApiKeyRequest" });
+      ).annotate({ identifier: "ListApiKeysRequest" });
     case 3:
       return S.Array(__S(8, __c1, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(19, __c2, 3),
+          objects: __S(27, __c3, 3),
         }),
-      ).annotate({ identifier: "GetApiKeyResponse" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          api_key_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/api_key/{api_key_id}", code: 200 })),
-      ).annotate({ identifier: "GetApiKeyByApiKeyIdRequest" });
+      ).annotate({ identifier: "ListApiKeysResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

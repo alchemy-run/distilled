@@ -96,10 +96,14 @@ export interface DeleteProjectTagRequest {
   /** ProjectTag id */
   project_tag_id: string;
 }
+export interface GetProjectTagRequest {
+  /** ProjectTag id */
+  project_tag_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetProjectTagRequest {
+export interface ListProjectTagsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -118,16 +122,12 @@ export interface GetProjectTagRequest {
   org_name?: string | undefined;
 }
 /** A list of project tag objects */
-export type GetProjectTagResponseObjectsList = Array<ProjectTag>;
-export interface GetProjectTagResponse {
+export type ListProjectTagsResponseObjectsList = Array<ProjectTag>;
+export interface ListProjectTagsResponse {
   /** A list of project tag objects */
-  objects: GetProjectTagResponseObjectsList;
+  objects: ListProjectTagsResponseObjectsList;
 }
-export interface GetProjectTagByProjectTagIdRequest {
-  /** ProjectTag id */
-  project_tag_id: string;
-}
-export interface PutProjectTagRequest {
+export interface ReplaceProjectTagRequest {
   /** Unique identifier for the project that the project tag belongs under */
   project_id: string;
   /** Name of the project tag */
@@ -184,23 +184,41 @@ export const deleteProjectTag: API.OperationMethod<
 }));
 
 export type GetProjectTagError = BadRequest | Forbidden | BraintrustOpError;
-/** List project tags List out all project tags. The project tags are sorted by creation date, with the most recently-created project tags coming first */
-export const getProjectTag: API.PaginatedOperationMethod<
+/** Get project tag Get a project tag object by its id */
+export const getProjectTag: API.OperationMethod<
   GetProjectTagRequest,
-  GetProjectTagResponse,
+  ProjectTag,
   GetProjectTagError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<GetProjectTagRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<ProjectTag>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProjectTag",
+}));
+
+export type ListProjectTagsError = BadRequest | Forbidden | BraintrustOpError;
+/** List project tags List out all project tags. The project tags are sorted by creation date, with the most recently-created project tags coming first */
+export const listProjectTags: API.PaginatedOperationMethod<
+  ListProjectTagsRequest,
+  ListProjectTagsResponse,
+  ListProjectTagsError,
   BraintrustOpContext,
   ProjectTag
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(26, __c3, 2) as any as S.Schema<GetProjectTagRequest>,
-    output: __S(28, __c3, 4) as any as S.Schema<GetProjectTagResponse>,
+    input: __S(34, __c4, 2) as any as S.Schema<ListProjectTagsRequest>,
+    output: __S(36, __c4, 4) as any as S.Schema<ListProjectTagsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetProjectTag",
+    span: "ListProjectTags",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -212,40 +230,22 @@ export const getProjectTag: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetProjectTagByProjectTagIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get project tag Get a project tag object by its id */
-export const getProjectTagByProjectTagId: API.OperationMethod<
-  GetProjectTagByProjectTagIdRequest,
-  ProjectTag,
-  GetProjectTagByProjectTagIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetProjectTagByProjectTagIdRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<ProjectTag>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetProjectTagByProjectTagId",
-}));
-
-export type PutProjectTagError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceProjectTagError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace project tag Create or replace project tag. If there is an existing project tag in the project with the same name as the one specified in the request, will replace the existing project tag with the provided fields */
-export const putProjectTag: API.OperationMethod<
-  PutProjectTagRequest,
+export const replaceProjectTag: API.OperationMethod<
+  ReplaceProjectTagRequest,
   ProjectTag,
-  PutProjectTagError,
+  ReplaceProjectTagError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<PutProjectTagRequest>,
+  input: __S(40, __c5, 0) as any as S.Schema<ReplaceProjectTagRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ProjectTag>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutProjectTag",
+  span: "ReplaceProjectTag",
 }));
 
 export type UpdateProjectTagError = BadRequest | Forbidden | BraintrustOpError;
@@ -310,40 +310,40 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_tag_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/project_tag/{project_tag_id}", code: 200 })),
+      ).annotate({ identifier: "GetProjectTagRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.String);
     case 1:
-      return S.Union([S.String, __S(24, __c3, 0)]);
+      return S.Union([S.String, __S(32, __c4, 0)]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(25, __c3, 1).pipe(T.Query())),
+          ids: S.optional(__S(33, __c4, 1).pipe(T.Query())),
           project_tag_name: S.optional(S.String.pipe(T.Query())),
           project_name: S.optional(S.String.pipe(T.Query())),
           project_id: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/project_tag", code: 200 })),
-      ).annotate({ identifier: "GetProjectTagRequest" });
+      ).annotate({ identifier: "ListProjectTagsRequest" });
     case 3:
       return S.Array(__S(8, __c1, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(27, __c3, 3),
+          objects: __S(35, __c4, 3),
         }),
-      ).annotate({ identifier: "GetProjectTagResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_tag_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/project_tag/{project_tag_id}", code: 200 })),
-      ).annotate({ identifier: "GetProjectTagByProjectTagIdRequest" });
+      ).annotate({ identifier: "ListProjectTagsResponse" });
   }
 }
 function __c5(j: number): any {
@@ -356,7 +356,7 @@ function __c5(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           color: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/project_tag", code: 200 })),
-      ).annotate({ identifier: "PutProjectTagRequest" });
+      ).annotate({ identifier: "ReplaceProjectTagRequest" });
   }
 }
 function __c6(j: number): any {

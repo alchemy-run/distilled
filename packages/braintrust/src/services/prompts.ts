@@ -646,10 +646,18 @@ export interface DeletePromptResponse {
   /** Always true: the record marks the object deleted */
   _object_delete: boolean;
 }
+export interface GetPromptRequest {
+  /** Prompt id */
+  prompt_id: string;
+  /** Retrieve prompt at a specific version. The version id can either be a transaction id (e.g. '1000192656880881099') or a version identifier (e.g. '81cd05ee665fdfb3'). */
+  version?: string | undefined;
+  /** Filter by environment slug. Cannot be used together with `version`. For `GET /v1/prompt`, return prompts associated with the environment at their assigned versions. Pagination applies to the matching prompts. */
+  environment?: string | undefined;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetPromptRequest {
+export interface ListPromptsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -674,24 +682,16 @@ export interface GetPromptRequest {
   org_name?: string | undefined;
 }
 /** A list of prompt objects */
-export type GetPromptResponseObjectsList = Array<Prompt>;
-export interface GetPromptResponse {
+export type ListPromptsResponseObjectsList = Array<Prompt>;
+export interface ListPromptsResponse {
   /** A list of prompt objects */
-  objects: GetPromptResponseObjectsList;
-}
-export interface GetPromptByPromptIdRequest {
-  /** Prompt id */
-  prompt_id: string;
-  /** Retrieve prompt at a specific version. The version id can either be a transaction id (e.g. '1000192656880881099') or a version identifier (e.g. '81cd05ee665fdfb3'). */
-  version?: string | undefined;
-  /** Filter by environment slug. Cannot be used together with `version`. For `GET /v1/prompt`, return prompts associated with the environment at their assigned versions. Pagination applies to the matching prompts. */
-  environment?: string | undefined;
+  objects: ListPromptsResponseObjectsList;
 }
 /** A list of tags for the prompt */
-export type PutPromptRequestTagsList = Array<string>;
+export type ReplacePromptRequestTagsList = Array<string>;
 /** A list of environment slugs to assign the prompt to. Each slug must reference an existing environment; if any slug does not exist, the entire request fails and the prompt is not created. */
-export type PutPromptRequestEnvironmentSlugsList = Array<string>;
-export interface PutPromptRequest {
+export type ReplacePromptRequestEnvironmentSlugsList = Array<string>;
+export interface ReplacePromptRequest {
   /** Unique identifier for the project that the prompt belongs under */
   project_id: string;
   /** Name of the prompt */
@@ -702,10 +702,10 @@ export interface PutPromptRequest {
   description?: string | null | undefined;
   prompt_data?: PromptDataNullish | null | undefined;
   /** A list of tags for the prompt */
-  tags?: PutPromptRequestTagsList | null | undefined;
+  tags?: ReplacePromptRequestTagsList | null | undefined;
   function_type?: FunctionTypeEnumNullish | (string & {}) | null | undefined;
   /** A list of environment slugs to assign the prompt to. Each slug must reference an existing environment; if any slug does not exist, the entire request fails and the prompt is not created. */
-  environment_slugs?: PutPromptRequestEnvironmentSlugsList | null | undefined;
+  environment_slugs?: ReplacePromptRequestEnvironmentSlugsList | null | undefined;
 }
 /** A list of tags for the prompt */
 export type UpdatePromptRequestTagsList = Array<string>;
@@ -759,23 +759,41 @@ export const deletePrompt: API.OperationMethod<
 }));
 
 export type GetPromptError = BadRequest | Forbidden | BraintrustOpError;
-/** List prompts List out all prompts. The prompts are sorted by creation date, with the most recently-created prompts coming first */
-export const getPrompt: API.PaginatedOperationMethod<
+/** Get prompt Get a prompt object by its id */
+export const getPrompt: API.OperationMethod<
   GetPromptRequest,
-  GetPromptResponse,
+  Prompt,
   GetPromptError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c5, 0) as any as S.Schema<GetPromptRequest>,
+  output: __S(106, __c3, 10) as any as S.Schema<Prompt>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPrompt",
+}));
+
+export type ListPromptsError = BadRequest | Forbidden | BraintrustOpError;
+/** List prompts List out all prompts. The prompts are sorted by creation date, with the most recently-created prompts coming first */
+export const listPrompts: API.PaginatedOperationMethod<
+  ListPromptsRequest,
+  ListPromptsResponse,
+  ListPromptsError,
   BraintrustOpContext,
   Prompt
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(161, __c5, 1) as any as S.Schema<GetPromptRequest>,
-    output: __S(163, __c5, 3) as any as S.Schema<GetPromptResponse>,
+    input: __S(193, __c6, 1) as any as S.Schema<ListPromptsRequest>,
+    output: __S(195, __c6, 3) as any as S.Schema<ListPromptsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetPrompt",
+    span: "ListPrompts",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -787,40 +805,22 @@ export const getPrompt: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetPromptByPromptIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get prompt Get a prompt object by its id */
-export const getPromptByPromptId: API.OperationMethod<
-  GetPromptByPromptIdRequest,
-  Prompt,
-  GetPromptByPromptIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<GetPromptByPromptIdRequest>,
-  output: __S(106, __c3, 10) as any as S.Schema<Prompt>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetPromptByPromptId",
-}));
-
-export type PutPromptError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplacePromptError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace prompt Create or replace prompt. If there is an existing prompt in the project with the same slug as the one specified in the request, a new version of the prompt will be appended and returned */
-export const putPrompt: API.OperationMethod<
-  PutPromptRequest,
+export const replacePrompt: API.OperationMethod<
+  ReplacePromptRequest,
   Prompt,
-  PutPromptError,
+  ReplacePromptError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<PutPromptRequest>,
+  input: __S(224, __c7, 0) as any as S.Schema<ReplacePromptRequest>,
   output: __S(106, __c3, 10) as any as S.Schema<Prompt>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutPrompt",
+  span: "ReplacePrompt",
 }));
 
 export type UpdatePromptError = BadRequest | Forbidden | BraintrustOpError;
@@ -1399,6 +1399,18 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          prompt_id: S.String.pipe(T.Label()),
+          version: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/prompt/{prompt_id}", code: 200 })),
+      ).annotate({ identifier: "GetPromptRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
       return S.Union([S.String, __S(83, __c2, 19)]);
     case 1:
       return S.suspend(() =>
@@ -1406,7 +1418,7 @@ function __c5(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ids: S.optional(__S(192, __c6, 0).pipe(T.Query())),
           prompt_name: S.optional(S.String.pipe(T.Query())),
           project_name: S.optional(S.String.pipe(T.Query())),
           project_id: S.optional(S.String.pipe(T.Query())),
@@ -1415,27 +1427,15 @@ function __c5(j: number): any {
           environment: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/prompt", code: 200 })),
-      ).annotate({ identifier: "GetPromptRequest" });
+      ).annotate({ identifier: "ListPromptsRequest" });
     case 2:
       return S.Array(__S(106, __c3, 10));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(162, __c5, 2),
+          objects: __S(194, __c6, 2),
         }),
-      ).annotate({ identifier: "GetPromptResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          prompt_id: S.String.pipe(T.Label()),
-          version: S.optional(S.String.pipe(T.Query())),
-          environment: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/prompt/{prompt_id}", code: 200 })),
-      ).annotate({ identifier: "GetPromptByPromptIdRequest" });
+      ).annotate({ identifier: "ListPromptsResponse" });
   }
 }
 function __c7(j: number): any {
@@ -1452,7 +1452,7 @@ function __c7(j: number): any {
           function_type: S.optional(S.NullOr(S.String)),
           environment_slugs: S.optional(S.NullOr(__S(83, __c2, 19))),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/prompt", code: 200 })),
-      ).annotate({ identifier: "PutPromptRequest" });
+      ).annotate({ identifier: "ReplacePromptRequest" });
   }
 }
 function __c8(j: number): any {

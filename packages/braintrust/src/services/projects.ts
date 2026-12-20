@@ -284,10 +284,14 @@ export interface DeleteProjectRequest {
   /** Project id */
   project_id: string;
 }
+export interface GetProjectRequest {
+  /** Project id */
+  project_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetProjectRequest {
+export interface ListProjectsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -302,14 +306,10 @@ export interface GetProjectRequest {
   org_name?: string | undefined;
 }
 /** A list of project objects */
-export type GetProjectResponseObjectsList = Array<Project>;
-export interface GetProjectResponse {
+export type ListProjectsResponseObjectsList = Array<Project>;
+export interface ListProjectsResponse {
   /** A list of project objects */
-  objects: GetProjectResponseObjectsList;
-}
-export interface GetProjectByProjectIdRequest {
-  /** Project id */
-  project_id: string;
+  objects: ListProjectsResponseObjectsList;
 }
 export type UpdateProjectRequestSettingsSpanFieldOrderItemLayoutCase0 = "full";
 export type UpdateProjectRequestSettingsSpanFieldOrderItemLayoutCase1 = "two_column";
@@ -519,23 +519,41 @@ export const deleteProject: API.OperationMethod<
 }));
 
 export type GetProjectError = BadRequest | Forbidden | BraintrustOpError;
-/** List projects List out all projects. The projects are sorted by creation date, with the most recently-created projects coming first */
-export const getProject: API.PaginatedOperationMethod<
+/** Get project Get a project object by its id */
+export const getProject: API.OperationMethod<
   GetProjectRequest,
-  GetProjectResponse,
+  Project,
   GetProjectError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c3, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(55, __c1, 23) as any as S.Schema<Project>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProject",
+}));
+
+export type ListProjectsError = BadRequest | Forbidden | BraintrustOpError;
+/** List projects List out all projects. The projects are sorted by creation date, with the most recently-created projects coming first */
+export const listProjects: API.PaginatedOperationMethod<
+  ListProjectsRequest,
+  ListProjectsResponse,
+  ListProjectsError,
   BraintrustOpContext,
   Project
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c3, 0) as any as S.Schema<GetProjectRequest>,
-    output: __S(98, __c3, 2) as any as S.Schema<GetProjectResponse>,
+    input: __S(128, __c4, 0) as any as S.Schema<ListProjectsRequest>,
+    output: __S(130, __c4, 2) as any as S.Schema<ListProjectsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetProject",
+    span: "ListProjects",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -546,24 +564,6 @@ export const getProject: API.PaginatedOperationMethod<
   }),
   paginateKeyset,
 ) as any;
-
-export type GetProjectByProjectIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get project Get a project object by its id */
-export const getProjectByProjectId: API.OperationMethod<
-  GetProjectByProjectIdRequest,
-  Project,
-  GetProjectByProjectIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetProjectByProjectIdRequest>,
-  output: __S(55, __c1, 23) as any as S.Schema<Project>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetProjectByProjectId",
-}));
 
 export type UpdateProjectError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update project Partially update a project object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
@@ -772,44 +772,44 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(128, __c4, 0).pipe(T.Query())),
-          project_name: S.optional(S.String.pipe(T.Query())),
-          org_name: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/project", code: 200 })),
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/project/{project_id}", code: 200 })),
       ).annotate({ identifier: "GetProjectRequest" });
-    case 1:
-      return S.Array(__S(55, __c1, 23));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(97, __c3, 1),
-        }),
-      ).annotate({ identifier: "GetProjectResponse" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, __S(37, __c1, 5)]);
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          project_name: S.optional(S.String.pipe(T.Query())),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/project", code: 200 })),
+      ).annotate({ identifier: "ListProjectsRequest" });
+    case 1:
+      return S.Array(__S(55, __c1, 23));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(129, __c4, 1),
+        }),
+      ).annotate({ identifier: "ListProjectsResponse" });
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/project/{project_id}", code: 200 })),
-      ).annotate({ identifier: "GetProjectByProjectIdRequest" });
+      return S.Union([S.String, __S(37, __c1, 5)]);
   }
 }
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(128, __c4, 0));
+      return S.Array(__S(160, __c5, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
