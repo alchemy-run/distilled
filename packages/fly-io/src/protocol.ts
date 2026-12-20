@@ -22,6 +22,7 @@ import type {
 import { buildRequest, mapKeys, matchTypedError } from "@distilled.cloud/core/protocol-http";
 import {
   declaredStatusClass,
+  readBinaryResponse,
   restProtocol,
   unwrapRedactedDeep,
   validateSuccess,
@@ -66,7 +67,9 @@ export type FlyIoOpContext = Credentials | HttpClient.HttpClient;
  * the service's errors, the protocol's, and what resolving the credentials
  * fails with.
  */
-export type SpritesOpError = FlyIoServiceError | ErrorOf<typeof SpritesProtocol>;
+export type SpritesOpError =
+  | FlyIoServiceError
+  | ErrorOf<typeof SpritesProtocol | typeof SpritesExecProtocol>;
 export type SpritesOpContext = SpritesCredentials | HttpClient.HttpClient;
 
 const flyErrorEnvelope = (body: unknown) => {
@@ -218,11 +221,19 @@ const encodeSpritesRequest = ({ input, inputAst }: EncodeArgs) =>
     });
   });
 
-const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
+const decodeSprites = (
+  { response, outputAst, errors: errorClasses }: DecodeArgs,
+  frames: boolean,
+) =>
   Effect.gen(function* () {
+    const status = response.status;
+    const binary =
+      status >= 200 && status < 300 ? readBinaryResponse(response, outputAst) : undefined;
+    if (binary !== undefined) return yield* binary;
+
     const buffer = yield* response.arrayBuffer.pipe(Effect.map((bytes) => new Uint8Array(bytes)));
     const text = new TextDecoder().decode(buffer);
-    const execFrames = parseSpritesExecFrames(buffer);
+    const execFrames = frames && status < 400 ? parseSpritesExecFrames(buffer) : undefined;
     let json: unknown;
     let nonJson = false;
     if (execFrames === undefined && text.trim().length > 0) {
@@ -232,7 +243,6 @@ const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: De
         nonJson = true;
       }
     }
-    const status = response.status;
     const headers = response.headers as Record<string, string | undefined>;
 
     if (status >= 400) {
@@ -296,8 +306,17 @@ const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: De
 
 const spritesProtocolMethods = {
   encode: encodeSpritesRequest,
-  decode: decodeSpritesResponse,
+  decode: (args: DecodeArgs) => decodeSprites(args, false),
 } satisfies Protocol<unknown, unknown>;
 
 /** Sprites REST at `https://api.sprites.dev/v1`, with the {@link SpritesCredentials} token. */
 export const SpritesProtocol: ProtocolOf<typeof spritesProtocolMethods> = spritesProtocolMethods;
+
+const spritesExecProtocolMethods = {
+  encode: encodeSpritesRequest,
+  decode: (args: DecodeArgs) => decodeSprites(args, true),
+} satisfies Protocol<unknown, unknown>;
+
+/** {@link SpritesProtocol} for HTTP exec, whose 2xx body is stdout/stderr/exit frames. */
+export const SpritesExecProtocol: ProtocolOf<typeof spritesExecProtocolMethods> =
+  spritesExecProtocolMethods;
