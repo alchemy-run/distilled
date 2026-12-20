@@ -11,9 +11,11 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   ModalProtocol,
+  ModalPublicProtocol,
   CLIENT_VERSION,
   CLIENT_TYPE_LIBMODAL_JS,
   type ModalOpError,
   type ModalOpContext,
+  type ModalPublicOpContext,
 } from "./protocol.ts";
 export * as Retry from "./retry.ts";

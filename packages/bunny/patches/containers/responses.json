@@ -1,0 +1,106 @@
+{
+  "description": "2xx bodies the spec describes wrongly (live, api.bunny.net/mc, 2026-12-18/19). (1) `PATCH /apps/<id>` answers 200 with the whole application (`{\"id\",\"name\",\"slug\",\"repositorySettings\",\"displayEndpoint\",\"status\",\"runtimeType\",\"regionSettings\",\"containerTemplates\",\"containerInstances\",\"volumes\",\"autoScaling\",\"networkSettings\",\"terminationGracePeriodSeconds\",\"rollingUpdateFailurePolicy\"}`), not the `{id, slug}` of `AddApplicationResponse` (`PUT /apps/<id>` does answer `{id, slug}`). (2) `PUT /apps/<id>/endpoints/<eid>` answers 200 `{\"id\":\"<eid>\"}`, declared as no content. (3) `GET /log/forwarding` answers a bare array (`[]`, or `[{...},{...}]` with two configurations), not `{ items }`. (4) A log-forwarding configuration (`POST|GET|PUT /log/forwarding[/<app>]`) carries four members the spec lacks: `\"tlsMode\":\"None\",\"customCaCertificatePem\":null,\"customCaCertificates\":[],\"ipVersion\":\"IPv4\"`; only those values were seen, so `customCaCertificatePem` and the certificates list's items are untyped. (5) The endpoint suggestions of `POST /registries/image-config` and `/registries/config-suggestions` are the endpoint request shape with three members the spec lacks, all seen only as `null`, hence untyped: `internalIp` and `publicIp` beside `cdn`/`anycast`, and `enableUtilizationAwareRouting` inside `cdn`.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.containers#PatchApplication/output/target",
+      "value": "net.bunny.containers#Application"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.containers#UpdateApplicationEndpoint/output/target",
+      "value": "net.bunny.containers#SaveEndpointResponse"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.containers#ListLogForwardingResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "net.bunny.containers#ListLogForwardingResponseItemsList",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#LogForwardingConfigurationCustomCaCertificatesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#LogForwardingConfiguration/members/tlsMode",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#LogForwardingConfiguration/members/customCaCertificatePem",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#LogForwardingConfiguration/members/customCaCertificates",
+      "value": {
+        "target": "net.bunny.containers#LogForwardingConfigurationCustomCaCertificatesList"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#LogForwardingConfiguration/members/ipVersion",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#EndpointRequest/members/internalIp",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#EndpointRequest/members/publicIp",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#CdnEndpointRequest/members/enableUtilizationAwareRouting",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    }
+  ]
+}

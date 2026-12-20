@@ -35,6 +35,18 @@ export class Credentials
 
 const trimSlash = (url: string): string => url.replace(/\/+$/, "");
 
+/** Registry of the operations that send no credentials; every credentials layer sets it. */
+export const RegistryUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "NpmRegistryUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_REGISTRY_URL) },
+);
+
+const layer = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(RegistryUrl, Effect.succeed(config.registryUrl)),
+  );
+
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   token: /*@__PURE__*/ EffectConfig.Redacted("NPM_TOKEN").pipe(EffectConfig.option),
   registryUrl: /*@__PURE__*/ EffectConfig.String("NPM_API_BASE_URL").pipe(
@@ -49,8 +61,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
@@ -62,7 +73,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         registryUrl: trimSlash(registryUrl),
       })),
     ),
-    (config) => Effect.succeed(config),
+    layer,
   ),
 );
 
@@ -74,10 +85,7 @@ export const credentials = (config: {
   readonly token?: Redacted.Redacted<string>;
   readonly registryUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      token: config.token,
-      registryUrl: trimSlash(config.registryUrl ?? DEFAULT_REGISTRY_URL),
-    }),
-  );
+  layer({
+    token: config.token,
+    registryUrl: trimSlash(config.registryUrl ?? DEFAULT_REGISTRY_URL),
+  });

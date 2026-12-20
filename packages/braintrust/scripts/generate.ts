@@ -58,6 +58,7 @@ const spec: SdkSpec = {
     serviceErrors: "BraintrustServiceErrors",
     protocol: "BraintrustProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "BraintrustPublicProtocol", contextType: "BraintrustPublicOpContext" },
   },
 
   postProcess: (code) =>

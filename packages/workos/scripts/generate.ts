@@ -64,6 +64,7 @@ const workosSpec: SdkSpec = {
     serviceErrors: "WorkosServiceErrors",
     protocol: "WorkosProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "WorkosPublicProtocol", contextType: "WorkosPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/openapi-spec)",

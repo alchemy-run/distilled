@@ -166,6 +166,7 @@ const makeCfSpec = (keyDictionary?: Record<string, string | ReadonlyArray<string
     commonErrorType: "CloudflareOpError",
     serviceErrors: "CloudflareServiceErrors",
     protocol: "CloudflareProtocol",
+    noAuth: { protocol: "CloudflarePublicProtocol", contextType: "CloudflarePublicOpContext" },
     retry: "Retry.Retry",
   },
 });

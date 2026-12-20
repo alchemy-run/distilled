@@ -510,6 +510,10 @@ export interface GetTrendingResponseRecentlyTrendingItemCase0RepoDataResourceGro
   name: string;
   numUsers?: number | undefined;
 }
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export interface GetTrendingResponseRecentlyTrendingItemCase0RepoDataAgent {
+  name: string;
+}
 export interface GetTrendingResponseRecentlyTrendingItemCase0RepoData {
   author: string;
   id: string;
@@ -524,6 +528,8 @@ export interface GetTrendingResponseRecentlyTrendingItemCase0RepoData {
   gated: GetTrendingResponseRecentlyTrendingItemCase0RepoDataGated;
   lastModified: string;
   resourceGroup?: GetTrendingResponseRecentlyTrendingItemCase0RepoDataResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: GetTrendingResponseRecentlyTrendingItemCase0RepoDataAgent | undefined;
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
@@ -670,6 +676,9 @@ export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataGated =
   | GetTrendingResponseRecentlyTrendingItemCase1RepoDataGatedCase1;
 export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataResourceGroup =
   GetTrendingResponseRecentlyTrendingItemCase0RepoDataResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAgent =
+  GetTrendingResponseRecentlyTrendingItemCase0RepoDataAgent;
 export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -752,6 +761,8 @@ export interface GetTrendingResponseRecentlyTrendingItemCase1RepoData {
   repoType: string;
   gated: GetTrendingResponseRecentlyTrendingItemCase1RepoDataGated;
   resourceGroup?: GetTrendingResponseRecentlyTrendingItemCase0RepoDataResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: GetTrendingResponseRecentlyTrendingItemCase0RepoDataAgent | undefined;
   numParameters?: number | undefined;
   authorData?: GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorData | undefined;
   widgetOutputUrls?:
@@ -960,6 +971,9 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepo 
 }
 export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataResourceGroup =
   GetTrendingResponseRecentlyTrendingItemCase0RepoDataResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataAgent =
+  GetTrendingResponseRecentlyTrendingItemCase0RepoDataAgent;
 export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataTagsList = Array<string>;
 export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataCase0Plan =
   | "team"
@@ -1054,6 +1068,8 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoData {
   ai_category?: string | undefined;
   trendingScore?: number | undefined;
   resourceGroup?: GetTrendingResponseRecentlyTrendingItemCase0RepoDataResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: GetTrendingResponseRecentlyTrendingItemCase0RepoDataAgent | undefined;
   tags: GetTrendingResponseRecentlyTrendingItemCase2RepoDataTagsList;
   authorData?: GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorData | undefined;
   shortDescription?: string | undefined;

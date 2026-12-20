@@ -32,20 +32,30 @@ export interface Config {
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("AxiomCredentials") {}
 
+/**
+ * The API base URL for operations that send no credentials. The credentials
+ * layers set it to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "AxiomApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
 /** Layer from a redacted API token + optional base URL / org ID. */
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string | undefined;
   readonly orgId?: string | undefined;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      orgId: config.orgId,
-    }),
+}): Layer.Layer<Credentials> => {
+  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
+  return Layer.mergeAll(
+    Layer.succeed(
+      Credentials,
+      Effect.succeed({ apiKey: config.apiKey, apiBaseUrl, orgId: config.orgId }),
+    ),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
   );
+};
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiToken: /*@__PURE__*/ EffectConfig.option(/*@__PURE__*/ EffectConfig.String("AXIOM_TOKEN")),
@@ -67,32 +77,28 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
-  /*@__PURE__*/ Effect.map(
-    /*@__PURE__*/ Effect.gen(function* () {
-      const config = yield* envConfig.pipe(
-        Effect.mapError(
-          () =>
-            new ConfigError({
-              message: "AXIOM_TOKEN (or AXIOM_API_KEY) environment variable is required",
-            }),
-        ),
-      );
-      const apiKey = Option.getOrUndefined(config.apiToken) ?? Option.getOrUndefined(config.apiKey);
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.gen(function* () {
+    const config = yield* envConfig.pipe(
+      Effect.mapError(
+        () =>
+          new ConfigError({
+            message: "AXIOM_TOKEN (or AXIOM_API_KEY) environment variable is required",
+          }),
+      ),
+    );
+    const apiKey = Option.getOrUndefined(config.apiToken) ?? Option.getOrUndefined(config.apiKey);
 
-      if (!apiKey) {
-        return yield* new ConfigError({
-          message: "AXIOM_TOKEN (or AXIOM_API_KEY) environment variable is required",
-        });
-      }
+    if (!apiKey) {
+      return yield* new ConfigError({
+        message: "AXIOM_TOKEN (or AXIOM_API_KEY) environment variable is required",
+      });
+    }
 
-      return {
-        apiKey: Redacted.make(apiKey),
-        apiBaseUrl: config.apiBaseUrl,
-        orgId: Option.getOrUndefined(config.orgId),
-      };
-    }),
-    (config) => Effect.succeed(config),
-  ),
+    return fromApiKey({
+      apiKey: Redacted.make(apiKey),
+      apiBaseUrl: config.apiBaseUrl,
+      orgId: Option.getOrUndefined(config.orgId),
+    });
+  }),
 );

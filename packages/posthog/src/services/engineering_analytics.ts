@@ -59,6 +59,48 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export interface CommitEngineeringAnalyticsRepoFailuresRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
+  date_from?: string | undefined;
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
+  date_to?: string | undefined;
+  /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
+  repo?: string | undefined;
+  /** Connected GitHub data warehouse source to read from. Defaults to the oldest connected GitHub source that the `sources` list reports as synced, when the team has more than one. */
+  source_id?: string | undefined;
+}
+export type FailedCommitFailingWorkflowsList = Array<string>;
+export interface FailedCommit {
+  head_sha: string;
+  run_started_at: string;
+  duration_seconds: number | null;
+  failing_workflows: FailedCommitFailingWorkflowsList;
+}
+/** Most recent failed commits in this bucket. */
+export type CommitFailureBucketLatestFailuresList = Array<FailedCommit>;
+export interface CommitFailureBucket {
+  /** Most recent failed commits in this bucket. */
+  latest_failures: CommitFailureBucketLatestFailuresList;
+  bucket_start: string;
+  /** Only part of the calendar interval falls inside the selected window. */
+  partial: boolean;
+  /** Settled commits with at least one passing or failing workflow. */
+  conclusive: number;
+  /** Conclusive commits with at least one failed workflow. */
+  failed: number;
+  /** latest_failures holds fewer commits than failed counts. */
+  truncated: boolean;
+}
+export type RepoCommitFailuresBucketsList = Array<CommitFailureBucket>;
+export interface RepoCommitFailures {
+  buckets: RepoCommitFailuresBucketsList;
+  branch: string;
+  granularity: string;
+  /** Most failed commits that latest_failures lists per bucket. */
+  limit: number;
+}
 export interface EnableEngineeringAnalyticsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1080,7 +1122,7 @@ export interface WorkflowJobAggregate {
   queue_p50_seconds: number | null;
   /** Median duration of successful job instances, in seconds: cancelled and failed instances end early and would bias the percentile. Null if none succeeded. */
   p50_seconds: number | null;
-  /** 95th-percentile duration of successful job instances, in seconds: cancelled and failed instances end early and would bias the percentile. Null if none succeeded. */
+  /** 95th-percentile duration of successful job instances, in seconds: cancelled and failed instances end early and would bias the percentile. Null with fewer than 20 successes. */
   p95_seconds: number | null;
   /** Decisive failures over job instances with a pass-or-fail verdict (0-1). Skipped, cancelled, neutral, and action-required instances are excluded. Null if none reached a verdict. */
   failure_rate: number | null;
@@ -2448,7 +2490,7 @@ export interface WorkflowHealthItem {
   success_rate: number | null;
   /** Median duration in seconds over successful runs only: cancelled (superseded) and failed runs end early and would bias the percentile. Runs under 10 seconds that did no work are excluded when longer successful runs exist. An all-fast workflow uses every successful run. Null if no run succeeded in the window. */
   p50_seconds: number | null;
-  /** 95th-percentile duration in seconds over successful runs only: cancelled (superseded) and failed runs end early and would bias the percentile. Runs under 10 seconds that did no work are excluded when longer successful runs exist. An all-fast workflow uses every successful run. Null if no run succeeded in the window. */
+  /** 95th-percentile duration in seconds over successful runs only: cancelled (superseded) and failed runs end early and would bias the percentile. Runs under 10 seconds that did no work are excluded when longer successful runs exist. An all-fast workflow uses every successful run. Null with fewer than 20 such runs in the window. */
   p95_seconds: number | null;
   /** When the most recent decisive failure started, or null. */
   last_failure_at: string | null;
@@ -2779,6 +2821,24 @@ export interface UpdateEngineeringAnalyticsCiSignalsConfigRequest {
   /** Enable or disable every CI signal detector atomically. */
   enabled: boolean;
 }
+export type CommitEngineeringAnalyticsRepoFailuresError = BadRequest | PosthogOpError;
+/** Default-branch commits with CI failures over the full window, grouped by first workflow start in the window. Only settled commits with a pass or failure count. Each workflow's latest run determines its result. Only pushes and runs with no recorded trigger count. */
+export const commitEngineeringAnalyticsRepoFailures: API.OperationMethod<
+  CommitEngineeringAnalyticsRepoFailuresRequest,
+  RepoCommitFailures,
+  CommitEngineeringAnalyticsRepoFailuresError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c11, 0) as any as S.Schema<CommitEngineeringAnalyticsRepoFailuresRequest>,
+  output: __S(181, __c11, 5) as any as S.Schema<RepoCommitFailures>,
+  errors: [BadRequest],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CommitEngineeringAnalyticsRepoFailures",
+}));
+
 export type EnableEngineeringAnalyticsError = PosthogOpError;
 /** Enable engineering analytics for this project. Creates the project's managed warehouse views and opts it into the background work (view sync after each GitHub or Depot load, the daily test census, CI failure log collection). Safe to call again: an enabled project stays enabled. */
 export const enableEngineeringAnalytics: API.OperationMethod<
@@ -2787,8 +2847,8 @@ export const enableEngineeringAnalytics: API.OperationMethod<
   EnableEngineeringAnalyticsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<EnableEngineeringAnalyticsRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<EnableEngineeringAnalyticsResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<EnableEngineeringAnalyticsRequest>,
+  output: __S(401, __c25, 1) as any as S.Schema<EnableEngineeringAnalyticsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2805,8 +2865,8 @@ export const engineeringAnalyticsAttentionPullRequests: API.OperationMethod<
   EngineeringAnalyticsAttentionPullRequestsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<EngineeringAnalyticsAttentionPullRequestsRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<AttentionPullRequestList>,
+  input: __S(576, __c36, 0) as any as S.Schema<EngineeringAnalyticsAttentionPullRequestsRequest>,
+  output: __S(577, __c36, 1) as any as S.Schema<AttentionPullRequestList>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2823,8 +2883,8 @@ export const engineeringAnalyticsAuthorFriction: API.OperationMethod<
   EngineeringAnalyticsAuthorFrictionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<EngineeringAnalyticsAuthorFrictionRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<AuthorFrictionList>,
+  input: __S(832, __c52, 0) as any as S.Schema<EngineeringAnalyticsAuthorFrictionRequest>,
+  output: __S(834, __c52, 2) as any as S.Schema<AuthorFrictionList>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2841,8 +2901,8 @@ export const engineeringAnalyticsAuthorFrictionDetail: API.OperationMethod<
   EngineeringAnalyticsAuthorFrictionDetailError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<EngineeringAnalyticsAuthorFrictionDetailRequest>,
-  output: __S(867, __c54, 3) as any as S.Schema<AuthorFrictionDetail>,
+  input: __S(928, __c58, 0) as any as S.Schema<EngineeringAnalyticsAuthorFrictionDetailRequest>,
+  output: __S(931, __c58, 3) as any as S.Schema<AuthorFrictionDetail>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2859,8 +2919,8 @@ export const engineeringAnalyticsAuthorLlmSpend: API.OperationMethod<
   EngineeringAnalyticsAuthorLlmSpendError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<EngineeringAnalyticsAuthorLlmSpendRequest>,
-  output: __S(915, __c57, 3) as any as S.Schema<AuthorLLMSpendList>,
+  input: __S(944, __c59, 0) as any as S.Schema<EngineeringAnalyticsAuthorLlmSpendRequest>,
+  output: __S(947, __c59, 3) as any as S.Schema<AuthorLLMSpendList>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2877,8 +2937,8 @@ export const engineeringAnalyticsAuthorWorkflowCosts: API.OperationMethod<
   EngineeringAnalyticsAuthorWorkflowCostsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<EngineeringAnalyticsAuthorWorkflowCostsRequest>,
-  output: __S(945, __c59, 1) as any as S.Schema<EngineeringAnalyticsAuthorWorkflowCostsResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<EngineeringAnalyticsAuthorWorkflowCostsRequest>,
+  output: __S(977, __c61, 1) as any as S.Schema<EngineeringAnalyticsAuthorWorkflowCostsResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2895,8 +2955,8 @@ export const engineeringAnalyticsBrokenTests: API.OperationMethod<
   EngineeringAnalyticsBrokenTestsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<EngineeringAnalyticsBrokenTestsRequest>,
-  output: __S(979, __c61, 3) as any as S.Schema<BrokenTestsResult>,
+  input: __S(1008, __c63, 0) as any as S.Schema<EngineeringAnalyticsBrokenTestsRequest>,
+  output: __S(1011, __c63, 3) as any as S.Schema<BrokenTestsResult>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2913,8 +2973,8 @@ export const engineeringAnalyticsCiCards: API.OperationMethod<
   EngineeringAnalyticsCiCardsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<EngineeringAnalyticsCiCardsRequest>,
-  output: __S(1009, __c63, 1) as any as S.Schema<CICardSummary>,
+  input: __S(0, __c0, 0) as any as S.Schema<EngineeringAnalyticsCiCardsRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<CICardSummary>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2931,8 +2991,8 @@ export const engineeringAnalyticsCiDataFreshness: API.OperationMethod<
   EngineeringAnalyticsCiDataFreshnessError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<EngineeringAnalyticsCiDataFreshnessRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<CIDataFreshness>,
+  input: __S(16, __c1, 0) as any as S.Schema<EngineeringAnalyticsCiDataFreshnessRequest>,
+  output: __S(17, __c1, 1) as any as S.Schema<CIDataFreshness>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2949,8 +3009,8 @@ export const engineeringAnalyticsCiFailureLogs: API.OperationMethod<
   EngineeringAnalyticsCiFailureLogsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<EngineeringAnalyticsCiFailureLogsRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<CIFailureLogs>,
+  input: __S(32, __c2, 0) as any as S.Schema<EngineeringAnalyticsCiFailureLogsRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<CIFailureLogs>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2967,8 +3027,8 @@ export const engineeringAnalyticsCiTimingContext: API.OperationMethod<
   EngineeringAnalyticsCiTimingContextError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<EngineeringAnalyticsCiTimingContextRequest>,
-  output: __S(51, __c3, 3) as any as S.Schema<CITimingContext>,
+  input: __S(64, __c4, 0) as any as S.Schema<EngineeringAnalyticsCiTimingContextRequest>,
+  output: __S(67, __c4, 3) as any as S.Schema<CITimingContext>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2985,8 +3045,8 @@ export const engineeringAnalyticsCurrentBranchHealth: API.OperationMethod<
   EngineeringAnalyticsCurrentBranchHealthError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<EngineeringAnalyticsCurrentBranchHealthRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<CurrentBranchHealth>,
+  input: __S(80, __c5, 0) as any as S.Schema<EngineeringAnalyticsCurrentBranchHealthRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<CurrentBranchHealth>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3003,8 +3063,8 @@ export const engineeringAnalyticsDeliveryComparison: API.OperationMethod<
   EngineeringAnalyticsDeliveryComparisonError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<EngineeringAnalyticsDeliveryComparisonRequest>,
-  output: __S(85, __c5, 5) as any as S.Schema<DeliveryComparison>,
+  input: __S(96, __c6, 0) as any as S.Schema<EngineeringAnalyticsDeliveryComparisonRequest>,
+  output: __S(101, __c6, 5) as any as S.Schema<DeliveryComparison>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3021,8 +3081,8 @@ export const engineeringAnalyticsDeliverySummary: API.OperationMethod<
   EngineeringAnalyticsDeliverySummaryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<EngineeringAnalyticsDeliverySummaryRequest>,
-  output: __S(101, __c6, 5) as any as S.Schema<DeliverySummary>,
+  input: __S(112, __c7, 0) as any as S.Schema<EngineeringAnalyticsDeliverySummaryRequest>,
+  output: __S(117, __c7, 5) as any as S.Schema<DeliverySummary>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3039,8 +3099,8 @@ export const engineeringAnalyticsDepotCiUsage: API.OperationMethod<
   EngineeringAnalyticsDepotCiUsageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<EngineeringAnalyticsDepotCiUsageRequest>,
-  output: __S(115, __c7, 3) as any as S.Schema<EngineeringAnalyticsDepotCiUsageResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<EngineeringAnalyticsDepotCiUsageRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<EngineeringAnalyticsDepotCiUsageResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3057,8 +3117,8 @@ export const engineeringAnalyticsDora: API.OperationMethod<
   EngineeringAnalyticsDoraError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<EngineeringAnalyticsDoraRequest>,
-  output: __S(133, __c8, 5) as any as S.Schema<DoraOverview>,
+  input: __S(144, __c9, 0) as any as S.Schema<EngineeringAnalyticsDoraRequest>,
+  output: __S(149, __c9, 5) as any as S.Schema<DoraOverview>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3075,8 +3135,8 @@ export const engineeringAnalyticsFlakyTests: API.OperationMethod<
   EngineeringAnalyticsFlakyTestsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<EngineeringAnalyticsFlakyTestsRequest>,
-  output: __S(147, __c9, 3) as any as S.Schema<FlakyTestList>,
+  input: __S(160, __c10, 0) as any as S.Schema<EngineeringAnalyticsFlakyTestsRequest>,
+  output: __S(163, __c10, 3) as any as S.Schema<FlakyTestList>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3093,8 +3153,8 @@ export const engineeringAnalyticsJobAggregates: API.OperationMethod<
   EngineeringAnalyticsJobAggregatesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<EngineeringAnalyticsJobAggregatesRequest>,
-  output: __S(163, __c10, 3) as any as S.Schema<EngineeringAnalyticsJobAggregatesResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<EngineeringAnalyticsJobAggregatesRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<EngineeringAnalyticsJobAggregatesResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3111,8 +3171,8 @@ export const engineeringAnalyticsJobLogInsights: API.OperationMethod<
   EngineeringAnalyticsJobLogInsightsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<EngineeringAnalyticsJobLogInsightsRequest>,
-  output: __S(197, __c12, 5) as any as S.Schema<JobLogInsights>,
+  input: __S(224, __c14, 0) as any as S.Schema<EngineeringAnalyticsJobLogInsightsRequest>,
+  output: __S(229, __c14, 5) as any as S.Schema<JobLogInsights>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3129,8 +3189,8 @@ export const engineeringAnalyticsLlmSpendCoverage: API.OperationMethod<
   EngineeringAnalyticsLlmSpendCoverageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<EngineeringAnalyticsLlmSpendCoverageRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<LLMSpendCoverage>,
+  input: __S(240, __c15, 0) as any as S.Schema<EngineeringAnalyticsLlmSpendCoverageRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<LLMSpendCoverage>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3147,8 +3207,8 @@ export const engineeringAnalyticsMasterFailures: API.OperationMethod<
   EngineeringAnalyticsMasterFailuresError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<EngineeringAnalyticsMasterFailuresRequest>,
-  output: __S(227, __c14, 3) as any as S.Schema<EngineeringAnalyticsMasterFailuresResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<EngineeringAnalyticsMasterFailuresRequest>,
+  output: __S(259, __c16, 3) as any as S.Schema<EngineeringAnalyticsMasterFailuresResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3165,8 +3225,8 @@ export const engineeringAnalyticsPrCost: API.OperationMethod<
   EngineeringAnalyticsPrCostError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<EngineeringAnalyticsPrCostRequest>,
-  output: __S(243, __c15, 3) as any as S.Schema<PRCostSummary>,
+  input: __S(272, __c17, 0) as any as S.Schema<EngineeringAnalyticsPrCostRequest>,
+  output: __S(275, __c17, 3) as any as S.Schema<PRCostSummary>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3183,8 +3243,8 @@ export const engineeringAnalyticsPrLifecycle: API.OperationMethod<
   EngineeringAnalyticsPrLifecycleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<EngineeringAnalyticsPrLifecycleRequest>,
-  output: __S(260, __c16, 4) as any as S.Schema<PRLifecycle>,
+  input: __S(288, __c18, 0) as any as S.Schema<EngineeringAnalyticsPrLifecycleRequest>,
+  output: __S(292, __c18, 4) as any as S.Schema<PRLifecycle>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3201,8 +3261,8 @@ export const engineeringAnalyticsPrRuns: API.OperationMethod<
   EngineeringAnalyticsPrRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<EngineeringAnalyticsPrRunsRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<EngineeringAnalyticsPrRunsResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<EngineeringAnalyticsPrRunsRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<EngineeringAnalyticsPrRunsResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3219,8 +3279,8 @@ export const engineeringAnalyticsPullRequestFlow: API.OperationMethod<
   EngineeringAnalyticsPullRequestFlowError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<EngineeringAnalyticsPullRequestFlowRequest>,
-  output: __S(325, __c20, 5) as any as S.Schema<PullRequestFlow>,
+  input: __S(352, __c22, 0) as any as S.Schema<EngineeringAnalyticsPullRequestFlowRequest>,
+  output: __S(357, __c22, 5) as any as S.Schema<PullRequestFlow>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3237,8 +3297,8 @@ export const engineeringAnalyticsPullRequestFriction: API.OperationMethod<
   EngineeringAnalyticsPullRequestFrictionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<EngineeringAnalyticsPullRequestFrictionRequest>,
-  output: __S(338, __c21, 2) as any as S.Schema<PullRequestFrictionDetail>,
+  input: __S(368, __c23, 0) as any as S.Schema<EngineeringAnalyticsPullRequestFrictionRequest>,
+  output: __S(370, __c23, 2) as any as S.Schema<PullRequestFrictionDetail>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3255,8 +3315,8 @@ export const engineeringAnalyticsPullRequests: API.OperationMethod<
   EngineeringAnalyticsPullRequestsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<EngineeringAnalyticsPullRequestsRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<PullRequestList>,
+  input: __S(384, __c24, 0) as any as S.Schema<EngineeringAnalyticsPullRequestsRequest>,
+  output: __S(385, __c24, 1) as any as S.Schema<PullRequestList>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3273,8 +3333,8 @@ export const engineeringAnalyticsPullRequestTimelines: API.OperationMethod<
   EngineeringAnalyticsPullRequestTimelinesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<EngineeringAnalyticsPullRequestTimelinesRequest>,
-  output: __S(377, __c23, 9) as any as S.Schema<PullRequestTimelines>,
+  input: __S(416, __c26, 0) as any as S.Schema<EngineeringAnalyticsPullRequestTimelinesRequest>,
+  output: __S(425, __c26, 9) as any as S.Schema<PullRequestTimelines>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3291,8 +3351,8 @@ export const engineeringAnalyticsQuarantine: API.OperationMethod<
   EngineeringAnalyticsQuarantineError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<EngineeringAnalyticsQuarantineRequest>,
-  output: __S(467, __c29, 3) as any as S.Schema<QuarantineFile>,
+  input: __S(432, __c27, 0) as any as S.Schema<EngineeringAnalyticsQuarantineRequest>,
+  output: __S(435, __c27, 3) as any as S.Schema<QuarantineFile>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3309,8 +3369,8 @@ export const engineeringAnalyticsQuarantineRequest2: API.OperationMethod<
   EngineeringAnalyticsQuarantineRequest2Error,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<EngineeringAnalyticsQuarantineRequestRequest>,
-  output: __S(481, __c30, 1) as any as S.Schema<QuarantineRequestResult>,
+  input: __S(448, __c28, 0) as any as S.Schema<EngineeringAnalyticsQuarantineRequestRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<QuarantineRequestResult>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3327,8 +3387,8 @@ export const engineeringAnalyticsRepoHealth: API.OperationMethod<
   EngineeringAnalyticsRepoHealthError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<EngineeringAnalyticsRepoHealthRequest>,
-  output: __S(497, __c31, 1) as any as S.Schema<RepoHealth>,
+  input: __S(464, __c29, 0) as any as S.Schema<EngineeringAnalyticsRepoHealthRequest>,
+  output: __S(465, __c29, 1) as any as S.Schema<RepoHealth>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3345,8 +3405,8 @@ export const engineeringAnalyticsRepoOverview: API.OperationMethod<
   EngineeringAnalyticsRepoOverviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<EngineeringAnalyticsRepoOverviewRequest>,
-  output: __S(524, __c32, 12) as any as S.Schema<RepoOverview>,
+  input: __S(480, __c30, 0) as any as S.Schema<EngineeringAnalyticsRepoOverviewRequest>,
+  output: __S(492, __c30, 12) as any as S.Schema<RepoOverview>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3363,8 +3423,8 @@ export const engineeringAnalyticsResolveBranch: API.OperationMethod<
   EngineeringAnalyticsResolveBranchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<EngineeringAnalyticsResolveBranchRequest>,
-  output: __S(531, __c33, 3) as any as S.Schema<EngineeringAnalyticsResolveBranchResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<EngineeringAnalyticsResolveBranchRequest>,
+  output: __S(499, __c31, 3) as any as S.Schema<EngineeringAnalyticsResolveBranchResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3381,8 +3441,8 @@ export const engineeringAnalyticsRevertOutcomes: API.OperationMethod<
   EngineeringAnalyticsRevertOutcomesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<EngineeringAnalyticsRevertOutcomesRequest>,
-  output: __S(551, __c34, 7) as any as S.Schema<RevertOutcomes>,
+  input: __S(512, __c32, 0) as any as S.Schema<EngineeringAnalyticsRevertOutcomesRequest>,
+  output: __S(519, __c32, 7) as any as S.Schema<RevertOutcomes>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3399,8 +3459,8 @@ export const engineeringAnalyticsSources: API.OperationMethod<
   EngineeringAnalyticsSourcesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<EngineeringAnalyticsSourcesRequest>,
-  output: __S(563, __c35, 3) as any as S.Schema<EngineeringAnalyticsSourcesResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<EngineeringAnalyticsSourcesRequest>,
+  output: __S(531, __c33, 3) as any as S.Schema<EngineeringAnalyticsSourcesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3417,8 +3477,8 @@ export const engineeringAnalyticsTeamCiActivity: API.OperationMethod<
   EngineeringAnalyticsTeamCiActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<EngineeringAnalyticsTeamCiActivityRequest>,
-  output: __S(579, __c36, 3) as any as S.Schema<TeamCIActivity>,
+  input: __S(544, __c34, 0) as any as S.Schema<EngineeringAnalyticsTeamCiActivityRequest>,
+  output: __S(547, __c34, 3) as any as S.Schema<TeamCIActivity>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3435,8 +3495,8 @@ export const engineeringAnalyticsTeamCiHealth: API.OperationMethod<
   EngineeringAnalyticsTeamCiHealthError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<EngineeringAnalyticsTeamCiHealthRequest>,
-  output: __S(595, __c37, 3) as any as S.Schema<TeamCIHealthList>,
+  input: __S(560, __c35, 0) as any as S.Schema<EngineeringAnalyticsTeamCiHealthRequest>,
+  output: __S(563, __c35, 3) as any as S.Schema<TeamCIHealthList>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3453,8 +3513,8 @@ export const engineeringAnalyticsTrunkQuarantine: API.OperationMethod<
   EngineeringAnalyticsTrunkQuarantineError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<EngineeringAnalyticsTrunkQuarantineRequest>,
-  output: __S(613, __c38, 5) as any as S.Schema<TrunkQuarantineDebt>,
+  input: __S(640, __c40, 0) as any as S.Schema<EngineeringAnalyticsTrunkQuarantineRequest>,
+  output: __S(645, __c40, 5) as any as S.Schema<TrunkQuarantineDebt>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3471,8 +3531,8 @@ export const engineeringAnalyticsWorkflowDurations: API.OperationMethod<
   EngineeringAnalyticsWorkflowDurationsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<EngineeringAnalyticsWorkflowDurationsRequest>,
-  output: __S(675, __c42, 3) as any as S.Schema<WorkflowDurationReport>,
+  input: __S(656, __c41, 0) as any as S.Schema<EngineeringAnalyticsWorkflowDurationsRequest>,
+  output: __S(659, __c41, 3) as any as S.Schema<WorkflowDurationReport>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3489,8 +3549,8 @@ export const engineeringAnalyticsWorkflowHealth: API.OperationMethod<
   EngineeringAnalyticsWorkflowHealthError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<EngineeringAnalyticsWorkflowHealthRequest>,
-  output: __S(693, __c43, 5) as any as S.Schema<EngineeringAnalyticsWorkflowHealthResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<EngineeringAnalyticsWorkflowHealthRequest>,
+  output: __S(677, __c42, 5) as any as S.Schema<EngineeringAnalyticsWorkflowHealthResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3507,8 +3567,8 @@ export const engineeringAnalyticsWorkflowJobs: API.OperationMethod<
   EngineeringAnalyticsWorkflowJobsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<EngineeringAnalyticsWorkflowJobsRequest>,
-  output: __S(709, __c44, 5) as any as S.Schema<EngineeringAnalyticsWorkflowJobsResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<EngineeringAnalyticsWorkflowJobsRequest>,
+  output: __S(693, __c43, 5) as any as S.Schema<EngineeringAnalyticsWorkflowJobsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3525,8 +3585,8 @@ export const engineeringAnalyticsWorkflowRunnerCosts: API.OperationMethod<
   EngineeringAnalyticsWorkflowRunnerCostsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<EngineeringAnalyticsWorkflowRunnerCostsRequest>,
-  output: __S(723, __c45, 3) as any as S.Schema<EngineeringAnalyticsWorkflowRunnerCostsResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<EngineeringAnalyticsWorkflowRunnerCostsRequest>,
+  output: __S(707, __c44, 3) as any as S.Schema<EngineeringAnalyticsWorkflowRunnerCostsResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3543,8 +3603,8 @@ export const engineeringAnalyticsWorkflowRuns: API.OperationMethod<
   EngineeringAnalyticsWorkflowRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<EngineeringAnalyticsWorkflowRunsRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<EngineeringAnalyticsWorkflowRunsResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<EngineeringAnalyticsWorkflowRunsRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<EngineeringAnalyticsWorkflowRunsResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3561,8 +3621,8 @@ export const getEngineeringAnalyticsCiSignalsConfig: API.OperationMethod<
   GetEngineeringAnalyticsCiSignalsConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<GetEngineeringAnalyticsCiSignalsConfigRequest>,
-  output: __S(768, __c48, 0) as any as S.Schema<CISignalsConfig>,
+  input: __S(736, __c46, 0) as any as S.Schema<GetEngineeringAnalyticsCiSignalsConfigRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<CISignalsConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3579,8 +3639,8 @@ export const mergeEngineeringAnalyticsTeamTrend: API.OperationMethod<
   MergeEngineeringAnalyticsTeamTrendError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<MergeEngineeringAnalyticsTeamTrendRequest>,
-  output: __S(787, __c49, 3) as any as S.Schema<TeamMergeTrend>,
+  input: __S(768, __c48, 0) as any as S.Schema<MergeEngineeringAnalyticsTeamTrendRequest>,
+  output: __S(771, __c48, 3) as any as S.Schema<TeamMergeTrend>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3597,8 +3657,8 @@ export const runEngineeringAnalyticsFailureLogs: API.OperationMethod<
   RunEngineeringAnalyticsFailureLogsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<RunEngineeringAnalyticsFailureLogsRequest>,
-  output: __S(801, __c50, 1) as any as S.Schema<RunFailureLogs>,
+  input: __S(784, __c49, 0) as any as S.Schema<RunEngineeringAnalyticsFailureLogsRequest>,
+  output: __S(785, __c49, 1) as any as S.Schema<RunFailureLogs>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3615,8 +3675,8 @@ export const runEngineeringAnalyticsRepoActivity: API.OperationMethod<
   RunEngineeringAnalyticsRepoActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<RunEngineeringAnalyticsRepoActivityRequest>,
-  output: __S(834, __c52, 2) as any as S.Schema<WorkflowRunActivity>,
+  input: __S(800, __c50, 0) as any as S.Schema<RunEngineeringAnalyticsRepoActivityRequest>,
+  output: __S(818, __c51, 2) as any as S.Schema<WorkflowRunActivity>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3633,8 +3693,8 @@ export const runEngineeringAnalyticsWorkflow: API.OperationMethod<
   RunEngineeringAnalyticsWorkflowError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<RunEngineeringAnalyticsWorkflowRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<WorkflowRunDetail>,
+  input: __S(880, __c55, 0) as any as S.Schema<RunEngineeringAnalyticsWorkflowRequest>,
+  output: __S(336, __c21, 0) as any as S.Schema<WorkflowRunDetail>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3651,8 +3711,8 @@ export const runEngineeringAnalyticsWorkflowActivity: API.OperationMethod<
   RunEngineeringAnalyticsWorkflowActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<RunEngineeringAnalyticsWorkflowActivityRequest>,
-  output: __S(834, __c52, 2) as any as S.Schema<WorkflowRunActivity>,
+  input: __S(896, __c56, 0) as any as S.Schema<RunEngineeringAnalyticsWorkflowActivityRequest>,
+  output: __S(818, __c51, 2) as any as S.Schema<WorkflowRunActivity>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3669,8 +3729,8 @@ export const updateEngineeringAnalyticsCiSignalsConfig: API.OperationMethod<
   UpdateEngineeringAnalyticsCiSignalsConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<UpdateEngineeringAnalyticsCiSignalsConfigRequest>,
-  output: __S(768, __c48, 0) as any as S.Schema<CISignalsConfig>,
+  input: __S(912, __c57, 0) as any as S.Schema<UpdateEngineeringAnalyticsCiSignalsConfigRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<CISignalsConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3681,6 +3741,33 @@ export const updateEngineeringAnalyticsCiSignalsConfig: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          repo: S.optional(S.String.pipe(T.Query())),
+          source_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/engineering_analytics/ci_cards/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EngineeringAnalyticsCiCardsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          open_prs: S.Number,
+          repos: S.Number,
+          stuck: S.Number,
+          failing_ci: S.Number,
+        }),
+      ).annotate({ identifier: "CICardSummary" });
+  }
+}
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3705,7 +3792,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "CIDataFreshness" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3725,8 +3812,8 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repo: __S(400, __c25, 0),
-          jobs: __S(35, __c2, 3),
+          repo: __S(592, __c37, 0),
+          jobs: __S(51, __c3, 3),
           pr_number: S.Number,
           runs_attributed: S.Number,
           logs_available: S.Boolean,
@@ -3735,7 +3822,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "CIFailureLogs" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3745,11 +3832,11 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "CIFailureLogLine" });
     case 1:
-      return S.Array(__S(32, __c2, 0));
+      return S.Array(__S(48, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lines: __S(33, __c2, 1),
+          lines: __S(49, __c3, 1),
           job_id: S.Number,
           run_id: S.Number,
           conclusion: S.String,
@@ -3761,10 +3848,10 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "CIJobFailureLog" });
     case 3:
-      return S.Array(__S(34, __c2, 2));
+      return S.Array(__S(50, __c3, 2));
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3805,11 +3892,11 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "CITimingSample" });
     case 2:
-      return S.Array(__S(49, __c3, 1));
+      return S.Array(__S(65, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          recent: __S(50, __c3, 2),
+          recent: __S(66, __c4, 2),
           default_branch: S.NullOr(S.String),
           window_days: S.Number,
           identity: S.String,
@@ -3824,7 +3911,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CITimingContext" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3846,12 +3933,12 @@ function __c4(j: number): any {
           default_branch: S.String,
           settled_workflows: S.Number,
           failing_workflows: S.Number,
-          failing_workflow_names: __S(448, __c28, 0),
+          failing_workflow_names: __S(192, __c12, 0),
         }),
       ).annotate({ identifier: "CurrentBranchHealth" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3885,12 +3972,12 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          medians: S.NullOr(__S(81, __c5, 1)),
+          medians: S.NullOr(__S(97, __c6, 1)),
           github_team: S.String,
         }),
       ).annotate({ identifier: "TeamReadyToMergeMedians" });
     case 3:
-      return S.Array(__S(82, __c5, 2));
+      return S.Array(__S(98, __c6, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3904,10 +3991,10 @@ function __c5(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          author_medians: __S(81, __c5, 1),
-          teams: __S(83, __c5, 3),
-          repo_medians: __S(81, __c5, 1),
-          pull_request: S.NullOr(__S(84, __c5, 4)),
+          author_medians: __S(97, __c6, 1),
+          teams: __S(99, __c6, 3),
+          repo_medians: __S(97, __c6, 1),
+          pull_request: S.NullOr(__S(100, __c6, 4)),
           author: S.String,
           has_membership_data: S.Boolean,
           review_data_available: S.Boolean,
@@ -3917,7 +4004,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeliveryComparison" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3961,16 +4048,16 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          scope: __S(98, __c6, 2),
-          repo: __S(98, __c6, 2),
+          scope: __S(114, __c7, 2),
+          repo: __S(114, __c7, 2),
         }),
       ).annotate({ identifier: "ScopeRepoDistribution" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          open_to_deploy: __S(99, __c6, 3),
-          open_to_merge: __S(99, __c6, 3),
-          merge_to_deploy: __S(99, __c6, 3),
+          open_to_deploy: __S(115, __c7, 3),
+          open_to_merge: __S(115, __c7, 3),
+          merge_to_deploy: __S(115, __c7, 3),
           deploy_data_available: S.Boolean,
           environment_scope: S.String,
           merged_pr_count: S.Number,
@@ -3980,18 +4067,18 @@ function __c6(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          cost_per_merged_pr_usd: __S(97, __c6, 1),
-          billable_minutes_per_merged_pr: __S(97, __c6, 1),
-          cost_per_push_usd: __S(97, __c6, 1),
-          median_ready_to_merge_seconds: __S(97, __c6, 1),
-          p90_ready_to_merge_seconds: __S(97, __c6, 1),
-          median_ready_to_first_approval_seconds: __S(97, __c6, 1),
-          median_first_approval_to_merge_seconds: __S(97, __c6, 1),
-          before_first_approval_share: __S(97, __c6, 1),
-          pushes_after_approval_per_merged_pr: __S(97, __c6, 1),
-          merge_queue_attempts_per_merged_pr: __S(97, __c6, 1),
-          failed_merge_queue_share: __S(97, __c6, 1),
-          lead_time: __S(100, __c6, 4),
+          cost_per_merged_pr_usd: __S(113, __c7, 1),
+          billable_minutes_per_merged_pr: __S(113, __c7, 1),
+          cost_per_push_usd: __S(113, __c7, 1),
+          median_ready_to_merge_seconds: __S(113, __c7, 1),
+          p90_ready_to_merge_seconds: __S(113, __c7, 1),
+          median_ready_to_first_approval_seconds: __S(113, __c7, 1),
+          median_first_approval_to_merge_seconds: __S(113, __c7, 1),
+          before_first_approval_share: __S(113, __c7, 1),
+          pushes_after_approval_per_merged_pr: __S(113, __c7, 1),
+          merge_queue_attempts_per_merged_pr: __S(113, __c7, 1),
+          failed_merge_queue_share: __S(113, __c7, 1),
+          lead_time: __S(116, __c7, 4),
           scope_kind: S.String,
           scope: S.String,
           has_membership_data: S.Boolean,
@@ -4009,7 +4096,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeliverySummary" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4034,14 +4121,14 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "DepotCIRepoUsage" });
     case 2:
-      return S.Array(__S(113, __c7, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
-      return S.suspend(() => __S(114, __c7, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(130, __c8, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsDepotCiUsageResponse",
       });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4049,7 +4136,7 @@ function __c8(j: number): any {
           project_id: S.String.pipe(T.Label()),
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
-          environment: S.optional(__S(448, __c28, 0).pipe(T.Query())),
+          environment: S.optional(__S(192, __c12, 0).pipe(T.Query())),
           github_team: S.optional(S.String.pipe(T.Query())),
           granularity: S.optional(S.String.pipe(T.Query())),
           repo: S.optional(S.String.pipe(T.Query())),
@@ -4070,7 +4157,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "DeploymentFrequencyBucket" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(145, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4087,20 +4174,20 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "LeadTimeBucket" });
     case 4:
-      return S.Array(__S(131, __c8, 3));
+      return S.Array(__S(147, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          deployment_frequency_series: __S(130, __c8, 2),
-          merge_to_deploy_series: __S(132, __c8, 4),
-          open_to_merge_series: __S(132, __c8, 4),
-          open_to_deploy_series: __S(132, __c8, 4),
+          deployment_frequency_series: __S(146, __c9, 2),
+          merge_to_deploy_series: __S(148, __c9, 4),
+          open_to_merge_series: __S(148, __c9, 4),
+          open_to_deploy_series: __S(148, __c9, 4),
           deploy_data_available: S.Boolean,
           environment_scope: S.String,
-          environments: __S(448, __c28, 0),
-          selected_environments: __S(448, __c28, 0),
+          environments: __S(192, __c12, 0),
+          selected_environments: __S(192, __c12, 0),
           has_membership_data: S.Boolean,
-          github_teams: __S(448, __c28, 0),
+          github_teams: __S(192, __c12, 0),
           deployment_count: S.Number,
           deployment_count_prev: S.Number,
           deployments_per_day: S.NullOr(S.Number),
@@ -4125,7 +4212,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DoraOverview" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4165,18 +4252,77 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "FlakyTestItem" });
     case 2:
-      return S.Array(__S(145, __c9, 1));
+      return S.Array(__S(161, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(146, __c9, 2),
+          items: __S(162, __c10, 2),
           truncated: S.Boolean,
           limit: S.Number,
         }),
       ).annotate({ identifier: "FlakyTestList" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          repo: S.optional(S.String.pipe(T.Query())),
+          source_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/engineering_analytics/repo_commit_failures/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CommitEngineeringAnalyticsRepoFailuresRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          head_sha: S.String,
+          run_started_at: S.String,
+          duration_seconds: S.NullOr(S.Number),
+          failing_workflows: __S(192, __c12, 0),
+        }),
+      ).annotate({ identifier: "FailedCommit" });
+    case 2:
+      return S.Array(__S(177, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          latest_failures: __S(178, __c11, 2),
+          bucket_start: S.String,
+          partial: S.Boolean,
+          conclusive: S.Number,
+          failed: S.Number,
+          truncated: S.Boolean,
+        }),
+      ).annotate({ identifier: "CommitFailureBucket" });
+    case 4:
+      return S.Array(__S(179, __c11, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          buckets: __S(180, __c11, 4),
+          branch: S.String,
+          granularity: S.String,
+          limit: S.Number,
+        }),
+      ).annotate({ identifier: "RepoCommitFailures" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4215,34 +4361,14 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowJobAggregate" });
     case 2:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(209, __c13, 1));
     case 3:
-      return S.suspend(() => __S(162, __c10, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(210, __c13, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsJobAggregatesResponse",
       });
   }
 }
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/engineering_analytics/enable/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "EnableEngineeringAnalyticsRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "EnableEngineeringAnalyticsResponse",
-      });
-  }
-}
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4267,25 +4393,25 @@ function __c12(j: number): any {
           kind: S.String,
           state: S.String,
           count: S.Number,
-          detail: __S(448, __c28, 0),
+          detail: __S(192, __c12, 0),
         }),
       ).annotate({ identifier: "JobLogBadge" });
     case 2:
-      return S.Array(__S(193, __c12, 1));
+      return S.Array(__S(225, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(194, __c12, 2),
+          badges: __S(226, __c14, 2),
           number: S.Number,
         }),
       ).annotate({ identifier: "JobStepLogBadges" });
     case 4:
-      return S.Array(__S(195, __c12, 3));
+      return S.Array(__S(227, __c14, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          job: __S(194, __c12, 2),
-          steps: __S(196, __c12, 4),
+          job: __S(226, __c14, 2),
+          steps: __S(228, __c14, 4),
           log_read: S.Boolean,
           attributed_to_steps: S.Boolean,
           log_truncated: S.optional(S.Boolean),
@@ -4293,7 +4419,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "JobLogInsights" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4322,7 +4448,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "LLMSpendCoverage" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4344,7 +4470,7 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repo: __S(400, __c25, 0),
+          repo: __S(592, __c37, 0),
           workflow_name: S.String,
           failed_job: S.String,
           run_count: S.Number,
@@ -4355,14 +4481,14 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "MasterFailureGroup" });
     case 2:
-      return S.Array(__S(225, __c14, 1));
+      return S.Array(__S(257, __c16, 1));
     case 3:
-      return S.suspend(() => __S(226, __c14, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(258, __c16, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsMasterFailuresResponse",
       });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4390,13 +4516,13 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "RunCost" });
     case 2:
-      return S.Array(__S(241, __c15, 1));
+      return S.Array(__S(273, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          by_workflow: __S(961, __c60, 1),
-          by_run: __S(242, __c15, 2),
-          llm_spend: S.optional(S.NullOr(__S(928, __c58, 0))),
+          by_workflow: __S(993, __c62, 1),
+          by_run: __S(274, __c17, 2),
+          llm_spend: S.optional(S.NullOr(__S(960, __c60, 0))),
           jobs_available: S.Boolean,
           billable_minutes: S.Number,
           estimated_cost_usd: S.NullOr(S.Number),
@@ -4407,7 +4533,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "PRCostSummary" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4427,8 +4553,8 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          author: __S(416, __c26, 0),
-          repo: __S(400, __c25, 0),
+          author: __S(608, __c38, 0),
+          repo: __S(592, __c37, 0),
           id: S.Number,
           number: S.Number,
           title: S.String,
@@ -4450,18 +4576,18 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "PRLifecycleEvent" });
     case 3:
-      return S.Array(__S(258, __c16, 2));
+      return S.Array(__S(290, __c18, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          pull_request: __S(257, __c16, 1),
-          events: __S(259, __c16, 3),
+          pull_request: __S(289, __c18, 1),
+          events: __S(291, __c18, 3),
           metric_quality: S.optional(S.String),
         }),
       ).annotate({ identifier: "PRLifecycle" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4480,22 +4606,22 @@ function __c17(j: number): any {
       ).annotate({ identifier: "EngineeringAnalyticsPrRunsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(304, __c19, 0));
+      return S.Array(__S(336, __c21, 0));
     case 1:
-      return S.suspend(() => __S(288, __c18, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(320, __c20, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsPrRunsResponse",
       });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          repo: __S(400, __c25, 0),
+          repo: __S(592, __c37, 0),
           id: S.Number,
           workflow_name: S.String,
           head_sha: S.String,
@@ -4518,7 +4644,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "WorkflowRunDetail" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4562,7 +4688,7 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "PullRequestPeriod" });
     case 2:
-      return S.Array(__S(321, __c20, 1));
+      return S.Array(__S(353, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4583,14 +4709,14 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "PullRequestObservation" });
     case 4:
-      return S.Array(__S(323, __c20, 3));
+      return S.Array(__S(355, __c22, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          current: __S(321, __c20, 1),
-          previous: __S(321, __c20, 1),
-          days: __S(322, __c20, 2),
-          items: __S(324, __c20, 4),
+          current: __S(353, __c22, 1),
+          previous: __S(353, __c22, 1),
+          days: __S(354, __c22, 2),
+          items: __S(356, __c22, 4),
           earliest_opened_at: S.NullOr(S.String),
           pull_requests_synced_at: S.NullOr(S.String),
           issue_events_synced_at: S.NullOr(S.String),
@@ -4600,7 +4726,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "PullRequestFlow" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4620,7 +4746,7 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(657, __c41, 1),
+          groups: __S(865, __c54, 1),
           score: S.Number,
           flake_red_count: S.Number,
           master_red_count: S.Number,
@@ -4628,7 +4754,7 @@ function __c21(j: number): any {
           own_red_count: S.Number,
           futile_rerun_count: S.Number,
           push_count: S.Number,
-          ci_wait_seconds: __S(992, __c62, 0),
+          ci_wait_seconds: __S(1024, __c64, 0),
           first_approval_wait_seconds: S.NullOr(S.Number),
           pushes_after_approval: S.NullOr(S.Number),
           queue_seconds: S.NullOr(S.Number),
@@ -4638,14 +4764,14 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pull_request: S.NullOr(__S(337, __c21, 1)),
+          pull_request: S.NullOr(__S(369, __c23, 1)),
           available: S.Boolean,
           window_days: S.Number,
         }),
       ).annotate({ identifier: "PullRequestFrictionDetail" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4670,14 +4796,34 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(436, __c27, 4),
+          items: __S(628, __c39, 4),
           truncated: S.Boolean,
           limit: S.Number,
         }),
       ).annotate({ identifier: "PullRequestList" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/engineering_analytics/enable/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EnableEngineeringAnalyticsRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "EnableEngineeringAnalyticsResponse",
+      });
+  }
+}
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4706,7 +4852,7 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "PRTimelinePush" });
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(417, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4716,16 +4862,16 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "PRTimelineSegment" });
     case 4:
-      return S.Array(__S(371, __c23, 3));
+      return S.Array(__S(419, __c26, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          repo: __S(400, __c25, 0),
-          pushes: __S(370, __c23, 2),
-          segments: __S(372, __c23, 4),
+          repo: __S(592, __c37, 0),
+          pushes: __S(418, __c26, 2),
+          segments: __S(420, __c26, 4),
           number: S.Number,
           title: S.String,
-          author: __S(416, __c26, 0),
+          author: __S(608, __c38, 0),
           state: S.String,
           is_draft: S.Boolean,
           created_at: S.String,
@@ -4736,7 +4882,7 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "PRTimeline" });
     case 6:
-      return S.Array(__S(373, __c23, 5));
+      return S.Array(__S(421, __c26, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -4745,12 +4891,12 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "PRTimelineRedTime" });
     case 8:
-      return S.Array(__S(375, __c23, 7));
+      return S.Array(__S(423, __c26, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          items: __S(374, __c23, 6),
-          red_seconds_per_merged_pr: __S(376, __c23, 8),
+          items: __S(422, __c26, 6),
+          red_seconds_per_merged_pr: __S(424, __c26, 8),
           scope_kind: S.String,
           scope: S.String,
           has_membership_data: S.Boolean,
@@ -4765,115 +4911,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "PullRequestTimelines" });
   }
 }
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          repo: S.optional(S.String.pipe(T.Query())),
-          source_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/engineering_analytics/attention_pull_requests/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "EngineeringAnalyticsAttentionPullRequestsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(436, __c27, 4),
-          total: S.Number,
-          limit: S.Number,
-        }),
-      ).annotate({ identifier: "AttentionPullRequestList" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          provider: S.String,
-          owner: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "RepoRef" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          handle: S.String,
-          display_name: S.String,
-          avatar_url: S.String,
-          is_bot: S.Boolean,
-        }),
-      ).annotate({ identifier: "Author" });
-  }
-}
 function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          runs: S.Number,
-          passing: S.Number,
-          failing: S.Number,
-          pending: S.Number,
-          inconclusive: S.Number,
-          failing_workflows: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "CIStatusRollup" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          head_sha: S.String,
-          started_at: S.String,
-          wall_seconds: S.NullOr(S.Number),
-          failed: S.Boolean,
-          pending: S.Boolean,
-        }),
-      ).annotate({ identifier: "PushCISample" });
-    case 2:
-      return S.Array(__S(433, __c27, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          author: __S(416, __c26, 0),
-          repo: __S(400, __c25, 0),
-          ci: __S(432, __c27, 0),
-          push_history: __S(434, __c27, 2),
-          number: S.Number,
-          title: S.String,
-          state: S.String,
-          is_draft: S.Boolean,
-          created_at: S.String,
-          merged_at: S.NullOr(S.String),
-          open_to_merge_seconds: S.NullOr(S.Number),
-          ready_to_merge_seconds: S.NullOr(S.Number),
-          labels: __S(448, __c28, 0),
-          pushes: S.Number,
-          rerun_cycles: S.Number,
-          estimated_cost_usd: S.optional(S.NullOr(S.Number)),
-          billable_minutes: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "PullRequestListItem" });
-    case 4:
-      return S.Array(__S(435, __c27, 3));
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4906,22 +4944,22 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "QuarantineEntry" });
     case 2:
-      return S.Array(__S(465, __c29, 1));
+      return S.Array(__S(433, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(466, __c29, 2),
-          repo: S.NullOr(__S(400, __c25, 0)),
+          entries: __S(434, __c27, 2),
+          repo: S.NullOr(__S(592, __c37, 0)),
           available: S.Boolean,
-          parse_errors: __S(448, __c28, 0),
-          parse_warnings: __S(448, __c28, 0),
+          parse_errors: __S(192, __c12, 0),
+          parse_warnings: __S(192, __c12, 0),
           source_url: S.String,
           generated_at: S.String,
         }),
       ).annotate({ identifier: "QuarantineFile" });
   }
 }
-function __c30(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4954,7 +4992,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "QuarantineRequestResult" });
   }
 }
-function __c31(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4996,7 +5034,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "RepoHealth" });
   }
 }
-function __c32(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5025,7 +5063,7 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "CostPerMergeBucket" });
     case 2:
-      return S.Array(__S(513, __c32, 1));
+      return S.Array(__S(481, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5034,7 +5072,7 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "TimeToGreenBucket" });
     case 4:
-      return S.Array(__S(515, __c32, 3));
+      return S.Array(__S(483, __c30, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5043,7 +5081,7 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "PassRateBucket" });
     case 6:
-      return S.Array(__S(517, __c32, 5));
+      return S.Array(__S(485, __c30, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -5054,11 +5092,11 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "DeliveryStageTiming" });
     case 8:
-      return S.Array(__S(519, __c32, 7));
+      return S.Array(__S(487, __c30, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          stages: __S(520, __c32, 8),
+          stages: __S(488, __c30, 8),
           merged_pr_count: S.Number,
         }),
       ).annotate({ identifier: "DeliveryPipeline" });
@@ -5072,17 +5110,17 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "RevertShareBucket" });
     case 11:
-      return S.Array(__S(522, __c32, 10));
+      return S.Array(__S(490, __c30, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          cost_series: __S(514, __c32, 2),
-          time_to_green_series: __S(516, __c32, 4),
-          success_rate_series: __S(518, __c32, 6),
-          open_to_merge_series: __S(516, __c32, 4),
-          delivery_pipeline: __S(521, __c32, 9),
-          ready_to_merge_series: __S(516, __c32, 4),
-          revert_share_series: __S(523, __c32, 11),
+          cost_series: __S(482, __c30, 2),
+          time_to_green_series: __S(484, __c30, 4),
+          success_rate_series: __S(486, __c30, 6),
+          open_to_merge_series: __S(484, __c30, 4),
+          delivery_pipeline: __S(489, __c30, 9),
+          ready_to_merge_series: __S(484, __c30, 4),
+          revert_share_series: __S(491, __c30, 11),
           success_rate: S.NullOr(S.Number),
           success_rate_prev: S.NullOr(S.Number),
           merged_pr_count: S.Number,
@@ -5144,7 +5182,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "RepoOverview" });
   }
 }
-function __c33(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5172,14 +5210,14 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "BranchPRMatch" });
     case 2:
-      return S.Array(__S(529, __c33, 1));
+      return S.Array(__S(497, __c31, 1));
     case 3:
-      return S.suspend(() => __S(530, __c33, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(498, __c31, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsResolveBranchResponse",
       });
   }
 }
-function __c34(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5207,7 +5245,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "AuthorshipRevertOutcome" });
     case 2:
-      return S.Array(__S(545, __c34, 1));
+      return S.Array(__S(513, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5218,7 +5256,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "ApprovalRevertOutcome" });
     case 4:
-      return S.Array(__S(547, __c34, 3));
+      return S.Array(__S(515, __c32, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5233,13 +5271,13 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "RevertedPullRequest" });
     case 6:
-      return S.Array(__S(549, __c34, 5));
+      return S.Array(__S(517, __c32, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          by_authorship: __S(546, __c34, 2),
-          by_approval: __S(548, __c34, 4),
-          reverted_pull_requests: __S(550, __c34, 6),
+          by_authorship: __S(514, __c32, 2),
+          by_approval: __S(516, __c32, 4),
+          reverted_pull_requests: __S(518, __c32, 6),
           merged_pr_count: S.Number,
           reverted_pr_count: S.NullOr(S.Number),
           reverted_share: S.NullOr(S.Number),
@@ -5251,7 +5289,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "RevertOutcomes" });
   }
 }
-function __c35(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5275,14 +5313,14 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "GitHubSource" });
     case 2:
-      return S.Array(__S(561, __c35, 1));
+      return S.Array(__S(529, __c33, 1));
     case 3:
-      return S.suspend(() => __S(562, __c35, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(530, __c33, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsSourcesResponse",
       });
   }
 }
-function __c36(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5314,18 +5352,18 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "TeamTestSignal" });
     case 2:
-      return S.Array(__S(577, __c36, 1));
+      return S.Array(__S(545, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tests: __S(578, __c36, 2),
+          tests: __S(546, __c34, 2),
           owner_team: S.String,
           truncated_tests: S.Boolean,
         }),
       ).annotate({ identifier: "TeamCIActivity" });
   }
 }
-function __c37(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5368,18 +5406,120 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "TeamCIHealthItem" });
     case 2:
-      return S.Array(__S(593, __c37, 1));
+      return S.Array(__S(561, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(594, __c37, 2),
+          items: __S(562, __c35, 2),
           truncated: S.Boolean,
           limit: S.Number,
         }),
       ).annotate({ identifier: "TeamCIHealthList" });
   }
 }
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          repo: S.optional(S.String.pipe(T.Query())),
+          source_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/engineering_analytics/attention_pull_requests/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EngineeringAnalyticsAttentionPullRequestsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(628, __c39, 4),
+          total: S.Number,
+          limit: S.Number,
+        }),
+      ).annotate({ identifier: "AttentionPullRequestList" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.String,
+          owner: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "RepoRef" });
+  }
+}
 function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          handle: S.String,
+          display_name: S.String,
+          avatar_url: S.String,
+          is_bot: S.Boolean,
+        }),
+      ).annotate({ identifier: "Author" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          runs: S.Number,
+          passing: S.Number,
+          failing: S.Number,
+          pending: S.Number,
+          inconclusive: S.Number,
+          failing_workflows: S.optional(__S(192, __c12, 0)),
+        }),
+      ).annotate({ identifier: "CIStatusRollup" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          head_sha: S.String,
+          started_at: S.String,
+          wall_seconds: S.NullOr(S.Number),
+          failed: S.Boolean,
+          pending: S.Boolean,
+        }),
+      ).annotate({ identifier: "PushCISample" });
+    case 2:
+      return S.Array(__S(625, __c39, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          author: __S(608, __c38, 0),
+          repo: __S(592, __c37, 0),
+          ci: __S(624, __c39, 0),
+          push_history: __S(626, __c39, 2),
+          number: S.Number,
+          title: S.String,
+          state: S.String,
+          is_draft: S.Boolean,
+          created_at: S.String,
+          merged_at: S.NullOr(S.String),
+          open_to_merge_seconds: S.NullOr(S.Number),
+          ready_to_merge_seconds: S.NullOr(S.Number),
+          labels: __S(192, __c12, 0),
+          pushes: S.Number,
+          rerun_cycles: S.Number,
+          estimated_cost_usd: S.optional(S.NullOr(S.Number)),
+          billable_minutes: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "PullRequestListItem" });
+    case 4:
+      return S.Array(__S(627, __c39, 3));
+  }
+}
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5405,7 +5545,7 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "TrunkQuarantineTeamDebt" });
     case 2:
-      return S.Array(__S(609, __c38, 1));
+      return S.Array(__S(641, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5421,12 +5561,12 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "TrunkQuarantinedTest" });
     case 4:
-      return S.Array(__S(611, __c38, 3));
+      return S.Array(__S(643, __c40, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          teams: __S(610, __c38, 2),
-          tests: __S(612, __c38, 4),
+          teams: __S(642, __c40, 2),
+          tests: __S(644, __c40, 4),
           available: S.Boolean,
           owners_resolved: S.Boolean,
           ttl_days: S.Number,
@@ -5438,81 +5578,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "TrunkQuarantineDebt" });
   }
 }
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          github_team: S.optional(S.String.pipe(T.Query())),
-          repo: S.optional(S.String.pipe(T.Query())),
-          source_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/engineering_analytics/author_friction/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "EngineeringAnalyticsAuthorFrictionRequest" });
-    case 1:
-      return S.Array(__S(640, __c40, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(625, __c39, 1),
-          teams: __S(642, __c40, 2),
-          available: S.Boolean,
-          window_days: S.Number,
-          ranked_author_count: S.Number,
-          github_team: S.NullOr(S.String),
-          has_membership_data: S.Boolean,
-        }),
-      ).annotate({ identifier: "AuthorFrictionList" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          groups: __S(657, __c41, 1),
-          author: S.String,
-          avatar_url: S.String,
-          score: S.Number,
-          pr_count: S.Number,
-          rank: S.Number,
-          rank_low: S.Number,
-          rank_high: S.Number,
-          teams: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "AuthorFriction" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          github_team: S.String,
-          median_score: S.Number,
-          scored_author_count: S.Number,
-        }),
-      ).annotate({ identifier: "TeamFriction" });
-    case 2:
-      return S.Array(__S(641, __c40, 1));
-  }
-}
 function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          group: S.String,
-          score: S.Number,
-        }),
-      ).annotate({ identifier: "FrictionGroupShare" });
-    case 1:
-      return S.Array(__S(656, __c41, 0));
-  }
-}
-function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5533,7 +5599,7 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repo: __S(400, __c25, 0),
+          repo: __S(592, __c37, 0),
           ci_engine: S.String,
           workflow_id: S.NullOr(S.Number),
           workflow_name: S.String,
@@ -5549,11 +5615,11 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowDuration" });
     case 2:
-      return S.Array(__S(673, __c42, 1));
+      return S.Array(__S(657, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(674, __c42, 2),
+          items: __S(658, __c41, 2),
           previous_from: S.String,
           current_from: S.String,
           current_to: S.String,
@@ -5562,7 +5628,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "WorkflowDurationReport" });
   }
 }
-function __c43(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5594,12 +5660,12 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowHealthBucket" });
     case 2:
-      return S.Array(__S(689, __c43, 1));
+      return S.Array(__S(673, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          repo: __S(400, __c25, 0),
-          buckets: __S(690, __c43, 2),
+          repo: __S(592, __c37, 0),
+          buckets: __S(674, __c42, 2),
           workflow_name: S.String,
           run_count: S.Number,
           successful_run_count: S.Number,
@@ -5623,14 +5689,14 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowHealthItem" });
     case 4:
-      return S.Array(__S(691, __c43, 3));
+      return S.Array(__S(675, __c42, 3));
     case 5:
-      return S.suspend(() => __S(692, __c43, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(676, __c42, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsWorkflowHealthResponse",
       });
   }
 }
-function __c44(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5662,11 +5728,11 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowJobStep" });
     case 2:
-      return S.Array(__S(705, __c44, 1));
+      return S.Array(__S(689, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          steps: __S(706, __c44, 2),
+          steps: __S(690, __c43, 2),
           id: S.Number,
           run_id: S.Number,
           name: S.String,
@@ -5686,14 +5752,14 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowJob" });
     case 4:
-      return S.Array(__S(707, __c44, 3));
+      return S.Array(__S(691, __c43, 3));
     case 5:
-      return S.suspend(() => __S(708, __c44, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(692, __c43, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsWorkflowJobsResponse",
       });
   }
 }
-function __c45(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5725,14 +5791,14 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowRunnerCost" });
     case 2:
-      return S.Array(__S(721, __c45, 1));
+      return S.Array(__S(705, __c44, 1));
     case 3:
-      return S.suspend(() => __S(722, __c45, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(706, __c44, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsWorkflowRunnerCostsResponse",
       });
   }
 }
-function __c46(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5755,7 +5821,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "EngineeringAnalyticsWorkflowRunsRequest" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5771,7 +5837,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetEngineeringAnalyticsCiSignalsConfigRequest" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5783,7 +5849,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CISignalsConfig" });
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5812,18 +5878,18 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "TeamMergeTrendPoint" });
     case 2:
-      return S.Array(__S(785, __c49, 1));
+      return S.Array(__S(769, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          points: __S(786, __c49, 2),
+          points: __S(770, __c48, 2),
           owner_team: S.String,
           has_membership_data: S.Boolean,
         }),
       ).annotate({ identifier: "TeamMergeTrend" });
   }
 }
-function __c50(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5844,7 +5910,7 @@ function __c50(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jobs: __S(35, __c2, 3),
+          jobs: __S(51, __c3, 3),
           run_id: S.Number,
           logs_available: S.Boolean,
           truncated: S.Boolean,
@@ -5853,7 +5919,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "RunFailureLogs" });
   }
 }
-function __c51(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5874,7 +5940,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "RunEngineeringAnalyticsRepoActivityRequest" });
   }
 }
-function __c52(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5890,18 +5956,92 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowRunActivityPoint" });
     case 1:
-      return S.Array(__S(832, __c52, 0));
+      return S.Array(__S(816, __c51, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          points: __S(833, __c52, 1),
+          points: __S(817, __c51, 1),
           truncated: S.Boolean,
           limit: S.Number,
         }),
       ).annotate({ identifier: "WorkflowRunActivity" });
   }
 }
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          github_team: S.optional(S.String.pipe(T.Query())),
+          repo: S.optional(S.String.pipe(T.Query())),
+          source_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/engineering_analytics/author_friction/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EngineeringAnalyticsAuthorFrictionRequest" });
+    case 1:
+      return S.Array(__S(848, __c53, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(833, __c52, 1),
+          teams: __S(850, __c53, 2),
+          available: S.Boolean,
+          window_days: S.Number,
+          ranked_author_count: S.Number,
+          github_team: S.NullOr(S.String),
+          has_membership_data: S.Boolean,
+        }),
+      ).annotate({ identifier: "AuthorFrictionList" });
+  }
+}
 function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          groups: __S(865, __c54, 1),
+          author: S.String,
+          avatar_url: S.String,
+          score: S.Number,
+          pr_count: S.Number,
+          rank: S.Number,
+          rank_low: S.Number,
+          rank_high: S.Number,
+          teams: S.optional(__S(192, __c12, 0)),
+        }),
+      ).annotate({ identifier: "AuthorFriction" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          github_team: S.String,
+          median_score: S.Number,
+          scored_author_count: S.Number,
+        }),
+      ).annotate({ identifier: "TeamFriction" });
+    case 2:
+      return S.Array(__S(849, __c53, 1));
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          group: S.String,
+          score: S.Number,
+        }),
+      ).annotate({ identifier: "FrictionGroupShare" });
+    case 1:
+      return S.Array(__S(864, __c54, 0));
+  }
+}
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5921,52 +6061,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "RunEngineeringAnalyticsWorkflowRequest" });
   }
 }
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          author: S.String.pipe(T.Query()),
-          repo: S.optional(S.String.pipe(T.Query())),
-          source_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/engineering_analytics/author_friction_detail/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "EngineeringAnalyticsAuthorFrictionDetailRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          groups: __S(657, __c41, 1),
-          number: S.Number,
-          repo_owner: S.String,
-          repo_name: S.String,
-          title: S.String,
-          score: S.Number,
-        }),
-      ).annotate({ identifier: "PullRequestFrictionItem" });
-    case 2:
-      return S.Array(__S(865, __c54, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          author: S.NullOr(__S(640, __c40, 0)),
-          teams: __S(642, __c40, 2),
-          pull_requests: __S(866, __c54, 2),
-          available: S.Boolean,
-          window_days: S.Number,
-          ranked_author_count: S.Number,
-          has_membership_data: S.Boolean,
-          pr_count: S.Number,
-        }),
-      ).annotate({ identifier: "AuthorFrictionDetail" });
-  }
-}
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5989,7 +6084,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "RunEngineeringAnalyticsWorkflowActivityRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6006,7 +6101,52 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UpdateEngineeringAnalyticsCiSignalsConfigRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          author: S.String.pipe(T.Query()),
+          repo: S.optional(S.String.pipe(T.Query())),
+          source_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/engineering_analytics/author_friction_detail/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EngineeringAnalyticsAuthorFrictionDetailRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          groups: __S(865, __c54, 1),
+          number: S.Number,
+          repo_owner: S.String,
+          repo_name: S.String,
+          title: S.String,
+          score: S.Number,
+        }),
+      ).annotate({ identifier: "PullRequestFrictionItem" });
+    case 2:
+      return S.Array(__S(929, __c58, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          author: S.NullOr(__S(848, __c53, 0)),
+          teams: __S(850, __c53, 2),
+          pull_requests: __S(930, __c58, 2),
+          available: S.Boolean,
+          window_days: S.Number,
+          ranked_author_count: S.Number,
+          has_membership_data: S.Boolean,
+          pr_count: S.Number,
+        }),
+      ).annotate({ identifier: "AuthorFrictionDetail" });
+  }
+}
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6029,7 +6169,7 @@ function __c57(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          llm_spend: S.NullOr(__S(928, __c58, 0)),
+          llm_spend: S.NullOr(__S(960, __c60, 0)),
           number: S.Number,
           title: S.String,
           state: S.String,
@@ -6038,18 +6178,18 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "AuthorPRLLMSpend" });
     case 2:
-      return S.Array(__S(913, __c57, 1));
+      return S.Array(__S(945, __c59, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(914, __c57, 2),
+          items: __S(946, __c59, 2),
           truncated: S.Boolean,
           limit: S.Number,
         }),
       ).annotate({ identifier: "AuthorLLMSpendList" });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6065,7 +6205,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "PRLLMSpend" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6085,12 +6225,12 @@ function __c59(j: number): any {
         ),
       ).annotate({ identifier: "EngineeringAnalyticsAuthorWorkflowCostsRequest" });
     case 1:
-      return S.suspend(() => __S(961, __c60, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(993, __c62, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsAuthorWorkflowCostsResponse",
       });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6104,10 +6244,10 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowCost" });
     case 1:
-      return S.Array(__S(960, __c60, 0));
+      return S.Array(__S(992, __c62, 0));
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6141,17 +6281,17 @@ function __c61(j: number): any {
           master_hits: S.Number,
           latest_run_id: S.Number,
           latest_branch: S.String,
-          trend_24h: S.optional(__S(992, __c62, 0)),
+          trend_24h: S.optional(__S(1024, __c64, 0)),
           latest_ci_engine: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BrokenTestRow" });
     case 2:
-      return S.Array(__S(977, __c61, 1));
+      return S.Array(__S(1009, __c63, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rows: __S(978, __c61, 2),
-          breaking_master_jobs: __S(448, __c28, 0),
+          rows: __S(1010, __c63, 2),
+          breaking_master_jobs: __S(192, __c12, 0),
           window_days: S.Number,
           truncated: S.Boolean,
           limit: S.Number,
@@ -6159,37 +6299,10 @@ function __c61(j: number): any {
       ).annotate({ identifier: "BrokenTestsResult" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
-  }
-}
-function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          repo: S.optional(S.String.pipe(T.Query())),
-          source_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/engineering_analytics/ci_cards/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "EngineeringAnalyticsCiCardsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          open_prs: S.Number,
-          repos: S.Number,
-          stuck: S.Number,
-          failing_ci: S.Number,
-        }),
-      ).annotate({ identifier: "CICardSummary" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

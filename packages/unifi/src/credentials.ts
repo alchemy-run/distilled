@@ -31,6 +31,7 @@
  * fails.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
 import { checkLabel, originFromConfig } from "@distilled.cloud/core/protocol-http";
@@ -265,11 +266,11 @@ const consoleLayer = (location: ConsoleLocation): Layer.Layer<Console, ConfigErr
 export const ApiKeyFromEnv: Layer.Layer<ApiKey, ConfigError> = /*@__PURE__*/ Layer.effect(
   ApiKey,
   /*@__PURE__*/ Effect.gen(function* () {
-    const key = process.env.UNIFI_API_KEY;
+    const key = yield* EffectConfig.get("UNIFI_API_KEY");
     if (!key) {
       return yield* new ConfigError({ message: "UNIFI_API_KEY environment variable is required" });
     }
-    const apiBaseUrl = yield* cloudBaseUrl(process.env.UNIFI_CLOUD_API_BASE_URL);
+    const apiBaseUrl = yield* cloudBaseUrl(yield* EffectConfig.get("UNIFI_CLOUD_API_BASE_URL"));
     return Effect.succeed({ apiKey: Redacted.make(key), apiBaseUrl });
   }),
 );
@@ -285,9 +286,9 @@ export const ApiKeyFromEnv: Layer.Layer<ApiKey, ConfigError> = /*@__PURE__*/ Lay
 export const ConsoleFromEnv: Layer.Layer<Console, ConfigError> = /*@__PURE__*/ Layer.effect(
   Console,
   /*@__PURE__*/ Effect.gen(function* () {
-    const host = process.env.UNIFI_CONSOLE_HOST;
+    const host = yield* EffectConfig.get("UNIFI_CONSOLE_HOST");
     if (host) return Effect.succeed(yield* check({ _tag: "Local", host }));
-    const consoleId = process.env.UNIFI_CONSOLE_ID;
+    const consoleId = yield* EffectConfig.get("UNIFI_CONSOLE_ID");
     if (!consoleId) {
       // Only a console-hosted call knows it needs a console: it fails with this.
       return Effect.fail(

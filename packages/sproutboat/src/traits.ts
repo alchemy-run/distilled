@@ -51,6 +51,6 @@ import { make as makeSse } from "@distilled.cloud/core/sse";
 /**
  * The framing of `streamBuildEvents`: each Server-Sent Event is one
  * message, `{ event, data, id? }`, with `data` parsed from its JSON line.
- * The server ends the stream after the `done` event.
+ * The stream ends after the `done` or `error` event.
  */
-export const sseEvents = /*@__PURE__*/ makeSse({ envelope: true });
+export const sseEvents = /*@__PURE__*/ makeSse({ envelope: true, last: ["done", "error"] });

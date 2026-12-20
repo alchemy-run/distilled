@@ -56,7 +56,11 @@ const protocolFor = (model: any) => {
   if (namespace === VOLUME_CONTENT_NAMESPACE) {
     return { protocol: "VolumeContentProtocol", contextType: "VolumeContentOpContext" };
   }
-  return { protocol: "E2BProtocol", contextType: "E2BOpContext" };
+  return {
+    protocol: "E2BProtocol",
+    contextType: "E2BOpContext",
+    noAuth: { protocol: "E2BPublicProtocol", contextType: "E2BPublicOpContext" },
+  };
 };
 
 const baseSpec: SdkSpec = {

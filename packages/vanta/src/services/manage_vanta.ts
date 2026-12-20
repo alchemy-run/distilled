@@ -7826,6 +7826,28 @@ export interface SubmitDocumentCollectionRequest {
   documentId: string;
 }
 export interface SubmitDocumentCollectionResponse {}
+export type SubmitImpactAssessmentForApprovalRequestApprovalChainItemApproversList = Array<string>;
+export interface SubmitImpactAssessmentForApprovalRequestApprovalChainItem {
+  approvers: SubmitImpactAssessmentForApprovalRequestApprovalChainItemApproversList;
+}
+/** Ordered steps containing eligible approver user IDs. */
+export type SubmitImpactAssessmentForApprovalRequestApprovalChainList =
+  Array<SubmitImpactAssessmentForApprovalRequestApprovalChainItem>;
+export interface SubmitImpactAssessmentForApprovalRequest {
+  impactAssessmentId: string;
+  /** Ordered steps containing eligible approver user IDs. */
+  approvalChain?: SubmitImpactAssessmentForApprovalRequestApprovalChainList | undefined;
+}
+/** Current status, either PENDING_APPROVAL or APPROVED. */
+export type ImpactAssessmentSubmissionStatus = "PENDING_APPROVAL" | "APPROVED";
+export interface ImpactAssessmentSubmission {
+  /** ID of the submitted version. */
+  impactAssessmentId: string;
+  /** Name of the submitted assessment. */
+  impactAssessmentName: string;
+  /** Current status, either PENDING_APPROVAL or APPROVED. */
+  status: ImpactAssessmentSubmissionStatus;
+}
 export interface SubmitRiskForApprovalRequest {
   riskScenarioId: string;
   /** Optional comment to include with the approval request. */
@@ -8726,8 +8748,8 @@ export const addAccountMappings: API.OperationMethod<
   AddAccountMappingsError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5264, __c329, 0) as any as S.Schema<AddAccountMappingsRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<AddAccountMappingsResponse>,
+  input: __S(5280, __c330, 0) as any as S.Schema<AddAccountMappingsRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<AddAccountMappingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -8744,8 +8766,8 @@ export const addControlFromLibrary: API.OperationMethod<
   AddControlFromLibraryError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5584, __c349, 0) as any as S.Schema<AddControlFromLibraryRequest>,
-  output: __S(5648, __c353, 0) as any as S.Schema<Control>,
+  input: __S(5600, __c350, 0) as any as S.Schema<AddControlFromLibraryRequest>,
+  output: __S(5664, __c354, 0) as any as S.Schema<Control>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -8762,8 +8784,8 @@ export const addControlToTrustCenter: API.OperationMethod<
   AddControlToTrustCenterError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6000, __c375, 0) as any as S.Schema<AddControlToTrustCenterRequest>,
-  output: __S(6048, __c378, 0) as any as S.Schema<TrustCenterControl>,
+  input: __S(6016, __c376, 0) as any as S.Schema<AddControlToTrustCenterRequest>,
+  output: __S(6064, __c379, 0) as any as S.Schema<TrustCenterControl>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -8780,8 +8802,8 @@ export const addCustomAssetMappings: API.OperationMethod<
   AddCustomAssetMappingsError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6224, __c389, 0) as any as S.Schema<AddCustomAssetMappingsRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<AddCustomAssetMappingsResponse>,
+  input: __S(6240, __c390, 0) as any as S.Schema<AddCustomAssetMappingsRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<AddCustomAssetMappingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -8798,8 +8820,8 @@ export const addDiscoveredVendorToManaged: API.OperationMethod<
   AddDiscoveredVendorToManagedError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c400, 0) as any as S.Schema<AddDiscoveredVendorToManagedRequest>,
-  output: __S(6423, __c401, 7) as any as S.Schema<Vendor>,
+  input: __S(6416, __c401, 0) as any as S.Schema<AddDiscoveredVendorToManagedRequest>,
+  output: __S(6439, __c402, 7) as any as S.Schema<Vendor>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -8816,8 +8838,8 @@ export const addDocumentToControl: API.OperationMethod<
   AddDocumentToControlError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c412, 0) as any as S.Schema<AddDocumentToControlRequest>,
-  output: __S(6593, __c412, 1) as any as S.Schema<AddDocumentToControlResponse>,
+  input: __S(6608, __c413, 0) as any as S.Schema<AddDocumentToControlRequest>,
+  output: __S(6609, __c413, 1) as any as S.Schema<AddDocumentToControlResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -8835,7 +8857,7 @@ export const addEnterpriseRiskMappings: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<AddEnterpriseRiskMappingsRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<AddEnterpriseRiskMappingsResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<AddEnterpriseRiskMappingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -8853,7 +8875,7 @@ export const addIntegrationMappings: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<AddIntegrationMappingsRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<AddIntegrationMappingsResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<AddIntegrationMappingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -8871,7 +8893,7 @@ export const addIssueMappings: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c32, 0) as any as S.Schema<AddIssueMappingsRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<AddIssueMappingsResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<AddIssueMappingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -8925,7 +8947,7 @@ export const addTagCategoryProductContext: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1264, __c79, 0) as any as S.Schema<AddTagCategoryProductContextRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<AddTagCategoryProductContextResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<AddTagCategoryProductContextResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -8961,7 +8983,7 @@ export const addTrustCenterControlCategory: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c110, 0) as any as S.Schema<AddTrustCenterControlCategoryRequest>,
-  output: __S(6016, __c376, 0) as any as S.Schema<TrustCenterControlCategory>,
+  output: __S(6032, __c377, 0) as any as S.Schema<TrustCenterControlCategory>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9033,7 +9055,7 @@ export const addVendorFindingMappings: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c162, 0) as any as S.Schema<AddVendorFindingMappingsRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<AddVendorFindingMappingsResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<AddVendorFindingMappingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9069,7 +9091,7 @@ export const approveTrustCenterAccessRequest: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3072, __c192, 0) as any as S.Schema<ApproveTrustCenterAccessRequestRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<ApproveTrustCenterAccessRequestResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<ApproveTrustCenterAccessRequestResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9087,7 +9109,7 @@ export const archiveRiskScenario: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3248, __c203, 0) as any as S.Schema<ArchiveRiskScenarioRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<ArchiveRiskScenarioResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<ArchiveRiskScenarioResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9266,8 +9288,8 @@ export const createCustomControl: API.OperationMethod<
   CreateCustomControlError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5074, __c317, 2) as any as S.Schema<CreateCustomControlRequest>,
-  output: __S(5648, __c353, 0) as any as S.Schema<Control>,
+  input: __S(5090, __c318, 2) as any as S.Schema<CreateCustomControlRequest>,
+  output: __S(5664, __c354, 0) as any as S.Schema<Control>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9284,8 +9306,8 @@ export const createCustomerTrustAccount: API.OperationMethod<
   CreateCustomerTrustAccountError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5090, __c318, 2) as any as S.Schema<CreateCustomerTrustAccountRequest>,
-  output: __S(5124, __c320, 4) as any as S.Schema<CustomerTrustAccountVantaApi>,
+  input: __S(5106, __c319, 2) as any as S.Schema<CreateCustomerTrustAccountRequest>,
+  output: __S(5140, __c321, 4) as any as S.Schema<CustomerTrustAccountVantaApi>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9302,8 +9324,8 @@ export const createCustomRequirement: API.OperationMethod<
   CreateCustomRequirementError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c322, 0) as any as S.Schema<CreateCustomRequirementRequest>,
-  output: __S(5168, __c323, 0) as any as S.Schema<CustomRequirement>,
+  input: __S(5168, __c323, 0) as any as S.Schema<CreateCustomRequirementRequest>,
+  output: __S(5184, __c324, 0) as any as S.Schema<CustomRequirement>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9320,8 +9342,8 @@ export const createDeletionRequest: API.OperationMethod<
   CreateDeletionRequestError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c324, 0) as any as S.Schema<CreateDeletionRequestRequest>,
-  output: __S(5200, __c325, 0) as any as S.Schema<CreateDeletionRequestResponse>,
+  input: __S(5200, __c325, 0) as any as S.Schema<CreateDeletionRequestRequest>,
+  output: __S(5216, __c326, 0) as any as S.Schema<CreateDeletionRequestResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9338,8 +9360,8 @@ export const createDocument: API.OperationMethod<
   CreateDocumentError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c326, 0) as any as S.Schema<CreateDocumentRequest>,
-  output: __S(6608, __c413, 0) as any as S.Schema<Document>,
+  input: __S(5232, __c327, 0) as any as S.Schema<CreateDocumentRequest>,
+  output: __S(6624, __c414, 0) as any as S.Schema<Document>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9356,8 +9378,8 @@ export const createDocumentResource: API.OperationMethod<
   CreateDocumentResourceError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5232, __c327, 0) as any as S.Schema<CreateDocumentResourceRequest>,
-  output: __S(5248, __c328, 0) as any as S.Schema<KnowledgeBaseDocumentResourceOutput>,
+  input: __S(5248, __c328, 0) as any as S.Schema<CreateDocumentResourceRequest>,
+  output: __S(5264, __c329, 0) as any as S.Schema<KnowledgeBaseDocumentResourceOutput>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9374,7 +9396,7 @@ export const createFileQuestionnaire: API.OperationMethod<
   CreateFileQuestionnaireError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c332, 0) as any as S.Schema<CreateFileQuestionnaireRequest>,
+  input: __S(5328, __c333, 0) as any as S.Schema<CreateFileQuestionnaireRequest>,
   output: __S(2869, __c179, 5) as any as S.Schema<CustomerTrustQuestionnaire>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -9392,8 +9414,8 @@ export const createFrameworkControlsExport: API.OperationMethod<
   CreateFrameworkControlsExportError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5328, __c333, 0) as any as S.Schema<CreateFrameworkControlsExportRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<CreateFrameworkControlsExportResponse>,
+  input: __S(5344, __c334, 0) as any as S.Schema<CreateFrameworkControlsExportRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<CreateFrameworkControlsExportResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9410,8 +9432,8 @@ export const createGroup: API.OperationMethod<
   CreateGroupError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c334, 0) as any as S.Schema<CreateGroupRequest>,
-  output: __S(5361, __c335, 1) as any as S.Schema<Group>,
+  input: __S(5360, __c335, 0) as any as S.Schema<CreateGroupRequest>,
+  output: __S(5377, __c336, 1) as any as S.Schema<Group>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9428,8 +9450,8 @@ export const createLinkForDocument: API.OperationMethod<
   CreateLinkForDocumentError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c336, 0) as any as S.Schema<CreateLinkForDocumentRequest>,
-  output: __S(5392, __c337, 0) as any as S.Schema<UploadedLink>,
+  input: __S(5392, __c337, 0) as any as S.Schema<CreateLinkForDocumentRequest>,
+  output: __S(5408, __c338, 0) as any as S.Schema<UploadedLink>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9446,8 +9468,8 @@ export const createQuestionnaireExport: API.OperationMethod<
   CreateQuestionnaireExportError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c338, 0) as any as S.Schema<CreateQuestionnaireExportRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<CreateQuestionnaireExportResponse>,
+  input: __S(5424, __c339, 0) as any as S.Schema<CreateQuestionnaireExportRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<CreateQuestionnaireExportResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9464,7 +9486,7 @@ export const createRiskScenario: API.OperationMethod<
   CreateRiskScenarioError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5424, __c339, 0) as any as S.Schema<CreateRiskScenarioRequest>,
+  input: __S(5440, __c340, 0) as any as S.Schema<CreateRiskScenarioRequest>,
   output: __S(3860, __c241, 4) as any as S.Schema<RiskScenario>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -9482,8 +9504,8 @@ export const createRiskScenarioControl: API.OperationMethod<
   CreateRiskScenarioControlError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c340, 0) as any as S.Schema<CreateRiskScenarioControlRequest>,
-  output: __S(5456, __c341, 0) as any as S.Schema<RiskScenarioControl>,
+  input: __S(5456, __c341, 0) as any as S.Schema<CreateRiskScenarioControlRequest>,
+  output: __S(5472, __c342, 0) as any as S.Schema<RiskScenarioControl>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9500,8 +9522,8 @@ export const createTaskRequirementSet: API.OperationMethod<
   CreateTaskRequirementSetError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c342, 0) as any as S.Schema<CreateTaskRequirementSetRequest>,
-  output: __S(5491, __c343, 3) as any as S.Schema<TaskRequirementSet>,
+  input: __S(5488, __c343, 0) as any as S.Schema<CreateTaskRequirementSetRequest>,
+  output: __S(5507, __c344, 3) as any as S.Schema<TaskRequirementSet>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9518,8 +9540,8 @@ export const createTrustCenterFaq: API.OperationMethod<
   CreateTrustCenterFaqError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5520, __c345, 0) as any as S.Schema<CreateTrustCenterFaqRequest>,
-  output: __S(5536, __c346, 0) as any as S.Schema<TrustCenterFaq>,
+  input: __S(5536, __c346, 0) as any as S.Schema<CreateTrustCenterFaqRequest>,
+  output: __S(5552, __c347, 0) as any as S.Schema<TrustCenterFaq>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9536,8 +9558,8 @@ export const createTrustCenterResource: API.OperationMethod<
   CreateTrustCenterResourceError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5552, __c347, 0) as any as S.Schema<CreateTrustCenterResourceRequest>,
-  output: __S(5568, __c348, 0) as any as S.Schema<TrustCenterResource>,
+  input: __S(5568, __c348, 0) as any as S.Schema<CreateTrustCenterResourceRequest>,
+  output: __S(5584, __c349, 0) as any as S.Schema<TrustCenterResource>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9554,8 +9576,8 @@ export const createTrustCenterSubprocessor: API.OperationMethod<
   CreateTrustCenterSubprocessorError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c354, 0) as any as S.Schema<CreateTrustCenterSubprocessorRequest>,
-  output: __S(5680, __c355, 0) as any as S.Schema<CreateTrustCenterSubprocessorResponse>,
+  input: __S(5680, __c355, 0) as any as S.Schema<CreateTrustCenterSubprocessorRequest>,
+  output: __S(5696, __c356, 0) as any as S.Schema<CreateTrustCenterSubprocessorResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9572,8 +9594,8 @@ export const createTrustCenterSubscriber: API.OperationMethod<
   CreateTrustCenterSubscriberError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c356, 0) as any as S.Schema<CreateTrustCenterSubscriberRequest>,
-  output: __S(5728, __c358, 0) as any as S.Schema<TrustCenterSubscriber>,
+  input: __S(5712, __c357, 0) as any as S.Schema<CreateTrustCenterSubscriberRequest>,
+  output: __S(5744, __c359, 0) as any as S.Schema<TrustCenterSubscriber>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9590,8 +9612,8 @@ export const createTrustCenterSubscriberGroup: API.OperationMethod<
   CreateTrustCenterSubscriberGroupError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5744, __c359, 0) as any as S.Schema<CreateTrustCenterSubscriberGroupRequest>,
-  output: __S(5760, __c360, 0) as any as S.Schema<TrustCenterSubscriberGroup>,
+  input: __S(5760, __c360, 0) as any as S.Schema<CreateTrustCenterSubscriberGroupRequest>,
+  output: __S(5776, __c361, 0) as any as S.Schema<TrustCenterSubscriberGroup>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9608,8 +9630,8 @@ export const createTrustCenterUpdate: API.OperationMethod<
   CreateTrustCenterUpdateError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5776, __c361, 0) as any as S.Schema<CreateTrustCenterUpdateRequest>,
-  output: __S(5792, __c362, 0) as any as S.Schema<TrustCenterUpdateAPIResponse>,
+  input: __S(5792, __c362, 0) as any as S.Schema<CreateTrustCenterUpdateRequest>,
+  output: __S(5808, __c363, 0) as any as S.Schema<TrustCenterUpdateAPIResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9626,8 +9648,8 @@ export const createVendor: API.OperationMethod<
   CreateVendorError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5809, __c363, 1) as any as S.Schema<CreateVendorRequest>,
-  output: __S(6423, __c401, 7) as any as S.Schema<Vendor>,
+  input: __S(5825, __c364, 1) as any as S.Schema<CreateVendorRequest>,
+  output: __S(6439, __c402, 7) as any as S.Schema<Vendor>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9644,8 +9666,8 @@ export const createVendorCategory: API.OperationMethod<
   CreateVendorCategoryError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5840, __c365, 0) as any as S.Schema<CreateVendorCategoryRequest>,
-  output: __S(5856, __c366, 0) as any as S.Schema<VendorCategory2>,
+  input: __S(5856, __c366, 0) as any as S.Schema<CreateVendorCategoryRequest>,
+  output: __S(5872, __c367, 0) as any as S.Schema<VendorCategory2>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9662,8 +9684,8 @@ export const createVendorFinding: API.OperationMethod<
   CreateVendorFindingError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5872, __c367, 0) as any as S.Schema<CreateVendorFindingRequest>,
-  output: __S(5889, __c368, 1) as any as S.Schema<VendorFinding>,
+  input: __S(5888, __c368, 0) as any as S.Schema<CreateVendorFindingRequest>,
+  output: __S(5905, __c369, 1) as any as S.Schema<VendorFinding>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9680,8 +9702,8 @@ export const createWebpageResource: API.OperationMethod<
   CreateWebpageResourceError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c370, 0) as any as S.Schema<CreateWebpageResourceRequest>,
-  output: __S(5936, __c371, 0) as any as S.Schema<KnowledgeBaseWebpageResourceOutput>,
+  input: __S(5936, __c371, 0) as any as S.Schema<CreateWebpageResourceRequest>,
+  output: __S(5952, __c372, 0) as any as S.Schema<KnowledgeBaseWebpageResourceOutput>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9698,7 +9720,7 @@ export const createWebsiteQuestionnaire: API.OperationMethod<
   CreateWebsiteQuestionnaireError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c372, 0) as any as S.Schema<CreateWebsiteQuestionnaireRequest>,
+  input: __S(5968, __c373, 0) as any as S.Schema<CreateWebsiteQuestionnaireRequest>,
   output: __S(2869, __c179, 5) as any as S.Schema<CustomerTrustQuestionnaire>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -9716,8 +9738,8 @@ export const deactivateTestEntity: API.OperationMethod<
   DeactivateTestEntityError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c374, 0) as any as S.Schema<DeactivateTestEntityRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeactivateTestEntityResponse>,
+  input: __S(6000, __c375, 0) as any as S.Schema<DeactivateTestEntityRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeactivateTestEntityResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9734,7 +9756,7 @@ export const deactivateUsers: API.OperationMethod<
   DeactivateUsersError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6064, __c379, 0) as any as S.Schema<DeactivateUsersRequest>,
+  input: __S(6080, __c380, 0) as any as S.Schema<DeactivateUsersRequest>,
   output: __S(4417, __c276, 1) as any as S.Schema<BulkResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -9752,7 +9774,7 @@ export const deactivateVulnerabilities: API.OperationMethod<
   DeactivateVulnerabilitiesError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6082, __c380, 2) as any as S.Schema<DeactivateVulnerabilitiesRequest>,
+  input: __S(6098, __c381, 2) as any as S.Schema<DeactivateVulnerabilitiesRequest>,
   output: __S(4417, __c276, 1) as any as S.Schema<BulkResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -9770,8 +9792,8 @@ export const deleteAnswerLibraryEntryRoute: API.OperationMethod<
   DeleteAnswerLibraryEntryRouteError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6096, __c381, 0) as any as S.Schema<DeleteAnswerLibraryEntryRouteRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteAnswerLibraryEntryRouteResponse>,
+  input: __S(6112, __c382, 0) as any as S.Schema<DeleteAnswerLibraryEntryRouteRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteAnswerLibraryEntryRouteResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9788,8 +9810,8 @@ export const deleteById: API.OperationMethod<
   DeleteByIdError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c382, 0) as any as S.Schema<DeleteByIdRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteByIdResponse>,
+  input: __S(6128, __c383, 0) as any as S.Schema<DeleteByIdRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteByIdResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9806,8 +9828,8 @@ export const deleteComplianceFramework: API.OperationMethod<
   DeleteComplianceFrameworkError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6128, __c383, 0) as any as S.Schema<DeleteComplianceFrameworkRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteComplianceFrameworkResponse>,
+  input: __S(6144, __c384, 0) as any as S.Schema<DeleteComplianceFrameworkRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteComplianceFrameworkResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9824,8 +9846,8 @@ export const deleteContract: API.OperationMethod<
   DeleteContractError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c384, 0) as any as S.Schema<DeleteContractRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteContractResponse>,
+  input: __S(6160, __c385, 0) as any as S.Schema<DeleteContractRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteContractResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9842,8 +9864,8 @@ export const deleteControl: API.OperationMethod<
   DeleteControlError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6160, __c385, 0) as any as S.Schema<DeleteControlRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteControlResponse>,
+  input: __S(6176, __c386, 0) as any as S.Schema<DeleteControlRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteControlResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9860,8 +9882,8 @@ export const deleteCustomerTrustAccount: API.OperationMethod<
   DeleteCustomerTrustAccountError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c386, 0) as any as S.Schema<DeleteCustomerTrustAccountRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteCustomerTrustAccountResponse>,
+  input: __S(6192, __c387, 0) as any as S.Schema<DeleteCustomerTrustAccountRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteCustomerTrustAccountResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9878,8 +9900,8 @@ export const deleteCustomFramework: API.OperationMethod<
   DeleteCustomFrameworkError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6192, __c387, 0) as any as S.Schema<DeleteCustomFrameworkRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteCustomFrameworkResponse>,
+  input: __S(6208, __c388, 0) as any as S.Schema<DeleteCustomFrameworkRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteCustomFrameworkResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9896,8 +9918,8 @@ export const deleteDocument: API.OperationMethod<
   DeleteDocumentError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c388, 0) as any as S.Schema<DeleteDocumentRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteDocumentResponse>,
+  input: __S(6224, __c389, 0) as any as S.Schema<DeleteDocumentRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteDocumentResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9914,8 +9936,8 @@ export const deleteDocumentForcontrol: API.OperationMethod<
   DeleteDocumentForcontrolError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c390, 0) as any as S.Schema<DeleteDocumentForcontrolRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteDocumentForcontrolResponse>,
+  input: __S(6256, __c391, 0) as any as S.Schema<DeleteDocumentForcontrolRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteDocumentForcontrolResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9932,8 +9954,8 @@ export const deleteFileForDocument: API.OperationMethod<
   DeleteFileForDocumentError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6256, __c391, 0) as any as S.Schema<DeleteFileForDocumentRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteFileForDocumentResponse>,
+  input: __S(6272, __c392, 0) as any as S.Schema<DeleteFileForDocumentRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteFileForDocumentResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9950,8 +9972,8 @@ export const deleteFindingById: API.OperationMethod<
   DeleteFindingByIdError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c392, 0) as any as S.Schema<DeleteFindingByIdRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteFindingByIdResponse>,
+  input: __S(6288, __c393, 0) as any as S.Schema<DeleteFindingByIdRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteFindingByIdResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9968,8 +9990,8 @@ export const deleteGroup: API.OperationMethod<
   DeleteGroupError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6288, __c393, 0) as any as S.Schema<DeleteGroupRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteGroupResponse>,
+  input: __S(6304, __c394, 0) as any as S.Schema<DeleteGroupRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteGroupResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -9986,8 +10008,8 @@ export const deleteKnowledgeBaseResource: API.OperationMethod<
   DeleteKnowledgeBaseResourceError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c394, 0) as any as S.Schema<DeleteKnowledgeBaseResourceRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteKnowledgeBaseResourceResponse>,
+  input: __S(6320, __c395, 0) as any as S.Schema<DeleteKnowledgeBaseResourceRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteKnowledgeBaseResourceResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10004,8 +10026,8 @@ export const deleteLinkForDocument: API.OperationMethod<
   DeleteLinkForDocumentError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6320, __c395, 0) as any as S.Schema<DeleteLinkForDocumentRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteLinkForDocumentResponse>,
+  input: __S(6336, __c396, 0) as any as S.Schema<DeleteLinkForDocumentRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteLinkForDocumentResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10022,8 +10044,8 @@ export const deleteQuestionnaire: API.OperationMethod<
   DeleteQuestionnaireError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c396, 0) as any as S.Schema<DeleteQuestionnaireRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteQuestionnaireResponse>,
+  input: __S(6352, __c397, 0) as any as S.Schema<DeleteQuestionnaireRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteQuestionnaireResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10040,8 +10062,8 @@ export const deleteRiskScenarioControl: API.OperationMethod<
   DeleteRiskScenarioControlError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6352, __c397, 0) as any as S.Schema<DeleteRiskScenarioControlRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteRiskScenarioControlResponse>,
+  input: __S(6368, __c398, 0) as any as S.Schema<DeleteRiskScenarioControlRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteRiskScenarioControlResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10058,8 +10080,8 @@ export const deleteSecurityReviewDocumentById: API.OperationMethod<
   DeleteSecurityReviewDocumentByIdError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c398, 0) as any as S.Schema<DeleteSecurityReviewDocumentByIdRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteSecurityReviewDocumentByIdResponse>,
+  input: __S(6384, __c399, 0) as any as S.Schema<DeleteSecurityReviewDocumentByIdRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteSecurityReviewDocumentByIdResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10076,8 +10098,8 @@ export const deleteTestForControl: API.OperationMethod<
   DeleteTestForControlError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6384, __c399, 0) as any as S.Schema<DeleteTestForControlRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteTestForControlResponse>,
+  input: __S(6400, __c400, 0) as any as S.Schema<DeleteTestForControlRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteTestForControlResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10094,8 +10116,8 @@ export const deleteTrustCenterControl: API.OperationMethod<
   DeleteTrustCenterControlError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c402, 0) as any as S.Schema<DeleteTrustCenterControlRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteTrustCenterControlResponse>,
+  input: __S(6448, __c403, 0) as any as S.Schema<DeleteTrustCenterControlRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteTrustCenterControlResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10112,8 +10134,8 @@ export const deleteTrustCenterControlCategory: API.OperationMethod<
   DeleteTrustCenterControlCategoryError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6448, __c403, 0) as any as S.Schema<DeleteTrustCenterControlCategoryRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteTrustCenterControlCategoryResponse>,
+  input: __S(6464, __c404, 0) as any as S.Schema<DeleteTrustCenterControlCategoryRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteTrustCenterControlCategoryResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10130,8 +10152,8 @@ export const deleteTrustCenterFaq: API.OperationMethod<
   DeleteTrustCenterFaqError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c404, 0) as any as S.Schema<DeleteTrustCenterFaqRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteTrustCenterFaqResponse>,
+  input: __S(6480, __c405, 0) as any as S.Schema<DeleteTrustCenterFaqRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteTrustCenterFaqResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10148,8 +10170,8 @@ export const deleteTrustCenterFaqCategory: API.OperationMethod<
   DeleteTrustCenterFaqCategoryError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6480, __c405, 0) as any as S.Schema<DeleteTrustCenterFaqCategoryRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteTrustCenterFaqCategoryResponse>,
+  input: __S(6496, __c406, 0) as any as S.Schema<DeleteTrustCenterFaqCategoryRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteTrustCenterFaqCategoryResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10166,8 +10188,8 @@ export const deleteTrustCenterResource: API.OperationMethod<
   DeleteTrustCenterResourceError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c406, 0) as any as S.Schema<DeleteTrustCenterResourceRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteTrustCenterResourceResponse>,
+  input: __S(6512, __c407, 0) as any as S.Schema<DeleteTrustCenterResourceRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteTrustCenterResourceResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10184,8 +10206,8 @@ export const deleteTrustCenterResourceCategory: API.OperationMethod<
   DeleteTrustCenterResourceCategoryError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6512, __c407, 0) as any as S.Schema<DeleteTrustCenterResourceCategoryRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteTrustCenterResourceCategoryResponse>,
+  input: __S(6528, __c408, 0) as any as S.Schema<DeleteTrustCenterResourceCategoryRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteTrustCenterResourceCategoryResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10202,8 +10224,8 @@ export const deleteTrustCenterSubprocessor: API.OperationMethod<
   DeleteTrustCenterSubprocessorError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c408, 0) as any as S.Schema<DeleteTrustCenterSubprocessorRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteTrustCenterSubprocessorResponse>,
+  input: __S(6544, __c409, 0) as any as S.Schema<DeleteTrustCenterSubprocessorRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteTrustCenterSubprocessorResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10220,8 +10242,8 @@ export const deleteTrustCenterSubscriber: API.OperationMethod<
   DeleteTrustCenterSubscriberError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6544, __c409, 0) as any as S.Schema<DeleteTrustCenterSubscriberRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteTrustCenterSubscriberResponse>,
+  input: __S(6560, __c410, 0) as any as S.Schema<DeleteTrustCenterSubscriberRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteTrustCenterSubscriberResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10238,8 +10260,8 @@ export const deleteTrustCenterSubscriberGroup: API.OperationMethod<
   DeleteTrustCenterSubscriberGroupError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c410, 0) as any as S.Schema<DeleteTrustCenterSubscriberGroupRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteTrustCenterSubscriberGroupResponse>,
+  input: __S(6576, __c411, 0) as any as S.Schema<DeleteTrustCenterSubscriberGroupRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteTrustCenterSubscriberGroupResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10256,8 +10278,8 @@ export const deleteTrustCenterUpdate: API.OperationMethod<
   DeleteTrustCenterUpdateError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6576, __c411, 0) as any as S.Schema<DeleteTrustCenterUpdateRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteTrustCenterUpdateResponse>,
+  input: __S(6592, __c412, 0) as any as S.Schema<DeleteTrustCenterUpdateRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteTrustCenterUpdateResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10274,8 +10296,8 @@ export const deleteVendorCategory: API.OperationMethod<
   DeleteVendorCategoryError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6624, __c414, 0) as any as S.Schema<DeleteVendorCategoryRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DeleteVendorCategoryResponse>,
+  input: __S(6640, __c415, 0) as any as S.Schema<DeleteVendorCategoryRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DeleteVendorCategoryResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10292,8 +10314,8 @@ export const denyTrustCenterAccessRequest: API.OperationMethod<
   DenyTrustCenterAccessRequestError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6640, __c415, 0) as any as S.Schema<DenyTrustCenterAccessRequestRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<DenyTrustCenterAccessRequestResponse>,
+  input: __S(6656, __c416, 0) as any as S.Schema<DenyTrustCenterAccessRequestRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<DenyTrustCenterAccessRequestResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10310,8 +10332,8 @@ export const evaluateDocument: API.OperationMethod<
   EvaluateDocumentError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c416, 0) as any as S.Schema<EvaluateDocumentRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<EvaluateDocumentResponse>,
+  input: __S(6672, __c417, 0) as any as S.Schema<EvaluateDocumentRequest>,
+  output: __S(5312, __c332, 0) as any as S.Schema<EvaluateDocumentResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10328,7 +10350,7 @@ export const getAnswerLibraryEntry: API.OperationMethod<
   GetAnswerLibraryEntryError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6672, __c417, 0) as any as S.Schema<GetAnswerLibraryEntryRequest>,
+  input: __S(6688, __c418, 0) as any as S.Schema<GetAnswerLibraryEntryRequest>,
   output: __S(4656, __c291, 0) as any as S.Schema<KnowledgeBaseAnswerLibraryEntryOutput>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -10346,8 +10368,8 @@ export const getAssessmentById: API.OperationMethod<
   GetAssessmentByIdError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c418, 0) as any as S.Schema<GetAssessmentByIdRequest>,
-  output: __S(6704, __c419, 0) as any as S.Schema<VendorAssessment>,
+  input: __S(6704, __c419, 0) as any as S.Schema<GetAssessmentByIdRequest>,
+  output: __S(6720, __c420, 0) as any as S.Schema<VendorAssessment>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10364,10 +10386,10 @@ export const getAssessmentsByVendorId: API.OperationMethod<
   GetAssessmentsByVendorIdError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c422, 0) as any as S.Schema<GetAssessmentsByVendorIdRequest>,
+  input: __S(6768, __c423, 0) as any as S.Schema<GetAssessmentsByVendorIdRequest>,
   output: __S(
-    6758,
-    __c422,
+    6774,
+    __c423,
     6,
   ) as any as S.Schema<PaginatedResponseVendorAssessmentWithQuestionnaire>,
   errors: [],
@@ -10386,8 +10408,8 @@ export const getBusinessUnit: API.OperationMethod<
   GetBusinessUnitError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c424, 0) as any as S.Schema<GetBusinessUnitRequest>,
-  output: __S(6800, __c425, 0) as any as S.Schema<BusinessUnit>,
+  input: __S(6800, __c425, 0) as any as S.Schema<GetBusinessUnitRequest>,
+  output: __S(6816, __c426, 0) as any as S.Schema<BusinessUnit>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10404,8 +10426,8 @@ export const getChatbotConversationMessages: API.OperationMethod<
   GetChatbotConversationMessagesError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c426, 0) as any as S.Schema<GetChatbotConversationMessagesRequest>,
-  output: __S(6819, __c426, 3) as any as S.Schema<ArrayResponseTrustCenterChatbotMessage>,
+  input: __S(6832, __c427, 0) as any as S.Schema<GetChatbotConversationMessagesRequest>,
+  output: __S(6835, __c427, 3) as any as S.Schema<ArrayResponseTrustCenterChatbotMessage>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10422,8 +10444,8 @@ export const getCompanyProfile: API.OperationMethod<
   GetCompanyProfileError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6832, __c427, 0) as any as S.Schema<GetCompanyProfileRequest>,
-  output: __S(6848, __c428, 0) as any as S.Schema<CompanyProfile>,
+  input: __S(6848, __c428, 0) as any as S.Schema<GetCompanyProfileRequest>,
+  output: __S(6864, __c429, 0) as any as S.Schema<CompanyProfile>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10440,8 +10462,8 @@ export const getConnectedIntegration: API.OperationMethod<
   GetConnectedIntegrationError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6864, __c429, 0) as any as S.Schema<GetConnectedIntegrationRequest>,
-  output: __S(6882, __c430, 2) as any as S.Schema<Integration>,
+  input: __S(6880, __c430, 0) as any as S.Schema<GetConnectedIntegrationRequest>,
+  output: __S(6898, __c431, 2) as any as S.Schema<Integration>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10495,7 +10517,7 @@ export const getCustomerTrustAccount: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<GetCustomerTrustAccountRequest>,
-  output: __S(5124, __c320, 4) as any as S.Schema<CustomerTrustAccountVantaApi>,
+  output: __S(5140, __c321, 4) as any as S.Schema<CustomerTrustAccountVantaApi>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -10581,7 +10603,7 @@ export type GetGroupError = VantaOpError;
 export const getGroup: API.OperationMethod<GetGroupRequest, Group, GetGroupError, VantaOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(192, __c12, 0) as any as S.Schema<GetGroupRequest>,
-    output: __S(5361, __c335, 1) as any as S.Schema<Group>,
+    output: __S(5377, __c336, 1) as any as S.Schema<Group>,
     errors: [],
     serviceErrors: VantaServiceErrors,
     protocol: VantaProtocol,
@@ -10617,7 +10639,7 @@ export const getGroupTaskRequirementSet: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<GetGroupTaskRequirementSetRequest>,
-  output: __S(5491, __c343, 3) as any as S.Schema<GetGroupTaskRequirementSetResponse>,
+  output: __S(5507, __c344, 3) as any as S.Schema<GetGroupTaskRequirementSetResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -11013,7 +11035,7 @@ export const getTaskRequirementSet: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(816, __c51, 0) as any as S.Schema<GetTaskRequirementSetRequest>,
-  output: __S(5491, __c343, 3) as any as S.Schema<TaskRequirementSet>,
+  output: __S(5507, __c344, 3) as any as S.Schema<TaskRequirementSet>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -11099,7 +11121,7 @@ export const getTrustCenterControl: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c58, 0) as any as S.Schema<GetTrustCenterControlRequest>,
-  output: __S(6048, __c378, 0) as any as S.Schema<TrustCenterControl>,
+  output: __S(6064, __c379, 0) as any as S.Schema<TrustCenterControl>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -11135,7 +11157,7 @@ export const getTrustCenterControlCategory: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(976, __c61, 0) as any as S.Schema<GetTrustCenterControlCategoryRequest>,
-  output: __S(6016, __c376, 0) as any as S.Schema<TrustCenterControlCategory>,
+  output: __S(6032, __c377, 0) as any as S.Schema<TrustCenterControlCategory>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -11153,7 +11175,7 @@ export const getTrustCenterFaq: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c62, 0) as any as S.Schema<GetTrustCenterFaqRequest>,
-  output: __S(5536, __c346, 0) as any as S.Schema<TrustCenterFaq>,
+  output: __S(5552, __c347, 0) as any as S.Schema<TrustCenterFaq>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -11171,7 +11193,7 @@ export const getTrustCenterResource: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1072, __c67, 0) as any as S.Schema<GetTrustCenterResourceRequest>,
-  output: __S(5568, __c348, 0) as any as S.Schema<TrustCenterResource>,
+  output: __S(5584, __c349, 0) as any as S.Schema<TrustCenterResource>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -11207,7 +11229,7 @@ export const getTrustCenterSubprocessor: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c70, 0) as any as S.Schema<GetTrustCenterSubprocessorRequest>,
-  output: __S(5680, __c355, 0) as any as S.Schema<TrustCenterSubprocessor>,
+  output: __S(5696, __c356, 0) as any as S.Schema<TrustCenterSubprocessor>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -11225,7 +11247,7 @@ export const getTrustCenterSubscriber: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1136, __c71, 0) as any as S.Schema<GetTrustCenterSubscriberRequest>,
-  output: __S(5728, __c358, 0) as any as S.Schema<TrustCenterSubscriber>,
+  output: __S(5744, __c359, 0) as any as S.Schema<TrustCenterSubscriber>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -11243,7 +11265,7 @@ export const getTrustCenterSubscriberGroup: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c72, 0) as any as S.Schema<GetTrustCenterSubscriberGroupRequest>,
-  output: __S(5760, __c360, 0) as any as S.Schema<TrustCenterSubscriberGroup>,
+  output: __S(5776, __c361, 0) as any as S.Schema<TrustCenterSubscriberGroup>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -11261,7 +11283,7 @@ export const getTrustCenterUpdate: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1168, __c73, 0) as any as S.Schema<GetTrustCenterUpdateRequest>,
-  output: __S(5792, __c362, 0) as any as S.Schema<TrustCenterUpdateAPIResponse>,
+  output: __S(5808, __c363, 0) as any as S.Schema<TrustCenterUpdateAPIResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -11329,7 +11351,7 @@ export const getVendor: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c78, 0) as any as S.Schema<GetVendorRequest>,
-  output: __S(6423, __c401, 7) as any as S.Schema<Vendor>,
+  output: __S(6439, __c402, 7) as any as S.Schema<Vendor>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -11419,7 +11441,7 @@ export const getVendorCategory: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1392, __c87, 0) as any as S.Schema<GetVendorCategoryRequest>,
-  output: __S(5856, __c366, 0) as any as S.Schema<VendorCategory2>,
+  output: __S(5872, __c367, 0) as any as S.Schema<VendorCategory2>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13171,7 +13193,7 @@ export const reactivateTestEntity: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3504, __c219, 0) as any as S.Schema<ReactivateTestEntityRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<ReactivateTestEntityResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<ReactivateTestEntityResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13207,7 +13229,7 @@ export const removeAccountMappings: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3536, __c221, 0) as any as S.Schema<RemoveAccountMappingsRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<RemoveAccountMappingsResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<RemoveAccountMappingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13225,7 +13247,7 @@ export const removeCustomAssetMappings: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3552, __c222, 0) as any as S.Schema<RemoveCustomAssetMappingsRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<RemoveCustomAssetMappingsResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<RemoveCustomAssetMappingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13243,7 +13265,7 @@ export const removeEngagement: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3568, __c223, 0) as any as S.Schema<RemoveEngagementRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<RemoveEngagementResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<RemoveEngagementResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13261,7 +13283,7 @@ export const removeEnterpriseRiskMappings: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3584, __c224, 0) as any as S.Schema<RemoveEnterpriseRiskMappingsRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<RemoveEnterpriseRiskMappingsResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<RemoveEnterpriseRiskMappingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13279,7 +13301,7 @@ export const removeIntegrationMappings: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3600, __c225, 0) as any as S.Schema<RemoveIntegrationMappingsRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<RemoveIntegrationMappingsResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<RemoveIntegrationMappingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13297,7 +13319,7 @@ export const removeIssueMappings: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3616, __c226, 0) as any as S.Schema<RemoveIssueMappingsRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<RemoveIssueMappingsResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<RemoveIssueMappingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13351,7 +13373,7 @@ export const removeTagCategoryProductContext: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3680, __c230, 0) as any as S.Schema<RemoveTagCategoryProductContextRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<RemoveTagCategoryProductContextResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<RemoveTagCategoryProductContextResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13369,7 +13391,7 @@ export const removeTrustCenterViewer: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3696, __c231, 0) as any as S.Schema<RemoveTrustCenterViewerRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<RemoveTrustCenterViewerResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<RemoveTrustCenterViewerResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13387,7 +13409,7 @@ export const removeVendorFindingMappings: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3712, __c232, 0) as any as S.Schema<RemoveVendorFindingMappingsRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<RemoveVendorFindingMappingsResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<RemoveVendorFindingMappingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13423,7 +13445,7 @@ export const replaceDocumentResourceFile: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3744, __c234, 0) as any as S.Schema<ReplaceDocumentResourceFileRequest>,
-  output: __S(5248, __c328, 0) as any as S.Schema<KnowledgeBaseDocumentResourceOutput>,
+  output: __S(5264, __c329, 0) as any as S.Schema<KnowledgeBaseDocumentResourceOutput>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13441,7 +13463,7 @@ export const sendNotificationsToAllSubscribers: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3760, __c235, 0) as any as S.Schema<SendNotificationsToAllSubscribersRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<SendNotificationsToAllSubscribersResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<SendNotificationsToAllSubscribersResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13477,7 +13499,7 @@ export const sendTrustCenterViewerInviteReminder: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3792, __c237, 0) as any as S.Schema<SendTrustCenterViewerInviteReminderRequest>,
-  output: __S(5200, __c325, 0) as any as S.Schema<InviteReminderResponse>,
+  output: __S(5216, __c326, 0) as any as S.Schema<InviteReminderResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13549,7 +13571,7 @@ export const setOwnerForControl: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3904, __c244, 0) as any as S.Schema<SetOwnerForControlRequest>,
-  output: __S(5648, __c353, 0) as any as S.Schema<Control>,
+  output: __S(5664, __c354, 0) as any as S.Schema<Control>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13567,7 +13589,7 @@ export const setOwnerForDocument: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3920, __c245, 0) as any as S.Schema<SetOwnerForDocumentRequest>,
-  output: __S(6608, __c413, 0) as any as S.Schema<Document>,
+  output: __S(6624, __c414, 0) as any as S.Schema<Document>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13585,7 +13607,7 @@ export const setStatusForVendor: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3936, __c246, 0) as any as S.Schema<SetStatusForVendorRequest>,
-  output: __S(6423, __c401, 7) as any as S.Schema<Vendor>,
+  output: __S(6439, __c402, 7) as any as S.Schema<Vendor>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13621,7 +13643,7 @@ export const startAssessmentForVendor: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3968, __c248, 0) as any as S.Schema<StartAssessmentForVendorRequest>,
-  output: __S(6704, __c419, 0) as any as S.Schema<VendorAssessment>,
+  output: __S(6720, __c420, 0) as any as S.Schema<VendorAssessment>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13639,13 +13661,31 @@ export const submitDocumentCollection: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3984, __c249, 0) as any as S.Schema<SubmitDocumentCollectionRequest>,
-  output: __S(5296, __c331, 0) as any as S.Schema<SubmitDocumentCollectionResponse>,
+  output: __S(5312, __c332, 0) as any as S.Schema<SubmitDocumentCollectionResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SubmitDocumentCollection",
+}));
+
+export type SubmitImpactAssessmentForApprovalError = VantaOpError;
+/** Submit an impact assessment for approval Experimental endpoint. This endpoint may change or be removed without prior notice. It is not covered by the stable API compatibility contract. Submit the latest draft as the authenticated user. Omit approvalChain to use the saved chain. Requires a user token with write access. */
+export const submitImpactAssessmentForApproval: API.OperationMethod<
+  SubmitImpactAssessmentForApprovalRequest,
+  ImpactAssessmentSubmission,
+  SubmitImpactAssessmentForApprovalError,
+  VantaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4002, __c250, 2) as any as S.Schema<SubmitImpactAssessmentForApprovalRequest>,
+  output: __S(4003, __c250, 3) as any as S.Schema<ImpactAssessmentSubmission>,
+  errors: [],
+  serviceErrors: VantaServiceErrors,
+  protocol: VantaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SubmitImpactAssessmentForApproval",
 }));
 
 export type SubmitRiskForApprovalError = VantaOpError;
@@ -13656,7 +13696,7 @@ export const submitRiskForApproval: API.OperationMethod<
   SubmitRiskForApprovalError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c250, 0) as any as S.Schema<SubmitRiskForApprovalRequest>,
+  input: __S(4016, __c251, 0) as any as S.Schema<SubmitRiskForApprovalRequest>,
   output: __S(3860, __c241, 4) as any as S.Schema<RiskScenario>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -13674,7 +13714,7 @@ export const updateAnswerLibraryEntryRoute: API.OperationMethod<
   UpdateAnswerLibraryEntryRouteError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4016, __c251, 0) as any as S.Schema<UpdateAnswerLibraryEntryRouteRequest>,
+  input: __S(4032, __c252, 0) as any as S.Schema<UpdateAnswerLibraryEntryRouteRequest>,
   output: __S(4656, __c291, 0) as any as S.Schema<KnowledgeBaseAnswerLibraryEntryOutput>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -13692,8 +13732,8 @@ export const updateCompanyProfile: API.OperationMethod<
   UpdateCompanyProfileError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c252, 0) as any as S.Schema<UpdateCompanyProfileRequest>,
-  output: __S(6848, __c428, 0) as any as S.Schema<CompanyProfile>,
+  input: __S(4064, __c254, 0) as any as S.Schema<UpdateCompanyProfileRequest>,
+  output: __S(6864, __c429, 0) as any as S.Schema<CompanyProfile>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13710,7 +13750,7 @@ export const updateComplianceFramework: API.OperationMethod<
   UpdateComplianceFrameworkError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c254, 0) as any as S.Schema<UpdateComplianceFrameworkRequest>,
+  input: __S(4080, __c255, 0) as any as S.Schema<UpdateComplianceFrameworkRequest>,
   output: __S(4848, __c303, 0) as any as S.Schema<TrustCenterComplianceFramework>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -13728,7 +13768,7 @@ export const updateControlMetadata: API.OperationMethod<
   UpdateControlMetadataError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4080, __c255, 0) as any as S.Schema<UpdateControlMetadataRequest>,
+  input: __S(4096, __c256, 0) as any as S.Schema<UpdateControlMetadataRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<ControlDetail>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -13746,8 +13786,8 @@ export const updateCustomerTrustAccount: API.OperationMethod<
   UpdateCustomerTrustAccountError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c256, 0) as any as S.Schema<UpdateCustomerTrustAccountRequest>,
-  output: __S(5124, __c320, 4) as any as S.Schema<CustomerTrustAccountVantaApi>,
+  input: __S(4112, __c257, 0) as any as S.Schema<UpdateCustomerTrustAccountRequest>,
+  output: __S(5140, __c321, 4) as any as S.Schema<CustomerTrustAccountVantaApi>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13764,8 +13804,8 @@ export const updateCustomRequirement: API.OperationMethod<
   UpdateCustomRequirementError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4112, __c257, 0) as any as S.Schema<UpdateCustomRequirementRequest>,
-  output: __S(5168, __c323, 0) as any as S.Schema<CustomRequirement>,
+  input: __S(4128, __c258, 0) as any as S.Schema<UpdateCustomRequirementRequest>,
+  output: __S(5184, __c324, 0) as any as S.Schema<CustomRequirement>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13782,8 +13822,8 @@ export const updateDocumentResource: API.OperationMethod<
   UpdateDocumentResourceError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c258, 0) as any as S.Schema<UpdateDocumentResourceRequest>,
-  output: __S(5248, __c328, 0) as any as S.Schema<KnowledgeBaseDocumentResourceOutput>,
+  input: __S(4144, __c259, 0) as any as S.Schema<UpdateDocumentResourceRequest>,
+  output: __S(5264, __c329, 0) as any as S.Schema<KnowledgeBaseDocumentResourceOutput>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13800,8 +13840,8 @@ export const updateGroup: API.OperationMethod<
   UpdateGroupError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4144, __c259, 0) as any as S.Schema<UpdateGroupRequest>,
-  output: __S(5361, __c335, 1) as any as S.Schema<Group>,
+  input: __S(4160, __c260, 0) as any as S.Schema<UpdateGroupRequest>,
+  output: __S(5377, __c336, 1) as any as S.Schema<Group>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13818,7 +13858,7 @@ export const updatePerson: API.OperationMethod<
   UpdatePersonError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4162, __c260, 2) as any as S.Schema<UpdatePersonRequest>,
+  input: __S(4178, __c261, 2) as any as S.Schema<UpdatePersonRequest>,
   output: __S(1037, __c64, 13) as any as S.Schema<Person>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -13836,7 +13876,7 @@ export const updateQuestionnaire: API.OperationMethod<
   UpdateQuestionnaireError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4176, __c261, 0) as any as S.Schema<UpdateQuestionnaireRequest>,
+  input: __S(4192, __c262, 0) as any as S.Schema<UpdateQuestionnaireRequest>,
   output: __S(2869, __c179, 5) as any as S.Schema<CustomerTrustQuestionnaire>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -13854,7 +13894,7 @@ export const updateQuestionnaireResponseContent: API.OperationMethod<
   UpdateQuestionnaireResponseContentError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4193, __c262, 1) as any as S.Schema<UpdateQuestionnaireResponseContentRequest>,
+  input: __S(4209, __c263, 1) as any as S.Schema<UpdateQuestionnaireResponseContentRequest>,
   output: __S(505, __c31, 9) as any as S.Schema<QuestionnaireResponseWithoutViewerPermissions>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -13872,7 +13912,7 @@ export const updateQuestionnaireResponseOwner: API.OperationMethod<
   UpdateQuestionnaireResponseOwnerError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4208, __c263, 0) as any as S.Schema<UpdateQuestionnaireResponseOwnerRequest>,
+  input: __S(4240, __c265, 0) as any as S.Schema<UpdateQuestionnaireResponseOwnerRequest>,
   output: __S(505, __c31, 9) as any as S.Schema<QuestionnaireResponseWithoutViewerPermissions>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -13890,8 +13930,8 @@ export const updateResource: API.OperationMethod<
   UpdateResourceError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4240, __c265, 0) as any as S.Schema<UpdateResourceRequest2>,
-  output: __S(5296, __c331, 0) as any as S.Schema<UpdateResourceResponse>,
+  input: __S(4256, __c266, 0) as any as S.Schema<UpdateResourceRequest2>,
+  output: __S(5312, __c332, 0) as any as S.Schema<UpdateResourceResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13908,7 +13948,7 @@ export const updateResources: API.OperationMethod<
   UpdateResourcesError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4258, __c266, 2) as any as S.Schema<UpdateResourcesRequest>,
+  input: __S(4274, __c267, 2) as any as S.Schema<UpdateResourcesRequest>,
   output: __S(4417, __c276, 1) as any as S.Schema<BulkResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -13926,7 +13966,7 @@ export const updateRiskScenario: API.OperationMethod<
   UpdateRiskScenarioError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4272, __c267, 0) as any as S.Schema<UpdateRiskScenarioRequest>,
+  input: __S(4288, __c268, 0) as any as S.Schema<UpdateRiskScenarioRequest>,
   output: __S(3860, __c241, 4) as any as S.Schema<RiskScenario>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -13944,8 +13984,8 @@ export const updateRiskScenarioControl: API.OperationMethod<
   UpdateRiskScenarioControlError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c268, 0) as any as S.Schema<UpdateRiskScenarioControlRequest>,
-  output: __S(5456, __c341, 0) as any as S.Schema<RiskScenarioControl>,
+  input: __S(4304, __c269, 0) as any as S.Schema<UpdateRiskScenarioControlRequest>,
+  output: __S(5472, __c342, 0) as any as S.Schema<RiskScenarioControl>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -13962,7 +14002,7 @@ export const updateRiskTask: API.OperationMethod<
   UpdateRiskTaskError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4304, __c269, 0) as any as S.Schema<UpdateRiskTaskRequest>,
+  input: __S(4320, __c270, 0) as any as S.Schema<UpdateRiskTaskRequest>,
   output: __S(4449, __c278, 1) as any as S.Schema<RiskTask>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -13980,7 +14020,7 @@ export const updateSettings: API.OperationMethod<
   UpdateSettingsError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c270, 0) as any as S.Schema<UpdateSettingsRequest>,
+  input: __S(4336, __c271, 0) as any as S.Schema<UpdateSettingsRequest>,
   output: __S(752, __c47, 0) as any as S.Schema<UpdateSettingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -13998,8 +14038,8 @@ export const updateTaskRequirementSetDetails: API.OperationMethod<
   UpdateTaskRequirementSetDetailsError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4336, __c271, 0) as any as S.Schema<UpdateTaskRequirementSetDetailsRequest>,
-  output: __S(5491, __c343, 3) as any as S.Schema<TaskRequirementSet>,
+  input: __S(4352, __c272, 0) as any as S.Schema<UpdateTaskRequirementSetDetailsRequest>,
+  output: __S(5507, __c344, 3) as any as S.Schema<TaskRequirementSet>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14016,8 +14056,8 @@ export const updateTaskRequirementSetRequirements: API.OperationMethod<
   UpdateTaskRequirementSetRequirementsError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c272, 0) as any as S.Schema<UpdateTaskRequirementSetRequirementsRequest>,
-  output: __S(5491, __c343, 3) as any as S.Schema<TaskRequirementSet>,
+  input: __S(4368, __c273, 0) as any as S.Schema<UpdateTaskRequirementSetRequirementsRequest>,
+  output: __S(5507, __c344, 3) as any as S.Schema<TaskRequirementSet>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14034,7 +14074,7 @@ export const updateTrustCenter: API.OperationMethod<
   UpdateTrustCenterError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4370, __c273, 2) as any as S.Schema<UpdateTrustCenterRequest>,
+  input: __S(4386, __c274, 2) as any as S.Schema<UpdateTrustCenterRequest>,
   output: __S(882, __c55, 2) as any as S.Schema<TrustCenter>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14052,8 +14092,8 @@ export const updateTrustCenterControlCategory: API.OperationMethod<
   UpdateTrustCenterControlCategoryError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c274, 0) as any as S.Schema<UpdateTrustCenterControlCategoryRequest>,
-  output: __S(6016, __c376, 0) as any as S.Schema<TrustCenterControlCategory>,
+  input: __S(4464, __c279, 0) as any as S.Schema<UpdateTrustCenterControlCategoryRequest>,
+  output: __S(6032, __c377, 0) as any as S.Schema<TrustCenterControlCategory>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14070,8 +14110,8 @@ export const updateTrustCenterControlsInCategory: API.OperationMethod<
   UpdateTrustCenterControlsInCategoryError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4464, __c279, 0) as any as S.Schema<UpdateTrustCenterControlsInCategoryRequest>,
-  output: __S(6016, __c376, 0) as any as S.Schema<TrustCenterControlCategory>,
+  input: __S(4480, __c280, 0) as any as S.Schema<UpdateTrustCenterControlsInCategoryRequest>,
+  output: __S(6032, __c377, 0) as any as S.Schema<TrustCenterControlCategory>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14088,8 +14128,8 @@ export const updateTrustCenterFaq: API.OperationMethod<
   UpdateTrustCenterFaqError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c280, 0) as any as S.Schema<UpdateTrustCenterFaqRequest>,
-  output: __S(5536, __c346, 0) as any as S.Schema<TrustCenterFaq>,
+  input: __S(4496, __c281, 0) as any as S.Schema<UpdateTrustCenterFaqRequest>,
+  output: __S(5552, __c347, 0) as any as S.Schema<TrustCenterFaq>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14106,7 +14146,7 @@ export const updateTrustCenterFaqCategory: API.OperationMethod<
   UpdateTrustCenterFaqCategoryError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4496, __c281, 0) as any as S.Schema<UpdateTrustCenterFaqCategoryRequest>,
+  input: __S(4512, __c282, 0) as any as S.Schema<UpdateTrustCenterFaqCategoryRequest>,
   output: __S(1968, __c123, 0) as any as S.Schema<TrustCenterFaqCategory>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14124,8 +14164,8 @@ export const updateTrustCenterResource: API.OperationMethod<
   UpdateTrustCenterResourceError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c282, 0) as any as S.Schema<UpdateTrustCenterResourceRequest>,
-  output: __S(5568, __c348, 0) as any as S.Schema<TrustCenterResource>,
+  input: __S(4528, __c283, 0) as any as S.Schema<UpdateTrustCenterResourceRequest>,
+  output: __S(5584, __c349, 0) as any as S.Schema<TrustCenterResource>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14142,7 +14182,7 @@ export const updateTrustCenterResourceCategory: API.OperationMethod<
   UpdateTrustCenterResourceCategoryError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4528, __c283, 0) as any as S.Schema<UpdateTrustCenterResourceCategoryRequest>,
+  input: __S(4544, __c284, 0) as any as S.Schema<UpdateTrustCenterResourceCategoryRequest>,
   output: __S(1968, __c123, 0) as any as S.Schema<TrustCenterResourceCategory>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14160,8 +14200,8 @@ export const updateTrustCenterSubprocessor: API.OperationMethod<
   UpdateTrustCenterSubprocessorError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c284, 0) as any as S.Schema<UpdateTrustCenterSubprocessorRequest>,
-  output: __S(5680, __c355, 0) as any as S.Schema<TrustCenterSubprocessor>,
+  input: __S(4560, __c285, 0) as any as S.Schema<UpdateTrustCenterSubprocessorRequest>,
+  output: __S(5696, __c356, 0) as any as S.Schema<TrustCenterSubprocessor>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14178,8 +14218,8 @@ export const updateTrustCenterSubscriberGroup: API.OperationMethod<
   UpdateTrustCenterSubscriberGroupError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4560, __c285, 0) as any as S.Schema<UpdateTrustCenterSubscriberGroupRequest>,
-  output: __S(5760, __c360, 0) as any as S.Schema<TrustCenterSubscriberGroup>,
+  input: __S(4576, __c286, 0) as any as S.Schema<UpdateTrustCenterSubscriberGroupRequest>,
+  output: __S(5776, __c361, 0) as any as S.Schema<TrustCenterSubscriberGroup>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14196,8 +14236,8 @@ export const updateTrustCenterUpdate: API.OperationMethod<
   UpdateTrustCenterUpdateError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c286, 0) as any as S.Schema<UpdateTrustCenterUpdateRequest>,
-  output: __S(5792, __c362, 0) as any as S.Schema<TrustCenterUpdateAPIResponse>,
+  input: __S(4592, __c287, 0) as any as S.Schema<UpdateTrustCenterUpdateRequest>,
+  output: __S(5808, __c363, 0) as any as S.Schema<TrustCenterUpdateAPIResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14214,7 +14254,7 @@ export const updateTrustCenterViewer: API.OperationMethod<
   UpdateTrustCenterViewerError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4592, __c287, 0) as any as S.Schema<UpdateTrustCenterViewerRequest>,
+  input: __S(4608, __c288, 0) as any as S.Schema<UpdateTrustCenterViewerRequest>,
   output: __S(2421, __c151, 5) as any as S.Schema<TrustCenterViewer>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14232,8 +14272,8 @@ export const updateVendor: API.OperationMethod<
   UpdateVendorError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4609, __c288, 1) as any as S.Schema<UpdateVendorRequest>,
-  output: __S(6423, __c401, 7) as any as S.Schema<Vendor>,
+  input: __S(4673, __c292, 1) as any as S.Schema<UpdateVendorRequest>,
+  output: __S(6439, __c402, 7) as any as S.Schema<Vendor>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14250,8 +14290,8 @@ export const updateVendorAlerts: API.OperationMethod<
   UpdateVendorAlertsError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c292, 0) as any as S.Schema<UpdateVendorAlertsRequest>,
-  output: __S(4673, __c292, 1) as any as S.Schema<UpdateVendorAlertsResponse>,
+  input: __S(4688, __c293, 0) as any as S.Schema<UpdateVendorAlertsRequest>,
+  output: __S(4689, __c293, 1) as any as S.Schema<UpdateVendorAlertsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14268,7 +14308,7 @@ export const updateVendorAlertSettings: API.OperationMethod<
   UpdateVendorAlertSettingsError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4690, __c293, 2) as any as S.Schema<UpdateVendorAlertSettingsRequest>,
+  input: __S(4706, __c294, 2) as any as S.Schema<UpdateVendorAlertSettingsRequest>,
   output: __S(1330, __c83, 2) as any as S.Schema<VendorAlertSettingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14286,8 +14326,8 @@ export const updateVendorCategory: API.OperationMethod<
   UpdateVendorCategoryError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c294, 0) as any as S.Schema<UpdateVendorCategoryRequest>,
-  output: __S(5856, __c366, 0) as any as S.Schema<VendorCategory2>,
+  input: __S(4720, __c295, 0) as any as S.Schema<UpdateVendorCategoryRequest>,
+  output: __S(5872, __c367, 0) as any as S.Schema<VendorCategory2>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14304,8 +14344,8 @@ export const updateVendorFinding: API.OperationMethod<
   UpdateVendorFindingError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4720, __c295, 0) as any as S.Schema<UpdateVendorFindingRequest>,
-  output: __S(5889, __c368, 1) as any as S.Schema<VendorFinding>,
+  input: __S(4736, __c296, 0) as any as S.Schema<UpdateVendorFindingRequest>,
+  output: __S(5905, __c369, 1) as any as S.Schema<VendorFinding>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14322,8 +14362,8 @@ export const updateVendorSecurityIncidentAlerts: API.OperationMethod<
   UpdateVendorSecurityIncidentAlertsError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c296, 0) as any as S.Schema<UpdateVendorSecurityIncidentAlertsRequest>,
-  output: __S(4737, __c296, 1) as any as S.Schema<UpdateVendorSecurityIncidentAlertsResponse>,
+  input: __S(4752, __c297, 0) as any as S.Schema<UpdateVendorSecurityIncidentAlertsRequest>,
+  output: __S(4753, __c297, 1) as any as S.Schema<UpdateVendorSecurityIncidentAlertsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14340,8 +14380,8 @@ export const updateWebpageResource: API.OperationMethod<
   UpdateWebpageResourceError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4752, __c297, 0) as any as S.Schema<UpdateWebpageResourceRequest>,
-  output: __S(5936, __c371, 0) as any as S.Schema<KnowledgeBaseWebpageResourceOutput>,
+  input: __S(4768, __c298, 0) as any as S.Schema<UpdateWebpageResourceRequest>,
+  output: __S(5952, __c372, 0) as any as S.Schema<KnowledgeBaseWebpageResourceOutput>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14358,8 +14398,8 @@ export const uploadComplianceFrameworkBadge: API.OperationMethod<
   UploadComplianceFrameworkBadgeError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c298, 0) as any as S.Schema<UploadComplianceFrameworkBadgeRequest>,
-  output: __S(5200, __c325, 0) as any as S.Schema<BadgeUploadResponse>,
+  input: __S(4784, __c299, 0) as any as S.Schema<UploadComplianceFrameworkBadgeRequest>,
+  output: __S(5216, __c326, 0) as any as S.Schema<BadgeUploadResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14376,7 +14416,7 @@ export const uploadContract: API.OperationMethod<
   UploadContractError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4784, __c299, 0) as any as S.Schema<UploadContractRequest>,
+  input: __S(4800, __c300, 0) as any as S.Schema<UploadContractRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<Contract>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14394,7 +14434,7 @@ export const uploadDocumentForAssessment: API.OperationMethod<
   UploadDocumentForAssessmentError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c300, 0) as any as S.Schema<UploadDocumentForAssessmentRequest>,
+  input: __S(4816, __c301, 0) as any as S.Schema<UploadDocumentForAssessmentRequest>,
   output: __S(672, __c42, 0) as any as S.Schema<VendorDocument>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14412,7 +14452,7 @@ export const uploadDocumentForSecurityReview: API.OperationMethod<
   UploadDocumentForSecurityReviewError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4816, __c301, 0) as any as S.Schema<UploadDocumentForSecurityReviewRequest>,
+  input: __S(4864, __c304, 0) as any as S.Schema<UploadDocumentForSecurityReviewRequest>,
   output: __S(672, __c42, 0) as any as S.Schema<VendorDocument>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14430,7 +14470,7 @@ export const uploadDocumentToVendor: API.OperationMethod<
   UploadDocumentToVendorError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c304, 0) as any as S.Schema<UploadDocumentToVendorRequest>,
+  input: __S(4880, __c305, 0) as any as S.Schema<UploadDocumentToVendorRequest>,
   output: __S(672, __c42, 0) as any as S.Schema<VendorDocument>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14448,7 +14488,7 @@ export const uploadFileForDocument: API.OperationMethod<
   UploadFileForDocumentError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4880, __c305, 0) as any as S.Schema<UploadFileForDocumentRequest>,
+  input: __S(4896, __c306, 0) as any as S.Schema<UploadFileForDocumentRequest>,
   output: __S(2112, __c132, 0) as any as S.Schema<UploadedFileT>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14466,8 +14506,8 @@ export const uploadTrustCenterFavicon: API.OperationMethod<
   UploadTrustCenterFaviconError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c306, 0) as any as S.Schema<UploadTrustCenterFaviconRequest>,
-  output: __S(5200, __c325, 0) as any as S.Schema<UploadFaviconResponse>,
+  input: __S(4912, __c307, 0) as any as S.Schema<UploadTrustCenterFaviconRequest>,
+  output: __S(5216, __c326, 0) as any as S.Schema<UploadFaviconResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14484,8 +14524,8 @@ export const upsertGroupsForTrustCenterSubscriber: API.OperationMethod<
   UpsertGroupsForTrustCenterSubscriberError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4912, __c307, 0) as any as S.Schema<UpsertGroupsForTrustCenterSubscriberRequest>,
-  output: __S(5728, __c358, 0) as any as S.Schema<TrustCenterSubscriber>,
+  input: __S(4928, __c308, 0) as any as S.Schema<UpsertGroupsForTrustCenterSubscriberRequest>,
+  output: __S(5744, __c359, 0) as any as S.Schema<TrustCenterSubscriber>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14502,7 +14542,7 @@ export const upsertTrustCenterControlCategoriesOrder: API.OperationMethod<
   UpsertTrustCenterControlCategoriesOrderError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c308, 0) as any as S.Schema<UpsertTrustCenterControlCategoriesOrderRequest>,
+  input: __S(4944, __c309, 0) as any as S.Schema<UpsertTrustCenterControlCategoriesOrderRequest>,
   output: __S(960, __c60, 0) as any as S.Schema<ArrayResponseTrustCenterControlCategory>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14520,8 +14560,8 @@ export const upsertTrustCenterControlsInCategoryOrder: API.OperationMethod<
   UpsertTrustCenterControlsInCategoryOrderError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4944, __c309, 0) as any as S.Schema<UpsertTrustCenterControlsInCategoryOrderRequest>,
-  output: __S(6016, __c376, 0) as any as S.Schema<TrustCenterControlCategory>,
+  input: __S(4960, __c310, 0) as any as S.Schema<UpsertTrustCenterControlsInCategoryOrderRequest>,
+  output: __S(6032, __c377, 0) as any as S.Schema<TrustCenterControlCategory>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14538,7 +14578,7 @@ export const upsertTrustCenterDataCollected: API.OperationMethod<
   UpsertTrustCenterDataCollectedError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c310, 0) as any as S.Schema<UpsertTrustCenterDataCollectedRequest>,
+  input: __S(4976, __c311, 0) as any as S.Schema<UpsertTrustCenterDataCollectedRequest>,
   output: __S(2738, __c171, 2) as any as S.Schema<ArrayResponseTrustCenterDataCollected>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14556,7 +14596,7 @@ export const upsertTrustCenterResourceCategoriesOrder: API.OperationMethod<
   UpsertTrustCenterResourceCategoriesOrderError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4976, __c311, 0) as any as S.Schema<UpsertTrustCenterResourceCategoriesOrderRequest>,
+  input: __S(4992, __c312, 0) as any as S.Schema<UpsertTrustCenterResourceCategoriesOrderRequest>,
   output: __S(2768, __c173, 0) as any as S.Schema<ArrayResponseTrustCenterResourceCategory>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14574,7 +14614,7 @@ export const upsertTrustCenterVideos: API.OperationMethod<
   UpsertTrustCenterVideosError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4994, __c312, 2) as any as S.Schema<UpsertTrustCenterVideosRequest>,
+  input: __S(5010, __c313, 2) as any as S.Schema<UpsertTrustCenterVideosRequest>,
   output: __S(2994, __c187, 2) as any as S.Schema<ArrayResponseTrustCenterVideo>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14592,7 +14632,7 @@ export const verifyAnswerLibraryEntryRoute: API.OperationMethod<
   VerifyAnswerLibraryEntryRouteError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5008, __c313, 0) as any as S.Schema<VerifyAnswerLibraryEntryRouteRequest>,
+  input: __S(5056, __c316, 0) as any as S.Schema<VerifyAnswerLibraryEntryRouteRequest>,
   output: __S(4656, __c291, 0) as any as S.Schema<KnowledgeBaseAnswerLibraryEntryOutput>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14610,7 +14650,7 @@ export const verifyKnowledgeBaseResource: API.OperationMethod<
   VerifyKnowledgeBaseResourceError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c316, 0) as any as S.Schema<VerifyKnowledgeBaseResourceRequest>,
+  input: __S(5072, __c317, 0) as any as S.Schema<VerifyKnowledgeBaseResourceRequest>,
   output: __S(304, __c19, 0) as any as S.Schema<VerifyKnowledgeBaseResourceResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
@@ -14637,7 +14677,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
-          enterpriseRiskIdsToLink: __S(5600, __c350, 0),
+          enterpriseRiskIdsToLink: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -14693,10 +14733,10 @@ function __c5(j: number): any {
           name: S.String,
           description: S.String,
           source: S.String,
-          domains: __S(5600, __c350, 0),
-          owner: S.NullOr(__S(5632, __c352, 0)),
+          domains: __S(5616, __c351, 0),
+          owner: S.NullOr(__S(5648, __c353, 0)),
           role: S.optional(S.NullOr(S.String)),
-          customFields: __S(5617, __c351, 1),
+          customFields: __S(5633, __c352, 1),
           creationDate: S.NullOr(S.String),
           modificationDate: S.NullOr(S.String),
           implementationDetails: S.optional(S.NullOr(S.String)),
@@ -14754,7 +14794,7 @@ function __c7(j: number): any {
           nextRenewalDate: S.NullOr(S.String),
           renewalCadence: S.String,
           reminderWindow: S.NullOr(S.String),
-          subscribers: __S(5600, __c350, 0),
+          subscribers: __S(5616, __c351, 0),
         }),
       ).annotate({ identifier: "DocumentDetail" });
   }
@@ -14784,7 +14824,7 @@ function __c9(j: number): any {
           includeStatus: S.optional(S.Boolean.pipe(T.Query())),
           includeRequirements: S.optional(S.Boolean.pipe(T.Query())),
           requirementsScope: S.optional(S.String.pipe(T.Query())),
-          variants: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          variants: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/frameworks/{frameworkId}", code: 200 })),
       ).annotate({ identifier: "GetFrameworkRequest" });
     case 1:
@@ -14837,7 +14877,7 @@ function __c9(j: number): any {
           description: S.NullOr(S.String),
           parentRequirementId: S.NullOr(S.String),
           category: S.NullOr(__S(151, __c9, 7)),
-          controlIds: __S(5600, __c350, 0),
+          controlIds: __S(5616, __c351, 0),
         }),
       ).annotate({ identifier: "FrameworkRequirementItem" });
     case 9:
@@ -14846,7 +14886,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           scope: S.String,
-          variants: __S(5600, __c350, 0),
+          variants: __S(5616, __c351, 0),
           items: __S(153, __c9, 9),
         }),
       ).annotate({ identifier: "FrameworkRequirements" });
@@ -14946,7 +14986,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
-          integrationIdsToAdd: __S(5600, __c350, 0),
+          integrationIdsToAdd: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -15025,7 +15065,7 @@ function __c21(j: number): any {
           passwordManager: __S(336, __c21, 0),
           antivirusInstallation: __S(336, __c21, 0),
           operatingSystem: S.NullOr(__S(337, __c21, 1)),
-          owner: S.NullOr(__S(5632, __c352, 0)),
+          owner: S.NullOr(__S(5648, __c353, 0)),
           serialNumber: S.NullOr(S.String),
           udid: S.NullOr(S.String),
         }),
@@ -15225,7 +15265,7 @@ function __c31(j: number): any {
           contains: S.optional(S.Unknown),
           maxProperties: S.optional(S.Number),
           minProperties: S.optional(S.Number),
-          required: S.optional(__S(5600, __c350, 0)),
+          required: S.optional(__S(5616, __c351, 0)),
           properties: S.optional(__S(496, __c31, 0)),
           patternProperties: S.optional(__S(496, __c31, 0)),
           additionalProperties: S.optional(S.Unknown),
@@ -15300,7 +15340,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
-          issueIdsToLink: __S(5600, __c350, 0),
+          issueIdsToLink: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -15380,7 +15420,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          applicableCustomFields: __S(5600, __c350, 0),
+          applicableCustomFields: __S(5616, __c351, 0),
         }),
       ).annotate({ identifier: "RiskRegisterSettings" });
     case 1:
@@ -15451,7 +15491,7 @@ function __c38(j: number): any {
           label: S.String,
           description: S.NullOr(S.String),
           dataType: S.String,
-          picklistOptions: S.NullOr(__S(5600, __c350, 0)),
+          picklistOptions: S.NullOr(__S(5616, __c351, 0)),
           decimalPlaces: S.NullOr(S.Number),
           currency: S.NullOr(__S(614, __c38, 6)),
         }),
@@ -15505,7 +15545,7 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(656, __c41, 0),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorDocumentResults" });
     case 2:
@@ -15575,8 +15615,8 @@ function __c44(j: number): any {
           overrideDueDate: S.NullOr(S.String),
           completionDate: S.NullOr(S.String),
           decision: S.NullOr(__S(704, __c44, 0)),
-          assessmentType: __S(6720, __c420, 0),
-          owner: S.NullOr(__S(6721, __c420, 1)),
+          assessmentType: __S(6736, __c421, 0),
+          owner: S.NullOr(__S(6737, __c421, 1)),
         }),
       ).annotate({ identifier: "SecurityReview" });
   }
@@ -15597,7 +15637,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(721, __c45, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseSecurityReviewResults" });
     case 3:
@@ -15676,7 +15716,7 @@ function __c50(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          category: __S(6800, __c425, 0),
+          category: __S(6816, __c426, 0),
           tags: __S(802, __c50, 2),
         }),
       ).annotate({ identifier: "TagCategoryWithTags" });
@@ -15733,7 +15773,7 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(850, __c53, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTestResourceEntityResults" });
     case 4:
@@ -15819,7 +15859,7 @@ function __c57(j: number): any {
           name: S.String,
           companyName: S.String,
           reason: S.String,
-          requestedResources: S.NullOr(__S(5600, __c350, 0)),
+          requestedResources: S.NullOr(__S(5616, __c351, 0)),
           accessLevel: S.String,
           creationDate: S.String,
           updatedDate: S.String,
@@ -15857,7 +15897,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          results: __S(6032, __c377, 0),
+          results: __S(6048, __c378, 0),
         }),
       ).annotate({ identifier: "ArrayResponseTrustCenterControlCategory" });
   }
@@ -16035,11 +16075,11 @@ function __c64(j: number): any {
           emailAddress: S.String,
           employment: __S(1024, __c64, 0),
           leaveInfo: S.NullOr(__S(1025, __c64, 1)),
-          groupIds: __S(5600, __c350, 0),
+          groupIds: __S(5616, __c351, 0),
           name: __S(1026, __c64, 2),
           sources: __S(1028, __c64, 4),
           tasksSummary: __S(1036, __c64, 12),
-          programScopeIds: S.optional(__S(5600, __c350, 0)),
+          programScopeIds: S.optional(__S(5616, __c351, 0)),
         }),
       ).annotate({ identifier: "Person" });
   }
@@ -16351,8 +16391,8 @@ function __c86(j: number): any {
       return S.suspend(() =>
         S.Struct({
           riskLevel: S.String,
-          preferredEvidenceTypes: __S(5600, __c350, 0),
-          preferredQuestionnaireIds: __S(5600, __c350, 0),
+          preferredEvidenceTypes: __S(5616, __c351, 0),
+          preferredQuestionnaireIds: __S(5616, __c351, 0),
           cadence: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "VendorAssessmentTypeRiskLevelRules" });
@@ -16481,8 +16521,8 @@ function __c91(j: number): any {
           resolutionState: S.String,
           createdAt: S.String,
           updatedAt: S.String,
-          affectedVendorIds: __S(5600, __c350, 0),
-          relatedVendorIds: __S(5600, __c350, 0),
+          affectedVendorIds: __S(5616, __c351, 0),
+          relatedVendorIds: __S(5616, __c351, 0),
           status: S.String,
           title: S.String,
           rootCause: S.String,
@@ -16534,8 +16574,8 @@ function __c93(j: number): any {
           scannerScore: S.NullOr(S.Number),
           isFixable: S.Boolean,
           remediateByDate: S.NullOr(S.String),
-          relatedVulns: __S(5600, __c350, 0),
-          relatedUrls: __S(5600, __c350, 0),
+          relatedVulns: __S(5616, __c351, 0),
+          relatedUrls: __S(5616, __c351, 0),
           externalURL: S.String,
           scanSource: S.optional(S.String),
           deactivateMetadata: S.NullOr(__S(1488, __c93, 0)),
@@ -16566,16 +16606,16 @@ function __c95(j: number): any {
           integrationId: S.String,
           imageDigest: S.NullOr(S.String),
           imagePushedAtDate: S.NullOr(S.String),
-          imageTags: S.NullOr(__S(5600, __c350, 0)),
-          assetTags: S.NullOr(__S(5969, __c373, 1)),
+          imageTags: S.NullOr(__S(5616, __c351, 0)),
+          assetTags: S.NullOr(__S(5985, __c374, 1)),
           parentAccountOrOrganization: S.NullOr(S.String),
           biosUuid: S.NullOr(S.String),
-          ipv4s: S.NullOr(__S(5600, __c350, 0)),
-          ipv6s: S.NullOr(__S(5600, __c350, 0)),
-          macAddresses: S.NullOr(__S(5600, __c350, 0)),
-          hostnames: S.NullOr(__S(5600, __c350, 0)),
-          fqdns: S.NullOr(__S(5600, __c350, 0)),
-          operatingSystems: S.NullOr(__S(5600, __c350, 0)),
+          ipv4s: S.NullOr(__S(5616, __c351, 0)),
+          ipv6s: S.NullOr(__S(5616, __c351, 0)),
+          macAddresses: S.NullOr(__S(5616, __c351, 0)),
+          hostnames: S.NullOr(__S(5616, __c351, 0)),
+          fqdns: S.NullOr(__S(5616, __c351, 0)),
+          operatingSystems: S.NullOr(__S(5616, __c351, 0)),
           targetId: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "VulnerableAssetScanner" });
@@ -16599,7 +16639,7 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          idpGroupIds: __S(5600, __c350, 0),
+          idpGroupIds: __S(5616, __c351, 0),
         }).pipe(T.Http({ method: "POST", uri: "/groups/import-from-idp", code: 200 })),
       ).annotate({ identifier: "ImportIdpGroupsRequest" });
     case 1:
@@ -16627,7 +16667,7 @@ function __c97(j: number): any {
       return S.suspend(() =>
         S.Struct({
           test: __S(1571, __c98, 3),
-          control: __S(5648, __c353, 0),
+          control: __S(5664, __c354, 0),
         }),
       ).annotate({ identifier: "AddTestToControlResponse" });
   }
@@ -16669,11 +16709,11 @@ function __c98(j: number): any {
           remediationDescription: S.String,
           version: __S(1568, __c98, 0),
           category: S.String,
-          integrations: __S(5600, __c350, 0),
+          integrations: __S(5616, __c351, 0),
           status: S.String,
           deactivatedStatusInfo: __S(1569, __c98, 1),
           remediationStatusInfo: __S(1570, __c98, 2),
-          owner: S.NullOr(__S(5632, __c352, 0)),
+          owner: S.NullOr(__S(5648, __c353, 0)),
         }),
       ).annotate({ identifier: "Test" });
   }
@@ -16717,8 +16757,8 @@ function __c99(j: number): any {
       return S.suspend(() =>
         S.Struct({
           assessmentId: S.String,
-          emailAllowList: __S(5600, __c350, 0),
-          domainAllowList: __S(5600, __c350, 0),
+          emailAllowList: __S(5616, __c351, 0),
+          domainAllowList: __S(5616, __c351, 0),
           recipientResults: __S(1588, __c99, 4),
         }),
       ).annotate({ identifier: "VendorAssessmentInvitationResult" });
@@ -16732,12 +16772,12 @@ function __c100(j: number): any {
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageCursor: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
-          readableIssueIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          readableIssueIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
           statusMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           severityMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           sourceMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           typeMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
-          ownerIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          ownerIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
           templateMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           closeReasonMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           closedAfterDate: S.optional(S.String.pipe(T.Query())),
@@ -16750,8 +16790,8 @@ function __c100(j: number): any {
           detectedBeforeDate: S.optional(S.String.pipe(T.Query())),
           createdAfterDate: S.optional(S.String.pipe(T.Query())),
           createdBeforeDate: S.optional(S.String.pipe(T.Query())),
-          auditIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
-          controlIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          auditIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
+          controlIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           orderDirection: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/issues", code: 200 })),
@@ -16762,7 +16802,7 @@ function __c100(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(1601, __c100, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseIssueResults" });
     case 3:
@@ -16792,8 +16832,8 @@ function __c101(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5281, __c330, 1),
-          pageInfo: __S(6768, __c423, 0),
+          data: __S(5297, __c331, 1),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseRiskScenarioAccountMappingResults" });
     case 2:
@@ -16825,7 +16865,7 @@ function __c102(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(1633, __c102, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseKnowledgeBaseAnswerLibraryEntryOutputResults" });
     case 3:
@@ -16920,7 +16960,7 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(1655, __c103, 7),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorAssessmentQuestionResults" });
     case 9:
@@ -16963,7 +17003,7 @@ function __c104(j: number): any {
 function __c105(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6800, __c425, 0));
+      return S.Array(__S(6816, __c426, 0));
   }
 }
 function __c106(j: number): any {
@@ -16979,7 +17019,7 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(1680, __c105, 0),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseBusinessUnitResults" });
     case 2:
@@ -17024,7 +17064,7 @@ function __c107(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(1714, __c107, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTrustCenterChatbotConversationResults" });
     case 4:
@@ -17070,12 +17110,12 @@ function __c109(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/integrations", code: 200 })),
       ).annotate({ identifier: "ListConnectedIntegrationsRequest" });
     case 1:
-      return S.Array(__S(6882, __c430, 2));
+      return S.Array(__S(6898, __c431, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(1745, __c109, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseIntegrationResults" });
     case 3:
@@ -17114,7 +17154,7 @@ function __c111(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(1777, __c111, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseContractResults" });
     case 3:
@@ -17132,7 +17172,7 @@ function __c112(j: number): any {
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageCursor: S.optional(S.String.pipe(T.Query())),
-          frameworkMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          frameworkMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/controls", code: 200 })),
       ).annotate({ identifier: "ListControlsRequest" });
   }
@@ -17140,12 +17180,12 @@ function __c112(j: number): any {
 function __c113(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5648, __c353, 0));
+      return S.Array(__S(5664, __c354, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(1808, __c113, 0),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseControlResults" });
     case 2:
@@ -17195,7 +17235,7 @@ function __c116(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(1857, __c116, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseCustomAgentResults" });
     case 3:
@@ -17234,7 +17274,7 @@ function __c117(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(1874, __c117, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseRiskScenarioCustomAssetMappingResults" });
     case 4:
@@ -17268,7 +17308,7 @@ function __c118(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(1890, __c118, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseCustomAssetResults" });
     case 4:
@@ -17292,12 +17332,12 @@ function __c119(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/customer-trust/accounts", code: 200 })),
       ).annotate({ identifier: "ListCustomerTrustAccountsRequest" });
     case 1:
-      return S.Array(__S(5124, __c320, 4));
+      return S.Array(__S(5140, __c321, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(1905, __c119, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseCustomerTrustAccountVantaApiResults" });
     case 3:
@@ -17321,12 +17361,12 @@ function __c120(j: number): any {
         ),
       ).annotate({ identifier: "ListCustomRequirementsRequest" });
     case 1:
-      return S.Array(__S(5168, __c323, 0));
+      return S.Array(__S(5184, __c324, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(1921, __c120, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseCustomRequirementResults" });
     case 3:
@@ -17352,7 +17392,7 @@ function __c121(j: number): any {
           id: S.String,
           displayName: S.String,
           shorthandName: S.String,
-          sections: __S(5600, __c350, 0),
+          sections: __S(5616, __c351, 0),
         }),
       ).annotate({ identifier: "DeactivatedControlFramework" });
     case 2:
@@ -17365,10 +17405,10 @@ function __c121(j: number): any {
           name: S.String,
           description: S.String,
           source: S.String,
-          domains: __S(5600, __c350, 0),
-          owner: S.NullOr(__S(5632, __c352, 0)),
+          domains: __S(5616, __c351, 0),
+          owner: S.NullOr(__S(5648, __c353, 0)),
           role: S.optional(S.NullOr(S.String)),
-          customFields: __S(5617, __c351, 1),
+          customFields: __S(5633, __c352, 1),
           creationDate: S.NullOr(S.String),
           modificationDate: S.NullOr(S.String),
           implementationDetails: S.optional(S.NullOr(S.String)),
@@ -17382,7 +17422,7 @@ function __c121(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(1940, __c121, 4),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseDeactivatedControlResults" });
     case 6:
@@ -17439,7 +17479,7 @@ function __c124(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(1985, __c124, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseDiscoveredVendorAccountResults" });
     case 3:
@@ -17496,7 +17536,7 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2004, __c125, 4),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseDiscoveredVendorResults" });
     case 6:
@@ -17514,7 +17554,7 @@ function __c126(j: number): any {
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageCursor: S.optional(S.String.pipe(T.Query())),
-          frameworkMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          frameworkMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
           statusMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/documents", code: 200 })),
       ).annotate({ identifier: "ListDocumentsRequest" });
@@ -17523,12 +17563,12 @@ function __c126(j: number): any {
 function __c127(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6608, __c413, 0));
+      return S.Array(__S(6624, __c414, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(2032, __c127, 0),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseDocumentResults" });
     case 2:
@@ -17577,7 +17617,7 @@ function __c129(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2066, __c129, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseRiskScenarioEnterpriseRiskMappingResults" });
     case 4:
@@ -17623,7 +17663,7 @@ function __c130(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2084, __c130, 4),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseEventLogResults" });
     case 6:
@@ -17650,7 +17690,7 @@ function __c131(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2097, __c131, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseUploadedFileTResults" });
     case 3:
@@ -17686,7 +17726,7 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          usedByVendorIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          usedByVendorIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
           residualRiskLevelMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           inherentRiskLevelMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           pageCursor: S.optional(S.String.pipe(T.Query())),
@@ -17718,7 +17758,7 @@ function __c135(j: number): any {
           url: S.NullOr(S.String),
           isMatched: S.Boolean,
           category: S.NullOr(S.String),
-          locations: __S(5600, __c350, 0),
+          locations: __S(5616, __c351, 0),
           sources: __S(2145, __c134, 1),
           dependentVendorCount: S.Number,
         }),
@@ -17729,7 +17769,7 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2161, __c135, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseFourthPartyResults" });
     case 3:
@@ -17758,7 +17798,7 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sources: __S(2145, __c134, 1),
-          locations: __S(5600, __c350, 0),
+          locations: __S(5616, __c351, 0),
           category: S.NullOr(S.String),
           purpose: S.NullOr(S.String),
         }),
@@ -17777,7 +17817,7 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2179, __c136, 3),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseFourthPartyVendorResults" });
     case 5:
@@ -17824,7 +17864,7 @@ function __c137(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2194, __c137, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseFrameworkResults" });
     case 4:
@@ -17856,7 +17896,7 @@ function __c139(j: number): any {
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageCursor: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
-          integrationId: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          integrationId: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/groups/importable-idp-groups", code: 200 })),
       ).annotate({ identifier: "ListImportableIdpGroupsRequest" });
     case 1:
@@ -17874,7 +17914,7 @@ function __c139(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2226, __c139, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedImportableIdpGroupResponseResults" });
     case 4:
@@ -17913,7 +17953,7 @@ function __c140(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2242, __c140, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseRiskScenarioIntegrationMappingResults" });
     case 4:
@@ -17952,7 +17992,7 @@ function __c141(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2258, __c141, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseRiskScenarioIssueMappingResults" });
     case 4:
@@ -17985,7 +18025,7 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2273, __c142, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTrustKnowledgeBaseResourceOutputResults" });
     case 3:
@@ -18007,12 +18047,12 @@ function __c143(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/documents/{documentId}/links", code: 200 })),
       ).annotate({ identifier: "ListLinksForDocumentRequest" });
     case 1:
-      return S.Array(__S(5392, __c337, 0));
+      return S.Array(__S(5408, __c338, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(2289, __c143, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseUploadedLinkResults" });
     case 3:
@@ -18039,7 +18079,7 @@ function __c144(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2305, __c144, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseMonitoredComputerResults" });
     case 3:
@@ -18061,18 +18101,18 @@ function __c145(j: number): any {
           taskTypeMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           taskStatusMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           emailAndNameFilter: S.optional(S.String.pipe(T.Query())),
-          groupIdsMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          groupIdsMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
           employmentStatus: S.optional(S.String.pipe(T.Query())),
-          frameworkIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
-          programScopeIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
-          businessUnitIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          frameworkIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
+          programScopeIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
+          businessUnitIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/people", code: 200 })),
       ).annotate({ identifier: "ListPeopleRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(224, __c14, 0),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponsePersonResults" });
     case 2:
@@ -18093,12 +18133,12 @@ function __c146(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/groups", code: 200 })),
       ).annotate({ identifier: "ListPersonGroupsRequest" });
     case 1:
-      return S.Array(__S(5361, __c335, 1));
+      return S.Array(__S(5377, __c336, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(2337, __c146, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseGroupResults" });
     case 3:
@@ -18124,7 +18164,7 @@ function __c147(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2353, __c147, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponsePolicyResults" });
     case 3:
@@ -18142,8 +18182,8 @@ function __c148(j: number): any {
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageCursor: S.optional(S.String.pipe(T.Query())),
-          businessUnitIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
-          frameworkIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          businessUnitIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
+          frameworkIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/program-scopes", code: 200 })),
       ).annotate({ identifier: "ListProgramScopesRequest" });
     case 1:
@@ -18152,7 +18192,7 @@ function __c148(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2369, __c148, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseProgramScopeResults" });
     case 3:
@@ -18174,7 +18214,7 @@ function __c149(j: number): any {
           companyName: S.String,
           isNdaRequired: S.Boolean,
           expirationDate: S.optional(S.String),
-          resourceIds: S.optional(__S(5600, __c350, 0)),
+          resourceIds: S.optional(__S(5616, __c351, 0)),
           accessLevel: S.String,
           customerTrustAccountId: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/trust-centers/{slugId}/viewers", code: 200 })),
@@ -18239,7 +18279,7 @@ function __c151(j: number): any {
           email: S.String,
           name: S.NullOr(S.String),
           companyName: S.NullOr(S.String),
-          resourceIds: S.NullOr(__S(5600, __c350, 0)),
+          resourceIds: S.NullOr(__S(5616, __c351, 0)),
           accessLevel: S.String,
           ndaInfo: S.NullOr(__S(2418, __c151, 2)),
           externalServiceAssociations: S.NullOr(__S(2420, __c151, 4)),
@@ -18275,7 +18315,7 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2433, __c152, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({
         identifier: "PaginatedResponseQuestionnaireResponseWithoutViewerPermissionsResults",
@@ -18300,8 +18340,8 @@ function __c153(j: number): any {
           typeMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           createdAfter: S.optional(S.String.pipe(T.Query())),
           createdBefore: S.optional(S.String.pipe(T.Query())),
-          ownerIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
-          approverIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          ownerIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
+          approverIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/customer-trust/questionnaires", code: 200 })),
       ).annotate({ identifier: "ListQuestionnairesRequest" });
     case 1:
@@ -18310,7 +18350,7 @@ function __c153(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2449, __c153, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseCustomerTrustQuestionnaireResults" });
     case 3:
@@ -18376,7 +18416,7 @@ function __c155(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2481, __c155, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseAnyResourceResults" });
     case 3:
@@ -18402,7 +18442,7 @@ function __c156(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2497, __c156, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseRiskRegisterResults" });
     case 3:
@@ -18425,9 +18465,9 @@ function __c157(j: number): any {
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageCursor: S.optional(S.String.pipe(T.Query())),
           includeIgnored: S.optional(S.Boolean.pipe(T.Query())),
-          ownerMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          ownerMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          categoryMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          categoryMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
           ciaCategoryMatchesAny: S.optional(__S(2512, __c157, 0).pipe(T.Query())),
           treatmentTypeMatchesAny: S.optional(__S(2513, __c157, 1).pipe(T.Query())),
           inherentScoreGroupMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
@@ -18443,7 +18483,7 @@ function __c157(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2515, __c157, 3),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseRiskScenarioResults" });
     case 5:
@@ -18467,12 +18507,12 @@ function __c158(j: number): any {
         ),
       ).annotate({ identifier: "ListRiskScenarioControlsRequest" });
     case 1:
-      return S.Array(__S(5456, __c341, 0));
+      return S.Array(__S(5472, __c342, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(2529, __c158, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseRiskScenarioControlResults" });
     case 3:
@@ -18490,7 +18530,7 @@ function __c159(j: number): any {
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageCursor: S.optional(S.String.pipe(T.Query())),
-          riskScenarioIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          riskScenarioIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/risk-tasks", code: 200 })),
       ).annotate({ identifier: "ListRiskTasksRequest" });
     case 1:
@@ -18499,7 +18539,7 @@ function __c159(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2545, __c159, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseRiskTaskResults" });
     case 3:
@@ -18534,7 +18574,7 @@ function __c160(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2562, __c160, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseSlaSettingsResults" });
     case 4:
@@ -18567,7 +18607,7 @@ function __c162(j: number): any {
       return S.suspend(() =>
         S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
-          vendorFindingIdsToLink: __S(5600, __c350, 0),
+          vendorFindingIdsToLink: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18589,12 +18629,12 @@ function __c163(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/task-requirement-sets", code: 200 })),
       ).annotate({ identifier: "ListTaskRequirementSetsRequest" });
     case 1:
-      return S.Array(__S(5491, __c343, 3));
+      return S.Array(__S(5507, __c344, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(2609, __c163, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTaskRequirementSetResults" });
     case 3:
@@ -18631,7 +18671,7 @@ function __c165(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2640, __c165, 0),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTestResults" });
     case 2:
@@ -18672,7 +18712,7 @@ function __c167(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2673, __c167, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTrustCenterAccessRequestResults" });
     case 3:
@@ -18715,7 +18755,7 @@ function __c168(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2690, __c168, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTrustCenterActivityEventResults" });
     case 4:
@@ -18740,7 +18780,7 @@ function __c169(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3488, __c218, 0),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTrustCenterControlResults" });
     case 2:
@@ -18799,7 +18839,7 @@ function __c173(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          results: __S(5712, __c357, 0),
+          results: __S(5728, __c358, 0),
         }),
       ).annotate({ identifier: "ArrayResponseTrustCenterFaqCategory" });
   }
@@ -18813,7 +18853,7 @@ function __c174(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/trust-centers/{slugId}/faqs", code: 200 })),
       ).annotate({ identifier: "ListTrustCenterFaqsRequest" });
     case 1:
-      return S.Array(__S(5536, __c346, 0));
+      return S.Array(__S(5552, __c347, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18846,7 +18886,7 @@ function __c175(j: number): any {
           name: S.String,
           companyName: S.String,
           reason: S.String,
-          requestedResources: S.NullOr(__S(5600, __c350, 0)),
+          requestedResources: S.NullOr(__S(5616, __c351, 0)),
           accessLevel: S.String,
           creationDate: S.String,
           updatedDate: S.String,
@@ -18860,7 +18900,7 @@ function __c175(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(2802, __c175, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTrustCenterAccessRequestHistoricalResults" });
     case 4:
@@ -18986,7 +19026,7 @@ function __c181(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/trust-centers/{slugId}/resources", code: 200 })),
       ).annotate({ identifier: "ListTrustCenterResourcesRequest" });
     case 1:
-      return S.Array(__S(5568, __c348, 0));
+      return S.Array(__S(5584, __c349, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19004,7 +19044,7 @@ function __c182(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/trust-centers/{slugId}/subprocessors", code: 200 })),
       ).annotate({ identifier: "ListTrustCenterSubprocessorsRequest" });
     case 1:
-      return S.Array(__S(5680, __c355, 0));
+      return S.Array(__S(5696, __c356, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19026,12 +19066,12 @@ function __c183(j: number): any {
         ),
       ).annotate({ identifier: "ListTrustCenterSubscriberGroupsRequest" });
     case 1:
-      return S.Array(__S(5760, __c360, 0));
+      return S.Array(__S(5776, __c361, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(2929, __c183, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTrustCenterSubscriberGroupResults" });
     case 3:
@@ -19054,12 +19094,12 @@ function __c184(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/trust-centers/{slugId}/subscribers", code: 200 })),
       ).annotate({ identifier: "ListTrustCenterSubscribersRequest" });
     case 1:
-      return S.Array(__S(5728, __c358, 0));
+      return S.Array(__S(5744, __c359, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(2945, __c184, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTrustCenterSubscriberResults" });
     case 3:
@@ -19082,12 +19122,12 @@ function __c185(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/trust-centers/{slugId}/updates", code: 200 })),
       ).annotate({ identifier: "ListTrustCenterUpdatesRequest" });
     case 1:
-      return S.Array(__S(5792, __c362, 0));
+      return S.Array(__S(5808, __c363, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(2961, __c185, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTrustCenterUpdateAPIResponseResults" });
     case 3:
@@ -19146,7 +19186,7 @@ function __c188(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3009, __c188, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseTrustCenterViewerResults" });
     case 3:
@@ -19172,7 +19212,7 @@ function __c189(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3025, __c189, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseUserResults" });
     case 3:
@@ -19193,7 +19233,7 @@ function __c190(j: number): any {
           search: S.optional(S.String.pipe(T.Query())),
           statusMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           severityMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
-          categoryMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          categoryMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
           typeMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           vendorRiskLevelMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -19204,7 +19244,7 @@ function __c190(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3056, __c191, 0),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorAlertResults" });
     case 2:
@@ -19230,7 +19270,7 @@ function __c192(j: number): any {
           accessRequestId: S.String.pipe(T.Label()),
           expirationDate: S.optional(S.String),
           isNdaRequired: S.optional(S.Boolean),
-          resourceIds: S.optional(__S(5600, __c350, 0)),
+          resourceIds: S.optional(__S(5616, __c351, 0)),
           accessLevel: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -19258,7 +19298,7 @@ function __c193(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3089, __c193, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorAssessmentTypeResults" });
     case 3:
@@ -19279,12 +19319,12 @@ function __c194(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/vendor-categories", code: 200 })),
       ).annotate({ identifier: "ListVendorCategoriesRequest" });
     case 1:
-      return S.Array(__S(5856, __c366, 0));
+      return S.Array(__S(5872, __c367, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(3105, __c194, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorCategoryResults" });
     case 3:
@@ -19321,7 +19361,7 @@ function __c195(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3122, __c195, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorCustomFieldDefinitionResults" });
     case 4:
@@ -19368,7 +19408,7 @@ function __c197(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3154, __c197, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorDocumentTypeCatalogEntryResults" });
     case 4:
@@ -19403,7 +19443,7 @@ function __c198(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3169, __c198, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorExternalFindingResults" });
     case 3:
@@ -19442,7 +19482,7 @@ function __c199(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3186, __c199, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseRiskScenarioVendorFindingMappingResults" });
     case 4:
@@ -19466,12 +19506,12 @@ function __c200(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/vendors/{vendorId}/findings", code: 200 })),
       ).annotate({ identifier: "ListVendorFindingsRequest" });
     case 1:
-      return S.Array(__S(5889, __c368, 1));
+      return S.Array(__S(5905, __c369, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(3201, __c200, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorFindingResults" });
     case 3:
@@ -19519,7 +19559,7 @@ function __c202(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3234, __c202, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorQuestionnaireResults" });
     case 4:
@@ -19557,8 +19597,8 @@ function __c204(j: number): any {
           id: S.String,
           name: S.String,
           description: S.String,
-          vendorCategoryIds: __S(5600, __c350, 0),
-          vendorCategories: __S(5600, __c350, 0),
+          vendorCategoryIds: __S(5616, __c351, 0),
+          vendorCategories: __S(5616, __c351, 0),
           enabled: S.Boolean,
           riskLevel: S.String,
           riskSection: __S(1968, __c123, 0),
@@ -19570,7 +19610,7 @@ function __c204(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3266, __c204, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorRiskAttributeResults" });
     case 4:
@@ -19594,12 +19634,12 @@ function __c205(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/vendors", code: 200 })),
       ).annotate({ identifier: "ListVendorsRequest" });
     case 1:
-      return S.Array(__S(6423, __c401, 7));
+      return S.Array(__S(6439, __c402, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(3281, __c205, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorResults" });
     case 3:
@@ -19618,7 +19658,7 @@ function __c206(j: number): any {
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageCursor: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
-          vendorIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          vendorIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
           resolutionStateMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           confirmationStatusMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
           impactSeverityMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
@@ -19631,7 +19671,7 @@ function __c206(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3312, __c207, 0),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorSecurityIncidentAlertResults" });
     case 2:
@@ -19674,7 +19714,7 @@ function __c208(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3329, __c208, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVulnerabilityResults" });
     case 3:
@@ -19717,7 +19757,7 @@ function __c209(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3346, __c209, 2),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVulnerabilityRemediationResults" });
     case 4:
@@ -19747,7 +19787,7 @@ function __c210(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(3361, __c210, 1),
-          pageInfo: __S(6768, __c423, 0),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVulnerableAssetResults" });
     case 3:
@@ -19835,9 +19875,9 @@ function __c216(j: number): any {
       return S.suspend(() =>
         S.Struct({
           slugId: S.String.pipe(T.Label()),
-          controlIds: __S(5600, __c350, 0),
+          controlIds: __S(5616, __c351, 0),
           tagCategory: S.String,
-          tags: __S(5600, __c350, 0),
+          tags: __S(5616, __c351, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/trust-centers/{slugId}/controls/tags", code: 200 }),
         ),
@@ -19857,7 +19897,7 @@ function __c217(j: number): any {
 function __c218(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6048, __c378, 0));
+      return S.Array(__S(6064, __c379, 0));
   }
 }
 function __c219(j: number): any {
@@ -19893,7 +19933,7 @@ function __c221(j: number): any {
       return S.suspend(() =>
         S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
-          accountsToUnlink: __S(5281, __c330, 1),
+          accountsToUnlink: __S(5297, __c331, 1),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -19910,7 +19950,7 @@ function __c222(j: number): any {
       return S.suspend(() =>
         S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
-          customAssetIdsToUnlink: __S(5600, __c350, 0),
+          customAssetIdsToUnlink: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -19944,7 +19984,7 @@ function __c224(j: number): any {
       return S.suspend(() =>
         S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
-          enterpriseRiskIdsToUnlink: __S(5600, __c350, 0),
+          enterpriseRiskIdsToUnlink: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -19961,7 +20001,7 @@ function __c225(j: number): any {
       return S.suspend(() =>
         S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
-          integrationIdsToRemove: __S(5600, __c350, 0),
+          integrationIdsToRemove: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -19978,7 +20018,7 @@ function __c226(j: number): any {
       return S.suspend(() =>
         S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
-          issueIdsToUnlink: __S(5600, __c350, 0),
+          issueIdsToUnlink: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -20019,9 +20059,9 @@ function __c229(j: number): any {
       return S.suspend(() =>
         S.Struct({
           slugId: S.String.pipe(T.Label()),
-          controlIds: __S(5600, __c350, 0),
+          controlIds: __S(5616, __c351, 0),
           tagCategory: S.String,
-          tags: __S(5600, __c350, 0),
+          tags: __S(5616, __c351, 0),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/trust-centers/{slugId}/controls/tags", code: 200 }),
         ),
@@ -20068,7 +20108,7 @@ function __c232(j: number): any {
       return S.suspend(() =>
         S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
-          vendorFindingIdsToUnlink: __S(5600, __c350, 0),
+          vendorFindingIdsToUnlink: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -20139,7 +20179,7 @@ function __c236(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customFieldsFilter: S.optional(__S(3777, __c236, 1)),
-          tagsByCategory: S.optional(__S(5105, __c319, 1)),
+          tagsByCategory: S.optional(__S(5121, __c320, 1)),
         }),
       ).annotate({ identifier: "CustomerTrustAccountsInput" });
     case 3:
@@ -20147,8 +20187,8 @@ function __c236(j: number): any {
         S.Struct({
           slugId: S.String.pipe(T.Label()),
           updateId: S.String.pipe(T.Label()),
-          emails: __S(5600, __c350, 0),
-          subscriberGroupIds: __S(5600, __c350, 0),
+          emails: __S(5616, __c351, 0),
+          subscriberGroupIds: __S(5616, __c351, 0),
           customerTrustAccounts: S.optional(__S(3778, __c236, 2)),
         }).pipe(
           T.Http({
@@ -20213,14 +20253,14 @@ function __c239(j: number): any {
       return S.suspend(() =>
         S.Struct({
           frameworkId: S.String.pipe(T.Label()),
-          variantIds: __S(5600, __c350, 0),
+          variantIds: __S(5616, __c351, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/frameworks/{frameworkId}/variants", code: 200 })),
       ).annotate({ identifier: "SetFrameworkVariantRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           frameworkId: S.String,
-          variantIds: __S(5600, __c350, 0),
+          variantIds: __S(5616, __c351, 0),
         }),
       ).annotate({ identifier: "FrameworkVariantSelection" });
   }
@@ -20278,7 +20318,7 @@ function __c241(j: number): any {
           impact: S.NullOr(S.Number),
           residualLikelihood: S.NullOr(S.Number),
           residualImpact: S.NullOr(S.Number),
-          categories: __S(5600, __c350, 0),
+          categories: __S(5616, __c351, 0),
           ciaCategories: __S(3872, __c242, 0),
           treatment: S.NullOr(S.String),
           owner: S.NullOr(S.String),
@@ -20288,7 +20328,7 @@ function __c241(j: number): any {
           customFields: __S(3857, __c241, 1),
           isArchived: S.Boolean,
           reviewStatus: S.String,
-          requiredApprovers: __S(5600, __c350, 0),
+          requiredApprovers: __S(5616, __c351, 0),
           type: S.String,
           identificationDate: S.String,
           scoreBreakdown: S.NullOr(__S(3859, __c241, 3)),
@@ -20391,6 +20431,39 @@ function __c250(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          approvers: __S(5616, __c351, 0),
+        }),
+      ).annotate({ identifier: "SubmitImpactAssessmentForApprovalRequestApprovalChainItem" });
+    case 1:
+      return S.Array(__S(4000, __c250, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          impactAssessmentId: S.String.pipe(T.Label()),
+          approvalChain: S.optional(__S(4001, __c250, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/experimental/impact-assessments/{impactAssessmentId}/submit-for-approval",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SubmitImpactAssessmentForApprovalRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          impactAssessmentId: S.String,
+          impactAssessmentName: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ImpactAssessmentSubmission" });
+  }
+}
+function __c251(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
           comment: S.optional(S.String),
         }).pipe(
@@ -20403,7 +20476,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "SubmitRiskForApprovalRequest" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20418,7 +20491,17 @@ function __c251(j: number): any {
       ).annotate({ identifier: "UpdateAnswerLibraryEntryRouteRequest" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          personId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/people/{personId}/clear-leave", code: 200 })),
+      ).annotate({ identifier: "ClearLeaveForPersonRequest" });
+  }
+}
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20441,17 +20524,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "UpdateCompanyProfileRequest" });
   }
 }
-function __c253(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          personId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/people/{personId}/clear-leave", code: 200 })),
-      ).annotate({ identifier: "ClearLeaveForPersonRequest" });
-  }
-}
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20471,7 +20544,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "UpdateComplianceFrameworkRequest" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20483,12 +20556,12 @@ function __c255(j: number): any {
           description: S.optional(S.String),
           domain: S.optional(S.String),
           note: S.optional(S.String),
-          customFields: S.optional(__S(5617, __c351, 1)),
+          customFields: S.optional(__S(5633, __c352, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/controls/{controlId}", code: 200 })),
       ).annotate({ identifier: "UpdateControlMetadataRequest" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20496,16 +20569,16 @@ function __c256(j: number): any {
           accountId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           emailDomain: S.optional(S.String),
-          customFields: S.optional(__S(5617, __c351, 1)),
-          revenueOverrides: S.optional(__S(5137, __c321, 1)),
-          tagsByCategory: S.optional(__S(5105, __c319, 1)),
+          customFields: S.optional(__S(5633, __c352, 1)),
+          revenueOverrides: S.optional(__S(5153, __c322, 1)),
+          tagsByCategory: S.optional(__S(5121, __c320, 1)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/customer-trust/accounts/{accountId}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateCustomerTrustAccountRequest" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20522,7 +20595,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "UpdateCustomRequirementRequest" });
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20543,7 +20616,7 @@ function __c258(j: number): any {
       ).annotate({ identifier: "UpdateDocumentResourceRequest" });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20556,7 +20629,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "UpdateGroupRequest" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20575,13 +20648,13 @@ function __c260(j: number): any {
       return S.suspend(() =>
         S.Struct({
           personId: S.String.pipe(T.Label()),
-          name: S.optional(__S(4160, __c260, 0)),
-          employment: S.optional(__S(4161, __c260, 1)),
+          name: S.optional(__S(4176, __c261, 0)),
+          employment: S.optional(__S(4177, __c261, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/people/{personId}", code: 200 })),
       ).annotate({ identifier: "UpdatePersonRequest" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20592,7 +20665,7 @@ function __c261(j: number): any {
           status: S.optional(S.String),
           ownerAssignment: S.optional(S.NullOr(__S(4640, __c290, 0))),
           approverAssignment: S.optional(S.NullOr(__S(4640, __c290, 0))),
-          metadata: S.optional(__S(5969, __c373, 1)),
+          metadata: S.optional(__S(5985, __c374, 1)),
           tagAndCategoryIds: S.optional(__S(2849, __c178, 1)),
         }).pipe(
           T.Http({
@@ -20604,7 +20677,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "UpdateQuestionnaireRequest" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -20613,7 +20686,7 @@ function __c262(j: number): any {
         S.Struct({
           questionnaireId: S.String.pipe(T.Label()),
           responseId: S.String.pipe(T.Label()),
-          answerPartsValues: __S(4192, __c262, 0),
+          answerPartsValues: __S(4208, __c263, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -20622,24 +20695,6 @@ function __c262(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateQuestionnaireResponseContentRequest" });
-  }
-}
-function __c263(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          questionnaireId: S.String.pipe(T.Label()),
-          responseId: S.String.pipe(T.Label()),
-          ownerAssignment: S.NullOr(__S(4640, __c290, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/customer-trust/questionnaires/{questionnaireId}/responses/{responseId}/owner",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateQuestionnaireResponseOwnerRequest" });
   }
 }
 function __c264(j: number): any {
@@ -20664,6 +20719,24 @@ function __c265(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          questionnaireId: S.String.pipe(T.Label()),
+          responseId: S.String.pipe(T.Label()),
+          ownerAssignment: S.NullOr(__S(4640, __c290, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/customer-trust/questionnaires/{questionnaireId}/responses/{responseId}/owner",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateQuestionnaireResponseOwnerRequest" });
+  }
+}
+function __c266(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           integrationId: S.String.pipe(T.Label()),
           resourceKind: S.String.pipe(T.Label()),
           resourceId: S.String.pipe(T.Label()),
@@ -20680,7 +20753,7 @@ function __c265(j: number): any {
       ).annotate({ identifier: "UpdateResourceRequest2" });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20692,13 +20765,13 @@ function __c266(j: number): any {
         }),
       ).annotate({ identifier: "UpdateResourceRequest" });
     case 1:
-      return S.Array(__S(4256, __c266, 0));
+      return S.Array(__S(4272, __c267, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           integrationId: S.String.pipe(T.Label()),
           resourceKind: S.String.pipe(T.Label()),
-          updates: __S(4257, __c266, 1),
+          updates: __S(4273, __c267, 1),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -20709,7 +20782,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "UpdateResourcesRequest" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20722,7 +20795,7 @@ function __c267(j: number): any {
           impact: S.optional(S.Number),
           residualLikelihood: S.optional(S.Number),
           residualImpact: S.optional(S.Number),
-          categories: S.optional(__S(5600, __c350, 0)),
+          categories: S.optional(__S(5616, __c351, 0)),
           ciaCategories: S.optional(__S(3872, __c242, 0)),
           treatment: S.optional(S.String),
           owner: S.optional(S.NullOr(S.String)),
@@ -20736,7 +20809,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "UpdateRiskScenarioRequest" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20754,7 +20827,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "UpdateRiskScenarioControlRequest" });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20765,7 +20838,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "UpdateRiskTaskRequest" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20776,7 +20849,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "UpdateSettingsRequest" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20794,14 +20867,14 @@ function __c271(j: number): any {
       ).annotate({ identifier: "UpdateTaskRequirementSetDetailsRequest" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           requirementSetId: S.String.pipe(T.Label()),
-          onboarding: S.optional(__S(5504, __c344, 0)),
-          offboarding: S.optional(__S(5505, __c344, 1)),
+          onboarding: S.optional(__S(5520, __c345, 0)),
+          offboarding: S.optional(__S(5521, __c345, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -20812,7 +20885,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "UpdateTaskRequirementSetRequirementsRequest" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20835,8 +20908,8 @@ function __c273(j: number): any {
           slugId: S.String.pipe(T.Label()),
           title: S.optional(S.NullOr(S.String)),
           companyDescription: S.optional(S.NullOr(S.String)),
-          bannerSetting: S.optional(__S(4368, __c273, 0)),
-          customTheme: S.optional(__S(4369, __c273, 1)),
+          bannerSetting: S.optional(__S(4384, __c274, 0)),
+          customTheme: S.optional(__S(4385, __c274, 1)),
           privacyPolicy: S.optional(S.NullOr(S.String)),
           awsMarketplaceListing: S.optional(S.NullOr(S.String)),
           isPublic: S.optional(S.Boolean),
@@ -20845,26 +20918,6 @@ function __c273(j: number): any {
           controlVisibilityMode: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/trust-centers/{slugId}", code: 200 })),
       ).annotate({ identifier: "UpdateTrustCenterRequest" });
-  }
-}
-function __c274(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          slugId: S.String.pipe(T.Label()),
-          categoryId: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          visibility: S.optional(S.String),
-          statusVisibilityOverride: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/trust-centers/{slugId}/control-categories/{categoryId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateTrustCenterControlCategoryRequest" });
   }
 }
 function __c275(j: number): any {
@@ -20934,7 +20987,7 @@ function __c278(j: number): any {
           dueDate: S.NullOr(S.String),
           completionDate: S.NullOr(S.String),
           owner: S.NullOr(S.String),
-          riskScenarioIds: __S(5600, __c350, 0),
+          riskScenarioIds: __S(5616, __c351, 0),
           externalTicket: S.NullOr(__S(4448, __c278, 0)),
           note: S.NullOr(S.String),
           creationDate: S.String,
@@ -20950,8 +21003,28 @@ function __c279(j: number): any {
         S.Struct({
           slugId: S.String.pipe(T.Label()),
           categoryId: S.String.pipe(T.Label()),
-          controlsToAdd: __S(5600, __c350, 0),
-          controlsToRemove: __S(5600, __c350, 0),
+          name: S.optional(S.String),
+          visibility: S.optional(S.String),
+          statusVisibilityOverride: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/trust-centers/{slugId}/control-categories/{categoryId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateTrustCenterControlCategoryRequest" });
+  }
+}
+function __c280(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          slugId: S.String.pipe(T.Label()),
+          categoryId: S.String.pipe(T.Label()),
+          controlsToAdd: __S(5616, __c351, 0),
+          controlsToRemove: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -20962,7 +21035,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "UpdateTrustCenterControlsInCategoryRequest" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20978,7 +21051,7 @@ function __c280(j: number): any {
       ).annotate({ identifier: "UpdateTrustCenterFaqRequest" });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20996,7 +21069,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "UpdateTrustCenterFaqCategoryRequest" });
   }
 }
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21016,7 +21089,7 @@ function __c282(j: number): any {
       ).annotate({ identifier: "UpdateTrustCenterResourceRequest" });
   }
 }
-function __c283(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21034,7 +21107,7 @@ function __c283(j: number): any {
       ).annotate({ identifier: "UpdateTrustCenterResourceCategoryRequest" });
   }
 }
-function __c284(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21054,7 +21127,7 @@ function __c284(j: number): any {
       ).annotate({ identifier: "UpdateTrustCenterSubprocessorRequest" });
   }
 }
-function __c285(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21072,7 +21145,7 @@ function __c285(j: number): any {
       ).annotate({ identifier: "UpdateTrustCenterSubscriberGroupRequest" });
   }
 }
-function __c286(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21090,7 +21163,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "UpdateTrustCenterUpdateRequest" });
   }
 }
-function __c287(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21098,7 +21171,7 @@ function __c287(j: number): any {
           slugId: S.String.pipe(T.Label()),
           viewerId: S.String.pipe(T.Label()),
           accessLevel: S.optional(S.String),
-          resourceIds: S.optional(__S(5600, __c350, 0)),
+          resourceIds: S.optional(__S(5616, __c351, 0)),
           expirationDate: S.optional(S.NullOr(S.String)),
           isNdaRequired: S.optional(S.Boolean),
           customerTrustAccountId: S.optional(S.NullOr(S.String)),
@@ -21106,49 +21179,6 @@ function __c287(j: number): any {
           T.Http({ method: "PATCH", uri: "/trust-centers/{slugId}/viewers/{viewerId}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateTrustCenterViewerRequest" });
-  }
-}
-function __c288(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          passwordMinimumLength: S.optional(S.Number),
-          passwordRequiresSymbol: S.optional(S.Boolean),
-          passwordRequiresNumber: S.optional(S.Boolean),
-          passwordMFA: S.optional(S.Boolean),
-          method: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "UpdateVendorRequestAuthDetails" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          vendorId: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          websiteUrl: S.optional(S.NullOr(S.String)),
-          accountManagerName: S.optional(S.NullOr(S.String)),
-          accountManagerEmail: S.optional(S.String),
-          securityOwnerUserId: S.optional(S.NullOr(S.String)),
-          servicesProvided: S.optional(S.NullOr(S.String)),
-          additionalNotes: S.optional(S.NullOr(S.String)),
-          businessOwnerUserId: S.optional(S.NullOr(S.String)),
-          contractStartDate: S.optional(S.NullOr(S.String)),
-          contractRenewalDate: S.optional(S.NullOr(S.String)),
-          contractTerminationDate: S.optional(S.NullOr(S.String)),
-          isVisibleToAuditors: S.optional(S.Boolean),
-          authDetails: S.optional(__S(4608, __c288, 0)),
-          status: S.optional(S.String),
-          category: S.optional(S.String),
-          categoryId: S.optional(S.NullOr(S.String)),
-          inherentRiskLevel: S.optional(S.NullOr(S.String)),
-          residualRiskLevel: S.optional(S.String),
-          riskAttributeIds: S.optional(__S(5600, __c350, 0)),
-          vendorHeadquarters: S.optional(S.NullOr(S.String)),
-          contractAmount: S.optional(S.NullOr(__S(6418, __c401, 2))),
-          customFields: S.optional(__S(5617, __c351, 1)),
-          frameworkScope: S.optional(__S(5824, __c364, 0)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/vendors/{vendorId}", code: 200 })),
-      ).annotate({ identifier: "UpdateVendorRequest" });
   }
 }
 function __c289(j: number): any {
@@ -21200,7 +21230,50 @@ function __c292(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          alertIds: __S(5600, __c350, 0),
+          passwordMinimumLength: S.optional(S.Number),
+          passwordRequiresSymbol: S.optional(S.Boolean),
+          passwordRequiresNumber: S.optional(S.Boolean),
+          passwordMFA: S.optional(S.Boolean),
+          method: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UpdateVendorRequestAuthDetails" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          vendorId: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          websiteUrl: S.optional(S.NullOr(S.String)),
+          accountManagerName: S.optional(S.NullOr(S.String)),
+          accountManagerEmail: S.optional(S.String),
+          securityOwnerUserId: S.optional(S.NullOr(S.String)),
+          servicesProvided: S.optional(S.NullOr(S.String)),
+          additionalNotes: S.optional(S.NullOr(S.String)),
+          businessOwnerUserId: S.optional(S.NullOr(S.String)),
+          contractStartDate: S.optional(S.NullOr(S.String)),
+          contractRenewalDate: S.optional(S.NullOr(S.String)),
+          contractTerminationDate: S.optional(S.NullOr(S.String)),
+          isVisibleToAuditors: S.optional(S.Boolean),
+          authDetails: S.optional(__S(4672, __c292, 0)),
+          status: S.optional(S.String),
+          category: S.optional(S.String),
+          categoryId: S.optional(S.NullOr(S.String)),
+          inherentRiskLevel: S.optional(S.NullOr(S.String)),
+          residualRiskLevel: S.optional(S.String),
+          riskAttributeIds: S.optional(__S(5616, __c351, 0)),
+          vendorHeadquarters: S.optional(S.NullOr(S.String)),
+          contractAmount: S.optional(S.NullOr(__S(6434, __c402, 2))),
+          customFields: S.optional(__S(5633, __c352, 1)),
+          frameworkScope: S.optional(__S(5840, __c365, 0)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/vendors/{vendorId}", code: 200 })),
+      ).annotate({ identifier: "UpdateVendorRequest" });
+  }
+}
+function __c293(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          alertIds: __S(5616, __c351, 0),
           status: S.String,
         }).pipe(T.Http({ method: "PATCH", uri: "/vendor-alerts", code: 200 })),
       ).annotate({ identifier: "UpdateVendorAlertsRequest" });
@@ -21212,7 +21285,7 @@ function __c292(j: number): any {
       ).annotate({ identifier: "UpdateVendorAlertsResponse" });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21224,16 +21297,16 @@ function __c293(j: number): any {
         }),
       ).annotate({ identifier: "VendorAlertSettingsChange" });
     case 1:
-      return S.Array(__S(4688, __c293, 0));
+      return S.Array(__S(4704, __c294, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(4689, __c293, 1),
+          changes: __S(4705, __c294, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/vendor-alert-settings", code: 200 })),
       ).annotate({ identifier: "UpdateVendorAlertSettingsRequest" });
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21245,7 +21318,7 @@ function __c294(j: number): any {
       ).annotate({ identifier: "UpdateVendorCategoryRequest" });
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21254,19 +21327,19 @@ function __c295(j: number): any {
           findingId: S.String.pipe(T.Label()),
           content: S.optional(S.String),
           riskStatus: S.optional(S.String),
-          remediation: S.optional(__S(5904, __c369, 0)),
+          remediation: S.optional(__S(5920, __c370, 0)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/vendors/{vendorId}/findings/{findingId}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateVendorFindingRequest" });
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          alertIds: __S(5600, __c350, 0),
+          alertIds: __S(5616, __c351, 0),
           resolutionState: S.String,
         }).pipe(T.Http({ method: "PATCH", uri: "/vendor-security-incident-alerts", code: 200 })),
       ).annotate({ identifier: "UpdateVendorSecurityIncidentAlertsRequest" });
@@ -21278,7 +21351,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "UpdateVendorSecurityIncidentAlertsResponse" });
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21299,7 +21372,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "UpdateWebpageResourceRequest" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21318,7 +21391,7 @@ function __c298(j: number): any {
       ).annotate({ identifier: "UploadComplianceFrameworkBadgeRequest" });
   }
 }
-function __c299(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21331,7 +21404,7 @@ function __c299(j: number): any {
       ).annotate({ identifier: "UploadContractRequest" });
   }
 }
-function __c300(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21351,28 +21424,6 @@ function __c300(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UploadDocumentForAssessmentRequest" });
-  }
-}
-function __c301(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          vendorId: S.String.pipe(T.Label()),
-          securityReviewId: S.String.pipe(T.Label()),
-          file: S.String,
-          type: S.String,
-          title: S.optional(S.String),
-          description: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/vendors/{vendorId}/security-reviews/{securityReviewId}/documents",
-            code: 200,
-            contentType: "multipart",
-          }),
-        ),
-      ).annotate({ identifier: "UploadDocumentForSecurityReviewRequest" });
   }
 }
 function __c302(j: number): any {
@@ -21413,6 +21464,28 @@ function __c304(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vendorId: S.String.pipe(T.Label()),
+          securityReviewId: S.String.pipe(T.Label()),
+          file: S.String,
+          type: S.String,
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/vendors/{vendorId}/security-reviews/{securityReviewId}/documents",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
+      ).annotate({ identifier: "UploadDocumentForSecurityReviewRequest" });
+  }
+}
+function __c305(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vendorId: S.String.pipe(T.Label()),
           file: S.String,
           type: S.String,
           title: S.optional(S.String),
@@ -21428,7 +21501,7 @@ function __c304(j: number): any {
       ).annotate({ identifier: "UploadDocumentToVendorRequest" });
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21448,7 +21521,7 @@ function __c305(j: number): any {
       ).annotate({ identifier: "UploadFileForDocumentRequest" });
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21466,14 +21539,14 @@ function __c306(j: number): any {
       ).annotate({ identifier: "UploadTrustCenterFaviconRequest" });
   }
 }
-function __c307(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           slugId: S.String.pipe(T.Label()),
           subscriberId: S.String.pipe(T.Label()),
-          groupIds: __S(5600, __c350, 0),
+          groupIds: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -21484,13 +21557,13 @@ function __c307(j: number): any {
       ).annotate({ identifier: "UpsertGroupsForTrustCenterSubscriberRequest" });
   }
 }
-function __c308(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           slugId: S.String.pipe(T.Label()),
-          orderedCategoryIds: __S(5600, __c350, 0),
+          orderedCategoryIds: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -21501,14 +21574,14 @@ function __c308(j: number): any {
       ).annotate({ identifier: "UpsertTrustCenterControlCategoriesOrderRequest" });
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           slugId: S.String.pipe(T.Label()),
           categoryId: S.String.pipe(T.Label()),
-          orderedControlIds: __S(5600, __c350, 0),
+          orderedControlIds: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -21519,7 +21592,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "UpsertTrustCenterControlsInCategoryOrderRequest" });
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21533,13 +21606,13 @@ function __c310(j: number): any {
       ).annotate({ identifier: "UpsertTrustCenterDataCollectedRequest" });
   }
 }
-function __c311(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           slugId: S.String.pipe(T.Label()),
-          categoryIds: __S(5600, __c350, 0),
+          categoryIds: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -21550,7 +21623,7 @@ function __c311(j: number): any {
       ).annotate({ identifier: "UpsertTrustCenterResourceCategoriesOrderRequest" });
   }
 }
-function __c312(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21562,27 +21635,14 @@ function __c312(j: number): any {
         }),
       ).annotate({ identifier: "SetTrustCenterVideoItem" });
     case 1:
-      return S.Array(__S(4992, __c312, 0));
+      return S.Array(__S(5008, __c313, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           slugId: S.String.pipe(T.Label()),
-          videos: __S(4993, __c312, 1),
+          videos: __S(5009, __c313, 1),
         }).pipe(T.Http({ method: "PUT", uri: "/trust-centers/{slugId}/videos", code: 200 })),
       ).annotate({ identifier: "UpsertTrustCenterVideosRequest" });
-  }
-}
-function __c313(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          expirationDate: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/knowledge-base/answer-library/{id}/verify", code: 200 }),
-        ),
-      ).annotate({ identifier: "VerifyAnswerLibraryEntryRouteRequest" });
   }
 }
 function __c314(j: number): any {
@@ -21653,12 +21713,25 @@ function __c316(j: number): any {
           id: S.String.pipe(T.Label()),
           expirationDate: S.optional(S.String),
         }).pipe(
+          T.Http({ method: "POST", uri: "/knowledge-base/answer-library/{id}/verify", code: 200 }),
+        ),
+      ).annotate({ identifier: "VerifyAnswerLibraryEntryRouteRequest" });
+  }
+}
+function __c317(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          expirationDate: S.optional(S.String),
+        }).pipe(
           T.Http({ method: "POST", uri: "/knowledge-base/resources/{id}/verify", code: 200 }),
         ),
       ).annotate({ identifier: "VerifyKnowledgeBaseResourceRequest" });
   }
 }
-function __c317(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21668,7 +21741,7 @@ function __c317(j: number): any {
         }),
       ).annotate({ identifier: "FrameworkSection" });
     case 1:
-      return S.Array(__S(5072, __c317, 0));
+      return S.Array(__S(5088, __c318, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21677,14 +21750,14 @@ function __c317(j: number): any {
           description: S.String,
           effectiveDate: S.String,
           domain: S.String,
-          sections: S.optional(S.NullOr(__S(5073, __c317, 1))),
+          sections: S.optional(S.NullOr(__S(5089, __c318, 1))),
           role: S.optional(S.NullOr(S.String)),
-          customFields: S.optional(__S(5617, __c351, 1)),
+          customFields: S.optional(__S(5633, __c352, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/controls", code: 200 })),
       ).annotate({ identifier: "CreateCustomControlRequest" });
   }
 }
-function __c318(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21697,7 +21770,7 @@ function __c318(j: number): any {
         S.Struct({
           autoApprovalEnabled: S.Boolean,
           grantAccessOption: S.optional(S.NullOr(S.String)),
-          tagsByCategory: S.optional(__S(5105, __c319, 1)),
+          tagsByCategory: S.optional(__S(5121, __c320, 1)),
         }),
       ).annotate({ identifier: "CustomerTrustAccountAccessConfigInput" });
     case 2:
@@ -21705,29 +21778,29 @@ function __c318(j: number): any {
         S.Struct({
           name: S.String,
           emailDomain: S.String,
-          ndaDetails: S.optional(__S(5088, __c318, 0)),
-          accessConfig: S.optional(__S(5089, __c318, 1)),
-          customFields: S.optional(__S(5617, __c351, 1)),
-          revenueOverrides: S.optional(__S(5137, __c321, 1)),
-          tagsByCategory: S.optional(__S(5105, __c319, 1)),
+          ndaDetails: S.optional(__S(5104, __c319, 0)),
+          accessConfig: S.optional(__S(5105, __c319, 1)),
+          customFields: S.optional(__S(5633, __c352, 1)),
+          revenueOverrides: S.optional(__S(5153, __c322, 1)),
+          tagsByCategory: S.optional(__S(5121, __c320, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/customer-trust/accounts", code: 200 })),
       ).annotate({ identifier: "CreateCustomerTrustAccountRequest" });
   }
 }
-function __c319(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           categoryId: S.String,
-          tagIds: __S(5600, __c350, 0),
+          tagIds: __S(5616, __c351, 0),
         }),
       ).annotate({ identifier: "TagsByCategoryInput" });
     case 1:
-      return S.Array(__S(5104, __c319, 0));
+      return S.Array(__S(5120, __c320, 0));
   }
 }
-function __c320(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21755,7 +21828,7 @@ function __c320(j: number): any {
         }),
       ).annotate({ identifier: "CustomerTrustAccountCustomRevenueMetric" });
     case 3:
-      return S.Array(__S(5122, __c320, 2));
+      return S.Array(__S(5138, __c321, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -21764,16 +21837,16 @@ function __c320(j: number): any {
           emailDomain: S.String,
           createdDate: S.String,
           updatedDate: S.String,
-          ndaDetails: __S(5120, __c320, 0),
-          accessConfig: S.NullOr(__S(5121, __c320, 1)),
-          customFields: __S(5617, __c351, 1),
-          tagsByCategory: __S(5105, __c319, 1),
-          customRevenueMetrics: __S(5123, __c320, 3),
+          ndaDetails: __S(5136, __c321, 0),
+          accessConfig: S.NullOr(__S(5137, __c321, 1)),
+          customFields: __S(5633, __c352, 1),
+          tagsByCategory: __S(5121, __c320, 1),
+          customRevenueMetrics: __S(5139, __c321, 3),
         }),
       ).annotate({ identifier: "CustomerTrustAccountVantaApi" });
   }
 }
-function __c321(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21783,10 +21856,10 @@ function __c321(j: number): any {
         }),
       ).annotate({ identifier: "CustomerTrustAccountRevenueOverrideInput" });
     case 1:
-      return S.Array(__S(5136, __c321, 0));
+      return S.Array(__S(5152, __c322, 0));
   }
 }
-function __c322(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21798,7 +21871,7 @@ function __c322(j: number): any {
       ).annotate({ identifier: "CreateCustomRequirementRequest" });
   }
 }
-function __c323(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21816,7 +21889,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "CustomRequirement" });
   }
 }
-function __c324(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21826,7 +21899,7 @@ function __c324(j: number): any {
       ).annotate({ identifier: "CreateDeletionRequestRequest" });
   }
 }
-function __c325(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21836,7 +21909,7 @@ function __c325(j: number): any {
       ).annotate({ identifier: "CreateDeletionRequestResponse" });
   }
 }
-function __c326(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21851,7 +21924,7 @@ function __c326(j: number): any {
       ).annotate({ identifier: "CreateDocumentRequest" });
   }
 }
-function __c327(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21877,7 +21950,7 @@ function __c327(j: number): any {
       ).annotate({ identifier: "CreateDocumentResourceRequest" });
   }
 }
-function __c328(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21902,13 +21975,13 @@ function __c328(j: number): any {
       ).annotate({ identifier: "KnowledgeBaseDocumentResourceOutput" });
   }
 }
-function __c329(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
-          accountsToLink: __S(5281, __c330, 1),
+          accountsToLink: __S(5297, __c331, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -21919,7 +21992,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "AddAccountMappingsRequest" });
   }
 }
-function __c330(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21930,16 +22003,16 @@ function __c330(j: number): any {
         }),
       ).annotate({ identifier: "RiskScenarioAccountMapping" });
     case 1:
-      return S.Array(__S(5280, __c330, 0));
+      return S.Array(__S(5296, __c331, 0));
   }
 }
-function __c331(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "AddAccountMappingsResponse" });
   }
 }
-function __c332(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21966,7 +22039,7 @@ function __c332(j: number): any {
       ).annotate({ identifier: "CreateFileQuestionnaireRequest" });
   }
 }
-function __c333(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21977,7 +22050,7 @@ function __c333(j: number): any {
       ).annotate({ identifier: "CreateFrameworkControlsExportRequest" });
   }
 }
-function __c334(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21989,7 +22062,7 @@ function __c334(j: number): any {
       ).annotate({ identifier: "CreateGroupRequest" });
   }
 }
-function __c335(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22007,12 +22080,12 @@ function __c335(j: number): any {
           description: S.NullOr(S.String),
           source: S.String,
           personnelCount: S.Number,
-          pointOfContact: S.NullOr(__S(5360, __c335, 0)),
+          pointOfContact: S.NullOr(__S(5376, __c336, 0)),
         }),
       ).annotate({ identifier: "Group" });
   }
 }
-function __c336(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22026,7 +22099,7 @@ function __c336(j: number): any {
       ).annotate({ identifier: "CreateLinkForDocumentRequest" });
   }
 }
-function __c337(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22041,7 +22114,7 @@ function __c337(j: number): any {
       ).annotate({ identifier: "UploadedLink" });
   }
 }
-function __c338(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22054,7 +22127,7 @@ function __c338(j: number): any {
       ).annotate({ identifier: "CreateQuestionnaireExportRequest" });
   }
 }
-function __c339(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22067,7 +22140,7 @@ function __c339(j: number): any {
           impact: S.optional(S.Number),
           residualLikelihood: S.optional(S.Number),
           residualImpact: S.optional(S.Number),
-          categories: S.optional(__S(5600, __c350, 0)),
+          categories: S.optional(__S(5616, __c351, 0)),
           ciaCategories: S.optional(__S(3872, __c242, 0)),
           treatment: S.optional(S.String),
           owner: S.optional(S.String),
@@ -22081,7 +22154,7 @@ function __c339(j: number): any {
       ).annotate({ identifier: "CreateRiskScenarioRequest" });
   }
 }
-function __c340(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22095,7 +22168,7 @@ function __c340(j: number): any {
       ).annotate({ identifier: "CreateRiskScenarioControlRequest" });
   }
 }
-function __c341(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22106,7 +22179,7 @@ function __c341(j: number): any {
       ).annotate({ identifier: "RiskScenarioControl" });
   }
 }
-function __c342(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22114,14 +22187,14 @@ function __c342(j: number): any {
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
           isReusable: S.Boolean,
-          onboarding: S.optional(__S(5504, __c344, 0)),
-          offboarding: S.optional(__S(5505, __c344, 1)),
+          onboarding: S.optional(__S(5520, __c345, 0)),
+          offboarding: S.optional(__S(5521, __c345, 1)),
           groupId: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/task-requirement-sets", code: 200 })),
       ).annotate({ identifier: "CreateTaskRequirementSetRequest" });
   }
 }
-function __c343(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22143,8 +22216,8 @@ function __c343(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          onboarding: __S(5488, __c343, 0),
-          offboarding: __S(5489, __c343, 1),
+          onboarding: __S(5504, __c344, 0),
+          offboarding: __S(5505, __c344, 1),
         }),
       ).annotate({ identifier: "TaskRequirements" });
     case 3:
@@ -22156,12 +22229,12 @@ function __c343(j: number): any {
           isReusable: S.Boolean,
           createdAt: S.String,
           updatedAt: S.String,
-          taskRequirements: __S(5490, __c343, 2),
+          taskRequirements: __S(5506, __c344, 2),
         }),
       ).annotate({ identifier: "TaskRequirementSet" });
   }
 }
-function __c344(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22182,7 +22255,7 @@ function __c344(j: number): any {
       ).annotate({ identifier: "OffboardingRequirementsInput" });
   }
 }
-function __c345(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22195,7 +22268,7 @@ function __c345(j: number): any {
       ).annotate({ identifier: "CreateTrustCenterFaqRequest" });
   }
 }
-function __c346(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22208,7 +22281,7 @@ function __c346(j: number): any {
       ).annotate({ identifier: "TrustCenterFaq" });
   }
 }
-function __c347(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22229,7 +22302,7 @@ function __c347(j: number): any {
       ).annotate({ identifier: "CreateTrustCenterResourceRequest" });
   }
 }
-function __c348(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22246,7 +22319,7 @@ function __c348(j: number): any {
       ).annotate({ identifier: "TrustCenterResource" });
   }
 }
-function __c349(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22256,13 +22329,13 @@ function __c349(j: number): any {
       ).annotate({ identifier: "AddControlFromLibraryRequest" });
   }
 }
-function __c350(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c351(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22272,10 +22345,10 @@ function __c351(j: number): any {
         }),
       ).annotate({ identifier: "CustomField" });
     case 1:
-      return S.Array(__S(5616, __c351, 0));
+      return S.Array(__S(5632, __c352, 0));
   }
 }
-function __c352(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22287,7 +22360,7 @@ function __c352(j: number): any {
       ).annotate({ identifier: "Owner" });
   }
 }
-function __c353(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22297,10 +22370,10 @@ function __c353(j: number): any {
           name: S.String,
           description: S.String,
           source: S.String,
-          domains: __S(5600, __c350, 0),
-          owner: S.NullOr(__S(5632, __c352, 0)),
+          domains: __S(5616, __c351, 0),
+          owner: S.NullOr(__S(5648, __c353, 0)),
           role: S.optional(S.NullOr(S.String)),
-          customFields: __S(5617, __c351, 1),
+          customFields: __S(5633, __c352, 1),
           creationDate: S.NullOr(S.String),
           modificationDate: S.NullOr(S.String),
           implementationDetails: S.optional(S.NullOr(S.String)),
@@ -22308,7 +22381,7 @@ function __c353(j: number): any {
       ).annotate({ identifier: "Control" });
   }
 }
-function __c354(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22325,7 +22398,7 @@ function __c354(j: number): any {
       ).annotate({ identifier: "CreateTrustCenterSubprocessorRequest" });
   }
 }
-function __c355(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22342,7 +22415,7 @@ function __c355(j: number): any {
       ).annotate({ identifier: "CreateTrustCenterSubprocessorResponse" });
   }
 }
-function __c356(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22355,13 +22428,13 @@ function __c356(j: number): any {
       ).annotate({ identifier: "CreateTrustCenterSubscriberRequest" });
   }
 }
-function __c357(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1968, __c123, 0));
   }
 }
-function __c358(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22371,23 +22444,9 @@ function __c358(j: number): any {
           isEmailVerified: S.Boolean,
           creationDate: S.String,
           customerTrustAccountId: S.NullOr(S.String),
-          groups: __S(5712, __c357, 0),
+          groups: __S(5728, __c358, 0),
         }),
       ).annotate({ identifier: "TrustCenterSubscriber" });
-  }
-}
-function __c359(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          slugId: S.String.pipe(T.Label()),
-          name: S.String,
-          subscriberIds: __S(5600, __c350, 0),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/trust-centers/{slugId}/subscriber-groups", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateTrustCenterSubscriberGroupRequest" });
   }
 }
 function __c360(j: number): any {
@@ -22395,15 +22454,29 @@ function __c360(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          slugId: S.String.pipe(T.Label()),
+          name: S.String,
+          subscriberIds: __S(5616, __c351, 0),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/trust-centers/{slugId}/subscriber-groups", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateTrustCenterSubscriberGroupRequest" });
+  }
+}
+function __c361(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           name: S.String,
-          subscriberIds: __S(5600, __c350, 0),
+          subscriberIds: __S(5616, __c351, 0),
           creationDate: S.String,
         }),
       ).annotate({ identifier: "TrustCenterSubscriberGroup" });
   }
 }
-function __c361(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22413,15 +22486,15 @@ function __c361(j: number): any {
           description: S.String,
           category: S.String,
           visibilityType: S.optional(S.String),
-          notifiedEmails: S.optional(__S(5600, __c350, 0)),
+          notifiedEmails: S.optional(__S(5616, __c351, 0)),
           notificationTarget: S.optional(S.String),
-          subscriberGroupIds: S.optional(__S(5600, __c350, 0)),
+          subscriberGroupIds: S.optional(__S(5616, __c351, 0)),
           tags: S.optional(__S(2849, __c178, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/trust-centers/{slugId}/updates", code: 200 })),
       ).annotate({ identifier: "CreateTrustCenterUpdateRequest" });
   }
 }
-function __c362(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22433,13 +22506,13 @@ function __c362(j: number): any {
           creationDate: S.String,
           updatedDate: S.String,
           visibilityType: S.String,
-          notifiedEmails: S.optional(__S(5600, __c350, 0)),
+          notifiedEmails: S.optional(__S(5616, __c351, 0)),
           tags: __S(2849, __c178, 1),
         }),
       ).annotate({ identifier: "TrustCenterUpdateAPIResponse" });
   }
 }
-function __c363(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22466,32 +22539,32 @@ function __c363(j: number): any {
           contractRenewalDate: S.optional(S.String),
           contractTerminationDate: S.optional(S.String),
           isVisibleToAuditors: S.optional(S.Boolean),
-          authDetails: S.optional(__S(5808, __c363, 0)),
+          authDetails: S.optional(__S(5824, __c364, 0)),
           status: S.optional(S.String),
           category: S.optional(S.String),
           categoryId: S.optional(S.NullOr(S.String)),
           inherentRiskLevel: S.optional(S.String),
           residualRiskLevel: S.optional(S.String),
           vendorHeadquarters: S.optional(S.String),
-          contractAmount: S.optional(__S(6418, __c401, 2)),
-          customFields: S.optional(__S(5617, __c351, 1)),
-          frameworkScope: S.optional(__S(5824, __c364, 0)),
+          contractAmount: S.optional(__S(6434, __c402, 2)),
+          customFields: S.optional(__S(5633, __c352, 1)),
+          frameworkScope: S.optional(__S(5840, __c365, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/vendors", code: 200 })),
       ).annotate({ identifier: "CreateVendorRequest" });
   }
 }
-function __c364(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           scopeType: S.String,
-          frameworkIds: S.optional(__S(5600, __c350, 0)),
+          frameworkIds: S.optional(__S(5616, __c351, 0)),
         }),
       ).annotate({ identifier: "VendorFrameworkScope" });
   }
 }
-function __c365(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22502,7 +22575,7 @@ function __c365(j: number): any {
       ).annotate({ identifier: "CreateVendorCategoryRequest" });
   }
 }
-function __c366(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22515,7 +22588,7 @@ function __c366(j: number): any {
       ).annotate({ identifier: "VendorCategory2" });
   }
 }
-function __c367(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22523,14 +22596,14 @@ function __c367(j: number): any {
           vendorId: S.String.pipe(T.Label()),
           content: S.String,
           riskStatus: S.String,
-          remediation: S.optional(__S(5904, __c369, 0)),
+          remediation: S.optional(__S(5920, __c370, 0)),
           securityReviewId: S.optional(S.String),
           documentId: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/vendors/{vendorId}/findings", code: 200 })),
       ).annotate({ identifier: "CreateVendorFindingRequest" });
   }
 }
-function __c368(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22548,12 +22621,12 @@ function __c368(j: number): any {
           documentId: S.NullOr(S.String),
           content: S.String,
           riskStatus: S.String,
-          remediation: S.NullOr(__S(5888, __c368, 0)),
+          remediation: S.NullOr(__S(5904, __c369, 0)),
         }),
       ).annotate({ identifier: "VendorFinding" });
   }
 }
-function __c369(j: number): any {
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22564,7 +22637,7 @@ function __c369(j: number): any {
       ).annotate({ identifier: "CreateVendorFindingRequestRemediation" });
   }
 }
-function __c370(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22583,7 +22656,7 @@ function __c370(j: number): any {
       ).annotate({ identifier: "CreateWebpageResourceRequest" });
   }
 }
-function __c371(j: number): any {
+function __c372(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22608,7 +22681,7 @@ function __c371(j: number): any {
       ).annotate({ identifier: "KnowledgeBaseWebpageResourceOutput" });
   }
 }
-function __c372(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22621,8 +22694,8 @@ function __c372(j: number): any {
           customerTrustAccountId: S.optional(S.String),
           description: S.optional(S.String),
           dueDate: S.optional(S.String),
-          metadata: S.optional(__S(5969, __c373, 1)),
-          includeUntaggedEntitiesForCategoryIds: S.optional(__S(5600, __c350, 0)),
+          metadata: S.optional(__S(5985, __c374, 1)),
+          includeUntaggedEntitiesForCategoryIds: S.optional(__S(5616, __c351, 0)),
           tagAndCategoryIds: S.optional(__S(2849, __c178, 1)),
         }).pipe(
           T.Http({ method: "POST", uri: "/customer-trust/questionnaires/website", code: 200 }),
@@ -22630,7 +22703,7 @@ function __c372(j: number): any {
       ).annotate({ identifier: "CreateWebsiteQuestionnaireRequest" });
   }
 }
-function __c373(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22640,10 +22713,10 @@ function __c373(j: number): any {
         }),
       ).annotate({ identifier: "QuestionnaireMetadata" });
     case 1:
-      return S.Array(__S(5968, __c373, 0));
+      return S.Array(__S(5984, __c374, 0));
   }
 }
-function __c374(j: number): any {
+function __c375(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22662,19 +22735,19 @@ function __c374(j: number): any {
       ).annotate({ identifier: "DeactivateTestEntityRequest" });
   }
 }
-function __c375(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           slugId: S.String.pipe(T.Label()),
           controlId: S.String,
-          categoryIds: __S(5600, __c350, 0),
+          categoryIds: __S(5616, __c351, 0),
         }).pipe(T.Http({ method: "POST", uri: "/trust-centers/{slugId}/controls", code: 200 })),
       ).annotate({ identifier: "AddControlToTrustCenterRequest" });
   }
 }
-function __c376(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22687,13 +22760,13 @@ function __c376(j: number): any {
       ).annotate({ identifier: "TrustCenterControlCategory" });
   }
 }
-function __c377(j: number): any {
+function __c378(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6016, __c376, 0));
+      return S.Array(__S(6032, __c377, 0));
   }
 }
-function __c378(j: number): any {
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22701,12 +22774,12 @@ function __c378(j: number): any {
           id: S.String,
           name: S.String,
           description: S.String,
-          categories: S.NullOr(__S(6032, __c377, 0)),
+          categories: S.NullOr(__S(6048, __c378, 0)),
         }),
       ).annotate({ identifier: "TrustCenterControl" });
   }
 }
-function __c379(j: number): any {
+function __c380(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22716,7 +22789,7 @@ function __c379(j: number): any {
       ).annotate({ identifier: "DeactivateUsersRequest" });
   }
 }
-function __c380(j: number): any {
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22728,16 +22801,16 @@ function __c380(j: number): any {
         }),
       ).annotate({ identifier: "VulnerabilityDeactivateRequest" });
     case 1:
-      return S.Array(__S(6080, __c380, 0));
+      return S.Array(__S(6096, __c381, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          updates: __S(6081, __c380, 1),
+          updates: __S(6097, __c381, 1),
         }).pipe(T.Http({ method: "POST", uri: "/vulnerabilities/deactivate", code: 200 })),
       ).annotate({ identifier: "DeactivateVulnerabilitiesRequest" });
   }
 }
-function __c381(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22749,7 +22822,7 @@ function __c381(j: number): any {
       ).annotate({ identifier: "DeleteAnswerLibraryEntryRouteRequest" });
   }
 }
-function __c382(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22759,7 +22832,7 @@ function __c382(j: number): any {
       ).annotate({ identifier: "DeleteByIdRequest" });
   }
 }
-function __c383(j: number): any {
+function __c384(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22776,7 +22849,7 @@ function __c383(j: number): any {
       ).annotate({ identifier: "DeleteComplianceFrameworkRequest" });
   }
 }
-function __c384(j: number): any {
+function __c385(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22786,7 +22859,7 @@ function __c384(j: number): any {
       ).annotate({ identifier: "DeleteContractRequest" });
   }
 }
-function __c385(j: number): any {
+function __c386(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22796,7 +22869,7 @@ function __c385(j: number): any {
       ).annotate({ identifier: "DeleteControlRequest" });
   }
 }
-function __c386(j: number): any {
+function __c387(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22808,7 +22881,7 @@ function __c386(j: number): any {
       ).annotate({ identifier: "DeleteCustomerTrustAccountRequest" });
   }
 }
-function __c387(j: number): any {
+function __c388(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22818,7 +22891,7 @@ function __c387(j: number): any {
       ).annotate({ identifier: "DeleteCustomFrameworkRequest" });
   }
 }
-function __c388(j: number): any {
+function __c389(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22828,13 +22901,13 @@ function __c388(j: number): any {
       ).annotate({ identifier: "DeleteDocumentRequest" });
   }
 }
-function __c389(j: number): any {
+function __c390(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           riskScenarioId: S.String.pipe(T.Label()),
-          customAssetIdsToLink: __S(5600, __c350, 0),
+          customAssetIdsToLink: __S(5616, __c351, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -22845,7 +22918,7 @@ function __c389(j: number): any {
       ).annotate({ identifier: "AddCustomAssetMappingsRequest" });
   }
 }
-function __c390(j: number): any {
+function __c391(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22862,7 +22935,7 @@ function __c390(j: number): any {
       ).annotate({ identifier: "DeleteDocumentForcontrolRequest" });
   }
 }
-function __c391(j: number): any {
+function __c392(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22879,7 +22952,7 @@ function __c391(j: number): any {
       ).annotate({ identifier: "DeleteFileForDocumentRequest" });
   }
 }
-function __c392(j: number): any {
+function __c393(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22892,7 +22965,7 @@ function __c392(j: number): any {
       ).annotate({ identifier: "DeleteFindingByIdRequest" });
   }
 }
-function __c393(j: number): any {
+function __c394(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22902,7 +22975,7 @@ function __c393(j: number): any {
       ).annotate({ identifier: "DeleteGroupRequest" });
   }
 }
-function __c394(j: number): any {
+function __c395(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22912,7 +22985,7 @@ function __c394(j: number): any {
       ).annotate({ identifier: "DeleteKnowledgeBaseResourceRequest" });
   }
 }
-function __c395(j: number): any {
+function __c396(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22925,7 +22998,7 @@ function __c395(j: number): any {
       ).annotate({ identifier: "DeleteLinkForDocumentRequest" });
   }
 }
-function __c396(j: number): any {
+function __c397(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22941,7 +23014,7 @@ function __c396(j: number): any {
       ).annotate({ identifier: "DeleteQuestionnaireRequest" });
   }
 }
-function __c397(j: number): any {
+function __c398(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22958,7 +23031,7 @@ function __c397(j: number): any {
       ).annotate({ identifier: "DeleteRiskScenarioControlRequest" });
   }
 }
-function __c398(j: number): any {
+function __c399(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22976,7 +23049,7 @@ function __c398(j: number): any {
       ).annotate({ identifier: "DeleteSecurityReviewDocumentByIdRequest" });
   }
 }
-function __c399(j: number): any {
+function __c400(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22989,7 +23062,7 @@ function __c399(j: number): any {
       ).annotate({ identifier: "DeleteTestForControlRequest" });
   }
 }
-function __c400(j: number): any {
+function __c401(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23005,7 +23078,7 @@ function __c400(j: number): any {
       ).annotate({ identifier: "AddDiscoveredVendorToManagedRequest" });
   }
 }
-function __c401(j: number): any {
+function __c402(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23054,7 +23127,7 @@ function __c401(j: number): any {
         }),
       ).annotate({ identifier: "VendorRelationshipSummary" });
     case 6:
-      return S.Array(__S(6421, __c401, 5));
+      return S.Array(__S(6437, __c402, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -23074,25 +23147,25 @@ function __c401(j: number): any {
           lastSecurityReviewCompletionDate: S.NullOr(S.String),
           isVisibleToAuditors: S.NullOr(S.Boolean),
           isRiskAutoScored: S.NullOr(S.Boolean),
-          riskAttributeIds: __S(5600, __c350, 0),
+          riskAttributeIds: __S(5616, __c351, 0),
           categoryId: S.NullOr(S.String),
-          category: S.NullOr(__S(6416, __c401, 0)),
-          authDetails: __S(6417, __c401, 1),
+          category: S.NullOr(__S(6432, __c402, 0)),
+          authDetails: __S(6433, __c402, 1),
           status: S.String,
           inherentRiskLevel: S.String,
           residualRiskLevel: S.String,
           vendorHeadquarters: S.NullOr(S.String),
-          contractAmount: S.NullOr(__S(6418, __c401, 2)),
-          customFields: S.NullOr(__S(5617, __c351, 1)),
-          latestDecision: S.NullOr(__S(6419, __c401, 3)),
-          linkedTaskTrackerTaskProcurementRequest: S.NullOr(__S(6420, __c401, 4)),
-          engagements: S.optional(__S(6422, __c401, 6)),
-          parentVendor: S.optional(S.NullOr(__S(6421, __c401, 5))),
+          contractAmount: S.NullOr(__S(6434, __c402, 2)),
+          customFields: S.NullOr(__S(5633, __c352, 1)),
+          latestDecision: S.NullOr(__S(6435, __c402, 3)),
+          linkedTaskTrackerTaskProcurementRequest: S.NullOr(__S(6436, __c402, 4)),
+          engagements: S.optional(__S(6438, __c402, 6)),
+          parentVendor: S.optional(S.NullOr(__S(6437, __c402, 5))),
         }),
       ).annotate({ identifier: "Vendor" });
   }
 }
-function __c402(j: number): any {
+function __c403(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23109,7 +23182,7 @@ function __c402(j: number): any {
       ).annotate({ identifier: "DeleteTrustCenterControlRequest" });
   }
 }
-function __c403(j: number): any {
+function __c404(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23126,7 +23199,7 @@ function __c403(j: number): any {
       ).annotate({ identifier: "DeleteTrustCenterControlCategoryRequest" });
   }
 }
-function __c404(j: number): any {
+function __c405(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23139,7 +23212,7 @@ function __c404(j: number): any {
       ).annotate({ identifier: "DeleteTrustCenterFaqRequest" });
   }
 }
-function __c405(j: number): any {
+function __c406(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23156,7 +23229,7 @@ function __c405(j: number): any {
       ).annotate({ identifier: "DeleteTrustCenterFaqCategoryRequest" });
   }
 }
-function __c406(j: number): any {
+function __c407(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23173,7 +23246,7 @@ function __c406(j: number): any {
       ).annotate({ identifier: "DeleteTrustCenterResourceRequest" });
   }
 }
-function __c407(j: number): any {
+function __c408(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23190,7 +23263,7 @@ function __c407(j: number): any {
       ).annotate({ identifier: "DeleteTrustCenterResourceCategoryRequest" });
   }
 }
-function __c408(j: number): any {
+function __c409(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23207,7 +23280,7 @@ function __c408(j: number): any {
       ).annotate({ identifier: "DeleteTrustCenterSubprocessorRequest" });
   }
 }
-function __c409(j: number): any {
+function __c410(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23224,7 +23297,7 @@ function __c409(j: number): any {
       ).annotate({ identifier: "DeleteTrustCenterSubscriberRequest" });
   }
 }
-function __c410(j: number): any {
+function __c411(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23241,7 +23314,7 @@ function __c410(j: number): any {
       ).annotate({ identifier: "DeleteTrustCenterSubscriberGroupRequest" });
   }
 }
-function __c411(j: number): any {
+function __c412(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23258,7 +23331,7 @@ function __c411(j: number): any {
       ).annotate({ identifier: "DeleteTrustCenterUpdateRequest" });
   }
 }
-function __c412(j: number): any {
+function __c413(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23276,13 +23349,13 @@ function __c412(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          document: __S(6608, __c413, 0),
-          control: __S(5648, __c353, 0),
+          document: __S(6624, __c414, 0),
+          control: __S(5664, __c354, 0),
         }),
       ).annotate({ identifier: "AddDocumentToControlResponse" });
   }
 }
-function __c413(j: number): any {
+function __c414(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23300,7 +23373,7 @@ function __c413(j: number): any {
       ).annotate({ identifier: "Document" });
   }
 }
-function __c414(j: number): any {
+function __c415(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23311,7 +23384,7 @@ function __c414(j: number): any {
       ).annotate({ identifier: "DeleteVendorCategoryRequest" });
   }
 }
-function __c415(j: number): any {
+function __c416(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23330,7 +23403,7 @@ function __c415(j: number): any {
       ).annotate({ identifier: "DenyTrustCenterAccessRequestRequest" });
   }
 }
-function __c416(j: number): any {
+function __c417(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23340,7 +23413,7 @@ function __c416(j: number): any {
       ).annotate({ identifier: "EvaluateDocumentRequest" });
   }
 }
-function __c417(j: number): any {
+function __c418(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23350,7 +23423,7 @@ function __c417(j: number): any {
       ).annotate({ identifier: "GetAnswerLibraryEntryRequest" });
   }
 }
-function __c418(j: number): any {
+function __c419(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23367,7 +23440,7 @@ function __c418(j: number): any {
       ).annotate({ identifier: "GetAssessmentByIdRequest" });
   }
 }
-function __c419(j: number): any {
+function __c420(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23382,14 +23455,14 @@ function __c419(j: number): any {
           overrideDueDate: S.NullOr(S.String),
           completionDate: S.NullOr(S.String),
           createdDate: S.String,
-          decision: S.NullOr(__S(6736, __c421, 0)),
-          assessmentType: __S(6720, __c420, 0),
-          owner: S.NullOr(__S(6721, __c420, 1)),
+          decision: S.NullOr(__S(6752, __c422, 0)),
+          assessmentType: __S(6736, __c421, 0),
+          owner: S.NullOr(__S(6737, __c421, 1)),
         }),
       ).annotate({ identifier: "VendorAssessment" });
   }
 }
-function __c420(j: number): any {
+function __c421(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23410,7 +23483,7 @@ function __c420(j: number): any {
       ).annotate({ identifier: "AssessmentOwner" });
   }
 }
-function __c421(j: number): any {
+function __c422(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23422,7 +23495,7 @@ function __c421(j: number): any {
       ).annotate({ identifier: "VendorAssessmentDecision" });
   }
 }
-function __c422(j: number): any {
+function __c423(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23430,7 +23503,7 @@ function __c422(j: number): any {
           vendorId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageCursor: S.optional(S.String.pipe(T.Query())),
-          typeIdMatchesAny: S.optional(__S(5600, __c350, 0).pipe(T.Query())),
+          typeIdMatchesAny: S.optional(__S(5616, __c351, 0).pipe(T.Query())),
           statusMatchesAny: S.optional(__S(3872, __c242, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/vendors/{vendorId}/assessments", code: 200 })),
       ).annotate({ identifier: "GetAssessmentsByVendorIdRequest" });
@@ -23446,7 +23519,7 @@ function __c422(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          questionCounts: __S(6753, __c422, 1),
+          questionCounts: __S(6769, __c423, 1),
         }),
       ).annotate({ identifier: "VendorAssessmentQuestionnaire" });
     case 3:
@@ -23462,30 +23535,30 @@ function __c422(j: number): any {
           overrideDueDate: S.NullOr(S.String),
           completionDate: S.NullOr(S.String),
           createdDate: S.String,
-          decision: S.NullOr(__S(6736, __c421, 0)),
-          assessmentType: __S(6720, __c420, 0),
-          owner: S.NullOr(__S(6721, __c420, 1)),
-          questionnaire: S.optional(S.NullOr(__S(6754, __c422, 2))),
+          decision: S.NullOr(__S(6752, __c422, 0)),
+          assessmentType: __S(6736, __c421, 0),
+          owner: S.NullOr(__S(6737, __c421, 1)),
+          questionnaire: S.optional(S.NullOr(__S(6770, __c423, 2))),
         }),
       ).annotate({ identifier: "VendorAssessmentWithQuestionnaire" });
     case 4:
-      return S.Array(__S(6755, __c422, 3));
+      return S.Array(__S(6771, __c423, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(6756, __c422, 4),
-          pageInfo: __S(6768, __c423, 0),
+          data: __S(6772, __c423, 4),
+          pageInfo: __S(6784, __c424, 0),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorAssessmentWithQuestionnaireResults" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          results: __S(6757, __c422, 5),
+          results: __S(6773, __c423, 5),
         }),
       ).annotate({ identifier: "PaginatedResponseVendorAssessmentWithQuestionnaire" });
   }
 }
-function __c423(j: number): any {
+function __c424(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23498,7 +23571,7 @@ function __c423(j: number): any {
       ).annotate({ identifier: "PageInfo" });
   }
 }
-function __c424(j: number): any {
+function __c425(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23508,7 +23581,7 @@ function __c424(j: number): any {
       ).annotate({ identifier: "GetBusinessUnitRequest" });
   }
 }
-function __c425(j: number): any {
+function __c426(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23519,7 +23592,7 @@ function __c425(j: number): any {
       ).annotate({ identifier: "BusinessUnit" });
   }
 }
-function __c426(j: number): any {
+function __c427(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23541,20 +23614,20 @@ function __c426(j: number): any {
           role: S.String,
           message: S.String,
           createdAt: S.String,
-          references: __S(5600, __c350, 0),
+          references: __S(5616, __c351, 0),
         }),
       ).annotate({ identifier: "TrustCenterChatbotMessage" });
     case 2:
-      return S.Array(__S(6817, __c426, 1));
+      return S.Array(__S(6833, __c427, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(6818, __c426, 2),
+          results: __S(6834, __c427, 2),
         }),
       ).annotate({ identifier: "ArrayResponseTrustCenterChatbotMessage" });
   }
 }
-function __c427(j: number): any {
+function __c428(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23564,7 +23637,7 @@ function __c427(j: number): any {
       ).annotate({ identifier: "GetCompanyProfileRequest" });
   }
 }
-function __c428(j: number): any {
+function __c429(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23574,22 +23647,22 @@ function __c428(j: number): any {
           mailingAddress: S.NullOr(S.String),
           telephone: S.NullOr(S.String),
           websiteUrl: S.NullOr(S.String),
-          urls: __S(5600, __c350, 0),
+          urls: __S(5616, __c351, 0),
           USCompany: S.NullOr(S.Boolean),
           emailDomain: S.NullOr(S.String),
           companySize: S.NullOr(S.String),
-          operatingRegions: __S(5600, __c350, 0),
-          workplaceTypes: __S(5600, __c350, 0),
+          operatingRegions: __S(5616, __c351, 0),
+          workplaceTypes: __S(5616, __c351, 0),
           physicalDataCenters: S.NullOr(S.Boolean),
           boardOfDirectors: S.NullOr(S.Boolean),
           portableDevices: S.NullOr(S.Boolean),
           externalSupport: S.NullOr(S.Boolean),
-          sensitiveDataTypes: __S(5600, __c350, 0),
+          sensitiveDataTypes: __S(5616, __c351, 0),
         }),
       ).annotate({ identifier: "CompanyProfile" });
   }
 }
-function __c429(j: number): any {
+function __c430(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23599,7 +23672,7 @@ function __c429(j: number): any {
       ).annotate({ identifier: "GetConnectedIntegrationRequest" });
   }
 }
-function __c430(j: number): any {
+function __c431(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23610,14 +23683,14 @@ function __c430(j: number): any {
         }),
       ).annotate({ identifier: "Connection" });
     case 1:
-      return S.Array(__S(6880, __c430, 0));
+      return S.Array(__S(6896, __c431, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           integrationId: S.String,
           displayName: S.String,
-          resourceKinds: __S(5600, __c350, 0),
-          connections: __S(6881, __c430, 1),
+          resourceKinds: __S(5616, __c351, 0),
+          connections: __S(6897, __c431, 1),
         }),
       ).annotate({ identifier: "Integration" });
   }

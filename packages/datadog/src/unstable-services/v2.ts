@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { DatadogServiceErrors } from "../errors.ts";
-import { DatadogProtocol, type DatadogOpError, type DatadogOpContext } from "../protocol.ts";
+import {
+  DatadogProtocol,
+  DatadogPublicProtocol,
+  type DatadogPublicOpContext,
+  type DatadogOpError,
+  type DatadogOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -27878,9 +27884,7 @@ export interface JobCreateResponseData {
 export interface JobCreateResponse {
   data?: JobCreateResponseData | undefined;
 }
-/** Additional fields to return from the recommendation event's custom attributes, selected by dotted paths such as `tags.env` or wildcard patterns such as `*target*`. Arrays are traversed without indexes. Matched objects and arrays are returned whole. A maximum of 256 selectors can be requested. Selectors that match nothing return no field. Deprecated: use `projection`, which keeps the structure of the selected fields. A request can't have both `extra_fields` and `projection`. */
-export type RecommendationsFilterRequestDataAttributesExtraFieldsList = Array<string>;
-/** Parts of each recommendation event to return in the `custom` and `tag` attributes. `@a.b` selects the attribute `a.b`, returned in `custom.a.b`; a bare `a` selects the tag `a`, returned in `tag.a`. A `*` matches any characters within one path segment or tag key, for example `@actions.*_state`. Selected parts keep the event's structure and JSON types: arrays stay arrays, with only the selected fields in each element, and a path that ends on an object returns the whole object. The other attributes are still returned. A maximum of 256 paths can be requested. A request can't have both `projection` and `extra_fields`. The default paths `@code_location.file_path`, `@actions.recommender.id`, `@actions.ccm_work_item.id`, `@actions.ccm_work_item.key`, and `@actions.ccm_work_item.status` are always added to the request's paths, so each result shows the file that defines the resource, when known, and its actions' Cloud Cost Management work items. Add paths for more fields, for example `@code_location.*`, `@actions.ccm_work_item.updated_at`, or `@actions.ccm_work_item.*`. An action without a work item still returns its `recommender.id`, so the actions stay aligned with the event's `actions`. */
+/** Parts of each recommendation event to return in the `custom` and `tag` attributes. `@a.b` selects the attribute `a.b`, returned in `custom.a.b`; a bare `a` selects the tag `a`, returned in `tag.a`. A `*` matches any characters within one path segment or tag key, for example `@actions.*_state`. Selected parts keep the event's structure and JSON types: arrays stay arrays, with only the selected fields in each element, and a path that ends on an object returns the whole object. The other attributes are still returned. A maximum of 256 paths can be requested. The default paths `@code_location.file_path`, `@actions.recommender.id`, `@actions.ccm_work_item.id`, `@actions.ccm_work_item.key`, and `@actions.ccm_work_item.status` are always added to the request's paths, so each result shows the file that defines the resource, when known, and its actions' Cloud Cost Management work items. Add paths for more fields, for example `@code_location.*`, `@actions.ccm_work_item.updated_at`, or `@actions.ccm_work_item.*`. An action without a work item still returns its `recommender.id`, so the actions stay aligned with the event's `actions`. */
 export type RecommendationsFilterRequestDataAttributesProjectionList = Array<string>;
 /** A single sort clause applied to the cost recommendations result set. */
 export interface RecommendationsFilterRequestSortItems {
@@ -27894,13 +27898,11 @@ export type RecommendationsFilterRequestDataAttributesSortList =
   Array<RecommendationsFilterRequestSortItems>;
 /** Attributes used to filter and sort cost recommendations. */
 export interface RecommendationsFilterRequestDataAttributes {
-  /** Additional fields to return from the recommendation event's custom attributes, selected by dotted paths such as `tags.env` or wildcard patterns such as `*target*`. Arrays are traversed without indexes. Matched objects and arrays are returned whole. A maximum of 256 selectors can be requested. Selectors that match nothing return no field. Deprecated: use `projection`, which keeps the structure of the selected fields. A request can't have both `extra_fields` and `projection`. */
-  extra_fields?: RecommendationsFilterRequestDataAttributesExtraFieldsList | undefined;
   /** Filter expression applied to the recommendations. When supplied, this attribute overrides `data.id`, including when empty. When omitted, `data.id` is used. If the resulting filter is empty, it defaults to `*`. Scope, view, and pagination still apply. */
   filter?: string | undefined;
   /** Start of the time range to read, inclusive. Accepts an ISO 8601 date and time (for example, `2026-11-30T12:00:00Z`; a time without an offset is UTC), a date (`2026-11-30`, read as 00:00 UTC), a Unix timestamp, or date math. A number is a Unix timestamp in seconds when that is at most 10 years after the current time, and in milliseconds otherwise. Date math starts from `now`, or from a timestamp followed by `||` (for example, `2026-11-30||+12h`), and applies any number of `+` or `-` steps (for example, `now-7d`) and `/` rounding steps (for example, `now/d`), with the units `y`, `M`, `w`, `d`, `h` or `H` (hours), `m`, `s`, and `ms`. A step number is at most 2147483647, and smaller limits apply to some units. Rounding moves `from` back to the start of the unit. Times are resolved to the millisecond: a fractional time rounds up to the next millisecond, and `meta.window` shows the rounded range read. Times before 1970 or after 9999 are rejected. Defaults to 1 day before `to`. A 1-day range holds exactly one generation, so leave out both `from` and `to` to read the current recommendations. */
   from?: string | undefined;
-  /** Parts of each recommendation event to return in the `custom` and `tag` attributes. `@a.b` selects the attribute `a.b`, returned in `custom.a.b`; a bare `a` selects the tag `a`, returned in `tag.a`. A `*` matches any characters within one path segment or tag key, for example `@actions.*_state`. Selected parts keep the event's structure and JSON types: arrays stay arrays, with only the selected fields in each element, and a path that ends on an object returns the whole object. The other attributes are still returned. A maximum of 256 paths can be requested. A request can't have both `projection` and `extra_fields`. The default paths `@code_location.file_path`, `@actions.recommender.id`, `@actions.ccm_work_item.id`, `@actions.ccm_work_item.key`, and `@actions.ccm_work_item.status` are always added to the request's paths, so each result shows the file that defines the resource, when known, and its actions' Cloud Cost Management work items. Add paths for more fields, for example `@code_location.*`, `@actions.ccm_work_item.updated_at`, or `@actions.ccm_work_item.*`. An action without a work item still returns its `recommender.id`, so the actions stay aligned with the event's `actions`. */
+  /** Parts of each recommendation event to return in the `custom` and `tag` attributes. `@a.b` selects the attribute `a.b`, returned in `custom.a.b`; a bare `a` selects the tag `a`, returned in `tag.a`. A `*` matches any characters within one path segment or tag key, for example `@actions.*_state`. Selected parts keep the event's structure and JSON types: arrays stay arrays, with only the selected fields in each element, and a path that ends on an object returns the whole object. The other attributes are still returned. A maximum of 256 paths can be requested. The default paths `@code_location.file_path`, `@actions.recommender.id`, `@actions.ccm_work_item.id`, `@actions.ccm_work_item.key`, and `@actions.ccm_work_item.status` are always added to the request's paths, so each result shows the file that defines the resource, when known, and its actions' Cloud Cost Management work items. Add paths for more fields, for example `@code_location.*`, `@actions.ccm_work_item.updated_at`, or `@actions.ccm_work_item.*`. An action without a work item still returns its `recommender.id`, so the actions stay aligned with the event's `actions`. */
   projection?: RecommendationsFilterRequestDataAttributesProjectionList | undefined;
   scope?: RecommendationsFilterRequestScope | (string & {}) | undefined;
   /** Ordered list of sort clauses applied to the result set. */
@@ -27935,15 +27937,6 @@ export interface CostRecommendationDataAttributesDailyCost {
   /** ISO 4217 currency code for the amount, the organization's Cloud Cost Management display currency (the `@daily_cost_currency` attribute). */
   currency: string;
 }
-/** A recommendation field selected by the request's `extra_fields` patterns. */
-export interface CostRecommendationExtraField {
-  /** Dotted path of the matched field in the recommendation event's custom attributes. */
-  path: string;
-  /** Matched JSON value. Paths through arrays return the matched values as an array. */
-  value: unknown;
-}
-/** Selected recommendation fields. Omitted when no requested fields match. Deprecated: use `projection` and the `custom` attribute instead. */
-export type CostRecommendationDataAttributesExtraFieldsList = Array<CostRecommendationExtraField>;
 /** Estimated daily savings if the recommendation is applied, the same amount as the `@potential_daily_savings` attribute. Multiply by 30 for a monthly amount or by 365 for a yearly amount. For the amount in the currency of the cloud bill, add `@potential_daily_savings_details.bill.*` to the search `projection`. */
 export interface CostRecommendationDataAttributesPotentialDailySavings {
   /** Numeric amount of the potential daily savings. */
@@ -27967,8 +27960,6 @@ export interface CostRecommendationDataAttributes {
   dd_resource_key?: string | undefined;
   /** Effort to apply the recommendation (`low`, `medium`, or `high`), the same value as the `@effort` attribute. Sort by `@effort_ordinal` to order by effort. */
   effort?: string | undefined;
-  /** Selected recommendation fields. Omitted when no requested fields match. Deprecated: use `projection` and the `custom` attribute instead. */
-  extra_fields?: CostRecommendationDataAttributesExtraFieldsList | undefined;
   potential_daily_savings?: CostRecommendationDataAttributesPotentialDailySavings | undefined;
   /** The kind of recommendation (for example, `terminate` or `rightsize`). */
   recommendation_type?: string | undefined;
@@ -38782,13 +38773,13 @@ export const getOAuth2WellKnownSites: API.OperationMethod<
   GetOAuth2WellKnownSitesRequest,
   OAuth2WellKnownSitesResponse,
   GetOAuth2WellKnownSitesError,
-  DatadogOpContext
+  DatadogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16352, __c511, 0) as any as S.Schema<GetOAuth2WellKnownSitesRequest>,
   output: __S(16355, __c511, 3) as any as S.Schema<OAuth2WellKnownSitesResponse>,
   errors: [],
   serviceErrors: DatadogServiceErrors,
-  protocol: DatadogProtocol,
+  protocol: DatadogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOAuth2WellKnownSites",
@@ -38858,13 +38849,13 @@ export const getOIDCDiscoveryDocument: API.OperationMethod<
   GetOIDCDiscoveryDocumentRequest,
   OIDCDiscoveryDocument,
   GetOIDCDiscoveryDocumentError,
-  DatadogOpContext
+  DatadogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16480, __c515, 0) as any as S.Schema<GetOIDCDiscoveryDocumentRequest>,
   output: __S(16481, __c515, 1) as any as S.Schema<OIDCDiscoveryDocument>,
   errors: [],
   serviceErrors: DatadogServiceErrors,
-  protocol: DatadogProtocol,
+  protocol: DatadogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOIDCDiscoveryDocument",
@@ -43609,13 +43600,13 @@ export const registerOAuthClient: API.OperationMethod<
   RegisterOAuthClientRequest,
   OAuthClientRegistrationResponse,
   RegisterOAuthClientError,
-  DatadogOpContext
+  DatadogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(29056, __c908, 0) as any as S.Schema<RegisterOAuthClientRequest>,
   output: __S(29057, __c908, 1) as any as S.Schema<OAuthClientRegistrationResponse>,
   errors: [BadRequest],
   serviceErrors: DatadogServiceErrors,
-  protocol: DatadogProtocol,
+  protocol: DatadogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RegisterOAuthClient",
@@ -43993,7 +43984,7 @@ export const searchCostRecommendations: API.OperationMethod<
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(29892, __c934, 4) as any as S.Schema<SearchCostRecommendationsRequest>,
-  output: __S(29902, __c934, 14) as any as S.Schema<CostRecommendationArray>,
+  output: __S(29900, __c934, 12) as any as S.Schema<CostRecommendationArray>,
   errors: [BadRequest],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -71908,7 +71899,6 @@ function __c934(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          extra_fields: S.optional(__S(64, __c2, 0)),
           filter: S.optional(S.String),
           from: S.optional(S.String),
           projection: S.optional(__S(64, __c2, 0)),
@@ -71944,20 +71934,11 @@ function __c934(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          path: S.String,
-          value: S.Unknown,
-        }),
-      ).annotate({ identifier: "CostRecommendationExtraField" });
-    case 7:
-      return S.Array(__S(29894, __c934, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           amount: S.optional(S.Number),
           currency: S.optional(S.String),
         }),
       ).annotate({ identifier: "CostRecommendationDataAttributesPotentialDailySavings" });
-    case 9:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           cloud_provider: S.optional(S.String),
@@ -71965,8 +71946,7 @@ function __c934(j: number): any {
           daily_cost: S.optional(__S(29893, __c934, 5)),
           dd_resource_key: S.optional(S.String),
           effort: S.optional(S.String),
-          extra_fields: S.optional(__S(29895, __c934, 7)),
-          potential_daily_savings: S.optional(__S(29896, __c934, 8)),
+          potential_daily_savings: S.optional(__S(29894, __c934, 6)),
           recommendation_type: S.optional(S.String),
           recommender_id: S.optional(S.String),
           resource_id: S.optional(S.String),
@@ -71978,17 +71958,17 @@ function __c934(j: number): any {
           timestamp: S.optional(S.String),
         }),
       ).annotate({ identifier: "CostRecommendationDataAttributes" });
-    case 10:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(29897, __c934, 9)),
+          attributes: S.optional(__S(29895, __c934, 7)),
           id: S.optional(S.String),
           type: S.String,
         }),
       ).annotate({ identifier: "CostRecommendationData" });
-    case 11:
-      return S.Array(__S(29898, __c934, 10));
-    case 12:
+    case 9:
+      return S.Array(__S(29896, __c934, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String),
@@ -71997,19 +71977,19 @@ function __c934(j: number): any {
           page_token: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecommendationsPageMetaPage" });
-    case 13:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(29900, __c934, 12)),
+          page: S.optional(__S(29898, __c934, 10)),
           view: S.optional(S.String),
           window: S.optional(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "RecommendationsPageMeta" });
-    case 14:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          data: __S(29899, __c934, 11),
-          meta: S.optional(__S(29901, __c934, 13)),
+          data: __S(29897, __c934, 9),
+          meta: S.optional(__S(29899, __c934, 11)),
         }),
       ).annotate({ identifier: "CostRecommendationArray" });
   }

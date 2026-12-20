@@ -1,0 +1,22 @@
+{
+  "description": "`PATCH /shield/shield-zone/{id}/api-guardian` on a zone that has no OpenAPI specification yet reports it like the read does, under its own `errorKey`, and declared only the bare `NotFound`. Live, 2026-12-19, Shield Zone 247779 (Advanced plan, no specification uploaded): `PATCH /shield/shield-zone/247779/api-guardian {\"isEnabled\":true}` -> 404 `{\"error\":{\"statusCode\":404,\"success\":false,\"message\":\"No API Guardian configuration found for this shield zone.\",\"errorKey\":\"api_guardian.update_configuration.no_configuration\"},\"data\":null}`. Add that key to `ApiGuardianNotConfigured` (declared in `errors.json`, hence a `.manual.json`, which applies after it) and declare the class on the operation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ApiGuardianNotConfigured/traits/com.distilled.openapi#errorMatchers/-",
+      "value": {
+        "status": 404,
+        "body": {
+          "/error/errorKey": "api_guardian.update_configuration.no_configuration"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateAPIGuardianConfiguration/errors/-",
+      "value": {
+        "target": "net.bunny.shield#ApiGuardianNotConfigured"
+      }
+    }
+  ]
+}

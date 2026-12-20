@@ -7,6 +7,8 @@ import { DigitalOceanServiceErrors } from "../errors.ts";
 import { paginatePageNumber } from "../pagination.ts";
 import {
   DigitalOceanProtocol,
+  DigitalOceanPublicProtocol,
+  type DigitalOceanPublicOpContext,
   type DigitalOceanOpError,
   type DigitalOceanOpContext,
 } from "../protocol.ts";
@@ -779,13 +781,13 @@ export const listCatalogGroupSkus: API.OperationMethod<
   ListCatalogGroupSkusRequest,
   ListCatalogGroupSkusResponse,
   ListCatalogGroupSkusError,
-  DigitalOceanOpContext
+  DigitalOceanPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<ListCatalogGroupSkusRequest>,
   output: __S(33, __c4, 1) as any as S.Schema<ListCatalogGroupSkusResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
-  protocol: DigitalOceanProtocol,
+  protocol: DigitalOceanPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCatalogGroupSkus",
@@ -797,13 +799,13 @@ export const listCatalogProductGroups: API.OperationMethod<
   ListCatalogProductGroupsRequest,
   ListCatalogProductGroupsResponse,
   ListCatalogProductGroupsError,
-  DigitalOceanOpContext
+  DigitalOceanPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<ListCatalogProductGroupsRequest>,
   output: __S(59, __c7, 3) as any as S.Schema<ListCatalogProductGroupsResponse>,
   errors: [BadRequest],
   serviceErrors: DigitalOceanServiceErrors,
-  protocol: DigitalOceanProtocol,
+  protocol: DigitalOceanPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCatalogProductGroups",
@@ -815,13 +817,13 @@ export const listCatalogProducts: API.OperationMethod<
   ListCatalogProductsRequest,
   ListCatalogProductsResponse,
   ListCatalogProductsError,
-  DigitalOceanOpContext
+  DigitalOceanPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<ListCatalogProductsRequest>,
   output: __S(71, __c8, 7) as any as S.Schema<ListCatalogProductsResponse>,
   errors: [BadRequest],
   serviceErrors: DigitalOceanServiceErrors,
-  protocol: DigitalOceanProtocol,
+  protocol: DigitalOceanPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCatalogProducts",
@@ -833,13 +835,13 @@ export const listCatalogSkus: API.OperationMethod<
   ListCatalogSkusRequest,
   ListCatalogSkusResponse,
   ListCatalogSkusError,
-  DigitalOceanOpContext
+  DigitalOceanPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<ListCatalogSkusRequest>,
   output: __S(73, __c9, 1) as any as S.Schema<ListCatalogSkusResponse>,
   errors: [BadRequest],
   serviceErrors: DigitalOceanServiceErrors,
-  protocol: DigitalOceanProtocol,
+  protocol: DigitalOceanPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCatalogSkus",

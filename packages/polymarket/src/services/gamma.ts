@@ -3,7 +3,13 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { PolymarketServiceErrors } from "../errors.ts";
-import { GammaProtocol, type PolymarketOpError, type PolymarketOpContext } from "../protocol.ts";
+import {
+  GammaProtocol,
+  GammaPublicProtocol,
+  type PolymarketPublicOpContext,
+  type PolymarketOpError,
+  type PolymarketOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -1386,13 +1392,13 @@ export const getMakerTiers: API.OperationMethod<
   GetMakerTiersRequest,
   GetMakerTiersResponse,
   GetMakerTiersError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<GetMakerTiersRequest>,
   output: __S(211, __c13, 3) as any as S.Schema<GetMakerTiersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: GammaProtocol,
+  protocol: GammaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMakerTiers",
@@ -1742,13 +1748,13 @@ export const getTakerTiers: API.OperationMethod<
   GetTakerTiersRequest,
   GetTakerTiersResponse,
   GetTakerTiersError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c38, 0) as any as S.Schema<GetTakerTiersRequest>,
   output: __S(611, __c38, 3) as any as S.Schema<GetTakerTiersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: GammaProtocol,
+  protocol: GammaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTakerTiers",

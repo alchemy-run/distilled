@@ -1,0 +1,21 @@
+{
+  "description": "`POST /library/{libraryId}/videos/{videoId}/thumbnail` with a body that is not an image has two more 403 messages, which `InvalidThumbnailFile` did not match, so they surfaced as `Forbidden`. Observed live on video.bunnycdn.com, 2026-12-19, with a library's own API key and the 12-byte body `not an image`: on a video with no upload, 403 `{\"success\":false,\"message\":\"Invalid thumbnail file size.\",\"statusCode\":403}`; on an uploaded video (with `content-type` `text/plain`, `application/octet-stream` or none), 403 `{\"success\":false,\"message\":\"Only image files are allowed. Supported types: JPEG, PNG, WebP, GIF, BMP, TIFF, ICO, AVIF/HEIF.\",\"statusCode\":403}`. Applied after `errors.json`, which adds the class.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#InvalidThumbnailFile/traits/com.distilled.openapi#errorMatchers/-",
+      "value": {
+        "status": 403,
+        "message": "Invalid thumbnail file size."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#InvalidThumbnailFile/traits/com.distilled.openapi#errorMatchers/-",
+      "value": {
+        "status": 403,
+        "message": { "includes": "Only image files are allowed" }
+      }
+    }
+  ]
+}

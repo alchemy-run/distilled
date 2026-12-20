@@ -112,11 +112,15 @@ describe("GraphQL Query SDK generator", () => {
       'export const Project: TypeMeta = { name: "Project", get fields() { return ProjectFields; } };',
     );
     expect(output).toContain("export const Railway = {");
-    expect(output).toContain('root("query", "me", User, undefined, undefined, globalErrors)');
+    expect(output).toContain(
+      'root("query", "me", User, undefined, undefined, globalErrors, { type: "User!" })',
+    );
     expect(output).toContain('root("query", "project", Project');
     expect(output).toContain('rootConnection("query", "projects", Project');
     expect(output).toContain("Query<ReadonlyArray<Project>, RailwayGlobalError>");
-    expect(output).toContain('connectionField("projects", Project, { first: "Int" })');
+    expect(output).toContain(
+      'connectionField("projects", Project, { first: "Int" }, "ProjectConnection!")',
+    );
     expect(output).toContain('root("mutation", "projectCreate", Project');
     // Nullable GraphQL types include null; non-null ones do not.
     expect(output).toContain("readonly name: string | null;");
@@ -274,6 +278,49 @@ describe("GraphQL Query SDK generator", () => {
     );
   });
 
+  test("rejects a field named like a Query member", () => {
+    const model = convertGraphQLClient(fixture);
+    applyOperation(model, {
+      op: "add",
+      path: "/types/Project/fields/pipe",
+      value: { type: "String", args: {}, errors: [] },
+    });
+    expect(() => generateGraphQLClient(model, options)).toThrow(
+      "Project.pipe: a Query member has this name",
+    );
+  });
+
+  test("emits the runtime check of enum and custom scalar fields", () => {
+    const model = convertGraphQLClient(
+      {
+        ...fixture,
+        types: [
+          ...fixture.types.filter((type) => type.name !== "Project"),
+          { kind: "ENUM", name: "Status", enumValues: [{ name: "ACTIVE" }] },
+          { kind: "SCALAR", name: "Duration" },
+          { kind: "SCALAR", name: "JSON" },
+          {
+            kind: "OBJECT",
+            name: "Project",
+            fields: [
+              field("id", required(named("String", "SCALAR"))),
+              field("status", named("Status", "ENUM")),
+              field("timeout", named("Duration", "SCALAR")),
+              field("config", named("JSON", "SCALAR")),
+            ],
+          },
+        ],
+      },
+      { scalars: { Duration: "string | number" } },
+    );
+    const output = generateGraphQLClient(model, options);
+    expect(output).toContain('status: scalarField("status", { type: "Status", check: "string" }),');
+    expect(output).toContain(
+      'timeout: scalarField("timeout", { type: "Duration", check: "string|number" }),',
+    );
+    expect(output).toContain('config: scalarField("config", { type: "JSON" }),');
+  });
+
   test("types a field marked sensitive as Redacted", () => {
     const model = convertGraphQLClient(fixture);
     for (const operation of [
@@ -288,10 +335,10 @@ describe("GraphQL Query SDK generator", () => {
     const output = generateGraphQLClient(model, options);
     expect(output).toContain('import type * as Redacted from "effect/Redacted";');
     expect(output).toContain("readonly email: Redacted.Redacted<string>;");
-    expect(output).toContain('email: scalarField("email", { sensitive: true }),');
+    expect(output).toContain('email: scalarField("email", { sensitive: true, type: "String!" }),');
     expect(output).toContain("readonly name: string | null;");
     expect(output).toContain(
-      'tokenCreate: (): Query<Redacted.Redacted<string>, RailwayGlobalError> =>\n    rootLeaf("mutation", "tokenCreate", false, undefined, undefined, globalErrors, { sensitive: true }),',
+      'tokenCreate: (): Query<Redacted.Redacted<string>, RailwayGlobalError> =>\n    rootLeaf("mutation", "tokenCreate", false, undefined, undefined, globalErrors, { sensitive: true, type: "String!" }),',
     );
     expect(() => stripTypeScriptTypes(output)).not.toThrow();
   });
@@ -320,8 +367,12 @@ describe("GraphQL Query SDK generator", () => {
     expect(output).toContain(
       "readonly avatarUrl: FieldWithArgs<string, { readonly size?: number | null | undefined }, false>;",
     );
-    expect(output).toContain('project: objectField("project", Project, { id: "String!" }),');
-    expect(output).toContain('avatarUrl: scalarField("avatarUrl", { argTypes: { size: "Int" } }),');
+    expect(output).toContain(
+      'project: objectField("project", Project, { id: "String!" }, "Project"),',
+    );
+    expect(output).toContain(
+      'avatarUrl: scalarField("avatarUrl", { argTypes: { size: "Int" }, type: "String!" }),',
+    );
     // List and connection fields keep their untyped call.
     expect(output).toContain("readonly projects: ReadonlyArray<Project>;");
     expect(() => stripTypeScriptTypes(output)).not.toThrow();
@@ -341,7 +392,9 @@ describe("GraphQL Query SDK generator", () => {
     validateGraphQLModel(model);
     const output = generateGraphQLClient(model, options);
     expect(output).toContain("readonly environment: Redacted.Redacted<unknown> | null;");
-    expect(output).toContain('environment: scalarField("environment", { sensitive: true }),');
+    expect(output).toContain(
+      'environment: scalarField("environment", { sensitive: true, type: "JSON" }),',
+    );
   });
 
   test("wraps object-typed scalar outputs in OpaqueScalar while keeping sensitive and primitive scalars clean", () => {
@@ -401,6 +454,52 @@ describe("GraphQL Query SDK generator", () => {
     expect(output).toContain(
       "readonly patch?: Readonly<Record<string, string>> | null | undefined",
     );
+  });
+
+  test("types a scalar from a JSON Schema given to convert or added by a patch", () => {
+    const withScalars = {
+      ...fixture,
+      types: [
+        ...fixture.types,
+        { kind: "SCALAR", name: "Config", description: "Service config." },
+        { kind: "SCALAR", name: "Labels" },
+        {
+          kind: "OBJECT",
+          name: "Service",
+          fields: [field("config", named("Config", "SCALAR")), field("labels", named("Labels"))],
+        },
+      ],
+    };
+    const model = convertGraphQLClient(withScalars, {
+      scalarSchemas: {
+        Config: { type: "object", properties: { replicas: { type: "integer" } } },
+      },
+    });
+    applyOperation(model, {
+      op: "add",
+      path: "/types/Labels/schema",
+      value: { type: "object", additionalProperties: { type: "string" } },
+    });
+    applyOperation(model, {
+      op: "add",
+      path: "/types/Query/fields/project/args/config",
+      value: { type: "Config!" },
+    });
+    const output = generateGraphQLClient(model, options);
+    expect(output).toContain(
+      "/** Service config. */\nexport type Config = {\n  readonly replicas?: number | undefined;\n};",
+    );
+    expect(output).toContain("export type Labels = {\n  readonly [key: string]: string;\n};");
+    expect(output).toContain("readonly config: OpaqueScalar<Config> | null;");
+    expect(output).toContain("readonly labels: OpaqueScalar<Labels> | null;");
+    expect(output).toContain("readonly config: Config }");
+    expect(() => stripTypeScriptTypes(output)).not.toThrow();
+
+    expect(() =>
+      convertGraphQLClient(fixture, { scalarSchemas: { Project: { type: "object" } } }),
+    ).toThrow("scalarSchemas: Project is not a GraphQL scalar");
+    applyOperation(model, { op: "add", path: "/types/Project/schema", value: { type: "object" } });
+    expect(() => validateGraphQLModel(model)).toThrow("Project: only scalars can have a schema");
   });
 
   test("imports only the runtime helpers the module uses", () => {

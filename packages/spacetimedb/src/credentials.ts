@@ -8,6 +8,7 @@
  * `/v1/database` anonymous access still works.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -26,18 +27,27 @@ export class Credentials
     "SpacetimeDBCredentials",
   ) {}
 
+/** Base URL of the operations that send no credentials; every credentials layer sets it. */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "SpacetimeDBApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const layer = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(config.apiBaseUrl)),
+  );
+
 /** Layer from a redacted token + optional base URL. */
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
-  );
+  layer({
+    apiKey: config.apiKey,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  });
 
 /** Anonymous requests (no Authorization header). */
 export const fromAnonymous = (config?: {
@@ -52,15 +62,17 @@ export const fromAnonymous = (config?: {
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.SPACETIMEDB_TOKEN ?? process.env.SPACETIME_TOKEN ?? "";
+      const apiKey =
+        (yield* EffectConfig.get("SPACETIMEDB_TOKEN")) ??
+        (yield* EffectConfig.get("SPACETIME_TOKEN")) ??
+        "";
       const apiBaseUrl =
-        process.env.SPACETIMEDB_API_BASE_URL ??
-        process.env.SPACETIMEDB_HOST ??
-        process.env.SPACETIME_HOST ??
+        (yield* EffectConfig.get("SPACETIMEDB_API_BASE_URL")) ??
+        (yield* EffectConfig.get("SPACETIMEDB_HOST")) ??
+        (yield* EffectConfig.get("SPACETIME_HOST")) ??
         DEFAULT_API_BASE_URL;
 
       if (!apiBaseUrl) {
@@ -74,6 +86,6 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         apiBaseUrl,
       };
     }),
-    (config) => Effect.succeed(config),
+    layer,
   ),
 );

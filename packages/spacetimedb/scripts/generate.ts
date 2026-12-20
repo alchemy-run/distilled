@@ -88,6 +88,7 @@ const spacetimedbSpec: SdkSpec = {
     commonErrorType: "SpacetimeDBOpError",
     serviceErrors: "SpacetimeDBServiceErrors",
     protocol: "SpacetimeDBProtocol",
+    noAuth: { protocol: "SpacetimeDBPublicProtocol", contextType: "SpacetimeDBPublicOpContext" },
     retry: "Retry.Retry",
   },
 

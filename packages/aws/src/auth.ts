@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { isHostLabel } from "@distilled.cloud/core/protocol-http";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { additionalProperties } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Console from "effect/Console";
@@ -20,7 +21,6 @@ import {
   AwsCredentialProviderError,
   ConflictingSSORegion,
   ConflictingSSOStartUrl,
-  Credentials,
   ExpiredSSOToken,
   fromAwsCredentialIdentity,
   InvalidSSOProfile,
@@ -172,7 +172,7 @@ export const makeAuthService = () =>
               missingFields: [`sso-session ${profile.sso_session}`],
               message:
                 `Profile ${profileName} sets sso_session = ${profile.sso_session}, but ` +
-                `${getConfigFilepath()} has no [sso-session ${profile.sso_session}] section.` +
+                `${yield* getConfigFilepath()} has no [sso-session ${profile.sso_session}] section.` +
                 `\nReference: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html`,
             });
           }
@@ -283,15 +283,6 @@ export const makeAuthService = () =>
           }).pipe(
             Effect.provide(additionalProperties),
             Effect.provideService(Endpoint, Effect.succeed(undefined)),
-            Effect.provideService(
-              Credentials,
-              Effect.succeed(
-                fromAwsCredentialIdentity(
-                  { accessKeyId: "", secretAccessKey: Redacted.make("") },
-                  ssoRegion,
-                ),
-              ),
-            ),
             Effect.provideService(HttpClient.HttpClient, client),
           ),
         ),
@@ -342,7 +333,7 @@ export const makeAuthService = () =>
     });
 
     const loadProfileCredentials = Effect.fn(function* (profileName: string) {
-      const awsDir = path.join(getHomeDir(), ".aws");
+      const awsDir = path.join(yield* getHomeDir(), ".aws");
       const cachePath = path.join(awsDir, "sso", "cache");
 
       const profile = yield* loadProfile(profileName);
@@ -476,8 +467,7 @@ export const makeAuthService = () =>
             })
           : Redacted.make(ssoToken.accessToken);
 
-        let status: number | undefined;
-        const failed = (detail?: string) =>
+        const failed = (detail?: string, status?: number) =>
           new SsoPortalError({
             message: `AWS SSO portal did not return roleCredentials for profile=${profileName} (account=${sso_account_id} role=${sso_role_name}${status ? `, status=${status}` : ""}${detail ? `, ${detail}` : ""}). ${REFRESH_MESSAGE}`,
             profile: profileName,
@@ -496,28 +486,13 @@ export const makeAuthService = () =>
             }).pipe(
               Effect.provide(additionalProperties),
               Effect.provideService(Endpoint, Effect.succeed(undefined)),
-              Effect.provideService(
-                Credentials,
-                Effect.succeed(
-                  fromAwsCredentialIdentity(
-                    { accessKeyId: "", secretAccessKey: Redacted.make("") },
-                    profile.sso_region!,
-                  ),
-                ),
-              ),
-              Effect.provideService(
-                HttpClient.HttpClient,
-                HttpClient.tap(client, (response) =>
-                  Effect.sync(() => {
-                    status = response.status;
-                  }),
-                ),
-              ),
+              Effect.provideService(HttpClient.HttpClient, client),
             ),
           ),
           Effect.mapError((cause) =>
             failed(
               `${"code" in cause ? cause.code : cause._tag}${cause.message ? `: ${cause.message}` : ""}`,
+              responseStatusOf(cause),
             ),
           ),
         );

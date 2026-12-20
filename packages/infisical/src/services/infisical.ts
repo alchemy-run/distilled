@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { InfisicalServiceErrors } from "../errors.ts";
-import { InfisicalProtocol, type InfisicalOpError, type InfisicalOpContext } from "../protocol.ts";
+import {
+  InfisicalProtocol,
+  InfisicalPublicProtocol,
+  type InfisicalPublicOpContext,
+  type InfisicalOpError,
+  type InfisicalOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -341,7 +347,7 @@ export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase0Person
   /** Each value the service requires from you, and whether you have set it. */
   fields: AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type AddAgentVaultAccessBundleServiceResponseServicesItemCase0Type = "http";
 export type AddAgentVaultAccessBundleServiceResponseServicesItemCase0AllowedMethodsItem =
   | "GET"
@@ -629,7 +635,7 @@ export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase0 {
     | AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: AddAgentVaultAccessBundleServiceResponseServicesItemCase0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -748,7 +754,7 @@ export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase1Person
   /** Each value the service requires from you, and whether you have set it. */
   fields: AddAgentVaultAccessBundleServiceResponseServicesItemCase1PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type AddAgentVaultAccessBundleServiceResponseServicesItemCase1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type AddAgentVaultAccessBundleServiceResponseServicesItemCase1Transport =
@@ -967,7 +973,7 @@ export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase1 {
     | AddAgentVaultAccessBundleServiceResponseServicesItemCase1PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: AddAgentVaultAccessBundleServiceResponseServicesItemCase1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -1086,7 +1092,7 @@ export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase2Person
   /** Each value the service requires from you, and whether you have set it. */
   fields: AddAgentVaultAccessBundleServiceResponseServicesItemCase2PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type AddAgentVaultAccessBundleServiceResponseServicesItemCase2Type = "postgres";
 /** How the proxy connects to the database. */
 export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls {
@@ -1152,7 +1158,7 @@ export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase2 {
     | AddAgentVaultAccessBundleServiceResponseServicesItemCase2PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -1267,7 +1273,7 @@ export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase3Person
   /** Each value the service requires from you, and whether you have set it. */
   fields: AddAgentVaultAccessBundleServiceResponseServicesItemCase3PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type AddAgentVaultAccessBundleServiceResponseServicesItemCase3Type = "mysql";
 /** How the proxy connects to the database. */
 export type AddAgentVaultAccessBundleServiceResponseServicesItemCase3Tls =
@@ -1327,7 +1333,7 @@ export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase3 {
     | AddAgentVaultAccessBundleServiceResponseServicesItemCase3PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: AddAgentVaultAccessBundleServiceResponseServicesItemCase3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -1442,7 +1448,7 @@ export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase4Person
   /** Each value the service requires from you, and whether you have set it. */
   fields: AddAgentVaultAccessBundleServiceResponseServicesItemCase4PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type AddAgentVaultAccessBundleServiceResponseServicesItemCase4Type = "ssh";
 export type AddAgentVaultAccessBundleServiceResponseServicesItemCase4CredentialCase0Type = "basic";
 export type AddAgentVaultAccessBundleServiceResponseServicesItemCase4CredentialCase0MemberProvidedFieldsItem =
@@ -1509,7 +1515,7 @@ export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase4 {
     | AddAgentVaultAccessBundleServiceResponseServicesItemCase4PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: AddAgentVaultAccessBundleServiceResponseServicesItemCase4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -1521,12 +1527,540 @@ export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase4 {
     | AddAgentVaultAccessBundleServiceResponseServicesItemCase4VariableReferencesList
     | undefined;
 }
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5HookMethodsList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: AddAgentVaultAccessBundleServiceResponseServicesItemCase5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: AddAgentVaultAccessBundleServiceResponseServicesItemCase5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: AddAgentVaultAccessBundleServiceResponseServicesItemCase5HookToolsList | undefined;
+}
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5Type = "redis";
+/** How the proxy connects to the database. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5CredentialType = "basic";
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5CredentialMemberProvidedFieldsList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase5CredentialMemberProvidedFieldsItem>;
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase5Credential {
+  type: AddAgentVaultAccessBundleServiceResponseServicesItemCase5CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: AddAgentVaultAccessBundleServiceResponseServicesItemCase5CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase5VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: AddAgentVaultAccessBundleServiceResponseServicesItemCase5VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase5VariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase5VariableReferencesItem>;
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase5 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: AddAgentVaultAccessBundleServiceResponseServicesItemCase5Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: AddAgentVaultAccessBundleServiceResponseServicesItemCase5AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase5PersonalValues
+    | null
+    | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: AddAgentVaultAccessBundleServiceResponseServicesItemCase5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: AddAgentVaultAccessBundleServiceResponseServicesItemCase5Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase5VariableReferencesList
+    | undefined;
+}
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6HookMethodsList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: AddAgentVaultAccessBundleServiceResponseServicesItemCase6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: AddAgentVaultAccessBundleServiceResponseServicesItemCase6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: AddAgentVaultAccessBundleServiceResponseServicesItemCase6HookToolsList | undefined;
+}
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6CredentialType = "basic";
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6CredentialMemberProvidedFieldsList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase6CredentialMemberProvidedFieldsItem>;
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase6Credential {
+  type: AddAgentVaultAccessBundleServiceResponseServicesItemCase6CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: AddAgentVaultAccessBundleServiceResponseServicesItemCase6CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase6VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: AddAgentVaultAccessBundleServiceResponseServicesItemCase6VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase6VariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase6VariableReferencesItem>;
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase6 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: AddAgentVaultAccessBundleServiceResponseServicesItemCase6Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: AddAgentVaultAccessBundleServiceResponseServicesItemCase6AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase6PersonalValues
+    | null
+    | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: AddAgentVaultAccessBundleServiceResponseServicesItemCase6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: AddAgentVaultAccessBundleServiceResponseServicesItemCase6Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase6VariableReferencesList
+    | undefined;
+}
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7HookMethodsList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: AddAgentVaultAccessBundleServiceResponseServicesItemCase7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: AddAgentVaultAccessBundleServiceResponseServicesItemCase7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: AddAgentVaultAccessBundleServiceResponseServicesItemCase7HookToolsList | undefined;
+}
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7CredentialType = "basic";
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7CredentialMemberProvidedFieldsList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase7CredentialMemberProvidedFieldsItem>;
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase7Credential {
+  type: AddAgentVaultAccessBundleServiceResponseServicesItemCase7CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: AddAgentVaultAccessBundleServiceResponseServicesItemCase7CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase7VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: AddAgentVaultAccessBundleServiceResponseServicesItemCase7VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type AddAgentVaultAccessBundleServiceResponseServicesItemCase7VariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase7VariableReferencesItem>;
+export interface AddAgentVaultAccessBundleServiceResponseServicesItemCase7 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: AddAgentVaultAccessBundleServiceResponseServicesItemCase7Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: AddAgentVaultAccessBundleServiceResponseServicesItemCase7AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase7PersonalValues
+    | null
+    | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: AddAgentVaultAccessBundleServiceResponseServicesItemCase7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: AddAgentVaultAccessBundleServiceResponseServicesItemCase7Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase7VariableReferencesList
+    | undefined;
+}
 export type AddAgentVaultAccessBundleServiceResponseServicesItem =
   | AddAgentVaultAccessBundleServiceResponseServicesItemCase0
   | AddAgentVaultAccessBundleServiceResponseServicesItemCase1
   | AddAgentVaultAccessBundleServiceResponseServicesItemCase2
   | AddAgentVaultAccessBundleServiceResponseServicesItemCase3
-  | AddAgentVaultAccessBundleServiceResponseServicesItemCase4;
+  | AddAgentVaultAccessBundleServiceResponseServicesItemCase4
+  | AddAgentVaultAccessBundleServiceResponseServicesItemCase5
+  | AddAgentVaultAccessBundleServiceResponseServicesItemCase6
+  | AddAgentVaultAccessBundleServiceResponseServicesItemCase7;
 /** The services the request added to the access bundle. */
 export type AddAgentVaultAccessBundleServiceResponseServicesList =
   Array<AddAgentVaultAccessBundleServiceResponseServicesItem>;
@@ -3621,7 +4155,7 @@ export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase0Perso
   /** Each value the service requires from you, and whether you have set it. */
   fields: CompleteAgentVaultServiceAuthorizationResponseServiceCase0PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CompleteAgentVaultServiceAuthorizationResponseServiceCase0Type = "http";
 export type CompleteAgentVaultServiceAuthorizationResponseServiceCase0AllowedMethodsItem =
   | "GET"
@@ -3900,7 +4434,7 @@ export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase0 {
     | CompleteAgentVaultServiceAuthorizationResponseServiceCase0PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CompleteAgentVaultServiceAuthorizationResponseServiceCase0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -4019,7 +4553,7 @@ export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase1Perso
   /** Each value the service requires from you, and whether you have set it. */
   fields: CompleteAgentVaultServiceAuthorizationResponseServiceCase1PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CompleteAgentVaultServiceAuthorizationResponseServiceCase1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type CompleteAgentVaultServiceAuthorizationResponseServiceCase1Transport =
@@ -4239,7 +4773,7 @@ export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase1 {
     | CompleteAgentVaultServiceAuthorizationResponseServiceCase1PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CompleteAgentVaultServiceAuthorizationResponseServiceCase1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -4358,7 +4892,7 @@ export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase2Perso
   /** Each value the service requires from you, and whether you have set it. */
   fields: CompleteAgentVaultServiceAuthorizationResponseServiceCase2PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CompleteAgentVaultServiceAuthorizationResponseServiceCase2Type = "postgres";
 /** How the proxy connects to the database. */
 export type CompleteAgentVaultServiceAuthorizationResponseServiceCase2Tls =
@@ -4418,7 +4952,7 @@ export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase2 {
     | CompleteAgentVaultServiceAuthorizationResponseServiceCase2PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CompleteAgentVaultServiceAuthorizationResponseServiceCase2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -4533,7 +5067,7 @@ export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase3Perso
   /** Each value the service requires from you, and whether you have set it. */
   fields: CompleteAgentVaultServiceAuthorizationResponseServiceCase3PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CompleteAgentVaultServiceAuthorizationResponseServiceCase3Type = "mysql";
 /** How the proxy connects to the database. */
 export type CompleteAgentVaultServiceAuthorizationResponseServiceCase3Tls =
@@ -4593,7 +5127,7 @@ export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase3 {
     | CompleteAgentVaultServiceAuthorizationResponseServiceCase3PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CompleteAgentVaultServiceAuthorizationResponseServiceCase3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -4708,7 +5242,7 @@ export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase4Perso
   /** Each value the service requires from you, and whether you have set it. */
   fields: CompleteAgentVaultServiceAuthorizationResponseServiceCase4PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CompleteAgentVaultServiceAuthorizationResponseServiceCase4Type = "ssh";
 export type CompleteAgentVaultServiceAuthorizationResponseServiceCase4CredentialCase0Type = "basic";
 export type CompleteAgentVaultServiceAuthorizationResponseServiceCase4CredentialCase0MemberProvidedFieldsItem =
@@ -4775,7 +5309,7 @@ export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase4 {
     | CompleteAgentVaultServiceAuthorizationResponseServiceCase4PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CompleteAgentVaultServiceAuthorizationResponseServiceCase4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -4787,12 +5321,540 @@ export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase4 {
     | CompleteAgentVaultServiceAuthorizationResponseServiceCase4VariableReferencesList
     | undefined;
 }
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5HookMethodsList =
+  Array<CompleteAgentVaultServiceAuthorizationResponseServiceCase5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: CompleteAgentVaultServiceAuthorizationResponseServiceCase5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: CompleteAgentVaultServiceAuthorizationResponseServiceCase5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: CompleteAgentVaultServiceAuthorizationResponseServiceCase5HookToolsList | undefined;
+}
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsList =
+  Array<CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5Type = "redis";
+/** How the proxy connects to the database. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5CredentialType = "basic";
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5CredentialMemberProvidedFieldsList =
+  Array<CompleteAgentVaultServiceAuthorizationResponseServiceCase5CredentialMemberProvidedFieldsItem>;
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase5Credential {
+  type: CompleteAgentVaultServiceAuthorizationResponseServiceCase5CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: CompleteAgentVaultServiceAuthorizationResponseServiceCase5CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase5VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: CompleteAgentVaultServiceAuthorizationResponseServiceCase5VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase5VariableReferencesList =
+  Array<CompleteAgentVaultServiceAuthorizationResponseServiceCase5VariableReferencesItem>;
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase5 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: CompleteAgentVaultServiceAuthorizationResponseServiceCase5Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: CompleteAgentVaultServiceAuthorizationResponseServiceCase5AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?:
+    | CompleteAgentVaultServiceAuthorizationResponseServiceCase5PersonalValues
+    | null
+    | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: CompleteAgentVaultServiceAuthorizationResponseServiceCase5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: CompleteAgentVaultServiceAuthorizationResponseServiceCase5Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | CompleteAgentVaultServiceAuthorizationResponseServiceCase5VariableReferencesList
+    | undefined;
+}
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6HookMethodsList =
+  Array<CompleteAgentVaultServiceAuthorizationResponseServiceCase6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: CompleteAgentVaultServiceAuthorizationResponseServiceCase6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: CompleteAgentVaultServiceAuthorizationResponseServiceCase6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: CompleteAgentVaultServiceAuthorizationResponseServiceCase6HookToolsList | undefined;
+}
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsList =
+  Array<CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6CredentialType = "basic";
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6CredentialMemberProvidedFieldsList =
+  Array<CompleteAgentVaultServiceAuthorizationResponseServiceCase6CredentialMemberProvidedFieldsItem>;
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase6Credential {
+  type: CompleteAgentVaultServiceAuthorizationResponseServiceCase6CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: CompleteAgentVaultServiceAuthorizationResponseServiceCase6CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase6VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: CompleteAgentVaultServiceAuthorizationResponseServiceCase6VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase6VariableReferencesList =
+  Array<CompleteAgentVaultServiceAuthorizationResponseServiceCase6VariableReferencesItem>;
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase6 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: CompleteAgentVaultServiceAuthorizationResponseServiceCase6Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: CompleteAgentVaultServiceAuthorizationResponseServiceCase6AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?:
+    | CompleteAgentVaultServiceAuthorizationResponseServiceCase6PersonalValues
+    | null
+    | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: CompleteAgentVaultServiceAuthorizationResponseServiceCase6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: CompleteAgentVaultServiceAuthorizationResponseServiceCase6Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | CompleteAgentVaultServiceAuthorizationResponseServiceCase6VariableReferencesList
+    | undefined;
+}
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7HookMethodsList =
+  Array<CompleteAgentVaultServiceAuthorizationResponseServiceCase7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: CompleteAgentVaultServiceAuthorizationResponseServiceCase7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: CompleteAgentVaultServiceAuthorizationResponseServiceCase7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: CompleteAgentVaultServiceAuthorizationResponseServiceCase7HookToolsList | undefined;
+}
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsList =
+  Array<CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7CredentialType = "basic";
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7CredentialMemberProvidedFieldsList =
+  Array<CompleteAgentVaultServiceAuthorizationResponseServiceCase7CredentialMemberProvidedFieldsItem>;
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase7Credential {
+  type: CompleteAgentVaultServiceAuthorizationResponseServiceCase7CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: CompleteAgentVaultServiceAuthorizationResponseServiceCase7CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase7VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: CompleteAgentVaultServiceAuthorizationResponseServiceCase7VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type CompleteAgentVaultServiceAuthorizationResponseServiceCase7VariableReferencesList =
+  Array<CompleteAgentVaultServiceAuthorizationResponseServiceCase7VariableReferencesItem>;
+export interface CompleteAgentVaultServiceAuthorizationResponseServiceCase7 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: CompleteAgentVaultServiceAuthorizationResponseServiceCase7Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: CompleteAgentVaultServiceAuthorizationResponseServiceCase7AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?:
+    | CompleteAgentVaultServiceAuthorizationResponseServiceCase7PersonalValues
+    | null
+    | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: CompleteAgentVaultServiceAuthorizationResponseServiceCase7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: CompleteAgentVaultServiceAuthorizationResponseServiceCase7Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | CompleteAgentVaultServiceAuthorizationResponseServiceCase7VariableReferencesList
+    | undefined;
+}
 export type CompleteAgentVaultServiceAuthorizationResponseService =
   | CompleteAgentVaultServiceAuthorizationResponseServiceCase0
   | CompleteAgentVaultServiceAuthorizationResponseServiceCase1
   | CompleteAgentVaultServiceAuthorizationResponseServiceCase2
   | CompleteAgentVaultServiceAuthorizationResponseServiceCase3
-  | CompleteAgentVaultServiceAuthorizationResponseServiceCase4;
+  | CompleteAgentVaultServiceAuthorizationResponseServiceCase4
+  | CompleteAgentVaultServiceAuthorizationResponseServiceCase5
+  | CompleteAgentVaultServiceAuthorizationResponseServiceCase6
+  | CompleteAgentVaultServiceAuthorizationResponseServiceCase7;
 export interface CompleteAgentVaultServiceAuthorizationResponse {
   service: CompleteAgentVaultServiceAuthorizationResponseService;
 }
@@ -5306,21 +6368,24 @@ export interface CreateAgentVaultHookRequest {
   /** The ID of the Agent Vault project. */
   projectId?: string | undefined;
 }
-/** The service's type: `http`, `mcp`, `postgres`, `mysql` or `ssh`. */
+/** The service's type: `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. */
 export type CreateAgentVaultHookResponseHookUsedByItemType =
   | "http"
   | "mcp"
   | "postgres"
   | "mysql"
-  | "ssh";
+  | "ssh"
+  | "redis"
+  | "cockroachdb"
+  | "clickhouse";
 export interface CreateAgentVaultHookResponseHookUsedByItem {
   /** The ID of the service. */
   id: string;
   /** The name of the service, unique in the Agent Vault project. */
   name: string;
-  /** The service's type: `http`, `mcp`, `postgres`, `mysql` or `ssh`. */
+  /** The service's type: `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. */
   type: CreateAgentVaultHookResponseHookUsedByItemType;
-  /** The host pattern of the service. Null for a `postgres`, `mysql` or `ssh` service. */
+  /** The host pattern of the service. Null for a database or SSH service. */
   hostPattern: string | null;
 }
 /** The project's services that use the hook, by name. Set a service's hook on the service. */
@@ -5438,7 +6503,7 @@ export interface CreateAgentVaultProxyResponse {
   /** The token the proxy starts with, on as many machines as you need. Shown once, and works until it is rotated or the proxy's access is revoked. */
   proxyToken: Redacted.Redacted<string>;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultServiceRequestType = "http";
 export type CreateAgentVaultServiceRequestAllowedMethodsItem =
   | "GET"
@@ -5656,7 +6721,7 @@ export interface CreateAgentVaultServiceRequestTls {
 /** The access bundles to add the service to, all in the same Agent Vault project. Leave out to create it in no bundle and add it later. */
 export type CreateAgentVaultServiceRequestAccessBundleIdsList = Array<string>;
 export interface CreateAgentVaultServiceRequest {
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type?: CreateAgentVaultServiceRequestType | (string & {}) | undefined;
   /** The name of the service, unique in the Agent Vault project. */
   name?: string | undefined;
@@ -5692,6 +6757,8 @@ export interface CreateAgentVaultServiceRequest {
   host?: string | undefined;
   /** The PostgreSQL server's port. Defaults to 5432. */
   port?: number | undefined;
+  /** The ClickHouse server's native TCP port, which clickhouse-client needs. Usually 9000, or 9440 with TLS. Must differ from `port`. Omit it to serve only HTTP. */
+  nativePort?: number | undefined;
   /** The ID of the Agent Vault project. */
   projectId?: string | undefined;
   /** The access bundles to add the service to, all in the same Agent Vault project. Leave out to create it in no bundle and add it later. */
@@ -5796,7 +6863,7 @@ export interface CreateAgentVaultServiceResponseServiceCase0PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: CreateAgentVaultServiceResponseServiceCase0PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultServiceResponseServiceCase0Type = "http";
 export type CreateAgentVaultServiceResponseServiceCase0AllowedMethodsItem =
   | "GET"
@@ -6061,7 +7128,7 @@ export interface CreateAgentVaultServiceResponseServiceCase0 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: CreateAgentVaultServiceResponseServiceCase0PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultServiceResponseServiceCase0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -6180,7 +7247,7 @@ export interface CreateAgentVaultServiceResponseServiceCase1PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: CreateAgentVaultServiceResponseServiceCase1PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultServiceResponseServiceCase1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type CreateAgentVaultServiceResponseServiceCase1Transport = "streamable-http" | "sse";
@@ -6385,7 +7452,7 @@ export interface CreateAgentVaultServiceResponseServiceCase1 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: CreateAgentVaultServiceResponseServiceCase1PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultServiceResponseServiceCase1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -6504,7 +7571,7 @@ export interface CreateAgentVaultServiceResponseServiceCase2PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: CreateAgentVaultServiceResponseServiceCase2PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultServiceResponseServiceCase2Type = "postgres";
 /** How the proxy connects to the database. */
 export type CreateAgentVaultServiceResponseServiceCase2Tls =
@@ -6561,7 +7628,7 @@ export interface CreateAgentVaultServiceResponseServiceCase2 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: CreateAgentVaultServiceResponseServiceCase2PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultServiceResponseServiceCase2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -6676,7 +7743,7 @@ export interface CreateAgentVaultServiceResponseServiceCase3PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: CreateAgentVaultServiceResponseServiceCase3PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultServiceResponseServiceCase3Type = "mysql";
 /** How the proxy connects to the database. */
 export type CreateAgentVaultServiceResponseServiceCase3Tls =
@@ -6733,7 +7800,7 @@ export interface CreateAgentVaultServiceResponseServiceCase3 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: CreateAgentVaultServiceResponseServiceCase3PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultServiceResponseServiceCase3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -6848,7 +7915,7 @@ export interface CreateAgentVaultServiceResponseServiceCase4PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: CreateAgentVaultServiceResponseServiceCase4PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultServiceResponseServiceCase4Type = "ssh";
 export type CreateAgentVaultServiceResponseServiceCase4CredentialCase0Type = "basic";
 export type CreateAgentVaultServiceResponseServiceCase4CredentialCase0MemberProvidedFieldsItem =
@@ -6911,7 +7978,7 @@ export interface CreateAgentVaultServiceResponseServiceCase4 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: CreateAgentVaultServiceResponseServiceCase4PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultServiceResponseServiceCase4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -6923,12 +7990,531 @@ export interface CreateAgentVaultServiceResponseServiceCase4 {
     | CreateAgentVaultServiceResponseServiceCase4VariableReferencesList
     | undefined;
 }
+export type CreateAgentVaultServiceResponseServiceCase5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type CreateAgentVaultServiceResponseServiceCase5HookMethodsList =
+  Array<CreateAgentVaultServiceResponseServiceCase5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type CreateAgentVaultServiceResponseServiceCase5HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type CreateAgentVaultServiceResponseServiceCase5HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface CreateAgentVaultServiceResponseServiceCase5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: CreateAgentVaultServiceResponseServiceCase5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: CreateAgentVaultServiceResponseServiceCase5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: CreateAgentVaultServiceResponseServiceCase5HookToolsList | undefined;
+}
+export type CreateAgentVaultServiceResponseServiceCase5AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type CreateAgentVaultServiceResponseServiceCase5AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type CreateAgentVaultServiceResponseServiceCase5DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type CreateAgentVaultServiceResponseServiceCase5AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsList =
+  Array<CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface CreateAgentVaultServiceResponseServiceCase5PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: CreateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type CreateAgentVaultServiceResponseServiceCase5Type = "redis";
+/** How the proxy connects to the database. */
+export type CreateAgentVaultServiceResponseServiceCase5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type CreateAgentVaultServiceResponseServiceCase5CredentialType = "basic";
+export type CreateAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type CreateAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsList =
+  Array<CreateAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsItem>;
+export interface CreateAgentVaultServiceResponseServiceCase5Credential {
+  type: CreateAgentVaultServiceResponseServiceCase5CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: CreateAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type CreateAgentVaultServiceResponseServiceCase5VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface CreateAgentVaultServiceResponseServiceCase5VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: CreateAgentVaultServiceResponseServiceCase5VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type CreateAgentVaultServiceResponseServiceCase5VariableReferencesList =
+  Array<CreateAgentVaultServiceResponseServiceCase5VariableReferencesItem>;
+export interface CreateAgentVaultServiceResponseServiceCase5 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: CreateAgentVaultServiceResponseServiceCase5Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: CreateAgentVaultServiceResponseServiceCase5AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: CreateAgentVaultServiceResponseServiceCase5PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: CreateAgentVaultServiceResponseServiceCase5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: CreateAgentVaultServiceResponseServiceCase5Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | CreateAgentVaultServiceResponseServiceCase5VariableReferencesList
+    | undefined;
+}
+export type CreateAgentVaultServiceResponseServiceCase6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type CreateAgentVaultServiceResponseServiceCase6HookMethodsList =
+  Array<CreateAgentVaultServiceResponseServiceCase6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type CreateAgentVaultServiceResponseServiceCase6HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type CreateAgentVaultServiceResponseServiceCase6HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface CreateAgentVaultServiceResponseServiceCase6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: CreateAgentVaultServiceResponseServiceCase6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: CreateAgentVaultServiceResponseServiceCase6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: CreateAgentVaultServiceResponseServiceCase6HookToolsList | undefined;
+}
+export type CreateAgentVaultServiceResponseServiceCase6AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type CreateAgentVaultServiceResponseServiceCase6AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type CreateAgentVaultServiceResponseServiceCase6DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type CreateAgentVaultServiceResponseServiceCase6AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsList =
+  Array<CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface CreateAgentVaultServiceResponseServiceCase6PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: CreateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type CreateAgentVaultServiceResponseServiceCase6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type CreateAgentVaultServiceResponseServiceCase6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type CreateAgentVaultServiceResponseServiceCase6CredentialType = "basic";
+export type CreateAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type CreateAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsList =
+  Array<CreateAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsItem>;
+export interface CreateAgentVaultServiceResponseServiceCase6Credential {
+  type: CreateAgentVaultServiceResponseServiceCase6CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: CreateAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type CreateAgentVaultServiceResponseServiceCase6VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface CreateAgentVaultServiceResponseServiceCase6VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: CreateAgentVaultServiceResponseServiceCase6VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type CreateAgentVaultServiceResponseServiceCase6VariableReferencesList =
+  Array<CreateAgentVaultServiceResponseServiceCase6VariableReferencesItem>;
+export interface CreateAgentVaultServiceResponseServiceCase6 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: CreateAgentVaultServiceResponseServiceCase6Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: CreateAgentVaultServiceResponseServiceCase6AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: CreateAgentVaultServiceResponseServiceCase6PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: CreateAgentVaultServiceResponseServiceCase6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: CreateAgentVaultServiceResponseServiceCase6Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | CreateAgentVaultServiceResponseServiceCase6VariableReferencesList
+    | undefined;
+}
+export type CreateAgentVaultServiceResponseServiceCase7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type CreateAgentVaultServiceResponseServiceCase7HookMethodsList =
+  Array<CreateAgentVaultServiceResponseServiceCase7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type CreateAgentVaultServiceResponseServiceCase7HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type CreateAgentVaultServiceResponseServiceCase7HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface CreateAgentVaultServiceResponseServiceCase7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: CreateAgentVaultServiceResponseServiceCase7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: CreateAgentVaultServiceResponseServiceCase7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: CreateAgentVaultServiceResponseServiceCase7HookToolsList | undefined;
+}
+export type CreateAgentVaultServiceResponseServiceCase7AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type CreateAgentVaultServiceResponseServiceCase7AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type CreateAgentVaultServiceResponseServiceCase7DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type CreateAgentVaultServiceResponseServiceCase7AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsList =
+  Array<CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface CreateAgentVaultServiceResponseServiceCase7PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: CreateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type CreateAgentVaultServiceResponseServiceCase7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type CreateAgentVaultServiceResponseServiceCase7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type CreateAgentVaultServiceResponseServiceCase7CredentialType = "basic";
+export type CreateAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type CreateAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsList =
+  Array<CreateAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsItem>;
+export interface CreateAgentVaultServiceResponseServiceCase7Credential {
+  type: CreateAgentVaultServiceResponseServiceCase7CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: CreateAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type CreateAgentVaultServiceResponseServiceCase7VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface CreateAgentVaultServiceResponseServiceCase7VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: CreateAgentVaultServiceResponseServiceCase7VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type CreateAgentVaultServiceResponseServiceCase7VariableReferencesList =
+  Array<CreateAgentVaultServiceResponseServiceCase7VariableReferencesItem>;
+export interface CreateAgentVaultServiceResponseServiceCase7 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: CreateAgentVaultServiceResponseServiceCase7Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: CreateAgentVaultServiceResponseServiceCase7AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: CreateAgentVaultServiceResponseServiceCase7PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: CreateAgentVaultServiceResponseServiceCase7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: CreateAgentVaultServiceResponseServiceCase7Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | CreateAgentVaultServiceResponseServiceCase7VariableReferencesList
+    | undefined;
+}
 export type CreateAgentVaultServiceResponseService =
   | CreateAgentVaultServiceResponseServiceCase0
   | CreateAgentVaultServiceResponseServiceCase1
   | CreateAgentVaultServiceResponseServiceCase2
   | CreateAgentVaultServiceResponseServiceCase3
-  | CreateAgentVaultServiceResponseServiceCase4;
+  | CreateAgentVaultServiceResponseServiceCase4
+  | CreateAgentVaultServiceResponseServiceCase5
+  | CreateAgentVaultServiceResponseServiceCase6
+  | CreateAgentVaultServiceResponseServiceCase7;
 export interface CreateAgentVaultServiceResponse {
   service: CreateAgentVaultServiceResponseService;
 }
@@ -6978,7 +8564,7 @@ export interface CreateAgentVaultServiceAuthorizationResponse {
   /** Where the provider sends the user back after signing in: the service's `redirectUri`, or Infisical's callback page. Register it with your OAuth app. */
   redirectUri: string;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultSessionRequestServicesItemCase1Case0Type = "http";
 export type CreateAgentVaultSessionRequestServicesItemCase1Case0AllowedMethodsItem =
   | "GET"
@@ -7149,7 +8735,7 @@ export interface CreateAgentVaultSessionRequestServicesItemCase1Case0Hook {
   tools?: CreateAgentVaultSessionRequestServicesItemCase1Case0HookToolsList | undefined;
 }
 export interface CreateAgentVaultSessionRequestServicesItemCase1Case0 {
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultSessionRequestServicesItemCase1Case0Type;
   /** A name for the service, shown in session logs and in the proxy's error messages. Lowercase letters, numbers and hyphens. Leave it out and the service goes by its first host. Either way, it can't match the name of another service in the session or in its access bundle. */
   name?: string | undefined;
@@ -7180,7 +8766,7 @@ export interface CreateAgentVaultSessionRequestServicesItemCase1Case0 {
   /** A saved hook of the project for the proxy to ask before it sends this service's requests, by name. Narrow it with `methods` and `paths` (HTTP) or `tools` (MCP), or leave those out to ask about every request, or every connection for a database or SSH service. Needs permission to read hooks. */
   hook?: CreateAgentVaultSessionRequestServicesItemCase1Case0Hook | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultSessionRequestServicesItemCase1Case1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type CreateAgentVaultSessionRequestServicesItemCase1Case1Transport =
@@ -7301,7 +8887,7 @@ export interface CreateAgentVaultSessionRequestServicesItemCase1Case1Hook {
 /** The MCP tools agents can call through this service, by exact, case-sensitive name. Each name is 1 to 128 letters, numbers, underscores (_), hyphens (-), or dots (.). `null` allows every tool. The proxy refuses a call to any other tool and leaves it out of the server's tool list. MCP services only. */
 export type CreateAgentVaultSessionRequestServicesItemCase1Case1AllowedToolsList = Array<string>;
 export interface CreateAgentVaultSessionRequestServicesItemCase1Case1 {
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultSessionRequestServicesItemCase1Case1Type;
   /** A name for the service, shown in session logs and in the proxy's error messages. Lowercase letters, numbers and hyphens. Leave it out and the service goes by its first host. Either way, it can't match the name of another service in the session or in its access bundle. */
   name?: string | undefined;
@@ -7331,7 +8917,7 @@ export interface CreateAgentVaultSessionRequestServicesItemCase1Case1 {
 /** How the proxy connects to the database. `enabled` (default true) uses TLS, `verify` (default true) checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. */
 export type CreateAgentVaultSessionRequestServicesItemCase1Case2Tls =
   CreateAgentVaultServiceRequestTls;
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultSessionRequestServicesItemCase1Case2Type = "postgres";
 export type CreateAgentVaultSessionRequestServicesItemCase1Case2CredentialType = "basic";
 export interface CreateAgentVaultSessionRequestServicesItemCase1Case2Credential {
@@ -7373,7 +8959,7 @@ export interface CreateAgentVaultSessionRequestServicesItemCase1Case2 {
   database: string;
   /** How the proxy connects to the database. `enabled` (default true) uses TLS, `verify` (default true) checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. */
   tls?: CreateAgentVaultServiceRequestTls | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultSessionRequestServicesItemCase1Case2Type;
   /** The name of the service. The agent connects to it by this name with `infisical agent-vault connect`, so it can be at most 63 characters. */
   name: string;
@@ -7391,7 +8977,7 @@ export interface CreateAgentVaultSessionRequestServicesItemCase1Case2 {
 /** How the proxy connects to the database. `enabled` (default true) uses TLS, `verify` (default true) checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. */
 export type CreateAgentVaultSessionRequestServicesItemCase1Case3Tls =
   CreateAgentVaultServiceRequestTls;
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultSessionRequestServicesItemCase1Case3Type = "mysql";
 export type CreateAgentVaultSessionRequestServicesItemCase1Case3CredentialType = "basic";
 export interface CreateAgentVaultSessionRequestServicesItemCase1Case3Credential {
@@ -7429,11 +9015,11 @@ export interface CreateAgentVaultSessionRequestServicesItemCase1Case3Hook {
   tools?: CreateAgentVaultSessionRequestServicesItemCase1Case3HookToolsList | undefined;
 }
 export interface CreateAgentVaultSessionRequestServicesItemCase1Case3 {
-  /** The database the proxy logs in to. It is the agent's default database, and the account's grants decide which others the agent can switch to. */
+  /** The database the proxy logs in to. It is the agent's default database, and the account's grants decide which others the agent can use. */
   database: string;
   /** How the proxy connects to the database. `enabled` (default true) uses TLS, `verify` (default true) checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. */
   tls?: CreateAgentVaultServiceRequestTls | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultSessionRequestServicesItemCase1Case3Type;
   /** The name of the service. The agent connects to it by this name with `infisical agent-vault connect`, so it can be at most 63 characters. */
   name: string;
@@ -7448,7 +9034,7 @@ export interface CreateAgentVaultSessionRequestServicesItemCase1Case3 {
   /** A saved hook of the project for the proxy to ask before it sends this service's requests, by name. Narrow it with `methods` and `paths` (HTTP) or `tools` (MCP), or leave those out to ask about every request, or every connection for a database or SSH service. Needs permission to read hooks. */
   hook?: CreateAgentVaultSessionRequestServicesItemCase1Case3Hook | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultSessionRequestServicesItemCase1Case4Type = "ssh";
 export type CreateAgentVaultSessionRequestServicesItemCase1Case4CredentialCase0Type = "basic";
 export interface CreateAgentVaultSessionRequestServicesItemCase1Case4CredentialCase0 {
@@ -7500,7 +9086,7 @@ export interface CreateAgentVaultSessionRequestServicesItemCase1Case4Hook {
   tools?: CreateAgentVaultSessionRequestServicesItemCase1Case4HookToolsList | undefined;
 }
 export interface CreateAgentVaultSessionRequestServicesItemCase1Case4 {
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultSessionRequestServicesItemCase1Case4Type;
   /** The name of the service. The agent connects to it by this name with `infisical agent-vault connect`, so it can be at most 63 characters. */
   name: string;
@@ -7515,13 +9101,196 @@ export interface CreateAgentVaultSessionRequestServicesItemCase1Case4 {
   /** A saved hook of the project for the proxy to ask before it sends this service's requests, by name. Narrow it with `methods` and `paths` (HTTP) or `tools` (MCP), or leave those out to ask about every request, or every connection for a database or SSH service. Needs permission to read hooks. */
   hook?: CreateAgentVaultSessionRequestServicesItemCase1Case4Hook | undefined;
 }
+/** How the proxy connects to the database. `enabled` (default true) uses TLS, `verify` (default true) checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case5Tls =
+  CreateAgentVaultServiceRequestTls;
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case5Type = "redis";
+export type CreateAgentVaultSessionRequestServicesItemCase1Case5CredentialType = "basic";
+export interface CreateAgentVaultSessionRequestServicesItemCase1Case5Credential {
+  type: CreateAgentVaultSessionRequestServicesItemCase1Case5CredentialType | (string & {});
+  /** The user the proxy logs in as, sent exactly as given. Services sent with a session can't use variables, so it can't wrap text in double braces. Never returned. */
+  username?: string | undefined;
+  /** The password the proxy logs in with, sent exactly as given. Services sent with a session can't use variables, so it can't wrap text in double braces. Never returned. */
+  password?: Redacted.Redacted<string> | undefined;
+}
+export type CreateAgentVaultSessionRequestServicesItemCase1Case5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case5HookMethodsList = Array<
+  CreateAgentVaultSessionRequestServicesItemCase1Case5HookMethodsItem | (string & {})
+>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case5HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case5HookToolsList = Array<string>;
+/** A saved hook of the project for the proxy to ask before it sends this service's requests, by name. Narrow it with `methods` and `paths` (HTTP) or `tools` (MCP), or leave those out to ask about every request, or every connection for a database or SSH service. Needs permission to read hooks. */
+export interface CreateAgentVaultSessionRequestServicesItemCase1Case5Hook {
+  /** The name of a saved hook in the project. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: CreateAgentVaultSessionRequestServicesItemCase1Case5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: CreateAgentVaultSessionRequestServicesItemCase1Case5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: CreateAgentVaultSessionRequestServicesItemCase1Case5HookToolsList | undefined;
+}
+export interface CreateAgentVaultSessionRequestServicesItemCase1Case5 {
+  /** How the proxy connects to the database. `enabled` (default true) uses TLS, `verify` (default true) checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. */
+  tls?: CreateAgentVaultServiceRequestTls | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: CreateAgentVaultSessionRequestServicesItemCase1Case5Type;
+  /** The name of the service. The agent connects to it by this name with `infisical agent-vault connect`, so it can be at most 63 characters. */
+  name: string;
+  /** What the service is for, such as what an agent can do with it and when to use it. Up to 256 characters, without line breaks or invisible characters. Agents in a session can read it, so never put a credential or any other secret in it. */
+  description?: string | undefined;
+  /** The server's host name or IP address, as the Agent Vault proxy reaches it. No scheme, port or path. */
+  host: string;
+  /** The Redis server's port. Defaults to 6379. */
+  port?: number | undefined;
+  /** The account the proxy logs in to Redis as, a username and password. Leave the username as `default` unless your Redis has named users. A named user needs a password, otherwise the request is refused. */
+  credential: CreateAgentVaultSessionRequestServicesItemCase1Case5Credential;
+  /** A saved hook of the project for the proxy to ask before it sends this service's requests, by name. Narrow it with `methods` and `paths` (HTTP) or `tools` (MCP), or leave those out to ask about every request, or every connection for a database or SSH service. Needs permission to read hooks. */
+  hook?: CreateAgentVaultSessionRequestServicesItemCase1Case5Hook | undefined;
+}
+/** How the proxy connects to the database. `enabled` (default true) uses TLS, `verify` (default true) checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case6Tls =
+  CreateAgentVaultServiceRequestTls;
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case6Type = "cockroachdb";
+export type CreateAgentVaultSessionRequestServicesItemCase1Case6CredentialType = "basic";
+export interface CreateAgentVaultSessionRequestServicesItemCase1Case6Credential {
+  type: CreateAgentVaultSessionRequestServicesItemCase1Case6CredentialType | (string & {});
+  /** The user the proxy logs in as, sent exactly as given. Services sent with a session can't use variables, so it can't wrap text in double braces. Never returned. */
+  username?: string | undefined;
+  /** The password the proxy logs in with, sent exactly as given. Services sent with a session can't use variables, so it can't wrap text in double braces. Never returned. */
+  password?: Redacted.Redacted<string> | undefined;
+}
+export type CreateAgentVaultSessionRequestServicesItemCase1Case6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case6HookMethodsList = Array<
+  CreateAgentVaultSessionRequestServicesItemCase1Case6HookMethodsItem | (string & {})
+>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case6HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case6HookToolsList = Array<string>;
+/** A saved hook of the project for the proxy to ask before it sends this service's requests, by name. Narrow it with `methods` and `paths` (HTTP) or `tools` (MCP), or leave those out to ask about every request, or every connection for a database or SSH service. Needs permission to read hooks. */
+export interface CreateAgentVaultSessionRequestServicesItemCase1Case6Hook {
+  /** The name of a saved hook in the project. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: CreateAgentVaultSessionRequestServicesItemCase1Case6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: CreateAgentVaultSessionRequestServicesItemCase1Case6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: CreateAgentVaultSessionRequestServicesItemCase1Case6HookToolsList | undefined;
+}
+export interface CreateAgentVaultSessionRequestServicesItemCase1Case6 {
+  /** The database the proxy logs in to. It is the agent's default database, and the account's grants decide which others the agent can use. */
+  database: string;
+  /** How the proxy connects to the database. `enabled` (default true) uses TLS, `verify` (default true) checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. */
+  tls?: CreateAgentVaultServiceRequestTls | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: CreateAgentVaultSessionRequestServicesItemCase1Case6Type;
+  /** The name of the service. The agent connects to it by this name with `infisical agent-vault connect`, so it can be at most 63 characters. */
+  name: string;
+  /** What the service is for, such as what an agent can do with it and when to use it. Up to 256 characters, without line breaks or invisible characters. Agents in a session can read it, so never put a credential or any other secret in it. */
+  description?: string | undefined;
+  /** The server's host name or IP address, as the Agent Vault proxy reaches it. No scheme, port or path. */
+  host: string;
+  /** The CockroachDB server's SQL port. Defaults to 26257. */
+  port?: number | undefined;
+  /** The account the proxy logs in to the database as, a username and password. */
+  credential: CreateAgentVaultSessionRequestServicesItemCase1Case6Credential;
+  /** A saved hook of the project for the proxy to ask before it sends this service's requests, by name. Narrow it with `methods` and `paths` (HTTP) or `tools` (MCP), or leave those out to ask about every request, or every connection for a database or SSH service. Needs permission to read hooks. */
+  hook?: CreateAgentVaultSessionRequestServicesItemCase1Case6Hook | undefined;
+}
+/** How the proxy connects to the database. `enabled` (default true) uses TLS, `verify` (default true) checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case7Tls =
+  CreateAgentVaultServiceRequestTls;
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case7Type = "clickhouse";
+export type CreateAgentVaultSessionRequestServicesItemCase1Case7CredentialType = "basic";
+export interface CreateAgentVaultSessionRequestServicesItemCase1Case7Credential {
+  type: CreateAgentVaultSessionRequestServicesItemCase1Case7CredentialType | (string & {});
+  /** The user the proxy logs in as, sent exactly as given. Services sent with a session can't use variables, so it can't wrap text in double braces. Never returned. */
+  username?: string | undefined;
+  /** The password the proxy logs in with, sent exactly as given. Services sent with a session can't use variables, so it can't wrap text in double braces. Never returned. */
+  password?: Redacted.Redacted<string> | undefined;
+}
+export type CreateAgentVaultSessionRequestServicesItemCase1Case7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case7HookMethodsList = Array<
+  CreateAgentVaultSessionRequestServicesItemCase1Case7HookMethodsItem | (string & {})
+>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case7HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type CreateAgentVaultSessionRequestServicesItemCase1Case7HookToolsList = Array<string>;
+/** A saved hook of the project for the proxy to ask before it sends this service's requests, by name. Narrow it with `methods` and `paths` (HTTP) or `tools` (MCP), or leave those out to ask about every request, or every connection for a database or SSH service. Needs permission to read hooks. */
+export interface CreateAgentVaultSessionRequestServicesItemCase1Case7Hook {
+  /** The name of a saved hook in the project. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: CreateAgentVaultSessionRequestServicesItemCase1Case7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: CreateAgentVaultSessionRequestServicesItemCase1Case7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: CreateAgentVaultSessionRequestServicesItemCase1Case7HookToolsList | undefined;
+}
+export interface CreateAgentVaultSessionRequestServicesItemCase1Case7 {
+  /** The database the proxy logs in to. It is the agent's default database, and the account's grants decide which others the agent can use. */
+  database: string;
+  /** How the proxy connects to the database. `enabled` (default true) uses TLS, `verify` (default true) checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. */
+  tls?: CreateAgentVaultServiceRequestTls | undefined;
+  /** The ClickHouse server's native TCP port, which clickhouse-client needs. Usually 9000, or 9440 with TLS. Must differ from `port`. Omit it to serve only HTTP. */
+  nativePort?: number | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: CreateAgentVaultSessionRequestServicesItemCase1Case7Type;
+  /** The name of the service. The agent connects to it by this name with `infisical agent-vault connect`, so it can be at most 63 characters. */
+  name: string;
+  /** What the service is for, such as what an agent can do with it and when to use it. Up to 256 characters, without line breaks or invisible characters. Agents in a session can read it, so never put a credential or any other secret in it. */
+  description?: string | undefined;
+  /** The server's host name or IP address, as the Agent Vault proxy reaches it. No scheme, port or path. */
+  host: string;
+  /** The ClickHouse server's HTTP port, which curl, JDBC and most drivers use. Required: usually 8443 with TLS, or 8123 without. */
+  port: number;
+  /** The account the proxy logs in to the database as, a username and password. */
+  credential: CreateAgentVaultSessionRequestServicesItemCase1Case7Credential;
+  /** A saved hook of the project for the proxy to ask before it sends this service's requests, by name. Narrow it with `methods` and `paths` (HTTP) or `tools` (MCP), or leave those out to ask about every request, or every connection for a database or SSH service. Needs permission to read hooks. */
+  hook?: CreateAgentVaultSessionRequestServicesItemCase1Case7Hook | undefined;
+}
 /** A service sent with this session, alongside its access bundle's services and the services from the project. Agent Vault admins only, up to 30. Each takes the same fields as a service in an access bundle, with three differences: the name is optional, every value is sent exactly as given because variables aren't available, and no field can be left to members. They belong to this session only and can't be edited. Their credentials, custom header values and substitution values are deleted when the session is revoked, or within an hour after it expires. */
 export type CreateAgentVaultSessionRequestServicesItemCase1 =
   | CreateAgentVaultSessionRequestServicesItemCase1Case0
   | CreateAgentVaultSessionRequestServicesItemCase1Case1
   | CreateAgentVaultSessionRequestServicesItemCase1Case2
   | CreateAgentVaultSessionRequestServicesItemCase1Case3
-  | CreateAgentVaultSessionRequestServicesItemCase1Case4;
+  | CreateAgentVaultSessionRequestServicesItemCase1Case4
+  | CreateAgentVaultSessionRequestServicesItemCase1Case5
+  | CreateAgentVaultSessionRequestServicesItemCase1Case6
+  | CreateAgentVaultSessionRequestServicesItemCase1Case7;
 export type CreateAgentVaultSessionRequestServicesItem =
   | string
   | CreateAgentVaultSessionRequestServicesItemCase1;
@@ -7594,7 +9363,10 @@ export type CreateAgentVaultSessionResponseSessionServicesItemCase0Type =
   | "mcp"
   | "postgres"
   | "mysql"
-  | "ssh";
+  | "ssh"
+  | "redis"
+  | "cockroachdb"
+  | "clickhouse";
 export interface CreateAgentVaultSessionResponseSessionServicesItemCase0 {
   /** The ID of the project service. */
   id: string;
@@ -7639,7 +9411,7 @@ export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case0Hoo
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case0HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case0Type = "http";
 export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case0AllowedMethodsItem =
   | "GET"
@@ -7767,7 +9539,7 @@ export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case0 {
   hook?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case0Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultSessionResponseSessionServicesItemCase1Case0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -7813,7 +9585,7 @@ export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case1Hoo
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case1HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case1Transport =
@@ -7901,7 +9673,7 @@ export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case1 {
   hook?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case1Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultSessionResponseSessionServicesItemCase1Case1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -7947,7 +9719,7 @@ export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case2Hoo
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case2HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case2Type = "postgres";
 /** How the proxy connects to the database. */
 export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case2Tls =
@@ -7967,7 +9739,7 @@ export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case2 {
   hook?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case2Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultSessionResponseSessionServicesItemCase1Case2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -8009,7 +9781,7 @@ export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case3Hoo
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case3HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case3Type = "mysql";
 /** How the proxy connects to the database. */
 export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case3Tls =
@@ -8029,7 +9801,7 @@ export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case3 {
   hook?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case3Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultSessionResponseSessionServicesItemCase1Case3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -8071,7 +9843,7 @@ export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case4Hoo
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case4HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case4Type = "ssh";
 export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case4CredentialCase0Type =
   "basic";
@@ -8099,7 +9871,7 @@ export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case4 {
   hook?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case4Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: CreateAgentVaultSessionResponseSessionServicesItemCase1Case4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -8107,12 +9879,201 @@ export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case4 {
   port: number;
   credential: CreateAgentVaultSessionResponseSessionServicesItemCase1Case4Credential;
 }
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case5HookMethodsList =
+  Array<CreateAgentVaultSessionResponseSessionServicesItemCase1Case5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case5HookPathsList =
+  Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case5HookToolsList =
+  Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case5HookToolsList | undefined;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case5Type = "redis";
+/** How the proxy connects to the database. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case5CredentialType = "basic";
+export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case5Credential {
+  type: CreateAgentVaultSessionResponseSessionServicesItemCase1Case5CredentialType;
+}
+export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case5 {
+  /** The ID of the service sent with this session. */
+  id: string;
+  /** The name the service was sent with, or its first host if it was sent without one. Shown in session logs and in the proxy's error messages. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case5Hook | null | undefined;
+  /** Whether the service was sent with this session (true) or is a service from the project (false). */
+  isInline: boolean;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: CreateAgentVaultSessionResponseSessionServicesItemCase1Case5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: CreateAgentVaultSessionResponseSessionServicesItemCase1Case5Credential;
+}
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case6HookMethodsList =
+  Array<CreateAgentVaultSessionResponseSessionServicesItemCase1Case6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case6HookPathsList =
+  Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case6HookToolsList =
+  Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case6HookToolsList | undefined;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case6CredentialType = "basic";
+export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case6Credential {
+  type: CreateAgentVaultSessionResponseSessionServicesItemCase1Case6CredentialType;
+}
+export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case6 {
+  /** The ID of the service sent with this session. */
+  id: string;
+  /** The name the service was sent with, or its first host if it was sent without one. Shown in session logs and in the proxy's error messages. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case6Hook | null | undefined;
+  /** Whether the service was sent with this session (true) or is a service from the project (false). */
+  isInline: boolean;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: CreateAgentVaultSessionResponseSessionServicesItemCase1Case6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: CreateAgentVaultSessionResponseSessionServicesItemCase1Case6Credential;
+}
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case7HookMethodsList =
+  Array<CreateAgentVaultSessionResponseSessionServicesItemCase1Case7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case7HookPathsList =
+  Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case7HookToolsList =
+  Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case7HookToolsList | undefined;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type CreateAgentVaultSessionResponseSessionServicesItemCase1Case7CredentialType = "basic";
+export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case7Credential {
+  type: CreateAgentVaultSessionResponseSessionServicesItemCase1Case7CredentialType;
+}
+export interface CreateAgentVaultSessionResponseSessionServicesItemCase1Case7 {
+  /** The ID of the service sent with this session. */
+  id: string;
+  /** The name the service was sent with, or its first host if it was sent without one. Shown in session logs and in the proxy's error messages. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: CreateAgentVaultSessionResponseSessionServicesItemCase1Case7Hook | null | undefined;
+  /** Whether the service was sent with this session (true) or is a service from the project (false). */
+  isInline: boolean;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: CreateAgentVaultSessionResponseSessionServicesItemCase1Case7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: CreateAgentVaultSessionResponseSessionServicesItemCase1Case7Credential;
+}
 export type CreateAgentVaultSessionResponseSessionServicesItemCase1 =
   | CreateAgentVaultSessionResponseSessionServicesItemCase1Case0
   | CreateAgentVaultSessionResponseSessionServicesItemCase1Case1
   | CreateAgentVaultSessionResponseSessionServicesItemCase1Case2
   | CreateAgentVaultSessionResponseSessionServicesItemCase1Case3
-  | CreateAgentVaultSessionResponseSessionServicesItemCase1Case4;
+  | CreateAgentVaultSessionResponseSessionServicesItemCase1Case4
+  | CreateAgentVaultSessionResponseSessionServicesItemCase1Case5
+  | CreateAgentVaultSessionResponseSessionServicesItemCase1Case6
+  | CreateAgentVaultSessionResponseSessionServicesItemCase1Case7;
 export type CreateAgentVaultSessionResponseSessionServicesItem =
   | CreateAgentVaultSessionResponseSessionServicesItemCase0
   | CreateAgentVaultSessionResponseSessionServicesItemCase1;
@@ -8239,7 +10200,8 @@ export type CreateAlertRequestChannelsItemRecipientsItemPrincipalType =
   | "group"
   | "email"
   | "project-members"
-  | "project-admins";
+  | "project-admins"
+  | "approvers";
 export interface CreateAlertRequestChannelsItemRecipientsItem {
   principalType: CreateAlertRequestChannelsItemRecipientsItemPrincipalType | (string & {});
   principalId: string;
@@ -55010,21 +56972,24 @@ export interface DeleteAgentVaultHookRequest {
   /** The ID of the hook. */
   hookId: string;
 }
-/** The service's type: `http`, `mcp`, `postgres`, `mysql` or `ssh`. */
+/** The service's type: `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. */
 export type DeleteAgentVaultHookResponseHookUsedByItemType =
   | "http"
   | "mcp"
   | "postgres"
   | "mysql"
-  | "ssh";
+  | "ssh"
+  | "redis"
+  | "cockroachdb"
+  | "clickhouse";
 export interface DeleteAgentVaultHookResponseHookUsedByItem {
   /** The ID of the service. */
   id: string;
   /** The name of the service, unique in the Agent Vault project. */
   name: string;
-  /** The service's type: `http`, `mcp`, `postgres`, `mysql` or `ssh`. */
+  /** The service's type: `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. */
   type: DeleteAgentVaultHookResponseHookUsedByItemType;
-  /** The host pattern of the service. Null for a `postgres`, `mysql` or `ssh` service. */
+  /** The host pattern of the service. Null for a database or SSH service. */
   hostPattern: string | null;
 }
 /** The project's services that use the hook, by name. Set a service's hook on the service. */
@@ -55172,7 +57137,7 @@ export interface DeleteAgentVaultServiceResponseServiceCase0PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: DeleteAgentVaultServiceResponseServiceCase0PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type DeleteAgentVaultServiceResponseServiceCase0Type = "http";
 export type DeleteAgentVaultServiceResponseServiceCase0AllowedMethodsItem =
   | "GET"
@@ -55437,7 +57402,7 @@ export interface DeleteAgentVaultServiceResponseServiceCase0 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: DeleteAgentVaultServiceResponseServiceCase0PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: DeleteAgentVaultServiceResponseServiceCase0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -55556,7 +57521,7 @@ export interface DeleteAgentVaultServiceResponseServiceCase1PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: DeleteAgentVaultServiceResponseServiceCase1PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type DeleteAgentVaultServiceResponseServiceCase1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type DeleteAgentVaultServiceResponseServiceCase1Transport = "streamable-http" | "sse";
@@ -55761,7 +57726,7 @@ export interface DeleteAgentVaultServiceResponseServiceCase1 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: DeleteAgentVaultServiceResponseServiceCase1PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: DeleteAgentVaultServiceResponseServiceCase1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -55880,7 +57845,7 @@ export interface DeleteAgentVaultServiceResponseServiceCase2PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: DeleteAgentVaultServiceResponseServiceCase2PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type DeleteAgentVaultServiceResponseServiceCase2Type = "postgres";
 /** How the proxy connects to the database. */
 export type DeleteAgentVaultServiceResponseServiceCase2Tls =
@@ -55937,7 +57902,7 @@ export interface DeleteAgentVaultServiceResponseServiceCase2 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: DeleteAgentVaultServiceResponseServiceCase2PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: DeleteAgentVaultServiceResponseServiceCase2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -56052,7 +58017,7 @@ export interface DeleteAgentVaultServiceResponseServiceCase3PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: DeleteAgentVaultServiceResponseServiceCase3PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type DeleteAgentVaultServiceResponseServiceCase3Type = "mysql";
 /** How the proxy connects to the database. */
 export type DeleteAgentVaultServiceResponseServiceCase3Tls =
@@ -56109,7 +58074,7 @@ export interface DeleteAgentVaultServiceResponseServiceCase3 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: DeleteAgentVaultServiceResponseServiceCase3PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: DeleteAgentVaultServiceResponseServiceCase3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -56224,7 +58189,7 @@ export interface DeleteAgentVaultServiceResponseServiceCase4PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: DeleteAgentVaultServiceResponseServiceCase4PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type DeleteAgentVaultServiceResponseServiceCase4Type = "ssh";
 export type DeleteAgentVaultServiceResponseServiceCase4CredentialCase0Type = "basic";
 export type DeleteAgentVaultServiceResponseServiceCase4CredentialCase0MemberProvidedFieldsItem =
@@ -56287,7 +58252,7 @@ export interface DeleteAgentVaultServiceResponseServiceCase4 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: DeleteAgentVaultServiceResponseServiceCase4PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: DeleteAgentVaultServiceResponseServiceCase4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -56299,12 +58264,531 @@ export interface DeleteAgentVaultServiceResponseServiceCase4 {
     | DeleteAgentVaultServiceResponseServiceCase4VariableReferencesList
     | undefined;
 }
+export type DeleteAgentVaultServiceResponseServiceCase5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type DeleteAgentVaultServiceResponseServiceCase5HookMethodsList =
+  Array<DeleteAgentVaultServiceResponseServiceCase5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type DeleteAgentVaultServiceResponseServiceCase5HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type DeleteAgentVaultServiceResponseServiceCase5HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface DeleteAgentVaultServiceResponseServiceCase5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: DeleteAgentVaultServiceResponseServiceCase5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: DeleteAgentVaultServiceResponseServiceCase5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: DeleteAgentVaultServiceResponseServiceCase5HookToolsList | undefined;
+}
+export type DeleteAgentVaultServiceResponseServiceCase5AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type DeleteAgentVaultServiceResponseServiceCase5AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type DeleteAgentVaultServiceResponseServiceCase5DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type DeleteAgentVaultServiceResponseServiceCase5AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsList =
+  Array<DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface DeleteAgentVaultServiceResponseServiceCase5PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: DeleteAgentVaultServiceResponseServiceCase5PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type DeleteAgentVaultServiceResponseServiceCase5Type = "redis";
+/** How the proxy connects to the database. */
+export type DeleteAgentVaultServiceResponseServiceCase5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type DeleteAgentVaultServiceResponseServiceCase5CredentialType = "basic";
+export type DeleteAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type DeleteAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsList =
+  Array<DeleteAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsItem>;
+export interface DeleteAgentVaultServiceResponseServiceCase5Credential {
+  type: DeleteAgentVaultServiceResponseServiceCase5CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: DeleteAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type DeleteAgentVaultServiceResponseServiceCase5VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface DeleteAgentVaultServiceResponseServiceCase5VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: DeleteAgentVaultServiceResponseServiceCase5VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type DeleteAgentVaultServiceResponseServiceCase5VariableReferencesList =
+  Array<DeleteAgentVaultServiceResponseServiceCase5VariableReferencesItem>;
+export interface DeleteAgentVaultServiceResponseServiceCase5 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: DeleteAgentVaultServiceResponseServiceCase5Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: DeleteAgentVaultServiceResponseServiceCase5AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: DeleteAgentVaultServiceResponseServiceCase5PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: DeleteAgentVaultServiceResponseServiceCase5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: DeleteAgentVaultServiceResponseServiceCase5Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | DeleteAgentVaultServiceResponseServiceCase5VariableReferencesList
+    | undefined;
+}
+export type DeleteAgentVaultServiceResponseServiceCase6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type DeleteAgentVaultServiceResponseServiceCase6HookMethodsList =
+  Array<DeleteAgentVaultServiceResponseServiceCase6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type DeleteAgentVaultServiceResponseServiceCase6HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type DeleteAgentVaultServiceResponseServiceCase6HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface DeleteAgentVaultServiceResponseServiceCase6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: DeleteAgentVaultServiceResponseServiceCase6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: DeleteAgentVaultServiceResponseServiceCase6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: DeleteAgentVaultServiceResponseServiceCase6HookToolsList | undefined;
+}
+export type DeleteAgentVaultServiceResponseServiceCase6AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type DeleteAgentVaultServiceResponseServiceCase6AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type DeleteAgentVaultServiceResponseServiceCase6DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type DeleteAgentVaultServiceResponseServiceCase6AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsList =
+  Array<DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface DeleteAgentVaultServiceResponseServiceCase6PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: DeleteAgentVaultServiceResponseServiceCase6PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type DeleteAgentVaultServiceResponseServiceCase6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type DeleteAgentVaultServiceResponseServiceCase6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type DeleteAgentVaultServiceResponseServiceCase6CredentialType = "basic";
+export type DeleteAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type DeleteAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsList =
+  Array<DeleteAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsItem>;
+export interface DeleteAgentVaultServiceResponseServiceCase6Credential {
+  type: DeleteAgentVaultServiceResponseServiceCase6CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: DeleteAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type DeleteAgentVaultServiceResponseServiceCase6VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface DeleteAgentVaultServiceResponseServiceCase6VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: DeleteAgentVaultServiceResponseServiceCase6VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type DeleteAgentVaultServiceResponseServiceCase6VariableReferencesList =
+  Array<DeleteAgentVaultServiceResponseServiceCase6VariableReferencesItem>;
+export interface DeleteAgentVaultServiceResponseServiceCase6 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: DeleteAgentVaultServiceResponseServiceCase6Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: DeleteAgentVaultServiceResponseServiceCase6AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: DeleteAgentVaultServiceResponseServiceCase6PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: DeleteAgentVaultServiceResponseServiceCase6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: DeleteAgentVaultServiceResponseServiceCase6Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | DeleteAgentVaultServiceResponseServiceCase6VariableReferencesList
+    | undefined;
+}
+export type DeleteAgentVaultServiceResponseServiceCase7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type DeleteAgentVaultServiceResponseServiceCase7HookMethodsList =
+  Array<DeleteAgentVaultServiceResponseServiceCase7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type DeleteAgentVaultServiceResponseServiceCase7HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type DeleteAgentVaultServiceResponseServiceCase7HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface DeleteAgentVaultServiceResponseServiceCase7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: DeleteAgentVaultServiceResponseServiceCase7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: DeleteAgentVaultServiceResponseServiceCase7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: DeleteAgentVaultServiceResponseServiceCase7HookToolsList | undefined;
+}
+export type DeleteAgentVaultServiceResponseServiceCase7AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type DeleteAgentVaultServiceResponseServiceCase7AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type DeleteAgentVaultServiceResponseServiceCase7DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type DeleteAgentVaultServiceResponseServiceCase7AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsList =
+  Array<DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface DeleteAgentVaultServiceResponseServiceCase7PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: DeleteAgentVaultServiceResponseServiceCase7PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type DeleteAgentVaultServiceResponseServiceCase7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type DeleteAgentVaultServiceResponseServiceCase7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type DeleteAgentVaultServiceResponseServiceCase7CredentialType = "basic";
+export type DeleteAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type DeleteAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsList =
+  Array<DeleteAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsItem>;
+export interface DeleteAgentVaultServiceResponseServiceCase7Credential {
+  type: DeleteAgentVaultServiceResponseServiceCase7CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: DeleteAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type DeleteAgentVaultServiceResponseServiceCase7VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface DeleteAgentVaultServiceResponseServiceCase7VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: DeleteAgentVaultServiceResponseServiceCase7VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type DeleteAgentVaultServiceResponseServiceCase7VariableReferencesList =
+  Array<DeleteAgentVaultServiceResponseServiceCase7VariableReferencesItem>;
+export interface DeleteAgentVaultServiceResponseServiceCase7 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: DeleteAgentVaultServiceResponseServiceCase7Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: DeleteAgentVaultServiceResponseServiceCase7AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: DeleteAgentVaultServiceResponseServiceCase7PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: DeleteAgentVaultServiceResponseServiceCase7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: DeleteAgentVaultServiceResponseServiceCase7Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | DeleteAgentVaultServiceResponseServiceCase7VariableReferencesList
+    | undefined;
+}
 export type DeleteAgentVaultServiceResponseService =
   | DeleteAgentVaultServiceResponseServiceCase0
   | DeleteAgentVaultServiceResponseServiceCase1
   | DeleteAgentVaultServiceResponseServiceCase2
   | DeleteAgentVaultServiceResponseServiceCase3
-  | DeleteAgentVaultServiceResponseServiceCase4;
+  | DeleteAgentVaultServiceResponseServiceCase4
+  | DeleteAgentVaultServiceResponseServiceCase5
+  | DeleteAgentVaultServiceResponseServiceCase6
+  | DeleteAgentVaultServiceResponseServiceCase7;
 export interface DeleteAgentVaultServiceResponse {
   service: DeleteAgentVaultServiceResponseService;
 }
@@ -76143,7 +78627,7 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0Type = "http";
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0AllowedMethodsItem =
   | "GET"
@@ -76411,7 +78895,7 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0PersonalValues | null;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -76523,7 +79007,7 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1Transport =
@@ -76731,7 +79215,7 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1PersonalValues | null;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -76843,7 +79327,7 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2Type = "postgres";
 /** How the proxy connects to the database. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2Tls =
@@ -76890,7 +79374,7 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2PersonalValues | null;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -76998,7 +79482,7 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3Type = "mysql";
 /** How the proxy connects to the database. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3Tls =
@@ -77045,7 +79529,7 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3PersonalValues | null;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -77153,7 +79637,7 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4Type = "ssh";
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4CredentialCase0Type =
   "basic";
@@ -77208,7 +79692,7 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4PersonalValues | null;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -77220,12 +79704,480 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4 
     | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4VariableReferencesList
     | undefined;
 }
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5HookMethodsList =
+  Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5HookPathsList =
+  Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5HookToolsList =
+  Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?:
+    | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5HookMethodsList
+    | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5HookToolsList | undefined;
+}
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsList =
+  Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5Type = "redis";
+/** How the proxy connects to the database. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5CredentialType = "basic";
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5CredentialMemberProvidedFieldsList =
+  Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5CredentialMemberProvidedFieldsItem>;
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5Credential {
+  type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5VariableReferencesList =
+  Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5VariableReferencesItem>;
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5Hook | null | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValues | null;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5VariableReferencesList
+    | undefined;
+}
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6HookMethodsList =
+  Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6HookPathsList =
+  Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6HookToolsList =
+  Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?:
+    | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6HookMethodsList
+    | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6HookToolsList | undefined;
+}
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsList =
+  Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6CredentialType = "basic";
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6CredentialMemberProvidedFieldsList =
+  Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6CredentialMemberProvidedFieldsItem>;
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6Credential {
+  type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6VariableReferencesList =
+  Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6VariableReferencesItem>;
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6Hook | null | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValues | null;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6VariableReferencesList
+    | undefined;
+}
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7HookMethodsList =
+  Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7HookPathsList =
+  Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7HookToolsList =
+  Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?:
+    | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7HookMethodsList
+    | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7HookToolsList | undefined;
+}
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsList =
+  Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7CredentialType = "basic";
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7CredentialMemberProvidedFieldsList =
+  Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7CredentialMemberProvidedFieldsItem>;
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7Credential {
+  type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7VariableReferencesList =
+  Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7VariableReferencesItem>;
+export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7Hook | null | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValues | null;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7VariableReferencesList
+    | undefined;
+}
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItem =
   | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0
   | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1
   | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2
   | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3
-  | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4;
+  | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4
+  | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5
+  | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6
+  | GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7;
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesList =
   Array<GetAgentVaultAccessBundleResponseAccessBundleServicesItem>;
 export interface GetAgentVaultAccessBundleResponseAccessBundle {
@@ -77427,21 +80379,24 @@ export interface GetAgentVaultHookRequest {
   /** The ID of the hook. */
   hookId: string;
 }
-/** The service's type: `http`, `mcp`, `postgres`, `mysql` or `ssh`. */
+/** The service's type: `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. */
 export type GetAgentVaultHookResponseHookUsedByItemType =
   | "http"
   | "mcp"
   | "postgres"
   | "mysql"
-  | "ssh";
+  | "ssh"
+  | "redis"
+  | "cockroachdb"
+  | "clickhouse";
 export interface GetAgentVaultHookResponseHookUsedByItem {
   /** The ID of the service. */
   id: string;
   /** The name of the service, unique in the Agent Vault project. */
   name: string;
-  /** The service's type: `http`, `mcp`, `postgres`, `mysql` or `ssh`. */
+  /** The service's type: `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. */
   type: GetAgentVaultHookResponseHookUsedByItemType;
-  /** The host pattern of the service. Null for a `postgres`, `mysql` or `ssh` service. */
+  /** The host pattern of the service. Null for a database or SSH service. */
   hostPattern: string | null;
 }
 /** The project's services that use the hook, by name. Set a service's hook on the service. */
@@ -77588,7 +80543,7 @@ export interface GetAgentVaultServiceResponseServiceCase0PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultServiceResponseServiceCase0PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultServiceResponseServiceCase0Type = "http";
 export type GetAgentVaultServiceResponseServiceCase0AllowedMethodsItem =
   | "GET"
@@ -77853,7 +80808,7 @@ export interface GetAgentVaultServiceResponseServiceCase0 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: GetAgentVaultServiceResponseServiceCase0PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultServiceResponseServiceCase0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -77970,7 +80925,7 @@ export interface GetAgentVaultServiceResponseServiceCase1PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultServiceResponseServiceCase1PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultServiceResponseServiceCase1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type GetAgentVaultServiceResponseServiceCase1Transport = "streamable-http" | "sse";
@@ -78175,7 +81130,7 @@ export interface GetAgentVaultServiceResponseServiceCase1 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: GetAgentVaultServiceResponseServiceCase1PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultServiceResponseServiceCase1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -78292,7 +81247,7 @@ export interface GetAgentVaultServiceResponseServiceCase2PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultServiceResponseServiceCase2PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultServiceResponseServiceCase2Type = "postgres";
 /** How the proxy connects to the database. */
 export type GetAgentVaultServiceResponseServiceCase2Tls =
@@ -78349,7 +81304,7 @@ export interface GetAgentVaultServiceResponseServiceCase2 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: GetAgentVaultServiceResponseServiceCase2PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultServiceResponseServiceCase2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -78462,7 +81417,7 @@ export interface GetAgentVaultServiceResponseServiceCase3PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultServiceResponseServiceCase3PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultServiceResponseServiceCase3Type = "mysql";
 /** How the proxy connects to the database. */
 export type GetAgentVaultServiceResponseServiceCase3Tls =
@@ -78519,7 +81474,7 @@ export interface GetAgentVaultServiceResponseServiceCase3 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: GetAgentVaultServiceResponseServiceCase3PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultServiceResponseServiceCase3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -78632,7 +81587,7 @@ export interface GetAgentVaultServiceResponseServiceCase4PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultServiceResponseServiceCase4PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultServiceResponseServiceCase4Type = "ssh";
 export type GetAgentVaultServiceResponseServiceCase4CredentialCase0Type = "basic";
 export type GetAgentVaultServiceResponseServiceCase4CredentialCase0MemberProvidedFieldsItem =
@@ -78695,7 +81650,7 @@ export interface GetAgentVaultServiceResponseServiceCase4 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: GetAgentVaultServiceResponseServiceCase4PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultServiceResponseServiceCase4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -78705,12 +81660,525 @@ export interface GetAgentVaultServiceResponseServiceCase4 {
   /** The global variables this service's username and password use. An SSH key uses none. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
   variableReferences?: GetAgentVaultServiceResponseServiceCase4VariableReferencesList | undefined;
 }
+export type GetAgentVaultServiceResponseServiceCase5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type GetAgentVaultServiceResponseServiceCase5HookMethodsList =
+  Array<GetAgentVaultServiceResponseServiceCase5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type GetAgentVaultServiceResponseServiceCase5HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type GetAgentVaultServiceResponseServiceCase5HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface GetAgentVaultServiceResponseServiceCase5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: GetAgentVaultServiceResponseServiceCase5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: GetAgentVaultServiceResponseServiceCase5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: GetAgentVaultServiceResponseServiceCase5HookToolsList | undefined;
+}
+export type GetAgentVaultServiceResponseServiceCase5AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type GetAgentVaultServiceResponseServiceCase5AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type GetAgentVaultServiceResponseServiceCase5DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type GetAgentVaultServiceResponseServiceCase5AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsList =
+  Array<GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface GetAgentVaultServiceResponseServiceCase5PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: GetAgentVaultServiceResponseServiceCase5PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type GetAgentVaultServiceResponseServiceCase5Type = "redis";
+/** How the proxy connects to the database. */
+export type GetAgentVaultServiceResponseServiceCase5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type GetAgentVaultServiceResponseServiceCase5CredentialType = "basic";
+export type GetAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type GetAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsList =
+  Array<GetAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsItem>;
+export interface GetAgentVaultServiceResponseServiceCase5Credential {
+  type: GetAgentVaultServiceResponseServiceCase5CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: GetAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type GetAgentVaultServiceResponseServiceCase5VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface GetAgentVaultServiceResponseServiceCase5VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: GetAgentVaultServiceResponseServiceCase5VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type GetAgentVaultServiceResponseServiceCase5VariableReferencesList =
+  Array<GetAgentVaultServiceResponseServiceCase5VariableReferencesItem>;
+export interface GetAgentVaultServiceResponseServiceCase5 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: GetAgentVaultServiceResponseServiceCase5Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: GetAgentVaultServiceResponseServiceCase5AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: GetAgentVaultServiceResponseServiceCase5PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: GetAgentVaultServiceResponseServiceCase5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: GetAgentVaultServiceResponseServiceCase5Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?: GetAgentVaultServiceResponseServiceCase5VariableReferencesList | undefined;
+}
+export type GetAgentVaultServiceResponseServiceCase6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type GetAgentVaultServiceResponseServiceCase6HookMethodsList =
+  Array<GetAgentVaultServiceResponseServiceCase6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type GetAgentVaultServiceResponseServiceCase6HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type GetAgentVaultServiceResponseServiceCase6HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface GetAgentVaultServiceResponseServiceCase6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: GetAgentVaultServiceResponseServiceCase6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: GetAgentVaultServiceResponseServiceCase6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: GetAgentVaultServiceResponseServiceCase6HookToolsList | undefined;
+}
+export type GetAgentVaultServiceResponseServiceCase6AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type GetAgentVaultServiceResponseServiceCase6AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type GetAgentVaultServiceResponseServiceCase6DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type GetAgentVaultServiceResponseServiceCase6AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsList =
+  Array<GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface GetAgentVaultServiceResponseServiceCase6PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: GetAgentVaultServiceResponseServiceCase6PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type GetAgentVaultServiceResponseServiceCase6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type GetAgentVaultServiceResponseServiceCase6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type GetAgentVaultServiceResponseServiceCase6CredentialType = "basic";
+export type GetAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type GetAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsList =
+  Array<GetAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsItem>;
+export interface GetAgentVaultServiceResponseServiceCase6Credential {
+  type: GetAgentVaultServiceResponseServiceCase6CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: GetAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type GetAgentVaultServiceResponseServiceCase6VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface GetAgentVaultServiceResponseServiceCase6VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: GetAgentVaultServiceResponseServiceCase6VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type GetAgentVaultServiceResponseServiceCase6VariableReferencesList =
+  Array<GetAgentVaultServiceResponseServiceCase6VariableReferencesItem>;
+export interface GetAgentVaultServiceResponseServiceCase6 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: GetAgentVaultServiceResponseServiceCase6Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: GetAgentVaultServiceResponseServiceCase6AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: GetAgentVaultServiceResponseServiceCase6PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: GetAgentVaultServiceResponseServiceCase6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: GetAgentVaultServiceResponseServiceCase6Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?: GetAgentVaultServiceResponseServiceCase6VariableReferencesList | undefined;
+}
+export type GetAgentVaultServiceResponseServiceCase7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type GetAgentVaultServiceResponseServiceCase7HookMethodsList =
+  Array<GetAgentVaultServiceResponseServiceCase7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type GetAgentVaultServiceResponseServiceCase7HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type GetAgentVaultServiceResponseServiceCase7HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface GetAgentVaultServiceResponseServiceCase7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: GetAgentVaultServiceResponseServiceCase7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: GetAgentVaultServiceResponseServiceCase7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: GetAgentVaultServiceResponseServiceCase7HookToolsList | undefined;
+}
+export type GetAgentVaultServiceResponseServiceCase7AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type GetAgentVaultServiceResponseServiceCase7AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type GetAgentVaultServiceResponseServiceCase7DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type GetAgentVaultServiceResponseServiceCase7AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsList =
+  Array<GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface GetAgentVaultServiceResponseServiceCase7PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: GetAgentVaultServiceResponseServiceCase7PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type GetAgentVaultServiceResponseServiceCase7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type GetAgentVaultServiceResponseServiceCase7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type GetAgentVaultServiceResponseServiceCase7CredentialType = "basic";
+export type GetAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type GetAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsList =
+  Array<GetAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsItem>;
+export interface GetAgentVaultServiceResponseServiceCase7Credential {
+  type: GetAgentVaultServiceResponseServiceCase7CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: GetAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type GetAgentVaultServiceResponseServiceCase7VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface GetAgentVaultServiceResponseServiceCase7VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: GetAgentVaultServiceResponseServiceCase7VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type GetAgentVaultServiceResponseServiceCase7VariableReferencesList =
+  Array<GetAgentVaultServiceResponseServiceCase7VariableReferencesItem>;
+export interface GetAgentVaultServiceResponseServiceCase7 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: GetAgentVaultServiceResponseServiceCase7Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: GetAgentVaultServiceResponseServiceCase7AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: GetAgentVaultServiceResponseServiceCase7PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: GetAgentVaultServiceResponseServiceCase7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: GetAgentVaultServiceResponseServiceCase7Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?: GetAgentVaultServiceResponseServiceCase7VariableReferencesList | undefined;
+}
 export type GetAgentVaultServiceResponseService =
   | GetAgentVaultServiceResponseServiceCase0
   | GetAgentVaultServiceResponseServiceCase1
   | GetAgentVaultServiceResponseServiceCase2
   | GetAgentVaultServiceResponseServiceCase3
-  | GetAgentVaultServiceResponseServiceCase4;
+  | GetAgentVaultServiceResponseServiceCase4
+  | GetAgentVaultServiceResponseServiceCase5
+  | GetAgentVaultServiceResponseServiceCase6
+  | GetAgentVaultServiceResponseServiceCase7;
 export interface GetAgentVaultServiceResponse {
   service: GetAgentVaultServiceResponseService;
 }
@@ -78785,7 +82253,10 @@ export type GetAgentVaultSessionResponseSessionServicesItemCase0Type =
   | "mcp"
   | "postgres"
   | "mysql"
-  | "ssh";
+  | "ssh"
+  | "redis"
+  | "cockroachdb"
+  | "clickhouse";
 export interface GetAgentVaultSessionResponseSessionServicesItemCase0 {
   /** The ID of the project service. */
   id: string;
@@ -78828,7 +82299,7 @@ export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case0Hook {
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: GetAgentVaultSessionResponseSessionServicesItemCase1Case0HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultSessionResponseSessionServicesItemCase1Case0Type = "http";
 export type GetAgentVaultSessionResponseSessionServicesItemCase1Case0AllowedMethodsItem =
   | "GET"
@@ -78949,7 +82420,7 @@ export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case0 {
   hook?: GetAgentVaultSessionResponseSessionServicesItemCase1Case0Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultSessionResponseSessionServicesItemCase1Case0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -78993,7 +82464,7 @@ export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case1Hook {
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: GetAgentVaultSessionResponseSessionServicesItemCase1Case1HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultSessionResponseSessionServicesItemCase1Case1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type GetAgentVaultSessionResponseSessionServicesItemCase1Case1Transport =
@@ -79079,7 +82550,7 @@ export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case1 {
   hook?: GetAgentVaultSessionResponseSessionServicesItemCase1Case1Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultSessionResponseSessionServicesItemCase1Case1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -79123,7 +82594,7 @@ export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case2Hook {
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: GetAgentVaultSessionResponseSessionServicesItemCase1Case2HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultSessionResponseSessionServicesItemCase1Case2Type = "postgres";
 /** How the proxy connects to the database. */
 export type GetAgentVaultSessionResponseSessionServicesItemCase1Case2Tls =
@@ -79143,7 +82614,7 @@ export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case2 {
   hook?: GetAgentVaultSessionResponseSessionServicesItemCase1Case2Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultSessionResponseSessionServicesItemCase1Case2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -79183,7 +82654,7 @@ export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case3Hook {
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: GetAgentVaultSessionResponseSessionServicesItemCase1Case3HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultSessionResponseSessionServicesItemCase1Case3Type = "mysql";
 /** How the proxy connects to the database. */
 export type GetAgentVaultSessionResponseSessionServicesItemCase1Case3Tls =
@@ -79203,7 +82674,7 @@ export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case3 {
   hook?: GetAgentVaultSessionResponseSessionServicesItemCase1Case3Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultSessionResponseSessionServicesItemCase1Case3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -79243,7 +82714,7 @@ export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case4Hook {
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: GetAgentVaultSessionResponseSessionServicesItemCase1Case4HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultSessionResponseSessionServicesItemCase1Case4Type = "ssh";
 export type GetAgentVaultSessionResponseSessionServicesItemCase1Case4CredentialCase0Type = "basic";
 export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case4CredentialCase0 {
@@ -79270,7 +82741,7 @@ export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case4 {
   hook?: GetAgentVaultSessionResponseSessionServicesItemCase1Case4Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultSessionResponseSessionServicesItemCase1Case4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -79278,12 +82749,195 @@ export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case4 {
   port: number;
   credential: GetAgentVaultSessionResponseSessionServicesItemCase1Case4Credential;
 }
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case5HookMethodsList =
+  Array<GetAgentVaultSessionResponseSessionServicesItemCase1Case5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case5HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case5HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: GetAgentVaultSessionResponseSessionServicesItemCase1Case5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: GetAgentVaultSessionResponseSessionServicesItemCase1Case5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: GetAgentVaultSessionResponseSessionServicesItemCase1Case5HookToolsList | undefined;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case5Type = "redis";
+/** How the proxy connects to the database. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case5CredentialType = "basic";
+export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case5Credential {
+  type: GetAgentVaultSessionResponseSessionServicesItemCase1Case5CredentialType;
+}
+export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case5 {
+  /** The ID of the service sent with this session. */
+  id: string;
+  /** The name the service was sent with, or its first host if it was sent without one. Shown in session logs and in the proxy's error messages. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: GetAgentVaultSessionResponseSessionServicesItemCase1Case5Hook | null | undefined;
+  /** Whether the service was sent with this session (true) or is a service from the project (false). */
+  isInline: boolean;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: GetAgentVaultSessionResponseSessionServicesItemCase1Case5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: GetAgentVaultSessionResponseSessionServicesItemCase1Case5Credential;
+}
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case6HookMethodsList =
+  Array<GetAgentVaultSessionResponseSessionServicesItemCase1Case6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case6HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case6HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: GetAgentVaultSessionResponseSessionServicesItemCase1Case6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: GetAgentVaultSessionResponseSessionServicesItemCase1Case6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: GetAgentVaultSessionResponseSessionServicesItemCase1Case6HookToolsList | undefined;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case6CredentialType = "basic";
+export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case6Credential {
+  type: GetAgentVaultSessionResponseSessionServicesItemCase1Case6CredentialType;
+}
+export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case6 {
+  /** The ID of the service sent with this session. */
+  id: string;
+  /** The name the service was sent with, or its first host if it was sent without one. Shown in session logs and in the proxy's error messages. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: GetAgentVaultSessionResponseSessionServicesItemCase1Case6Hook | null | undefined;
+  /** Whether the service was sent with this session (true) or is a service from the project (false). */
+  isInline: boolean;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: GetAgentVaultSessionResponseSessionServicesItemCase1Case6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: GetAgentVaultSessionResponseSessionServicesItemCase1Case6Credential;
+}
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case7HookMethodsList =
+  Array<GetAgentVaultSessionResponseSessionServicesItemCase1Case7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case7HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case7HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: GetAgentVaultSessionResponseSessionServicesItemCase1Case7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: GetAgentVaultSessionResponseSessionServicesItemCase1Case7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: GetAgentVaultSessionResponseSessionServicesItemCase1Case7HookToolsList | undefined;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type GetAgentVaultSessionResponseSessionServicesItemCase1Case7CredentialType = "basic";
+export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case7Credential {
+  type: GetAgentVaultSessionResponseSessionServicesItemCase1Case7CredentialType;
+}
+export interface GetAgentVaultSessionResponseSessionServicesItemCase1Case7 {
+  /** The ID of the service sent with this session. */
+  id: string;
+  /** The name the service was sent with, or its first host if it was sent without one. Shown in session logs and in the proxy's error messages. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: GetAgentVaultSessionResponseSessionServicesItemCase1Case7Hook | null | undefined;
+  /** Whether the service was sent with this session (true) or is a service from the project (false). */
+  isInline: boolean;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: GetAgentVaultSessionResponseSessionServicesItemCase1Case7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: GetAgentVaultSessionResponseSessionServicesItemCase1Case7Credential;
+}
 export type GetAgentVaultSessionResponseSessionServicesItemCase1 =
   | GetAgentVaultSessionResponseSessionServicesItemCase1Case0
   | GetAgentVaultSessionResponseSessionServicesItemCase1Case1
   | GetAgentVaultSessionResponseSessionServicesItemCase1Case2
   | GetAgentVaultSessionResponseSessionServicesItemCase1Case3
-  | GetAgentVaultSessionResponseSessionServicesItemCase1Case4;
+  | GetAgentVaultSessionResponseSessionServicesItemCase1Case4
+  | GetAgentVaultSessionResponseSessionServicesItemCase1Case5
+  | GetAgentVaultSessionResponseSessionServicesItemCase1Case6
+  | GetAgentVaultSessionResponseSessionServicesItemCase1Case7;
 export type GetAgentVaultSessionResponseSessionServicesItem =
   | GetAgentVaultSessionResponseSessionServicesItemCase0
   | GetAgentVaultSessionResponseSessionServicesItemCase1;
@@ -121254,17 +124908,20 @@ export interface ListAgentVaultAccessBundlesRequest {
 }
 /** Every host pattern the access bundle's services cover. */
 export type ListAgentVaultAccessBundlesResponseAccessBundlesItemHostPatternsList = Array<string>;
-/** The type of the service: `postgres`, `mysql`, or `ssh`. */
+/** The type of the service: `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. */
 export type ListAgentVaultAccessBundlesResponseAccessBundlesItemNativeServicesItemType =
   | "http"
   | "mcp"
   | "postgres"
   | "mysql"
-  | "ssh";
+  | "ssh"
+  | "redis"
+  | "cockroachdb"
+  | "clickhouse";
 export interface ListAgentVaultAccessBundlesResponseAccessBundlesItemNativeServicesItem {
   /** The name of the service. */
   name: string;
-  /** The type of the service: `postgres`, `mysql`, or `ssh`. */
+  /** The type of the service: `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. */
   type: ListAgentVaultAccessBundlesResponseAccessBundlesItemNativeServicesItemType;
 }
 /** The access bundle's database and SSH services, by name. They cover no host pattern, so `hostPatterns` leaves them out. */
@@ -121369,21 +125026,24 @@ export interface ListAgentVaultHooksRequest {
   /** How many hooks to skip. */
   offset?: number | undefined;
 }
-/** The service's type: `http`, `mcp`, `postgres`, `mysql` or `ssh`. */
+/** The service's type: `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. */
 export type ListAgentVaultHooksResponseHooksItemUsedByItemType =
   | "http"
   | "mcp"
   | "postgres"
   | "mysql"
-  | "ssh";
+  | "ssh"
+  | "redis"
+  | "cockroachdb"
+  | "clickhouse";
 export interface ListAgentVaultHooksResponseHooksItemUsedByItem {
   /** The ID of the service. */
   id: string;
   /** The name of the service, unique in the Agent Vault project. */
   name: string;
-  /** The service's type: `http`, `mcp`, `postgres`, `mysql` or `ssh`. */
+  /** The service's type: `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. */
   type: ListAgentVaultHooksResponseHooksItemUsedByItemType;
-  /** The host pattern of the service. Null for a `postgres`, `mysql` or `ssh` service. */
+  /** The host pattern of the service. Null for a database or SSH service. */
   hostPattern: string | null;
 }
 /** The project's services that use the hook, by name. Set a service's hook on the service. */
@@ -121863,7 +125523,7 @@ export interface ListAgentVaultServicesResponseServicesItemCase0PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: ListAgentVaultServicesResponseServicesItemCase0PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type ListAgentVaultServicesResponseServicesItemCase0Type = "http";
 export type ListAgentVaultServicesResponseServicesItemCase0AllowedMethodsItem =
   | "GET"
@@ -122132,7 +125792,7 @@ export interface ListAgentVaultServicesResponseServicesItemCase0 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: ListAgentVaultServicesResponseServicesItemCase0PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: ListAgentVaultServicesResponseServicesItemCase0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -122256,7 +125916,7 @@ export interface ListAgentVaultServicesResponseServicesItemCase1PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: ListAgentVaultServicesResponseServicesItemCase1PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type ListAgentVaultServicesResponseServicesItemCase1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type ListAgentVaultServicesResponseServicesItemCase1Transport = "streamable-http" | "sse";
@@ -122465,7 +126125,7 @@ export interface ListAgentVaultServicesResponseServicesItemCase1 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: ListAgentVaultServicesResponseServicesItemCase1PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: ListAgentVaultServicesResponseServicesItemCase1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -122589,7 +126249,7 @@ export interface ListAgentVaultServicesResponseServicesItemCase2PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: ListAgentVaultServicesResponseServicesItemCase2PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type ListAgentVaultServicesResponseServicesItemCase2Type = "postgres";
 /** How the proxy connects to the database. */
 export type ListAgentVaultServicesResponseServicesItemCase2Tls =
@@ -122646,7 +126306,7 @@ export interface ListAgentVaultServicesResponseServicesItemCase2 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: ListAgentVaultServicesResponseServicesItemCase2PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: ListAgentVaultServicesResponseServicesItemCase2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -122766,7 +126426,7 @@ export interface ListAgentVaultServicesResponseServicesItemCase3PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: ListAgentVaultServicesResponseServicesItemCase3PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type ListAgentVaultServicesResponseServicesItemCase3Type = "mysql";
 /** How the proxy connects to the database. */
 export type ListAgentVaultServicesResponseServicesItemCase3Tls =
@@ -122823,7 +126483,7 @@ export interface ListAgentVaultServicesResponseServicesItemCase3 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: ListAgentVaultServicesResponseServicesItemCase3PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: ListAgentVaultServicesResponseServicesItemCase3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -122943,7 +126603,7 @@ export interface ListAgentVaultServicesResponseServicesItemCase4PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: ListAgentVaultServicesResponseServicesItemCase4PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type ListAgentVaultServicesResponseServicesItemCase4Type = "ssh";
 export type ListAgentVaultServicesResponseServicesItemCase4CredentialCase0Type = "basic";
 export type ListAgentVaultServicesResponseServicesItemCase4CredentialCase0MemberProvidedFieldsItem =
@@ -123006,7 +126666,7 @@ export interface ListAgentVaultServicesResponseServicesItemCase4 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: ListAgentVaultServicesResponseServicesItemCase4PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: ListAgentVaultServicesResponseServicesItemCase4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -123018,12 +126678,546 @@ export interface ListAgentVaultServicesResponseServicesItemCase4 {
     | ListAgentVaultServicesResponseServicesItemCase4VariableReferencesList
     | undefined;
 }
+export type ListAgentVaultServicesResponseServicesItemCase5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type ListAgentVaultServicesResponseServicesItemCase5HookMethodsList =
+  Array<ListAgentVaultServicesResponseServicesItemCase5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type ListAgentVaultServicesResponseServicesItemCase5HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type ListAgentVaultServicesResponseServicesItemCase5HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface ListAgentVaultServicesResponseServicesItemCase5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: ListAgentVaultServicesResponseServicesItemCase5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: ListAgentVaultServicesResponseServicesItemCase5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: ListAgentVaultServicesResponseServicesItemCase5HookToolsList | undefined;
+}
+export type ListAgentVaultServicesResponseServicesItemCase5AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type ListAgentVaultServicesResponseServicesItemCase5AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type ListAgentVaultServicesResponseServicesItemCase5DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type ListAgentVaultServicesResponseServicesItemCase5AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. Left out when a machine identity lists services on a user's behalf. */
+export type ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field, and left out when a machine identity lists services on a user's behalf. */
+export interface ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. Left out when a machine identity lists services on a user's behalf. */
+  variableReferences?:
+    | ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemVariableReferencesList
+    | undefined;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field, and left out when a machine identity lists services on a user's behalf. */
+  oauth?:
+    | ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItemOauth
+    | null
+    | undefined;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsList =
+  Array<ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface ListAgentVaultServicesResponseServicesItemCase5PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: ListAgentVaultServicesResponseServicesItemCase5PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type ListAgentVaultServicesResponseServicesItemCase5Type = "redis";
+/** How the proxy connects to the database. */
+export type ListAgentVaultServicesResponseServicesItemCase5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type ListAgentVaultServicesResponseServicesItemCase5CredentialType = "basic";
+export type ListAgentVaultServicesResponseServicesItemCase5CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type ListAgentVaultServicesResponseServicesItemCase5CredentialMemberProvidedFieldsList =
+  Array<ListAgentVaultServicesResponseServicesItemCase5CredentialMemberProvidedFieldsItem>;
+export interface ListAgentVaultServicesResponseServicesItemCase5Credential {
+  type: ListAgentVaultServicesResponseServicesItemCase5CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: ListAgentVaultServicesResponseServicesItemCase5CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type ListAgentVaultServicesResponseServicesItemCase5VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface ListAgentVaultServicesResponseServicesItemCase5VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: ListAgentVaultServicesResponseServicesItemCase5VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type ListAgentVaultServicesResponseServicesItemCase5VariableReferencesList =
+  Array<ListAgentVaultServicesResponseServicesItemCase5VariableReferencesItem>;
+export interface ListAgentVaultServicesResponseServicesItemCase5 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: ListAgentVaultServicesResponseServicesItemCase5Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: ListAgentVaultServicesResponseServicesItemCase5AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: ListAgentVaultServicesResponseServicesItemCase5PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: ListAgentVaultServicesResponseServicesItemCase5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: ListAgentVaultServicesResponseServicesItemCase5Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | ListAgentVaultServicesResponseServicesItemCase5VariableReferencesList
+    | undefined;
+}
+export type ListAgentVaultServicesResponseServicesItemCase6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type ListAgentVaultServicesResponseServicesItemCase6HookMethodsList =
+  Array<ListAgentVaultServicesResponseServicesItemCase6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type ListAgentVaultServicesResponseServicesItemCase6HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type ListAgentVaultServicesResponseServicesItemCase6HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface ListAgentVaultServicesResponseServicesItemCase6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: ListAgentVaultServicesResponseServicesItemCase6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: ListAgentVaultServicesResponseServicesItemCase6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: ListAgentVaultServicesResponseServicesItemCase6HookToolsList | undefined;
+}
+export type ListAgentVaultServicesResponseServicesItemCase6AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type ListAgentVaultServicesResponseServicesItemCase6AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type ListAgentVaultServicesResponseServicesItemCase6DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type ListAgentVaultServicesResponseServicesItemCase6AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. Left out when a machine identity lists services on a user's behalf. */
+export type ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field, and left out when a machine identity lists services on a user's behalf. */
+export interface ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. Left out when a machine identity lists services on a user's behalf. */
+  variableReferences?:
+    | ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemVariableReferencesList
+    | undefined;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field, and left out when a machine identity lists services on a user's behalf. */
+  oauth?:
+    | ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItemOauth
+    | null
+    | undefined;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsList =
+  Array<ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface ListAgentVaultServicesResponseServicesItemCase6PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: ListAgentVaultServicesResponseServicesItemCase6PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type ListAgentVaultServicesResponseServicesItemCase6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type ListAgentVaultServicesResponseServicesItemCase6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type ListAgentVaultServicesResponseServicesItemCase6CredentialType = "basic";
+export type ListAgentVaultServicesResponseServicesItemCase6CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type ListAgentVaultServicesResponseServicesItemCase6CredentialMemberProvidedFieldsList =
+  Array<ListAgentVaultServicesResponseServicesItemCase6CredentialMemberProvidedFieldsItem>;
+export interface ListAgentVaultServicesResponseServicesItemCase6Credential {
+  type: ListAgentVaultServicesResponseServicesItemCase6CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: ListAgentVaultServicesResponseServicesItemCase6CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type ListAgentVaultServicesResponseServicesItemCase6VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface ListAgentVaultServicesResponseServicesItemCase6VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: ListAgentVaultServicesResponseServicesItemCase6VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type ListAgentVaultServicesResponseServicesItemCase6VariableReferencesList =
+  Array<ListAgentVaultServicesResponseServicesItemCase6VariableReferencesItem>;
+export interface ListAgentVaultServicesResponseServicesItemCase6 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: ListAgentVaultServicesResponseServicesItemCase6Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: ListAgentVaultServicesResponseServicesItemCase6AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: ListAgentVaultServicesResponseServicesItemCase6PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: ListAgentVaultServicesResponseServicesItemCase6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: ListAgentVaultServicesResponseServicesItemCase6Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | ListAgentVaultServicesResponseServicesItemCase6VariableReferencesList
+    | undefined;
+}
+export type ListAgentVaultServicesResponseServicesItemCase7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type ListAgentVaultServicesResponseServicesItemCase7HookMethodsList =
+  Array<ListAgentVaultServicesResponseServicesItemCase7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type ListAgentVaultServicesResponseServicesItemCase7HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type ListAgentVaultServicesResponseServicesItemCase7HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface ListAgentVaultServicesResponseServicesItemCase7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: ListAgentVaultServicesResponseServicesItemCase7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: ListAgentVaultServicesResponseServicesItemCase7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: ListAgentVaultServicesResponseServicesItemCase7HookToolsList | undefined;
+}
+export type ListAgentVaultServicesResponseServicesItemCase7AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type ListAgentVaultServicesResponseServicesItemCase7AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type ListAgentVaultServicesResponseServicesItemCase7DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type ListAgentVaultServicesResponseServicesItemCase7AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. Left out when a machine identity lists services on a user's behalf. */
+export type ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field, and left out when a machine identity lists services on a user's behalf. */
+export interface ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. Left out when a machine identity lists services on a user's behalf. */
+  variableReferences?:
+    | ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemVariableReferencesList
+    | undefined;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field, and left out when a machine identity lists services on a user's behalf. */
+  oauth?:
+    | ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItemOauth
+    | null
+    | undefined;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsList =
+  Array<ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface ListAgentVaultServicesResponseServicesItemCase7PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: ListAgentVaultServicesResponseServicesItemCase7PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type ListAgentVaultServicesResponseServicesItemCase7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type ListAgentVaultServicesResponseServicesItemCase7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type ListAgentVaultServicesResponseServicesItemCase7CredentialType = "basic";
+export type ListAgentVaultServicesResponseServicesItemCase7CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type ListAgentVaultServicesResponseServicesItemCase7CredentialMemberProvidedFieldsList =
+  Array<ListAgentVaultServicesResponseServicesItemCase7CredentialMemberProvidedFieldsItem>;
+export interface ListAgentVaultServicesResponseServicesItemCase7Credential {
+  type: ListAgentVaultServicesResponseServicesItemCase7CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: ListAgentVaultServicesResponseServicesItemCase7CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type ListAgentVaultServicesResponseServicesItemCase7VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface ListAgentVaultServicesResponseServicesItemCase7VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: ListAgentVaultServicesResponseServicesItemCase7VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type ListAgentVaultServicesResponseServicesItemCase7VariableReferencesList =
+  Array<ListAgentVaultServicesResponseServicesItemCase7VariableReferencesItem>;
+export interface ListAgentVaultServicesResponseServicesItemCase7 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: ListAgentVaultServicesResponseServicesItemCase7Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: ListAgentVaultServicesResponseServicesItemCase7AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: ListAgentVaultServicesResponseServicesItemCase7PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: ListAgentVaultServicesResponseServicesItemCase7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: ListAgentVaultServicesResponseServicesItemCase7Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | ListAgentVaultServicesResponseServicesItemCase7VariableReferencesList
+    | undefined;
+}
 export type ListAgentVaultServicesResponseServicesItem =
   | ListAgentVaultServicesResponseServicesItemCase0
   | ListAgentVaultServicesResponseServicesItemCase1
   | ListAgentVaultServicesResponseServicesItemCase2
   | ListAgentVaultServicesResponseServicesItemCase3
-  | ListAgentVaultServicesResponseServicesItemCase4;
+  | ListAgentVaultServicesResponseServicesItemCase4
+  | ListAgentVaultServicesResponseServicesItemCase5
+  | ListAgentVaultServicesResponseServicesItemCase6
+  | ListAgentVaultServicesResponseServicesItemCase7;
 export type ListAgentVaultServicesResponseServicesList =
   Array<ListAgentVaultServicesResponseServicesItem>;
 export interface ListAgentVaultServicesResponse {
@@ -123165,7 +127359,10 @@ export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase0Type =
   | "mcp"
   | "postgres"
   | "mysql"
-  | "ssh";
+  | "ssh"
+  | "redis"
+  | "cockroachdb"
+  | "clickhouse";
 export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase0 {
   /** The ID of the project service. */
   id: string;
@@ -123212,7 +127409,7 @@ export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case0HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case0Type = "http";
 export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case0AllowedMethodsItem =
   | "GET"
@@ -123336,7 +127533,7 @@ export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case
   hook?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case0Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -123384,7 +127581,7 @@ export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case1HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case1Transport =
@@ -123472,7 +127669,7 @@ export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case
   hook?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case1Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -123520,7 +127717,7 @@ export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case2HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case2Type = "postgres";
 /** How the proxy connects to the database. */
 export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case2Tls =
@@ -123541,7 +127738,7 @@ export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case
   hook?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case2Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -123585,7 +127782,7 @@ export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case3HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case3Type = "mysql";
 /** How the proxy connects to the database. */
 export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case3Tls =
@@ -123606,7 +127803,7 @@ export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case
   hook?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case3Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -123650,7 +127847,7 @@ export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case4HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case4Type = "ssh";
 export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case4CredentialCase0Type =
   "basic";
@@ -123678,7 +127875,7 @@ export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case
   hook?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case4Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -123686,12 +127883,210 @@ export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case
   port: number;
   credential: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case4Credential;
 }
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5HookMethodsList =
+  Array<ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5HookPathsList =
+  Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5HookToolsList =
+  Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?:
+    | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5HookMethodsList
+    | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5HookToolsList | undefined;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5Type = "redis";
+/** How the proxy connects to the database. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5CredentialType =
+  "basic";
+export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5Credential {
+  type: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5CredentialType;
+}
+export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5 {
+  /** The ID of the service sent with this session. */
+  id: string;
+  /** The name the service was sent with, or its first host if it was sent without one. Shown in session logs and in the proxy's error messages. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5Hook | null | undefined;
+  /** Whether the service was sent with this session (true) or is a service from the project (false). */
+  isInline: boolean;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5Credential;
+}
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6HookMethodsList =
+  Array<ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6HookPathsList =
+  Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6HookToolsList =
+  Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?:
+    | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6HookMethodsList
+    | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6HookToolsList | undefined;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6CredentialType =
+  "basic";
+export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6Credential {
+  type: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6CredentialType;
+}
+export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6 {
+  /** The ID of the service sent with this session. */
+  id: string;
+  /** The name the service was sent with, or its first host if it was sent without one. Shown in session logs and in the proxy's error messages. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6Hook | null | undefined;
+  /** Whether the service was sent with this session (true) or is a service from the project (false). */
+  isInline: boolean;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6Credential;
+}
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7HookMethodsList =
+  Array<ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7HookPathsList =
+  Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7HookToolsList =
+  Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?:
+    | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7HookMethodsList
+    | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7HookToolsList | undefined;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7CredentialType =
+  "basic";
+export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7Credential {
+  type: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7CredentialType;
+}
+export interface ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7 {
+  /** The ID of the service sent with this session. */
+  id: string;
+  /** The name the service was sent with, or its first host if it was sent without one. Shown in session logs and in the proxy's error messages. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7Hook | null | undefined;
+  /** Whether the service was sent with this session (true) or is a service from the project (false). */
+  isInline: boolean;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7Credential;
+}
 export type ListAgentVaultSessionsResponseSessionsItemServicesItemCase1 =
   | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case0
   | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case1
   | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case2
   | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case3
-  | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case4;
+  | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case4
+  | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case5
+  | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case6
+  | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1Case7;
 export type ListAgentVaultSessionsResponseSessionsItemServicesItem =
   | ListAgentVaultSessionsResponseSessionsItemServicesItemCase0
   | ListAgentVaultSessionsResponseSessionsItemServicesItemCase1;
@@ -123801,13 +128196,16 @@ export interface ListAgentVaultSessionServicesResponseSession {
   /** The name of the session's access bundle, or null if its owner can no longer reach one. */
   accessBundle: string | null;
 }
-/** http for an HTTP API, mcp for a remote MCP server, or postgres, mysql or ssh for a database or SSH server the agent reaches with `infisical agent-vault connect`. */
+/** http for an HTTP API, mcp for a remote MCP server, or postgres, mysql, cockroachdb, clickhouse, redis or ssh for a database or SSH server the agent reaches with `infisical agent-vault connect`. */
 export type ListAgentVaultSessionServicesResponseServicesItemType =
   | "http"
   | "mcp"
   | "postgres"
   | "mysql"
-  | "ssh";
+  | "ssh"
+  | "redis"
+  | "cockroachdb"
+  | "clickhouse";
 /** The host patterns the service covers, as an admin wrote them. Empty for a database or SSH service. */
 export type ListAgentVaultSessionServicesResponseServicesItemHostsList = Array<string>;
 /** ready, or needs-personal-values if the session's owner, or the user it was started on behalf of, hasn't set every personal value the service needs or connected their account. The proxy refuses requests to the service until they do. */
@@ -123858,7 +128256,7 @@ export interface ListAgentVaultSessionServicesResponseServicesItem {
   name: string;
   /** What the service is for, as an admin wrote it, or null if it has no description. */
   description: string | null;
-  /** http for an HTTP API, mcp for a remote MCP server, or postgres, mysql or ssh for a database or SSH server the agent reaches with `infisical agent-vault connect`. */
+  /** http for an HTTP API, mcp for a remote MCP server, or postgres, mysql, cockroachdb, clickhouse, redis or ssh for a database or SSH server the agent reaches with `infisical agent-vault connect`. */
   type: ListAgentVaultSessionServicesResponseServicesItemType;
   /** The host patterns the service covers, as an admin wrote them. Empty for a database or SSH service. */
   hosts: ListAgentVaultSessionServicesResponseServicesItemHostsList;
@@ -168435,7 +172833,7 @@ export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase0Personal
   /** Each value the service requires from you, and whether you have set it. */
   fields: RemoveAgentVaultAccessBundleServiceResponseServiceCase0PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type RemoveAgentVaultAccessBundleServiceResponseServiceCase0Type = "http";
 export type RemoveAgentVaultAccessBundleServiceResponseServiceCase0AllowedMethodsItem =
   | "GET"
@@ -168711,7 +173109,7 @@ export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase0 {
     | RemoveAgentVaultAccessBundleServiceResponseServiceCase0PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: RemoveAgentVaultAccessBundleServiceResponseServiceCase0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -168830,7 +173228,7 @@ export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase1Personal
   /** Each value the service requires from you, and whether you have set it. */
   fields: RemoveAgentVaultAccessBundleServiceResponseServiceCase1PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type RemoveAgentVaultAccessBundleServiceResponseServiceCase1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type RemoveAgentVaultAccessBundleServiceResponseServiceCase1Transport =
@@ -169046,7 +173444,7 @@ export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase1 {
     | RemoveAgentVaultAccessBundleServiceResponseServiceCase1PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: RemoveAgentVaultAccessBundleServiceResponseServiceCase1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -169165,7 +173563,7 @@ export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase2Personal
   /** Each value the service requires from you, and whether you have set it. */
   fields: RemoveAgentVaultAccessBundleServiceResponseServiceCase2PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type RemoveAgentVaultAccessBundleServiceResponseServiceCase2Type = "postgres";
 /** How the proxy connects to the database. */
 export type RemoveAgentVaultAccessBundleServiceResponseServiceCase2Tls =
@@ -169225,7 +173623,7 @@ export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase2 {
     | RemoveAgentVaultAccessBundleServiceResponseServiceCase2PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: RemoveAgentVaultAccessBundleServiceResponseServiceCase2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -169340,7 +173738,7 @@ export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase3Personal
   /** Each value the service requires from you, and whether you have set it. */
   fields: RemoveAgentVaultAccessBundleServiceResponseServiceCase3PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type RemoveAgentVaultAccessBundleServiceResponseServiceCase3Type = "mysql";
 /** How the proxy connects to the database. */
 export type RemoveAgentVaultAccessBundleServiceResponseServiceCase3Tls =
@@ -169400,7 +173798,7 @@ export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase3 {
     | RemoveAgentVaultAccessBundleServiceResponseServiceCase3PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: RemoveAgentVaultAccessBundleServiceResponseServiceCase3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -169515,7 +173913,7 @@ export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase4Personal
   /** Each value the service requires from you, and whether you have set it. */
   fields: RemoveAgentVaultAccessBundleServiceResponseServiceCase4PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type RemoveAgentVaultAccessBundleServiceResponseServiceCase4Type = "ssh";
 export type RemoveAgentVaultAccessBundleServiceResponseServiceCase4CredentialCase0Type = "basic";
 export type RemoveAgentVaultAccessBundleServiceResponseServiceCase4CredentialCase0MemberProvidedFieldsItem =
@@ -169581,7 +173979,7 @@ export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase4 {
     | RemoveAgentVaultAccessBundleServiceResponseServiceCase4PersonalValues
     | null
     | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: RemoveAgentVaultAccessBundleServiceResponseServiceCase4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -169593,12 +173991,540 @@ export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase4 {
     | RemoveAgentVaultAccessBundleServiceResponseServiceCase4VariableReferencesList
     | undefined;
 }
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5HookMethodsList =
+  Array<RemoveAgentVaultAccessBundleServiceResponseServiceCase5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: RemoveAgentVaultAccessBundleServiceResponseServiceCase5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: RemoveAgentVaultAccessBundleServiceResponseServiceCase5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: RemoveAgentVaultAccessBundleServiceResponseServiceCase5HookToolsList | undefined;
+}
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsList =
+  Array<RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5Type = "redis";
+/** How the proxy connects to the database. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5CredentialType = "basic";
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5CredentialMemberProvidedFieldsList =
+  Array<RemoveAgentVaultAccessBundleServiceResponseServiceCase5CredentialMemberProvidedFieldsItem>;
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase5Credential {
+  type: RemoveAgentVaultAccessBundleServiceResponseServiceCase5CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: RemoveAgentVaultAccessBundleServiceResponseServiceCase5CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase5VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: RemoveAgentVaultAccessBundleServiceResponseServiceCase5VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase5VariableReferencesList =
+  Array<RemoveAgentVaultAccessBundleServiceResponseServiceCase5VariableReferencesItem>;
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase5 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: RemoveAgentVaultAccessBundleServiceResponseServiceCase5Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: RemoveAgentVaultAccessBundleServiceResponseServiceCase5AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?:
+    | RemoveAgentVaultAccessBundleServiceResponseServiceCase5PersonalValues
+    | null
+    | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: RemoveAgentVaultAccessBundleServiceResponseServiceCase5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: RemoveAgentVaultAccessBundleServiceResponseServiceCase5Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | RemoveAgentVaultAccessBundleServiceResponseServiceCase5VariableReferencesList
+    | undefined;
+}
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6HookMethodsList =
+  Array<RemoveAgentVaultAccessBundleServiceResponseServiceCase6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: RemoveAgentVaultAccessBundleServiceResponseServiceCase6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: RemoveAgentVaultAccessBundleServiceResponseServiceCase6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: RemoveAgentVaultAccessBundleServiceResponseServiceCase6HookToolsList | undefined;
+}
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsList =
+  Array<RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6CredentialType = "basic";
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6CredentialMemberProvidedFieldsList =
+  Array<RemoveAgentVaultAccessBundleServiceResponseServiceCase6CredentialMemberProvidedFieldsItem>;
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase6Credential {
+  type: RemoveAgentVaultAccessBundleServiceResponseServiceCase6CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: RemoveAgentVaultAccessBundleServiceResponseServiceCase6CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase6VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: RemoveAgentVaultAccessBundleServiceResponseServiceCase6VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase6VariableReferencesList =
+  Array<RemoveAgentVaultAccessBundleServiceResponseServiceCase6VariableReferencesItem>;
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase6 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: RemoveAgentVaultAccessBundleServiceResponseServiceCase6Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: RemoveAgentVaultAccessBundleServiceResponseServiceCase6AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?:
+    | RemoveAgentVaultAccessBundleServiceResponseServiceCase6PersonalValues
+    | null
+    | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: RemoveAgentVaultAccessBundleServiceResponseServiceCase6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: RemoveAgentVaultAccessBundleServiceResponseServiceCase6Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | RemoveAgentVaultAccessBundleServiceResponseServiceCase6VariableReferencesList
+    | undefined;
+}
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7HookMethodsList =
+  Array<RemoveAgentVaultAccessBundleServiceResponseServiceCase7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: RemoveAgentVaultAccessBundleServiceResponseServiceCase7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: RemoveAgentVaultAccessBundleServiceResponseServiceCase7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: RemoveAgentVaultAccessBundleServiceResponseServiceCase7HookToolsList | undefined;
+}
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsList =
+  Array<RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7CredentialType = "basic";
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7CredentialMemberProvidedFieldsList =
+  Array<RemoveAgentVaultAccessBundleServiceResponseServiceCase7CredentialMemberProvidedFieldsItem>;
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase7Credential {
+  type: RemoveAgentVaultAccessBundleServiceResponseServiceCase7CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: RemoveAgentVaultAccessBundleServiceResponseServiceCase7CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase7VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: RemoveAgentVaultAccessBundleServiceResponseServiceCase7VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type RemoveAgentVaultAccessBundleServiceResponseServiceCase7VariableReferencesList =
+  Array<RemoveAgentVaultAccessBundleServiceResponseServiceCase7VariableReferencesItem>;
+export interface RemoveAgentVaultAccessBundleServiceResponseServiceCase7 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: RemoveAgentVaultAccessBundleServiceResponseServiceCase7Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: RemoveAgentVaultAccessBundleServiceResponseServiceCase7AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?:
+    | RemoveAgentVaultAccessBundleServiceResponseServiceCase7PersonalValues
+    | null
+    | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: RemoveAgentVaultAccessBundleServiceResponseServiceCase7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: RemoveAgentVaultAccessBundleServiceResponseServiceCase7Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | RemoveAgentVaultAccessBundleServiceResponseServiceCase7VariableReferencesList
+    | undefined;
+}
 export type RemoveAgentVaultAccessBundleServiceResponseService =
   | RemoveAgentVaultAccessBundleServiceResponseServiceCase0
   | RemoveAgentVaultAccessBundleServiceResponseServiceCase1
   | RemoveAgentVaultAccessBundleServiceResponseServiceCase2
   | RemoveAgentVaultAccessBundleServiceResponseServiceCase3
-  | RemoveAgentVaultAccessBundleServiceResponseServiceCase4;
+  | RemoveAgentVaultAccessBundleServiceResponseServiceCase4
+  | RemoveAgentVaultAccessBundleServiceResponseServiceCase5
+  | RemoveAgentVaultAccessBundleServiceResponseServiceCase6
+  | RemoveAgentVaultAccessBundleServiceResponseServiceCase7;
 export interface RemoveAgentVaultAccessBundleServiceResponse {
   service: RemoveAgentVaultAccessBundleServiceResponseService;
 }
@@ -192299,21 +197225,24 @@ export interface UpdateAgentVaultHookRequest {
   /** A new key for the proxy to sign each check with. 32 to 512 printable ASCII characters with no spaces, used exactly as given. Leave it out to keep the saved one. Never returned once saved. */
   secret?: Redacted.Redacted<string> | undefined;
 }
-/** The service's type: `http`, `mcp`, `postgres`, `mysql` or `ssh`. */
+/** The service's type: `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. */
 export type UpdateAgentVaultHookResponseHookUsedByItemType =
   | "http"
   | "mcp"
   | "postgres"
   | "mysql"
-  | "ssh";
+  | "ssh"
+  | "redis"
+  | "cockroachdb"
+  | "clickhouse";
 export interface UpdateAgentVaultHookResponseHookUsedByItem {
   /** The ID of the service. */
   id: string;
   /** The name of the service, unique in the Agent Vault project. */
   name: string;
-  /** The service's type: `http`, `mcp`, `postgres`, `mysql` or `ssh`. */
+  /** The service's type: `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. */
   type: UpdateAgentVaultHookResponseHookUsedByItemType;
-  /** The host pattern of the service. Null for a `postgres`, `mysql` or `ssh` service. */
+  /** The host pattern of the service. Null for a database or SSH service. */
   hostPattern: string | null;
 }
 /** The project's services that use the hook, by name. Set a service's hook on the service. */
@@ -192503,7 +197432,7 @@ export interface UpdateAgentVaultProxyResponseProxy {
 export interface UpdateAgentVaultProxyResponse {
   proxy: UpdateAgentVaultProxyResponseProxy;
 }
-/** The service's type, `http`, `mcp`, `postgres`, `mysql` or `ssh`. Must match the type the service was created with. */
+/** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
 export type UpdateAgentVaultServiceRequestBodyCase0Type = "http";
 export type UpdateAgentVaultServiceRequestBodyCase0AllowedMethodsItem =
   | "GET"
@@ -192711,7 +197640,7 @@ export interface UpdateAgentVaultServiceRequestBodyCase0Hook {
   tools?: UpdateAgentVaultServiceRequestBodyCase0HookToolsList | undefined;
 }
 export interface UpdateAgentVaultServiceRequestBodyCase0 {
-  /** The service's type, `http`, `mcp`, `postgres`, `mysql` or `ssh`. Must match the type the service was created with. */
+  /** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
   type: UpdateAgentVaultServiceRequestBodyCase0Type;
   /** The name of the service, unique in the Agent Vault project. */
   name?: string | undefined;
@@ -192737,7 +197666,7 @@ export interface UpdateAgentVaultServiceRequestBodyCase0 {
   /** The saved hook for the proxy to ask before it sends this service's requests, by name, with its narrowing. Replaces the service's hook and narrowing. Send null to remove the hook, or leave it out to keep the current one. Needs permission to read hooks to set one. */
   hook?: UpdateAgentVaultServiceRequestBodyCase0Hook | null | undefined;
 }
-/** The service's type, `http`, `mcp`, `postgres`, `mysql` or `ssh`. Must match the type the service was created with. */
+/** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
 export type UpdateAgentVaultServiceRequestBodyCase1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type UpdateAgentVaultServiceRequestBodyCase1Transport = "streamable-http" | "sse";
@@ -192885,7 +197814,7 @@ export interface UpdateAgentVaultServiceRequestBodyCase1Hook {
   tools?: UpdateAgentVaultServiceRequestBodyCase1HookToolsList | undefined;
 }
 export interface UpdateAgentVaultServiceRequestBodyCase1 {
-  /** The service's type, `http`, `mcp`, `postgres`, `mysql` or `ssh`. Must match the type the service was created with. */
+  /** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
   type: UpdateAgentVaultServiceRequestBodyCase1Type;
   /** The name of the service, unique in the Agent Vault project. */
   name?: string | undefined;
@@ -192906,7 +197835,7 @@ export interface UpdateAgentVaultServiceRequestBodyCase1 {
   /** The saved hook for the proxy to ask before it sends this service's requests, by name, with its narrowing. Replaces the service's hook and narrowing. Send null to remove the hook, or leave it out to keep the current one. Needs permission to read hooks to set one. */
   hook?: UpdateAgentVaultServiceRequestBodyCase1Hook | null | undefined;
 }
-/** The service's type, `http`, `mcp`, `postgres`, `mysql` or `ssh`. Must match the type the service was created with. */
+/** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
 export type UpdateAgentVaultServiceRequestBodyCase2Type = "postgres";
 /** How the proxy connects to the database. `enabled` uses TLS, `verify` checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. A field you leave out keeps its saved value. Send `ca: null` to remove a stored one. */
 export interface UpdateAgentVaultServiceRequestBodyCase2Tls {
@@ -192964,7 +197893,7 @@ export interface UpdateAgentVaultServiceRequestBodyCase2Hook {
   tools?: UpdateAgentVaultServiceRequestBodyCase2HookToolsList | undefined;
 }
 export interface UpdateAgentVaultServiceRequestBodyCase2 {
-  /** The service's type, `http`, `mcp`, `postgres`, `mysql` or `ssh`. Must match the type the service was created with. */
+  /** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
   type: UpdateAgentVaultServiceRequestBodyCase2Type;
   /** The name of the service. The agent connects to it by this name with `infisical agent-vault connect`, so it can be at most 63 characters. */
   name?: string | undefined;
@@ -192983,7 +197912,7 @@ export interface UpdateAgentVaultServiceRequestBodyCase2 {
   /** The saved hook for the proxy to ask before it sends this service's requests, by name, with its narrowing. Replaces the service's hook and narrowing. Send null to remove the hook, or leave it out to keep the current one. Needs permission to read hooks to set one. */
   hook?: UpdateAgentVaultServiceRequestBodyCase2Hook | null | undefined;
 }
-/** The service's type, `http`, `mcp`, `postgres`, `mysql` or `ssh`. Must match the type the service was created with. */
+/** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
 export type UpdateAgentVaultServiceRequestBodyCase3Type = "mysql";
 /** How the proxy connects to the database. `enabled` uses TLS, `verify` checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. A field you leave out keeps its saved value. Send `ca: null` to remove a stored one. */
 export type UpdateAgentVaultServiceRequestBodyCase3Tls = UpdateAgentVaultServiceRequestBodyCase2Tls;
@@ -193034,7 +197963,7 @@ export interface UpdateAgentVaultServiceRequestBodyCase3Hook {
   tools?: UpdateAgentVaultServiceRequestBodyCase3HookToolsList | undefined;
 }
 export interface UpdateAgentVaultServiceRequestBodyCase3 {
-  /** The service's type, `http`, `mcp`, `postgres`, `mysql` or `ssh`. Must match the type the service was created with. */
+  /** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
   type: UpdateAgentVaultServiceRequestBodyCase3Type;
   /** The name of the service. The agent connects to it by this name with `infisical agent-vault connect`, so it can be at most 63 characters. */
   name?: string | undefined;
@@ -193044,7 +197973,7 @@ export interface UpdateAgentVaultServiceRequestBodyCase3 {
   host?: string | undefined;
   /** The MySQL server's port. Defaults to 3306. */
   port?: number | undefined;
-  /** The database the proxy logs in to. It is the agent's default database, and the account's grants decide which others the agent can switch to. */
+  /** The database the proxy logs in to. It is the agent's default database, and the account's grants decide which others the agent can use. */
   database?: string | undefined;
   /** How the proxy connects to the database. `enabled` uses TLS, `verify` checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. A field you leave out keeps its saved value. Send `ca: null` to remove a stored one. */
   tls?: UpdateAgentVaultServiceRequestBodyCase2Tls | undefined;
@@ -193053,7 +197982,7 @@ export interface UpdateAgentVaultServiceRequestBodyCase3 {
   /** The saved hook for the proxy to ask before it sends this service's requests, by name, with its narrowing. Replaces the service's hook and narrowing. Send null to remove the hook, or leave it out to keep the current one. Needs permission to read hooks to set one. */
   hook?: UpdateAgentVaultServiceRequestBodyCase3Hook | null | undefined;
 }
-/** The service's type, `http`, `mcp`, `postgres`, `mysql` or `ssh`. Must match the type the service was created with. */
+/** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
 export type UpdateAgentVaultServiceRequestBodyCase4Type = "ssh";
 export type UpdateAgentVaultServiceRequestBodyCase4CredentialCase0Type = "basic";
 export type UpdateAgentVaultServiceRequestBodyCase4CredentialCase0MemberProvidedFieldsItem =
@@ -193116,7 +198045,7 @@ export interface UpdateAgentVaultServiceRequestBodyCase4Hook {
   tools?: UpdateAgentVaultServiceRequestBodyCase4HookToolsList | undefined;
 }
 export interface UpdateAgentVaultServiceRequestBodyCase4 {
-  /** The service's type, `http`, `mcp`, `postgres`, `mysql` or `ssh`. Must match the type the service was created with. */
+  /** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
   type: UpdateAgentVaultServiceRequestBodyCase4Type;
   /** The name of the service. The agent connects to it by this name with `infisical agent-vault connect`, so it can be at most 63 characters. */
   name?: string | undefined;
@@ -193131,12 +198060,225 @@ export interface UpdateAgentVaultServiceRequestBodyCase4 {
   /** The saved hook for the proxy to ask before it sends this service's requests, by name, with its narrowing. Replaces the service's hook and narrowing. Send null to remove the hook, or leave it out to keep the current one. Needs permission to read hooks to set one. */
   hook?: UpdateAgentVaultServiceRequestBodyCase4Hook | null | undefined;
 }
+/** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
+export type UpdateAgentVaultServiceRequestBodyCase5Type = "redis";
+/** How the proxy connects to the database. `enabled` uses TLS, `verify` checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. A field you leave out keeps its saved value. Send `ca: null` to remove a stored one. */
+export type UpdateAgentVaultServiceRequestBodyCase5Tls = UpdateAgentVaultServiceRequestBodyCase2Tls;
+export type UpdateAgentVaultServiceRequestBodyCase5CredentialType = "basic";
+export type UpdateAgentVaultServiceRequestBodyCase5CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The halves of the basic credential each member sets for themselves: `credential-username`, `credential-value` (the password) or both. Send no value for a half listed here. A session uses the values of the member who started it. A session a machine identity started on behalf of a user uses that user's values instead. Omit on update to keep the current setting. Adding a half keeps what members saved, and taking one back deletes only that half's values. Changing the credential type deletes every member's values for the service. */
+export type UpdateAgentVaultServiceRequestBodyCase5CredentialMemberProvidedFieldsList = Array<
+  UpdateAgentVaultServiceRequestBodyCase5CredentialMemberProvidedFieldsItem | (string & {})
+>;
+export interface UpdateAgentVaultServiceRequestBodyCase5Credential {
+  type: UpdateAgentVaultServiceRequestBodyCase5CredentialType | (string & {});
+  /** The user the proxy logs in as. A project that already has text variables can refer to them here as `{{KEY}}` (up to 3 references, counting each repeat) until variables are retired. Omit to keep the stored username. */
+  username?: string | undefined;
+  /** The password the proxy logs in with. A project that already has text variables can refer to them here as `{{KEY}}` (up to 3 references, counting each repeat) until variables are retired. Omit to keep the stored password; send an empty string to remove it. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** The halves of the basic credential each member sets for themselves: `credential-username`, `credential-value` (the password) or both. Send no value for a half listed here. A session uses the values of the member who started it. A session a machine identity started on behalf of a user uses that user's values instead. Omit on update to keep the current setting. Adding a half keeps what members saved, and taking one back deletes only that half's values. Changing the credential type deletes every member's values for the service. */
+  memberProvidedFields?:
+    | UpdateAgentVaultServiceRequestBodyCase5CredentialMemberProvidedFieldsList
+    | undefined;
+}
+export type UpdateAgentVaultServiceRequestBodyCase5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type UpdateAgentVaultServiceRequestBodyCase5HookMethodsList = Array<
+  UpdateAgentVaultServiceRequestBodyCase5HookMethodsItem | (string & {})
+>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type UpdateAgentVaultServiceRequestBodyCase5HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type UpdateAgentVaultServiceRequestBodyCase5HookToolsList = Array<string>;
+/** The saved hook for the proxy to ask before it sends this service's requests, by name, with its narrowing. Replaces the service's hook and narrowing. Send null to remove the hook, or leave it out to keep the current one. Needs permission to read hooks to set one. */
+export interface UpdateAgentVaultServiceRequestBodyCase5Hook {
+  /** The name of a saved hook in the project. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: UpdateAgentVaultServiceRequestBodyCase5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: UpdateAgentVaultServiceRequestBodyCase5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: UpdateAgentVaultServiceRequestBodyCase5HookToolsList | undefined;
+}
+export interface UpdateAgentVaultServiceRequestBodyCase5 {
+  /** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
+  type: UpdateAgentVaultServiceRequestBodyCase5Type;
+  /** The name of the service. The agent connects to it by this name with `infisical agent-vault connect`, so it can be at most 63 characters. */
+  name?: string | undefined;
+  /** What the service is for, such as what an agent can do with it and when to use it. Up to 256 characters, without line breaks or invisible characters. Agents in a session can read it, so never put a credential or any other secret in it. Send null or an empty string to remove it. */
+  description?: string | null | undefined;
+  /** The server's host name or IP address, as the Agent Vault proxy reaches it. No scheme, port or path. */
+  host?: string | undefined;
+  /** The Redis server's port. Defaults to 6379. */
+  port?: number | undefined;
+  /** How the proxy connects to the database. `enabled` uses TLS, `verify` checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. A field you leave out keeps its saved value. Send `ca: null` to remove a stored one. */
+  tls?: UpdateAgentVaultServiceRequestBodyCase2Tls | undefined;
+  /** The account the proxy logs in to Redis as, a username and password. Leave the username as `default` unless your Redis has named users. A named user needs a password, otherwise the request is refused. */
+  credential?: UpdateAgentVaultServiceRequestBodyCase5Credential | undefined;
+  /** The saved hook for the proxy to ask before it sends this service's requests, by name, with its narrowing. Replaces the service's hook and narrowing. Send null to remove the hook, or leave it out to keep the current one. Needs permission to read hooks to set one. */
+  hook?: UpdateAgentVaultServiceRequestBodyCase5Hook | null | undefined;
+}
+/** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
+export type UpdateAgentVaultServiceRequestBodyCase6Type = "cockroachdb";
+/** How the proxy connects to the database. `enabled` uses TLS, `verify` checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. A field you leave out keeps its saved value. Send `ca: null` to remove a stored one. */
+export type UpdateAgentVaultServiceRequestBodyCase6Tls = UpdateAgentVaultServiceRequestBodyCase2Tls;
+export type UpdateAgentVaultServiceRequestBodyCase6CredentialType = "basic";
+export type UpdateAgentVaultServiceRequestBodyCase6CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The halves of the basic credential each member sets for themselves: `credential-username`, `credential-value` (the password) or both. Send no value for a half listed here. A session uses the values of the member who started it. A session a machine identity started on behalf of a user uses that user's values instead. Omit on update to keep the current setting. Adding a half keeps what members saved, and taking one back deletes only that half's values. Changing the credential type deletes every member's values for the service. */
+export type UpdateAgentVaultServiceRequestBodyCase6CredentialMemberProvidedFieldsList = Array<
+  UpdateAgentVaultServiceRequestBodyCase6CredentialMemberProvidedFieldsItem | (string & {})
+>;
+export interface UpdateAgentVaultServiceRequestBodyCase6Credential {
+  type: UpdateAgentVaultServiceRequestBodyCase6CredentialType | (string & {});
+  /** The user the proxy logs in as. A project that already has text variables can refer to them here as `{{KEY}}` (up to 3 references, counting each repeat) until variables are retired. Omit to keep the stored username. */
+  username?: string | undefined;
+  /** The password the proxy logs in with. A project that already has text variables can refer to them here as `{{KEY}}` (up to 3 references, counting each repeat) until variables are retired. Omit to keep the stored password; send an empty string to remove it. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** The halves of the basic credential each member sets for themselves: `credential-username`, `credential-value` (the password) or both. Send no value for a half listed here. A session uses the values of the member who started it. A session a machine identity started on behalf of a user uses that user's values instead. Omit on update to keep the current setting. Adding a half keeps what members saved, and taking one back deletes only that half's values. Changing the credential type deletes every member's values for the service. */
+  memberProvidedFields?:
+    | UpdateAgentVaultServiceRequestBodyCase6CredentialMemberProvidedFieldsList
+    | undefined;
+}
+export type UpdateAgentVaultServiceRequestBodyCase6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type UpdateAgentVaultServiceRequestBodyCase6HookMethodsList = Array<
+  UpdateAgentVaultServiceRequestBodyCase6HookMethodsItem | (string & {})
+>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type UpdateAgentVaultServiceRequestBodyCase6HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type UpdateAgentVaultServiceRequestBodyCase6HookToolsList = Array<string>;
+/** The saved hook for the proxy to ask before it sends this service's requests, by name, with its narrowing. Replaces the service's hook and narrowing. Send null to remove the hook, or leave it out to keep the current one. Needs permission to read hooks to set one. */
+export interface UpdateAgentVaultServiceRequestBodyCase6Hook {
+  /** The name of a saved hook in the project. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: UpdateAgentVaultServiceRequestBodyCase6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: UpdateAgentVaultServiceRequestBodyCase6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: UpdateAgentVaultServiceRequestBodyCase6HookToolsList | undefined;
+}
+export interface UpdateAgentVaultServiceRequestBodyCase6 {
+  /** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
+  type: UpdateAgentVaultServiceRequestBodyCase6Type;
+  /** The name of the service. The agent connects to it by this name with `infisical agent-vault connect`, so it can be at most 63 characters. */
+  name?: string | undefined;
+  /** What the service is for, such as what an agent can do with it and when to use it. Up to 256 characters, without line breaks or invisible characters. Agents in a session can read it, so never put a credential or any other secret in it. Send null or an empty string to remove it. */
+  description?: string | null | undefined;
+  /** The server's host name or IP address, as the Agent Vault proxy reaches it. No scheme, port or path. */
+  host?: string | undefined;
+  /** The CockroachDB server's SQL port. Defaults to 26257. */
+  port?: number | undefined;
+  /** The database the proxy logs in to. It is the agent's default database, and the account's grants decide which others the agent can use. */
+  database?: string | undefined;
+  /** How the proxy connects to the database. `enabled` uses TLS, `verify` checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. A field you leave out keeps its saved value. Send `ca: null` to remove a stored one. */
+  tls?: UpdateAgentVaultServiceRequestBodyCase2Tls | undefined;
+  /** The account the proxy logs in to the database as, a username and password. */
+  credential?: UpdateAgentVaultServiceRequestBodyCase6Credential | undefined;
+  /** The saved hook for the proxy to ask before it sends this service's requests, by name, with its narrowing. Replaces the service's hook and narrowing. Send null to remove the hook, or leave it out to keep the current one. Needs permission to read hooks to set one. */
+  hook?: UpdateAgentVaultServiceRequestBodyCase6Hook | null | undefined;
+}
+/** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
+export type UpdateAgentVaultServiceRequestBodyCase7Type = "clickhouse";
+/** How the proxy connects to the database. `enabled` uses TLS, `verify` checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. A field you leave out keeps its saved value. Send `ca: null` to remove a stored one. */
+export type UpdateAgentVaultServiceRequestBodyCase7Tls = UpdateAgentVaultServiceRequestBodyCase2Tls;
+export type UpdateAgentVaultServiceRequestBodyCase7CredentialType = "basic";
+export type UpdateAgentVaultServiceRequestBodyCase7CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The halves of the basic credential each member sets for themselves: `credential-username`, `credential-value` (the password) or both. Send no value for a half listed here. A session uses the values of the member who started it. A session a machine identity started on behalf of a user uses that user's values instead. Omit on update to keep the current setting. Adding a half keeps what members saved, and taking one back deletes only that half's values. Changing the credential type deletes every member's values for the service. */
+export type UpdateAgentVaultServiceRequestBodyCase7CredentialMemberProvidedFieldsList = Array<
+  UpdateAgentVaultServiceRequestBodyCase7CredentialMemberProvidedFieldsItem | (string & {})
+>;
+export interface UpdateAgentVaultServiceRequestBodyCase7Credential {
+  type: UpdateAgentVaultServiceRequestBodyCase7CredentialType | (string & {});
+  /** The user the proxy logs in as. A project that already has text variables can refer to them here as `{{KEY}}` (up to 3 references, counting each repeat) until variables are retired. Omit to keep the stored username. */
+  username?: string | undefined;
+  /** The password the proxy logs in with. A project that already has text variables can refer to them here as `{{KEY}}` (up to 3 references, counting each repeat) until variables are retired. Omit to keep the stored password; send an empty string to remove it. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** The halves of the basic credential each member sets for themselves: `credential-username`, `credential-value` (the password) or both. Send no value for a half listed here. A session uses the values of the member who started it. A session a machine identity started on behalf of a user uses that user's values instead. Omit on update to keep the current setting. Adding a half keeps what members saved, and taking one back deletes only that half's values. Changing the credential type deletes every member's values for the service. */
+  memberProvidedFields?:
+    | UpdateAgentVaultServiceRequestBodyCase7CredentialMemberProvidedFieldsList
+    | undefined;
+}
+export type UpdateAgentVaultServiceRequestBodyCase7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type UpdateAgentVaultServiceRequestBodyCase7HookMethodsList = Array<
+  UpdateAgentVaultServiceRequestBodyCase7HookMethodsItem | (string & {})
+>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type UpdateAgentVaultServiceRequestBodyCase7HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type UpdateAgentVaultServiceRequestBodyCase7HookToolsList = Array<string>;
+/** The saved hook for the proxy to ask before it sends this service's requests, by name, with its narrowing. Replaces the service's hook and narrowing. Send null to remove the hook, or leave it out to keep the current one. Needs permission to read hooks to set one. */
+export interface UpdateAgentVaultServiceRequestBodyCase7Hook {
+  /** The name of a saved hook in the project. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: UpdateAgentVaultServiceRequestBodyCase7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: UpdateAgentVaultServiceRequestBodyCase7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: UpdateAgentVaultServiceRequestBodyCase7HookToolsList | undefined;
+}
+export interface UpdateAgentVaultServiceRequestBodyCase7 {
+  /** The service's type, `http`, `mcp`, `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh`. Must match the type the service was created with. */
+  type: UpdateAgentVaultServiceRequestBodyCase7Type;
+  /** The name of the service. The agent connects to it by this name with `infisical agent-vault connect`, so it can be at most 63 characters. */
+  name?: string | undefined;
+  /** What the service is for, such as what an agent can do with it and when to use it. Up to 256 characters, without line breaks or invisible characters. Agents in a session can read it, so never put a credential or any other secret in it. Send null or an empty string to remove it. */
+  description?: string | null | undefined;
+  /** The server's host name or IP address, as the Agent Vault proxy reaches it. No scheme, port or path. */
+  host?: string | undefined;
+  /** The ClickHouse server's HTTP port. Must differ from `nativePort`. */
+  port?: number | undefined;
+  /** The database the proxy logs in to. It is the agent's default database, and the account's grants decide which others the agent can use. */
+  database?: string | undefined;
+  /** How the proxy connects to the database. `enabled` uses TLS, `verify` checks the server's certificate, and `ca` is a PEM certificate authority to check it against instead of the system's. A field you leave out keeps its saved value. Send `ca: null` to remove a stored one. */
+  tls?: UpdateAgentVaultServiceRequestBodyCase2Tls | undefined;
+  /** The ClickHouse server's native TCP port, which clickhouse-client needs. Must differ from `port`. Send null to remove it, so the service serves only HTTP. */
+  nativePort?: number | null | undefined;
+  /** The account the proxy logs in to the database as, a username and password. */
+  credential?: UpdateAgentVaultServiceRequestBodyCase7Credential | undefined;
+  /** The saved hook for the proxy to ask before it sends this service's requests, by name, with its narrowing. Replaces the service's hook and narrowing. Send null to remove the hook, or leave it out to keep the current one. Needs permission to read hooks to set one. */
+  hook?: UpdateAgentVaultServiceRequestBodyCase7Hook | null | undefined;
+}
 export type UpdateAgentVaultServiceRequestBody =
   | UpdateAgentVaultServiceRequestBodyCase0
   | UpdateAgentVaultServiceRequestBodyCase1
   | UpdateAgentVaultServiceRequestBodyCase2
   | UpdateAgentVaultServiceRequestBodyCase3
-  | UpdateAgentVaultServiceRequestBodyCase4;
+  | UpdateAgentVaultServiceRequestBodyCase4
+  | UpdateAgentVaultServiceRequestBodyCase5
+  | UpdateAgentVaultServiceRequestBodyCase6
+  | UpdateAgentVaultServiceRequestBodyCase7;
 export interface UpdateAgentVaultServiceRequest {
   /** The ID of the service. */
   serviceId: string;
@@ -193241,7 +198383,7 @@ export interface UpdateAgentVaultServiceResponseServiceCase0PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: UpdateAgentVaultServiceResponseServiceCase0PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type UpdateAgentVaultServiceResponseServiceCase0Type = "http";
 export type UpdateAgentVaultServiceResponseServiceCase0AllowedMethodsItem =
   | "GET"
@@ -193506,7 +198648,7 @@ export interface UpdateAgentVaultServiceResponseServiceCase0 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: UpdateAgentVaultServiceResponseServiceCase0PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: UpdateAgentVaultServiceResponseServiceCase0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -193625,7 +198767,7 @@ export interface UpdateAgentVaultServiceResponseServiceCase1PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: UpdateAgentVaultServiceResponseServiceCase1PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type UpdateAgentVaultServiceResponseServiceCase1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type UpdateAgentVaultServiceResponseServiceCase1Transport = "streamable-http" | "sse";
@@ -193830,7 +198972,7 @@ export interface UpdateAgentVaultServiceResponseServiceCase1 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: UpdateAgentVaultServiceResponseServiceCase1PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: UpdateAgentVaultServiceResponseServiceCase1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -193949,7 +199091,7 @@ export interface UpdateAgentVaultServiceResponseServiceCase2PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: UpdateAgentVaultServiceResponseServiceCase2PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type UpdateAgentVaultServiceResponseServiceCase2Type = "postgres";
 /** How the proxy connects to the database. */
 export type UpdateAgentVaultServiceResponseServiceCase2Tls =
@@ -194006,7 +199148,7 @@ export interface UpdateAgentVaultServiceResponseServiceCase2 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: UpdateAgentVaultServiceResponseServiceCase2PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: UpdateAgentVaultServiceResponseServiceCase2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -194121,7 +199263,7 @@ export interface UpdateAgentVaultServiceResponseServiceCase3PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: UpdateAgentVaultServiceResponseServiceCase3PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type UpdateAgentVaultServiceResponseServiceCase3Type = "mysql";
 /** How the proxy connects to the database. */
 export type UpdateAgentVaultServiceResponseServiceCase3Tls =
@@ -194178,7 +199320,7 @@ export interface UpdateAgentVaultServiceResponseServiceCase3 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: UpdateAgentVaultServiceResponseServiceCase3PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: UpdateAgentVaultServiceResponseServiceCase3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -194293,7 +199435,7 @@ export interface UpdateAgentVaultServiceResponseServiceCase4PersonalValues {
   /** Each value the service requires from you, and whether you have set it. */
   fields: UpdateAgentVaultServiceResponseServiceCase4PersonalValuesFieldsList;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type UpdateAgentVaultServiceResponseServiceCase4Type = "ssh";
 export type UpdateAgentVaultServiceResponseServiceCase4CredentialCase0Type = "basic";
 export type UpdateAgentVaultServiceResponseServiceCase4CredentialCase0MemberProvidedFieldsItem =
@@ -194356,7 +199498,7 @@ export interface UpdateAgentVaultServiceResponseServiceCase4 {
   accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues?: UpdateAgentVaultServiceResponseServiceCase4PersonalValues | null | undefined;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: UpdateAgentVaultServiceResponseServiceCase4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -194368,12 +199510,531 @@ export interface UpdateAgentVaultServiceResponseServiceCase4 {
     | UpdateAgentVaultServiceResponseServiceCase4VariableReferencesList
     | undefined;
 }
+export type UpdateAgentVaultServiceResponseServiceCase5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type UpdateAgentVaultServiceResponseServiceCase5HookMethodsList =
+  Array<UpdateAgentVaultServiceResponseServiceCase5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type UpdateAgentVaultServiceResponseServiceCase5HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type UpdateAgentVaultServiceResponseServiceCase5HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface UpdateAgentVaultServiceResponseServiceCase5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: UpdateAgentVaultServiceResponseServiceCase5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: UpdateAgentVaultServiceResponseServiceCase5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: UpdateAgentVaultServiceResponseServiceCase5HookToolsList | undefined;
+}
+export type UpdateAgentVaultServiceResponseServiceCase5AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type UpdateAgentVaultServiceResponseServiceCase5AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type UpdateAgentVaultServiceResponseServiceCase5DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type UpdateAgentVaultServiceResponseServiceCase5AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsList =
+  Array<UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface UpdateAgentVaultServiceResponseServiceCase5PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: UpdateAgentVaultServiceResponseServiceCase5PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type UpdateAgentVaultServiceResponseServiceCase5Type = "redis";
+/** How the proxy connects to the database. */
+export type UpdateAgentVaultServiceResponseServiceCase5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type UpdateAgentVaultServiceResponseServiceCase5CredentialType = "basic";
+export type UpdateAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type UpdateAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsList =
+  Array<UpdateAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsItem>;
+export interface UpdateAgentVaultServiceResponseServiceCase5Credential {
+  type: UpdateAgentVaultServiceResponseServiceCase5CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: UpdateAgentVaultServiceResponseServiceCase5CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type UpdateAgentVaultServiceResponseServiceCase5VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface UpdateAgentVaultServiceResponseServiceCase5VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: UpdateAgentVaultServiceResponseServiceCase5VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type UpdateAgentVaultServiceResponseServiceCase5VariableReferencesList =
+  Array<UpdateAgentVaultServiceResponseServiceCase5VariableReferencesItem>;
+export interface UpdateAgentVaultServiceResponseServiceCase5 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: UpdateAgentVaultServiceResponseServiceCase5Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: UpdateAgentVaultServiceResponseServiceCase5AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: UpdateAgentVaultServiceResponseServiceCase5PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: UpdateAgentVaultServiceResponseServiceCase5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: UpdateAgentVaultServiceResponseServiceCase5Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | UpdateAgentVaultServiceResponseServiceCase5VariableReferencesList
+    | undefined;
+}
+export type UpdateAgentVaultServiceResponseServiceCase6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type UpdateAgentVaultServiceResponseServiceCase6HookMethodsList =
+  Array<UpdateAgentVaultServiceResponseServiceCase6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type UpdateAgentVaultServiceResponseServiceCase6HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type UpdateAgentVaultServiceResponseServiceCase6HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface UpdateAgentVaultServiceResponseServiceCase6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: UpdateAgentVaultServiceResponseServiceCase6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: UpdateAgentVaultServiceResponseServiceCase6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: UpdateAgentVaultServiceResponseServiceCase6HookToolsList | undefined;
+}
+export type UpdateAgentVaultServiceResponseServiceCase6AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type UpdateAgentVaultServiceResponseServiceCase6AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type UpdateAgentVaultServiceResponseServiceCase6DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type UpdateAgentVaultServiceResponseServiceCase6AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsList =
+  Array<UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface UpdateAgentVaultServiceResponseServiceCase6PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: UpdateAgentVaultServiceResponseServiceCase6PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type UpdateAgentVaultServiceResponseServiceCase6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type UpdateAgentVaultServiceResponseServiceCase6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type UpdateAgentVaultServiceResponseServiceCase6CredentialType = "basic";
+export type UpdateAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type UpdateAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsList =
+  Array<UpdateAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsItem>;
+export interface UpdateAgentVaultServiceResponseServiceCase6Credential {
+  type: UpdateAgentVaultServiceResponseServiceCase6CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: UpdateAgentVaultServiceResponseServiceCase6CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type UpdateAgentVaultServiceResponseServiceCase6VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface UpdateAgentVaultServiceResponseServiceCase6VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: UpdateAgentVaultServiceResponseServiceCase6VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type UpdateAgentVaultServiceResponseServiceCase6VariableReferencesList =
+  Array<UpdateAgentVaultServiceResponseServiceCase6VariableReferencesItem>;
+export interface UpdateAgentVaultServiceResponseServiceCase6 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: UpdateAgentVaultServiceResponseServiceCase6Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: UpdateAgentVaultServiceResponseServiceCase6AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: UpdateAgentVaultServiceResponseServiceCase6PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: UpdateAgentVaultServiceResponseServiceCase6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: UpdateAgentVaultServiceResponseServiceCase6Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | UpdateAgentVaultServiceResponseServiceCase6VariableReferencesList
+    | undefined;
+}
+export type UpdateAgentVaultServiceResponseServiceCase7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type UpdateAgentVaultServiceResponseServiceCase7HookMethodsList =
+  Array<UpdateAgentVaultServiceResponseServiceCase7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type UpdateAgentVaultServiceResponseServiceCase7HookPathsList = Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type UpdateAgentVaultServiceResponseServiceCase7HookToolsList = Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface UpdateAgentVaultServiceResponseServiceCase7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: UpdateAgentVaultServiceResponseServiceCase7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: UpdateAgentVaultServiceResponseServiceCase7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: UpdateAgentVaultServiceResponseServiceCase7HookToolsList | undefined;
+}
+export type UpdateAgentVaultServiceResponseServiceCase7AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type UpdateAgentVaultServiceResponseServiceCase7AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type UpdateAgentVaultServiceResponseServiceCase7DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type UpdateAgentVaultServiceResponseServiceCase7AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
+/** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+export type UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemField =
+  | "credential-value"
+  | "credential-username";
+export type UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem;
+/** Your personal variables that this value uses. */
+export type UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0PersonalValuesFieldsItemVariableReferencesItem>;
+/** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+export type UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthStatus =
+  | "connected"
+  | "needs-reauthorization"
+  | "needs-additional-scopes"
+  | "not-connected";
+/** The scopes the authorization server granted. */
+export type UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthGrantedScopesList =
+  Array<string>;
+/** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+export type UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthRequiredScopesList =
+  Array<string>;
+/** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+export interface UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauth {
+  /** `connected`, `needs-reauthorization` (your login is no longer accepted, so connect again; until then your sessions can't use the service), or `needs-additional-scopes` (the MCP server asked for scopes your connection lacks; connect again to grant them). */
+  status: UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthStatus;
+  /** The OAuth authorization server that issued the tokens. */
+  issuer: string;
+  /** The scopes the authorization server granted. */
+  grantedScopes: UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthGrantedScopesList;
+  /** Scopes the MCP server asked for that your connection lacks. Connect again to grant them. */
+  requiredScopes: UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauthRequiredScopesList;
+  /** When your current access token expires, or null if the server didn't say. */
+  expiresAt: string | null;
+  /** When you last connected your account. */
+  authorizedAt: string | null;
+  /** The last refresh failure for your connection, if any. Never contains a token. */
+  lastError: string | null;
+}
+export interface UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItem {
+  /** Which value: credential-value (a bearer token, a basic password, or an OAuth sign-in) or credential-username (a basic username). */
+  field: UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemField;
+  /** Whether you have set this value. */
+  isSet: boolean;
+  /** When this value last changed, or null if you haven't set it. */
+  updatedAt: string | null;
+  /** Your personal variables that this value uses. */
+  variableReferences: UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemVariableReferencesList;
+  /** For the credential-value field of a service that leaves its OAuth sign-in to members: your connection's status, or null if you haven't connected. Null for every other field. */
+  oauth: UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItemOauth | null;
+}
+/** Each value the service requires from you, and whether you have set it. */
+export type UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsList =
+  Array<UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsItem>;
+/** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+export interface UpdateAgentVaultServiceResponseServiceCase7PersonalValues {
+  /** Whether you have set every value this service requires from you. Until you do, the proxy refuses this service's requests from your sessions. */
+  isConfigured: boolean;
+  /** Each value the service requires from you, and whether you have set it. */
+  fields: UpdateAgentVaultServiceResponseServiceCase7PersonalValuesFieldsList;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type UpdateAgentVaultServiceResponseServiceCase7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type UpdateAgentVaultServiceResponseServiceCase7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type UpdateAgentVaultServiceResponseServiceCase7CredentialType = "basic";
+export type UpdateAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsItem =
+  | "credential-value"
+  | "credential-username";
+/** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+export type UpdateAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsList =
+  Array<UpdateAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsItem>;
+export interface UpdateAgentVaultServiceResponseServiceCase7Credential {
+  type: UpdateAgentVaultServiceResponseServiceCase7CredentialType;
+  /** The credential fields each member sets for themselves: credential-username and credential-value (the password). Empty when the admin sets the whole credential. */
+  memberProvidedFields: UpdateAgentVaultServiceResponseServiceCase7CredentialMemberProvidedFieldsList;
+}
+/** Which value uses the variable: credential-username or credential-value (the password). */
+export type UpdateAgentVaultServiceResponseServiceCase7VariableReferencesItemField =
+  | "credential-value"
+  | "credential-username";
+export interface UpdateAgentVaultServiceResponseServiceCase7VariableReferencesItem {
+  /** The ID of the variable. */
+  variableId: string;
+  /** The name values use to refer to the variable, as `{{KEY}}`. Starts with a letter and uses only upper case letters, numbers and underscores. */
+  key: string;
+  /** Which value uses the variable: credential-username or credential-value (the password). */
+  field: UpdateAgentVaultServiceResponseServiceCase7VariableReferencesItemField;
+}
+/** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+export type UpdateAgentVaultServiceResponseServiceCase7VariableReferencesList =
+  Array<UpdateAgentVaultServiceResponseServiceCase7VariableReferencesItem>;
+export interface UpdateAgentVaultServiceResponseServiceCase7 {
+  /** The ID of the service. */
+  id: string;
+  /** The name of the service, unique in the Agent Vault project. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** When the service was created. */
+  createdAt: string;
+  /** When the service was last changed. */
+  updatedAt: string;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: UpdateAgentVaultServiceResponseServiceCase7Hook | null | undefined;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: UpdateAgentVaultServiceResponseServiceCase7AccessBundlesList;
+  /** Whether you hold a grant on the service itself, directly or through a group, rather than only through an access bundle. On a user's behalf, whether both the user and your machine identity hold one. */
+  isGranted?: boolean | undefined;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
+  /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
+  personalValues?: UpdateAgentVaultServiceResponseServiceCase7PersonalValues | null | undefined;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: UpdateAgentVaultServiceResponseServiceCase7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: UpdateAgentVaultServiceResponseServiceCase7Credential;
+  /** The global variables this service's username and password use. Not returned to Agent Vault members, since only admins can see global variables. A member's own personal variables are listed under personalValues. */
+  variableReferences?:
+    | UpdateAgentVaultServiceResponseServiceCase7VariableReferencesList
+    | undefined;
+}
 export type UpdateAgentVaultServiceResponseService =
   | UpdateAgentVaultServiceResponseServiceCase0
   | UpdateAgentVaultServiceResponseServiceCase1
   | UpdateAgentVaultServiceResponseServiceCase2
   | UpdateAgentVaultServiceResponseServiceCase3
-  | UpdateAgentVaultServiceResponseServiceCase4;
+  | UpdateAgentVaultServiceResponseServiceCase4
+  | UpdateAgentVaultServiceResponseServiceCase5
+  | UpdateAgentVaultServiceResponseServiceCase6
+  | UpdateAgentVaultServiceResponseServiceCase7;
 export interface UpdateAgentVaultServiceResponse {
   service: UpdateAgentVaultServiceResponseService;
 }
@@ -194452,7 +200113,10 @@ export type UpdateAgentVaultSessionResponseSessionServicesItemCase0Type =
   | "mcp"
   | "postgres"
   | "mysql"
-  | "ssh";
+  | "ssh"
+  | "redis"
+  | "cockroachdb"
+  | "clickhouse";
 export interface UpdateAgentVaultSessionResponseSessionServicesItemCase0 {
   /** The ID of the project service. */
   id: string;
@@ -194497,7 +200161,7 @@ export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case0Hoo
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case0HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case0Type = "http";
 export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case0AllowedMethodsItem =
   | "GET"
@@ -194621,7 +200285,7 @@ export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case0 {
   hook?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case0Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
   hostPattern: string;
@@ -194667,7 +200331,7 @@ export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case1Hoo
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case1HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
 export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case1Transport =
@@ -194755,7 +200419,7 @@ export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case1 {
   hook?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case1Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case1Type;
   /** The MCP server's full URL. */
   serverUrl: string;
@@ -194801,7 +200465,7 @@ export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case2Hoo
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case2HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case2Type = "postgres";
 /** How the proxy connects to the database. */
 export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case2Tls =
@@ -194821,7 +200485,7 @@ export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case2 {
   hook?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case2Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case2Type;
   /** The server's host name or IP address. */
   host: string;
@@ -194863,7 +200527,7 @@ export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case3Hoo
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case3HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case3Type = "mysql";
 /** How the proxy connects to the database. */
 export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case3Tls =
@@ -194883,7 +200547,7 @@ export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case3 {
   hook?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case3Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case3Type;
   /** The server's host name or IP address. */
   host: string;
@@ -194925,7 +200589,7 @@ export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case4Hoo
   /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
   tools?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case4HookToolsList | undefined;
 }
-/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case4Type = "ssh";
 export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case4CredentialCase0Type =
   "basic";
@@ -194953,7 +200617,7 @@ export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case4 {
   hook?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case4Hook | null | undefined;
   /** Whether the service was sent with this session (true) or is a service from the project (false). */
   isInline: boolean;
-  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case4Type;
   /** The server's host name or IP address. */
   host: string;
@@ -194961,12 +200625,201 @@ export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case4 {
   port: number;
   credential: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case4Credential;
 }
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5HookMethodsList =
+  Array<UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5HookPathsList =
+  Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5HookToolsList =
+  Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5HookToolsList | undefined;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5Type = "redis";
+/** How the proxy connects to the database. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5CredentialType = "basic";
+export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5Credential {
+  type: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5CredentialType;
+}
+export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5 {
+  /** The ID of the service sent with this session. */
+  id: string;
+  /** The name the service was sent with, or its first host if it was sent without one. Shown in session logs and in the proxy's error messages. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5Hook | null | undefined;
+  /** Whether the service was sent with this session (true) or is a service from the project (false). */
+  isInline: boolean;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5Credential;
+}
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6HookMethodsList =
+  Array<UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6HookPathsList =
+  Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6HookToolsList =
+  Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6HookToolsList | undefined;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6Type = "cockroachdb";
+/** How the proxy connects to the database. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6CredentialType = "basic";
+export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6Credential {
+  type: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6CredentialType;
+}
+export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6 {
+  /** The ID of the service sent with this session. */
+  id: string;
+  /** The name the service was sent with, or its first host if it was sent without one. Shown in session logs and in the proxy's error messages. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6Hook | null | undefined;
+  /** Whether the service was sent with this session (true) or is a service from the project (false). */
+  isInline: boolean;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The server's port. */
+  port: number;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6Credential;
+}
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7HookMethodsItem =
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+/** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7HookMethodsList =
+  Array<UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7HookMethodsItem>;
+/** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7HookPathsList =
+  Array<string>;
+/** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7HookToolsList =
+  Array<string>;
+/** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7Hook {
+  /** The ID of the hook. */
+  id: string;
+  /** The name of the hook, unique in the project. Lowercase letters, numbers and hyphens. */
+  name: string;
+  /** HTTP services only: ask the hook only about these methods. With `paths`, a request must match both. Leave it out to ask about every method. */
+  methods?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7HookMethodsList | undefined;
+  /** HTTP services only: ask the hook only about paths that start with one of these prefixes, compared by whole segment like a service's allowed path prefixes. Leave it out to ask about every path. */
+  paths?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7HookPathsList | undefined;
+  /** MCP services only: ask the hook only about calls to these tools. Can't be sent with `methods` or `paths`. Leave it out to ask about every tool. */
+  tools?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7HookToolsList | undefined;
+}
+/** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7Type = "clickhouse";
+/** How the proxy connects to the database. */
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7Tls =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+export type UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7CredentialType = "basic";
+export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7Credential {
+  type: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7CredentialType;
+}
+export interface UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7 {
+  /** The ID of the service sent with this session. */
+  id: string;
+  /** The name the service was sent with, or its first host if it was sent without one. Shown in session logs and in the proxy's error messages. */
+  name: string;
+  /** What the service is for, or null if it has no description. Agents in a session can read it. */
+  description: string | null;
+  /** The saved hook the proxy asks before it sends this service's requests, and which requests it is asked about. No `methods`, `paths` or `tools` means every request. Null when the service has none. Left out for callers who can't read hooks. */
+  hook?: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7Hook | null | undefined;
+  /** Whether the service was sent with this session (true) or is a service from the project (false). */
+  isInline: boolean;
+  /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
+  type: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7Type;
+  /** The server's host name or IP address. */
+  host: string;
+  /** The ClickHouse server's HTTP port. */
+  port: number;
+  /** The ClickHouse server's native TCP port, or null when the service serves only HTTP. */
+  nativePort: number | null;
+  /** The database the proxy logs in to. */
+  database: string;
+  /** How the proxy connects to the database. */
+  tls: AddAgentVaultAccessBundleServiceResponseServicesItemCase2Tls;
+  credential: UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7Credential;
+}
 export type UpdateAgentVaultSessionResponseSessionServicesItemCase1 =
   | UpdateAgentVaultSessionResponseSessionServicesItemCase1Case0
   | UpdateAgentVaultSessionResponseSessionServicesItemCase1Case1
   | UpdateAgentVaultSessionResponseSessionServicesItemCase1Case2
   | UpdateAgentVaultSessionResponseSessionServicesItemCase1Case3
-  | UpdateAgentVaultSessionResponseSessionServicesItemCase1Case4;
+  | UpdateAgentVaultSessionResponseSessionServicesItemCase1Case4
+  | UpdateAgentVaultSessionResponseSessionServicesItemCase1Case5
+  | UpdateAgentVaultSessionResponseSessionServicesItemCase1Case6
+  | UpdateAgentVaultSessionResponseSessionServicesItemCase1Case7;
 export type UpdateAgentVaultSessionResponseSessionServicesItem =
   | UpdateAgentVaultSessionResponseSessionServicesItemCase0
   | UpdateAgentVaultSessionResponseSessionServicesItemCase1;
@@ -195194,7 +201047,8 @@ export type UpdateAlertRequestChannelsItemRecipientsItemPrincipalType =
   | "group"
   | "email"
   | "project-members"
-  | "project-admins";
+  | "project-admins"
+  | "approvers";
 export interface UpdateAlertRequestChannelsItemRecipientsItem {
   principalType: UpdateAlertRequestChannelsItemRecipientsItemPrincipalType | (string & {});
   principalId: string;
@@ -284542,13 +290396,13 @@ export const loginWithAlicloudAuth: API.OperationMethod<
   LoginWithAlicloudAuthRequest,
   LoginWithAlicloudAuthResponse,
   LoginWithAlicloudAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21520, __c1345, 0) as any as S.Schema<LoginWithAlicloudAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithAlicloudAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithAlicloudAuth",
@@ -284565,13 +290419,13 @@ export const loginWithAwsAuth: API.OperationMethod<
   LoginWithAwsAuthRequest,
   LoginWithAwsAuthResponse,
   LoginWithAwsAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21552, __c1347, 0) as any as S.Schema<LoginWithAwsAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithAwsAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithAwsAuth",
@@ -284588,13 +290442,13 @@ export const loginWithAzureAuth: API.OperationMethod<
   LoginWithAzureAuthRequest,
   LoginWithAzureAuthResponse,
   LoginWithAzureAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21568, __c1348, 0) as any as S.Schema<LoginWithAzureAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithAzureAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithAzureAuth",
@@ -284611,13 +290465,13 @@ export const loginWithGcpAuth: API.OperationMethod<
   LoginWithGcpAuthRequest,
   LoginWithGcpAuthResponse,
   LoginWithGcpAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21584, __c1349, 0) as any as S.Schema<LoginWithGcpAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithGcpAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithGcpAuth",
@@ -284634,13 +290488,13 @@ export const loginWithJwtAuth: API.OperationMethod<
   LoginWithJwtAuthRequest,
   LoginWithJwtAuthResponse,
   LoginWithJwtAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21600, __c1350, 0) as any as S.Schema<LoginWithJwtAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithJwtAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithJwtAuth",
@@ -284657,13 +290511,13 @@ export const loginWithKubernetesAuth: API.OperationMethod<
   LoginWithKubernetesAuthRequest,
   LoginWithKubernetesAuthResponse,
   LoginWithKubernetesAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21616, __c1351, 0) as any as S.Schema<LoginWithKubernetesAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithKubernetesAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithKubernetesAuth",
@@ -284680,13 +290534,13 @@ export const loginWithLdapAuth: API.OperationMethod<
   LoginWithLdapAuthRequest,
   LoginWithLdapAuthResponse,
   LoginWithLdapAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21632, __c1352, 0) as any as S.Schema<LoginWithLdapAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithLdapAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithLdapAuth",
@@ -284703,13 +290557,13 @@ export const loginWithOciAuth: API.OperationMethod<
   LoginWithOciAuthRequest,
   LoginWithOciAuthResponse,
   LoginWithOciAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21649, __c1353, 1) as any as S.Schema<LoginWithOciAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithOciAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithOciAuth",
@@ -284726,13 +290580,13 @@ export const loginWithOidcAuth: API.OperationMethod<
   LoginWithOidcAuthRequest,
   LoginWithOidcAuthResponse,
   LoginWithOidcAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21664, __c1354, 0) as any as S.Schema<LoginWithOidcAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithOidcAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithOidcAuth",
@@ -284749,13 +290603,13 @@ export const loginWithSpiffeAuth: API.OperationMethod<
   LoginWithSpiffeAuthRequest,
   LoginWithSpiffeAuthResponse,
   LoginWithSpiffeAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21696, __c1356, 0) as any as S.Schema<LoginWithSpiffeAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithSpiffeAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithSpiffeAuth",
@@ -284772,13 +290626,13 @@ export const loginWithTlsCertAuth: API.OperationMethod<
   LoginWithTlsCertAuthRequest,
   LoginWithTlsCertAuthResponse,
   LoginWithTlsCertAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21712, __c1357, 0) as any as S.Schema<LoginWithTlsCertAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithTlsCertAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithTlsCertAuth",
@@ -284795,13 +290649,13 @@ export const loginWithUniversalAuth: API.OperationMethod<
   LoginWithUniversalAuthRequest,
   LoginWithUniversalAuthResponse,
   LoginWithUniversalAuthError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21728, __c1358, 0) as any as S.Schema<LoginWithUniversalAuthRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<LoginWithUniversalAuthResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LoginWithUniversalAuth",
@@ -288474,13 +294328,13 @@ export const renewIdentityAccessToken: API.OperationMethod<
   RenewIdentityAccessTokenRequest,
   RenewIdentityAccessTokenResponse,
   RenewIdentityAccessTokenError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24768, __c1548, 0) as any as S.Schema<RenewIdentityAccessTokenRequest>,
   output: __S(21536, __c1346, 0) as any as S.Schema<RenewIdentityAccessTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RenewIdentityAccessToken",
@@ -288903,13 +294757,13 @@ export const revokeIdentityAccessToken: API.OperationMethod<
   RevokeIdentityAccessTokenRequest,
   RevokeIdentityAccessTokenResponse,
   RevokeIdentityAccessTokenError,
-  InfisicalOpContext
+  InfisicalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(25200, __c1575, 0) as any as S.Schema<RevokeIdentityAccessTokenRequest>,
   output: __S(49552, __c3097, 0) as any as S.Schema<RevokeIdentityAccessTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InfisicalServiceErrors,
-  protocol: InfisicalProtocol,
+  protocol: InfisicalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeIdentityAccessToken",
@@ -374565,6 +380419,7 @@ function __c3373(j: number): any {
           tls: S.optional(__S(53974, __c3373, 6)),
           host: S.optional(S.String),
           port: S.optional(S.Number),
+          nativePort: S.optional(S.Number),
           projectId: S.optional(S.String),
           accessBundleIds: S.optional(__S(44592, __c2787, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/agent-vault/services", code: 200 })),

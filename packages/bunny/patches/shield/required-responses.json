@@ -1,0 +1,32 @@
+{
+  "description": "Response members the spec leaves optional or nullable that every response carries. Observed live (2026-12-19): every response object of every operation that returns the shape, counted per member while Alchemy's bunny.net live suites ran and throwaway resources were created, read, listed, updated and deleted; each member below was present, non-null and non-empty in every object (operation and objects seen in parentheses). `ShieldZoneResponse` `shieldZoneId`, `pullZoneId` (GetShieldZoneConfigurations 64, GetShieldZoneConfiguration 44, GetShieldZoneConfigurationByPullZone 24); `RateLimitRule` `id` (CreateRateLimit 8, GetRateLimit 13, UpdateRateLimit 4, GetRateLimits 1); `AccessListDetails` `name` (GetAccessLists (managedLists) 752, GetAccessLists (customLists) 16). Optional, a caller had to check each member before using it (`if (zone.Id === undefined)`), though the API always returns it. Mark them required and drop `nullable` where the spec set it.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ShieldZoneResponse/members/shieldZoneId/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#ShieldZoneResponse/members/pullZoneId/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.shield#ShieldZoneResponse/members/pullZoneId/traits/com.distilled.openapi#nullable"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#RateLimitRule/members/id/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.shield#AccessListDetails/members/name/traits/com.distilled.openapi#nullable"
+    }
+  ]
+}

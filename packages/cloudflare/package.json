@@ -56,6 +56,13 @@
       "workerd": "./src/retry.ts",
       "default": "./lib/retry.js"
     },
+    "./SipWebhooks": {
+      "types": "./lib/sip-webhooks.d.ts",
+      "bun": "./src/sip-webhooks.ts",
+      "worker": "./src/sip-webhooks.ts",
+      "workerd": "./src/sip-webhooks.ts",
+      "default": "./lib/sip-webhooks.js"
+    },
     "./abuse-reports": {
       "types": "./lib/services/abuse_reports.d.ts",
       "bun": "./src/services/abuse_reports.ts",
@@ -613,7 +620,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-17",
+    "generatedAt": "2026-12-20",
     "specUpdatedAt": "2026-12-13"
   }
 }

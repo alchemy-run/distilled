@@ -61,7 +61,6 @@ export const ForgejoProtocol = /*@__PURE__*/ restProtocol({
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: `token ${Redacted.value(creds.token)}`,
-    Accept: "application/json",
   }),
   errorEnvelope,
   unknownError: (info) => new UnknownForgejoError(unknownErrorProps(info)),

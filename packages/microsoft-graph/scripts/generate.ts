@@ -72,6 +72,10 @@ const graphSpec: SdkSpec = {
     serviceErrors: "MicrosoftGraphServiceErrors",
     protocol: "MicrosoftGraphProtocol",
     retry: "Retry.Retry",
+    noAuth: {
+      protocol: "MicrosoftGraphPublicProtocol",
+      contextType: "MicrosoftGraphPublicOpContext",
+    },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-microsoft-graph)",

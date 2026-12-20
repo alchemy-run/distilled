@@ -1,0 +1,9 @@
+{
+  "description": "The spec sets `security: []` on createApiKeys (POST /v1/api-keys), so the converter marks them as taking no credentials. They do need a token: a live call without an `Authorization` header on 2026-12-19 answered 403 `{\"error\":{\"code\":\"forbidden\",\"message\":\"The request is missing an authentication token\",\"missingToken\":true}}` (with a valid body where the API checks the body first). Vercel's REST reference sends `Authorization: Bearer` for each (https://vercel.com/docs/rest-api). This removes the mark, so they send the caller's credentials as before.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.authentication#CreateApiKeys/traits/smithy.api#auth"
+    }
+  ]
+}

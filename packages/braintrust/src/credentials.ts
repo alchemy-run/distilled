@@ -68,14 +68,25 @@ export const check = (config: {
 /** The same function as {@link check}. */
 export const validateCredentials = check;
 
+/**
+ * The API origin for operations that send no credentials. The credentials
+ * layers set it to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "BraintrustApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const checkedLayer = (checked: Checked<Config>): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(checked)),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(checked.apiBaseUrl)),
+  );
+
 /** Layer from a redacted API key and optional base URL, checked when it is built. */
 export const fromApiKey = (
   config: Parameters<typeof check>[0],
-): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    Effect.map(check(config), (checked) => Effect.succeed(checked)),
-  );
+): Layer.Layer<Credentials, ConfigError> => Layer.unwrap(Effect.map(check(config), checkedLayer));
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.Redacted("BRAINTRUST_API_KEY"),
@@ -91,8 +102,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * once when the layer is built. A missing or invalid value fails the layer
  * with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ envConfig.pipe(
     /*@__PURE__*/ Effect.mapError((cause) =>
       cause instanceof ConfigError
@@ -102,6 +112,6 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
           }),
     ),
     /*@__PURE__*/ Effect.flatMap(check),
-    /*@__PURE__*/ Effect.map((checked) => Effect.succeed(checked)),
+    /*@__PURE__*/ Effect.map(checkedLayer),
   ),
 );

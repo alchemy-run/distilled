@@ -8,6 +8,7 @@
  * the US Cloud default base URL.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -17,7 +18,7 @@ import * as Redacted from "effect/Redacted";
 export const DEFAULT_API_BASE_URL = "https://us.infisical.com";
 
 export interface Config {
-  /** Absent for the unauthenticated login endpoints (see {@link anonymous}). */
+  /** Absent with {@link anonymous}: no Authorization header is sent. */
   readonly apiKey?: Redacted.Redacted<string> | undefined;
   readonly apiBaseUrl: string;
 }
@@ -41,9 +42,9 @@ export const fromApiKey = (config: {
   );
 
 /**
- * Layer for the unauthenticated endpoints, such as the machine-identity
- * login operations that mint an access token. No Authorization header is
- * sent.
+ * Layer that sends no Authorization header, only a base URL. The
+ * machine-identity login operations send no credentials with any layer, and
+ * take their base URL from this one when it is provided.
  */
 export const anonymous = (
   config: {
@@ -67,7 +68,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.INFISICAL_TOKEN;
+      const apiKey = yield* EffectConfig.get("INFISICAL_TOKEN");
 
       if (!apiKey) {
         return yield* new ConfigError({
@@ -77,7 +78,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         apiKey: Redacted.make(apiKey),
-        apiBaseUrl: process.env.INFISICAL_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: (yield* EffectConfig.get("INFISICAL_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
       };
     }),
     (config) => Effect.succeed(config),

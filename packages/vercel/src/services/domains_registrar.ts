@@ -4,7 +4,13 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { VercelServiceErrors } from "../errors.ts";
-import { VercelProtocol, type VercelOpError, type VercelOpContext } from "../protocol.ts";
+import {
+  VercelProtocol,
+  VercelPublicProtocol,
+  type VercelPublicOpContext,
+  type VercelOpError,
+  type VercelOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -1126,13 +1132,13 @@ export const getBulkAvailability: API.OperationMethod<
   GetBulkAvailabilityRequest,
   GetBulkAvailabilityResponse,
   GetBulkAvailabilityError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(84, __c21, 0) as any as S.Schema<GetBulkAvailabilityRequest>,
   output: __S(87, __c21, 3) as any as S.Schema<GetBulkAvailabilityResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBulkAvailability",
@@ -1144,13 +1150,13 @@ export const getBulkPrice: API.OperationMethod<
   GetBulkPriceRequest,
   GetBulkPriceResponse,
   GetBulkPriceError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(92, __c23, 0) as any as S.Schema<GetBulkPriceRequest>,
   output: __S(95, __c23, 3) as any as S.Schema<GetBulkPriceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBulkPrice",
@@ -1162,13 +1168,13 @@ export const getContactInfoSchema: API.OperationMethod<
   GetContactInfoSchemaRequest,
   GetContactInfoSchemaResponse,
   GetContactInfoSchemaError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c24, 0) as any as S.Schema<GetContactInfoSchemaRequest>,
   output: __S(97, __c24, 1) as any as S.Schema<GetContactInfoSchemaResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetContactInfoSchema",
@@ -1198,13 +1204,13 @@ export const getDomainAvailability: API.OperationMethod<
   GetDomainAvailabilityRequest,
   GetDomainAvailabilityResponse,
   GetDomainAvailabilityError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<GetDomainAvailabilityRequest>,
   output: __S(9, __c2, 1) as any as S.Schema<GetDomainAvailabilityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDomainAvailability",
@@ -1234,13 +1240,13 @@ export const getDomainPrice: API.OperationMethod<
   GetDomainPriceRequest,
   GetDomainPriceResponse,
   GetDomainPriceError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<GetDomainPriceRequest>,
   output: __S(17, __c4, 1) as any as S.Schema<GetDomainPriceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDomainPrice",
@@ -1288,13 +1294,13 @@ export const getSupportedTlds: API.OperationMethod<
   GetSupportedTldsRequest,
   GetSupportedTldsResponse,
   GetSupportedTldsError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<GetSupportedTldsRequest>,
   output: __S(29, __c7, 1) as any as S.Schema<GetSupportedTldsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSupportedTlds",
@@ -1306,13 +1312,13 @@ export const getTld: API.OperationMethod<
   GetTldRequest,
   GetTldResponse,
   GetTldError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c8, 0) as any as S.Schema<GetTldRequest>,
   output: __S(34, __c8, 2) as any as S.Schema<GetTldResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTld",
@@ -1324,13 +1330,13 @@ export const getTldPrice: API.OperationMethod<
   GetTldPriceRequest,
   GetTldPriceResponse,
   GetTldPriceError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(36, __c9, 0) as any as S.Schema<GetTldPriceRequest>,
   output: __S(37, __c9, 1) as any as S.Schema<GetTldPriceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTldPrice",
@@ -1360,13 +1366,13 @@ export const searchDomains: API.OperationMethod<
   SearchDomainsRequest,
   SearchDomainsResponse,
   SearchDomainsError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c12, 0) as any as S.Schema<SearchDomainsRequest>,
   output: __S(50, __c12, 2) as any as S.Schema<SearchDomainsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchDomains",

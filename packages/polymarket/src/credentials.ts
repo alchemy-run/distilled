@@ -107,6 +107,22 @@ export class Credentials
     "PolymarketCredentials",
   ) {}
 
+/**
+ * The hosts of the operations that send no credentials. Default
+ * {@link DEFAULT_BASE_URLS}; `credentials`, `CredentialsFromEnv` and
+ * `PublicCredentials` set it to their `baseUrls`.
+ */
+export const ApiBaseUrls = /*@__PURE__*/ Context.Reference<Effect.Effect<BaseUrls>>(
+  "PolymarketApiBaseUrls",
+  { defaultValue: () => Effect.succeed(DEFAULT_BASE_URLS) },
+);
+
+const withBaseUrls = (checked: CheckedConfig): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(checked)),
+    Layer.succeed(ApiBaseUrls, Effect.succeed(checked.baseUrls)),
+  );
+
 const withoutClob = (config: Config): CheckedConfig => ({
   relayer: config.relayer,
   perps: config.perps,
@@ -230,11 +246,8 @@ const fromEnvironment: Effect.Effect<Config, ConfigError> = /*@__PURE__*/ envCon
  * once: when the layer is built. It fails with `ConfigError` for a group
  * that is partly set or a CLOB secret that is not base64.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
-  /*@__PURE__*/ Effect.map(/*@__PURE__*/ Effect.flatMap(fromEnvironment, check), (checked) =>
-    Effect.succeed(checked),
-  ),
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.map(/*@__PURE__*/ Effect.flatMap(fromEnvironment, check), withBaseUrls),
 );
 
 /**
@@ -248,8 +261,7 @@ export const credentials = (config: {
   readonly perps?: PerpsCredentials;
   readonly baseUrls?: Partial<BaseUrls>;
 }): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
+  Layer.unwrap(
     Effect.map(
       check({
         clob: config.clob,
@@ -257,12 +269,11 @@ export const credentials = (config: {
         perps: config.perps,
         baseUrls: { ...DEFAULT_BASE_URLS, ...config.baseUrls },
       }),
-      (checked) => Effect.succeed(checked),
+      withBaseUrls,
     ),
   );
 
 /** Public endpoints only: no credentials, production hosts. */
-export const PublicCredentials: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
-  Credentials,
-  /*@__PURE__*/ Effect.succeed({ baseUrls: DEFAULT_BASE_URLS }),
-);
+export const PublicCredentials: Layer.Layer<Credentials> = /*@__PURE__*/ withBaseUrls({
+  baseUrls: DEFAULT_BASE_URLS,
+});

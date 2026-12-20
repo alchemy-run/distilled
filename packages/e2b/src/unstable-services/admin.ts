@@ -3,7 +3,12 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { E2BServiceErrors } from "../errors.ts";
-import { E2BProtocol, type E2BOpError, type E2BOpContext } from "../protocol.ts";
+import {
+  E2BPublicProtocol,
+  type E2BPublicOpContext,
+  type E2BOpError,
+  type E2BOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -45,13 +50,13 @@ export const managementTelemetryNames: API.OperationMethod<
   ManagementTelemetryNamesRequest,
   TelemetryNames,
   ManagementTelemetryNamesError,
-  E2BOpContext
+  E2BPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ManagementTelemetryNamesRequest>,
   output: __S(5, __c0, 5) as any as S.Schema<TelemetryNames>,
   errors: [],
   serviceErrors: E2BServiceErrors,
-  protocol: E2BProtocol,
+  protocol: E2BPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ManagementTelemetryNames",

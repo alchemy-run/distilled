@@ -469,6 +469,7 @@ export interface DeleteKmsIssuerResponse {}
 export type DeleteKmsIssuerPolicyRequestKind =
   | "project-grant"
   | "connex-grant"
+  | "app-grant"
   | "oidc-grant"
   | "integration-tokens-grant";
 export interface DeleteKmsIssuerPolicyRequest {
@@ -476,7 +477,7 @@ export interface DeleteKmsIssuerPolicyRequest {
   issuerId: string;
   /** The issuer policy kind. */
   kind: DeleteKmsIssuerPolicyRequestKind | (string & {});
-  /** The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId. */
+  /** The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId. */
   policyKey: string;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -1021,7 +1022,7 @@ export interface UpdateKmsIssuerResponse {
   updatedAt: string;
 }
 /** The issuer policy kind. */
-export type UpdateKmsIssuerPolicyRequestKind = "project-grant" | "oidc-grant";
+export type UpdateKmsIssuerPolicyRequestKind = "project-grant" | "app-grant" | "oidc-grant";
 /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
 export type UpdateKmsIssuerPolicyRequestEnvironmentsList = Array<string>;
 /** The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them. */
@@ -1031,7 +1032,7 @@ export interface UpdateKmsIssuerPolicyRequest {
   issuerId: string;
   /** The issuer policy kind. */
   kind: UpdateKmsIssuerPolicyRequestKind | (string & {});
-  /** The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId. */
+  /** The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId. */
   policyKey: string;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -1323,7 +1324,7 @@ export type UpdateKmsIssuerPolicyError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Update an issuer policy Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create. */
+/** Update an issuer policy Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create. */
 export const updateKmsIssuerPolicy: API.OperationMethod<
   UpdateKmsIssuerPolicyRequest,
   UpdateKmsIssuerPolicyResponse,

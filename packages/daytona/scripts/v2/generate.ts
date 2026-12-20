@@ -112,6 +112,7 @@ const spec: SdkSpec = {
     commonErrorType: "DaytonaOpError",
     serviceErrors: "DaytonaServiceErrors",
     protocol: "DaytonaProtocol",
+    noAuth: { protocol: "DaytonaPublicProtocol", contextType: "DaytonaPublicOpContext" },
     retry: "Retry.Retry",
     // Every toolbox operation (`server: "toolbox"`) takes an optional
     // `sandboxId` (`SandboxInput`, src/protocol.ts): the sandbox for that one

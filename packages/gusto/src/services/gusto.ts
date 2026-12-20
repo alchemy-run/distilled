@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { GustoServiceErrors } from "../errors.ts";
-import { GustoProtocol, type GustoOpError, type GustoOpContext } from "../protocol.ts";
+import {
+  GustoProtocol,
+  GustoPublicProtocol,
+  type GustoPublicOpContext,
+  type GustoOpError,
+  type GustoOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -15979,13 +15985,13 @@ export const oauthAccessToken: API.OperationMethod<
   OauthAccessTokenRequest,
   OauthAccessTokenResponse,
   OauthAccessTokenError,
-  GustoOpContext
+  GustoPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7264, __c227, 0) as any as S.Schema<OauthAccessTokenRequest>,
   output: __S(7265, __c227, 1) as any as S.Schema<OauthAccessTokenResponse>,
   errors: [],
   serviceErrors: GustoServiceErrors,
-  protocol: GustoProtocol,
+  protocol: GustoPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "OauthAccessToken",
@@ -17545,13 +17551,13 @@ export const revokeAccessToken: API.OperationMethod<
   RevokeAccessTokenRequest,
   RevokeAccessTokenResponse,
   RevokeAccessTokenError,
-  GustoOpContext
+  GustoPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10528, __c329, 0) as any as S.Schema<RevokeAccessTokenRequest>,
   output: __S(4576, __c143, 0) as any as S.Schema<RevokeAccessTokenResponse>,
   errors: [],
   serviceErrors: GustoServiceErrors,
-  protocol: GustoProtocol,
+  protocol: GustoPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeAccessToken",

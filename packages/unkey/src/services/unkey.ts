@@ -6,7 +6,13 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { UnkeyServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import { UnkeyProtocol, type UnkeyOpError, type UnkeyOpContext } from "../protocol.ts";
+import {
+  UnkeyProtocol,
+  UnkeyPublicProtocol,
+  type UnkeyPublicOpContext,
+  type UnkeyOpError,
+  type UnkeyOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -3977,13 +3983,13 @@ export const cliExchangeToken: API.OperationMethod<
   CliExchangeTokenRequest,
   V2CliExchangeTokenResponseBody,
   CliExchangeTokenError,
-  UnkeyOpContext
+  UnkeyPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<CliExchangeTokenRequest>,
   output: __S(2018, __c63, 2) as any as S.Schema<V2CliExchangeTokenResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UnkeyServiceErrors,
-  protocol: UnkeyProtocol,
+  protocol: UnkeyPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CliExchangeToken",
@@ -4049,13 +4055,13 @@ export const cliStartDeviceLogin: API.OperationMethod<
   CliStartDeviceLoginRequest,
   V2CliStartDeviceLoginResponseBody,
   CliStartDeviceLoginError,
-  UnkeyOpContext
+  UnkeyPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<CliStartDeviceLoginRequest>,
   output: __S(2146, __c67, 2) as any as S.Schema<V2CliStartDeviceLoginResponseBody>,
   errors: [BadRequest],
   serviceErrors: UnkeyServiceErrors,
-  protocol: UnkeyProtocol,
+  protocol: UnkeyPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CliStartDeviceLogin",
@@ -5379,13 +5385,13 @@ export const liveness: API.OperationMethod<
   LivenessRequest,
   V2LivenessResponseBody,
   LivenessError,
-  UnkeyOpContext
+  UnkeyPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5280, __c165, 0) as any as S.Schema<LivenessRequest>,
   output: __S(5282, __c165, 2) as any as S.Schema<V2LivenessResponseBody>,
   errors: [],
   serviceErrors: UnkeyServiceErrors,
-  protocol: UnkeyProtocol,
+  protocol: UnkeyPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "Liveness",
@@ -5775,13 +5781,13 @@ export const portalExchangeCode: API.OperationMethod<
   PortalExchangeCodeRequest,
   V2PortalExchangeCodeResponseBody,
   PortalExchangeCodeError,
-  UnkeyOpContext
+  UnkeyPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<PortalExchangeCodeRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<V2PortalExchangeCodeResponseBody>,
   errors: [BadRequest],
   serviceErrors: UnkeyServiceErrors,
-  protocol: UnkeyProtocol,
+  protocol: UnkeyPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PortalExchangeCode",
