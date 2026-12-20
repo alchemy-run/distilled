@@ -129,33 +129,33 @@ export interface AcknowledgeProjectsSubscriptionsRequest extends AcknowledgeRequ
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type StringMap = { [key: string]: string | undefined };
 /** Contains information needed for generating an [OpenID Connect token](https://developers.google.com/identity/protocols/OpenIDConnect). */
 export interface OidcToken {
-  /** [Service account email](https://cloud.google.com/iam/docs/service-accounts) to be used for generating the OIDC token. The caller (for CreateSubscription, UpdateSubscription, and ModifyPushConfig RPCs) must have the iam.serviceAccounts.actAs permission for the service account. */
-  serviceAccountEmail?: string | undefined;
   /** Audience to be used when generating OIDC token. The audience claim identifies the recipients that the JWT is intended for. The audience value is a single case-sensitive string. Having multiple values (array) for the audience field is not supported. More info about the OIDC JWT token audience here: https://tools.ietf.org/html/rfc7519#section-4.1.3 Note: if not specified, the Push endpoint URL will be used. */
   audience?: string | undefined;
+  /** [Service account email](https://cloud.google.com/iam/docs/service-accounts) to be used for generating the OIDC token. The caller (for CreateSubscription, UpdateSubscription, and ModifyPushConfig RPCs) must have the iam.serviceAccounts.actAs permission for the service account. */
+  serviceAccountEmail?: string | undefined;
 }
+export type StringMap = { [key: string]: string | undefined };
 /** Configuration for a push delivery endpoint. */
 export interface PushConfig {
   /** A URL locating the endpoint to which messages should be pushed. For example, a Webhook endpoint might use "https://example.com/push". */
   pushEndpoint?: string | undefined;
-  /** Endpoint configuration attributes. Every endpoint has a set of API supported attributes that can be used to control different aspects of the message delivery. The currently supported attribute is `x-goog-version`, which you can use to change the format of the push message. This attribute indicates the version of the data expected by the endpoint. This controls the shape of the envelope (i.e. its fields and metadata). The endpoint version is based on the version of the Pub/Sub API. If not present during the `CreateSubscription` call, it will default to the version of the API used to make such call. If not present during a `ModifyPushConfig` call, its value will not be changed. `GetSubscription` calls will always return a valid version, even if the subscription was created without this attribute. The possible values for this attribute are: * `v1beta1`: uses the push format defined in the v1beta1 Pub/Sub API. * `v1` or `v1beta2`: uses the push format defined in the v1 Pub/Sub API. */
-  attributes?: StringMap | undefined;
   /** If specified, Pub/Sub will generate and attach an OIDC JWT token as an `Authorization` header in the HTTP request for every pushed message. */
   oidcToken?: OidcToken | undefined;
+  /** Endpoint configuration attributes. Every endpoint has a set of API supported attributes that can be used to control different aspects of the message delivery. The currently supported attribute is `x-goog-version`, which you can use to change the format of the push message. This attribute indicates the version of the data expected by the endpoint. This controls the shape of the envelope (i.e. its fields and metadata). The endpoint version is based on the version of the Pub/Sub API. If not present during the `CreateSubscription` call, it will default to the version of the API used to make such call. If not present during a `ModifyPushConfig` call, its value will not be changed. `GetSubscription` calls will always return a valid version, even if the subscription was created without this attribute. The possible values for this attribute are: * `v1beta1`: uses the push format defined in the v1beta1 Pub/Sub API. * `v1` or `v1beta2`: uses the push format defined in the v1 Pub/Sub API. */
+  attributes?: StringMap | undefined;
 }
 /** A subscription resource. */
 export interface Subscription {
-  /** If push delivery is used with this subscription, this field is used to configure it. An empty `pushConfig` signifies that the subscriber will pull and ack messages using API methods. */
-  pushConfig?: PushConfig | undefined;
-  /** The name of the topic from which this subscription is receiving messages. The value of this field will be `_deleted-topic_` if the topic has been deleted. */
-  topic?: string | undefined;
-  /** The name of the subscription. It must have the format `"projects/{project}/subscriptions/{subscription}"`. `{subscription}` must start with a letter, and contain only letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`), tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in length, and it must not start with `"goog"`. */
-  name?: string | undefined;
   /** This value is the maximum time after a subscriber receives a message before the subscriber should acknowledge the message. After message delivery but before the ack deadline expires and before the message is acknowledged, it is an outstanding message and will not be delivered again during that time (on a best-effort basis). For pull subscriptions, this value is used as the initial value for the ack deadline. To override this value for a given message, call `ModifyAckDeadline` with the corresponding `ack_id` if using pull. The maximum custom deadline you can specify is 600 seconds (10 minutes). For push delivery, this value is also used to set the request timeout for the call to the push endpoint. If the subscriber never acknowledges the message, the Pub/Sub system will eventually redeliver the message. If this parameter is 0, a default value of 10 seconds is used. */
   ackDeadlineSeconds?: number | undefined;
+  /** If push delivery is used with this subscription, this field is used to configure it. An empty `pushConfig` signifies that the subscriber will pull and ack messages using API methods. */
+  pushConfig?: PushConfig | undefined;
+  /** The name of the subscription. It must have the format `"projects/{project}/subscriptions/{subscription}"`. `{subscription}` must start with a letter, and contain only letters (`[A-Za-z]`), numbers (`[0-9]`), dashes (`-`), underscores (`_`), periods (`.`), tildes (`~`), plus (`+`) or percent signs (`%`). It must be between 3 and 255 characters in length, and it must not start with `"goog"`. */
+  name?: string | undefined;
+  /** The name of the topic from which this subscription is receiving messages. The value of this field will be `_deleted-topic_` if the topic has been deleted. */
+  topic?: string | undefined;
 }
 export interface CreateProjectsSubscriptionsRequest extends Omit<Subscription, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -189,21 +189,21 @@ export interface DeleteProjectsTopicsRequest {
 export interface GetIamPolicyProjectsSubscriptionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
@@ -249,10 +249,10 @@ export interface ListProjectsSubscriptionsRequest {
   fields?: string | undefined;
   /** The name of the cloud project that subscriptions belong to. */
   project: string;
-  /** The value returned by the last `ListSubscriptionsResponse`; indicates that this is a continuation of a prior `ListSubscriptions` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
   /** Maximum number of subscriptions to return. */
   pageSize?: number | undefined;
+  /** The value returned by the last `ListSubscriptionsResponse`; indicates that this is a continuation of a prior `ListSubscriptions` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
 }
 export type SubscriptionList = Array<Subscription>;
 /** Response for the `ListSubscriptions` method. */
@@ -283,26 +283,26 @@ export interface ListTopicsResponse {
 export interface ListProjectsTopicsSubscriptionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the topic that subscriptions are attached to. */
-  topic: string;
   /** The value returned by the last `ListTopicSubscriptionsResponse`; indicates that this is a continuation of a prior `ListTopicSubscriptions` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
   /** Maximum number of subscription names to return. */
   pageSize?: number | undefined;
+  /** The name of the topic that subscriptions are attached to. */
+  topic: string;
 }
 /** Response for the `ListTopicSubscriptions` method. */
 export interface ListTopicSubscriptionsResponse {
-  /** If not empty, indicates that there may be more subscriptions that match the request; this value should be passed in a new `ListTopicSubscriptionsRequest` to get more subscriptions. */
-  nextPageToken?: string | undefined;
   /** The names of the subscriptions that match the request. */
   subscriptions?: StringList | undefined;
+  /** If not empty, indicates that there may be more subscriptions that match the request; this value should be passed in a new `ListTopicSubscriptionsRequest` to get more subscriptions. */
+  nextPageToken?: string | undefined;
 }
 /** Request for the ModifyAckDeadline method. */
 export interface ModifyAckDeadlineRequest {
-  /** List of acknowledgment IDs. */
-  ackIds?: StringList | undefined;
   /** The acknowledgment ID. Either this or ack_ids must be populated, but not both. */
   ackId?: string | undefined;
+  /** List of acknowledgment IDs. */
+  ackIds?: StringList | undefined;
   /** The new ack deadline with respect to the time this request was sent to the Pub/Sub system. Must be >= 0. For example, if the value is 10, the new ack deadline will expire 10 seconds after the `ModifyAckDeadline` call was made. Specifying zero may immediately make the message available for another pull request. */
   ackDeadlineSeconds?: number | undefined;
 }
@@ -327,12 +327,12 @@ export interface ModifyPushConfigProjectsSubscriptionsRequest extends ModifyPush
 export interface PubsubMessage {
   /** The time at which the message was published, populated by the server when it receives the `Publish` call. It must not be populated by the publisher in a `Publish` call. */
   publishTime?: string | undefined;
+  /** Optional attributes for this message. */
+  attributes?: StringMap | undefined;
   /** The message payload. For JSON requests, the value of this field must be [base64-encoded](https://tools.ietf.org/html/rfc4648). */
   data?: string | undefined;
   /** ID of this message, assigned by the server when the message is published. Guaranteed to be unique within the topic. This value may be read by a subscriber that receives a `PubsubMessage` via a `Pull` call or a push delivery. It must not be populated by the publisher in a `Publish` call. */
   messageId?: string | undefined;
-  /** Optional attributes for this message. */
-  attributes?: StringMap | undefined;
 }
 export type PubsubMessageList = Array<PubsubMessage>;
 /** Request for the Publish method. */
@@ -366,10 +366,10 @@ export interface PullProjectsSubscriptionsRequest extends PullRequest {
 }
 /** A message and its corresponding acknowledgment ID. */
 export interface ReceivedMessage {
-  /** This ID can be used to acknowledge the received message. */
-  ackId?: string | undefined;
   /** The message. */
   message?: PubsubMessage | undefined;
+  /** This ID can be used to acknowledge the received message. */
+  ackId?: string | undefined;
 }
 export type ReceivedMessageList = Array<ReceivedMessage>;
 /** Response for the `Pull` method. */
@@ -892,8 +892,8 @@ function __c3(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           project: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -947,9 +947,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          topic: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          topic: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -961,8 +961,8 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           subscriptions: S.optional(__S(152, __c19, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTopicSubscriptionsResponse" });
   }
@@ -972,8 +972,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ackIds: S.optional(__S(152, __c19, 0)),
           ackId: S.optional(S.String),
+          ackIds: S.optional(__S(152, __c19, 0)),
           ackDeadlineSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ModifyAckDeadlineRequest" });
@@ -1061,9 +1061,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           publishTime: S.optional(S.String),
+          attributes: S.optional(__S(184, __c23, 0)),
           data: S.optional(S.String),
           messageId: S.optional(S.String),
-          attributes: S.optional(__S(184, __c23, 0)),
         }),
       ).annotate({ identifier: "PubsubMessage" });
   }
@@ -1096,8 +1096,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ackId: S.optional(S.String),
           message: S.optional(__S(72, __c9, 0)),
+          ackId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReceivedMessage" });
     case 3:
@@ -1273,10 +1273,10 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pushConfig: S.optional(__S(177, __c22, 1)),
-          topic: S.optional(S.String),
-          name: S.optional(S.String),
           ackDeadlineSeconds: S.optional(S.Number),
+          pushConfig: S.optional(__S(177, __c22, 1)),
+          name: S.optional(S.String),
+          topic: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subscription" });
   }
@@ -1286,16 +1286,16 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountEmail: S.optional(S.String),
           audience: S.optional(S.String),
+          serviceAccountEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "OidcToken" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           pushEndpoint: S.optional(S.String),
-          attributes: S.optional(__S(184, __c23, 0)),
           oidcToken: S.optional(__S(176, __c22, 0)),
+          attributes: S.optional(__S(184, __c23, 0)),
         }),
       ).annotate({ identifier: "PushConfig" });
   }
@@ -1376,8 +1376,8 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1393,10 +1393,10 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          location: S.optional(S.String),
           title: S.optional(S.String),
+          description: S.optional(S.String),
           expression: S.optional(S.String),
+          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:

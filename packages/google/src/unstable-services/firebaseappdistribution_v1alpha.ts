@@ -132,14 +132,14 @@ export interface BatchDeleteProjectsAppsTestCasesRequest extends GoogleFirebaseA
 export interface GoogleProtobufEmpty {}
 /** A step to be accomplished by the AI */
 export interface GoogleFirebaseAppdistroV1alphaAiStep {
-  /** A goal to be accomplished by the AI */
-  goal?: string | undefined;
-  /** Output only. The test case that contained this step. Note: The test case may have changed or been deleted since this step was created. Format: `projects/{project_number}/apps/{app}/testCases/{test_case}` */
-  testCase?: string | undefined;
-  /** An assertion to be checked by the AI */
-  assertion?: string | undefined;
   /** Optional. Hint text containing suggestions to help the agent accomplish the goal */
   hint?: string | undefined;
+  /** An assertion to be checked by the AI */
+  assertion?: string | undefined;
+  /** Output only. The test case that contained this step. Note: The test case may have changed or been deleted since this step was created. Format: `projects/{project_number}/apps/{app}/testCases/{test_case}` */
+  testCase?: string | undefined;
+  /** A goal to be accomplished by the AI */
+  goal?: string | undefined;
   /** Optional. A visual description of the screen's expected state after the step has been successfully completed. This is referred to as the "final screen assertion" in the Firebase console and CLI tools. This field must be provided for the last step in a test case, and is optional for all other steps. */
   successCriteria?: string | undefined;
 }
@@ -150,25 +150,25 @@ export interface GoogleFirebaseAppdistroV1alphaAiInstructions {
 }
 /** AI test cases */
 export interface GoogleFirebaseAppdistroV1alphaTestCase {
+  /** Output only. Other test cases that depend on this test case as a prerequisite. */
+  dependentTestCases?: StringList | undefined;
   /** Required. Display name of the test case. */
   displayName?: string | undefined;
   /** Output only. Timestamp when the test case was created */
   createTime?: string | undefined;
-  /** Optional. Instructions for AI driven test. */
-  aiInstructions?: GoogleFirebaseAppdistroV1alphaAiInstructions | undefined;
-  /** Output only. Other test cases that depend on this test case as a prerequisite. */
-  dependentTestCases?: StringList | undefined;
-  /** Optional. Test case that must be run before this test case. */
-  prerequisiteTestCase?: string | undefined;
   /** Identifier. The name of the test case resource. Format: `projects/{project_number}/apps/{app}/testCases/{test_case}` */
   name?: string | undefined;
+  /** Optional. Test case that must be run before this test case. */
+  prerequisiteTestCase?: string | undefined;
+  /** Optional. Instructions for AI driven test. */
+  aiInstructions?: GoogleFirebaseAppdistroV1alphaAiInstructions | undefined;
 }
 /** The request message for `UpdateTestCase`. */
 export interface GoogleFirebaseAppdistroV1alphaUpdateTestCaseRequest {
-  /** Optional. If set to true, and the test case is not found, a new test case will be created. */
-  allowMissing?: boolean | undefined;
   /** Required. The test case to update. The test case's `name` field is used to identify the test case to update. Format: `projects/{project_number}/apps/{app}/testCases/{test_case}` */
   testCase?: GoogleFirebaseAppdistroV1alphaTestCase | undefined;
+  /** Optional. If set to true, and the test case is not found, a new test case will be created. */
+  allowMissing?: boolean | undefined;
 }
 export type GoogleFirebaseAppdistroV1alphaUpdateTestCaseRequestList =
   Array<GoogleFirebaseAppdistroV1alphaUpdateTestCaseRequest>;
@@ -204,10 +204,10 @@ export interface GoogleFirebaseAppdistroV1alphaTestDevice {
   locale?: string | undefined;
   /** Required. The version of the device (API level on Android). */
   version?: string | undefined;
-  /** Optional. The orientation of the device during the test. */
-  orientation?: string | undefined;
   /** Required. The device model. */
   model?: string | undefined;
+  /** Optional. The orientation of the device during the test. */
+  orientation?: string | undefined;
 }
 export type GoogleFirebaseAppdistroV1alphaTestDeviceList =
   Array<GoogleFirebaseAppdistroV1alphaTestDevice>;
@@ -244,36 +244,195 @@ export interface CreateAppsReleasesNotesRequest extends GoogleFirebaseAppdistroV
 }
 /** The response message for `CreateReleaseNotes`. */
 export interface GoogleFirebaseAppdistroV1alphaCreateReleaseNotesResponse {}
-export type GoogleFirebaseAppdistroV1alphaReleaseTestTestStateEnum =
-  | "TEST_STATE_UNSPECIFIED"
-  | "IN_PROGRESS"
-  | "PASSED"
-  | "FAILED"
-  | "INCONCLUSIVE";
-export type GoogleFirebaseAppdistroV1alphaDeviceExecutionFailedReasonEnum =
-  | "FAILED_REASON_UNSPECIFIED"
-  | "CRASHED"
-  | "NOT_INSTALLED"
-  | "UNABLE_TO_CRAWL"
-  | "DEVICE_OUT_OF_MEMORY"
-  | "FAILED_AI_STEP"
-  | "TIMED_OUT";
+/** Statistics collected during a Robo test. */
+export interface GoogleFirebaseAppdistroV1alphaRoboStats {
+  /** Output only. Number of distinct screens visited. */
+  distinctVisitedScreens?: number | undefined;
+  /** Output only. Number of actions that crawler performed. */
+  actionsPerformed?: number | undefined;
+  /** Output only. Duration of crawl. */
+  crawlDuration?: string | undefined;
+  /** Output only. Whether the main activity crawl timed out. */
+  mainActivityCrawlTimedOut?: boolean | undefined;
+}
 export type GoogleFirebaseAppdistroV1alphaDeviceExecutionStateEnum =
   | "TEST_STATE_UNSPECIFIED"
   | "IN_PROGRESS"
   | "PASSED"
   | "FAILED"
   | "INCONCLUSIVE";
-/** Statistics collected during a Robo test. */
-export interface GoogleFirebaseAppdistroV1alphaRoboStats {
-  /** Output only. Number of actions that crawler performed. */
-  actionsPerformed?: number | undefined;
-  /** Output only. Whether the main activity crawl timed out. */
-  mainActivityCrawlTimedOut?: boolean | undefined;
-  /** Output only. Number of distinct screens visited. */
-  distinctVisitedScreens?: number | undefined;
-  /** Output only. Duration of crawl. */
-  crawlDuration?: string | undefined;
+export type GoogleFirebaseAppdistroV1alphaGoalActionCachingTypeEnum =
+  | "CACHING_TYPE_UNSPECIFIED"
+  | "NO_CACHING"
+  | "CACHE_AND_MODEL"
+  | "CACHE_ONLY";
+/** A device screenshot taken during a test. */
+export interface GoogleFirebaseAppdistroV1alphaScreenshot {
+  /** Output only. The URI of the screenshot. */
+  uri?: string | undefined;
+  /** Output only. The width of the screenshot, in pixels. */
+  width?: number | undefined;
+  /** Output only. The height of the screenshot, in pixels. */
+  height?: number | undefined;
+}
+export type GoogleFirebaseAppdistroV1alphaTerminalActionReasonEnum =
+  | "REASON_UNSPECIFIED"
+  | "GOAL_IMPOSSIBLE"
+  | "GOAL_COMPLETE";
+/** An action taken by the AI to end the goal. */
+export interface GoogleFirebaseAppdistroV1alphaTerminalAction {
+  /** Output only. The screenshot used in the context of this terminal action. */
+  screenshot?: GoogleFirebaseAppdistroV1alphaScreenshot | undefined;
+  /** Output only. The reason why this goal was ended. */
+  reason?: GoogleFirebaseAppdistroV1alphaTerminalActionReasonEnum | (string & {}) | undefined;
+}
+/** Point for describing bounding boxes tap locations Top left is 0,0 */
+export interface AndroidxCrawlerOutputPoint {
+  yCoordinate?: number | undefined;
+  xCoordinate?: number | undefined;
+}
+/** A drag and drop action. */
+export interface GoogleFirebaseAppdistroV1alphaDeviceInteractionDragAndDrop {
+  /** Output only. The start point of the drag and drop. */
+  start?: AndroidxCrawlerOutputPoint | undefined;
+  /** Output only. The end point of the drag and drop. */
+  end?: AndroidxCrawlerOutputPoint | undefined;
+}
+/** A back action. */
+export interface GoogleFirebaseAppdistroV1alphaDeviceInteractionBack {}
+/** A swipe action. */
+export interface GoogleFirebaseAppdistroV1alphaDeviceInteractionSwipe {
+  /** Output only. The end point of the swipe. */
+  end?: AndroidxCrawlerOutputPoint | undefined;
+  /** Output only. The start point of the swipe. */
+  start?: AndroidxCrawlerOutputPoint | undefined;
+}
+/** A wait action. */
+export interface GoogleFirebaseAppdistroV1alphaDeviceInteractionWait {
+  /** Output only. The duration of the wait. */
+  duration?: string | undefined;
+}
+export type GoogleFirebaseAppdistroV1alphaDeviceInteractionTargetOrientationEnum =
+  | "ORIENTATION_UNSPECIFIED"
+  | "PORTRAIT"
+  | "LANDSCAPE";
+/** Rectangle for describing bounding boxes */
+export interface AndroidxCrawlerOutputRectangle {
+  right?: number | undefined;
+  top?: number | undefined;
+  left?: number | undefined;
+  bottom?: number | undefined;
+}
+/** A text entry action, that enters text into a particular text field, clearing any existing text in the field. */
+export interface GoogleFirebaseAppdistroV1alphaDeviceInteractionEnterText {
+  /** Output only. The text to enter. */
+  text?: string | undefined;
+  /** Output only. The visible bounds of the element to enter text into. */
+  elementBounds?: AndroidxCrawlerOutputRectangle | undefined;
+}
+/** An interaction with the device, such as a tap, text entry, wait, etc. */
+export interface GoogleFirebaseAppdistroV1alphaDeviceInteraction {
+  /** Output only. A drag and drop action. */
+  dragAndDrop?: GoogleFirebaseAppdistroV1alphaDeviceInteractionDragAndDrop | undefined;
+  /** Output only. A back action. */
+  backAction?: GoogleFirebaseAppdistroV1alphaDeviceInteractionBack | undefined;
+  /** Output only. A long press (tap and hold) action. */
+  longPress?: AndroidxCrawlerOutputPoint | undefined;
+  /** Output only. The screenshot used in the context of this action. The screen may have changed before the action was actually taken. */
+  screenshot?: GoogleFirebaseAppdistroV1alphaScreenshot | undefined;
+  /** Output only. The target folded state of the device in a set folded state action. The valid string values are device-dependent, and can be found using `adb shell cmd device_state print-states`. */
+  targetFoldedState?: string | undefined;
+  /** Output only. A swipe action. */
+  swipe?: GoogleFirebaseAppdistroV1alphaDeviceInteractionSwipe | undefined;
+  /** Output only. A wait action. */
+  wait?: GoogleFirebaseAppdistroV1alphaDeviceInteractionWait | undefined;
+  /** Output only. The target orientation of the device in a set orientation action. */
+  targetOrientation?:
+    | GoogleFirebaseAppdistroV1alphaDeviceInteractionTargetOrientationEnum
+    | (string & {})
+    | undefined;
+  /** Output only. Key code for a key event action. */
+  keyCode?: string | undefined;
+  /** Output only. A text entry action, that enters text into a particular text field, clearing any existing text in the field. Unlike `text_input` this action does not require any other actions such as a tap to be performed before it can enter the text. */
+  enterText?: GoogleFirebaseAppdistroV1alphaDeviceInteractionEnterText | undefined;
+  /** Output only. A text input action, that types some text into whatever field is currently focused, if any. Unlike `enter_text` this action requires that the field be brought into focus first, for example by emitting a tap action before this one. */
+  textInput?: string | undefined;
+  /** Output only. A tap action. */
+  tap?: AndroidxCrawlerOutputPoint | undefined;
+}
+export type GoogleFirebaseAppdistroV1alphaDeviceInteractionList =
+  Array<GoogleFirebaseAppdistroV1alphaDeviceInteraction>;
+/** A high level action taken by the AI on the device, potentially involving multiple taps, text entries, waits, etc. */
+export interface GoogleFirebaseAppdistroV1alphaDeviceAction {
+  /** Output only. The interactions made with the device as part of this higher level action taken by the agent, such as taps, text entries, waits, etc. */
+  deviceInteractions?: GoogleFirebaseAppdistroV1alphaDeviceInteractionList | undefined;
+  /** Output only. A short description of the high level action taken by the AI agent. */
+  description?: string | undefined;
+}
+/** Information to help the customer understand why the agent took this action. */
+export interface GoogleFirebaseAppdistroV1alphaGoalActionDebugInfo {
+  /** Output only. URI of the screenshot with elements labeled which was used by the agent. */
+  annotatedScreenshotUri?: string | undefined;
+  /** Output only. Structured data explaining the agent's choice. */
+  jsonUri?: string | undefined;
+}
+/** An action taken by the AI agent while attempting to accomplish a goal. */
+export interface GoogleFirebaseAppdistroV1alphaGoalAction {
+  /** Output only. The time at which the action started. */
+  startTime?: string | undefined;
+  /** Output only. The type of caching used to determine the action. */
+  cachingType?: GoogleFirebaseAppdistroV1alphaGoalActionCachingTypeEnum | (string & {}) | undefined;
+  /** Output only. An action taken by the AI to end the goal. */
+  terminalAction?: GoogleFirebaseAppdistroV1alphaTerminalAction | undefined;
+  /** Output only. A high level action taken by the AI on the device. */
+  deviceAction?: GoogleFirebaseAppdistroV1alphaDeviceAction | undefined;
+  /** Output only. Debug information explaining why the agent to the specific action. */
+  debugInfo?: GoogleFirebaseAppdistroV1alphaGoalActionDebugInfo | undefined;
+  /** Output only. An explanation justifying why the action was taken. */
+  explanation?: string | undefined;
+}
+export type GoogleFirebaseAppdistroV1alphaGoalActionList =
+  Array<GoogleFirebaseAppdistroV1alphaGoalAction>;
+/** Details for a goal step. */
+export interface GoogleFirebaseAppdistroV1alphaGoalDetails {
+  /** Output only. The actions taken by the AI while attempting to accomplish the goal. */
+  goalActions?: GoogleFirebaseAppdistroV1alphaGoalActionList | undefined;
+}
+/** Details for an assertion step. */
+export interface GoogleFirebaseAppdistroV1alphaAssertionDetails {
+  /** Output only. The result of the assertion. */
+  result?: boolean | undefined;
+  /** Output only. An explanation justifying the assertion result. */
+  explanation?: string | undefined;
+  /** Output only. The screenshot used in the context of this assertion. */
+  screenshot?: GoogleFirebaseAppdistroV1alphaScreenshot | undefined;
+}
+export type GoogleFirebaseAppdistroV1alphaAiStepResultStateEnum =
+  | "STEP_STATE_UNSPECIFIED"
+  | "IN_PROGRESS"
+  | "PASSED"
+  | "FAILED"
+  | "TIMED_OUT"
+  | "GOAL_ACTION_LIMIT_REACHED";
+/** Captures the results of an AiStep */
+export interface GoogleFirebaseAppdistroV1alphaAiStepResult {
+  /** Output only. Details for a goal step. */
+  goalDetails?: GoogleFirebaseAppdistroV1alphaGoalDetails | undefined;
+  /** Output only. Details for an assertion step. */
+  assertionDetails?: GoogleFirebaseAppdistroV1alphaAssertionDetails | undefined;
+  /** Required. The step performed by the AI */
+  step?: GoogleFirebaseAppdistroV1alphaAiStep | undefined;
+  /** Output only. The current state of the step */
+  state?: GoogleFirebaseAppdistroV1alphaAiStepResultStateEnum | (string & {}) | undefined;
+}
+export type GoogleFirebaseAppdistroV1alphaAiStepResultList =
+  Array<GoogleFirebaseAppdistroV1alphaAiStepResult>;
+/** An app crash that occurred during an automated test. */
+export interface GoogleFirebaseAppdistroV1alphaAppCrash {
+  /** Output only. The raw stack trace. */
+  stackTrace?: string | undefined;
+  /** Output only. The message associated with the crash. */
+  message?: string | undefined;
 }
 export type GoogleFirebaseAppdistroV1alphaDeviceExecutionInconclusiveReasonEnum =
   | "INCONCLUSIVE_REASON_UNSPECIFIED"
@@ -286,281 +445,122 @@ export type GoogleFirebaseAppdistroV1alphaDeviceExecutionInconclusiveReasonEnum 
   | "DEVICE_ADMIN_RECEIVER"
   | "NO_CODE_APK"
   | "INVALID_APK_PREVIEW_SDK";
-/** An app crash that occurred during an automated test. */
-export interface GoogleFirebaseAppdistroV1alphaAppCrash {
-  /** Output only. The raw stack trace. */
-  stackTrace?: string | undefined;
-  /** Output only. The message associated with the crash. */
-  message?: string | undefined;
-}
 export type GoogleFirebaseAppdistroV1alphaDeviceExecutionExecutionTypeEnum =
   | "EXECUTION_TYPE_UNSPECIFIED"
   | "AI"
   | "ACTION_BASED_REPLAY"
   | "AI_REPLAY"
   | "RANDOM_CRAWL";
-export type GoogleFirebaseAppdistroV1alphaAiStepResultStateEnum =
-  | "STEP_STATE_UNSPECIFIED"
-  | "IN_PROGRESS"
-  | "PASSED"
-  | "FAILED"
-  | "TIMED_OUT"
-  | "GOAL_ACTION_LIMIT_REACHED";
-/** A device screenshot taken during a test. */
-export interface GoogleFirebaseAppdistroV1alphaScreenshot {
-  /** Output only. The URI of the screenshot. */
-  uri?: string | undefined;
-  /** Output only. The width of the screenshot, in pixels. */
-  width?: number | undefined;
-  /** Output only. The height of the screenshot, in pixels. */
-  height?: number | undefined;
-}
-/** Details for an assertion step. */
-export interface GoogleFirebaseAppdistroV1alphaAssertionDetails {
-  /** Output only. The screenshot used in the context of this assertion. */
-  screenshot?: GoogleFirebaseAppdistroV1alphaScreenshot | undefined;
-  /** Output only. An explanation justifying the assertion result. */
-  explanation?: string | undefined;
-  /** Output only. The result of the assertion. */
-  result?: boolean | undefined;
-}
-/** Point for describing bounding boxes tap locations Top left is 0,0 */
-export interface AndroidxCrawlerOutputPoint {
-  xCoordinate?: number | undefined;
-  yCoordinate?: number | undefined;
-}
-/** A drag and drop action. */
-export interface GoogleFirebaseAppdistroV1alphaDeviceInteractionDragAndDrop {
-  /** Output only. The end point of the drag and drop. */
-  end?: AndroidxCrawlerOutputPoint | undefined;
-  /** Output only. The start point of the drag and drop. */
-  start?: AndroidxCrawlerOutputPoint | undefined;
-}
-/** A back action. */
-export interface GoogleFirebaseAppdistroV1alphaDeviceInteractionBack {}
-/** A swipe action. */
-export interface GoogleFirebaseAppdistroV1alphaDeviceInteractionSwipe {
-  /** Output only. The end point of the swipe. */
-  end?: AndroidxCrawlerOutputPoint | undefined;
-  /** Output only. The start point of the swipe. */
-  start?: AndroidxCrawlerOutputPoint | undefined;
-}
-/** Rectangle for describing bounding boxes */
-export interface AndroidxCrawlerOutputRectangle {
-  top?: number | undefined;
-  bottom?: number | undefined;
-  right?: number | undefined;
-  left?: number | undefined;
-}
-/** A text entry action, that enters text into a particular text field, clearing any existing text in the field. */
-export interface GoogleFirebaseAppdistroV1alphaDeviceInteractionEnterText {
-  /** Output only. The visible bounds of the element to enter text into. */
-  elementBounds?: AndroidxCrawlerOutputRectangle | undefined;
-  /** Output only. The text to enter. */
-  text?: string | undefined;
-}
-/** A wait action. */
-export interface GoogleFirebaseAppdistroV1alphaDeviceInteractionWait {
-  /** Output only. The duration of the wait. */
-  duration?: string | undefined;
-}
-export type GoogleFirebaseAppdistroV1alphaDeviceInteractionTargetOrientationEnum =
-  | "ORIENTATION_UNSPECIFIED"
-  | "PORTRAIT"
-  | "LANDSCAPE";
-/** An interaction with the device, such as a tap, text entry, wait, etc. */
-export interface GoogleFirebaseAppdistroV1alphaDeviceInteraction {
-  /** Output only. A drag and drop action. */
-  dragAndDrop?: GoogleFirebaseAppdistroV1alphaDeviceInteractionDragAndDrop | undefined;
-  /** Output only. A back action. */
-  backAction?: GoogleFirebaseAppdistroV1alphaDeviceInteractionBack | undefined;
-  /** Output only. A swipe action. */
-  swipe?: GoogleFirebaseAppdistroV1alphaDeviceInteractionSwipe | undefined;
-  /** Output only. The target folded state of the device in a set folded state action. The valid string values are device-dependent, and can be found using `adb shell cmd device_state print-states`. */
-  targetFoldedState?: string | undefined;
-  /** Output only. A text entry action, that enters text into a particular text field, clearing any existing text in the field. Unlike `text_input` this action does not require any other actions such as a tap to be performed before it can enter the text. */
-  enterText?: GoogleFirebaseAppdistroV1alphaDeviceInteractionEnterText | undefined;
-  /** Output only. Key code for a key event action. */
-  keyCode?: string | undefined;
-  /** Output only. The screenshot used in the context of this action. The screen may have changed before the action was actually taken. */
-  screenshot?: GoogleFirebaseAppdistroV1alphaScreenshot | undefined;
-  /** Output only. A wait action. */
-  wait?: GoogleFirebaseAppdistroV1alphaDeviceInteractionWait | undefined;
-  /** Output only. A text input action, that types some text into whatever field is currently focused, if any. Unlike `enter_text` this action requires that the field be brought into focus first, for example by emitting a tap action before this one. */
-  textInput?: string | undefined;
-  /** Output only. A tap action. */
-  tap?: AndroidxCrawlerOutputPoint | undefined;
-  /** Output only. The target orientation of the device in a set orientation action. */
-  targetOrientation?:
-    | GoogleFirebaseAppdistroV1alphaDeviceInteractionTargetOrientationEnum
-    | (string & {})
-    | undefined;
-  /** Output only. A long press (tap and hold) action. */
-  longPress?: AndroidxCrawlerOutputPoint | undefined;
-}
-export type GoogleFirebaseAppdistroV1alphaDeviceInteractionList =
-  Array<GoogleFirebaseAppdistroV1alphaDeviceInteraction>;
-/** A high level action taken by the AI on the device, potentially involving multiple taps, text entries, waits, etc. */
-export interface GoogleFirebaseAppdistroV1alphaDeviceAction {
-  /** Output only. A short description of the high level action taken by the AI agent. */
-  description?: string | undefined;
-  /** Output only. The interactions made with the device as part of this higher level action taken by the agent, such as taps, text entries, waits, etc. */
-  deviceInteractions?: GoogleFirebaseAppdistroV1alphaDeviceInteractionList | undefined;
-}
-/** Information to help the customer understand why the agent took this action. */
-export interface GoogleFirebaseAppdistroV1alphaGoalActionDebugInfo {
-  /** Output only. Structured data explaining the agent's choice. */
-  jsonUri?: string | undefined;
-  /** Output only. URI of the screenshot with elements labeled which was used by the agent. */
-  annotatedScreenshotUri?: string | undefined;
-}
-export type GoogleFirebaseAppdistroV1alphaGoalActionCachingTypeEnum =
-  | "CACHING_TYPE_UNSPECIFIED"
-  | "NO_CACHING"
-  | "CACHE_AND_MODEL"
-  | "CACHE_ONLY";
-export type GoogleFirebaseAppdistroV1alphaTerminalActionReasonEnum =
-  | "REASON_UNSPECIFIED"
-  | "GOAL_IMPOSSIBLE"
-  | "GOAL_COMPLETE";
-/** An action taken by the AI to end the goal. */
-export interface GoogleFirebaseAppdistroV1alphaTerminalAction {
-  /** Output only. The reason why this goal was ended. */
-  reason?: GoogleFirebaseAppdistroV1alphaTerminalActionReasonEnum | (string & {}) | undefined;
-  /** Output only. The screenshot used in the context of this terminal action. */
-  screenshot?: GoogleFirebaseAppdistroV1alphaScreenshot | undefined;
-}
-/** An action taken by the AI agent while attempting to accomplish a goal. */
-export interface GoogleFirebaseAppdistroV1alphaGoalAction {
-  /** Output only. A high level action taken by the AI on the device. */
-  deviceAction?: GoogleFirebaseAppdistroV1alphaDeviceAction | undefined;
-  /** Output only. Debug information explaining why the agent to the specific action. */
-  debugInfo?: GoogleFirebaseAppdistroV1alphaGoalActionDebugInfo | undefined;
-  /** Output only. The time at which the action started. */
-  startTime?: string | undefined;
-  /** Output only. The type of caching used to determine the action. */
-  cachingType?: GoogleFirebaseAppdistroV1alphaGoalActionCachingTypeEnum | (string & {}) | undefined;
-  /** Output only. An action taken by the AI to end the goal. */
-  terminalAction?: GoogleFirebaseAppdistroV1alphaTerminalAction | undefined;
-  /** Output only. An explanation justifying why the action was taken. */
-  explanation?: string | undefined;
-}
-export type GoogleFirebaseAppdistroV1alphaGoalActionList =
-  Array<GoogleFirebaseAppdistroV1alphaGoalAction>;
-/** Details for a goal step. */
-export interface GoogleFirebaseAppdistroV1alphaGoalDetails {
-  /** Output only. The actions taken by the AI while attempting to accomplish the goal. */
-  goalActions?: GoogleFirebaseAppdistroV1alphaGoalActionList | undefined;
-}
-/** Captures the results of an AiStep */
-export interface GoogleFirebaseAppdistroV1alphaAiStepResult {
-  /** Output only. The current state of the step */
-  state?: GoogleFirebaseAppdistroV1alphaAiStepResultStateEnum | (string & {}) | undefined;
-  /** Output only. Details for an assertion step. */
-  assertionDetails?: GoogleFirebaseAppdistroV1alphaAssertionDetails | undefined;
-  /** Output only. Details for a goal step. */
-  goalDetails?: GoogleFirebaseAppdistroV1alphaGoalDetails | undefined;
-  /** Required. The step performed by the AI */
-  step?: GoogleFirebaseAppdistroV1alphaAiStep | undefined;
-}
-export type GoogleFirebaseAppdistroV1alphaAiStepResultList =
-  Array<GoogleFirebaseAppdistroV1alphaAiStepResult>;
+export type GoogleFirebaseAppdistroV1alphaDeviceExecutionFailedReasonEnum =
+  | "FAILED_REASON_UNSPECIFIED"
+  | "CRASHED"
+  | "NOT_INSTALLED"
+  | "UNABLE_TO_CRAWL"
+  | "DEVICE_OUT_OF_MEMORY"
+  | "FAILED_AI_STEP"
+  | "TIMED_OUT";
 /** The results of running an automated test on a particular device. */
 export interface GoogleFirebaseAppdistroV1alphaDeviceExecution {
-  /** Output only. The reason why the test failed. */
-  failedReason?:
-    | GoogleFirebaseAppdistroV1alphaDeviceExecutionFailedReasonEnum
-    | (string & {})
-    | undefined;
-  /** Output only. The time at which the video started recording. */
-  videoStartTime?: string | undefined;
-  /** Output only. A URI to a video of the test run. */
-  videoUri?: string | undefined;
   /** Output only. A URI to an image of the Robo crawl graph. */
   crawlGraphUri?: string | undefined;
-  /** Output only. The state of the test. */
-  state?: GoogleFirebaseAppdistroV1alphaDeviceExecutionStateEnum | (string & {}) | undefined;
+  /** Identifier. The name of the device execution resource. Format: `projects/{project_number}/apps/{app}/releases/{release}/tests/{test}/deviceExecutions/{device_execution}` */
+  name?: string | undefined;
+  /** Output only. A URI to a video of the test run. */
+  videoUri?: string | undefined;
   /** Output only. The statistics collected during the Robo test. */
   roboStats?: GoogleFirebaseAppdistroV1alphaRoboStats | undefined;
+  /** Output only. A list of screenshot image URIs taken from the Robo crawl. The file names are numbered by the order in which they were taken. */
+  screenshotUris?: StringList | undefined;
+  /** Output only. Indicates that the test replayed saved actions and concluded without a final AI assertion. */
+  finalAiAssertionMissing?: boolean | undefined;
+  /** Output only. The time at which the video started recording. */
+  videoStartTime?: string | undefined;
   /** Output only. The device execution from which cached steps were used during this execution. Note: This field is only populated for ACTION_BASED_REPLAY executions. If the original device execution no longer exists, this field will be empty. Format: `projects/{project_number}/apps/{app}/releases/{release}/tests/{test}/deviceExecutions/{device_execution}` */
   originDeviceExecution?: string | undefined;
+  /** Output only. The path to a directory in Cloud Storage that will eventually contain the results for this execution. For example, gs://bucket/Nexus5-18-en-portrait. */
+  resultsStoragePath?: string | undefined;
+  /** Output only. The state of the test. */
+  state?: GoogleFirebaseAppdistroV1alphaDeviceExecutionStateEnum | (string & {}) | undefined;
+  /** Output only. Results of the AI steps if passed in */
+  aiStepResults?: GoogleFirebaseAppdistroV1alphaAiStepResultList | undefined;
+  /** Output only. An app crash, if any occurred during the test. */
+  appCrash?: GoogleFirebaseAppdistroV1alphaAppCrash | undefined;
   /** Output only. The reason why the test was inconclusive. */
   inconclusiveReason?:
     | GoogleFirebaseAppdistroV1alphaDeviceExecutionInconclusiveReasonEnum
     | (string & {})
     | undefined;
-  /** Output only. An app crash, if any occurred during the test. */
-  appCrash?: GoogleFirebaseAppdistroV1alphaAppCrash | undefined;
   /** Output only. The type of execution for the test. */
   executionType?:
     | GoogleFirebaseAppdistroV1alphaDeviceExecutionExecutionTypeEnum
     | (string & {})
     | undefined;
-  /** Output only. The path to a directory in Cloud Storage that will eventually contain the results for this execution. For example, gs://bucket/Nexus5-18-en-portrait. */
-  resultsStoragePath?: string | undefined;
   /** Required. The device that the test was run on. */
   device?: GoogleFirebaseAppdistroV1alphaTestDevice | undefined;
-  /** Output only. Results of the AI steps if passed in */
-  aiStepResults?: GoogleFirebaseAppdistroV1alphaAiStepResultList | undefined;
-  /** Output only. A list of screenshot image URIs taken from the Robo crawl. The file names are numbered by the order in which they were taken. */
-  screenshotUris?: StringList | undefined;
-  /** Identifier. The name of the device execution resource. Format: `projects/{project_number}/apps/{app}/releases/{release}/tests/{test}/deviceExecutions/{device_execution}` */
-  name?: string | undefined;
-  /** Output only. Indicates that the test replayed saved actions and concluded without a final AI assertion. */
-  finalAiAssertionMissing?: boolean | undefined;
+  /** Output only. The reason why the test failed. */
+  failedReason?:
+    | GoogleFirebaseAppdistroV1alphaDeviceExecutionFailedReasonEnum
+    | (string & {})
+    | undefined;
 }
 export type GoogleFirebaseAppdistroV1alphaDeviceExecutionList =
   Array<GoogleFirebaseAppdistroV1alphaDeviceExecution>;
+export type GoogleFirebaseAppdistroV1alphaReleaseTestTestStateEnum =
+  | "TEST_STATE_UNSPECIFIED"
+  | "IN_PROGRESS"
+  | "PASSED"
+  | "FAILED"
+  | "INCONCLUSIVE";
 /** Hints to the crawler for identifying input fields */
 export interface GoogleFirebaseAppdistroV1alphaLoginCredentialFieldHints {
-  /** Required. The Android resource name of the username UI element. For example, in Java: R.string.foo in xml: @string/foo Only the "foo" part is needed. Reference doc: https://developer.android.com/guide/topics/resources/accessing-resources.html */
-  usernameResourceName?: string | undefined;
   /** Required. The Android resource name of the password UI element. For example, in Java: R.string.foo in xml: @string/foo Only the "foo" part is needed. Reference doc: https://developer.android.com/guide/topics/resources/accessing-resources.html */
   passwordResourceName?: string | undefined;
+  /** Required. The Android resource name of the username UI element. For example, in Java: R.string.foo in xml: @string/foo Only the "foo" part is needed. Reference doc: https://developer.android.com/guide/topics/resources/accessing-resources.html */
+  usernameResourceName?: string | undefined;
 }
 /** Login credential for automated tests */
 export interface GoogleFirebaseAppdistroV1alphaLoginCredential {
-  /** Output only. Whether a password is saved for this credential. */
-  passwordSet?: boolean | undefined;
   /** Optional. Username for automated tests */
   username?: string | undefined;
   /** Optional. Password for automated tests */
   password?: Redacted.Redacted<string> | undefined;
-  /** Optional. Are these credentials for Google? */
-  google?: boolean | undefined;
   /** Optional. Hints to the crawler for identifying input fields */
   fieldHints?: GoogleFirebaseAppdistroV1alphaLoginCredentialFieldHints | undefined;
+  /** Optional. Are these credentials for Google? */
+  google?: boolean | undefined;
+  /** Output only. Whether a password is saved for this credential. */
+  passwordSet?: boolean | undefined;
 }
 /** Instance of an automated test for a release. */
 export interface GoogleFirebaseAppdistroV1alphaReleaseTest {
-  /** Optional. Instructions for AI driven test. */
-  aiInstructions?: GoogleFirebaseAppdistroV1alphaAiInstructions | undefined;
+  /** The name of the release test resource. Format: `projects/{project_number}/apps/{app}/releases/{release}/tests/{test}` */
+  name?: string | undefined;
   /** Output only. Timestamp when the test was run. */
   createTime?: string | undefined;
-  /** Output only. The state of the release test. */
-  testState?: GoogleFirebaseAppdistroV1alphaReleaseTestTestStateEnum | (string & {}) | undefined;
-  /** Optional. The test case that was used to generate this release test. Note: The test case may have changed or been deleted since the release test was created. Format: `projects/{project_number}/apps/{app}/testCases/{test_case}` */
-  testCase?: string | undefined;
+  /** Optional. Display name of the release test. Required if the release test is created with multiple goals. */
+  displayName?: string | undefined;
+  /** Optional. Instructions for AI driven test. */
+  aiInstructions?: GoogleFirebaseAppdistroV1alphaAiInstructions | undefined;
   /** Required. The results of the test on each device. */
   deviceExecutions?: GoogleFirebaseAppdistroV1alphaDeviceExecutionList | undefined;
   /** Optional. Input only. The custom Cloud Storage bucket where test results are stored. Format: `projects/{project_number}/buckets/{bucket}` If not provided, the default test lab bucket is used. */
   resultsBucket?: string | undefined;
+  /** Output only. The state of the release test. */
+  testState?: GoogleFirebaseAppdistroV1alphaReleaseTestTestStateEnum | (string & {}) | undefined;
   /** Optional. Input only. Login credentials for the test. Input only. */
   loginCredential?: GoogleFirebaseAppdistroV1alphaLoginCredential | undefined;
-  /** Optional. Display name of the release test. Required if the release test is created with multiple goals. */
-  displayName?: string | undefined;
-  /** The name of the release test resource. Format: `projects/{project_number}/apps/{app}/releases/{release}/tests/{test}` */
-  name?: string | undefined;
+  /** Optional. The test case that was used to generate this release test. Note: The test case may have changed or been deleted since the release test was created. Format: `projects/{project_number}/apps/{app}/testCases/{test_case}` */
+  testCase?: string | undefined;
 }
 export interface CreateProjectsAppsReleasesTestsRequest extends GoogleFirebaseAppdistroV1alphaReleaseTest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The name of the release resource, which is the parent of the test Format: `projects/{project_number}/apps/{app}/releases/{release}` */
+  parent: string;
   /** Optional. If true, uses the login credentials from the app's stored TestConfig verbatim. Must not be set if `release_test.login_credential` is set. Fails with `FAILED_PRECONDITION` if no credentials are saved in the TestConfig. */
   useTestConfigLoginCredentials?: boolean | undefined;
   /** Optional. The ID to use for the test, which will become the final component of the test's resource name. This value should be 4-63 characters, and valid characters are /a-z-/. If it is not provided one will be automatically generated. */
   releaseTestId?: string | undefined;
-  /** Required. The name of the release resource, which is the parent of the test Format: `projects/{project_number}/apps/{app}/releases/{release}` */
-  parent: string;
 }
 export interface CreateProjectsAppsTestCasesRequest extends GoogleFirebaseAppdistroV1alphaTestCase {
   /** Selector specifying which fields to include in a partial response. */
@@ -578,14 +578,14 @@ export interface DeleteProjectsAppsTestCasesRequest {
 }
 /** The request message for `EnableAccessOnRelease`. */
 export interface GoogleFirebaseAppdistroV1alphaEnableAccessOnReleaseRequest {
-  /** Optional. Ignored. Used to be build version of the app release if an instance identifier was provided for the release_id. */
-  buildVersion?: string | undefined;
-  /** Optional. An email address which should get access to this release, for example rebeccahe@google.com */
-  emails?: StringList | undefined;
-  /** Optional. A repeated list of group aliases to enable access to a release for Note: This field is misnamed, but can't be changed because we need to maintain compatibility with old build tools */
-  groupIds?: StringList | undefined;
   /** Optional. Ignored. Used to be display version of the app release if an instance identifier was provided for the release_id. */
   displayVersion?: string | undefined;
+  /** Optional. An email address which should get access to this release, for example rebeccahe@google.com */
+  emails?: StringList | undefined;
+  /** Optional. Ignored. Used to be build version of the app release if an instance identifier was provided for the release_id. */
+  buildVersion?: string | undefined;
+  /** Optional. A repeated list of group aliases to enable access to a release for Note: This field is misnamed, but can't be changed because we need to maintain compatibility with old build tools */
+  groupIds?: StringList | undefined;
 }
 export interface EnableAccessAppsReleasesRequest extends GoogleFirebaseAppdistroV1alphaEnableAccessOnReleaseRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -616,27 +616,27 @@ export type GoogleFirebaseAppdistroV1alphaAppAabStateEnum =
   | "PLAY_IAS_TERMS_NOT_ACCEPTED";
 /** App bundle test certificate */
 export interface GoogleFirebaseAppdistroV1alphaAabCertificate {
+  /** SHA256 hash of the certificate used to resign the AAB */
+  certificateHashSha256?: string | undefined;
   /** MD5 hash of the certificate used to resign the AAB */
   certificateHashMd5?: string | undefined;
   /** SHA1 hash of the certificate used to resign the AAB */
   certificateHashSha1?: string | undefined;
-  /** SHA256 hash of the certificate used to resign the AAB */
-  certificateHashSha256?: string | undefined;
 }
 /** An app. */
 export interface GoogleFirebaseAppdistroV1alphaApp {
-  /** Firebase gmp app id */
-  appId?: string | undefined;
-  /** Developer contact email for testers to reach out to about privacy or support issues. */
-  contactEmail?: string | undefined;
-  /** App bundle state. Only valid for android apps. The app_view field in the request must be set to FULL in order for this to be populated. */
-  aabState?: GoogleFirebaseAppdistroV1alphaAppAabStateEnum | undefined;
-  /** Project number of the Firebase project, for example 300830567303. */
-  projectNumber?: string | undefined;
-  /** iOS or Android */
-  platform?: string | undefined;
   /** Bundle identifier */
   bundleId?: string | undefined;
+  /** Firebase gmp app id */
+  appId?: string | undefined;
+  /** iOS or Android */
+  platform?: string | undefined;
+  /** Developer contact email for testers to reach out to about privacy or support issues. */
+  contactEmail?: string | undefined;
+  /** Project number of the Firebase project, for example 300830567303. */
+  projectNumber?: string | undefined;
+  /** App bundle state. Only valid for android apps. The app_view field in the request must be set to FULL in order for this to be populated. */
+  aabState?: GoogleFirebaseAppdistroV1alphaAppAabStateEnum | undefined;
   /** App bundle test certificate generated for the app. */
   aabCertificate?: GoogleFirebaseAppdistroV1alphaAabCertificate | undefined;
 }
@@ -650,28 +650,28 @@ export interface GetAppsRelease_by_hashRequest {
 }
 /** Proto defining a release object */
 export interface GoogleFirebaseAppdistroV1alphaRelease {
-  /** Release version */
-  displayVersion?: string | undefined;
-  /** Release build version */
-  buildVersion?: string | undefined;
-  /** Number of testers who have open invitations for the release */
-  openInvitationCount?: number | undefined;
   /** Timestamp when the release was created */
   distributedAt?: string | undefined;
-  /** Release notes summary */
-  releaseNotesSummary?: string | undefined;
-  /** Instance id of the release */
-  instanceId?: string | undefined;
-  /** Count of testers added to the release */
-  testerCount?: number | undefined;
-  /** Last activity timestamp */
-  lastActivityAt?: string | undefined;
-  /** Number of testers who have installed the release */
-  testerWithInstallCount?: number | undefined;
   /** unused. */
   receivedAt?: string | undefined;
+  /** Release build version */
+  buildVersion?: string | undefined;
+  /** Release notes summary */
+  releaseNotesSummary?: string | undefined;
+  /** Count of testers added to the release */
+  testerCount?: number | undefined;
+  /** Number of testers who have open invitations for the release */
+  openInvitationCount?: number | undefined;
+  /** Number of testers who have installed the release */
+  testerWithInstallCount?: number | undefined;
   /** Release Id */
   id?: string | undefined;
+  /** Instance id of the release */
+  instanceId?: string | undefined;
+  /** Release version */
+  displayVersion?: string | undefined;
+  /** Last activity timestamp */
+  lastActivityAt?: string | undefined;
 }
 /** Response object to get the release given a upload hash */
 export interface GoogleFirebaseAppdistroV1alphaGetReleaseByUploadHashResponse {
@@ -721,14 +721,14 @@ export type GoogleFirebaseAppdistroV1alphaGetUploadStatusResponseErrorCodeEnum =
   | "AAB_ANDROID_DEVELOPER_CONSOLE_PACKAGE_NOT_FOUND";
 /** The response message for `GetUploadStatus`. */
 export interface GoogleFirebaseAppdistroV1alphaGetUploadStatusResponse {
-  /** Any additional context for the given upload status (e.g. error message) Meant to be displayed to the client */
-  message?: string | undefined;
   /** The status of the upload */
   status?: GoogleFirebaseAppdistroV1alphaGetUploadStatusResponseStatusEnum | undefined;
-  /** The error code associated with (only set on "FAILURE") */
-  errorCode?: GoogleFirebaseAppdistroV1alphaGetUploadStatusResponseErrorCodeEnum | undefined;
+  /** Any additional context for the given upload status (e.g. error message) Meant to be displayed to the client */
+  message?: string | undefined;
   /** The release that was created from the upload (only set on "SUCCESS") */
   release?: GoogleFirebaseAppdistroV1alphaRelease | undefined;
+  /** The error code associated with (only set on "FAILURE") */
+  errorCode?: GoogleFirebaseAppdistroV1alphaGetUploadStatusResponseErrorCodeEnum | undefined;
 }
 export interface GetJwtAppsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -761,23 +761,23 @@ export interface GetTestConfigProjectsAppsRequest {
 }
 /** Configuration for Robo crawler */
 export interface GoogleFirebaseAppdistroV1alphaRoboCrawler {
-  /** Optional. Instructions for AI driven test */
-  aiInstructions?: GoogleFirebaseAppdistroV1alphaAiInstructions | undefined;
   /** Optional. Login credential for automated tests */
   loginCredential?: GoogleFirebaseAppdistroV1alphaLoginCredential | undefined;
+  /** Optional. Instructions for AI driven test */
+  aiInstructions?: GoogleFirebaseAppdistroV1alphaAiInstructions | undefined;
 }
 /** Configuration for automated tests */
 export interface GoogleFirebaseAppdistroV1alphaTestConfig {
+  /** Optional. The custom Cloud Storage bucket where test results are stored. Format: `projects/{project_number}/buckets/{bucket}` If not provided, the default test lab bucket is used. */
+  resultsBucket?: string | undefined;
   /** Optional. Tests will be run on this list of devices */
   testDevices?: GoogleFirebaseAppdistroV1alphaTestDeviceList | undefined;
   /** Optional. Display name of the AI driven test. Required if the release test is created with multiple goals. */
   displayName?: string | undefined;
-  /** Identifier. The name of the test configuration resource. Format: `projects/{project_number}/apps/{app}/testConfig` */
-  name?: string | undefined;
-  /** Optional. The custom Cloud Storage bucket where test results are stored. Format: `projects/{project_number}/buckets/{bucket}` If not provided, the default test lab bucket is used. */
-  resultsBucket?: string | undefined;
   /** Optional. Configuration for Robo crawler */
   roboCrawler?: GoogleFirebaseAppdistroV1alphaRoboCrawler | undefined;
+  /** Identifier. The name of the test configuration resource. Format: `projects/{project_number}/apps/{app}/testConfig` */
+  name?: string | undefined;
 }
 export interface GetTesterUdidsAppsTestersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -789,12 +789,12 @@ export interface GetTesterUdidsAppsTestersRequest {
 }
 /** The UDIDs of a tester's iOS device */
 export interface GoogleFirebaseAppdistroV1alphaTesterUdid {
-  /** The platform of the tester's device */
-  platform?: string | undefined;
   /** The UDID of the tester's device */
   udid?: string | undefined;
   /** The name of the tester's device */
   name?: string | undefined;
+  /** The platform of the tester's device */
+  platform?: string | undefined;
 }
 export type GoogleFirebaseAppdistroV1alphaTesterUdidList =
   Array<GoogleFirebaseAppdistroV1alphaTesterUdid>;
@@ -811,12 +811,12 @@ export interface GetTestQuotaProjectsRequest {
 }
 /** Customer quota information for `ReleaseTests`. Note: This quota only applies to tests with `AiInstructions` and is separate from the quota which might apply to the device time used by any tests. */
 export interface GoogleFirebaseAppdistroV1alphaTestQuota {
+  /** Output only. Maximum number of `ReleaseTests` allotted for the current month. */
+  limit?: string | undefined;
   /** Identifier. The name of the `TestQuota` resource. Format: `projects/{project_number}/testQuota` */
   name?: string | undefined;
   /** Output only. Number of `ReleaseTests` run in the current month */
   usage?: string | undefined;
-  /** Output only. Maximum number of `ReleaseTests` allotted for the current month. */
-  limit?: string | undefined;
 }
 export interface GetUdidsProjectsTestersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -846,20 +846,20 @@ export type GoogleFirebaseAppdistroV1alphaReleaseTestList =
   Array<GoogleFirebaseAppdistroV1alphaReleaseTest>;
 /** The response message for `ListReleaseTests`. */
 export interface GoogleFirebaseAppdistroV1alphaListReleaseTestsResponse {
-  /** A short-lived token, which can be sent as `pageToken` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The tests listed. */
   releaseTests?: GoogleFirebaseAppdistroV1alphaReleaseTestList | undefined;
+  /** A short-lived token, which can be sent as `pageToken` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsAppsTestCasesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent resource from which to list test cases. Format: `projects/{project_number}/apps/{app}` */
-  parent: string;
   /** Optional. A page token, received from a previous `ListTestCases` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTestCases` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of test cases to return. The service may return fewer than this value. If unspecified, at most 50 test cases will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Required. The parent resource from which to list test cases. Format: `projects/{project_number}/apps/{app}` */
+  parent: string;
 }
 /** The response message for `ListTestCases`. */
 export interface GoogleFirebaseAppdistroV1alphaListTestCasesResponse {
@@ -874,10 +874,10 @@ export interface PatchProjectsAppsTestCasesRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. The name of the test case resource. Format: `projects/{project_number}/apps/{app}/testCases/{test_case}` */
-  name: string;
   /** Optional. If set to true, and the test case is not found, a new test case will be created. */
   allowMissing?: boolean | undefined;
+  /** Identifier. The name of the test case resource. Format: `projects/{project_number}/apps/{app}/testCases/{test_case}` */
+  name: string;
 }
 export interface UpdateTestConfigProjectsAppsRequest extends Omit<
   GoogleFirebaseAppdistroV1alphaTestConfig,
@@ -885,10 +885,10 @@ export interface UpdateTestConfigProjectsAppsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. The name of the test configuration resource. Format: `projects/{project_number}/apps/{app}/testConfig` */
   name: string;
+  /** Optional. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export type BatchDeleteProjectsAppsTestCasesError =
   | NotFound
@@ -1030,7 +1030,7 @@ export const createProjectsAppsReleasesTests: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<CreateProjectsAppsReleasesTestsRequest>,
-  output: __S(1109, __c34, 21) as any as S.Schema<GoogleFirebaseAppdistroV1alphaReleaseTest>,
+  output: __S(1110, __c34, 22) as any as S.Schema<GoogleFirebaseAppdistroV1alphaReleaseTest>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1201,7 +1201,7 @@ export const getProjectsAppsReleasesTests: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<GetProjectsAppsReleasesTestsRequest>,
-  output: __S(1109, __c34, 21) as any as S.Schema<GoogleFirebaseAppdistroV1alphaReleaseTest>,
+  output: __S(1110, __c34, 22) as any as S.Schema<GoogleFirebaseAppdistroV1alphaReleaseTest>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1446,10 +1446,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          buildVersion: S.optional(S.String),
-          emails: S.optional(__S(672, __c21, 0)),
-          groupIds: S.optional(__S(672, __c21, 0)),
           displayVersion: S.optional(S.String),
+          emails: S.optional(__S(672, __c21, 0)),
+          buildVersion: S.optional(S.String),
+          groupIds: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaEnableAccessOnReleaseRequest" });
     case 1:
@@ -1490,20 +1490,20 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          certificateHashSha256: S.optional(S.String),
           certificateHashMd5: S.optional(S.String),
           certificateHashSha1: S.optional(S.String),
-          certificateHashSha256: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaAabCertificate" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          appId: S.optional(S.String),
-          contactEmail: S.optional(S.String),
-          aabState: S.optional(S.String),
-          projectNumber: S.optional(S.String),
-          platform: S.optional(S.String),
           bundleId: S.optional(S.String),
+          appId: S.optional(S.String),
+          platform: S.optional(S.String),
+          contactEmail: S.optional(S.String),
+          projectNumber: S.optional(S.String),
+          aabState: S.optional(S.String),
           aabCertificate: S.optional(__S(97, __c3, 1)),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaApp" });
@@ -1538,17 +1538,17 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayVersion: S.optional(S.String),
-          buildVersion: S.optional(S.String),
-          openInvitationCount: S.optional(S.Number),
           distributedAt: S.optional(S.String),
-          releaseNotesSummary: S.optional(S.String),
-          instanceId: S.optional(S.String),
-          testerCount: S.optional(S.Number),
-          lastActivityAt: S.optional(S.String),
-          testerWithInstallCount: S.optional(S.Number),
           receivedAt: S.optional(S.String),
+          buildVersion: S.optional(S.String),
+          releaseNotesSummary: S.optional(S.String),
+          testerCount: S.optional(S.Number),
+          openInvitationCount: S.optional(S.Number),
+          testerWithInstallCount: S.optional(S.Number),
           id: S.optional(S.String),
+          instanceId: S.optional(S.String),
+          displayVersion: S.optional(S.String),
+          lastActivityAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaRelease" });
   }
@@ -1572,10 +1572,10 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
           status: S.optional(S.String),
-          errorCode: S.optional(S.String),
+          message: S.optional(S.String),
           release: S.optional(__S(160, __c5, 0)),
+          errorCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaGetUploadStatusResponse" });
   }
@@ -1659,18 +1659,18 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          aiInstructions: S.optional(__S(834, __c26, 2)),
           loginCredential: S.optional(__S(1057, __c33, 1)),
+          aiInstructions: S.optional(__S(834, __c26, 2)),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaRoboCrawler" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          resultsBucket: S.optional(S.String),
           testDevices: S.optional(__S(928, __c29, 0)),
           displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          resultsBucket: S.optional(S.String),
           roboCrawler: S.optional(__S(352, __c11, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaTestConfig" });
   }
@@ -1698,9 +1698,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          platform: S.optional(S.String),
           udid: S.optional(S.String),
           name: S.optional(S.String),
+          platform: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaTesterUdid" });
     case 1:
@@ -1731,9 +1731,9 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          limit: S.optional(S.String),
           name: S.optional(S.String),
           usage: S.optional(S.String),
-          limit: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaTestQuota" });
   }
@@ -1775,12 +1775,12 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsAppsReleasesTestsRequest" });
     case 1:
-      return S.Array(__S(1109, __c34, 21));
+      return S.Array(__S(1110, __c34, 22));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           releaseTests: S.optional(__S(513, __c16, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaListReleaseTestsResponse" });
   }
@@ -1791,9 +1791,9 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1819,8 +1819,8 @@ function __c18(j: number): any {
           __S(768, __c24, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1840,8 +1840,8 @@ function __c19(j: number): any {
           __S(353, __c11, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1896,8 +1896,8 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowMissing: S.optional(S.Boolean),
           testCase: S.optional(__S(768, __c24, 0)),
+          allowMissing: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaUpdateTestCaseRequest" });
     case 1:
@@ -1937,12 +1937,12 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          dependentTestCases: S.optional(__S(672, __c21, 0)),
           displayName: S.optional(S.String),
           createTime: S.optional(S.String),
-          aiInstructions: S.optional(__S(834, __c26, 2)),
-          dependentTestCases: S.optional(__S(672, __c21, 0)),
-          prerequisiteTestCase: S.optional(S.String),
           name: S.optional(S.String),
+          prerequisiteTestCase: S.optional(S.String),
+          aiInstructions: S.optional(__S(834, __c26, 2)),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaTestCase" });
   }
@@ -1958,10 +1958,10 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          goal: S.optional(S.String),
-          testCase: S.optional(S.String),
-          assertion: S.optional(S.String),
           hint: S.optional(S.String),
+          assertion: S.optional(S.String),
+          testCase: S.optional(S.String),
+          goal: S.optional(S.String),
           successCriteria: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaAiStep" });
@@ -2031,8 +2031,8 @@ function __c30(j: number): any {
         S.Struct({
           locale: S.optional(S.String),
           version: S.optional(S.String),
-          orientation: S.optional(S.String),
           model: S.optional(S.String),
+          orientation: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaTestDevice" });
   }
@@ -2075,12 +2075,12 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1109, __c34, 21),
+          __S(1110, __c34, 22),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             useTestConfigLoginCredentials: S.optional(S.Boolean.pipe(T.Query())),
             releaseTestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2097,18 +2097,18 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          usernameResourceName: S.optional(S.String),
           passwordResourceName: S.optional(S.String),
+          usernameResourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaLoginCredentialFieldHints" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          passwordSet: S.optional(S.Boolean),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          google: S.optional(S.Boolean),
           fieldHints: S.optional(__S(1056, __c33, 0)),
+          google: S.optional(S.Boolean),
+          passwordSet: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaLoginCredential" });
   }
@@ -2118,20 +2118,13 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actionsPerformed: S.optional(S.Number),
-          mainActivityCrawlTimedOut: S.optional(S.Boolean),
           distinctVisitedScreens: S.optional(S.Number),
+          actionsPerformed: S.optional(S.Number),
           crawlDuration: S.optional(S.String),
+          mainActivityCrawlTimedOut: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaRoboStats" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          stackTrace: S.optional(S.String),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaAppCrash" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
@@ -2139,65 +2132,71 @@ function __c34(j: number): any {
           height: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaScreenshot" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          screenshot: S.optional(__S(1089, __c34, 1)),
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaTerminalAction" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          screenshot: S.optional(__S(1090, __c34, 2)),
-          explanation: S.optional(S.String),
-          result: S.optional(S.Boolean),
+          yCoordinate: S.optional(S.Number),
+          xCoordinate: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaAssertionDetails" });
+      ).annotate({ identifier: "AndroidxCrawlerOutputPoint" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          xCoordinate: S.optional(S.Number),
-          yCoordinate: S.optional(S.Number),
+          start: S.optional(__S(1091, __c34, 3)),
+          end: S.optional(__S(1091, __c34, 3)),
         }),
-      ).annotate({ identifier: "AndroidxCrawlerOutputPoint" });
+      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaDeviceInteractionDragAndDrop" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(__S(1092, __c34, 4)),
-          start: S.optional(__S(1092, __c34, 4)),
+          end: S.optional(__S(1091, __c34, 3)),
+          start: S.optional(__S(1091, __c34, 3)),
         }),
-      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaDeviceInteractionDragAndDrop" });
+      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaDeviceInteractionSwipe" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          top: S.optional(S.Number),
-          bottom: S.optional(S.Number),
-          right: S.optional(S.Number),
-          left: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AndroidxCrawlerOutputRectangle" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          elementBounds: S.optional(__S(1094, __c34, 6)),
-          text: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaDeviceInteractionEnterText" });
-    case 8:
       return S.suspend(() =>
         S.Struct({
           duration: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaDeviceInteractionWait" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          right: S.optional(S.Number),
+          top: S.optional(S.Number),
+          left: S.optional(S.Number),
+          bottom: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AndroidxCrawlerOutputRectangle" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          elementBounds: S.optional(__S(1095, __c34, 7)),
+        }),
+      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaDeviceInteractionEnterText" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          dragAndDrop: S.optional(__S(1093, __c34, 5)),
+          dragAndDrop: S.optional(__S(1092, __c34, 4)),
           backAction: S.optional(__S(704, __c22, 0)),
-          swipe: S.optional(__S(1093, __c34, 5)),
+          longPress: S.optional(__S(1091, __c34, 3)),
+          screenshot: S.optional(__S(1089, __c34, 1)),
           targetFoldedState: S.optional(S.String),
-          enterText: S.optional(__S(1095, __c34, 7)),
-          keyCode: S.optional(S.String),
-          screenshot: S.optional(__S(1090, __c34, 2)),
-          wait: S.optional(__S(1096, __c34, 8)),
-          textInput: S.optional(S.String),
-          tap: S.optional(__S(1092, __c34, 4)),
+          swipe: S.optional(__S(1093, __c34, 5)),
+          wait: S.optional(__S(1094, __c34, 6)),
           targetOrientation: S.optional(S.String),
-          longPress: S.optional(__S(1092, __c34, 4)),
+          keyCode: S.optional(S.String),
+          enterText: S.optional(__S(1096, __c34, 8)),
+          textInput: S.optional(S.String),
+          tap: S.optional(__S(1091, __c34, 3)),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaDeviceInteraction" });
     case 10:
@@ -2205,50 +2204,51 @@ function __c34(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           deviceInteractions: S.optional(__S(1098, __c34, 10)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaDeviceAction" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          jsonUri: S.optional(S.String),
           annotatedScreenshotUri: S.optional(S.String),
+          jsonUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaGoalActionDebugInfo" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          reason: S.optional(S.String),
-          screenshot: S.optional(__S(1090, __c34, 2)),
-        }),
-      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaTerminalAction" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          deviceAction: S.optional(__S(1099, __c34, 11)),
-          debugInfo: S.optional(__S(1100, __c34, 12)),
           startTime: S.optional(S.String),
           cachingType: S.optional(S.String),
-          terminalAction: S.optional(__S(1101, __c34, 13)),
+          terminalAction: S.optional(__S(1090, __c34, 2)),
+          deviceAction: S.optional(__S(1099, __c34, 11)),
+          debugInfo: S.optional(__S(1100, __c34, 12)),
           explanation: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaGoalAction" });
+    case 14:
+      return S.Array(__S(1101, __c34, 13));
     case 15:
-      return S.Array(__S(1102, __c34, 14));
+      return S.suspend(() =>
+        S.Struct({
+          goalActions: S.optional(__S(1102, __c34, 14)),
+        }),
+      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaGoalDetails" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          goalActions: S.optional(__S(1103, __c34, 15)),
+          result: S.optional(S.Boolean),
+          explanation: S.optional(S.String),
+          screenshot: S.optional(__S(1089, __c34, 1)),
         }),
-      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaGoalDetails" });
+      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaAssertionDetails" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          assertionDetails: S.optional(__S(1091, __c34, 3)),
-          goalDetails: S.optional(__S(1104, __c34, 16)),
+          goalDetails: S.optional(__S(1103, __c34, 15)),
+          assertionDetails: S.optional(__S(1104, __c34, 16)),
           step: S.optional(__S(832, __c26, 0)),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaAiStepResult" });
     case 18:
@@ -2256,38 +2256,45 @@ function __c34(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          failedReason: S.optional(S.String),
-          videoStartTime: S.optional(S.String),
-          videoUri: S.optional(S.String),
-          crawlGraphUri: S.optional(S.String),
-          state: S.optional(S.String),
-          roboStats: S.optional(__S(1088, __c34, 0)),
-          originDeviceExecution: S.optional(S.String),
-          inconclusiveReason: S.optional(S.String),
-          appCrash: S.optional(__S(1089, __c34, 1)),
-          executionType: S.optional(S.String),
-          resultsStoragePath: S.optional(S.String),
-          device: S.optional(__S(960, __c30, 0)),
-          aiStepResults: S.optional(__S(1106, __c34, 18)),
-          screenshotUris: S.optional(__S(672, __c21, 0)),
-          name: S.optional(S.String),
-          finalAiAssertionMissing: S.optional(S.Boolean),
+          stackTrace: S.optional(S.String),
+          message: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaDeviceExecution" });
+      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaAppCrash" });
     case 20:
-      return S.Array(__S(1107, __c34, 19));
-    case 21:
       return S.suspend(() =>
         S.Struct({
-          aiInstructions: S.optional(__S(834, __c26, 2)),
-          createTime: S.optional(S.String),
-          testState: S.optional(S.String),
-          testCase: S.optional(S.String),
-          deviceExecutions: S.optional(__S(1108, __c34, 20)),
-          resultsBucket: S.optional(S.String),
-          loginCredential: S.optional(__S(1057, __c33, 1)),
-          displayName: S.optional(S.String),
+          crawlGraphUri: S.optional(S.String),
           name: S.optional(S.String),
+          videoUri: S.optional(S.String),
+          roboStats: S.optional(__S(1088, __c34, 0)),
+          screenshotUris: S.optional(__S(672, __c21, 0)),
+          finalAiAssertionMissing: S.optional(S.Boolean),
+          videoStartTime: S.optional(S.String),
+          originDeviceExecution: S.optional(S.String),
+          resultsStoragePath: S.optional(S.String),
+          state: S.optional(S.String),
+          aiStepResults: S.optional(__S(1106, __c34, 18)),
+          appCrash: S.optional(__S(1107, __c34, 19)),
+          inconclusiveReason: S.optional(S.String),
+          executionType: S.optional(S.String),
+          device: S.optional(__S(960, __c30, 0)),
+          failedReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaDeviceExecution" });
+    case 21:
+      return S.Array(__S(1108, __c34, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          aiInstructions: S.optional(__S(834, __c26, 2)),
+          deviceExecutions: S.optional(__S(1109, __c34, 21)),
+          resultsBucket: S.optional(S.String),
+          testState: S.optional(S.String),
+          loginCredential: S.optional(__S(1057, __c33, 1)),
+          testCase: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirebaseAppdistroV1alphaReleaseTest" });
   }

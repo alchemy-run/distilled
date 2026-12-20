@@ -51,7 +51,6 @@ export * as bigqueryreservation_v1 from "./bigqueryreservation_v1.ts";
 export * as bigtableadmin_v2 from "./bigtableadmin_v2.ts";
 export * as billingbudgets_v1 from "./billingbudgets_v1.ts";
 export * as binaryauthorization_v1 from "./binaryauthorization_v1.ts";
-export * as blockchainnodeengine_v1 from "./blockchainnodeengine_v1.ts";
 export * as blogger_v3 from "./blogger_v3.ts";
 export * as books_v1 from "./books_v1.ts";
 export * as businessprofileperformance_v1 from "./businessprofileperformance_v1.ts";

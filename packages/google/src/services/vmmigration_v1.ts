@@ -133,223 +133,31 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
 }
-export type MigratingVmStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PENDING"
-  | "READY"
-  | "FIRST_SYNC"
-  | "ACTIVE"
-  | "CUTTING_OVER"
-  | "CUTOVER"
-  | "FINAL_SYNC"
-  | "PAUSED"
-  | "FINALIZING"
-  | "FINALIZED"
-  | "ERROR"
-  | "EXPIRED"
-  | "FINALIZED_EXPIRED";
-export type StringList = Array<string>;
-export type NetworkInterfaceNetworkTierEnum =
-  | "COMPUTE_ENGINE_NETWORK_TIER_UNSPECIFIED"
-  | "NETWORK_TIER_STANDARD"
-  | "NETWORK_TIER_PREMIUM";
-/** NetworkInterface represents a NIC of a VM. */
-export interface NetworkInterface {
-  /** Optional. The internal IP to define in the NIC. The formats accepted are: `ephemeral` \ ipv4 address \ a named address resource full path. */
-  internalIp?: string | undefined;
-  /** Optional. The networking tier used for optimizing connectivity between instances and systems on the internet. Applies only for external ephemeral IP addresses. If left empty, will default to PREMIUM. */
-  networkTier?: NetworkInterfaceNetworkTierEnum | (string & {}) | undefined;
-  /** Optional. The network to connect the NIC to. */
-  network?: string | undefined;
-  /** Optional. The external IP to define in the NIC. */
-  externalIp?: string | undefined;
-  /** Optional. The subnetwork to connect the NIC to. */
-  subnetwork?: string | undefined;
-}
-export type NetworkInterfaceList = Array<NetworkInterface>;
-export type ComputeEngineTargetDefaultsDiskTypeEnum =
-  | "COMPUTE_ENGINE_DISK_TYPE_UNSPECIFIED"
-  | "COMPUTE_ENGINE_DISK_TYPE_STANDARD"
-  | "COMPUTE_ENGINE_DISK_TYPE_SSD"
-  | "COMPUTE_ENGINE_DISK_TYPE_BALANCED"
-  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED"
-  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED_HIGH_AVAILABILITY";
-export type StringMap = { [key: string]: string | undefined };
-export type ComputeEngineTargetDefaultsBootConversionEnum =
-  | "BOOT_CONVERSION_UNSPECIFIED"
-  | "NONE"
-  | "BIOS_TO_EFI";
-export type ComputeEngineTargetDefaultsLicenseTypeEnum =
-  | "COMPUTE_ENGINE_LICENSE_TYPE_DEFAULT"
-  | "COMPUTE_ENGINE_LICENSE_TYPE_PAYG"
-  | "COMPUTE_ENGINE_LICENSE_TYPE_BYOL";
-/** Encryption message describes the details of the applied encryption. */
-export interface Encryption {
-  /** Required. The name of the encryption key that is stored in Google Cloud KMS. */
-  kmsKey?: string | undefined;
-}
-export type ComputeEngineTargetDefaultsBootOptionEnum =
-  | "COMPUTE_ENGINE_BOOT_OPTION_UNSPECIFIED"
-  | "COMPUTE_ENGINE_BOOT_OPTION_EFI"
-  | "COMPUTE_ENGINE_BOOT_OPTION_BIOS";
-/** AdaptationModifier a modifier to be used for configuration of the OS adaptation process. */
-export interface AdaptationModifier {
-  /** Optional. The modifier name. */
-  modifier?: string | undefined;
-  /** Optional. The value of the modifier. The actual value depends on the modifier and can also be empty. */
-  value?: string | undefined;
-}
-export type AdaptationModifierList = Array<AdaptationModifier>;
-export type AppliedLicenseTypeEnum = "TYPE_UNSPECIFIED" | "NONE" | "PAYG" | "BYOL";
-/** AppliedLicense holds the license data returned by adaptation module report. */
-export interface AppliedLicense {
-  /** The OS license returned from the adaptation module's report. */
-  osLicense?: string | undefined;
-  /** The license type that was used in OS adaptation. */
-  type?: AppliedLicenseTypeEnum | (string & {}) | undefined;
-}
-export type PersistentDiskDefaultsDiskTypeEnum =
-  | "COMPUTE_ENGINE_DISK_TYPE_UNSPECIFIED"
-  | "COMPUTE_ENGINE_DISK_TYPE_STANDARD"
-  | "COMPUTE_ENGINE_DISK_TYPE_SSD"
-  | "COMPUTE_ENGINE_DISK_TYPE_BALANCED"
-  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED"
-  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED_HIGH_AVAILABILITY";
-/** Details for attachment of the disk to a VM. */
-export interface VmAttachmentDetails {
-  /** Optional. Specifies a unique device name of your choice that is reflected into the /dev/disk/by-id/google-* tree of a Linux operating system running within the instance. If not specified, the server chooses a default device name to apply to this disk, in the form persistent-disk-x, where x is a number assigned by Google Compute Engine. This field is only applicable for persistent disks. */
-  deviceName?: string | undefined;
-}
-/** Details for creation of a Persistent Disk. */
-export interface PersistentDiskDefaults {
-  /** Optional. The name of the Persistent Disk to create. */
-  diskName?: string | undefined;
-  /** The disk type to use. */
-  diskType?: PersistentDiskDefaultsDiskTypeEnum | (string & {}) | undefined;
-  /** A map of labels to associate with the Persistent Disk. */
-  additionalLabels?: StringMap | undefined;
-  /** Optional. The encryption to apply to the disk. */
-  encryption?: Encryption | undefined;
-  /** Optional. Details for attachment of the disk to a VM. Used when the disk is set to be attached to a target VM. */
-  vmAttachmentDetails?: VmAttachmentDetails | undefined;
-  /** Required. The ordinal number of the source VM disk. */
-  sourceDiskNumber?: number | undefined;
-}
-export type PersistentDiskDefaultsList = Array<PersistentDiskDefaults>;
-export type ComputeSchedulingRestartTypeEnum =
-  | "RESTART_TYPE_UNSPECIFIED"
-  | "AUTOMATIC_RESTART"
-  | "NO_AUTOMATIC_RESTART";
-export type ComputeSchedulingOnHostMaintenanceEnum =
-  | "ON_HOST_MAINTENANCE_UNSPECIFIED"
-  | "TERMINATE"
-  | "MIGRATE";
-export type SchedulingNodeAffinityOperatorEnum = "OPERATOR_UNSPECIFIED" | "IN" | "NOT_IN";
-/** Node Affinity: the configuration of desired nodes onto which this Instance could be scheduled. Based on https://cloud.google.com/compute/docs/reference/rest/v1/instances/setScheduling */
-export interface SchedulingNodeAffinity {
-  /** The label key of Node resource to reference. */
-  key?: string | undefined;
-  /** The operator to use for the node resources specified in the `values` parameter. */
-  operator?: SchedulingNodeAffinityOperatorEnum | (string & {}) | undefined;
-  /** Corresponds to the label values of Node resource. */
-  values?: StringList | undefined;
-}
-export type SchedulingNodeAffinityList = Array<SchedulingNodeAffinity>;
-/** Scheduling information for VM on maintenance/restart behaviour and node allocation in sole tenant nodes. Options for instance behavior when the host machine undergoes maintenance that may temporarily impact instance performance. */
-export interface ComputeScheduling {
-  /** Whether the Instance should be automatically restarted whenever it is terminated by Compute Engine (not terminated by user). This configuration is identical to `automaticRestart` field in Compute Engine create instance under scheduling. It was changed to an enum (instead of a boolean) to match the default value in Compute Engine which is automatic restart. */
-  restartType?: ComputeSchedulingRestartTypeEnum | (string & {}) | undefined;
-  /** The minimum number of virtual CPUs this instance will consume when running on a sole-tenant node. Ignored if no node_affinites are configured. */
-  minNodeCpus?: number | undefined;
-  /** How the instance should behave when the host machine undergoes maintenance that may temporarily impact instance performance. */
-  onHostMaintenance?: ComputeSchedulingOnHostMaintenanceEnum | (string & {}) | undefined;
-  /** A set of node affinity and anti-affinity configurations for sole tenant nodes. */
-  nodeAffinities?: SchedulingNodeAffinityList | undefined;
-}
-/** ComputeEngineTargetDefaults is a collection of details for creating a VM in a target Compute Engine project. */
-export interface ComputeEngineTargetDefaults {
-  /** Optional. Additional replica zones of the target regional disks. If this list is not empty a regional disk will be created. The first supported zone would be the one stated in the zone field. The rest are taken from this list. Please refer to the [regional disk creation API](https://cloud.google.com/compute/docs/regions-zones/global-regional-zonal-resources) for further details about regional vs zonal disks. If not specified, a zonal disk will be created in the same zone the VM is created. */
-  diskReplicaZones?: StringList | undefined;
-  /** Optional. Defines whether the instance has vTPM enabled. This can be set to true only if the VM boot option is EFI. */
-  enableVtpm?: boolean | undefined;
-  /** List of NICs connected to this VM. */
-  networkInterfaces?: NetworkInterfaceList | undefined;
-  /** The disk type to use in the VM. */
-  diskType?: ComputeEngineTargetDefaultsDiskTypeEnum | (string & {}) | undefined;
-  /** A map of labels to associate with the VM. */
-  labels?: StringMap | undefined;
-  /** The metadata key/value pairs to assign to the VM. */
-  metadata?: StringMap | undefined;
-  /** The zone in which to create the VM. */
-  zone?: string | undefined;
-  /** Optional. The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. */
-  serviceAccount?: string | undefined;
-  /** The name of the VM to create. */
-  vmName?: string | undefined;
-  /** The hostname to assign to the VM. */
-  hostname?: string | undefined;
-  /** Optional. By default the virtual machine will keep its existing boot option. Setting this property will trigger an internal process which will convert the virtual machine from using the existing boot option to another. */
-  bootConversion?: ComputeEngineTargetDefaultsBootConversionEnum | (string & {}) | undefined;
-  /** The license type to use in OS adaptation. */
-  licenseType?: ComputeEngineTargetDefaultsLicenseTypeEnum | (string & {}) | undefined;
-  /** Optional. Immutable. The encryption to apply to the VM disks. */
-  encryption?: Encryption | undefined;
-  /** The full path of the resource of type TargetProject which represents the Compute Engine project in which to create this VM. */
-  targetProject?: string | undefined;
-  /** Optional. If specified this will be the storage pool in which the disk is created. This is the full path of the storage pool resource, for example: "projects/my-project/zones/us-central1-a/storagePools/my-storage-pool". The storage pool must be in the same project and zone as the target disks. The storage pool's type must match the disk type. */
-  storagePool?: string | undefined;
-  /** Output only. The VM Boot Option, as set in the source VM. */
-  bootOption?: ComputeEngineTargetDefaultsBootOptionEnum | (string & {}) | undefined;
-  /** Defines whether the instance has Secure Boot enabled. This can be set to true only if the VM boot option is EFI. */
-  secureBoot?: boolean | undefined;
-  /** Optional. AdaptationModifiers are the set of modifiers used during OS adaptation. */
-  adaptationModifiers?: AdaptationModifierList | undefined;
-  /** Optional. Defines whether the instance has integrity monitoring enabled. This can be set to true only if the VM boot option is EFI, and vTPM is enabled. */
-  enableIntegrityMonitoring?: boolean | undefined;
-  /** Output only. The OS license returned from the adaptation module report. */
-  appliedLicense?: AppliedLicense | undefined;
-  /** A list of network tags to associate with the VM. */
-  networkTags?: StringList | undefined;
-  /** The machine type series to create the VM with. */
-  machineTypeSeries?: string | undefined;
-  /** Optional. The details of each disk to create. */
-  disks?: PersistentDiskDefaultsList | undefined;
-  /** Additional licenses to assign to the VM. */
-  additionalLicenses?: StringList | undefined;
-  /** Compute instance scheduling information (if empty default is used). */
-  computeScheduling?: ComputeScheduling | undefined;
-  /** The machine type to create the VM with. */
-  machineType?: string | undefined;
-}
 /** A policy for scheduling replications. */
 export interface SchedulePolicy {
-  /** The idle duration between replication stages. */
-  idleDuration?: string | undefined;
   /** A flag to indicate whether to skip OS adaptation during the replication sync. OS adaptation is a process where the VM's operating system undergoes changes and adaptations to fully function on Compute Engine. */
   skipOsAdaptation?: boolean | undefined;
+  /** The idle duration between replication stages. */
+  idleDuration?: string | undefined;
 }
-export type AzureSourceVmDetailsArchitectureEnum =
-  | "VM_ARCHITECTURE_UNSPECIFIED"
-  | "VM_ARCHITECTURE_X86_FAMILY"
-  | "VM_ARCHITECTURE_ARM64";
 export type VmCapabilitiesOsCapabilitiesItemEnum =
   | "OS_CAPABILITY_UNSPECIFIED"
   | "OS_CAPABILITY_NVME_STORAGE_ACCESS"
@@ -365,6 +173,11 @@ export interface VmCapabilities {
   /** Output only. The last time OS capabilities list was updated. */
   lastOsCapabilitiesUpdateTime?: string | undefined;
 }
+export type AzureSourceVmDetailsFirmwareEnum = "FIRMWARE_UNSPECIFIED" | "EFI" | "BIOS";
+export type AzureSourceVmDetailsArchitectureEnum =
+  | "VM_ARCHITECTURE_UNSPECIFIED"
+  | "VM_ARCHITECTURE_X86_FAMILY"
+  | "VM_ARCHITECTURE_ARM64";
 /** The details of an Azure VM disk. */
 export interface AzureDiskDetails {
   /** Output only. The ordinal number of the disk. */
@@ -375,198 +188,156 @@ export interface AzureDiskDetails {
   sizeGb?: string | undefined;
 }
 export type AzureDiskDetailsList = Array<AzureDiskDetails>;
-export type AzureSourceVmDetailsFirmwareEnum = "FIRMWARE_UNSPECIFIED" | "EFI" | "BIOS";
 /** Represent the source Azure VM details. */
 export interface AzureSourceVmDetails {
-  /** Output only. The total size of the disks being migrated in bytes. */
-  committedStorageBytes?: string | undefined;
-  /** Output only. The VM architecture. */
-  architecture?: AzureSourceVmDetailsArchitectureEnum | (string & {}) | undefined;
   /** Output only. Information about VM capabilities needed for some Compute Engine features. */
   vmCapabilitiesInfo?: VmCapabilities | undefined;
-  /** Output only. The disks attached to the source VM. */
-  disks?: AzureDiskDetailsList | undefined;
+  /** Output only. The total size of the disks being migrated in bytes. */
+  committedStorageBytes?: string | undefined;
   /** Output only. The firmware type of the source VM. */
   firmware?: AzureSourceVmDetailsFirmwareEnum | (string & {}) | undefined;
+  /** Output only. The VM architecture. */
+  architecture?: AzureSourceVmDetailsArchitectureEnum | (string & {}) | undefined;
+  /** Output only. The disks attached to the source VM. */
+  disks?: AzureDiskDetailsList | undefined;
 }
-/** Details for a disk only migration. */
-export interface DisksMigrationDisksTargetDefaults {}
-/** Contains details about the image source used to create the disk. */
-export interface DiskImageDefaults {
-  /** Required. The Image resource used when creating the disk. */
-  sourceImage?: string | undefined;
+/** Expiration holds information about the expiration of a MigratingVm. */
+export interface Expiration {
+  /** Output only. The number of times expiration was extended. */
+  extensionCount?: number | undefined;
+  /** Output only. Describes whether the expiration can be extended. */
+  extendable?: boolean | undefined;
+  /** Output only. Timestamp of when this resource is considered expired. */
+  expireTime?: string | undefined;
 }
-export type BootDiskDefaultsDiskTypeEnum =
-  | "COMPUTE_ENGINE_DISK_TYPE_UNSPECIFIED"
-  | "COMPUTE_ENGINE_DISK_TYPE_STANDARD"
-  | "COMPUTE_ENGINE_DISK_TYPE_SSD"
-  | "COMPUTE_ENGINE_DISK_TYPE_BALANCED"
-  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED"
-  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED_HIGH_AVAILABILITY";
-/** BootDiskDefaults hold information about the boot disk of a VM. */
-export interface BootDiskDefaults {
-  /** The image to use when creating the disk. */
-  image?: DiskImageDefaults | undefined;
-  /** Optional. The name of the disk. */
-  diskName?: string | undefined;
-  /** Optional. The type of disk provisioning to use for the VM. */
-  diskType?: BootDiskDefaultsDiskTypeEnum | (string & {}) | undefined;
-  /** Optional. The encryption to apply to the boot disk. */
-  encryption?: Encryption | undefined;
-  /** Optional. Specifies a unique device name of your choice that is reflected into the /dev/disk/by-id/google-* tree of a Linux operating system running within the instance. If not specified, the server chooses a default device name to apply to this disk, in the form persistent-disk-x, where x is a number assigned by Google Compute Engine. This field is only applicable for persistent disks. */
-  deviceName?: string | undefined;
+/** CutoverForecast holds information about future CutoverJobs of a MigratingVm. */
+export interface CutoverForecast {
+  /** Output only. Estimation of the CutoverJob duration. */
+  estimatedCutoverJobDuration?: string | undefined;
 }
-/** Details for creation of a VM that migrated data disks will be attached to. */
-export interface DisksMigrationVmTargetDefaults {
-  /** Optional. Details of the boot disk of the VM. */
-  bootDiskDefaults?: BootDiskDefaults | undefined;
-  /** Optional. Additional licenses to assign to the VM. */
-  additionalLicenses?: StringList | undefined;
-  /** Optional. A list of network tags to associate with the VM. */
-  networkTags?: StringList | undefined;
-  /** Optional. Defines whether the instance has Secure Boot enabled. This can be set to true only if the VM boot option is EFI. */
-  secureBoot?: boolean | undefined;
-  /** Optional. NICs to attach to the VM. */
-  networkInterfaces?: NetworkInterfaceList | undefined;
-  /** Optional. The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. */
-  serviceAccount?: string | undefined;
-  /** Optional. The encryption to apply to the VM. */
-  encryption?: Encryption | undefined;
-  /** Optional. Defines whether the instance has vTPM enabled. */
-  enableVtpm?: boolean | undefined;
-  /** Optional. A map of labels to associate with the VM. */
-  labels?: StringMap | undefined;
-  /** Optional. The machine type series to create the VM with. For presentation only. */
-  machineTypeSeries?: string | undefined;
-  /** Required. The name of the VM to create. */
-  vmName?: string | undefined;
-  /** Required. The machine type to create the VM with. */
-  machineType?: string | undefined;
-  /** Optional. The metadata key/value pairs to assign to the VM. */
-  metadata?: StringMap | undefined;
-  /** Optional. The hostname to assign to the VM. */
-  hostname?: string | undefined;
-  /** Optional. Compute instance scheduling information (if empty default is used). */
-  computeScheduling?: ComputeScheduling | undefined;
-  /** Optional. Defines whether the instance has integrity monitoring enabled. */
-  enableIntegrityMonitoring?: boolean | undefined;
-}
-/** ComputeEngineDisksTargetDefaults is a collection of details for creating Persistent Disks in a target Compute Engine project. */
-export interface ComputeEngineDisksTargetDefaults {
-  /** Details of the disk only migration target. */
-  disksTargetDefaults?: DisksMigrationDisksTargetDefaults | undefined;
-  /** The zone in which to create the Persistent Disks. */
-  zone?: string | undefined;
-  /** Details of the VM migration target. */
-  vmTargetDefaults?: DisksMigrationVmTargetDefaults | undefined;
-  /** The details of each Persistent Disk to create. */
-  disks?: PersistentDiskDefaultsList | undefined;
-  /** The full path of the resource of type TargetProject which represents the Compute Engine project in which to create the Persistent Disks. */
-  targetProject?: string | undefined;
-}
-export type CloneJobStateEnum =
+export type CutoverJobStateEnum =
   | "STATE_UNSPECIFIED"
   | "PENDING"
-  | "ACTIVE"
   | "FAILED"
   | "SUCCEEDED"
   | "CANCELLED"
   | "CANCELLING"
+  | "ACTIVE"
   | "ADAPTING_OS";
-/** InstantiatingMigratedVMStep contains specific step details. */
-export type InstantiatingMigratedVMStep = DisksMigrationDisksTargetDefaults;
-/** AdaptingOSStep contains specific step details. */
-export type AdaptingOSStep = DisksMigrationDisksTargetDefaults;
+/** ShuttingDownSourceVMStep contains specific step details. */
+export interface ShuttingDownSourceVMStep {}
 /** PreparingVMDisksStep contains specific step details. */
-export type PreparingVMDisksStep = DisksMigrationDisksTargetDefaults;
-/** CloneStep holds information about the clone step progress. */
-export interface CloneStep {
+export type PreparingVMDisksStep = ShuttingDownSourceVMStep;
+/** PostProcessingStep contains specific step details. */
+export type PostProcessingStep = ShuttingDownSourceVMStep;
+/** InitializingReplicationStep contains specific step details. */
+export type InitializingReplicationStep = ShuttingDownSourceVMStep;
+/** ReplicatingStep contains specific step details. */
+export interface ReplicatingStep {
+  /** The source disks replication rate for the last 2 minutes in bytes per second. */
+  lastTwoMinutesAverageBytesPerSecond?: string | undefined;
+  /** Total bytes to be handled in the step. */
+  totalBytes?: string | undefined;
+  /** Replicated bytes in the step. */
+  replicatedBytes?: string | undefined;
+  /** The source disks replication rate for the last 30 minutes in bytes per second. */
+  lastThirtyMinutesAverageBytesPerSecond?: string | undefined;
+}
+/** CycleStep holds information about a step progress. */
+export interface CycleStep {
+  /** The time the cycle step has started. */
+  startTime?: string | undefined;
+  /** Post processing step. */
+  postProcessing?: ShuttingDownSourceVMStep | undefined;
+  /** Initializing replication step. */
+  initializingReplication?: ShuttingDownSourceVMStep | undefined;
+  /** The time the cycle step has ended. */
+  endTime?: string | undefined;
+  /** Replicating step. */
+  replicating?: ReplicatingStep | undefined;
+}
+export type CycleStepList = Array<CycleStep>;
+export type MigrationWarningCodeEnum = "WARNING_CODE_UNSPECIFIED" | "ADAPTATION_WARNING";
+/** Provides a localized error message that is safe to return to the user which can be attached to an RPC error. */
+export interface LocalizedMessage {
+  /** The locale used following the specification defined at https://www.rfc-editor.org/rfc/bcp/bcp47.txt. Examples are: "en-US", "fr-CH", "es-MX" */
+  locale?: string | undefined;
+  /** The localized error message in the above locale. */
+  message?: string | undefined;
+}
+/** Describes a URL link. */
+export interface Link {
+  /** The URL of the link. */
+  url?: string | undefined;
+  /** Describes what the link offers. */
+  description?: string | undefined;
+}
+export type LinkList = Array<Link>;
+/** Represents migration resource warning information that can be used with google.rpc.Status message. MigrationWarning is used to present the user with warning information in migration operations. */
+export interface MigrationWarning {
+  /** The warning code. */
+  code?: MigrationWarningCodeEnum | (string & {}) | undefined;
+  /** Output only. The localized warning message. */
+  warningMessage?: LocalizedMessage | undefined;
+  /** Output only. URL(s) pointing to additional information on handling the current warning. */
+  helpLinks?: LinkList | undefined;
+  /** Output only. Suggested action for solving the warning. */
+  actionItem?: LocalizedMessage | undefined;
+  /** The time the warning occurred. */
+  warningTime?: string | undefined;
+}
+export type MigrationWarningList = Array<MigrationWarning>;
+export type ReplicationCycleStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "RUNNING"
+  | "PAUSED"
+  | "FAILED"
+  | "SUCCEEDED";
+/** ReplicationCycle contains information about the current replication cycle status. */
+export interface ReplicationCycle {
+  /** The identifier of the ReplicationCycle. */
+  name?: string | undefined;
+  /** The accumulated duration the replication cycle was paused. */
+  totalPauseDuration?: string | undefined;
+  /** Output only. Provides details on the state of the cycle in case of an error. */
+  error?: Status | undefined;
+  /** The cycle's steps list representing its progress. */
+  steps?: CycleStepList | undefined;
+  /** The current progress in percentage of this cycle. Was replaced by 'steps' field, which breaks down the cycle progression more accurately. */
+  progressPercent?: number | undefined;
+  /** Output only. Warnings that occurred during the cycle. */
+  warnings?: MigrationWarningList | undefined;
+  /** The time the replication cycle has started. */
+  startTime?: string | undefined;
+  /** The cycle's ordinal number. */
+  cycleNumber?: number | undefined;
+  /** The time the replication cycle has ended. */
+  endTime?: string | undefined;
+  /** State of the ReplicationCycle. */
+  state?: ReplicationCycleStateEnum | (string & {}) | undefined;
+}
+/** InstantiatingMigratedVMStep contains specific step details. */
+export type InstantiatingMigratedVMStep = ShuttingDownSourceVMStep;
+/** CutoverStep holds information about the cutover step progress. */
+export interface CutoverStep {
+  /** Shutting down VM step. */
+  shuttingDownSourceVm?: ShuttingDownSourceVMStep | undefined;
+  /** Preparing VM disks step. */
+  preparingVmDisks?: ShuttingDownSourceVMStep | undefined;
   /** The time the step has ended. */
   endTime?: string | undefined;
-  /** Instantiating migrated VM step. */
-  instantiatingMigratedVm?: DisksMigrationDisksTargetDefaults | undefined;
+  /** Final sync step. */
+  finalSync?: ReplicationCycle | undefined;
   /** The time the step has started. */
   startTime?: string | undefined;
-  /** Adapting OS step. */
-  adaptingOs?: DisksMigrationDisksTargetDefaults | undefined;
-  /** Preparing VM disks step. */
-  preparingVmDisks?: DisksMigrationDisksTargetDefaults | undefined;
+  /** A replication cycle prior cutover step. */
+  previousReplicationCycle?: ReplicationCycle | undefined;
+  /** Instantiating migrated VM step. */
+  instantiatingMigratedVm?: ShuttingDownSourceVMStep | undefined;
 }
-export type CloneStepList = Array<CloneStep>;
-export type ComputeEngineTargetDetailsBootOptionEnum =
-  | "COMPUTE_ENGINE_BOOT_OPTION_UNSPECIFIED"
-  | "COMPUTE_ENGINE_BOOT_OPTION_EFI"
-  | "COMPUTE_ENGINE_BOOT_OPTION_BIOS";
-export type ComputeEngineTargetDetailsBootConversionEnum =
-  | "BOOT_CONVERSION_UNSPECIFIED"
-  | "NONE"
-  | "BIOS_TO_EFI";
-export type ComputeEngineTargetDetailsDiskTypeEnum =
-  | "COMPUTE_ENGINE_DISK_TYPE_UNSPECIFIED"
-  | "COMPUTE_ENGINE_DISK_TYPE_STANDARD"
-  | "COMPUTE_ENGINE_DISK_TYPE_SSD"
-  | "COMPUTE_ENGINE_DISK_TYPE_BALANCED"
-  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED"
-  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED_HIGH_AVAILABILITY";
-export type ComputeEngineTargetDetailsLicenseTypeEnum =
-  | "COMPUTE_ENGINE_LICENSE_TYPE_DEFAULT"
-  | "COMPUTE_ENGINE_LICENSE_TYPE_PAYG"
-  | "COMPUTE_ENGINE_LICENSE_TYPE_BYOL";
-/** ComputeEngineTargetDetails is a collection of details for creating a VM in a target Compute Engine project. */
-export interface ComputeEngineTargetDetails {
-  /** Optional. Defines whether the instance has integrity monitoring enabled. */
-  enableIntegrityMonitoring?: boolean | undefined;
-  /** Defines whether the instance has Secure Boot enabled. This can be set to true only if the VM boot option is EFI. */
-  secureBoot?: boolean | undefined;
-  /** The VM Boot Option, as set in the source VM. */
-  bootOption?: ComputeEngineTargetDetailsBootOptionEnum | (string & {}) | undefined;
-  /** Optional. By default the virtual machine will keep its existing boot option. Setting this property will trigger an internal process which will convert the virtual machine from using the existing boot option to another. */
-  bootConversion?: ComputeEngineTargetDetailsBootConversionEnum | (string & {}) | undefined;
-  /** The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. */
-  serviceAccount?: string | undefined;
-  /** Optional. The encryption to apply to the VM disks. */
-  encryption?: Encryption | undefined;
-  /** The disk type to use in the VM. */
-  diskType?: ComputeEngineTargetDetailsDiskTypeEnum | (string & {}) | undefined;
-  /** A list of network tags to associate with the VM. */
-  networkTags?: StringList | undefined;
-  /** The hostname to assign to the VM. */
-  hostname?: string | undefined;
-  /** The metadata key/value pairs to assign to the VM. */
-  metadata?: StringMap | undefined;
-  /** Optional. Defines whether the instance has vTPM enabled. */
-  enableVtpm?: boolean | undefined;
-  /** List of NICs connected to this VM. */
-  networkInterfaces?: NetworkInterfaceList | undefined;
-  /** The machine type to create the VM with. */
-  machineType?: string | undefined;
-  /** The machine type series to create the VM with. */
-  machineTypeSeries?: string | undefined;
-  /** The zone in which to create the VM. */
-  zone?: string | undefined;
-  /** Optional. Additional replica zones of the target regional disks. If this list is not empty a regional disk will be created. The first supported zone would be the one stated in the zone field. The rest are taken from this list. Please refer to the [regional disk creation API](https://cloud.google.com/compute/docs/regions-zones/global-regional-zonal-resources) for further details about regional vs zonal disks. If not specified, a zonal disk will be created in the same zone the VM is created. */
-  diskReplicaZones?: StringList | undefined;
-  /** Compute instance scheduling information (if empty default is used). */
-  computeScheduling?: ComputeScheduling | undefined;
-  /** The license type to use in OS adaptation. */
-  licenseType?: ComputeEngineTargetDetailsLicenseTypeEnum | (string & {}) | undefined;
-  /** Additional licenses to assign to the VM. */
-  additionalLicenses?: StringList | undefined;
-  /** Optional. The storage pool used for the VM disks. If specified this will be the storage pool in which the disk is created. This is the full path of the storage pool resource, for example: "projects/my-project/zones/us-central1-a/storagePools/my-storage-pool". The storage pool must be in the same project and zone as the target disks. The storage pool's type must match the disk type. */
-  storagePool?: string | undefined;
-  /** The Google Cloud target project ID or project name. */
-  project?: string | undefined;
-  /** The OS license returned from the adaptation module report. */
-  appliedLicense?: AppliedLicense | undefined;
-  /** Optional. Modifiers to be used as configuration of the OS adaptation process. */
-  adaptationModifiers?: AdaptationModifierList | undefined;
-  /** The name of the VM to create. */
-  vmName?: string | undefined;
-  /** A map of labels to associate with the VM. */
-  labels?: StringMap | undefined;
-}
+export type CutoverStepList = Array<CutoverStep>;
 /** Details for a disks-only migration. */
-export type DisksMigrationDisksTargetDetails = DisksMigrationDisksTargetDefaults;
+export type DisksMigrationDisksTargetDetails = ShuttingDownSourceVMStep;
 /** Details of a created Persistent Disk. */
 export interface PersistentDisk {
   /** Output only. The URI of the Persistent Disk. */
@@ -583,219 +354,181 @@ export interface DisksMigrationVmTargetDetails {
 /** ComputeEngineDisksTargetDetails is a collection of created Persistent Disks details. */
 export interface ComputeEngineDisksTargetDetails {
   /** Details of the disks-only migration target. */
-  disksTargetDetails?: DisksMigrationDisksTargetDefaults | undefined;
+  disksTargetDetails?: ShuttingDownSourceVMStep | undefined;
   /** The details of each created Persistent Disk. */
   disks?: PersistentDiskList | undefined;
   /** Details for the VM the migrated data disks are attached to. */
   vmTargetDetails?: DisksMigrationVmTargetDetails | undefined;
 }
-/** CloneJob describes the process of creating a clone of a MigratingVM to the requested target based on the latest successful uploaded snapshots. While the migration cycles of a MigratingVm take place, it is possible to verify the uploaded VM can be started in the cloud, by creating a clone. The clone can be created without any downtime, and it is created using the latest snapshots which are already in the cloud. The cloneJob is only responsible for its work, not its products, which means once it is finished, it will never touch the instance it created. It will only delete it in case of the CloneJob being cancelled or upon failure to clone. */
-export interface CloneJob {
-  /** Output only. The time the state was last updated. */
-  stateTime?: string | undefined;
-  /** Output only. State of the clone job. */
-  state?: CloneJobStateEnum | (string & {}) | undefined;
-  /** Output only. The clone steps list representing its progress. */
-  steps?: CloneStepList | undefined;
-  /** Output only. Details of the target VM in Compute Engine. */
-  computeEngineTargetDetails?: ComputeEngineTargetDetails | undefined;
-  /** Output only. The time the clone job was created (as an API call, not when it was actually created in the target). */
-  createTime?: string | undefined;
-  /** Output only. The name of the clone. */
-  name?: string | undefined;
-  /** Output only. Provides details for the errors that led to the Clone Job's state. */
-  error?: Status | undefined;
-  /** Output only. Details of the target Persistent Disks in Compute Engine. */
-  computeEngineDisksTargetDetails?: ComputeEngineDisksTargetDetails | undefined;
-  /** Output only. The time the clone job was ended. */
-  endTime?: string | undefined;
+export type NetworkInterfaceNetworkTierEnum =
+  | "COMPUTE_ENGINE_NETWORK_TIER_UNSPECIFIED"
+  | "NETWORK_TIER_STANDARD"
+  | "NETWORK_TIER_PREMIUM";
+/** NetworkInterface represents a NIC of a VM. */
+export interface NetworkInterface {
+  /** Optional. The internal IP to define in the NIC. The formats accepted are: `ephemeral` \ ipv4 address \ a named address resource full path. */
+  internalIp?: string | undefined;
+  /** Optional. The external IP to define in the NIC. */
+  externalIp?: string | undefined;
+  /** Optional. The network to connect the NIC to. */
+  network?: string | undefined;
+  /** Optional. The subnetwork to connect the NIC to. */
+  subnetwork?: string | undefined;
+  /** Optional. The networking tier used for optimizing connectivity between instances and systems on the internet. Applies only for external ephemeral IP addresses. If left empty, will default to PREMIUM. */
+  networkTier?: NetworkInterfaceNetworkTierEnum | (string & {}) | undefined;
 }
-export type CloneJobList = Array<CloneJob>;
-export type AwsSourceVmDetailsFirmwareEnum = "FIRMWARE_UNSPECIFIED" | "EFI" | "BIOS";
-/** The details of an AWS instance disk. */
-export interface AwsDiskDetails {
-  /** Output only. The ordinal number of the disk. */
-  diskNumber?: number | undefined;
-  /** Output only. AWS volume ID. */
-  volumeId?: string | undefined;
-  /** Output only. Size in GB. */
-  sizeGb?: string | undefined;
+export type NetworkInterfaceList = Array<NetworkInterface>;
+export type StringList = Array<string>;
+export type ComputeEngineTargetDetailsDiskTypeEnum =
+  | "COMPUTE_ENGINE_DISK_TYPE_UNSPECIFIED"
+  | "COMPUTE_ENGINE_DISK_TYPE_STANDARD"
+  | "COMPUTE_ENGINE_DISK_TYPE_SSD"
+  | "COMPUTE_ENGINE_DISK_TYPE_BALANCED"
+  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED"
+  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED_HIGH_AVAILABILITY";
+export type StringMap = { [key: string]: string | undefined };
+export type ComputeEngineTargetDetailsLicenseTypeEnum =
+  | "COMPUTE_ENGINE_LICENSE_TYPE_DEFAULT"
+  | "COMPUTE_ENGINE_LICENSE_TYPE_PAYG"
+  | "COMPUTE_ENGINE_LICENSE_TYPE_BYOL";
+export type ComputeEngineTargetDetailsBootOptionEnum =
+  | "COMPUTE_ENGINE_BOOT_OPTION_UNSPECIFIED"
+  | "COMPUTE_ENGINE_BOOT_OPTION_EFI"
+  | "COMPUTE_ENGINE_BOOT_OPTION_BIOS";
+/** AdaptationModifier a modifier to be used for configuration of the OS adaptation process. */
+export interface AdaptationModifier {
+  /** Optional. The modifier name. */
+  modifier?: string | undefined;
+  /** Optional. The value of the modifier. The actual value depends on the modifier and can also be empty. */
+  value?: string | undefined;
 }
-export type AwsDiskDetailsList = Array<AwsDiskDetails>;
-export type AwsSourceVmDetailsArchitectureEnum =
-  | "VM_ARCHITECTURE_UNSPECIFIED"
-  | "VM_ARCHITECTURE_X86_FAMILY"
-  | "VM_ARCHITECTURE_ARM64";
-/** Represent the source AWS VM details. */
-export interface AwsSourceVmDetails {
-  /** Output only. The firmware type of the source VM. */
-  firmware?: AwsSourceVmDetailsFirmwareEnum | (string & {}) | undefined;
-  /** Output only. The disks attached to the source VM. */
-  disks?: AwsDiskDetailsList | undefined;
-  /** Output only. The total size of the disks being migrated in bytes. */
-  committedStorageBytes?: string | undefined;
-  /** Output only. The VM architecture. */
-  architecture?: AwsSourceVmDetailsArchitectureEnum | (string & {}) | undefined;
-  /** Output only. Information about VM capabilities needed for some Compute Engine features. */
-  vmCapabilitiesInfo?: VmCapabilities | undefined;
+export type AdaptationModifierList = Array<AdaptationModifier>;
+/** Encryption message describes the details of the applied encryption. */
+export interface Encryption {
+  /** Required. The name of the encryption key that is stored in Google Cloud KMS. */
+  kmsKey?: string | undefined;
 }
-/** Expiration holds information about the expiration of a MigratingVm. */
-export interface Expiration {
-  /** Output only. The number of times expiration was extended. */
-  extensionCount?: number | undefined;
-  /** Output only. Timestamp of when this resource is considered expired. */
-  expireTime?: string | undefined;
-  /** Output only. Describes whether the expiration can be extended. */
-  extendable?: boolean | undefined;
+export type ComputeEngineTargetDetailsBootConversionEnum =
+  | "BOOT_CONVERSION_UNSPECIFIED"
+  | "NONE"
+  | "BIOS_TO_EFI";
+export type AppliedLicenseTypeEnum = "TYPE_UNSPECIFIED" | "NONE" | "PAYG" | "BYOL";
+/** AppliedLicense holds the license data returned by adaptation module report. */
+export interface AppliedLicense {
+  /** The license type that was used in OS adaptation. */
+  type?: AppliedLicenseTypeEnum | (string & {}) | undefined;
+  /** The OS license returned from the adaptation module's report. */
+  osLicense?: string | undefined;
 }
-export type CutoverJobStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PENDING"
-  | "FAILED"
-  | "SUCCEEDED"
-  | "CANCELLED"
-  | "CANCELLING"
-  | "ACTIVE"
-  | "ADAPTING_OS";
-/** PostProcessingStep contains specific step details. */
-export type PostProcessingStep = DisksMigrationDisksTargetDefaults;
-/** InitializingReplicationStep contains specific step details. */
-export type InitializingReplicationStep = DisksMigrationDisksTargetDefaults;
-/** ReplicatingStep contains specific step details. */
-export interface ReplicatingStep {
-  /** The source disks replication rate for the last 2 minutes in bytes per second. */
-  lastTwoMinutesAverageBytesPerSecond?: string | undefined;
-  /** The source disks replication rate for the last 30 minutes in bytes per second. */
-  lastThirtyMinutesAverageBytesPerSecond?: string | undefined;
-  /** Total bytes to be handled in the step. */
-  totalBytes?: string | undefined;
-  /** Replicated bytes in the step. */
-  replicatedBytes?: string | undefined;
+export type SchedulingNodeAffinityOperatorEnum = "OPERATOR_UNSPECIFIED" | "IN" | "NOT_IN";
+/** Node Affinity: the configuration of desired nodes onto which this Instance could be scheduled. Based on https://cloud.google.com/compute/docs/reference/rest/v1/instances/setScheduling */
+export interface SchedulingNodeAffinity {
+  /** The label key of Node resource to reference. */
+  key?: string | undefined;
+  /** The operator to use for the node resources specified in the `values` parameter. */
+  operator?: SchedulingNodeAffinityOperatorEnum | (string & {}) | undefined;
+  /** Corresponds to the label values of Node resource. */
+  values?: StringList | undefined;
 }
-/** CycleStep holds information about a step progress. */
-export interface CycleStep {
-  /** Post processing step. */
-  postProcessing?: DisksMigrationDisksTargetDefaults | undefined;
-  /** The time the cycle step has started. */
-  startTime?: string | undefined;
-  /** Initializing replication step. */
-  initializingReplication?: DisksMigrationDisksTargetDefaults | undefined;
-  /** The time the cycle step has ended. */
-  endTime?: string | undefined;
-  /** Replicating step. */
-  replicating?: ReplicatingStep | undefined;
+export type SchedulingNodeAffinityList = Array<SchedulingNodeAffinity>;
+export type ComputeSchedulingOnHostMaintenanceEnum =
+  | "ON_HOST_MAINTENANCE_UNSPECIFIED"
+  | "TERMINATE"
+  | "MIGRATE";
+export type ComputeSchedulingRestartTypeEnum =
+  | "RESTART_TYPE_UNSPECIFIED"
+  | "AUTOMATIC_RESTART"
+  | "NO_AUTOMATIC_RESTART";
+/** Scheduling information for VM on maintenance/restart behaviour and node allocation in sole tenant nodes. Options for instance behavior when the host machine undergoes maintenance that may temporarily impact instance performance. */
+export interface ComputeScheduling {
+  /** A set of node affinity and anti-affinity configurations for sole tenant nodes. */
+  nodeAffinities?: SchedulingNodeAffinityList | undefined;
+  /** How the instance should behave when the host machine undergoes maintenance that may temporarily impact instance performance. */
+  onHostMaintenance?: ComputeSchedulingOnHostMaintenanceEnum | (string & {}) | undefined;
+  /** Whether the Instance should be automatically restarted whenever it is terminated by Compute Engine (not terminated by user). This configuration is identical to `automaticRestart` field in Compute Engine create instance under scheduling. It was changed to an enum (instead of a boolean) to match the default value in Compute Engine which is automatic restart. */
+  restartType?: ComputeSchedulingRestartTypeEnum | (string & {}) | undefined;
+  /** The minimum number of virtual CPUs this instance will consume when running on a sole-tenant node. Ignored if no node_affinites are configured. */
+  minNodeCpus?: number | undefined;
 }
-export type CycleStepList = Array<CycleStep>;
-export type ReplicationCycleStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "RUNNING"
-  | "PAUSED"
-  | "FAILED"
-  | "SUCCEEDED";
-/** Provides a localized error message that is safe to return to the user which can be attached to an RPC error. */
-export interface LocalizedMessage {
-  /** The localized error message in the above locale. */
-  message?: string | undefined;
-  /** The locale used following the specification defined at https://www.rfc-editor.org/rfc/bcp/bcp47.txt. Examples are: "en-US", "fr-CH", "es-MX" */
-  locale?: string | undefined;
+/** ComputeEngineTargetDetails is a collection of details for creating a VM in a target Compute Engine project. */
+export interface ComputeEngineTargetDetails {
+  /** List of NICs connected to this VM. */
+  networkInterfaces?: NetworkInterfaceList | undefined;
+  /** A list of network tags to associate with the VM. */
+  networkTags?: StringList | undefined;
+  /** The disk type to use in the VM. */
+  diskType?: ComputeEngineTargetDetailsDiskTypeEnum | (string & {}) | undefined;
+  /** A map of labels to associate with the VM. */
+  labels?: StringMap | undefined;
+  /** The license type to use in OS adaptation. */
+  licenseType?: ComputeEngineTargetDetailsLicenseTypeEnum | (string & {}) | undefined;
+  /** The metadata key/value pairs to assign to the VM. */
+  metadata?: StringMap | undefined;
+  /** The VM Boot Option, as set in the source VM. */
+  bootOption?: ComputeEngineTargetDetailsBootOptionEnum | (string & {}) | undefined;
+  /** Optional. Defines whether the instance has vTPM enabled. */
+  enableVtpm?: boolean | undefined;
+  /** Optional. Modifiers to be used as configuration of the OS adaptation process. */
+  adaptationModifiers?: AdaptationModifierList | undefined;
+  /** The zone in which to create the VM. */
+  zone?: string | undefined;
+  /** Optional. Defines whether the instance has integrity monitoring enabled. */
+  enableIntegrityMonitoring?: boolean | undefined;
+  /** Defines whether the instance has Secure Boot enabled. This can be set to true only if the VM boot option is EFI. */
+  secureBoot?: boolean | undefined;
+  /** Optional. The encryption to apply to the VM disks. */
+  encryption?: Encryption | undefined;
+  /** Additional licenses to assign to the VM. */
+  additionalLicenses?: StringList | undefined;
+  /** The Google Cloud target project ID or project name. */
+  project?: string | undefined;
+  /** The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. */
+  serviceAccount?: string | undefined;
+  /** Optional. By default the virtual machine will keep its existing boot option. Setting this property will trigger an internal process which will convert the virtual machine from using the existing boot option to another. */
+  bootConversion?: ComputeEngineTargetDetailsBootConversionEnum | (string & {}) | undefined;
+  /** The machine type series to create the VM with. */
+  machineTypeSeries?: string | undefined;
+  /** Optional. The storage pool used for the VM disks. If specified this will be the storage pool in which the disk is created. This is the full path of the storage pool resource, for example: "projects/my-project/zones/us-central1-a/storagePools/my-storage-pool". The storage pool must be in the same project and zone as the target disks. The storage pool's type must match the disk type. */
+  storagePool?: string | undefined;
+  /** The machine type to create the VM with. */
+  machineType?: string | undefined;
+  /** The OS license returned from the adaptation module report. */
+  appliedLicense?: AppliedLicense | undefined;
+  /** Compute instance scheduling information (if empty default is used). */
+  computeScheduling?: ComputeScheduling | undefined;
+  /** The name of the VM to create. */
+  vmName?: string | undefined;
+  /** Optional. Additional replica zones of the target regional disks. If this list is not empty a regional disk will be created. The first supported zone would be the one stated in the zone field. The rest are taken from this list. Please refer to the [regional disk creation API](https://cloud.google.com/compute/docs/regions-zones/global-regional-zonal-resources) for further details about regional vs zonal disks. If not specified, a zonal disk will be created in the same zone the VM is created. */
+  diskReplicaZones?: StringList | undefined;
+  /** The hostname to assign to the VM. */
+  hostname?: string | undefined;
 }
-export type MigrationWarningCodeEnum = "WARNING_CODE_UNSPECIFIED" | "ADAPTATION_WARNING";
-/** Describes a URL link. */
-export interface Link {
-  /** The URL of the link. */
-  url?: string | undefined;
-  /** Describes what the link offers. */
-  description?: string | undefined;
-}
-export type LinkList = Array<Link>;
-/** Represents migration resource warning information that can be used with google.rpc.Status message. MigrationWarning is used to present the user with warning information in migration operations. */
-export interface MigrationWarning {
-  /** Output only. Suggested action for solving the warning. */
-  actionItem?: LocalizedMessage | undefined;
-  /** The warning code. */
-  code?: MigrationWarningCodeEnum | (string & {}) | undefined;
-  /** Output only. The localized warning message. */
-  warningMessage?: LocalizedMessage | undefined;
-  /** The time the warning occurred. */
-  warningTime?: string | undefined;
-  /** Output only. URL(s) pointing to additional information on handling the current warning. */
-  helpLinks?: LinkList | undefined;
-}
-export type MigrationWarningList = Array<MigrationWarning>;
-/** ReplicationCycle contains information about the current replication cycle status. */
-export interface ReplicationCycle {
-  /** The cycle's steps list representing its progress. */
-  steps?: CycleStepList | undefined;
-  /** State of the ReplicationCycle. */
-  state?: ReplicationCycleStateEnum | (string & {}) | undefined;
-  /** The identifier of the ReplicationCycle. */
-  name?: string | undefined;
-  /** The time the replication cycle has ended. */
-  endTime?: string | undefined;
-  /** The accumulated duration the replication cycle was paused. */
-  totalPauseDuration?: string | undefined;
-  /** The time the replication cycle has started. */
-  startTime?: string | undefined;
-  /** Output only. Warnings that occurred during the cycle. */
-  warnings?: MigrationWarningList | undefined;
-  /** Output only. Provides details on the state of the cycle in case of an error. */
-  error?: Status | undefined;
-  /** The current progress in percentage of this cycle. Was replaced by 'steps' field, which breaks down the cycle progression more accurately. */
-  progressPercent?: number | undefined;
-  /** The cycle's ordinal number. */
-  cycleNumber?: number | undefined;
-}
-/** ShuttingDownSourceVMStep contains specific step details. */
-export type ShuttingDownSourceVMStep = DisksMigrationDisksTargetDefaults;
-/** CutoverStep holds information about the cutover step progress. */
-export interface CutoverStep {
-  /** A replication cycle prior cutover step. */
-  previousReplicationCycle?: ReplicationCycle | undefined;
-  /** The time the step has started. */
-  startTime?: string | undefined;
-  /** Instantiating migrated VM step. */
-  instantiatingMigratedVm?: DisksMigrationDisksTargetDefaults | undefined;
-  /** Preparing VM disks step. */
-  preparingVmDisks?: DisksMigrationDisksTargetDefaults | undefined;
-  /** Final sync step. */
-  finalSync?: ReplicationCycle | undefined;
-  /** Shutting down VM step. */
-  shuttingDownSourceVm?: DisksMigrationDisksTargetDefaults | undefined;
-  /** The time the step has ended. */
-  endTime?: string | undefined;
-}
-export type CutoverStepList = Array<CutoverStep>;
 /** CutoverJob message describes a cutover of a migrating VM. The CutoverJob is the operation of shutting down the VM, creating a snapshot and cloning the VM using the replicated snapshot. */
 export interface CutoverJob {
-  /** Output only. The current progress in percentage of the cutover job. */
-  progressPercent?: number | undefined;
-  /** Output only. Provides details for the errors that led to the Cutover Job's state. */
-  error?: Status | undefined;
-  /** Output only. Details of the target VM in Compute Engine. */
-  computeEngineTargetDetails?: ComputeEngineTargetDetails | undefined;
-  /** Output only. Details of the target Persistent Disks in Compute Engine. */
-  computeEngineDisksTargetDetails?: ComputeEngineDisksTargetDetails | undefined;
-  /** Output only. The name of the cutover job. */
-  name?: string | undefined;
-  /** Output only. A message providing possible extra details about the current state. */
-  stateMessage?: string | undefined;
-  /** Output only. The time the state was last updated. */
-  stateTime?: string | undefined;
-  /** Output only. The time the cutover job was created (as an API call, not when it was actually created in the target). */
-  createTime?: string | undefined;
   /** Output only. State of the cutover job. */
   state?: CutoverJobStateEnum | (string & {}) | undefined;
+  /** Output only. The time the cutover job was created (as an API call, not when it was actually created in the target). */
+  createTime?: string | undefined;
   /** Output only. The cutover steps list representing its progress. */
   steps?: CutoverStepList | undefined;
+  /** Output only. Details of the target Persistent Disks in Compute Engine. */
+  computeEngineDisksTargetDetails?: ComputeEngineDisksTargetDetails | undefined;
+  /** Output only. Provides details for the errors that led to the Cutover Job's state. */
+  error?: Status | undefined;
+  /** Output only. The time the state was last updated. */
+  stateTime?: string | undefined;
+  /** Output only. A message providing possible extra details about the current state. */
+  stateMessage?: string | undefined;
+  /** Output only. The current progress in percentage of the cutover job. */
+  progressPercent?: number | undefined;
+  /** Output only. The name of the cutover job. */
+  name?: string | undefined;
   /** Output only. The time the cutover job had finished. */
   endTime?: string | undefined;
+  /** Output only. Details of the target VM in Compute Engine. */
+  computeEngineTargetDetails?: ComputeEngineTargetDetails | undefined;
 }
 export type CutoverJobList = Array<CutoverJob>;
-/** ReplicationSync contain information about the last replica sync to the cloud. */
-export interface ReplicationSync {
-  /** The most updated snapshot created time in the source that finished replication. */
-  lastSyncTime?: string | undefined;
-}
 /** The details of a Vmware VM disk. */
 export interface VmwareDiskDetails {
   /** Output only. Size in GB. */
@@ -813,8 +546,6 @@ export type VmwareSourceVmDetailsArchitectureEnum =
   | "VM_ARCHITECTURE_ARM64";
 /** Represent the source Vmware VM details. */
 export interface VmwareSourceVmDetails {
-  /** Output only. The total size of the disks being migrated in bytes. */
-  committedStorageBytes?: string | undefined;
   /** Output only. The disks attached to the source VM. */
   disks?: VmwareDiskDetailsList | undefined;
   /** Output only. Information about VM capabilities needed for some Compute Engine features. */
@@ -823,62 +554,331 @@ export interface VmwareSourceVmDetails {
   firmware?: VmwareSourceVmDetailsFirmwareEnum | (string & {}) | undefined;
   /** Output only. The VM architecture. */
   architecture?: VmwareSourceVmDetailsArchitectureEnum | (string & {}) | undefined;
+  /** Output only. The total size of the disks being migrated in bytes. */
+  committedStorageBytes?: string | undefined;
 }
-/** CutoverForecast holds information about future CutoverJobs of a MigratingVm. */
-export interface CutoverForecast {
-  /** Output only. Estimation of the CutoverJob duration. */
-  estimatedCutoverJobDuration?: string | undefined;
+export type CloneJobStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "ACTIVE"
+  | "FAILED"
+  | "SUCCEEDED"
+  | "CANCELLED"
+  | "CANCELLING"
+  | "ADAPTING_OS";
+/** AdaptingOSStep contains specific step details. */
+export type AdaptingOSStep = ShuttingDownSourceVMStep;
+/** CloneStep holds information about the clone step progress. */
+export interface CloneStep {
+  /** The time the step has ended. */
+  endTime?: string | undefined;
+  /** The time the step has started. */
+  startTime?: string | undefined;
+  /** Instantiating migrated VM step. */
+  instantiatingMigratedVm?: ShuttingDownSourceVMStep | undefined;
+  /** Preparing VM disks step. */
+  preparingVmDisks?: ShuttingDownSourceVMStep | undefined;
+  /** Adapting OS step. */
+  adaptingOs?: ShuttingDownSourceVMStep | undefined;
 }
+export type CloneStepList = Array<CloneStep>;
+/** CloneJob describes the process of creating a clone of a MigratingVM to the requested target based on the latest successful uploaded snapshots. While the migration cycles of a MigratingVm take place, it is possible to verify the uploaded VM can be started in the cloud, by creating a clone. The clone can be created without any downtime, and it is created using the latest snapshots which are already in the cloud. The cloneJob is only responsible for its work, not its products, which means once it is finished, it will never touch the instance it created. It will only delete it in case of the CloneJob being cancelled or upon failure to clone. */
+export interface CloneJob {
+  /** Output only. The time the clone job was created (as an API call, not when it was actually created in the target). */
+  createTime?: string | undefined;
+  /** Output only. State of the clone job. */
+  state?: CloneJobStateEnum | (string & {}) | undefined;
+  /** Output only. Details of the target Persistent Disks in Compute Engine. */
+  computeEngineDisksTargetDetails?: ComputeEngineDisksTargetDetails | undefined;
+  /** Output only. The clone steps list representing its progress. */
+  steps?: CloneStepList | undefined;
+  /** Output only. Provides details for the errors that led to the Clone Job's state. */
+  error?: Status | undefined;
+  /** Output only. The time the state was last updated. */
+  stateTime?: string | undefined;
+  /** Output only. The name of the clone. */
+  name?: string | undefined;
+  /** Output only. Details of the target VM in Compute Engine. */
+  computeEngineTargetDetails?: ComputeEngineTargetDetails | undefined;
+  /** Output only. The time the clone job was ended. */
+  endTime?: string | undefined;
+}
+export type CloneJobList = Array<CloneJob>;
+/** ReplicationSync contain information about the last replica sync to the cloud. */
+export interface ReplicationSync {
+  /** The most updated snapshot created time in the source that finished replication. */
+  lastSyncTime?: string | undefined;
+}
+export type ComputeEngineTargetDefaultsLicenseTypeEnum =
+  | "COMPUTE_ENGINE_LICENSE_TYPE_DEFAULT"
+  | "COMPUTE_ENGINE_LICENSE_TYPE_PAYG"
+  | "COMPUTE_ENGINE_LICENSE_TYPE_BYOL";
+export type ComputeEngineTargetDefaultsBootOptionEnum =
+  | "COMPUTE_ENGINE_BOOT_OPTION_UNSPECIFIED"
+  | "COMPUTE_ENGINE_BOOT_OPTION_EFI"
+  | "COMPUTE_ENGINE_BOOT_OPTION_BIOS";
+export type ComputeEngineTargetDefaultsDiskTypeEnum =
+  | "COMPUTE_ENGINE_DISK_TYPE_UNSPECIFIED"
+  | "COMPUTE_ENGINE_DISK_TYPE_STANDARD"
+  | "COMPUTE_ENGINE_DISK_TYPE_SSD"
+  | "COMPUTE_ENGINE_DISK_TYPE_BALANCED"
+  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED"
+  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED_HIGH_AVAILABILITY";
+export type PersistentDiskDefaultsDiskTypeEnum =
+  | "COMPUTE_ENGINE_DISK_TYPE_UNSPECIFIED"
+  | "COMPUTE_ENGINE_DISK_TYPE_STANDARD"
+  | "COMPUTE_ENGINE_DISK_TYPE_SSD"
+  | "COMPUTE_ENGINE_DISK_TYPE_BALANCED"
+  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED"
+  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED_HIGH_AVAILABILITY";
+/** Details for attachment of the disk to a VM. */
+export interface VmAttachmentDetails {
+  /** Optional. Specifies a unique device name of your choice that is reflected into the /dev/disk/by-id/google-* tree of a Linux operating system running within the instance. If not specified, the server chooses a default device name to apply to this disk, in the form persistent-disk-x, where x is a number assigned by Google Compute Engine. This field is only applicable for persistent disks. */
+  deviceName?: string | undefined;
+}
+/** Details for creation of a Persistent Disk. */
+export interface PersistentDiskDefaults {
+  /** Required. The ordinal number of the source VM disk. */
+  sourceDiskNumber?: number | undefined;
+  /** The disk type to use. */
+  diskType?: PersistentDiskDefaultsDiskTypeEnum | (string & {}) | undefined;
+  /** A map of labels to associate with the Persistent Disk. */
+  additionalLabels?: StringMap | undefined;
+  /** Optional. The name of the Persistent Disk to create. */
+  diskName?: string | undefined;
+  /** Optional. The encryption to apply to the disk. */
+  encryption?: Encryption | undefined;
+  /** Optional. Details for attachment of the disk to a VM. Used when the disk is set to be attached to a target VM. */
+  vmAttachmentDetails?: VmAttachmentDetails | undefined;
+}
+export type PersistentDiskDefaultsList = Array<PersistentDiskDefaults>;
+export type ComputeEngineTargetDefaultsBootConversionEnum =
+  | "BOOT_CONVERSION_UNSPECIFIED"
+  | "NONE"
+  | "BIOS_TO_EFI";
+/** ComputeEngineTargetDefaults is a collection of details for creating a VM in a target Compute Engine project. */
+export interface ComputeEngineTargetDefaults {
+  /** A list of network tags to associate with the VM. */
+  networkTags?: StringList | undefined;
+  /** A map of labels to associate with the VM. */
+  labels?: StringMap | undefined;
+  /** The license type to use in OS adaptation. */
+  licenseType?: ComputeEngineTargetDefaultsLicenseTypeEnum | (string & {}) | undefined;
+  /** Optional. Defines whether the instance has vTPM enabled. This can be set to true only if the VM boot option is EFI. */
+  enableVtpm?: boolean | undefined;
+  /** The hostname to assign to the VM. */
+  hostname?: string | undefined;
+  /** Output only. The OS license returned from the adaptation module report. */
+  appliedLicense?: AppliedLicense | undefined;
+  /** Output only. The VM Boot Option, as set in the source VM. */
+  bootOption?: ComputeEngineTargetDefaultsBootOptionEnum | (string & {}) | undefined;
+  /** Optional. Immutable. The encryption to apply to the VM disks. */
+  encryption?: Encryption | undefined;
+  /** Defines whether the instance has Secure Boot enabled. This can be set to true only if the VM boot option is EFI. */
+  secureBoot?: boolean | undefined;
+  /** Compute instance scheduling information (if empty default is used). */
+  computeScheduling?: ComputeScheduling | undefined;
+  /** The zone in which to create the VM. */
+  zone?: string | undefined;
+  /** The machine type to create the VM with. */
+  machineType?: string | undefined;
+  /** Optional. If specified this will be the storage pool in which the disk is created. This is the full path of the storage pool resource, for example: "projects/my-project/zones/us-central1-a/storagePools/my-storage-pool". The storage pool must be in the same project and zone as the target disks. The storage pool's type must match the disk type. */
+  storagePool?: string | undefined;
+  /** The full path of the resource of type TargetProject which represents the Compute Engine project in which to create this VM. */
+  targetProject?: string | undefined;
+  /** The machine type series to create the VM with. */
+  machineTypeSeries?: string | undefined;
+  /** Additional licenses to assign to the VM. */
+  additionalLicenses?: StringList | undefined;
+  /** Optional. AdaptationModifiers are the set of modifiers used during OS adaptation. */
+  adaptationModifiers?: AdaptationModifierList | undefined;
+  /** The disk type to use in the VM. */
+  diskType?: ComputeEngineTargetDefaultsDiskTypeEnum | (string & {}) | undefined;
+  /** List of NICs connected to this VM. */
+  networkInterfaces?: NetworkInterfaceList | undefined;
+  /** Optional. The details of each disk to create. */
+  disks?: PersistentDiskDefaultsList | undefined;
+  /** The name of the VM to create. */
+  vmName?: string | undefined;
+  /** Optional. Defines whether the instance has integrity monitoring enabled. This can be set to true only if the VM boot option is EFI, and vTPM is enabled. */
+  enableIntegrityMonitoring?: boolean | undefined;
+  /** Optional. Additional replica zones of the target regional disks. If this list is not empty a regional disk will be created. The first supported zone would be the one stated in the zone field. The rest are taken from this list. Please refer to the [regional disk creation API](https://cloud.google.com/compute/docs/regions-zones/global-regional-zonal-resources) for further details about regional vs zonal disks. If not specified, a zonal disk will be created in the same zone the VM is created. */
+  diskReplicaZones?: StringList | undefined;
+  /** The metadata key/value pairs to assign to the VM. */
+  metadata?: StringMap | undefined;
+  /** Optional. The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. */
+  serviceAccount?: string | undefined;
+  /** Optional. By default the virtual machine will keep its existing boot option. Setting this property will trigger an internal process which will convert the virtual machine from using the existing boot option to another. */
+  bootConversion?: ComputeEngineTargetDefaultsBootConversionEnum | (string & {}) | undefined;
+}
+/** Details for a disk only migration. */
+export type DisksMigrationDisksTargetDefaults = ShuttingDownSourceVMStep;
+export type BootDiskDefaultsDiskTypeEnum =
+  | "COMPUTE_ENGINE_DISK_TYPE_UNSPECIFIED"
+  | "COMPUTE_ENGINE_DISK_TYPE_STANDARD"
+  | "COMPUTE_ENGINE_DISK_TYPE_SSD"
+  | "COMPUTE_ENGINE_DISK_TYPE_BALANCED"
+  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED"
+  | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED_HIGH_AVAILABILITY";
+/** Contains details about the image source used to create the disk. */
+export interface DiskImageDefaults {
+  /** Required. The Image resource used when creating the disk. */
+  sourceImage?: string | undefined;
+}
+/** BootDiskDefaults hold information about the boot disk of a VM. */
+export interface BootDiskDefaults {
+  /** Optional. The type of disk provisioning to use for the VM. */
+  diskType?: BootDiskDefaultsDiskTypeEnum | (string & {}) | undefined;
+  /** Optional. Specifies a unique device name of your choice that is reflected into the /dev/disk/by-id/google-* tree of a Linux operating system running within the instance. If not specified, the server chooses a default device name to apply to this disk, in the form persistent-disk-x, where x is a number assigned by Google Compute Engine. This field is only applicable for persistent disks. */
+  deviceName?: string | undefined;
+  /** The image to use when creating the disk. */
+  image?: DiskImageDefaults | undefined;
+  /** Optional. The encryption to apply to the boot disk. */
+  encryption?: Encryption | undefined;
+  /** Optional. The name of the disk. */
+  diskName?: string | undefined;
+}
+/** Details for creation of a VM that migrated data disks will be attached to. */
+export interface DisksMigrationVmTargetDefaults {
+  /** Optional. The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. */
+  serviceAccount?: string | undefined;
+  /** Optional. Defines whether the instance has vTPM enabled. */
+  enableVtpm?: boolean | undefined;
+  /** Optional. Defines whether the instance has integrity monitoring enabled. */
+  enableIntegrityMonitoring?: boolean | undefined;
+  /** Optional. Additional licenses to assign to the VM. */
+  additionalLicenses?: StringList | undefined;
+  /** Optional. The machine type series to create the VM with. For presentation only. */
+  machineTypeSeries?: string | undefined;
+  /** Optional. The hostname to assign to the VM. */
+  hostname?: string | undefined;
+  /** Optional. Details of the boot disk of the VM. */
+  bootDiskDefaults?: BootDiskDefaults | undefined;
+  /** Required. The name of the VM to create. */
+  vmName?: string | undefined;
+  /** Optional. NICs to attach to the VM. */
+  networkInterfaces?: NetworkInterfaceList | undefined;
+  /** Optional. A map of labels to associate with the VM. */
+  labels?: StringMap | undefined;
+  /** Required. The machine type to create the VM with. */
+  machineType?: string | undefined;
+  /** Optional. Defines whether the instance has Secure Boot enabled. This can be set to true only if the VM boot option is EFI. */
+  secureBoot?: boolean | undefined;
+  /** Optional. The metadata key/value pairs to assign to the VM. */
+  metadata?: StringMap | undefined;
+  /** Optional. Compute instance scheduling information (if empty default is used). */
+  computeScheduling?: ComputeScheduling | undefined;
+  /** Optional. The encryption to apply to the VM. */
+  encryption?: Encryption | undefined;
+  /** Optional. A list of network tags to associate with the VM. */
+  networkTags?: StringList | undefined;
+}
+/** ComputeEngineDisksTargetDefaults is a collection of details for creating Persistent Disks in a target Compute Engine project. */
+export interface ComputeEngineDisksTargetDefaults {
+  /** Details of the disk only migration target. */
+  disksTargetDefaults?: ShuttingDownSourceVMStep | undefined;
+  /** The full path of the resource of type TargetProject which represents the Compute Engine project in which to create the Persistent Disks. */
+  targetProject?: string | undefined;
+  /** Details of the VM migration target. */
+  vmTargetDefaults?: DisksMigrationVmTargetDefaults | undefined;
+  /** The details of each Persistent Disk to create. */
+  disks?: PersistentDiskDefaultsList | undefined;
+  /** The zone in which to create the Persistent Disks. */
+  zone?: string | undefined;
+}
+export type AwsSourceVmDetailsArchitectureEnum =
+  | "VM_ARCHITECTURE_UNSPECIFIED"
+  | "VM_ARCHITECTURE_X86_FAMILY"
+  | "VM_ARCHITECTURE_ARM64";
+export type AwsSourceVmDetailsFirmwareEnum = "FIRMWARE_UNSPECIFIED" | "EFI" | "BIOS";
+/** The details of an AWS instance disk. */
+export interface AwsDiskDetails {
+  /** Output only. The ordinal number of the disk. */
+  diskNumber?: number | undefined;
+  /** Output only. AWS volume ID. */
+  volumeId?: string | undefined;
+  /** Output only. Size in GB. */
+  sizeGb?: string | undefined;
+}
+export type AwsDiskDetailsList = Array<AwsDiskDetails>;
+/** Represent the source AWS VM details. */
+export interface AwsSourceVmDetails {
+  /** Output only. The VM architecture. */
+  architecture?: AwsSourceVmDetailsArchitectureEnum | (string & {}) | undefined;
+  /** Output only. The total size of the disks being migrated in bytes. */
+  committedStorageBytes?: string | undefined;
+  /** Output only. The firmware type of the source VM. */
+  firmware?: AwsSourceVmDetailsFirmwareEnum | (string & {}) | undefined;
+  /** Output only. The disks attached to the source VM. */
+  disks?: AwsDiskDetailsList | undefined;
+  /** Output only. Information about VM capabilities needed for some Compute Engine features. */
+  vmCapabilitiesInfo?: VmCapabilities | undefined;
+}
+export type MigratingVmStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "READY"
+  | "FIRST_SYNC"
+  | "ACTIVE"
+  | "CUTTING_OVER"
+  | "CUTOVER"
+  | "FINAL_SYNC"
+  | "PAUSED"
+  | "FINALIZING"
+  | "FINALIZED"
+  | "ERROR"
+  | "EXPIRED"
+  | "FINALIZED_EXPIRED";
 /** MigratingVm describes the VM that will be migrated from a Source environment and its replication state. */
 export interface MigratingVm {
-  /** Output only. State of the MigratingVm. */
-  state?: MigratingVmStateEnum | (string & {}) | undefined;
-  /** Details of the target VM in Compute Engine. */
-  computeEngineTargetDefaults?: ComputeEngineTargetDefaults | undefined;
   /** The replication schedule policy. */
   policy?: SchedulePolicy | undefined;
   /** Output only. Details of the VM from an Azure source. */
   azureSourceVmDetails?: AzureSourceVmDetails | undefined;
-  /** The labels of the migrating VM. */
-  labels?: StringMap | undefined;
-  /** Details of the target Persistent Disks in Compute Engine. */
-  computeEngineDisksTargetDefaults?: ComputeEngineDisksTargetDefaults | undefined;
-  /** The unique ID of the VM in the source. The VM's name in vSphere can be changed, so this is not the VM's name but rather its moRef id. This id is of the form vm-. */
-  sourceVmId?: string | undefined;
-  /** Output only. The identifier of the MigratingVm. */
-  name?: string | undefined;
   /** The description attached to the migrating VM by the user. */
   description?: string | undefined;
-  /** The display name attached to the MigratingVm by the user. */
-  displayName?: string | undefined;
-  /** Output only. The last time the migrating VM resource was updated. */
-  updateTime?: string | undefined;
-  /** Output only. The recent clone jobs performed on the migrating VM. This field holds the vm's last completed clone job and the vm's running clone job, if one exists. Note: To have this field populated you need to explicitly request it via the "view" parameter of the Get/List request. */
-  recentCloneJobs?: CloneJobList | undefined;
-  /** Output only. The last time the migrating VM state was updated. */
-  stateTime?: string | undefined;
-  /** Output only. Details of the VM from an AWS source. */
-  awsSourceVmDetails?: AwsSourceVmDetails | undefined;
-  /** Output only. Provides details about the expiration state of the migrating VM. */
-  expiration?: Expiration | undefined;
-  /** Output only. The recent cutover jobs performed on the migrating VM. This field holds the vm's last completed cutover job and the vm's running cutover job, if one exists. Note: To have this field populated you need to explicitly request it via the "view" parameter of the Get/List request. */
-  recentCutoverJobs?: CutoverJobList | undefined;
-  /** Output only. The group this migrating vm is included in, if any. The group is represented by the full path of the appropriate Group resource. */
-  group?: string | undefined;
-  /** Output only. The most updated snapshot created time in the source that finished replication. */
-  lastSync?: ReplicationSync | undefined;
-  /** Output only. Details of the current running replication cycle. */
-  currentSyncInfo?: ReplicationCycle | undefined;
-  /** Output only. Details of the last replication cycle. This will be updated whenever a replication cycle is finished and is not to be confused with last_sync which is only updated on successful replication cycles. */
-  lastReplicationCycle?: ReplicationCycle | undefined;
-  /** Output only. Details of the VM from a Vmware source. */
-  vmwareSourceVmDetails?: VmwareSourceVmDetails | undefined;
   /** Output only. The time the migrating VM was created (this refers to this resource and not to the time it was installed in the source). */
   createTime?: string | undefined;
-  /** Output only. Provides details on the state of the Migrating VM in case of an error in replication. */
-  error?: Status | undefined;
+  /** Output only. Provides details about the expiration state of the migrating VM. */
+  expiration?: Expiration | undefined;
   /** Output only. Provides details of future CutoverJobs of a MigratingVm. Set to empty when cutover forecast is unavailable. */
   cutoverForecast?: CutoverForecast | undefined;
+  /** Output only. The recent cutover jobs performed on the migrating VM. This field holds the vm's last completed cutover job and the vm's running cutover job, if one exists. Note: To have this field populated you need to explicitly request it via the "view" parameter of the Get/List request. */
+  recentCutoverJobs?: CutoverJobList | undefined;
+  /** Output only. Details of the VM from a Vmware source. */
+  vmwareSourceVmDetails?: VmwareSourceVmDetails | undefined;
+  /** Output only. The recent clone jobs performed on the migrating VM. This field holds the vm's last completed clone job and the vm's running clone job, if one exists. Note: To have this field populated you need to explicitly request it via the "view" parameter of the Get/List request. */
+  recentCloneJobs?: CloneJobList | undefined;
+  /** Output only. The most updated snapshot created time in the source that finished replication. */
+  lastSync?: ReplicationSync | undefined;
+  /** Output only. Details of the last replication cycle. This will be updated whenever a replication cycle is finished and is not to be confused with last_sync which is only updated on successful replication cycles. */
+  lastReplicationCycle?: ReplicationCycle | undefined;
+  /** The labels of the migrating VM. */
+  labels?: StringMap | undefined;
+  /** Details of the target VM in Compute Engine. */
+  computeEngineTargetDefaults?: ComputeEngineTargetDefaults | undefined;
+  /** Output only. Provides details on the state of the Migrating VM in case of an error in replication. */
+  error?: Status | undefined;
+  /** Output only. The identifier of the MigratingVm. */
+  name?: string | undefined;
+  /** The unique ID of the VM in the source. The VM's name in vSphere can be changed, so this is not the VM's name but rather its moRef id. This id is of the form vm-. */
+  sourceVmId?: string | undefined;
+  /** Output only. The last time the migrating VM resource was updated. */
+  updateTime?: string | undefined;
+  /** The display name attached to the MigratingVm by the user. */
+  displayName?: string | undefined;
+  /** Details of the target Persistent Disks in Compute Engine. */
+  computeEngineDisksTargetDefaults?: ComputeEngineDisksTargetDefaults | undefined;
+  /** Output only. Details of the VM from an AWS source. */
+  awsSourceVmDetails?: AwsSourceVmDetails | undefined;
+  /** Output only. State of the MigratingVm. */
+  state?: MigratingVmStateEnum | (string & {}) | undefined;
+  /** Output only. The group this migrating vm is included in, if any. The group is represented by the full path of the appropriate Group resource. */
+  group?: string | undefined;
+  /** Output only. The last time the migrating VM state was updated. */
+  stateTime?: string | undefined;
+  /** Output only. Details of the current running replication cycle. */
+  currentSyncInfo?: ReplicationCycle | undefined;
 }
 /** Request message for 'CreateMigratingVm' request. */
 export interface CreateMigratingVmRequest {
@@ -886,18 +886,18 @@ export interface CreateMigratingVmRequest {
   requestId?: string | undefined;
   /** Required. The migratingVm identifier. */
   migratingVmId?: string | undefined;
-  /** Required. The create request body. */
-  migratingVm?: MigratingVm | undefined;
   /** Required. The MigratingVm's parent. */
   parent?: string | undefined;
+  /** Required. The create request body. */
+  migratingVm?: MigratingVm | undefined;
 }
 export type CreateMigratingVmRequestList = Array<CreateMigratingVmRequest>;
 /** Request message for 'BatchCreateMigratingVms' request. */
 export interface BatchCreateMigratingVmsRequest {
-  /** Required. The request messages specifying the MigratingVms to create. A maximum of 50 requests can be sent in a batch. */
-  requests?: CreateMigratingVmRequestList | undefined;
   /** Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. It is also used to derive request IDs for the individual requests in the batch that do not set one. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported. */
   requestId?: string | undefined;
+  /** Required. The request messages specifying the MigratingVms to create. A maximum of 50 requests can be sent in a batch. */
+  requests?: CreateMigratingVmRequestList | undefined;
 }
 export interface BatchCreateProjectsLocationsSourcesMigratingVmsRequest extends BatchCreateMigratingVmsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -932,14 +932,14 @@ export interface BatchCreateProjectsLocationsSourcesMigratingVmsCloneJobsRequest
 }
 /** Request message for 'CreateCutoverJob' request. */
 export interface CreateCutoverJobRequest {
+  /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. The cutover job identifier. */
+  cutoverJobId?: string | undefined;
   /** Required. The Cutover's parent. */
   parent?: string | undefined;
   /** Required. The cutover request body. */
   cutoverJob?: CutoverJob | undefined;
-  /** Required. The cutover job identifier. */
-  cutoverJobId?: string | undefined;
-  /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export type CreateCutoverJobRequestList = Array<CreateCutoverJobRequest>;
 /** Request message for 'BatchCreateCutoverJobs' request. */
@@ -963,10 +963,10 @@ export interface FinalizeMigrationRequest {
 export type FinalizeMigrationRequestList = Array<FinalizeMigrationRequest>;
 /** Request message for 'BatchFinalizeMigrations' request. */
 export interface BatchFinalizeMigrationsRequest {
-  /** Required. The request messages specifying the MigratingVms to finalize migration for. A maximum of 50 requests can be sent in a batch. */
-  requests?: FinalizeMigrationRequestList | undefined;
   /** Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported. */
   requestId?: string | undefined;
+  /** Required. The request messages specifying the MigratingVms to finalize migration for. A maximum of 50 requests can be sent in a batch. */
+  requests?: FinalizeMigrationRequestList | undefined;
 }
 export interface BatchFinalizeMigrationsProjectsLocationsSourcesMigratingVmsRequest extends BatchFinalizeMigrationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -979,10 +979,10 @@ export type StartMigrationRequest = FinalizeMigrationRequest;
 export type StartMigrationRequestList = Array<FinalizeMigrationRequest>;
 /** Request message for 'BatchStartMigrations' request. */
 export interface BatchStartMigrationsRequest {
-  /** Required. The request messages specifying the MigratingVms to start migration for. A maximum of 50 requests can be sent in a batch. */
-  requests?: StartMigrationRequestList | undefined;
   /** Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported. */
   requestId?: string | undefined;
+  /** Required. The request messages specifying the MigratingVms to start migration for. A maximum of 50 requests can be sent in a batch. */
+  requests?: StartMigrationRequestList | undefined;
 }
 export interface BatchStartMigrationsProjectsLocationsSourcesMigratingVmsRequest extends BatchStartMigrationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -991,56 +991,56 @@ export interface BatchStartMigrationsProjectsLocationsSourcesMigratingVmsRequest
   parent: string;
 }
 /** Request message for 'CancelImageImportJob' request. */
-export type CancelImageImportJobRequest = DisksMigrationDisksTargetDefaults;
+export type CancelImageImportJobRequest = ShuttingDownSourceVMStep;
 export interface CancelProjectsLocationsImageImportsImageImportJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The image import job id. */
   name: string;
   /** Request body */
-  body?: DisksMigrationDisksTargetDefaults | undefined;
+  body?: ShuttingDownSourceVMStep | undefined;
 }
 /** The request message for Operations.CancelOperation. */
-export type CancelOperationRequest = DisksMigrationDisksTargetDefaults;
+export type CancelOperationRequest = ShuttingDownSourceVMStep;
 export interface CancelProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
-  body?: DisksMigrationDisksTargetDefaults | undefined;
+  body?: ShuttingDownSourceVMStep | undefined;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 /** Request message for 'CancelDiskMigrationJob' request. */
-export type CancelDiskMigrationJobRequest = DisksMigrationDisksTargetDefaults;
+export type CancelDiskMigrationJobRequest = ShuttingDownSourceVMStep;
 export interface CancelProjectsLocationsSourcesDiskMigrationJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The name of the DiskMigrationJob. */
   name: string;
   /** Request body */
-  body?: DisksMigrationDisksTargetDefaults | undefined;
+  body?: ShuttingDownSourceVMStep | undefined;
 }
 /** Request message for 'CancelCloneJob' request. */
-export type CancelCloneJobRequest = DisksMigrationDisksTargetDefaults;
+export type CancelCloneJobRequest = ShuttingDownSourceVMStep;
 export interface CancelProjectsLocationsSourcesMigratingVmsCloneJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The clone job id */
   name: string;
   /** Request body */
-  body?: DisksMigrationDisksTargetDefaults | undefined;
+  body?: ShuttingDownSourceVMStep | undefined;
 }
 /** Request message for 'CancelCutoverJob' request. */
-export type CancelCutoverJobRequest = DisksMigrationDisksTargetDefaults;
+export type CancelCutoverJobRequest = ShuttingDownSourceVMStep;
 export interface CancelProjectsLocationsSourcesMigratingVmsCutoverJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The cutover job id */
   name: string;
   /** Request body */
-  body?: DisksMigrationDisksTargetDefaults | undefined;
+  body?: ShuttingDownSourceVMStep | undefined;
 }
 export type GroupMigrationTargetTypeEnum =
   | "MIGRATION_TARGET_TYPE_UNSPECIFIED"
@@ -1048,28 +1048,35 @@ export type GroupMigrationTargetTypeEnum =
   | "MIGRATION_TARGET_TYPE_DISKS";
 /** Describes message for 'Group' resource. The Group is a collections of several MigratingVms. */
 export interface Group {
-  /** Output only. The update time timestamp. */
-  updateTime?: string | undefined;
+  /** Immutable. The target type of this group. */
+  migrationTargetType?: GroupMigrationTargetTypeEnum | (string & {}) | undefined;
+  /** Display name is a user defined name for this group which can be updated. */
+  displayName?: string | undefined;
   /** Output only. The Group name. */
   name?: string | undefined;
   /** Output only. The create time timestamp. */
   createTime?: string | undefined;
   /** User-provided description of the group. */
   description?: string | undefined;
-  /** Immutable. The target type of this group. */
-  migrationTargetType?: GroupMigrationTargetTypeEnum | (string & {}) | undefined;
-  /** Display name is a user defined name for this group which can be updated. */
-  displayName?: string | undefined;
+  /** Output only. The update time timestamp. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsGroupsRequest extends Group {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The group identifier. */
+  groupId?: string | undefined;
   /** Required. The Group's parent. */
   parent: string;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The group identifier. */
-  groupId?: string | undefined;
+}
+/** Mentions that the machine image import is not using OS adaptation process. */
+export type SkipOsAdaptation = ShuttingDownSourceVMStep;
+/** Parameters overriding decisions based on the source machine image configurations. */
+export interface MachineImageParametersOverrides {
+  /** Optional. The machine type to create the MachineImage with. If empty, the service will choose a relevant machine type based on the information from the source image. For more information about machine types, please refer to https://cloud.google.com/compute/docs/machine-resource. */
+  machineType?: string | undefined;
 }
 /** Service account to assign to the instance created by the machine image. */
 export interface ServiceAccount {
@@ -1078,10 +1085,15 @@ export interface ServiceAccount {
   /** Optional. The list of scopes to be made available for this service account. */
   scopes?: StringList | undefined;
 }
-/** Parameters overriding decisions based on the source machine image configurations. */
-export interface MachineImageParametersOverrides {
-  /** Optional. The machine type to create the MachineImage with. If empty, the service will choose a relevant machine type based on the information from the source image. For more information about machine types, please refer to https://cloud.google.com/compute/docs/machine-resource. */
-  machineType?: string | undefined;
+export type ShieldedInstanceConfigSecureBootEnum = "SECURE_BOOT_UNSPECIFIED" | "TRUE" | "FALSE";
+/** Shielded instance configuration. */
+export interface ShieldedInstanceConfig {
+  /** Optional. Defines whether the instance created by the machine image has integrity monitoring enabled. This can be set to true only if the image boot option is EFI, and vTPM is enabled. */
+  enableIntegrityMonitoring?: boolean | undefined;
+  /** Optional. Defines whether the instance created by the machine image has Secure Boot enabled. This can be set to true only if the image boot option is EFI. */
+  secureBoot?: ShieldedInstanceConfigSecureBootEnum | (string & {}) | undefined;
+  /** Optional. Defines whether the instance created by the machine image has vTPM enabled. This can be set to true only if the image boot option is EFI. */
+  enableVtpm?: boolean | undefined;
 }
 export type ImageImportOsAdaptationParametersLicenseTypeEnum =
   | "COMPUTE_ENGINE_LICENSE_TYPE_DEFAULT"
@@ -1097,82 +1109,65 @@ export interface ImageImportOsAdaptationParameters {
   licenseType?: ImageImportOsAdaptationParametersLicenseTypeEnum | (string & {}) | undefined;
   /** Optional. Set to true in order to generalize the imported image. The generalization process enables co-existence of multiple VMs created from the same image. For Windows, generalizing the image removes computer-specific information such as installed drivers and the computer security identifier (SID). */
   generalize?: boolean | undefined;
-  /** Optional. By default the image will keep its existing boot option. Setting this property will trigger an internal process which will convert the image from using the existing boot option to another. The size of the boot disk might be increased to allow the conversion */
-  bootConversion?: ImageImportOsAdaptationParametersBootConversionEnum | (string & {}) | undefined;
   /** Optional. Modifiers to be used as configuration of the OS adaptation process. */
   adaptationModifiers?: AdaptationModifierList | undefined;
-}
-/** Mentions that the machine image import is not using OS adaptation process. */
-export type SkipOsAdaptation = DisksMigrationDisksTargetDefaults;
-export type ShieldedInstanceConfigSecureBootEnum = "SECURE_BOOT_UNSPECIFIED" | "TRUE" | "FALSE";
-/** Shielded instance configuration. */
-export interface ShieldedInstanceConfig {
-  /** Optional. Defines whether the instance created by the machine image has vTPM enabled. This can be set to true only if the image boot option is EFI. */
-  enableVtpm?: boolean | undefined;
-  /** Optional. Defines whether the instance created by the machine image has integrity monitoring enabled. This can be set to true only if the image boot option is EFI, and vTPM is enabled. */
-  enableIntegrityMonitoring?: boolean | undefined;
-  /** Optional. Defines whether the instance created by the machine image has Secure Boot enabled. This can be set to true only if the image boot option is EFI. */
-  secureBoot?: ShieldedInstanceConfigSecureBootEnum | (string & {}) | undefined;
+  /** Optional. By default the image will keep its existing boot option. Setting this property will trigger an internal process which will convert the image from using the existing boot option to another. The size of the boot disk might be increased to allow the conversion */
+  bootConversion?: ImageImportOsAdaptationParametersBootConversionEnum | (string & {}) | undefined;
 }
 /** The target details of the machine image resource that will be created by the image import job. */
 export interface MachineImageTargetDetails {
-  /** Optional. The service account to assign to the instance created by the machine image. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. */
-  serviceAccount?: ServiceAccount | undefined;
-  /** Optional. Set to true to set the machine image storageLocations to the single region of the import job. When false, the closest multi-region is selected. */
-  singleRegionStorage?: boolean | undefined;
+  /** Immutable. The encryption to apply to the machine image. If the Image Import resource has an encryption, this field must be set to the same encryption key. */
+  encryption?: Encryption | undefined;
+  /** Required. Reference to the TargetProject resource that represents the target project in which the imported machine image will be created. */
+  targetProject?: string | undefined;
+  /** Optional. Use to skip OS adaptation process. */
+  skipOsAdaptation?: ShuttingDownSourceVMStep | undefined;
+  /** Required. The name of the machine image to be created. */
+  machineImageName?: string | undefined;
   /** Optional. Parameters overriding decisions based on the source machine image configurations. */
   machineImageParametersOverrides?: MachineImageParametersOverrides | undefined;
-  /** Optional. The network interfaces to create with the instance created by the machine image. Internal and external IP addresses, and network tiers are ignored for machine image import. */
-  networkInterfaces?: NetworkInterfaceList | undefined;
-  /** Optional. The labels to apply to the instance created by the machine image. */
-  labels?: StringMap | undefined;
+  /** Optional. The service account to assign to the instance created by the machine image. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. */
+  serviceAccount?: ServiceAccount | undefined;
   /** Optional. The tags to apply to the instance created by the machine image. */
   tags?: StringList | undefined;
+  /** Optional. Shielded instance configuration. */
+  shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
+  /** Optional. Set to true to set the machine image storageLocations to the single region of the import job. When false, the closest multi-region is selected. */
+  singleRegionStorage?: boolean | undefined;
   /** Optional. Additional licenses to assign to the instance created by the machine image. Format: https://www.googleapis.com/compute/v1/projects/PROJECT_ID/global/licenses/LICENSE_NAME Or https://www.googleapis.com/compute/beta/projects/PROJECT_ID/global/licenses/LICENSE_NAME */
   additionalLicenses?: StringList | undefined;
+  /** Optional. The labels to apply to the instance created by the machine image. */
+  labels?: StringMap | undefined;
   /** Optional. An optional description of the machine image. */
   description?: string | undefined;
   /** Optional. Use to set the parameters relevant for the OS adaptation process. */
   osAdaptationParameters?: ImageImportOsAdaptationParameters | undefined;
-  /** Required. The name of the machine image to be created. */
-  machineImageName?: string | undefined;
-  /** Required. Reference to the TargetProject resource that represents the target project in which the imported machine image will be created. */
-  targetProject?: string | undefined;
-  /** Optional. Use to skip OS adaptation process. */
-  skipOsAdaptation?: DisksMigrationDisksTargetDefaults | undefined;
-  /** Optional. Shielded instance configuration. */
-  shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
-  /** Immutable. The encryption to apply to the machine image. If the Image Import resource has an encryption, this field must be set to the same encryption key. */
-  encryption?: Encryption | undefined;
+  /** Optional. The network interfaces to create with the instance created by the machine image. Internal and external IP addresses, and network tiers are ignored for machine image import. */
+  networkInterfaces?: NetworkInterfaceList | undefined;
 }
-/** Used when the image import is not using OS adaptation process. */
-export interface DataDiskImageImport {
-  /** Optional. A list of guest OS features to apply to the imported image. These features are flags that are used by Compute Engine to enable certain capabilities for virtual machine instances that are created from the image. This field does not change the OS of the image; it only marks the image with the specified features. The user must ensure that the OS is compatible with the features. For a list of available features, see https://cloud.google.com/compute/docs/images/create-custom#guest-os-features. */
-  guestOsFeatures?: StringList | undefined;
+/** CreatingImageStep contains specific step details. */
+export type CreatingImageStep = ShuttingDownSourceVMStep;
+/** InitializingImageImportStep contains specific step details. */
+export type InitializingImageImportStep = ShuttingDownSourceVMStep;
+/** LoadingImageSourceFilesStep contains specific step details. */
+export type LoadingImageSourceFilesStep = ShuttingDownSourceVMStep;
+/** ImageImportStep holds information about the image import step progress. */
+export interface ImageImportStep {
+  /** Output only. The time the step has started. */
+  startTime?: string | undefined;
+  /** Creating image step. */
+  creatingImage?: ShuttingDownSourceVMStep | undefined;
+  /** Initializing step. */
+  initializing?: ShuttingDownSourceVMStep | undefined;
+  /** Loading source files step. */
+  loadingSourceFiles?: ShuttingDownSourceVMStep | undefined;
+  /** Adapting OS step. */
+  adaptingOs?: ShuttingDownSourceVMStep | undefined;
+  /** Output only. The time the step has ended. */
+  endTime?: string | undefined;
 }
-/** The target details of the image resource that will be created by the import job. */
-export interface DiskImageTargetDetails {
-  /** Optional. An optional description of the image. */
-  description?: string | undefined;
-  /** Optional. Use to set the parameters relevant for the OS adaptation process. */
-  osAdaptationParameters?: ImageImportOsAdaptationParameters | undefined;
-  /** Optional. Set to true to set the image storageLocations to the single region of the import job. When false, the closest multi-region is selected. */
-  singleRegionStorage?: boolean | undefined;
-  /** Required. Reference to the TargetProject resource that represents the target project in which the imported image will be created. */
-  targetProject?: string | undefined;
-  /** Optional. Use to skip OS adaptation process. */
-  dataDiskImageImport?: DataDiskImageImport | undefined;
-  /** Optional. The name of the image family to which the new image belongs. */
-  familyName?: string | undefined;
-  /** Immutable. The encryption to apply to the image. */
-  encryption?: Encryption | undefined;
-  /** Optional. Additional licenses to assign to the image. Format: https://www.googleapis.com/compute/v1/projects/PROJECT_ID/global/licenses/LICENSE_NAME Or https://www.googleapis.com/compute/beta/projects/PROJECT_ID/global/licenses/LICENSE_NAME */
-  additionalLicenses?: StringList | undefined;
-  /** Optional. A map of labels to associate with the image. */
-  labels?: StringMap | undefined;
-  /** Required. The name of the image to be created. */
-  imageName?: string | undefined;
-}
+export type ImageImportStepList = Array<ImageImportStep>;
+export type StatusList = Array<Status>;
 export type ImageImportJobStateEnum =
   | "STATE_UNSPECIFIED"
   | "PENDING"
@@ -1181,128 +1176,121 @@ export type ImageImportJobStateEnum =
   | "FAILED"
   | "CANCELLING"
   | "CANCELLED";
-/** LoadingImageSourceFilesStep contains specific step details. */
-export type LoadingImageSourceFilesStep = DisksMigrationDisksTargetDefaults;
-/** InitializingImageImportStep contains specific step details. */
-export type InitializingImageImportStep = DisksMigrationDisksTargetDefaults;
-/** CreatingImageStep contains specific step details. */
-export type CreatingImageStep = DisksMigrationDisksTargetDefaults;
-/** ImageImportStep holds information about the image import step progress. */
-export interface ImageImportStep {
-  /** Output only. The time the step has ended. */
-  endTime?: string | undefined;
-  /** Loading source files step. */
-  loadingSourceFiles?: DisksMigrationDisksTargetDefaults | undefined;
-  /** Initializing step. */
-  initializing?: DisksMigrationDisksTargetDefaults | undefined;
-  /** Output only. The time the step has started. */
-  startTime?: string | undefined;
-  /** Adapting OS step. */
-  adaptingOs?: DisksMigrationDisksTargetDefaults | undefined;
-  /** Creating image step. */
-  creatingImage?: DisksMigrationDisksTargetDefaults | undefined;
+/** Used when the image import is not using OS adaptation process. */
+export interface DataDiskImageImport {
+  /** Optional. A list of guest OS features to apply to the imported image. These features are flags that are used by Compute Engine to enable certain capabilities for virtual machine instances that are created from the image. This field does not change the OS of the image; it only marks the image with the specified features. The user must ensure that the OS is compatible with the features. For a list of available features, see https://cloud.google.com/compute/docs/images/create-custom#guest-os-features. */
+  guestOsFeatures?: StringList | undefined;
 }
-export type ImageImportStepList = Array<ImageImportStep>;
-export type StatusList = Array<Status>;
+/** The target details of the image resource that will be created by the import job. */
+export interface DiskImageTargetDetails {
+  /** Optional. Use to skip OS adaptation process. */
+  dataDiskImageImport?: DataDiskImageImport | undefined;
+  /** Optional. Use to set the parameters relevant for the OS adaptation process. */
+  osAdaptationParameters?: ImageImportOsAdaptationParameters | undefined;
+  /** Optional. Set to true to set the image storageLocations to the single region of the import job. When false, the closest multi-region is selected. */
+  singleRegionStorage?: boolean | undefined;
+  /** Immutable. The encryption to apply to the image. */
+  encryption?: Encryption | undefined;
+  /** Optional. Additional licenses to assign to the image. Format: https://www.googleapis.com/compute/v1/projects/PROJECT_ID/global/licenses/LICENSE_NAME Or https://www.googleapis.com/compute/beta/projects/PROJECT_ID/global/licenses/LICENSE_NAME */
+  additionalLicenses?: StringList | undefined;
+  /** Required. Reference to the TargetProject resource that represents the target project in which the imported image will be created. */
+  targetProject?: string | undefined;
+  /** Optional. An optional description of the image. */
+  description?: string | undefined;
+  /** Required. The name of the image to be created. */
+  imageName?: string | undefined;
+  /** Optional. A map of labels to associate with the image. */
+  labels?: StringMap | undefined;
+  /** Optional. The name of the image family to which the new image belongs. */
+  familyName?: string | undefined;
+}
 /** ImageImportJob describes the progress and result of an image import. */
 export interface ImageImportJob {
-  /** Output only. Warnings that occurred during the image import. */
-  warnings?: MigrationWarningList | undefined;
-  /** Output only. Target details used to import a machine image. */
-  machineImageTargetDetails?: MachineImageTargetDetails | undefined;
-  /** Output only. The resource paths of the resources created by the image import job. */
-  createdResources?: StringList | undefined;
-  /** Output only. The time the image import was created (as an API call, not when it was actually created in the target). */
-  createTime?: string | undefined;
   /** Output only. The path to the Cloud Storage file from which the image should be imported. */
   cloudStorageUri?: string | undefined;
-  /** Output only. The resource path of the ImageImportJob. */
-  name?: string | undefined;
-  /** Output only. Target details used to import a disk image. */
-  diskImageTargetDetails?: DiskImageTargetDetails | undefined;
-  /** Output only. The time the image import was ended. */
-  endTime?: string | undefined;
-  /** Output only. The state of the image import. */
-  state?: ImageImportJobStateEnum | (string & {}) | undefined;
+  /** Output only. Target details used to import a machine image. */
+  machineImageTargetDetails?: MachineImageTargetDetails | undefined;
   /** Output only. The image import steps list representing its progress. */
   steps?: ImageImportStepList | undefined;
   /** Output only. Provides details on the error that led to the image import state in case of an error. */
   errors?: StatusList | undefined;
+  /** Output only. The resource path of the ImageImportJob. */
+  name?: string | undefined;
+  /** Output only. The time the image import was ended. */
+  endTime?: string | undefined;
+  /** Output only. The state of the image import. */
+  state?: ImageImportJobStateEnum | (string & {}) | undefined;
+  /** Output only. The time the image import was created (as an API call, not when it was actually created in the target). */
+  createTime?: string | undefined;
+  /** Output only. Target details used to import a disk image. */
+  diskImageTargetDetails?: DiskImageTargetDetails | undefined;
+  /** Output only. Warnings that occurred during the image import. */
+  warnings?: MigrationWarningList | undefined;
+  /** Output only. The resource paths of the resources created by the image import job. */
+  createdResources?: StringList | undefined;
 }
 export type ImageImportJobList = Array<ImageImportJob>;
 /** ImageImport describes the configuration of the image import to run. */
 export interface ImageImport {
   /** Immutable. The path to the Cloud Storage file from which the image should be imported. */
   cloudStorageUri?: string | undefined;
+  /** Output only. The resource path of the ImageImport. */
+  name?: string | undefined;
   /** Output only. The time the image import was created. */
   createTime?: string | undefined;
-  /** Immutable. Target details for importing a machine image, will be used by ImageImportJob. */
-  machineImageTargetDefaults?: MachineImageTargetDetails | undefined;
-  /** Immutable. Target details for importing a disk image, will be used by ImageImportJob. */
-  diskImageTargetDefaults?: DiskImageTargetDetails | undefined;
   /** Immutable. The encryption details used by the image import process during the image adaptation for Compute Engine. */
   encryption?: Encryption | undefined;
   /** Output only. The result of the most recent runs for this ImageImport. All jobs for this ImageImport can be listed via ListImageImportJobs. */
   recentImageImportJobs?: ImageImportJobList | undefined;
-  /** Output only. The resource path of the ImageImport. */
-  name?: string | undefined;
+  /** Immutable. Target details for importing a machine image, will be used by ImageImportJob. */
+  machineImageTargetDefaults?: MachineImageTargetDetails | undefined;
+  /** Immutable. Target details for importing a disk image, will be used by ImageImportJob. */
+  diskImageTargetDefaults?: DiskImageTargetDetails | undefined;
 }
 export interface CreateProjectsLocationsImageImportsRequest extends ImageImport {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The ImageImport's parent. */
+  parent: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The image import identifier. This value maximum length is 63 characters, and valid characters are /a-z-/. It must start with an english letter and must not end with a hyphen. */
   imageImportId?: string | undefined;
-  /** Required. The ImageImport's parent. */
-  parent: string;
 }
+export type AzureSourceDetailsStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "FAILED" | "ACTIVE";
 /** Message describing Azure Credentials using tenant ID, client ID and secret. */
 export interface ClientSecretCredentials {
-  /** Azure tenant ID. */
-  tenantId?: string | undefined;
   /** Azure client ID. */
   clientId?: string | undefined;
+  /** Azure tenant ID. */
+  tenantId?: string | undefined;
   /** Input only. Azure client secret. */
   clientSecret?: Redacted.Redacted<string> | undefined;
 }
-export type AzureSourceDetailsStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "FAILED" | "ACTIVE";
 /** AzureSourceDetails message describes a specific source details for the Azure source type. */
 export interface AzureSourceDetails {
-  /** Output only. The ID of the Azure resource group that contains all resources related to the migration process of this source. */
-  resourceGroupId?: string | undefined;
-  /** User specified tags to add to every M2VM generated resource in Azure. These tags will be set in addition to the default tags that are set as part of the migration process. The tags must not begin with the reserved prefix `m4ce` or `m2vm`. */
-  migrationResourcesUserTags?: StringMap | undefined;
-  /** Azure Credentials using tenant ID, client ID and secret. */
-  clientSecretCreds?: ClientSecretCredentials | undefined;
-  /** Immutable. The Azure location (region) that the source VMs will be migrated from. */
-  azureLocation?: string | undefined;
-  /** Output only. Provides details on the state of the Source in case of an error. */
-  error?: Status | undefined;
-  /** Immutable. Azure subscription ID. */
-  subscriptionId?: string | undefined;
   /** Output only. State of the source as determined by the health check. */
   state?: AzureSourceDetailsStateEnum | (string & {}) | undefined;
+  /** Immutable. The Azure location (region) that the source VMs will be migrated from. */
+  azureLocation?: string | undefined;
+  /** User specified tags to add to every M2VM generated resource in Azure. These tags will be set in addition to the default tags that are set as part of the migration process. The tags must not begin with the reserved prefix `m4ce` or `m2vm`. */
+  migrationResourcesUserTags?: StringMap | undefined;
+  /** Output only. Provides details on the state of the Source in case of an error. */
+  error?: Status | undefined;
+  /** Azure Credentials using tenant ID, client ID and secret. */
+  clientSecretCreds?: ClientSecretCredentials | undefined;
+  /** Output only. The ID of the Azure resource group that contains all resources related to the migration process of this source. */
+  resourceGroupId?: string | undefined;
+  /** Immutable. Azure subscription ID. */
+  subscriptionId?: string | undefined;
 }
-/** VmwareSourceDetails message describes a specific source details for the vmware source type. */
-export interface VmwareSourceDetails {
-  /** The thumbprint representing the certificate for the vcenter. */
-  thumbprint?: string | undefined;
-  /** Input only. The credentials password. This is write only and can not be read in a GET operation. */
-  password?: Redacted.Redacted<string> | undefined;
-  /** The credentials username. */
-  username?: string | undefined;
-  /** The ip address of the vcenter this Source represents. */
-  vcenterIp?: string | undefined;
-  /** The hostname of the vcenter. */
-  resolvedVcenterHost?: string | undefined;
-}
+export type AwsSourceDetailsStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "FAILED" | "ACTIVE";
 /** Message describing AWS Credentials using access key id and secret. */
 export interface AccessKeyCredentials {
-  /** Input only. AWS session token. Used only when AWS security token service (STS) is responsible for creating the temporary credentials. */
-  sessionToken?: Redacted.Redacted<string> | undefined;
   /** AWS access key ID. */
   accessKeyId?: Redacted.Redacted<string> | undefined;
+  /** Input only. AWS session token. Used only when AWS security token service (STS) is responsible for creating the temporary credentials. */
+  sessionToken?: Redacted.Redacted<string> | undefined;
   /** Input only. AWS secret access key. */
   secretAccessKey?: Redacted.Redacted<string> | undefined;
 }
@@ -1314,56 +1302,82 @@ export interface Tag {
   value?: string | undefined;
 }
 export type TagList = Array<Tag>;
-export type AwsSourceDetailsStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "FAILED" | "ACTIVE";
 /** AwsSourceDetails message describes a specific source details for the AWS source type. */
 export interface AwsSourceDetails {
-  /** User specified tags to add to every M2VM generated resource in AWS. These tags will be set in addition to the default tags that are set as part of the migration process. The tags must not begin with the reserved prefix `m2vm`. */
-  migrationResourcesUserTags?: StringMap | undefined;
-  /** AWS security group names to limit the scope of the source inventory. */
-  inventorySecurityGroupNames?: StringList | undefined;
-  /** AWS Credentials using access key id and secret. */
-  accessKeyCreds?: AccessKeyCredentials | undefined;
   /** Immutable. The AWS region that the source VMs will be migrated from. */
   awsRegion?: string | undefined;
-  /** Output only. The source's public IP. All communication initiated by this source will originate from this IP. */
-  publicIp?: string | undefined;
-  /** Output only. Provides details on the state of the Source in case of an error. */
-  error?: Status | undefined;
-  /** AWS resource tags to limit the scope of the source inventory. */
-  inventoryTagList?: TagList | undefined;
+  /** AWS security group names to limit the scope of the source inventory. */
+  inventorySecurityGroupNames?: StringList | undefined;
   /** Output only. State of the source as determined by the health check. */
   state?: AwsSourceDetailsStateEnum | (string & {}) | undefined;
+  /** AWS Credentials using access key id and secret. */
+  accessKeyCreds?: AccessKeyCredentials | undefined;
+  /** Output only. Provides details on the state of the Source in case of an error. */
+  error?: Status | undefined;
+  /** Output only. The source's public IP. All communication initiated by this source will originate from this IP. */
+  publicIp?: string | undefined;
+  /** AWS resource tags to limit the scope of the source inventory. */
+  inventoryTagList?: TagList | undefined;
+  /** User specified tags to add to every M2VM generated resource in AWS. These tags will be set in addition to the default tags that are set as part of the migration process. The tags must not begin with the reserved prefix `m2vm`. */
+  migrationResourcesUserTags?: StringMap | undefined;
+}
+/** VmwareSourceDetails message describes a specific source details for the vmware source type. */
+export interface VmwareSourceDetails {
+  /** Input only. The credentials password. This is write only and can not be read in a GET operation. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** The thumbprint representing the certificate for the vcenter. */
+  thumbprint?: string | undefined;
+  /** The hostname of the vcenter. */
+  resolvedVcenterHost?: string | undefined;
+  /** The ip address of the vcenter this Source represents. */
+  vcenterIp?: string | undefined;
+  /** The credentials username. */
+  username?: string | undefined;
 }
 /** Source message describes a specific vm migration Source resource. It contains the source environment information. */
 export interface Source {
+  /** Output only. The create time timestamp. */
+  createTime?: string | undefined;
+  /** Output only. The update time timestamp. */
+  updateTime?: string | undefined;
   /** Azure type source details. */
   azure?: AzureSourceDetails | undefined;
-  /** Vmware type source details. */
-  vmware?: VmwareSourceDetails | undefined;
-  /** User-provided description of the source. */
-  description?: string | undefined;
   /** The labels of the source. */
   labels?: StringMap | undefined;
   /** AWS type source details. */
   aws?: AwsSourceDetails | undefined;
-  /** Output only. The update time timestamp. */
-  updateTime?: string | undefined;
-  /** Output only. The Source name. */
-  name?: string | undefined;
-  /** Output only. The create time timestamp. */
-  createTime?: string | undefined;
   /** Optional. Immutable. The encryption details of the source data stored by the service. */
   encryption?: Encryption | undefined;
+  /** Output only. The Source name. */
+  name?: string | undefined;
+  /** Vmware type source details. */
+  vmware?: VmwareSourceDetails | undefined;
+  /** User-provided description of the source. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsSourcesRequest extends Source {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The Source's parent. */
-  parent: string;
   /** Required. The source identifier. */
   sourceId?: string | undefined;
+  /** Required. The Source's parent. */
+  parent: string;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+}
+export type UpgradeStatusStateEnum = "STATE_UNSPECIFIED" | "RUNNING" | "FAILED" | "SUCCEEDED";
+/** UpgradeStatus contains information about upgradeAppliance operation. */
+export interface UpgradeStatus {
+  /** Output only. Provides details on the state of the upgrade operation in case of an error. */
+  error?: Status | undefined;
+  /** The version to upgrade to. */
+  version?: string | undefined;
+  /** The state of the upgradeAppliance operation. */
+  state?: UpgradeStatusStateEnum | (string & {}) | undefined;
+  /** The version from which we upgraded. */
+  previousVersion?: string | undefined;
+  /** The time the operation was started. */
+  startTime?: string | undefined;
 }
 export type DatacenterConnectorStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1375,74 +1389,60 @@ export type DatacenterConnectorStateEnum =
 export interface ApplianceVersion {
   /** Determine whether it's critical to upgrade the appliance to this version. */
   critical?: boolean | undefined;
-  /** A link for downloading the version. */
-  uri?: string | undefined;
   /** Link to a page that contains the version release notes. */
   releaseNotesUri?: string | undefined;
+  /** A link for downloading the version. */
+  uri?: string | undefined;
   /** The appliance version. */
   version?: string | undefined;
 }
 /** Holds information about the available versions for upgrade. */
 export interface AvailableUpdates {
-  /** The newest deployable version of the appliance. The current appliance can't be updated into this version, and the owner must manually deploy this OVA to a new appliance. */
-  newDeployableAppliance?: ApplianceVersion | undefined;
   /** The latest version for in place update. The current appliance can be updated to this version using the API or m4c CLI. */
   inPlaceUpdate?: ApplianceVersion | undefined;
-}
-export type UpgradeStatusStateEnum = "STATE_UNSPECIFIED" | "RUNNING" | "FAILED" | "SUCCEEDED";
-/** UpgradeStatus contains information about upgradeAppliance operation. */
-export interface UpgradeStatus {
-  /** The time the operation was started. */
-  startTime?: string | undefined;
-  /** The state of the upgradeAppliance operation. */
-  state?: UpgradeStatusStateEnum | (string & {}) | undefined;
-  /** Output only. Provides details on the state of the upgrade operation in case of an error. */
-  error?: Status | undefined;
-  /** The version from which we upgraded. */
-  previousVersion?: string | undefined;
-  /** The version to upgrade to. */
-  version?: string | undefined;
+  /** The newest deployable version of the appliance. The current appliance can't be updated into this version, and the owner must manually deploy this OVA to a new appliance. */
+  newDeployableAppliance?: ApplianceVersion | undefined;
 }
 /** DatacenterConnector message describes a connector between the Source and Google Cloud, which is installed on a vmware datacenter (an OVA vm installed by the user) to connect the Datacenter to Google Cloud and support vm migration data transfer. */
 export interface DatacenterConnector {
   /** Output only. The time the connector was created (as an API call, not when it was actually installed). */
   createTime?: string | undefined;
-  /** The version running in the DatacenterConnector. This is supplied by the OVA connector during the registration process and can not be modified. */
-  version?: string | undefined;
-  /** Output only. State of the DatacenterConnector, as determined by the health checks. */
-  state?: DatacenterConnectorStateEnum | (string & {}) | undefined;
-  /** Output only. The communication channel between the datacenter connector and Google Cloud. */
-  bucket?: string | undefined;
-  /** Output only. Appliance last installed update bundle version. This is the version of the automatically updatable components on the appliance. */
-  applianceSoftwareVersion?: string | undefined;
   /** Output only. The connector's name. */
   name?: string | undefined;
+  /** Output only. Provides details on the state of the Datacenter Connector in case of an error. */
+  error?: Status | undefined;
+  /** Output only. The status of the current / last upgradeAppliance operation. */
+  upgradeStatus?: UpgradeStatus | undefined;
+  /** Output only. The communication channel between the datacenter connector and Google Cloud. */
+  bucket?: string | undefined;
+  /** Output only. Appliance OVA version. This is the OVA which is manually installed by the user and contains the infrastructure for the automatically updatable components on the appliance. */
+  applianceInfrastructureVersion?: string | undefined;
+  /** Output only. State of the DatacenterConnector, as determined by the health checks. */
+  state?: DatacenterConnectorStateEnum | (string & {}) | undefined;
+  /** Output only. Appliance last installed update bundle version. This is the version of the automatically updatable components on the appliance. */
+  applianceSoftwareVersion?: string | undefined;
+  /** The version running in the DatacenterConnector. This is supplied by the OVA connector during the registration process and can not be modified. */
+  version?: string | undefined;
+  /** The service account to use in the connector when communicating with the cloud. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. */
+  serviceAccount?: string | undefined;
+  /** Output only. The last time the connector was updated with an API call. */
+  updateTime?: string | undefined;
   /** Output only. The available versions for updating this appliance. */
   availableVersions?: AvailableUpdates | undefined;
   /** Output only. The time the state was last set. */
   stateTime?: string | undefined;
-  /** Output only. The status of the current / last upgradeAppliance operation. */
-  upgradeStatus?: UpgradeStatus | undefined;
-  /** Output only. Appliance OVA version. This is the OVA which is manually installed by the user and contains the infrastructure for the automatically updatable components on the appliance. */
-  applianceInfrastructureVersion?: string | undefined;
-  /** Output only. The last time the connector was updated with an API call. */
-  updateTime?: string | undefined;
   /** Immutable. A unique key for this connector. This key is internal to the OVA connector and is supplied with its creation during the registration process and can not be modified. */
   registrationId?: string | undefined;
-  /** Output only. Provides details on the state of the Datacenter Connector in case of an error. */
-  error?: Status | undefined;
-  /** The service account to use in the connector when communicating with the cloud. The caller must have the `iam.serviceAccounts.actAs` permission on this service account. */
-  serviceAccount?: string | undefined;
 }
 export interface CreateProjectsLocationsSourcesDatacenterConnectorsRequest extends DatacenterConnector {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The datacenterConnector identifier. */
-  datacenterConnectorId?: string | undefined;
-  /** Required. The DatacenterConnector's parent. Required. The Source in where the new DatacenterConnector will be created. For example: `projects/my-project/locations/us-central1/sources/my-source` */
-  parent: string;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The DatacenterConnector's parent. Required. The Source in where the new DatacenterConnector will be created. For example: `projects/my-project/locations/us-central1/sources/my-source` */
+  parent: string;
+  /** Required. The datacenterConnector identifier. */
+  datacenterConnectorId?: string | undefined;
 }
 export type ComputeEngineDiskDiskTypeEnum =
   | "COMPUTE_ENGINE_DISK_TYPE_UNSPECIFIED"
@@ -1453,52 +1453,44 @@ export type ComputeEngineDiskDiskTypeEnum =
   | "COMPUTE_ENGINE_DISK_TYPE_HYPERDISK_BALANCED_HIGH_AVAILABILITY";
 /** Compute Engine disk target details. */
 export interface ComputeEngineDisk {
-  /** Required. The disk type to use. */
-  diskType?: ComputeEngineDiskDiskTypeEnum | (string & {}) | undefined;
   /** Required. The Compute Engine zone in which to create the disk. Should be of the form: projects/{target-project}/locations/{zone} */
   zone?: string | undefined;
-  /** Optional. Replication zones of the regional disk. Should be of the form: projects/{target-project}/locations/{replica-zone} Currently only one replica zone is supported. */
-  replicaZones?: StringList | undefined;
   /** Optional. Target Compute Engine Disk ID. This is the resource ID segment of the Compute Engine Disk to create. In the resource name compute/v1/projects/{project}/zones/{zone}/disks/disk1 "disk1" is the resource ID for the disk. */
   diskId?: string | undefined;
+  /** Optional. Replication zones of the regional disk. Should be of the form: projects/{target-project}/locations/{replica-zone} Currently only one replica zone is supported. */
+  replicaZones?: StringList | undefined;
+  /** Required. The disk type to use. */
+  diskType?: ComputeEngineDiskDiskTypeEnum | (string & {}) | undefined;
 }
 /** Details of the target disk in Compute Engine. */
 export interface DiskMigrationJobTargetDetails {
+  /** Optional. A map of labels to associate with the disk. */
+  labels?: StringMap | undefined;
   /** Optional. The encryption to apply to the disk. If the DiskMigrationJob parent Source resource has an encryption, this field must be set to the same encryption key. */
   encryption?: Encryption | undefined;
   /** Required. The name of the resource of type TargetProject which represents the Compute Engine project in which to create the disk. Should be of the form: projects/{project}/locations/global/targetProjects/{target-project} */
   targetProject?: string | undefined;
   /** Required. The target disk. */
   targetDisk?: ComputeEngineDisk | undefined;
-  /** Optional. A map of labels to associate with the disk. */
-  labels?: StringMap | undefined;
 }
-export type DiskMigrationJobStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "READY"
-  | "RUNNING"
-  | "SUCCEEDED"
-  | "CANCELLING"
-  | "CANCELLED"
-  | "FAILED";
-/** ProvisioningTargetDiskStep contains specific step details. */
-export type ProvisioningTargetDiskStep = DisksMigrationDisksTargetDefaults;
-/** CreatingSourceDiskSnapshotStep contains specific step details. */
-export type CreatingSourceDiskSnapshotStep = DisksMigrationDisksTargetDefaults;
 /** CopyingSourceDiskSnapshotStep contains specific step details. */
-export type CopyingSourceDiskSnapshotStep = DisksMigrationDisksTargetDefaults;
+export type CopyingSourceDiskSnapshotStep = ShuttingDownSourceVMStep;
+/** CreatingSourceDiskSnapshotStep contains specific step details. */
+export type CreatingSourceDiskSnapshotStep = ShuttingDownSourceVMStep;
+/** ProvisioningTargetDiskStep contains specific step details. */
+export type ProvisioningTargetDiskStep = ShuttingDownSourceVMStep;
 /** DiskMigrationStep holds information about the disk migration step progress. */
 export interface DiskMigrationStep {
-  /** Creating target disk step. */
-  provisioningTargetDisk?: DisksMigrationDisksTargetDefaults | undefined;
-  /** Output only. The time the step has ended. */
-  endTime?: string | undefined;
-  /** Creating source disk snapshot step. */
-  creatingSourceDiskSnapshot?: DisksMigrationDisksTargetDefaults | undefined;
   /** Copying source disk snapshot step. */
-  copyingSourceDiskSnapshot?: DisksMigrationDisksTargetDefaults | undefined;
+  copyingSourceDiskSnapshot?: ShuttingDownSourceVMStep | undefined;
+  /** Creating source disk snapshot step. */
+  creatingSourceDiskSnapshot?: ShuttingDownSourceVMStep | undefined;
+  /** Creating target disk step. */
+  provisioningTargetDisk?: ShuttingDownSourceVMStep | undefined;
   /** Output only. The time the step has started. */
   startTime?: string | undefined;
+  /** Output only. The time the step has ended. */
+  endTime?: string | undefined;
 }
 export type DiskMigrationStepList = Array<DiskMigrationStep>;
 export type AwsSourceDiskDetailsDiskTypeEnum =
@@ -1512,183 +1504,191 @@ export type AwsSourceDiskDetailsDiskTypeEnum =
   | "STANDARD";
 /** Represents the source AWS Disk details. */
 export interface AwsSourceDiskDetails {
+  /** Optional. Output only. A map of AWS volume tags. */
+  tags?: StringMap | undefined;
   /** Optional. Output only. Disk type. */
   diskType?: AwsSourceDiskDetailsDiskTypeEnum | (string & {}) | undefined;
   /** Required. AWS volume ID. */
   volumeId?: string | undefined;
-  /** Optional. Output only. A map of AWS volume tags. */
-  tags?: StringMap | undefined;
   /** Output only. Size in GiB. */
   sizeGib?: string | undefined;
 }
+export type DiskMigrationJobStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "READY"
+  | "RUNNING"
+  | "SUCCEEDED"
+  | "CANCELLING"
+  | "CANCELLED"
+  | "FAILED";
 /** Describes the disk which will be migrated from the source environment. The source disk has to be unattached. */
 export interface DiskMigrationJob {
+  /** Output only. Provides details on the errors that led to the disk migration job's state in case of an error. */
+  errors?: StatusList | undefined;
   /** Output only. Identifier. The identifier of the DiskMigrationJob. */
   name?: string | undefined;
-  /** Required. Details of the target Disk in Compute Engine. */
-  targetDetails?: DiskMigrationJobTargetDetails | undefined;
   /** Output only. The last time the DiskMigrationJob resource was updated. */
   updateTime?: string | undefined;
-  /** Output only. State of the DiskMigrationJob. */
-  state?: DiskMigrationJobStateEnum | (string & {}) | undefined;
+  /** Required. Details of the target Disk in Compute Engine. */
+  targetDetails?: DiskMigrationJobTargetDetails | undefined;
   /** Output only. The disk migration steps list representing its progress. */
   steps?: DiskMigrationStepList | undefined;
   /** Details of the unattached AWS source disk. */
   awsSourceDiskDetails?: AwsSourceDiskDetails | undefined;
   /** Output only. The time the DiskMigrationJob resource was created. */
   createTime?: string | undefined;
-  /** Output only. Provides details on the errors that led to the disk migration job's state in case of an error. */
-  errors?: StatusList | undefined;
+  /** Output only. State of the DiskMigrationJob. */
+  state?: DiskMigrationJobStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsSourcesDiskMigrationJobsRequest extends DiskMigrationJob {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The DiskMigrationJob identifier. The maximum length of this value is 63 characters. Valid characters are lower case Latin letters, digits and hyphen. It must start with a Latin letter and must not end with a hyphen. */
   diskMigrationJobId?: string | undefined;
-  /** Required. The DiskMigrationJob's parent. */
-  parent: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request timed out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The DiskMigrationJob's parent. */
+  parent: string;
 }
 export interface CreateProjectsLocationsSourcesMigratingVmsRequest extends MigratingVm {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The migratingVm identifier. */
-  migratingVmId?: string | undefined;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The migratingVm identifier. */
+  migratingVmId?: string | undefined;
   /** Required. The MigratingVm's parent. */
   parent: string;
 }
 export interface CreateProjectsLocationsSourcesMigratingVmsCloneJobsRequest extends CloneJob {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The clone job identifier. */
   cloneJobId?: string | undefined;
   /** Required. The Clone's parent. */
   parent: string;
+  /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface CreateProjectsLocationsSourcesMigratingVmsCutoverJobsRequest extends CutoverJob {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The cutover job identifier. */
-  cutoverJobId?: string | undefined;
   /** Required. The Cutover's parent. */
   parent: string;
+  /** Required. The cutover job identifier. */
+  cutoverJobId?: string | undefined;
 }
-export type UtilizationReportTimeFrameEnum = "TIME_FRAME_UNSPECIFIED" | "WEEK" | "MONTH" | "YEAR";
 export type UtilizationReportStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "SUCCEEDED" | "FAILED";
-/** Utilization metrics values for a single VM. */
-export interface VmUtilizationMetrics {
-  /** Max disk IO rate, in kilobytes per second. */
-  diskIoRateMaxKbps?: string | undefined;
-  /** Average disk IO rate, in kilobytes per second. */
-  diskIoRateAverageKbps?: string | undefined;
-  /** Average CPU usage, percent. */
-  cpuAveragePercent?: number | undefined;
-  /** Max CPU usage, percent. */
-  cpuMaxPercent?: number | undefined;
-  /** Max memory usage, percent. */
-  memoryMaxPercent?: number | undefined;
-  /** Average memory usage, percent. */
-  memoryAveragePercent?: number | undefined;
-  /** Max network throughput (combined transmit-rates and receive-rates), in kilobytes per second. */
-  networkThroughputMaxKbps?: string | undefined;
-  /** Average network throughput (combined transmit-rates and receive-rates), in kilobytes per second. */
-  networkThroughputAverageKbps?: string | undefined;
-}
+export type UtilizationReportTimeFrameEnum = "TIME_FRAME_UNSPECIFIED" | "WEEK" | "MONTH" | "YEAR";
 export type VmwareVmDetailsPowerStateEnum = "POWER_STATE_UNSPECIFIED" | "ON" | "OFF" | "SUSPENDED";
+export type VmwareVmDetailsBootOptionEnum = "BOOT_OPTION_UNSPECIFIED" | "EFI" | "BIOS";
 export type VmwareVmDetailsArchitectureEnum =
   | "VM_ARCHITECTURE_UNSPECIFIED"
   | "VM_ARCHITECTURE_X86_FAMILY"
   | "VM_ARCHITECTURE_ARM64";
-export type VmwareVmDetailsBootOptionEnum = "BOOT_OPTION_UNSPECIFIED" | "EFI" | "BIOS";
 /** VmwareVmDetails describes a VM in vCenter. */
 export interface VmwareVmDetails {
-  /** The number of disks the VM has. */
-  diskCount?: number | undefined;
-  /** The VM's id in the source (note that this is not the MigratingVm's id). This is the moref id of the VM. */
-  vmId?: string | undefined;
-  /** The unique identifier of the VM in vCenter. */
-  uuid?: string | undefined;
-  /** The power state of the VM at the moment list was taken. */
-  powerState?: VmwareVmDetailsPowerStateEnum | (string & {}) | undefined;
+  /** The total size of the storage allocated to the VM in MB. */
+  committedStorageMb?: string | undefined;
   /** The number of cpus in the VM. */
   cpuCount?: number | undefined;
   /** The VM's OS. See for example https://vdc-repo.vmware.com/vmwb-repository/dcr-public/da47f910-60ac-438b-8b9b-6122f4d14524/16b7274a-bf8b-4b4c-a05e-746f2aa93c8c/doc/vim.vm.GuestOsDescriptor.GuestOsIdentifier.html for types of strings this might hold. */
   guestDescription?: string | undefined;
+  /** The power state of the VM at the moment list was taken. */
+  powerState?: VmwareVmDetailsPowerStateEnum | (string & {}) | undefined;
   /** The descriptive name of the vCenter's datacenter this VM is contained in. */
   datacenterDescription?: string | undefined;
-  /** The total size of the storage allocated to the VM in MB. */
-  committedStorageMb?: string | undefined;
-  /** The display name of the VM. Note that this is not necessarily unique. */
-  displayName?: string | undefined;
-  /** Output only. The CPU architecture. */
-  architecture?: VmwareVmDetailsArchitectureEnum | (string & {}) | undefined;
-  /** Output only. The VM Boot Option. */
-  bootOption?: VmwareVmDetailsBootOptionEnum | (string & {}) | undefined;
   /** The size of the memory of the VM in MB. */
   memoryMb?: number | undefined;
+  /** Output only. The VM Boot Option. */
+  bootOption?: VmwareVmDetailsBootOptionEnum | (string & {}) | undefined;
+  /** The display name of the VM. Note that this is not necessarily unique. */
+  displayName?: string | undefined;
+  /** The VM's id in the source (note that this is not the MigratingVm's id). This is the moref id of the VM. */
+  vmId?: string | undefined;
+  /** The unique identifier of the VM in vCenter. */
+  uuid?: string | undefined;
+  /** The number of disks the VM has. */
+  diskCount?: number | undefined;
+  /** Output only. The CPU architecture. */
+  architecture?: VmwareVmDetailsArchitectureEnum | (string & {}) | undefined;
   /** The id of the vCenter's datacenter this VM is contained in. */
   datacenterId?: string | undefined;
 }
+/** Utilization metrics values for a single VM. */
+export interface VmUtilizationMetrics {
+  /** Max disk IO rate, in kilobytes per second. */
+  diskIoRateMaxKbps?: string | undefined;
+  /** Average memory usage, percent. */
+  memoryAveragePercent?: number | undefined;
+  /** Average disk IO rate, in kilobytes per second. */
+  diskIoRateAverageKbps?: string | undefined;
+  /** Max CPU usage, percent. */
+  cpuMaxPercent?: number | undefined;
+  /** Max network throughput (combined transmit-rates and receive-rates), in kilobytes per second. */
+  networkThroughputMaxKbps?: string | undefined;
+  /** Average network throughput (combined transmit-rates and receive-rates), in kilobytes per second. */
+  networkThroughputAverageKbps?: string | undefined;
+  /** Average CPU usage, percent. */
+  cpuAveragePercent?: number | undefined;
+  /** Max memory usage, percent. */
+  memoryMaxPercent?: number | undefined;
+}
 /** Utilization information of a single VM. */
 export interface VmUtilizationInfo {
-  /** Utilization metrics for this VM. */
-  utilization?: VmUtilizationMetrics | undefined;
   /** The description of the VM in a Source of type Vmware. */
   vmwareVmDetails?: VmwareVmDetails | undefined;
   /** The VM's ID in the source. */
   vmId?: string | undefined;
+  /** Utilization metrics for this VM. */
+  utilization?: VmUtilizationMetrics | undefined;
 }
 export type VmUtilizationInfoList = Array<VmUtilizationInfo>;
 /** Utilization report details the utilization (CPU, memory, etc.) of selected source VMs. */
 export interface UtilizationReport {
-  /** The report display name, as assigned by the user. */
-  displayName?: string | undefined;
-  /** Time frame of the report. */
-  timeFrame?: UtilizationReportTimeFrameEnum | (string & {}) | undefined;
-  /** Output only. Current state of the report. */
-  state?: UtilizationReportStateEnum | (string & {}) | undefined;
-  /** Output only. Total number of VMs included in the report. */
-  vmCount?: number | undefined;
-  /** Output only. The point in time when the time frame ends. Notice that the time frame is counted backwards. For instance if the "frame_end_time" value is 2021/01/20 and the time frame is WEEK then the report covers the week between 2021/01/20 and 2021/01/14. */
-  frameEndTime?: string | undefined;
-  /** List of utilization information per VM. When sent as part of the request, the "vm_id" field is used in order to specify which VMs to include in the report. In that case all other fields are ignored. */
-  vms?: VmUtilizationInfoList | undefined;
   /** Output only. Provides details on the state of the report in case of an error. */
   error?: Status | undefined;
   /** Output only. The time the report was created (this refers to the time of the request, not the time the report creation completed). */
   createTime?: string | undefined;
   /** Output only. The report unique name. */
   name?: string | undefined;
+  /** Output only. The point in time when the time frame ends. Notice that the time frame is counted backwards. For instance if the "frame_end_time" value is 2021/01/20 and the time frame is WEEK then the report covers the week between 2021/01/20 and 2021/01/14. */
+  frameEndTime?: string | undefined;
   /** Output only. The time the state was last set. */
   stateTime?: string | undefined;
+  /** Output only. Current state of the report. */
+  state?: UtilizationReportStateEnum | (string & {}) | undefined;
+  /** Time frame of the report. */
+  timeFrame?: UtilizationReportTimeFrameEnum | (string & {}) | undefined;
+  /** The report display name, as assigned by the user. */
+  displayName?: string | undefined;
+  /** Output only. Total number of VMs included in the report. */
+  vmCount?: number | undefined;
+  /** List of utilization information per VM. When sent as part of the request, the "vm_id" field is used in order to specify which VMs to include in the report. In that case all other fields are ignored. */
+  vms?: VmUtilizationInfoList | undefined;
 }
 export interface CreateProjectsLocationsSourcesUtilizationReportsRequest extends UtilizationReport {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The Utilization Report's parent. */
-  parent: string;
   /** Required. The ID to use for the report, which will become the final component of the reports's resource name. This value maximum length is 63 characters, and valid characters are /a-z-/. It must start with an english letter and must not end with a hyphen. */
   utilizationReportId?: string | undefined;
+  /** Required. The Utilization Report's parent. */
+  parent: string;
 }
 /** TargetProject message represents a target Compute Engine project for a migration or a clone. */
 export interface TargetProject {
-  /** Output only. The name of the target project. */
-  name?: string | undefined;
-  /** Output only. The time this target project resource was created (not related to when the Compute Engine project it points to was created). */
-  createTime?: string | undefined;
   /** The target project's description. */
   description?: string | undefined;
   /** Required. The target project ID (number) or project name. */
   project?: string | undefined;
+  /** Output only. The name of the target project. */
+  name?: string | undefined;
+  /** Output only. The time this target project resource was created (not related to when the Compute Engine project it points to was created). */
+  createTime?: string | undefined;
   /** Output only. The last time the target project resource was updated. */
   updateTime?: string | undefined;
 }
@@ -1697,10 +1697,10 @@ export interface CreateProjectsLocationsTargetProjectsRequest extends TargetProj
   fields?: string | undefined;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The TargetProject's parent. */
-  parent: string;
   /** Required. The target_project identifier. */
   targetProjectId?: string | undefined;
+  /** Required. The TargetProject's parent. */
+  parent: string;
 }
 export interface DeleteProjectsLocationsGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1727,10 +1727,10 @@ export interface DeleteProjectsLocationsOperationsRequest {
 export interface DeleteProjectsLocationsSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The Source name. */
-  name: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The Source name. */
+  name: string;
 }
 export interface DeleteProjectsLocationsSourcesDatacenterConnectorsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1755,10 +1755,10 @@ export interface DeleteProjectsLocationsSourcesMigratingVmsRequest {
 export interface DeleteProjectsLocationsSourcesUtilizationReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The Utilization Report name. */
-  name: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The Utilization Report name. */
+  name: string;
 }
 export interface DeleteProjectsLocationsTargetProjectsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1769,92 +1769,98 @@ export interface DeleteProjectsLocationsTargetProjectsRequest {
   requestId?: string | undefined;
 }
 /** Request message for 'ExtendMigrationRequest' request. */
-export type ExtendMigrationRequest = DisksMigrationDisksTargetDefaults;
+export type ExtendMigrationRequest = ShuttingDownSourceVMStep;
 export interface ExtendMigrationProjectsLocationsSourcesMigratingVmsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The name of the MigratingVm. */
   migratingVm: string;
   /** Request body */
-  body?: DisksMigrationDisksTargetDefaults | undefined;
+  body?: ShuttingDownSourceVMStep | undefined;
 }
 export interface FetchInventoryProjectsLocationsSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The name of the Source. */
   source: string;
-  /** The maximum number of VMs to return. The service may return fewer than this value. For AWS source: If unspecified, at most 500 VMs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. For VMWare source: If unspecified, all VMs will be returned. There is no limit for maximum value. */
-  pageSize?: number | undefined;
   /** If this flag is set to true, the source will be queried instead of using cached results. Using this flag will make the call slower. */
   forceRefresh?: boolean | undefined;
+  /** The maximum number of VMs to return. The service may return fewer than this value. For AWS source: If unspecified, at most 500 VMs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. For VMWare source: If unspecified, all VMs will be returned. There is no limit for maximum value. */
+  pageSize?: number | undefined;
   /** A page token, received from a previous `FetchInventory` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchInventory` must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
-export type AwsVmDetailsVirtualizationTypeEnum =
-  | "VM_VIRTUALIZATION_TYPE_UNSPECIFIED"
-  | "HVM"
-  | "PARAVIRTUAL";
+export type VmwareVmDetailsList = Array<VmwareVmDetails>;
+/** VmwareVmsDetails describes VMs in vCenter. */
+export interface VmwareVmsDetails {
+  /** The details of the vmware VMs. */
+  details?: VmwareVmDetailsList | undefined;
+}
+export type AwsVmDetailsBootOptionEnum = "BOOT_OPTION_UNSPECIFIED" | "EFI" | "BIOS";
 export type AwsVmDetailsPowerStateEnum =
   | "POWER_STATE_UNSPECIFIED"
   | "ON"
   | "OFF"
   | "SUSPENDED"
   | "PENDING";
-/** AwsSecurityGroup describes a security group of an AWS VM. */
-export interface AwsSecurityGroup {
-  /** The AWS security group id. */
-  id?: string | undefined;
-  /** The AWS security group name. */
-  name?: string | undefined;
-}
-export type AwsSecurityGroupList = Array<AwsSecurityGroup>;
 export type AwsVmDetailsArchitectureEnum =
   | "VM_ARCHITECTURE_UNSPECIFIED"
   | "I386"
   | "X86_64"
   | "ARM64"
   | "X86_64_MAC";
-export type AwsVmDetailsBootOptionEnum = "BOOT_OPTION_UNSPECIFIED" | "EFI" | "BIOS";
+/** AwsSecurityGroup describes a security group of an AWS VM. */
+export interface AwsSecurityGroup {
+  /** The AWS security group name. */
+  name?: string | undefined;
+  /** The AWS security group id. */
+  id?: string | undefined;
+}
+export type AwsSecurityGroupList = Array<AwsSecurityGroup>;
+export type AwsVmDetailsVirtualizationTypeEnum =
+  | "VM_VIRTUALIZATION_TYPE_UNSPECIFIED"
+  | "HVM"
+  | "PARAVIRTUAL";
 /** AwsVmDetails describes a VM in AWS. */
 export interface AwsVmDetails {
-  /** The virtualization type. */
-  virtualizationType?: AwsVmDetailsVirtualizationTypeEnum | undefined;
+  /** The instance type of the VM. */
+  instanceType?: string | undefined;
+  /** The VM ID in AWS. */
+  vmId?: string | undefined;
+  /** The display name of the VM. Note that this value is not necessarily unique. */
+  displayName?: string | undefined;
+  /** The VM's OS. */
+  osDescription?: string | undefined;
+  /** The VM Boot Option. */
+  bootOption?: AwsVmDetailsBootOptionEnum | undefined;
+  /** The memory size of the VM in MB. */
+  memoryMb?: number | undefined;
+  /** The id of the AWS's source this VM is connected to. */
+  sourceId?: string | undefined;
   /** The tags of the VM. */
   tags?: StringMap | undefined;
   /** Output only. The power state of the VM at the moment list was taken. */
   powerState?: AwsVmDetailsPowerStateEnum | undefined;
   /** The number of CPU cores the VM has. */
   cpuCount?: number | undefined;
-  /** The total size of the storage allocated to the VM in MB. */
-  committedStorageMb?: string | undefined;
-  /** The AWS zone of the VM. */
-  zone?: string | undefined;
-  /** The security groups the VM belongs to. */
-  securityGroups?: AwsSecurityGroupList | undefined;
-  /** The VPC ID the VM belongs to. */
-  vpcId?: string | undefined;
-  /** The display name of the VM. Note that this value is not necessarily unique. */
-  displayName?: string | undefined;
-  /** The number of vCPUs the VM has. It is calculated as the number of CPU cores * threads per CPU the VM has. */
-  vcpuCount?: number | undefined;
-  /** The VM ID in AWS. */
-  vmId?: string | undefined;
-  /** The memory size of the VM in MB. */
-  memoryMb?: number | undefined;
-  /** The VM's OS. */
-  osDescription?: string | undefined;
-  /** The CPU architecture. */
-  architecture?: AwsVmDetailsArchitectureEnum | undefined;
-  /** The instance type of the VM. */
-  instanceType?: string | undefined;
   /** The descriptive name of the AWS's source this VM is connected to. */
   sourceDescription?: string | undefined;
-  /** The id of the AWS's source this VM is connected to. */
-  sourceId?: string | undefined;
-  /** The VM Boot Option. */
-  bootOption?: AwsVmDetailsBootOptionEnum | undefined;
   /** The number of disks the VM has. */
   diskCount?: number | undefined;
+  /** The CPU architecture. */
+  architecture?: AwsVmDetailsArchitectureEnum | undefined;
+  /** The total size of the storage allocated to the VM in MB. */
+  committedStorageMb?: string | undefined;
+  /** The VPC ID the VM belongs to. */
+  vpcId?: string | undefined;
+  /** The number of vCPUs the VM has. It is calculated as the number of CPU cores * threads per CPU the VM has. */
+  vcpuCount?: number | undefined;
+  /** The security groups the VM belongs to. */
+  securityGroups?: AwsSecurityGroupList | undefined;
+  /** The virtualization type. */
+  virtualizationType?: AwsVmDetailsVirtualizationTypeEnum | undefined;
+  /** The AWS zone of the VM. */
+  zone?: string | undefined;
 }
 export type AwsVmDetailsList = Array<AwsVmDetails>;
 /** AWSVmsDetails describes VMs in AWS. */
@@ -1862,41 +1868,25 @@ export interface AwsVmsDetails {
   /** The details of the AWS VMs. */
   details?: AwsVmDetailsList | undefined;
 }
-/** A message describing the OS disk. */
-export interface OSDisk {
-  /** The disk's full name. */
-  name?: string | undefined;
-  /** The disk's type. */
-  type?: string | undefined;
-  /** The disk's size in GB. */
-  sizeGb?: number | undefined;
-}
-export type AzureVmDetailsArchitectureEnum =
-  | "VM_ARCHITECTURE_UNSPECIFIED"
-  | "VM_ARCHITECTURE_X86_FAMILY"
-  | "VM_ARCHITECTURE_ARM64";
-/** A message describing the VM's OS. Including OS, Publisher, Offer and Plan if applicable. */
-export interface OSDescription {
-  /** OS publisher. */
-  publisher?: string | undefined;
-  /** OS plan. */
-  plan?: string | undefined;
-  /** OS offer. */
-  offer?: string | undefined;
-  /** OS type. */
-  type?: string | undefined;
-}
-export type AzureVmDetailsBootOptionEnum = "BOOT_OPTION_UNSPECIFIED" | "EFI" | "BIOS";
 /** A message describing a data disk. */
 export interface Disk {
   /** The disk's Logical Unit Number (LUN). */
   lun?: number | undefined;
-  /** The disk size in GB. */
-  sizeGb?: number | undefined;
   /** The disk name. */
   name?: string | undefined;
+  /** The disk size in GB. */
+  sizeGb?: number | undefined;
 }
 export type DiskList = Array<Disk>;
+/** A message describing the OS disk. */
+export interface OSDisk {
+  /** The disk's full name. */
+  name?: string | undefined;
+  /** The disk's size in GB. */
+  sizeGb?: number | undefined;
+  /** The disk's type. */
+  type?: string | undefined;
+}
 export type AzureVmDetailsPowerStateEnum =
   | "POWER_STATE_UNSPECIFIED"
   | "STARTING"
@@ -1906,36 +1896,52 @@ export type AzureVmDetailsPowerStateEnum =
   | "DEALLOCATING"
   | "DEALLOCATED"
   | "UNKNOWN";
+/** A message describing the VM's OS. Including OS, Publisher, Offer and Plan if applicable. */
+export interface OSDescription {
+  /** OS plan. */
+  plan?: string | undefined;
+  /** OS publisher. */
+  publisher?: string | undefined;
+  /** OS type. */
+  type?: string | undefined;
+  /** OS offer. */
+  offer?: string | undefined;
+}
+export type AzureVmDetailsArchitectureEnum =
+  | "VM_ARCHITECTURE_UNSPECIFIED"
+  | "VM_ARCHITECTURE_X86_FAMILY"
+  | "VM_ARCHITECTURE_ARM64";
+export type AzureVmDetailsBootOptionEnum = "BOOT_OPTION_UNSPECIFIED" | "EFI" | "BIOS";
 /** AzureVmDetails describes a VM in Azure. */
 export interface AzureVmDetails {
-  /** Description of the OS disk. */
-  osDisk?: OSDisk | undefined;
-  /** The CPU architecture. */
-  architecture?: AzureVmDetailsArchitectureEnum | undefined;
-  /** Description of the OS. */
-  osDescription?: OSDescription | undefined;
-  /** The number of cpus the VM has. */
-  cpuCount?: number | undefined;
-  /** The VM's ComputerName. */
-  computerName?: string | undefined;
-  /** The VM Boot Option. */
-  bootOption?: AzureVmDetailsBootOptionEnum | undefined;
-  /** The memory size of the VM in MB. */
-  memoryMb?: number | undefined;
-  /** The total size of the storage allocated to the VM in MB. */
-  committedStorageMb?: string | undefined;
-  /** Description of the data disks. */
-  disks?: DiskList | undefined;
-  /** The number of disks the VM has, including OS disk. */
-  diskCount?: number | undefined;
-  /** The VM full path in Azure. */
-  vmId?: string | undefined;
-  /** The power state of the VM at the moment list was taken. */
-  powerState?: AzureVmDetailsPowerStateEnum | undefined;
   /** The tags of the VM. */
   tags?: StringMap | undefined;
+  /** Description of the data disks. */
+  disks?: DiskList | undefined;
   /** VM size as configured in Azure. Determines the VM's hardware spec. */
   vmSize?: string | undefined;
+  /** The memory size of the VM in MB. */
+  memoryMb?: number | undefined;
+  /** The VM full path in Azure. */
+  vmId?: string | undefined;
+  /** The number of disks the VM has, including OS disk. */
+  diskCount?: number | undefined;
+  /** The total size of the storage allocated to the VM in MB. */
+  committedStorageMb?: string | undefined;
+  /** The number of cpus the VM has. */
+  cpuCount?: number | undefined;
+  /** Description of the OS disk. */
+  osDisk?: OSDisk | undefined;
+  /** The power state of the VM at the moment list was taken. */
+  powerState?: AzureVmDetailsPowerStateEnum | undefined;
+  /** The VM's ComputerName. */
+  computerName?: string | undefined;
+  /** Description of the OS. */
+  osDescription?: OSDescription | undefined;
+  /** The CPU architecture. */
+  architecture?: AzureVmDetailsArchitectureEnum | undefined;
+  /** The VM Boot Option. */
+  bootOption?: AzureVmDetailsBootOptionEnum | undefined;
 }
 export type AzureVmDetailsList = Array<AzureVmDetails>;
 /** AzureVmsDetails describes VMs in Azure. */
@@ -1943,22 +1949,16 @@ export interface AzureVmsDetails {
   /** The details of the Azure VMs. */
   details?: AzureVmDetailsList | undefined;
 }
-export type VmwareVmDetailsList = Array<VmwareVmDetails>;
-/** VmwareVmsDetails describes VMs in vCenter. */
-export interface VmwareVmsDetails {
-  /** The details of the vmware VMs. */
-  details?: VmwareVmDetailsList | undefined;
-}
 /** Response message for fetchInventory. */
 export interface FetchInventoryResponse {
+  /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** The description of the VMs in a Source of type Vmware. */
+  vmwareVms?: VmwareVmsDetails | undefined;
   /** The description of the VMs in a Source of type AWS. */
   awsVms?: AwsVmsDetails | undefined;
   /** The description of the VMs in a Source of type Azure. */
   azureVms?: AzureVmsDetails | undefined;
-  /** The description of the VMs in a Source of type Vmware. */
-  vmwareVms?: VmwareVmsDetails | undefined;
-  /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Output only. The timestamp when the source was last queried (if the result is from the cache). */
   updateTime?: string | undefined;
 }
@@ -1969,16 +1969,16 @@ export type FetchStorageInventoryProjectsLocationsSourcesTypeEnum =
 export interface FetchStorageInventoryProjectsLocationsSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of VMs to return. The service may return fewer than this value. */
-  pageSize?: number | undefined;
-  /** Optional. If this flag is set to true, the source will be queried instead of using cached results. Using this flag will make the call slower. */
-  forceRefresh?: boolean | undefined;
-  /** Optional. A page token, received from a previous `FetchStorageInventory` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchStorageInventory` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Required. The name of the Source. */
-  source: string;
   /** Required. The type of the storage inventory to fetch. */
   type?: FetchStorageInventoryProjectsLocationsSourcesTypeEnum | (string & {}) | undefined;
+  /** Optional. If this flag is set to true, the source will be queried instead of using cached results. Using this flag will make the call slower. */
+  forceRefresh?: boolean | undefined;
+  /** Required. The name of the Source. */
+  source: string;
+  /** Optional. A page token, received from a previous `FetchStorageInventory` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchStorageInventory` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of VMs to return. The service may return fewer than this value. */
+  pageSize?: number | undefined;
 }
 /** SourceStorageResource describes a storage resource in the source. */
 export interface SourceStorageResource {
@@ -1988,10 +1988,10 @@ export interface SourceStorageResource {
 export type SourceStorageResourceList = Array<SourceStorageResource>;
 /** Response message for fetchStorageInventory. */
 export interface FetchStorageInventoryResponse {
-  /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of storage resources in the source. */
   resources?: SourceStorageResourceList | undefined;
+  /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** Output only. The timestamp when the source was last queried (if the result is from the cache). */
   updateTime?: string | undefined;
 }
@@ -2012,16 +2012,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
 }
 export interface GetProjectsLocationsGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2116,16 +2116,16 @@ export interface GetProjectsLocationsTargetProjectsRequest {
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -2138,24 +2138,24 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. A page token, received from a previous `ListGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListGroups` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Required. The parent, which owns this collection of groups. */
-  parent: string;
-  /** Optional. The filter request. */
-  filter?: string | undefined;
   /** Optional. The maximum number of groups to return. The service may return fewer than this value. If unspecified, at most 500 groups will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Required. A page token, received from a previous `ListGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListGroups` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The filter request. */
+  filter?: string | undefined;
+  /** Required. The parent, which owns this collection of groups. */
+  parent: string;
   /** Optional. the order by fields for the result. */
   orderBy?: string | undefined;
 }
 export type GroupList = Array<Group>;
 /** Response message for 'ListGroups' request. */
 export interface ListGroupsResponse {
-  /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Output only. Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** Output only. The list of groups response. */
   groups?: GroupList | undefined;
 }
@@ -2164,61 +2164,61 @@ export interface ListProjectsLocationsImageImportsRequest {
   fields?: string | undefined;
   /** Optional. The maximum number of targets to return. The service may return fewer than this value. If unspecified, at most 500 targets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListImageImports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListImageImports` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The order by fields for the result (according to AIP-132). Currently ordering is only possible by "name" field. */
   orderBy?: string | undefined;
-  /** Required. The parent, which owns this collection of targets. */
-  parent: string;
   /** Optional. The filter request (according to AIP-160). */
   filter?: string | undefined;
+  /** Optional. A page token, received from a previous `ListImageImports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListImageImports` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of targets. */
+  parent: string;
 }
 export type ImageImportList = Array<ImageImport>;
 /** Response message for 'ListImageImports' call. */
 export interface ListImageImportsResponse {
+  /** Output only. The list of target response. */
+  imageImports?: ImageImportList | undefined;
   /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** Output only. Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** Output only. The list of target response. */
-  imageImports?: ImageImportList | undefined;
 }
 export interface ListProjectsLocationsImageImportsImageImportJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. The order by fields for the result (according to AIP-132). Currently ordering is only possible by "name" field. */
   orderBy?: string | undefined;
-  /** Optional. The maximum number of targets to return. The service may return fewer than this value. If unspecified, at most 500 targets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListImageImportJobs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListImageImportJobs` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of targets. */
   parent: string;
   /** Optional. The filter request (according to AIP-160). */
   filter?: string | undefined;
+  /** Optional. The maximum number of targets to return. The service may return fewer than this value. If unspecified, at most 500 targets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListImageImportJobs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListImageImportJobs` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** Response message for 'ListImageImportJobs' call. */
 export interface ListImageImportJobsResponse {
-  /** Output only. The list of target response. */
-  imageImportJobs?: ImageImportJobList | undefined;
   /** Output only. Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** Output only. The list of target response. */
+  imageImportJobs?: ImageImportJobList | undefined;
   /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
@@ -2233,16 +2233,16 @@ export interface ListOperationsResponse {
 export interface ListProjectsLocationsSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. A page token, received from a previous `ListSources` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSources` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. the order by fields for the result. */
   orderBy?: string | undefined;
-  /** Optional. The maximum number of sources to return. The service may return fewer than this value. If unspecified, at most 500 sources will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
+  /** Required. A page token, received from a previous `ListSources` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSources` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of sources. */
   parent: string;
   /** Optional. The filter request. */
   filter?: string | undefined;
+  /** Optional. The maximum number of sources to return. The service may return fewer than this value. If unspecified, at most 500 sources will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type SourceList = Array<Source>;
 /** Response message for 'ListSources' request. */
@@ -2257,48 +2257,48 @@ export interface ListSourcesResponse {
 export interface ListProjectsLocationsSourcesDatacenterConnectorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. The filter request. */
+  filter?: string | undefined;
+  /** Optional. The maximum number of connectors to return. The service may return fewer than this value. If unspecified, at most 500 sources will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Optional. the order by fields for the result. */
   orderBy?: string | undefined;
   /** Required. The parent, which owns this collection of connectors. */
   parent: string;
-  /** Optional. The filter request. */
-  filter?: string | undefined;
   /** Required. A page token, received from a previous `ListDatacenterConnectors` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDatacenterConnectors` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of connectors to return. The service may return fewer than this value. If unspecified, at most 500 sources will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
 }
 export type DatacenterConnectorList = Array<DatacenterConnector>;
 /** Response message for 'ListDatacenterConnectors' request. */
 export interface ListDatacenterConnectorsResponse {
-  /** Output only. The list of sources response. */
-  datacenterConnectors?: DatacenterConnectorList | undefined;
   /** Output only. Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Output only. The list of sources response. */
+  datacenterConnectors?: DatacenterConnectorList | undefined;
 }
 export interface ListProjectsLocationsSourcesDiskMigrationJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of disk migration jobs to return. The service may return fewer than this value. If unspecified, at most 500 disk migration jobs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Required. The parent, which owns this collection of DiskMigrationJobs. */
-  parent: string;
-  /** Optional. The filter request (according to AIP-160). */
-  filter?: string | undefined;
   /** Optional. A page token, received from a previous `ListDiskMigrationJobs` call. Provide this to retrieve the subsequent page. When paginating, all parameters provided to `ListDiskMigrationJobs` except `page_size` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. Ordering of the result list. */
   orderBy?: string | undefined;
+  /** Required. The parent, which owns this collection of DiskMigrationJobs. */
+  parent: string;
+  /** Optional. The filter request (according to AIP-160). */
+  filter?: string | undefined;
+  /** Optional. The maximum number of disk migration jobs to return. The service may return fewer than this value. If unspecified, at most 500 disk migration jobs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type DiskMigrationJobList = Array<DiskMigrationJob>;
 /** Response message for 'ListDiskMigrationJobs' request. */
 export interface ListDiskMigrationJobsResponse {
-  /** Optional. Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Output only. The list of the disk migration jobs. */
   diskMigrationJobs?: DiskMigrationJobList | undefined;
+  /** Optional. Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** Output only. Locations that could not be reached. */
   unreachable?: StringList | undefined;
 }
@@ -2309,16 +2309,16 @@ export type ListProjectsLocationsSourcesMigratingVmsViewEnum =
 export interface ListProjectsLocationsSourcesMigratingVmsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of migrating VMs to return. The service may return fewer than this value. If unspecified, at most 500 migrating VMs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent, which owns this collection of MigratingVms. */
   parent: string;
-  /** Optional. The filter request. */
-  filter?: string | undefined;
   /** Optional. the order by fields for the result. */
   orderBy?: string | undefined;
   /** Required. A page token, received from a previous `ListMigratingVms` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListMigratingVms` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The filter request. */
+  filter?: string | undefined;
+  /** Optional. The maximum number of migrating VMs to return. The service may return fewer than this value. If unspecified, at most 500 migrating VMs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Optional. The level of details of each migrating VM. */
   view?: ListProjectsLocationsSourcesMigratingVmsViewEnum | (string & {}) | undefined;
 }
@@ -2337,12 +2337,12 @@ export interface ListProjectsLocationsSourcesMigratingVmsCloneJobsRequest {
   fields?: string | undefined;
   /** Optional. The maximum number of clone jobs to return. The service may return fewer than this value. If unspecified, at most 500 clone jobs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. the order by fields for the result. */
-  orderBy?: string | undefined;
   /** Required. A page token, received from a previous `ListCloneJobs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCloneJobs` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of source VMs. */
   parent: string;
+  /** Optional. the order by fields for the result. */
+  orderBy?: string | undefined;
   /** Optional. The filter request. */
   filter?: string | undefined;
 }
@@ -2350,55 +2350,55 @@ export interface ListProjectsLocationsSourcesMigratingVmsCloneJobsRequest {
 export interface ListCloneJobsResponse {
   /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
-  /** Output only. Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** Output only. The list of clone jobs response. */
   cloneJobs?: CloneJobList | undefined;
+  /** Output only. Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsSourcesMigratingVmsCutoverJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent, which owns this collection of migrating VMs. */
-  parent: string;
-  /** Optional. The filter request. */
-  filter?: string | undefined;
-  /** Required. A page token, received from a previous `ListCutoverJobs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCutoverJobs` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of cutover jobs to return. The service may return fewer than this value. If unspecified, at most 500 cutover jobs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Optional. the order by fields for the result. */
   orderBy?: string | undefined;
+  /** Required. The parent, which owns this collection of migrating VMs. */
+  parent: string;
+  /** Required. A page token, received from a previous `ListCutoverJobs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCutoverJobs` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The filter request. */
+  filter?: string | undefined;
+  /** Optional. The maximum number of cutover jobs to return. The service may return fewer than this value. If unspecified, at most 500 cutover jobs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 /** Response message for 'ListCutoverJobs' request. */
 export interface ListCutoverJobsResponse {
+  /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** Output only. The list of cutover jobs response. */
   cutoverJobs?: CutoverJobList | undefined;
   /** Output only. Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsSourcesMigratingVmsReplicationCyclesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. the order by fields for the result. */
   orderBy?: string | undefined;
-  /** Optional. The maximum number of replication cycles to return. The service may return fewer than this value. If unspecified, at most 100 migrating VMs will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
-  pageSize?: number | undefined;
   /** Required. The parent, which owns this collection of ReplicationCycles. */
   parent: string;
   /** Optional. The filter request. */
   filter?: string | undefined;
+  /** Optional. The maximum number of replication cycles to return. The service may return fewer than this value. If unspecified, at most 100 migrating VMs will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
+  pageSize?: number | undefined;
   /** Required. A page token, received from a previous `ListReplicationCycles` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReplicationCycles` must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
 export type ReplicationCycleList = Array<ReplicationCycle>;
 /** Response message for 'ListReplicationCycles' request. */
 export interface ListReplicationCyclesResponse {
-  /** Output only. Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Output only. Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** Output only. The list of replication cycles response. */
   replicationCycles?: ReplicationCycleList | undefined;
 }
@@ -2409,72 +2409,72 @@ export type ListProjectsLocationsSourcesUtilizationReportsViewEnum =
 export interface ListProjectsLocationsSourcesUtilizationReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. the order by fields for the result. */
-  orderBy?: string | undefined;
-  /** Required. The Utilization Reports parent. */
-  parent: string;
-  /** Optional. The filter request. */
-  filter?: string | undefined;
   /** Required. A page token, received from a previous `ListUtilizationReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListUtilizationReports` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The level of details of each report. Defaults to BASIC. */
   view?: ListProjectsLocationsSourcesUtilizationReportsViewEnum | (string & {}) | undefined;
   /** Optional. The maximum number of reports to return. The service may return fewer than this value. If unspecified, at most 500 reports will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. the order by fields for the result. */
+  orderBy?: string | undefined;
+  /** Optional. The filter request. */
+  filter?: string | undefined;
+  /** Required. The Utilization Reports parent. */
+  parent: string;
 }
 export type UtilizationReportList = Array<UtilizationReport>;
 /** Response message for 'ListUtilizationReports' request. */
 export interface ListUtilizationReportsResponse {
+  /** Output only. Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** Output only. The list of reports. */
   utilizationReports?: UtilizationReportList | undefined;
   /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
-  /** Output only. Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsTargetProjectsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. A page token, received from a previous `ListTargets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTargets` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of targets to return. The service may return fewer than this value. If unspecified, at most 500 targets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Required. The parent, which owns this collection of targets. */
-  parent: string;
-  /** Optional. The filter request. */
-  filter?: string | undefined;
   /** Optional. the order by fields for the result. */
   orderBy?: string | undefined;
+  /** Optional. The maximum number of targets to return. The service may return fewer than this value. If unspecified, at most 500 targets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. The filter request. */
+  filter?: string | undefined;
+  /** Required. A page token, received from a previous `ListTargets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTargets` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of targets. */
+  parent: string;
 }
 export type TargetProjectList = Array<TargetProject>;
 /** Response message for 'ListTargetProjects' call. */
 export interface ListTargetProjectsResponse {
-  /** Output only. The list of target response. */
-  targetProjects?: TargetProjectList | undefined;
   /** Output only. Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** Output only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Output only. The list of target response. */
+  targetProjects?: TargetProjectList | undefined;
 }
 export interface PatchProjectsLocationsGroupsRequest extends Omit<Group, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Field mask is used to specify the fields to be overwritten in the Group resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Output only. The Group name. */
   name: string;
+  /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsSourcesRequest extends Omit<Source, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Field mask is used to specify the fields to be overwritten in the Source resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
-  /** Output only. The Source name. */
-  name: string;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Output only. The Source name. */
+  name: string;
+  /** Field mask is used to specify the fields to be overwritten in the Source resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsSourcesDiskMigrationJobsRequest extends Omit<
   DiskMigrationJob,
@@ -2482,10 +2482,10 @@ export interface PatchProjectsLocationsSourcesDiskMigrationJobsRequest extends O
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request timed out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Output only. Identifier. The identifier of the DiskMigrationJob. */
   name: string;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request timed out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the DiskMigrationJob resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask, then a mask equivalent to all fields that are populated (have a non-empty value), will be implied. */
   updateMask?: string | undefined;
 }
@@ -2507,20 +2507,20 @@ export interface PatchProjectsLocationsTargetProjectsRequest extends Omit<Target
   fields?: string | undefined;
   /** Field mask is used to specify the fields to be overwritten in the TargetProject resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
-  /** Output only. The name of the target project. */
-  name: string;
   /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Output only. The name of the target project. */
+  name: string;
 }
 /** Request message for 'PauseMigration' request. */
-export type PauseMigrationRequest = DisksMigrationDisksTargetDefaults;
+export type PauseMigrationRequest = ShuttingDownSourceVMStep;
 export interface PauseMigrationProjectsLocationsSourcesMigratingVmsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The name of the MigratingVm. */
   migratingVm: string;
   /** Request body */
-  body?: DisksMigrationDisksTargetDefaults | undefined;
+  body?: ShuttingDownSourceVMStep | undefined;
 }
 /** Request message for 'RemoveMigration' request. */
 export interface RemoveGroupMigrationRequest {
@@ -2534,24 +2534,24 @@ export interface RemoveGroupMigrationProjectsLocationsGroupsRequest extends Remo
   group: string;
 }
 /** Request message for 'ResumeMigration' request. */
-export type ResumeMigrationRequest = DisksMigrationDisksTargetDefaults;
+export type ResumeMigrationRequest = ShuttingDownSourceVMStep;
 export interface ResumeMigrationProjectsLocationsSourcesMigratingVmsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The name of the MigratingVm. */
   migratingVm: string;
   /** Request body */
-  body?: DisksMigrationDisksTargetDefaults | undefined;
+  body?: ShuttingDownSourceVMStep | undefined;
 }
 /** Request message for 'RunDiskMigrationJobRequest' request. */
-export type RunDiskMigrationJobRequest = DisksMigrationDisksTargetDefaults;
+export type RunDiskMigrationJobRequest = ShuttingDownSourceVMStep;
 export interface RunProjectsLocationsSourcesDiskMigrationJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The name of the DiskMigrationJob. */
   name: string;
   /** Request body */
-  body?: DisksMigrationDisksTargetDefaults | undefined;
+  body?: ShuttingDownSourceVMStep | undefined;
 }
 export interface StartMigrationProjectsLocationsSourcesMigratingVmsRequest extends Omit<
   FinalizeMigrationRequest,
@@ -4423,9 +4423,9 @@ function __c5(j: number): any {
           __S(192, __c6, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            groupId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            groupId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4442,12 +4442,12 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
+          migrationTargetType: S.optional(S.String),
+          displayName: S.optional(S.String),
           name: S.optional(S.String),
           createTime: S.optional(S.String),
           description: S.optional(S.String),
-          migrationTargetType: S.optional(S.String),
-          displayName: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Group" });
   }
@@ -4460,9 +4460,9 @@ function __c7(j: number): any {
           __S(320, __c10, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             imageImportId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4485,100 +4485,100 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          machineType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MachineImageParametersOverrides" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           email: S.optional(S.String),
           scopes: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "ServiceAccount" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          machineType: S.optional(S.String),
+          enableIntegrityMonitoring: S.optional(S.Boolean),
+          secureBoot: S.optional(S.String),
+          enableVtpm: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "MachineImageParametersOverrides" });
-    case 2:
+      ).annotate({ identifier: "ShieldedInstanceConfig" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           licenseType: S.optional(S.String),
           generalize: S.optional(S.Boolean),
-          bootConversion: S.optional(S.String),
           adaptationModifiers: S.optional(__S(2147, __c67, 3)),
+          bootConversion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImageImportOsAdaptationParameters" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          enableVtpm: S.optional(S.Boolean),
-          enableIntegrityMonitoring: S.optional(S.Boolean),
-          secureBoot: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ShieldedInstanceConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          serviceAccount: S.optional(__S(288, __c9, 0)),
-          singleRegionStorage: S.optional(S.Boolean),
-          machineImageParametersOverrides: S.optional(__S(289, __c9, 1)),
-          networkInterfaces: S.optional(__S(2145, __c67, 1)),
-          labels: S.optional(__S(2048, __c64, 0)),
-          tags: S.optional(__S(2080, __c65, 0)),
-          additionalLicenses: S.optional(__S(2080, __c65, 0)),
-          description: S.optional(S.String),
-          osAdaptationParameters: S.optional(__S(290, __c9, 2)),
-          machineImageName: S.optional(S.String),
+          encryption: S.optional(__S(2112, __c66, 0)),
           targetProject: S.optional(S.String),
           skipOsAdaptation: S.optional(__S(2016, __c63, 0)),
-          shieldedInstanceConfig: S.optional(__S(291, __c9, 3)),
-          encryption: S.optional(__S(2112, __c66, 0)),
+          machineImageName: S.optional(S.String),
+          machineImageParametersOverrides: S.optional(__S(288, __c9, 0)),
+          serviceAccount: S.optional(__S(289, __c9, 1)),
+          tags: S.optional(__S(2080, __c65, 0)),
+          shieldedInstanceConfig: S.optional(__S(290, __c9, 2)),
+          singleRegionStorage: S.optional(S.Boolean),
+          additionalLicenses: S.optional(__S(2080, __c65, 0)),
+          labels: S.optional(__S(2048, __c64, 0)),
+          description: S.optional(S.String),
+          osAdaptationParameters: S.optional(__S(291, __c9, 3)),
+          networkInterfaces: S.optional(__S(2145, __c67, 1)),
         }),
       ).annotate({ identifier: "MachineImageTargetDetails" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          guestOsFeatures: S.optional(__S(2080, __c65, 0)),
+          startTime: S.optional(S.String),
+          creatingImage: S.optional(__S(2016, __c63, 0)),
+          initializing: S.optional(__S(2016, __c63, 0)),
+          loadingSourceFiles: S.optional(__S(2016, __c63, 0)),
+          adaptingOs: S.optional(__S(2016, __c63, 0)),
+          endTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataDiskImageImport" });
+      ).annotate({ identifier: "ImageImportStep" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          osAdaptationParameters: S.optional(__S(290, __c9, 2)),
-          singleRegionStorage: S.optional(S.Boolean),
-          targetProject: S.optional(S.String),
-          dataDiskImageImport: S.optional(__S(293, __c9, 5)),
-          familyName: S.optional(S.String),
-          encryption: S.optional(__S(2112, __c66, 0)),
-          additionalLicenses: S.optional(__S(2080, __c65, 0)),
-          labels: S.optional(__S(2048, __c64, 0)),
-          imageName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DiskImageTargetDetails" });
+      return S.Array(__S(293, __c9, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          loadingSourceFiles: S.optional(__S(2016, __c63, 0)),
-          initializing: S.optional(__S(2016, __c63, 0)),
-          startTime: S.optional(S.String),
-          adaptingOs: S.optional(__S(2016, __c63, 0)),
-          creatingImage: S.optional(__S(2016, __c63, 0)),
+          guestOsFeatures: S.optional(__S(2080, __c65, 0)),
         }),
-      ).annotate({ identifier: "ImageImportStep" });
+      ).annotate({ identifier: "DataDiskImageImport" });
     case 8:
-      return S.Array(__S(295, __c9, 7));
+      return S.suspend(() =>
+        S.Struct({
+          dataDiskImageImport: S.optional(__S(295, __c9, 7)),
+          osAdaptationParameters: S.optional(__S(291, __c9, 3)),
+          singleRegionStorage: S.optional(S.Boolean),
+          encryption: S.optional(__S(2112, __c66, 0)),
+          additionalLicenses: S.optional(__S(2080, __c65, 0)),
+          targetProject: S.optional(S.String),
+          description: S.optional(S.String),
+          imageName: S.optional(S.String),
+          labels: S.optional(__S(2048, __c64, 0)),
+          familyName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiskImageTargetDetails" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          warnings: S.optional(__S(2212, __c69, 4)),
-          machineImageTargetDetails: S.optional(__S(292, __c9, 4)),
-          createdResources: S.optional(__S(2080, __c65, 0)),
-          createTime: S.optional(S.String),
           cloudStorageUri: S.optional(S.String),
+          machineImageTargetDetails: S.optional(__S(292, __c9, 4)),
+          steps: S.optional(__S(294, __c9, 6)),
+          errors: S.optional(__S(256, __c8, 0)),
           name: S.optional(S.String),
-          diskImageTargetDetails: S.optional(__S(294, __c9, 6)),
           endTime: S.optional(S.String),
           state: S.optional(S.String),
-          steps: S.optional(__S(296, __c9, 8)),
-          errors: S.optional(__S(256, __c8, 0)),
+          createTime: S.optional(S.String),
+          diskImageTargetDetails: S.optional(__S(296, __c9, 8)),
+          warnings: S.optional(__S(2212, __c69, 4)),
+          createdResources: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "ImageImportJob" });
   }
@@ -4589,12 +4589,12 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cloudStorageUri: S.optional(S.String),
+          name: S.optional(S.String),
           createTime: S.optional(S.String),
-          machineImageTargetDefaults: S.optional(__S(292, __c9, 4)),
-          diskImageTargetDefaults: S.optional(__S(294, __c9, 6)),
           encryption: S.optional(__S(2112, __c66, 0)),
           recentImageImportJobs: S.optional(__S(352, __c11, 0)),
-          name: S.optional(S.String),
+          machineImageTargetDefaults: S.optional(__S(292, __c9, 4)),
+          diskImageTargetDefaults: S.optional(__S(296, __c9, 8)),
         }),
       ).annotate({ identifier: "ImageImport" });
   }
@@ -4613,8 +4613,8 @@ function __c12(j: number): any {
           __S(423, __c13, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             sourceId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -4632,75 +4632,75 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tenantId: S.optional(S.String),
           clientId: S.optional(S.String),
+          tenantId: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ClientSecretCredentials" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resourceGroupId: S.optional(S.String),
-          migrationResourcesUserTags: S.optional(__S(2048, __c64, 0)),
-          clientSecretCreds: S.optional(__S(416, __c13, 0)),
-          azureLocation: S.optional(S.String),
-          error: S.optional(__S(1441, __c45, 1)),
-          subscriptionId: S.optional(S.String),
           state: S.optional(S.String),
+          azureLocation: S.optional(S.String),
+          migrationResourcesUserTags: S.optional(__S(2048, __c64, 0)),
+          error: S.optional(__S(1441, __c45, 1)),
+          clientSecretCreds: S.optional(__S(416, __c13, 0)),
+          resourceGroupId: S.optional(S.String),
+          subscriptionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AzureSourceDetails" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          thumbprint: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          username: S.optional(S.String),
-          vcenterIp: S.optional(S.String),
-          resolvedVcenterHost: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VmwareSourceDetails" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          sessionToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           accessKeyId: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sessionToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           secretAccessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "AccessKeyCredentials" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "Tag" });
+    case 4:
+      return S.Array(__S(419, __c13, 3));
     case 5:
-      return S.Array(__S(420, __c13, 4));
+      return S.suspend(() =>
+        S.Struct({
+          awsRegion: S.optional(S.String),
+          inventorySecurityGroupNames: S.optional(__S(2080, __c65, 0)),
+          state: S.optional(S.String),
+          accessKeyCreds: S.optional(__S(418, __c13, 2)),
+          error: S.optional(__S(1441, __c45, 1)),
+          publicIp: S.optional(S.String),
+          inventoryTagList: S.optional(__S(420, __c13, 4)),
+          migrationResourcesUserTags: S.optional(__S(2048, __c64, 0)),
+        }),
+      ).annotate({ identifier: "AwsSourceDetails" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          migrationResourcesUserTags: S.optional(__S(2048, __c64, 0)),
-          inventorySecurityGroupNames: S.optional(__S(2080, __c65, 0)),
-          accessKeyCreds: S.optional(__S(419, __c13, 3)),
-          awsRegion: S.optional(S.String),
-          publicIp: S.optional(S.String),
-          error: S.optional(__S(1441, __c45, 1)),
-          inventoryTagList: S.optional(__S(421, __c13, 5)),
-          state: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          thumbprint: S.optional(S.String),
+          resolvedVcenterHost: S.optional(S.String),
+          vcenterIp: S.optional(S.String),
+          username: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AwsSourceDetails" });
+      ).annotate({ identifier: "VmwareSourceDetails" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          azure: S.optional(__S(417, __c13, 1)),
-          vmware: S.optional(__S(418, __c13, 2)),
-          description: S.optional(S.String),
-          labels: S.optional(__S(2048, __c64, 0)),
-          aws: S.optional(__S(422, __c13, 6)),
-          updateTime: S.optional(S.String),
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          azure: S.optional(__S(417, __c13, 1)),
+          labels: S.optional(__S(2048, __c64, 0)),
+          aws: S.optional(__S(421, __c13, 5)),
           encryption: S.optional(__S(2112, __c66, 0)),
+          name: S.optional(S.String),
+          vmware: S.optional(__S(422, __c13, 6)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Source" });
   }
@@ -4713,9 +4713,9 @@ function __c14(j: number): any {
           __S(483, __c15, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            datacenterConnectorId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            datacenterConnectorId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4732,46 +4732,46 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          critical: S.optional(S.Boolean),
-          uri: S.optional(S.String),
-          releaseNotesUri: S.optional(S.String),
+          error: S.optional(__S(1441, __c45, 1)),
           version: S.optional(S.String),
+          state: S.optional(S.String),
+          previousVersion: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ApplianceVersion" });
+      ).annotate({ identifier: "UpgradeStatus" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          newDeployableAppliance: S.optional(__S(480, __c15, 0)),
-          inPlaceUpdate: S.optional(__S(480, __c15, 0)),
+          critical: S.optional(S.Boolean),
+          releaseNotesUri: S.optional(S.String),
+          uri: S.optional(S.String),
+          version: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AvailableUpdates" });
+      ).annotate({ identifier: "ApplianceVersion" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          state: S.optional(S.String),
-          error: S.optional(__S(1441, __c45, 1)),
-          previousVersion: S.optional(S.String),
-          version: S.optional(S.String),
+          inPlaceUpdate: S.optional(__S(481, __c15, 1)),
+          newDeployableAppliance: S.optional(__S(481, __c15, 1)),
         }),
-      ).annotate({ identifier: "UpgradeStatus" });
+      ).annotate({ identifier: "AvailableUpdates" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
-          version: S.optional(S.String),
-          state: S.optional(S.String),
-          bucket: S.optional(S.String),
-          applianceSoftwareVersion: S.optional(S.String),
           name: S.optional(S.String),
-          availableVersions: S.optional(__S(481, __c15, 1)),
-          stateTime: S.optional(S.String),
-          upgradeStatus: S.optional(__S(482, __c15, 2)),
-          applianceInfrastructureVersion: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          registrationId: S.optional(S.String),
           error: S.optional(__S(1441, __c45, 1)),
+          upgradeStatus: S.optional(__S(480, __c15, 0)),
+          bucket: S.optional(S.String),
+          applianceInfrastructureVersion: S.optional(S.String),
+          state: S.optional(S.String),
+          applianceSoftwareVersion: S.optional(S.String),
+          version: S.optional(S.String),
           serviceAccount: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          availableVersions: S.optional(__S(482, __c15, 2)),
+          stateTime: S.optional(S.String),
+          registrationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatacenterConnector" });
   }
@@ -4785,8 +4785,8 @@ function __c16(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             diskMigrationJobId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4803,9 +4803,9 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          tags: S.optional(__S(2048, __c64, 0)),
           diskType: S.optional(S.String),
           volumeId: S.optional(S.String),
-          tags: S.optional(__S(2048, __c64, 0)),
           sizeGib: S.optional(S.String),
         }),
       ).annotate({ identifier: "AwsSourceDiskDetails" });
@@ -4816,29 +4816,29 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          diskType: S.optional(S.String),
           zone: S.optional(S.String),
-          replicaZones: S.optional(__S(2080, __c65, 0)),
           diskId: S.optional(S.String),
+          replicaZones: S.optional(__S(2080, __c65, 0)),
+          diskType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ComputeEngineDisk" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          labels: S.optional(__S(2048, __c64, 0)),
           encryption: S.optional(__S(2112, __c66, 0)),
           targetProject: S.optional(S.String),
           targetDisk: S.optional(__S(576, __c18, 0)),
-          labels: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "DiskMigrationJobTargetDetails" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          provisioningTargetDisk: S.optional(__S(2016, __c63, 0)),
-          endTime: S.optional(S.String),
-          creatingSourceDiskSnapshot: S.optional(__S(2016, __c63, 0)),
           copyingSourceDiskSnapshot: S.optional(__S(2016, __c63, 0)),
+          creatingSourceDiskSnapshot: S.optional(__S(2016, __c63, 0)),
+          provisioningTargetDisk: S.optional(__S(2016, __c63, 0)),
           startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DiskMigrationStep" });
     case 3:
@@ -4846,14 +4846,14 @@ function __c18(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          errors: S.optional(__S(256, __c8, 0)),
           name: S.optional(S.String),
-          targetDetails: S.optional(__S(577, __c18, 1)),
           updateTime: S.optional(S.String),
-          state: S.optional(S.String),
+          targetDetails: S.optional(__S(577, __c18, 1)),
           steps: S.optional(__S(579, __c18, 3)),
           awsSourceDiskDetails: S.optional(__S(544, __c17, 0)),
           createTime: S.optional(S.String),
-          errors: S.optional(__S(256, __c8, 0)),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "DiskMigrationJob" });
   }
@@ -4866,8 +4866,8 @@ function __c19(j: number): any {
           __S(1975, __c61, 23),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            migratingVmId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            migratingVmId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4888,9 +4888,9 @@ function __c20(j: number): any {
           __S(1986, __c62, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             cloneJobId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4911,8 +4911,8 @@ function __c21(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            cutoverJobId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            cutoverJobId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4933,8 +4933,8 @@ function __c22(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             utilizationReportId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4951,18 +4951,18 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          diskCount: S.optional(S.Number),
-          vmId: S.optional(S.String),
-          uuid: S.optional(S.String),
-          powerState: S.optional(S.String),
+          committedStorageMb: S.optional(S.String),
           cpuCount: S.optional(S.Number),
           guestDescription: S.optional(S.String),
+          powerState: S.optional(S.String),
           datacenterDescription: S.optional(S.String),
-          committedStorageMb: S.optional(S.String),
-          displayName: S.optional(S.String),
-          architecture: S.optional(S.String),
-          bootOption: S.optional(S.String),
           memoryMb: S.optional(S.Number),
+          bootOption: S.optional(S.String),
+          displayName: S.optional(S.String),
+          vmId: S.optional(S.String),
+          uuid: S.optional(S.String),
+          diskCount: S.optional(S.Number),
+          architecture: S.optional(S.String),
           datacenterId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareVmDetails" });
@@ -4974,21 +4974,21 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           diskIoRateMaxKbps: S.optional(S.String),
-          diskIoRateAverageKbps: S.optional(S.String),
-          cpuAveragePercent: S.optional(S.Number),
-          cpuMaxPercent: S.optional(S.Number),
-          memoryMaxPercent: S.optional(S.Number),
           memoryAveragePercent: S.optional(S.Number),
+          diskIoRateAverageKbps: S.optional(S.String),
+          cpuMaxPercent: S.optional(S.Number),
           networkThroughputMaxKbps: S.optional(S.String),
           networkThroughputAverageKbps: S.optional(S.String),
+          cpuAveragePercent: S.optional(S.Number),
+          memoryMaxPercent: S.optional(S.Number),
         }),
       ).annotate({ identifier: "VmUtilizationMetrics" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          utilization: S.optional(__S(768, __c24, 0)),
           vmwareVmDetails: S.optional(__S(736, __c23, 0)),
           vmId: S.optional(S.String),
+          utilization: S.optional(__S(768, __c24, 0)),
         }),
       ).annotate({ identifier: "VmUtilizationInfo" });
     case 2:
@@ -4996,16 +4996,16 @@ function __c24(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          timeFrame: S.optional(S.String),
-          state: S.optional(S.String),
-          vmCount: S.optional(S.Number),
-          frameEndTime: S.optional(S.String),
-          vms: S.optional(__S(770, __c24, 2)),
           error: S.optional(__S(1441, __c45, 1)),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
+          frameEndTime: S.optional(S.String),
           stateTime: S.optional(S.String),
+          state: S.optional(S.String),
+          timeFrame: S.optional(S.String),
+          displayName: S.optional(S.String),
+          vmCount: S.optional(S.Number),
+          vms: S.optional(__S(770, __c24, 2)),
         }),
       ).annotate({ identifier: "UtilizationReport" });
   }
@@ -5019,8 +5019,8 @@ function __c25(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             targetProjectId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5037,10 +5037,10 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
           description: S.optional(S.String),
           project: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetProject" });
@@ -5105,8 +5105,8 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5175,8 +5175,8 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5230,8 +5230,8 @@ function __c37(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           source: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           forceRefresh: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5242,69 +5242,60 @@ function __c37(j: number): any {
         ),
       ).annotate({ identifier: "FetchInventoryProjectsLocationsSourcesRequest" });
     case 1:
+      return S.Array(__S(736, __c23, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
+          details: S.optional(__S(1185, __c37, 1)),
         }),
-      ).annotate({ identifier: "AwsSecurityGroup" });
-    case 2:
-      return S.Array(__S(1185, __c37, 1));
+      ).annotate({ identifier: "VmwareVmsDetails" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          virtualizationType: S.optional(S.String),
-          tags: S.optional(__S(2048, __c64, 0)),
-          powerState: S.optional(S.String),
-          cpuCount: S.optional(S.Number),
-          committedStorageMb: S.optional(S.String),
-          zone: S.optional(S.String),
-          securityGroups: S.optional(__S(1186, __c37, 2)),
-          vpcId: S.optional(S.String),
-          displayName: S.optional(S.String),
-          vcpuCount: S.optional(S.Number),
-          vmId: S.optional(S.String),
-          memoryMb: S.optional(S.Number),
-          osDescription: S.optional(S.String),
-          architecture: S.optional(S.String),
-          instanceType: S.optional(S.String),
-          sourceDescription: S.optional(S.String),
-          sourceId: S.optional(S.String),
-          bootOption: S.optional(S.String),
-          diskCount: S.optional(S.Number),
+          name: S.optional(S.String),
+          id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AwsVmDetails" });
+      ).annotate({ identifier: "AwsSecurityGroup" });
     case 4:
       return S.Array(__S(1187, __c37, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(1188, __c37, 4)),
+          instanceType: S.optional(S.String),
+          vmId: S.optional(S.String),
+          displayName: S.optional(S.String),
+          osDescription: S.optional(S.String),
+          bootOption: S.optional(S.String),
+          memoryMb: S.optional(S.Number),
+          sourceId: S.optional(S.String),
+          tags: S.optional(__S(2048, __c64, 0)),
+          powerState: S.optional(S.String),
+          cpuCount: S.optional(S.Number),
+          sourceDescription: S.optional(S.String),
+          diskCount: S.optional(S.Number),
+          architecture: S.optional(S.String),
+          committedStorageMb: S.optional(S.String),
+          vpcId: S.optional(S.String),
+          vcpuCount: S.optional(S.Number),
+          securityGroups: S.optional(__S(1188, __c37, 4)),
+          virtualizationType: S.optional(S.String),
+          zone: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AwsVmsDetails" });
+      ).annotate({ identifier: "AwsVmDetails" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          sizeGb: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "OSDisk" });
+      return S.Array(__S(1189, __c37, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          publisher: S.optional(S.String),
-          plan: S.optional(S.String),
-          offer: S.optional(S.String),
-          type: S.optional(S.String),
+          details: S.optional(__S(1190, __c37, 6)),
         }),
-      ).annotate({ identifier: "OSDescription" });
+      ).annotate({ identifier: "AwsVmsDetails" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           lun: S.optional(S.Number),
-          sizeGb: S.optional(S.Number),
           name: S.optional(S.String),
+          sizeGb: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Disk" });
     case 9:
@@ -5312,45 +5303,54 @@ function __c37(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          osDisk: S.optional(__S(1190, __c37, 6)),
-          architecture: S.optional(S.String),
-          osDescription: S.optional(__S(1191, __c37, 7)),
-          cpuCount: S.optional(S.Number),
-          computerName: S.optional(S.String),
-          bootOption: S.optional(S.String),
-          memoryMb: S.optional(S.Number),
-          committedStorageMb: S.optional(S.String),
-          disks: S.optional(__S(1193, __c37, 9)),
-          diskCount: S.optional(S.Number),
-          vmId: S.optional(S.String),
-          powerState: S.optional(S.String),
-          tags: S.optional(__S(2048, __c64, 0)),
-          vmSize: S.optional(S.String),
+          name: S.optional(S.String),
+          sizeGb: S.optional(S.Number),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AzureVmDetails" });
+      ).annotate({ identifier: "OSDisk" });
     case 11:
-      return S.Array(__S(1194, __c37, 10));
+      return S.suspend(() =>
+        S.Struct({
+          plan: S.optional(S.String),
+          publisher: S.optional(S.String),
+          type: S.optional(S.String),
+          offer: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OSDescription" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(1195, __c37, 11)),
+          tags: S.optional(__S(2048, __c64, 0)),
+          disks: S.optional(__S(1193, __c37, 9)),
+          vmSize: S.optional(S.String),
+          memoryMb: S.optional(S.Number),
+          vmId: S.optional(S.String),
+          diskCount: S.optional(S.Number),
+          committedStorageMb: S.optional(S.String),
+          cpuCount: S.optional(S.Number),
+          osDisk: S.optional(__S(1194, __c37, 10)),
+          powerState: S.optional(S.String),
+          computerName: S.optional(S.String),
+          osDescription: S.optional(__S(1195, __c37, 11)),
+          architecture: S.optional(S.String),
+          bootOption: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AzureVmsDetails" });
+      ).annotate({ identifier: "AzureVmDetails" });
     case 13:
-      return S.Array(__S(736, __c23, 0));
+      return S.Array(__S(1196, __c37, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           details: S.optional(__S(1197, __c37, 13)),
         }),
-      ).annotate({ identifier: "VmwareVmsDetails" });
+      ).annotate({ identifier: "AzureVmsDetails" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          awsVms: S.optional(__S(1189, __c37, 5)),
-          azureVms: S.optional(__S(1196, __c37, 12)),
-          vmwareVms: S.optional(__S(1198, __c37, 14)),
           nextPageToken: S.optional(S.String),
+          vmwareVms: S.optional(__S(1186, __c37, 2)),
+          awsVms: S.optional(__S(1191, __c37, 7)),
+          azureVms: S.optional(__S(1198, __c37, 14)),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "FetchInventoryResponse" });
@@ -5362,11 +5362,11 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          forceRefresh: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          source: S.String.pipe(T.Label()),
           type: S.optional(S.String.pipe(T.Query())),
+          forceRefresh: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5386,8 +5386,8 @@ function __c38(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           resources: S.optional(__S(1218, __c38, 2)),
+          nextPageToken: S.optional(S.String),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "FetchStorageInventoryResponse" });
@@ -5435,11 +5435,11 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(1408, __c44, 0)),
           name: S.optional(S.String),
           locationId: S.optional(S.String),
-          displayName: S.optional(S.String),
+          metadata: S.optional(__S(1408, __c44, 0)),
           labels: S.optional(__S(2048, __c64, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -5495,8 +5495,8 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          details: S.optional(__S(1440, __c45, 0)),
           code: S.optional(S.Number),
+          details: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -5506,10 +5506,10 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          metadata: S.optional(__S(1408, __c44, 0)),
           error: S.optional(__S(1441, __c45, 1)),
           response: S.optional(__S(1408, __c44, 0)),
-          metadata: S.optional(__S(1408, __c44, 0)),
+          name: S.optional(S.String),
           done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
@@ -5703,8 +5703,8 @@ function __c58(j: number): any {
         S.Struct({
           requestId: S.optional(S.String),
           migratingVmId: S.optional(S.String),
-          migratingVm: S.optional(__S(1975, __c61, 23)),
           parent: S.optional(S.String),
+          migratingVm: S.optional(__S(1975, __c61, 23)),
         }),
       ).annotate({ identifier: "CreateMigratingVmRequest" });
     case 1:
@@ -5712,8 +5712,8 @@ function __c58(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(1857, __c58, 1)),
           requestId: S.optional(S.String),
+          requests: S.optional(__S(1857, __c58, 1)),
         }),
       ).annotate({ identifier: "BatchCreateMigratingVmsRequest" });
     case 3:
@@ -5751,70 +5751,20 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deviceName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VmAttachmentDetails" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          diskName: S.optional(S.String),
-          diskType: S.optional(S.String),
-          additionalLabels: S.optional(__S(2048, __c64, 0)),
-          encryption: S.optional(__S(2112, __c66, 0)),
-          vmAttachmentDetails: S.optional(__S(1952, __c61, 0)),
-          sourceDiskNumber: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "PersistentDiskDefaults" });
-    case 2:
-      return S.Array(__S(1953, __c61, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          diskReplicaZones: S.optional(__S(2080, __c65, 0)),
-          enableVtpm: S.optional(S.Boolean),
-          networkInterfaces: S.optional(__S(2145, __c67, 1)),
-          diskType: S.optional(S.String),
-          labels: S.optional(__S(2048, __c64, 0)),
-          metadata: S.optional(__S(2048, __c64, 0)),
-          zone: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          vmName: S.optional(S.String),
-          hostname: S.optional(S.String),
-          bootConversion: S.optional(S.String),
-          licenseType: S.optional(S.String),
-          encryption: S.optional(__S(2112, __c66, 0)),
-          targetProject: S.optional(S.String),
-          storagePool: S.optional(S.String),
-          bootOption: S.optional(S.String),
-          secureBoot: S.optional(S.Boolean),
-          adaptationModifiers: S.optional(__S(2147, __c67, 3)),
-          enableIntegrityMonitoring: S.optional(S.Boolean),
-          appliedLicense: S.optional(__S(2176, __c68, 0)),
-          networkTags: S.optional(__S(2080, __c65, 0)),
-          machineTypeSeries: S.optional(S.String),
-          disks: S.optional(__S(1954, __c61, 2)),
-          additionalLicenses: S.optional(__S(2080, __c65, 0)),
-          computeScheduling: S.optional(__S(2179, __c68, 3)),
-          machineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ComputeEngineTargetDefaults" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          idleDuration: S.optional(S.String),
           skipOsAdaptation: S.optional(S.Boolean),
+          idleDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "SchedulePolicy" });
-    case 5:
+    case 1:
       return S.Array(S.String);
-    case 6:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          osCapabilities: S.optional(__S(1957, __c61, 5)),
+          osCapabilities: S.optional(__S(1953, __c61, 1)),
           lastOsCapabilitiesUpdateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmCapabilities" });
-    case 7:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           diskNumber: S.optional(S.Number),
@@ -5822,100 +5772,33 @@ function __c61(j: number): any {
           sizeGb: S.optional(S.String),
         }),
       ).annotate({ identifier: "AzureDiskDetails" });
-    case 8:
-      return S.Array(__S(1959, __c61, 7));
-    case 9:
+    case 4:
+      return S.Array(__S(1955, __c61, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
+          vmCapabilitiesInfo: S.optional(__S(1954, __c61, 2)),
           committedStorageBytes: S.optional(S.String),
-          architecture: S.optional(S.String),
-          vmCapabilitiesInfo: S.optional(__S(1958, __c61, 6)),
-          disks: S.optional(__S(1960, __c61, 8)),
           firmware: S.optional(S.String),
+          architecture: S.optional(S.String),
+          disks: S.optional(__S(1956, __c61, 4)),
         }),
       ).annotate({ identifier: "AzureSourceVmDetails" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          sourceImage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DiskImageDefaults" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          image: S.optional(__S(1962, __c61, 10)),
-          diskName: S.optional(S.String),
-          diskType: S.optional(S.String),
-          encryption: S.optional(__S(2112, __c66, 0)),
-          deviceName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BootDiskDefaults" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          bootDiskDefaults: S.optional(__S(1963, __c61, 11)),
-          additionalLicenses: S.optional(__S(2080, __c65, 0)),
-          networkTags: S.optional(__S(2080, __c65, 0)),
-          secureBoot: S.optional(S.Boolean),
-          networkInterfaces: S.optional(__S(2145, __c67, 1)),
-          serviceAccount: S.optional(S.String),
-          encryption: S.optional(__S(2112, __c66, 0)),
-          enableVtpm: S.optional(S.Boolean),
-          labels: S.optional(__S(2048, __c64, 0)),
-          machineTypeSeries: S.optional(S.String),
-          vmName: S.optional(S.String),
-          machineType: S.optional(S.String),
-          metadata: S.optional(__S(2048, __c64, 0)),
-          hostname: S.optional(S.String),
-          computeScheduling: S.optional(__S(2179, __c68, 3)),
-          enableIntegrityMonitoring: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DisksMigrationVmTargetDefaults" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          disksTargetDefaults: S.optional(__S(2016, __c63, 0)),
-          zone: S.optional(S.String),
-          vmTargetDefaults: S.optional(__S(1964, __c61, 12)),
-          disks: S.optional(__S(1954, __c61, 2)),
-          targetProject: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ComputeEngineDisksTargetDefaults" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          diskNumber: S.optional(S.Number),
-          volumeId: S.optional(S.String),
-          sizeGb: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AwsDiskDetails" });
-    case 15:
-      return S.Array(__S(1966, __c61, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          firmware: S.optional(S.String),
-          disks: S.optional(__S(1967, __c61, 15)),
-          committedStorageBytes: S.optional(S.String),
-          architecture: S.optional(S.String),
-          vmCapabilitiesInfo: S.optional(__S(1958, __c61, 6)),
-        }),
-      ).annotate({ identifier: "AwsSourceVmDetails" });
-    case 17:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           extensionCount: S.optional(S.Number),
-          expireTime: S.optional(S.String),
           extendable: S.optional(S.Boolean),
+          expireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expiration" });
-    case 18:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          lastSyncTime: S.optional(S.String),
+          estimatedCutoverJobDuration: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ReplicationSync" });
-    case 19:
+      ).annotate({ identifier: "CutoverForecast" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           sizeGb: S.optional(S.String),
@@ -5923,51 +5806,168 @@ function __c61(j: number): any {
           diskNumber: S.optional(S.Number),
         }),
       ).annotate({ identifier: "VmwareDiskDetails" });
-    case 20:
-      return S.Array(__S(1971, __c61, 19));
-    case 21:
+    case 9:
+      return S.Array(__S(1960, __c61, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          committedStorageBytes: S.optional(S.String),
-          disks: S.optional(__S(1972, __c61, 20)),
-          vmCapabilitiesInfo: S.optional(__S(1958, __c61, 6)),
+          disks: S.optional(__S(1961, __c61, 9)),
+          vmCapabilitiesInfo: S.optional(__S(1954, __c61, 2)),
           firmware: S.optional(S.String),
           architecture: S.optional(S.String),
+          committedStorageBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareSourceVmDetails" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          lastSyncTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReplicationSync" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          deviceName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VmAttachmentDetails" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          sourceDiskNumber: S.optional(S.Number),
+          diskType: S.optional(S.String),
+          additionalLabels: S.optional(__S(2048, __c64, 0)),
+          diskName: S.optional(S.String),
+          encryption: S.optional(__S(2112, __c66, 0)),
+          vmAttachmentDetails: S.optional(__S(1964, __c61, 12)),
+        }),
+      ).annotate({ identifier: "PersistentDiskDefaults" });
+    case 14:
+      return S.Array(__S(1965, __c61, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          networkTags: S.optional(__S(2080, __c65, 0)),
+          labels: S.optional(__S(2048, __c64, 0)),
+          licenseType: S.optional(S.String),
+          enableVtpm: S.optional(S.Boolean),
+          hostname: S.optional(S.String),
+          appliedLicense: S.optional(__S(2180, __c68, 4)),
+          bootOption: S.optional(S.String),
+          encryption: S.optional(__S(2112, __c66, 0)),
+          secureBoot: S.optional(S.Boolean),
+          computeScheduling: S.optional(__S(2183, __c68, 7)),
+          zone: S.optional(S.String),
+          machineType: S.optional(S.String),
+          storagePool: S.optional(S.String),
+          targetProject: S.optional(S.String),
+          machineTypeSeries: S.optional(S.String),
+          additionalLicenses: S.optional(__S(2080, __c65, 0)),
+          adaptationModifiers: S.optional(__S(2147, __c67, 3)),
+          diskType: S.optional(S.String),
+          networkInterfaces: S.optional(__S(2145, __c67, 1)),
+          disks: S.optional(__S(1966, __c61, 14)),
+          vmName: S.optional(S.String),
+          enableIntegrityMonitoring: S.optional(S.Boolean),
+          diskReplicaZones: S.optional(__S(2080, __c65, 0)),
+          metadata: S.optional(__S(2048, __c64, 0)),
+          serviceAccount: S.optional(S.String),
+          bootConversion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ComputeEngineTargetDefaults" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          sourceImage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiskImageDefaults" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          diskType: S.optional(S.String),
+          deviceName: S.optional(S.String),
+          image: S.optional(__S(1968, __c61, 16)),
+          encryption: S.optional(__S(2112, __c66, 0)),
+          diskName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BootDiskDefaults" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccount: S.optional(S.String),
+          enableVtpm: S.optional(S.Boolean),
+          enableIntegrityMonitoring: S.optional(S.Boolean),
+          additionalLicenses: S.optional(__S(2080, __c65, 0)),
+          machineTypeSeries: S.optional(S.String),
+          hostname: S.optional(S.String),
+          bootDiskDefaults: S.optional(__S(1969, __c61, 17)),
+          vmName: S.optional(S.String),
+          networkInterfaces: S.optional(__S(2145, __c67, 1)),
+          labels: S.optional(__S(2048, __c64, 0)),
+          machineType: S.optional(S.String),
+          secureBoot: S.optional(S.Boolean),
+          metadata: S.optional(__S(2048, __c64, 0)),
+          computeScheduling: S.optional(__S(2183, __c68, 7)),
+          encryption: S.optional(__S(2112, __c66, 0)),
+          networkTags: S.optional(__S(2080, __c65, 0)),
+        }),
+      ).annotate({ identifier: "DisksMigrationVmTargetDefaults" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          disksTargetDefaults: S.optional(__S(2016, __c63, 0)),
+          targetProject: S.optional(S.String),
+          vmTargetDefaults: S.optional(__S(1970, __c61, 18)),
+          disks: S.optional(__S(1966, __c61, 14)),
+          zone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ComputeEngineDisksTargetDefaults" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          diskNumber: S.optional(S.Number),
+          volumeId: S.optional(S.String),
+          sizeGb: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AwsDiskDetails" });
+    case 21:
+      return S.Array(__S(1972, __c61, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          estimatedCutoverJobDuration: S.optional(S.String),
+          architecture: S.optional(S.String),
+          committedStorageBytes: S.optional(S.String),
+          firmware: S.optional(S.String),
+          disks: S.optional(__S(1973, __c61, 21)),
+          vmCapabilitiesInfo: S.optional(__S(1954, __c61, 2)),
         }),
-      ).annotate({ identifier: "CutoverForecast" });
+      ).annotate({ identifier: "AwsSourceVmDetails" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          computeEngineTargetDefaults: S.optional(__S(1955, __c61, 3)),
-          policy: S.optional(__S(1956, __c61, 4)),
-          azureSourceVmDetails: S.optional(__S(1961, __c61, 9)),
-          labels: S.optional(__S(2048, __c64, 0)),
-          computeEngineDisksTargetDefaults: S.optional(__S(1965, __c61, 13)),
-          sourceVmId: S.optional(S.String),
-          name: S.optional(S.String),
+          policy: S.optional(__S(1952, __c61, 0)),
+          azureSourceVmDetails: S.optional(__S(1957, __c61, 5)),
           description: S.optional(S.String),
-          displayName: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          recentCloneJobs: S.optional(__S(1888, __c59, 0)),
-          stateTime: S.optional(S.String),
-          awsSourceVmDetails: S.optional(__S(1968, __c61, 16)),
-          expiration: S.optional(__S(1969, __c61, 17)),
-          recentCutoverJobs: S.optional(__S(1920, __c60, 0)),
-          group: S.optional(S.String),
-          lastSync: S.optional(__S(1970, __c61, 18)),
-          currentSyncInfo: S.optional(__S(2243, __c70, 3)),
-          lastReplicationCycle: S.optional(__S(2243, __c70, 3)),
-          vmwareSourceVmDetails: S.optional(__S(1973, __c61, 21)),
           createTime: S.optional(S.String),
+          expiration: S.optional(__S(1958, __c61, 6)),
+          cutoverForecast: S.optional(__S(1959, __c61, 7)),
+          recentCutoverJobs: S.optional(__S(1920, __c60, 0)),
+          vmwareSourceVmDetails: S.optional(__S(1962, __c61, 10)),
+          recentCloneJobs: S.optional(__S(1888, __c59, 0)),
+          lastSync: S.optional(__S(1963, __c61, 11)),
+          lastReplicationCycle: S.optional(__S(2243, __c70, 3)),
+          labels: S.optional(__S(2048, __c64, 0)),
+          computeEngineTargetDefaults: S.optional(__S(1967, __c61, 15)),
           error: S.optional(__S(1441, __c45, 1)),
-          cutoverForecast: S.optional(__S(1974, __c61, 22)),
+          name: S.optional(S.String),
+          sourceVmId: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          computeEngineDisksTargetDefaults: S.optional(__S(1971, __c61, 19)),
+          awsSourceVmDetails: S.optional(__S(1974, __c61, 22)),
+          state: S.optional(S.String),
+          group: S.optional(S.String),
+          stateTime: S.optional(S.String),
+          currentSyncInfo: S.optional(__S(2243, __c70, 3)),
         }),
       ).annotate({ identifier: "MigratingVm" });
   }
@@ -5978,10 +5978,10 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endTime: S.optional(S.String),
-          instantiatingMigratedVm: S.optional(__S(2016, __c63, 0)),
           startTime: S.optional(S.String),
-          adaptingOs: S.optional(__S(2016, __c63, 0)),
+          instantiatingMigratedVm: S.optional(__S(2016, __c63, 0)),
           preparingVmDisks: S.optional(__S(2016, __c63, 0)),
+          adaptingOs: S.optional(__S(2016, __c63, 0)),
         }),
       ).annotate({ identifier: "CloneStep" });
     case 1:
@@ -5989,14 +5989,14 @@ function __c62(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          stateTime: S.optional(S.String),
-          state: S.optional(S.String),
-          steps: S.optional(__S(1985, __c62, 1)),
-          computeEngineTargetDetails: S.optional(__S(2180, __c68, 4)),
           createTime: S.optional(S.String),
-          name: S.optional(S.String),
+          state: S.optional(S.String),
+          computeEngineDisksTargetDetails: S.optional(__S(2179, __c68, 3)),
+          steps: S.optional(__S(1985, __c62, 1)),
           error: S.optional(__S(1441, __c45, 1)),
-          computeEngineDisksTargetDetails: S.optional(__S(2184, __c68, 8)),
+          stateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          computeEngineTargetDetails: S.optional(__S(2184, __c68, 8)),
           endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloneJob" });
@@ -6005,9 +6005,7 @@ function __c62(j: number): any {
 function __c63(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "DisksMigrationDisksTargetDefaults",
-      });
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "ShuttingDownSourceVMStep" });
   }
 }
 function __c64(j: number): any {
@@ -6038,10 +6036,10 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           internalIp: S.optional(S.String),
-          networkTier: S.optional(S.String),
-          network: S.optional(S.String),
           externalIp: S.optional(S.String),
+          network: S.optional(S.String),
           subnetwork: S.optional(S.String),
+          networkTier: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkInterface" });
     case 1:
@@ -6062,11 +6060,34 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          osLicense: S.optional(S.String),
+          diskUri: S.optional(S.String),
+          sourceDiskNumber: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "PersistentDisk" });
+    case 1:
+      return S.Array(__S(2176, __c68, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          vmUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DisksMigrationVmTargetDetails" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          disksTargetDetails: S.optional(__S(2016, __c63, 0)),
+          disks: S.optional(__S(2177, __c68, 1)),
+          vmTargetDetails: S.optional(__S(2178, __c68, 2)),
+        }),
+      ).annotate({ identifier: "ComputeEngineDisksTargetDetails" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           type: S.optional(S.String),
+          osLicense: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppliedLicense" });
-    case 1:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
@@ -6074,70 +6095,47 @@ function __c68(j: number): any {
           values: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "SchedulingNodeAffinity" });
-    case 2:
-      return S.Array(__S(2177, __c68, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          restartType: S.optional(S.String),
-          minNodeCpus: S.optional(S.Number),
-          onHostMaintenance: S.optional(S.String),
-          nodeAffinities: S.optional(__S(2178, __c68, 2)),
-        }),
-      ).annotate({ identifier: "ComputeScheduling" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          enableIntegrityMonitoring: S.optional(S.Boolean),
-          secureBoot: S.optional(S.Boolean),
-          bootOption: S.optional(S.String),
-          bootConversion: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          encryption: S.optional(__S(2112, __c66, 0)),
-          diskType: S.optional(S.String),
-          networkTags: S.optional(__S(2080, __c65, 0)),
-          hostname: S.optional(S.String),
-          metadata: S.optional(__S(2048, __c64, 0)),
-          enableVtpm: S.optional(S.Boolean),
-          networkInterfaces: S.optional(__S(2145, __c67, 1)),
-          machineType: S.optional(S.String),
-          machineTypeSeries: S.optional(S.String),
-          zone: S.optional(S.String),
-          diskReplicaZones: S.optional(__S(2080, __c65, 0)),
-          computeScheduling: S.optional(__S(2179, __c68, 3)),
-          licenseType: S.optional(S.String),
-          additionalLicenses: S.optional(__S(2080, __c65, 0)),
-          storagePool: S.optional(S.String),
-          project: S.optional(S.String),
-          appliedLicense: S.optional(__S(2176, __c68, 0)),
-          adaptationModifiers: S.optional(__S(2147, __c67, 3)),
-          vmName: S.optional(S.String),
-          labels: S.optional(__S(2048, __c64, 0)),
-        }),
-      ).annotate({ identifier: "ComputeEngineTargetDetails" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          diskUri: S.optional(S.String),
-          sourceDiskNumber: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "PersistentDisk" });
     case 6:
       return S.Array(__S(2181, __c68, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          vmUri: S.optional(S.String),
+          nodeAffinities: S.optional(__S(2182, __c68, 6)),
+          onHostMaintenance: S.optional(S.String),
+          restartType: S.optional(S.String),
+          minNodeCpus: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DisksMigrationVmTargetDetails" });
+      ).annotate({ identifier: "ComputeScheduling" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          disksTargetDetails: S.optional(__S(2016, __c63, 0)),
-          disks: S.optional(__S(2182, __c68, 6)),
-          vmTargetDetails: S.optional(__S(2183, __c68, 7)),
+          networkInterfaces: S.optional(__S(2145, __c67, 1)),
+          networkTags: S.optional(__S(2080, __c65, 0)),
+          diskType: S.optional(S.String),
+          labels: S.optional(__S(2048, __c64, 0)),
+          licenseType: S.optional(S.String),
+          metadata: S.optional(__S(2048, __c64, 0)),
+          bootOption: S.optional(S.String),
+          enableVtpm: S.optional(S.Boolean),
+          adaptationModifiers: S.optional(__S(2147, __c67, 3)),
+          zone: S.optional(S.String),
+          enableIntegrityMonitoring: S.optional(S.Boolean),
+          secureBoot: S.optional(S.Boolean),
+          encryption: S.optional(__S(2112, __c66, 0)),
+          additionalLicenses: S.optional(__S(2080, __c65, 0)),
+          project: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
+          bootConversion: S.optional(S.String),
+          machineTypeSeries: S.optional(S.String),
+          storagePool: S.optional(S.String),
+          machineType: S.optional(S.String),
+          appliedLicense: S.optional(__S(2180, __c68, 4)),
+          computeScheduling: S.optional(__S(2183, __c68, 7)),
+          vmName: S.optional(S.String),
+          diskReplicaZones: S.optional(__S(2080, __c65, 0)),
+          hostname: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ComputeEngineDisksTargetDetails" });
+      ).annotate({ identifier: "ComputeEngineTargetDetails" });
   }
 }
 function __c69(j: number): any {
@@ -6145,8 +6143,8 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
           locale: S.optional(S.String),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "LocalizedMessage" });
     case 1:
@@ -6161,11 +6159,11 @@ function __c69(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          actionItem: S.optional(__S(2208, __c69, 0)),
           code: S.optional(S.String),
           warningMessage: S.optional(__S(2208, __c69, 0)),
-          warningTime: S.optional(S.String),
           helpLinks: S.optional(__S(2210, __c69, 2)),
+          actionItem: S.optional(__S(2208, __c69, 0)),
+          warningTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "MigrationWarning" });
     case 4:
@@ -6178,16 +6176,16 @@ function __c70(j: number): any {
       return S.suspend(() =>
         S.Struct({
           lastTwoMinutesAverageBytesPerSecond: S.optional(S.String),
-          lastThirtyMinutesAverageBytesPerSecond: S.optional(S.String),
           totalBytes: S.optional(S.String),
           replicatedBytes: S.optional(S.String),
+          lastThirtyMinutesAverageBytesPerSecond: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReplicatingStep" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          postProcessing: S.optional(__S(2016, __c63, 0)),
           startTime: S.optional(S.String),
+          postProcessing: S.optional(__S(2016, __c63, 0)),
           initializingReplication: S.optional(__S(2016, __c63, 0)),
           endTime: S.optional(S.String),
           replicating: S.optional(__S(2240, __c70, 0)),
@@ -6198,16 +6196,16 @@ function __c70(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          steps: S.optional(__S(2242, __c70, 2)),
-          state: S.optional(S.String),
           name: S.optional(S.String),
-          endTime: S.optional(S.String),
           totalPauseDuration: S.optional(S.String),
-          startTime: S.optional(S.String),
-          warnings: S.optional(__S(2212, __c69, 4)),
           error: S.optional(__S(1441, __c45, 1)),
+          steps: S.optional(__S(2242, __c70, 2)),
           progressPercent: S.optional(S.Number),
+          warnings: S.optional(__S(2212, __c69, 4)),
+          startTime: S.optional(S.String),
           cycleNumber: S.optional(S.Number),
+          endTime: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReplicationCycle" });
   }
@@ -6217,13 +6215,13 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          previousReplicationCycle: S.optional(__S(2243, __c70, 3)),
-          startTime: S.optional(S.String),
-          instantiatingMigratedVm: S.optional(__S(2016, __c63, 0)),
-          preparingVmDisks: S.optional(__S(2016, __c63, 0)),
-          finalSync: S.optional(__S(2243, __c70, 3)),
           shuttingDownSourceVm: S.optional(__S(2016, __c63, 0)),
+          preparingVmDisks: S.optional(__S(2016, __c63, 0)),
           endTime: S.optional(S.String),
+          finalSync: S.optional(__S(2243, __c70, 3)),
+          startTime: S.optional(S.String),
+          previousReplicationCycle: S.optional(__S(2243, __c70, 3)),
+          instantiatingMigratedVm: S.optional(__S(2016, __c63, 0)),
         }),
       ).annotate({ identifier: "CutoverStep" });
     case 1:
@@ -6231,17 +6229,17 @@ function __c71(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          progressPercent: S.optional(S.Number),
-          error: S.optional(__S(1441, __c45, 1)),
-          computeEngineTargetDetails: S.optional(__S(2180, __c68, 4)),
-          computeEngineDisksTargetDetails: S.optional(__S(2184, __c68, 8)),
-          name: S.optional(S.String),
-          stateMessage: S.optional(S.String),
-          stateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
           state: S.optional(S.String),
+          createTime: S.optional(S.String),
           steps: S.optional(__S(2273, __c71, 1)),
+          computeEngineDisksTargetDetails: S.optional(__S(2179, __c68, 3)),
+          error: S.optional(__S(1441, __c45, 1)),
+          stateTime: S.optional(S.String),
+          stateMessage: S.optional(S.String),
+          progressPercent: S.optional(S.Number),
+          name: S.optional(S.String),
           endTime: S.optional(S.String),
+          computeEngineTargetDetails: S.optional(__S(2184, __c68, 8)),
         }),
       ).annotate({ identifier: "CutoverJob" });
   }
@@ -6287,11 +6285,11 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6317,10 +6315,10 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6335,8 +6333,8 @@ function __c75(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(2080, __c65, 0)),
+          nextPageToken: S.optional(S.String),
           groups: S.optional(__S(2401, __c75, 1)),
         }),
       ).annotate({ identifier: "ListGroupsResponse" });
@@ -6349,10 +6347,10 @@ function __c76(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6366,9 +6364,9 @@ function __c76(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          imageImports: S.optional(__S(2433, __c76, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(2080, __c65, 0)),
-          imageImports: S.optional(__S(2433, __c76, 1)),
         }),
       ).annotate({ identifier: "ListImageImportsResponse" });
   }
@@ -6380,10 +6378,10 @@ function __c77(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6395,8 +6393,8 @@ function __c77(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          imageImportJobs: S.optional(__S(352, __c11, 0)),
           unreachable: S.optional(__S(2080, __c65, 0)),
+          imageImportJobs: S.optional(__S(352, __c11, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListImageImportJobsResponse" });
@@ -6408,11 +6406,11 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6439,11 +6437,11 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6470,11 +6468,11 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6488,9 +6486,9 @@ function __c80(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          datacenterConnectors: S.optional(__S(2561, __c80, 1)),
           unreachable: S.optional(__S(2080, __c65, 0)),
           nextPageToken: S.optional(S.String),
+          datacenterConnectors: S.optional(__S(2561, __c80, 1)),
         }),
       ).annotate({ identifier: "ListDatacenterConnectorsResponse" });
   }
@@ -6501,11 +6499,11 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6519,8 +6517,8 @@ function __c81(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           diskMigrationJobs: S.optional(__S(2593, __c81, 1)),
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "ListDiskMigrationJobsResponse" });
@@ -6570,11 +6568,11 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6603,9 +6601,9 @@ function __c84(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6619,8 +6617,8 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(2080, __c65, 0)),
           cloneJobs: S.optional(__S(1888, __c59, 0)),
+          unreachable: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "ListCloneJobsResponse" });
   }
@@ -6631,11 +6629,11 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6647,9 +6645,9 @@ function __c85(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           cutoverJobs: S.optional(__S(1920, __c60, 0)),
           unreachable: S.optional(__S(2080, __c65, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCutoverJobsResponse" });
   }
@@ -6661,9 +6659,9 @@ function __c86(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6680,8 +6678,8 @@ function __c86(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(2080, __c65, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(2080, __c65, 0)),
           replicationCycles: S.optional(__S(2753, __c86, 1)),
         }),
       ).annotate({ identifier: "ListReplicationCyclesResponse" });
@@ -6693,12 +6691,12 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6712,9 +6710,9 @@ function __c87(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(2080, __c65, 0)),
           utilizationReports: S.optional(__S(2785, __c87, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "ListUtilizationReportsResponse" });
   }
@@ -6725,11 +6723,11 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6743,9 +6741,9 @@ function __c88(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          targetProjects: S.optional(__S(2817, __c88, 1)),
           unreachable: S.optional(__S(2080, __c65, 0)),
           nextPageToken: S.optional(S.String),
+          targetProjects: S.optional(__S(2817, __c88, 1)),
         }),
       ).annotate({ identifier: "ListTargetProjectsResponse" });
   }
@@ -6758,9 +6756,9 @@ function __c89(j: number): any {
           __S(192, __c6, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6780,9 +6778,9 @@ function __c90(j: number): any {
           __S(423, __c13, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6802,8 +6800,8 @@ function __c91(j: number): any {
           __S(580, __c18, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -6843,10 +6841,10 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          requestId: S.optional(S.String),
+          cutoverJobId: S.optional(S.String),
           parent: S.optional(S.String),
           cutoverJob: S.optional(__S(2274, __c71, 2)),
-          cutoverJobId: S.optional(S.String),
-          requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateCutoverJobRequest" });
     case 1:
@@ -6887,8 +6885,8 @@ function __c94(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7051,8 +7049,8 @@ function __c102(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(3264, __c102, 0)),
           requestId: S.optional(S.String),
+          requests: S.optional(__S(3264, __c102, 0)),
         }),
       ).annotate({ identifier: "BatchFinalizeMigrationsRequest" });
   }
