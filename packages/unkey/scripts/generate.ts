@@ -70,6 +70,7 @@ const unkeySpec: SdkSpec = {
     serviceErrors: "UnkeyServiceErrors",
     protocol: "UnkeyProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "UnkeyPublicProtocol", contextType: "UnkeyPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-unkey/specs/openapi.json)",

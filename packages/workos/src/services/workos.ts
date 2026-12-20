@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { WorkosServiceErrors } from "../errors.ts";
-import { WorkosProtocol, type WorkosOpError, type WorkosOpContext } from "../protocol.ts";
+import {
+  WorkosProtocol,
+  WorkosPublicProtocol,
+  type WorkosPublicOpContext,
+  type WorkosOpError,
+  type WorkosOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -11856,13 +11862,13 @@ export const AuthorizeSsoController: API.OperationMethod<
   AuthorizeSsoControllerRequest,
   SsoAuthorizeUrlResponse,
   AuthorizeSsoControllerError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6144, __c192, 0) as any as S.Schema<AuthorizeSsoControllerRequest>,
   output: __S(6145, __c192, 1) as any as S.Schema<SsoAuthorizeUrlResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AuthorizeSsoController",
@@ -11874,13 +11880,13 @@ export const AuthorizeUserlandSsoController: API.OperationMethod<
   AuthorizeUserlandSsoControllerRequest,
   AuthorizeUserlandSsoControllerResponse,
   AuthorizeUserlandSsoControllerError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6528, __c204, 0) as any as S.Schema<AuthorizeUserlandSsoControllerRequest>,
   output: __S(2784, __c87, 0) as any as S.Schema<AuthorizeUserlandSsoControllerResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AuthorizeUserlandSsoController",
@@ -16066,13 +16072,13 @@ export const LogoutSsoController: API.OperationMethod<
   LogoutSsoControllerRequest,
   LogoutSsoControllerResponse,
   LogoutSsoControllerError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6208, __c194, 0) as any as S.Schema<LogoutSsoControllerRequest>,
   output: __S(2784, __c87, 0) as any as S.Schema<LogoutSsoControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LogoutSsoController",
@@ -16084,13 +16090,13 @@ export const LogoutUserlandSessionsController: API.OperationMethod<
   LogoutUserlandSessionsControllerRequest,
   LogoutUserlandSessionsControllerResponse,
   LogoutUserlandSessionsControllerError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6240, __c195, 0) as any as S.Schema<LogoutUserlandSessionsControllerRequest>,
   output: __S(2784, __c87, 0) as any as S.Schema<LogoutUserlandSessionsControllerResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LogoutUserlandSessionsController",
@@ -16889,13 +16895,13 @@ export const SsoControllerJsonWebKeySet: API.OperationMethod<
   SsoControllerJsonWebKeySetRequest,
   JwksResponse,
   SsoControllerJsonWebKeySetError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7488, __c234, 0) as any as S.Schema<SsoControllerJsonWebKeySetRequest>,
   output: __S(7491, __c234, 3) as any as S.Schema<JwksResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SsoControllerJsonWebKeySet",
@@ -16925,13 +16931,13 @@ export const SsoControllerToken: API.OperationMethod<
   SsoControllerTokenRequest,
   SsoTokenResponse,
   SsoControllerTokenError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7552, __c236, 0) as any as S.Schema<SsoControllerTokenRequest>,
   output: __S(7553, __c236, 1) as any as S.Schema<SsoTokenResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SsoControllerToken",
@@ -17699,13 +17705,13 @@ export const UserlandSsoControllerDeviceAuthorization: API.OperationMethod<
   UserlandSsoControllerDeviceAuthorizationRequest,
   DeviceAuthorizationResponse,
   UserlandSsoControllerDeviceAuthorizationError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8928, __c279, 0) as any as S.Schema<UserlandSsoControllerDeviceAuthorizationRequest>,
   output: __S(8929, __c279, 1) as any as S.Schema<DeviceAuthorizationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UserlandSsoControllerDeviceAuthorization",

@@ -24,18 +24,27 @@ export interface Config {
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("UnkeyCredentials") {}
 
+/** Base URL of the operations that send no credentials; `fromApiKey` and `CredentialsFromEnv` set it. */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "UnkeyApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const layerOf = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(config.apiBaseUrl)),
+  );
+
 /** Layer from a redacted root key + optional base URL. */
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
-  );
+  layerOf({
+    apiKey: config.apiKey,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  });
 
 /**
  * Reads UNKEY_ROOT_KEY (required) and UNKEY_API_BASE_URL (optional).
@@ -43,8 +52,7 @@ export const fromApiKey = (config: {
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
       const apiKey = yield* EffectConfig.get("UNKEY_ROOT_KEY");
@@ -60,6 +68,6 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         apiBaseUrl: (yield* EffectConfig.get("UNKEY_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
       };
     }),
-    (config) => Effect.succeed(config),
+    layerOf,
   ),
 );

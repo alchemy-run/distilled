@@ -30,10 +30,12 @@ export * as T from "./traits.ts";
 export {
   FlyIoProtocol,
   FlyApiProtocol,
+  FlyIoPublicProtocol,
   SpritesProtocol,
   MachineIdentity,
   type FlyIoOpError,
   type FlyIoOpContext,
+  type FlyIoPublicOpContext,
   type SpritesOpError,
   type SpritesOpContext,
 } from "./protocol.ts";
