@@ -36,13 +36,34 @@ export interface AddDurableSessionPersonRequest {
 export type DurableSessionWireAccess = "ok" | "locked";
 /** running while it works; done or failed once it reported; stopped when it was stopped; failed with no report when it stopped answering or reached its 24-hour limit. */
 export type DurableSessionAgentWireStatus = "running" | "done" | "failed" | "stopped";
+export interface DurableSessionAgentWireUsageTokens {
+  /** Cache writes, all TTLs combined. */
+  cache_creation_tokens: number;
+  /** Cache reads. */
+  cache_read_tokens: number;
+  /** Input tokens, without cache reads or the cache writes cache_creation_tokens counts. */
+  input_tokens: number;
+  /** Output tokens. */
+  output_tokens: number;
+  /** The sum of the four. */
+  total_tokens: number;
+}
+export interface DurableSessionAgentWireUsage {
+  tokens: DurableSessionAgentWireUsageTokens;
+}
 export interface DurableSessionAgentWire {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** The agent the run worked as: a turn that continues an agent starts a run with the same agent, and those runs share one transcript (GET .../agent-chats/{agent}/transcript). */
+  agent: string;
   /** How many model calls it made, of its 300. */
   calls: number;
   /** When it ended. Absent while running. */
   finished_at?: string | undefined;
   /** The agent run's ULID. */
   id: string;
+  /** When its report was handed to the session's agent, or when that was refused, as when the session stopped first. Absent until then; once set, nothing more of this agent is reported. */
+  reported_at?: string | undefined;
   /** When it started. */
   started_at: string;
   /** The ULID of the turn that started it. */
@@ -51,9 +72,39 @@ export interface DurableSessionAgentWire {
   status: DurableSessionAgentWireStatus;
   /** What the agent was asked to do, as the turn's model put it; may be empty. */
   title: string;
+  usage?: DurableSessionAgentWireUsage | undefined;
 }
 /** The session's background sub-agents, oldest first, at most its 100 newest. Only on get, with access ok, and only when the session has any. */
 export type DurableSessionWireAgentsList = Array<DurableSessionAgentWire>;
+/** auto when the agent summarizes older context as it nears its model's window, off when it never does; a session starts with auto. */
+export type DurableSessionWireCompactionMode = "auto" | "off";
+export interface DurableSessionWireCompaction {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** auto when the agent summarizes older context as it nears its model's window, off when it never does; a session starts with auto. */
+  mode: DurableSessionWireCompactionMode;
+}
+export interface DurableSessionWireContextBreakdown {
+  /** Input tokens read from the provider's cache. */
+  cache_read: number;
+  /** Input tokens written to the provider's cache. */
+  cache_write: number;
+  /** Input tokens not read from or written to the cache. */
+  input: number;
+  /** The response's output tokens. */
+  output: number;
+}
+export interface DurableSessionWireContext {
+  breakdown: DurableSessionWireContextBreakdown;
+  /** When the turn that measured it ended. */
+  measured_at: string;
+  /** used as a percentage of window, to one decimal; absent without window. */
+  percent?: number | undefined;
+  /** Tokens in the context as of the session's last model response: that response's input, cache read and cache write tokens plus its output. */
+  used: number;
+  /** The context window of the model that answered, in tokens; absent when unknown. */
+  window?: number | undefined;
+}
 /** user for a personal session, org for an organization's session. */
 export type DurableSessionWireOwnerType = "user" | "org";
 export interface DurableSessionWireOwner {
@@ -86,6 +137,16 @@ export interface DurableSessionScopeItemWire {
 }
 /** The projects and repos the session may reach; may be empty. */
 export type DurableSessionWireScopeList = Array<DurableSessionScopeItemWire>;
+export interface DurableSessionWireSubagents {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** The model its people's messages give their sub-agents, one GET /durable/models lists; absent to inherit the message's model. */
+  model?: string | undefined;
+  /** Raised by each change; a change names the revision it replaces. */
+  revision: number;
+  /** The thinking level of those sub-agents, one their model takes; absent for the model's default. */
+  thinking?: string | undefined;
+}
 export interface DurableSessionWireSummary {
   /** The latest turn's last attempt or completion, or the creation time for an empty session. */
   last_activity_at: string;
@@ -93,7 +154,7 @@ export interface DurableSessionWireSummary {
   title?: string | undefined;
   /** True when a turn finished after your read position (POST .../mark-read), or a turn has finished and you never marked one read. Canceled turns do not count. */
   unread: boolean;
-  /** True while a turn is pending and has not been interrupted. */
+  /** True while a turn is pending and has not been interrupted, or a background agent is running. */
   working: boolean;
 }
 export interface DurableSessionTeamWire {
@@ -118,6 +179,13 @@ export interface DurableSessionWireTrigger {
   /** No new execution until explicitly resumed. History is still available. */
   stopped: boolean;
 }
+export type DurableSessionWireUsageSubagentsTokens = DurableSessionAgentWireUsageTokens;
+export type DurableSessionWireUsageSubagents = DurableSessionAgentWireUsage;
+export type DurableSessionWireUsageTokens = DurableSessionAgentWireUsageTokens;
+export interface DurableSessionWireUsage {
+  subagents?: DurableSessionAgentWireUsage | undefined;
+  tokens: DurableSessionAgentWireUsageTokens;
+}
 export interface DurableSessionWireViewer {
   /** You archived this session. Archiving changes only your own lists; a session is never pinned and archived at once. */
   archived: boolean;
@@ -133,21 +201,29 @@ export interface DurableSessionWire {
   access: DurableSessionWireAccess;
   /** The session's background sub-agents, oldest first, at most its 100 newest. Only on get, with access ok, and only when the session has any. */
   agents?: DurableSessionWireAgentsList | null | undefined;
+  compaction?: DurableSessionWireCompaction | undefined;
+  context?: DurableSessionWireContext | undefined;
   /** When the session was created. */
   created_at: string;
   /** The account that created the session. */
   created_by: string;
   /** The session's ULID. */
   id: string;
+  /** The session's model: the latest person's message's, else the one its create named. A message or notification naming no model runs it. Absent while there is none. */
+  model?: string | undefined;
   owner: DurableSessionWireOwner;
   /** A personal session's owner first, then everyone added. Org admins who were not added are not listed but always have access. */
   people: DurableSessionWirePeopleList | null;
   /** The projects and repos the session may reach; may be empty. */
   scope: DurableSessionWireScopeList | null;
+  subagents: DurableSessionWireSubagents;
   summary?: DurableSessionWireSummary | undefined;
   /** Teams of the owning organization on the session's list; their members who are current members of the organization have access. Always empty on a personal session. */
   teams: DurableSessionWireTeamsList | null;
+  /** The thinking level that goes with model: the latest person's message's, else its create's. A message naming neither model nor thinking runs it. Absent for the model's default. */
+  thinking?: string | undefined;
   trigger?: DurableSessionWireTrigger | undefined;
+  usage?: DurableSessionWireUsage | undefined;
   viewer?: DurableSessionWireViewer | undefined;
 }
 export interface AddDurableSessionTeamRequest {
@@ -183,6 +259,8 @@ export interface CancelDurableSessionTurnRequest {
   /** The turn's ULID. */
   turn_id: string;
 }
+/** On a report turn, the ids of the agents it reports, as the session's agents lists them. */
+export type UserChatTurnWireAgentIdsList = Array<string>;
 /** pending until the agent lists the turn's tools; then ok, or why the connection offers none: unreachable, unauthorized, invalid, needs_reconnect when its sign-in ended and must be done again, removed when it was deleted, changed when its token was replaced or removed or it was signed in again after the message was sent (renewing a signed-in connection's access token is no change), or unavailable when the agent answered without connection tools. */
 export type UserChatTurnConnectionWireStatus =
   | "pending"
@@ -216,6 +294,8 @@ export interface UserChatTurnImageWire {
 }
 /** The images sent with the prompt, without their content; absent for none. */
 export type UserChatTurnWireImagesList = Array<UserChatTurnImageWire>;
+/** agent_report for a turn that reports background agents that finished, which their author sends and the agent answers; absent for a message. Its prompt is empty. */
+export type UserChatTurnWireKind = "agent_report";
 /** pending while the reply is awaited; succeeded with a reply; failed with an error_code. */
 export type UserChatTurnWireStatus = "pending" | "succeeded" | "failed";
 export interface UserChatSteerWire {
@@ -242,9 +322,13 @@ export interface UserChatToolCallWire {
 }
 /** The tools the agent called during a turn that offers workspace or MCP tools, in call order: names and outcomes only, never arguments or results. While the turn is pending it is read live, when the agent can report it. A turn canceled or stopped while it runs keeps no list. At most 200; absent for none. */
 export type UserChatTurnWireToolsList = Array<UserChatToolCallWire>;
+export type UserChatTurnWireUsageTokens = DurableSessionAgentWireUsageTokens;
+export type UserChatTurnWireUsage = DurableSessionAgentWireUsage;
 export interface UserChatTurnWire {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  /** On a report turn, the ids of the agents it reports, as the session's agents lists them. */
+  agent_ids?: UserChatTurnWireAgentIdsList | null | undefined;
   /** The account that sent the prompt. */
   author_id: string;
   /** When the reply or failure was recorded, if known. */
@@ -259,6 +343,8 @@ export interface UserChatTurnWire {
   id: string;
   /** The images sent with the prompt, without their content; absent for none. */
   images?: UserChatTurnWireImagesList | null | undefined;
+  /** agent_report for a turn that reports background agents that finished, which their author sends and the agent answers; absent for a message. Its prompt is empty. */
+  kind?: UserChatTurnWireKind | undefined;
   /** The model the turn runs with. */
   model?: string | undefined;
   /** Only on reading one turn while it is pending: the newest 16 KiB of the reply text the agent is writing, if any, without thinking or tool calls. Never present on a turn an automation runs. It is read live, never stored, may be replaced by the final reply, and is absent whenever it cannot be read. */
@@ -271,12 +357,17 @@ export interface UserChatTurnWire {
   status: UserChatTurnWireStatus;
   /** Messages members sent into the turn while it ran, oldest first. The reply answers them with the prompt. */
   steers?: UserChatTurnWireSteersList | null | undefined;
-  /** The model the turn's sub-agents run, when the send chose one; otherwise they run model. */
+  /** The model the turn's sub-agents run, when the send or the session's sub-agent setting chose one; otherwise they run model. */
   subagent_model?: string | undefined;
+  /** The thinking level the turn's sub-agents run with: the session's sub-agent setting's when their model takes it, else the turn's own thinking when they run its model; absent for the model's default. */
+  subagent_thinking?: string | undefined;
+  /** The thinking level the send chose for model; absent for the model's default. A report turn takes its starting turn's. */
+  thinking?: string | undefined;
   /** The tools the agent called during a turn that offers workspace or MCP tools, in call order: names and outcomes only, never arguments or results. While the turn is pending it is read live, when the agent can report it. A turn canceled or stopped while it runs keeps no list. At most 200; absent for none. */
   tools?: UserChatTurnWireToolsList | null | undefined;
   /** True when more tool calls ran than tools lists. */
   tools_truncated?: boolean | undefined;
+  usage?: DurableSessionAgentWireUsage | undefined;
 }
 export interface CheckDurableConnectionRequest {
   /** The connection's ULID. */
@@ -350,12 +441,23 @@ export interface CreateDurableSessionRequestOwner {
 }
 /** Projects and repos the session may reach, at most 20. The caller must have access to each. */
 export type CreateDurableSessionRequestScopeList = Array<DurableSessionScopeItemWire>;
+export interface CreateDurableSessionRequestSubagents {
+  /** A model GET /durable/models lists (422 durable_session_model_unavailable with field model otherwise); omit to inherit each message's model. */
+  model?: string | undefined;
+  /** A thinking level the model takes, or with an inherited model one some listed model takes (422 durable_session_thinking_unsupported with field thinking otherwise); omit for the model's default. */
+  thinking?: string | undefined;
+}
 export interface CreateDurableSessionRequest {
   /** Required. Reuse it, with the same owner and scope, to retry this create: the retry returns the session the first attempt created, as it is now, instead of creating another. The same key with a different owner or scope returns 409. Scoped to the calling account; it does not expire while the session exists. */
   idempotencyKey?: string | undefined;
+  /** The session's model until a person's message names another, one GET /durable/models lists (422 durable_session_model_unavailable for any other). If omitted, the session has none until a message names one. A retry must repeat it. */
+  model?: string | undefined;
   owner: CreateDurableSessionRequestOwner;
   /** Projects and repos the session may reach, at most 20. The caller must have access to each. */
   scope?: CreateDurableSessionRequestScopeList | null | undefined;
+  subagents?: CreateDurableSessionRequestSubagents | undefined;
+  /** The thinking level that goes with model, one of its thinking_levels in GET /durable/models (422 durable_session_thinking_unsupported otherwise; 422 durable_session_model_required without model). If omitted, the model's default. A retry must repeat it. */
+  thinking?: string | undefined;
 }
 export interface DeleteDurableConnectionRequest {
   /** The connection's ULID. */
@@ -407,6 +509,103 @@ export interface GetDurableSessionRequest {
   /** Set to summary for the title and turn activity if you can read the session. */
   include?: GetDurableSessionRequestInclude | (string & {}) | undefined;
 }
+export interface GetDurableSessionAgentTranscriptRequest {
+  /** The session's ULID. */
+  session_id: string;
+  /** The agent, as the session's agents list it in agent. */
+  agent: string;
+  /** next_cursor from an earlier page, to read the entries after it; omitted for the first. */
+  cursor?: string | undefined;
+  /** Entries per page (default 50, max 200). */
+  per_page?: number | undefined;
+}
+/** The ids of the agent's runs, oldest first, as the session's agents list them. */
+export type DurableSessionAgentTranscriptWireAgentRunsList = Array<string>;
+export interface DurableSessionAgentTranscriptWireAgent {
+  /** The agent, as the session's agents list it in agent. */
+  agent: string;
+  /** A run of the agent is working. */
+  running: boolean;
+  /** The ids of the agent's runs, oldest first, as the session's agents list them. */
+  runs: DurableSessionAgentTranscriptWireAgentRunsList | null;
+  /** What the agent was first asked to do: its first run's title; may be empty. */
+  title: string;
+}
+/** A tool call's state, as a turn's tools list it. */
+export type DurableSessionTranscriptEntryWireStatus = "running" | "succeeded" | "failed";
+/** task: a task the agent was given; text: its text; tool: one tool call. */
+export type DurableSessionTranscriptEntryWireType = "task" | "text" | "tool";
+export interface DurableSessionTranscriptEntryWire {
+  /** How long a finished tool call took, in milliseconds. */
+  duration_ms?: number | undefined;
+  /** The entry's stable id. A running tool call and live text are returned again under the same id by a read from poll_cursor: replace the entry you show. */
+  id: string;
+  /** The text the agent is writing: only ever the last entry, while it runs; a read from poll_cursor returns it again, as it grows, until it is committed as an entry of its own. */
+  live?: boolean | undefined;
+  /** A tool call's tool. Its arguments and result are not returned. */
+  name?: string | undefined;
+  /** A tool call's state, as a turn's tools list it. */
+  status?: DurableSessionTranscriptEntryWireStatus | undefined;
+  /** A task's or text's words. Absent for a tool call. */
+  text?: string | undefined;
+  /** The text keeps only its first 16 KiB. */
+  truncated?: boolean | undefined;
+  /** task: a task the agent was given; text: its text; tool: one tool call. */
+  type: DurableSessionTranscriptEntryWireType;
+}
+/** The entries after cursor, oldest first: at most per_page, and about 64 KiB. */
+export type DurableSessionAgentTranscriptWireEntriesList = Array<DurableSessionTranscriptEntryWire>;
+export interface DurableSessionAgentTranscriptWire {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  agent: DurableSessionAgentTranscriptWireAgent;
+  /** The entries after cursor, oldest first: at most per_page, and about 64 KiB. */
+  entries: DurableSessionAgentTranscriptWireEntriesList | null;
+  /** Pass as cursor for the next page; present only while committed entries follow. */
+  next_cursor?: string | undefined;
+  /** On the last page while the agent works (agent.running, or a run the harness is starting): pass as cursor to read again from the first entry that may change (a running tool call or the live text), or from where the page ended; empty to read from the start. Absent once the agent ended. */
+  poll_cursor?: string | undefined;
+}
+export interface GetDurableSessionConnectionsRequest {
+  /** The session's ULID. */
+  session_id: string;
+  /** An ETag this answer had; a match answers 304 without a body. */
+  ifNoneMatch?: string | undefined;
+}
+/** ok when the server listed its tools with the connection's token; unreachable when it could not be reached or failed; unauthorized when it refused the token; invalid when it is not a usable MCP server at this URL. */
+export type DurableSessionConnectionSwitchWireCheckStatus =
+  | "ok"
+  | "unreachable"
+  | "unauthorized"
+  | "invalid";
+export interface DurableSessionConnectionSwitchWireCheck {
+  /** When the check ran. */
+  checked_at: string;
+  /** ok when the server listed its tools with the connection's token; unreachable when it could not be reached or failed; unauthorized when it refused the token; invalid when it is not a usable MCP server at this URL. */
+  status: DurableSessionConnectionSwitchWireCheckStatus;
+  /** How many tools the server listed; 0 unless status is ok. */
+  tool_count: number;
+}
+export interface DurableSessionConnectionSwitchWire {
+  check: DurableSessionConnectionSwitchWireCheck;
+  /** Whether a message of yours that names no connections offers its tools here, while its last check is ok. A connection you add later is on. */
+  enabled: boolean;
+  /** The connection's ULID. */
+  id: string;
+  /** The label the person chose. */
+  name: string;
+}
+/** Your connections, as GET /durable/connections lists them; never another person's. */
+export type DurableSessionConnectionChoiceWireConnectionsList =
+  Array<DurableSessionConnectionSwitchWire>;
+export interface DurableSessionConnectionChoiceWire {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** Your connections, as GET /durable/connections lists them; never another person's. */
+  connections: DurableSessionConnectionChoiceWireConnectionsList | null;
+  /** Raised by each change; a change names the revision it replaces. */
+  revision: number;
+}
 export interface GetDurableSessionSandboxRequest {
   /** The session's ULID. */
   session_id: string;
@@ -439,8 +638,10 @@ export interface DurableConnectionListOutputBody {
   connections: DurableConnectionListOutputBodyConnectionsList | null;
 }
 export interface ListDurableSessionModelsRequest {}
+/** The thinking levels a send or a sub-agent setting may name for this model, lowest first; absent for a model that takes none. */
+export type DurableSessionModelWireThinkingLevelsList = Array<string>;
 export interface DurableSessionModelWire {
-  /** True for the model a send without a model runs. */
+  /** Always false: no model is a default; a send names its model or runs its session's. */
   default: boolean;
   /** Model id, as a send's model field takes it. */
   id: string;
@@ -448,6 +649,8 @@ export interface DurableSessionModelWire {
   name: string;
   /** Company that made the model. */
   publisher: string;
+  /** The thinking levels a send or a sub-agent setting may name for this model, lowest first; absent for a model that takes none. */
+  thinking_levels?: DurableSessionModelWireThinkingLevelsList | null | undefined;
 }
 /** In the order a picker shows them. */
 export type DurableSessionModelsOutputBodyModelsList = Array<DurableSessionModelWire>;
@@ -503,12 +706,16 @@ export interface NotifyDurableSessionRequest {
   session_id: string;
   /** Stable ID unique within this session. Keep it and sequence unchanged on retry. */
   event_id: string;
+  /** The model the turn runs, one GET /durable/models lists (422 durable_session_model_unavailable for any other). If omitted, the session's model; without one, 422 durable_session_model_required. A retry must repeat it. */
+  model?: string | undefined;
   /** Message from the product, at most 8000 characters. */
   prompt: string;
   /** Use workspace tools for this turn. */
   sandbox?: boolean | undefined;
   /** Next position in the product event stream, starting at 1. Only stop may skip positions. */
   sequence: number;
+  /** The thinking level the turn's model runs at, one of the model's thinking_levels in GET /durable/models (422 durable_session_thinking_unsupported otherwise). If omitted with model, the model's default; if both are omitted, the session's thinking. A retry must repeat it. */
+  thinking?: string | undefined;
 }
 export interface PauseDurableSessionSandboxRequest {
   /** The session's ULID. */
@@ -563,7 +770,7 @@ export interface ResumeDurableSessionSandboxRequest {
   /** The session's ULID. */
   session_id: string;
 }
-/** The caller's connections whose tools the turn offers, at most 10; an empty list offers none. If omitted, all of the caller's connections whose last check is ok, the 10 newest, when this region offers connection tools, and none otherwise. Only the sender's own connections are ever used, whoever owns the session: an id that is not one of yours is refused (422 connection_not_found), and a list naming any where connection tools are not available gets 503 connections_unavailable. The tools run with your tokens, and their results reach the reply everyone in the session reads. An explicit list is part of the request Idempotency-Key covers. */
+/** The caller's connections whose tools the turn offers, at most 10; an empty list offers none. If omitted, all of the caller's connections whose last check is ok and that they did not switch off for this session (PUT /durable/sessions/{session_id}/connections/me), the 10 newest, when this region offers connection tools, and none otherwise. Only the sender's own connections are ever used, whoever owns the session: an id that is not one of yours is refused (422 connection_not_found), and a list naming any where connection tools are not available gets 503 connections_unavailable. The tools run with your tokens, and their results reach the reply everyone in the session reads. An explicit list is part of the request Idempotency-Key covers. */
 export type SendDurableSessionTurnRequestConnectionsList = Array<string>;
 export interface DurableSessionImageWire {
   /** The image's bytes in standard base64. */
@@ -578,11 +785,11 @@ export interface SendDurableSessionTurnRequest {
   session_id: string;
   /** Required. Reuse it with the same prompt, sandbox option and model to retry a send. A different prompt, sandbox option or model returns 409. Scoped to the account and the session; it does not expire. */
   idempotencyKey?: string | undefined;
-  /** The caller's connections whose tools the turn offers, at most 10; an empty list offers none. If omitted, all of the caller's connections whose last check is ok, the 10 newest, when this region offers connection tools, and none otherwise. Only the sender's own connections are ever used, whoever owns the session: an id that is not one of yours is refused (422 connection_not_found), and a list naming any where connection tools are not available gets 503 connections_unavailable. The tools run with your tokens, and their results reach the reply everyone in the session reads. An explicit list is part of the request Idempotency-Key covers. */
+  /** The caller's connections whose tools the turn offers, at most 10; an empty list offers none. If omitted, all of the caller's connections whose last check is ok and that they did not switch off for this session (PUT /durable/sessions/{session_id}/connections/me), the 10 newest, when this region offers connection tools, and none otherwise. Only the sender's own connections are ever used, whoever owns the session: an id that is not one of yours is refused (422 connection_not_found), and a list naming any where connection tools are not available gets 503 connections_unavailable. The tools run with your tokens, and their results reach the reply everyone in the session reads. An explicit list is part of the request Idempotency-Key covers. */
   connections?: SendDurableSessionTurnRequestConnectionsList | undefined;
   /** At most 2 images that go with the prompt, together at most 700 KiB decoded, for a model that takes images. They are kept in the session's history until the session is deleted, and are not returned. */
   images?: SendDurableSessionTurnRequestImagesList | null | undefined;
-  /** The model this turn runs, one GET /durable/models lists. If omitted, the default model. */
+  /** The model this turn runs, one GET /durable/models lists; it becomes the session's model. If omitted, the session's model (422 durable_session_model_required while it has none); there is no system-wide default. */
   model?: string | undefined;
   /** The message, at most 8000 characters. */
   prompt: string;
@@ -590,6 +797,54 @@ export interface SendDurableSessionTurnRequest {
   sandbox?: boolean | undefined;
   /** The model the turn's sub-agents run, one GET /durable/models lists (422 durable_session_model_unavailable for any other). If omitted, they run the turn's model. Sub-agents bill the same payer and share the turn's model calls. A retry must repeat it. */
   subagent_model?: string | undefined;
+  /** The thinking level the turn's model runs at, one of the model's thinking_levels in GET /durable/models (422 durable_session_thinking_unsupported with field thinking otherwise). If omitted with model, the model's own default; if both are omitted, the session's thinking. A retry must repeat it. */
+  thinking?: string | undefined;
+}
+/** auto when the agent summarizes older context as it nears its model's window, off when it never does; a session starts with auto. */
+export type SetDurableSessionCompactionRequestMode = "auto" | "off";
+export interface SetDurableSessionCompactionRequest {
+  /** The session's ULID. */
+  session_id: string;
+  /** auto when the agent summarizes older context as it nears its model's window, off when it never does; a session starts with auto. */
+  mode: SetDurableSessionCompactionRequestMode | (string & {});
+}
+/** auto when the agent summarizes older context as it nears its model's window, off when it never does; a session starts with auto. */
+export type DurableSessionCompactionWireMode = "auto" | "off";
+export interface DurableSessionCompactionWire {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** auto when the agent summarizes older context as it nears its model's window, off when it never does; a session starts with auto. */
+  mode: DurableSessionCompactionWireMode;
+}
+/** Your connections to switch off in this session, every other one of yours on; an id that is not one of your connections is refused (422 connection_not_found with field disabled). */
+export type SetDurableSessionConnectionsRequestDisabledList = Array<string>;
+export interface SetDurableSessionConnectionsRequest {
+  /** The session's ULID. */
+  session_id: string;
+  /** Your connections to switch off in this session, every other one of yours on; an id that is not one of your connections is refused (422 connection_not_found with field disabled). */
+  disabled: SetDurableSessionConnectionsRequestDisabledList | null;
+  /** The revision this change replaces, as the last read returned it. */
+  revision: number;
+}
+export interface SetDurableSessionSubagentsRequest {
+  /** The session's ULID. */
+  session_id: string;
+  /** A model GET /durable/models lists (422 durable_session_model_unavailable with field model otherwise); omit to inherit each message's model. */
+  model?: string | undefined;
+  /** The revision this change replaces, as the session read last returned it. */
+  revision: number;
+  /** A thinking level the model takes, or with an inherited model one some listed model takes (422 durable_session_thinking_unsupported with field thinking otherwise); omit for the model's default. */
+  thinking?: string | undefined;
+}
+export interface DurableSessionSubagentsWire {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** The model its people's messages give their sub-agents, one GET /durable/models lists; absent to inherit the message's model. */
+  model?: string | undefined;
+  /** Raised by each change; a change names the revision it replaces. */
+  revision: number;
+  /** The thinking level of those sub-agents, one their model takes; absent for the model's default. */
+  thinking?: string | undefined;
 }
 export interface SetDurableSessionTitleRequest {
   /** The session's ULID. */
@@ -611,11 +866,15 @@ export type SpawnDurableSessionRequestScopeList = Array<DurableSessionScopeItemW
 export interface SpawnDurableSessionRequest {
   /** Stable resource key within the product. Visible to session participants. */
   key: string;
+  /** The session's model until a person's message names another, one GET /durable/models lists (422 durable_session_model_unavailable for any other). If omitted, the session has none until a message names one. A retry must repeat it. */
+  model?: string | undefined;
   owner: SpawnDurableSessionRequestOwner;
   /** Product namespace within this owner. */
   product: string;
   /** Projects and repositories the caller can grant the session access to. */
   scope?: SpawnDurableSessionRequestScopeList | null | undefined;
+  /** The thinking level that goes with model, one of its thinking_levels in GET /durable/models (422 durable_session_thinking_unsupported otherwise; 422 durable_session_model_required without model). If omitted, the model's default. A retry must repeat it. */
+  thinking?: string | undefined;
 }
 export interface StartDurableSessionSandboxRequest {
   /** The session's ULID. */
@@ -637,6 +896,12 @@ export interface StopDurableSessionRequest {
   event_id: string;
   /** Next position in the product event stream, starting at 1. Only stop may skip positions. */
   sequence: number;
+}
+export interface StopDurableSessionAgentRequest {
+  /** The session's ULID. */
+  session_id: string;
+  /** The agent's id, as the session's agents list it. */
+  agent_id: string;
 }
 export interface UnarchiveDurableSessionRequest {
   /** The session's ULID. */
@@ -661,7 +926,7 @@ export const addDurableSessionPerson: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AddDurableSessionPersonRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<DurableSessionWire>,
+  output: __S(77, __c4, 13) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -678,8 +943,8 @@ export const addDurableSessionTeam: API.OperationMethod<
   AddDurableSessionTeamError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<AddDurableSessionTeamRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<DurableSessionWire>,
+  input: __S(96, __c6, 0) as any as S.Schema<AddDurableSessionTeamRequest>,
+  output: __S(77, __c4, 13) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -696,8 +961,8 @@ export const archiveDurableSession: API.OperationMethod<
   ArchiveDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<ArchiveDurableSessionRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<ArchiveDurableSessionResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<ArchiveDurableSessionRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<ArchiveDurableSessionResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -714,8 +979,8 @@ export const authorizeDurableConnection: API.OperationMethod<
   AuthorizeDurableConnectionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<AuthorizeDurableConnectionRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<DurableConnectionAuthorizeOutputBody>,
+  input: __S(496, __c31, 0) as any as S.Schema<AuthorizeDurableConnectionRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<DurableConnectionAuthorizeOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -732,8 +997,8 @@ export const cancelDurableSessionTurn: API.OperationMethod<
   CancelDurableSessionTurnError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<CancelDurableSessionTurnRequest>,
-  output: __S(600, __c37, 8) as any as S.Schema<UserChatTurnWire>,
+  input: __S(672, __c42, 0) as any as S.Schema<CancelDurableSessionTurnRequest>,
+  output: __S(712, __c44, 8) as any as S.Schema<UserChatTurnWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -750,8 +1015,8 @@ export const checkDurableConnection: API.OperationMethod<
   CheckDurableConnectionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<CheckDurableConnectionRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<DurableConnectionWire>,
+  input: __S(784, __c49, 0) as any as S.Schema<CheckDurableConnectionRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<DurableConnectionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -768,8 +1033,8 @@ export const completeConnectionSignIn: API.OperationMethod<
   CompleteConnectionSignInError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<CompleteConnectionSignInRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<DurableConnectionWire>,
+  input: __S(832, __c52, 0) as any as S.Schema<CompleteConnectionSignInRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<DurableConnectionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -786,8 +1051,8 @@ export const createDurableConnection: API.OperationMethod<
   CreateDurableConnectionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<CreateDurableConnectionRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<DurableConnectionWire>,
+  input: __S(848, __c53, 0) as any as S.Schema<CreateDurableConnectionRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<DurableConnectionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -797,15 +1062,15 @@ export const createDurableConnection: API.OperationMethod<
 }));
 
 export type CreateDurableSessionError = EntireOpError;
-/** Create a durable session Creates a durable session. owner.type user makes a personal session owned by the caller, created in the caller's home region (409 wrong_cell elsewhere). owner.type org makes a session of that organization, which the caller must be a member of (404 otherwise), created in the organization's region (409 wrong_cell elsewhere); it starts with only its creator. scope lists at most 20 projects and repos the session may reach, a project by its ULID and a repo by its global id, repo_ followed by a ULID; the caller must have access to each (403 durable_session_scope_no_access otherwise). Idempotency-Key is required: a retry with the same key, owner and scope creates nothing and returns the session the first attempt created, as it is now, with Idempotency-Replayed: true, or 404 if the caller is no longer on it; the same key with a different owner or scope returns 409 idempotency_conflict. Every attempt is checked as a new create would be. Returns 201 with the session and its Location. The session's ID is issued by Core, which also grants its owner access; when Core refuses the caller's sign-in the answer is 403 durable_session_grant_refused, and when it cannot be reached 503, with nothing created and the same Idempotency-Key still usable. */
+/** Create a durable session Creates a durable session. owner.type user makes a personal session owned by the caller, created in the caller's home region (409 wrong_cell elsewhere). owner.type org makes a session of that organization, which the caller must be a member of (404 otherwise), created in the organization's region (409 wrong_cell elsewhere); it starts with only its creator. scope lists at most 20 projects and repos the session may reach, a project by its ULID and a repo by its global id, repo_ followed by a ULID; the caller must have access to each (403 durable_session_scope_no_access otherwise). Idempotency-Key is required: a retry with the same key, owner and scope creates nothing and returns the session the first attempt created, as it is now, with Idempotency-Replayed: true, or 404 if the caller is no longer on it; the same key with a different owner or scope returns 409 idempotency_conflict. Every attempt is checked as a new create would be. Returns 201 with the session and its Location. The session's ID is issued by Core, which also grants its owner access; when Core refuses the caller's sign-in the answer is 403 durable_session_grant_refused, and when it cannot be reached 503, with nothing created and the same Idempotency-Key still usable. subagents sets the session's sub-agent setting at revision 1, validated as PUT /durable/sessions/{session_id}/subagents validates it; a retry must repeat it. model and thinking set the session's model, which a message or notification naming no model runs until a person's message names another; they are checked as a message's (422 durable_session_model_required for thinking without model), and a retry must repeat them. */
 export const createDurableSession: API.OperationMethod<
   CreateDurableSessionRequest,
   DurableSessionWire,
   CreateDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<CreateDurableSessionRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<DurableSessionWire>,
+  input: __S(865, __c54, 1) as any as S.Schema<CreateDurableSessionRequest>,
+  output: __S(77, __c4, 13) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -822,8 +1087,8 @@ export const deleteDurableConnection: API.OperationMethod<
   DeleteDurableConnectionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<DeleteDurableConnectionRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<DeleteDurableConnectionResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<DeleteDurableConnectionRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<DeleteDurableConnectionResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -840,8 +1105,8 @@ export const dismissDurableSessionSandbox: API.OperationMethod<
   DismissDurableSessionSandboxError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<DismissDurableSessionSandboxRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<DismissDurableSessionSandboxResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DismissDurableSessionSandboxRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<DismissDurableSessionSandboxResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -858,8 +1123,8 @@ export const getConnectionOAuthClient: API.OperationMethod<
   GetConnectionOAuthClientError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetConnectionOAuthClientRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<ClientMetadata>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetConnectionOAuthClientRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<ClientMetadata>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -876,8 +1141,8 @@ export const getDurableConnection: API.OperationMethod<
   GetDurableConnectionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetDurableConnectionRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<DurableConnectionWire>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetDurableConnectionRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<DurableConnectionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -894,14 +1159,60 @@ export const getDurableSession: API.OperationMethod<
   GetDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetDurableSessionRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<DurableSessionWire>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetDurableSessionRequest>,
+  output: __S(77, __c4, 13) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDurableSession",
+}));
+
+export type GetDurableSessionAgentTranscriptError = EntireOpError;
+/** A durable session's background agent's own transcript The own chat of agent, one of the session's background agents as its agents list them in agent (404 durable_session_agent_not_found otherwise): the tasks it was given, its text and its tool calls by name, status and duration, as a turn's tools list them; never a tool's arguments or result. It covers every run that worked as the agent; agent in the answer gives the agent's title, whether a run of it works, and its runs' ids, as the session's agents list them. Entries come oldest first, each under a stable id, at most per_page (default 50, at most 200) and about 64 KiB a page, each text at most its first 16 KiB (truncated). next_cursor reads the next page and is present only while committed entries follow. While the agent runs, or a run of it is being started, the last page carries poll_cursor instead (empty to read from the start), which reads again from the first entry that may change, a running tool call or the live text it is writing (live; it counts against the page and waits for the next read when it does not fit), or from the end; such entries come back under the same id, so replace what you show by id, and drop a live entry a read no longer returns. An ended agent's last page has neither cursor. Whoever may read the session's turns may read it; a locked caller gets 403 durable_session_locked. 503 when the agent harness cannot serve transcripts now; a cursor this route did not return gets 400. */
+export const getDurableSessionAgentTranscript: API.PaginatedOperationMethod<
+  GetDurableSessionAgentTranscriptRequest,
+  DurableSessionAgentTranscriptWire,
+  GetDurableSessionAgentTranscriptError,
+  EntireOpContext,
+  DurableSessionTranscriptEntryWire
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(176, __c11, 0) as any as S.Schema<GetDurableSessionAgentTranscriptRequest>,
+    output: __S(180, __c11, 4) as any as S.Schema<DurableSessionAgentTranscriptWire>,
+    errors: [],
+    serviceErrors: EntireServiceErrors,
+    protocol: EntireCellProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetDurableSessionAgentTranscript",
+    pagination: {
+      inputToken: "cursor",
+      outputToken: "next_cursor",
+      items: "entries",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type GetDurableSessionConnectionsError = EntireOpError;
+/** Your connections in a durable session Your own connections, as GET /durable/connections lists them, each with whether your messages in this session offer its tools when they name no connections: every one is on until you switch it off, including one you add later. Never another person's connections or choices. Whoever may send in the session may read it (403 otherwise, durable_session_locked for a locked member); 503 where connections are unavailable. */
+export const getDurableSessionConnections: API.OperationMethod<
+  GetDurableSessionConnectionsRequest,
+  DurableSessionConnectionChoiceWire,
+  GetDurableSessionConnectionsError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c12, 0) as any as S.Schema<GetDurableSessionConnectionsRequest>,
+  output: __S(210, __c13, 2) as any as S.Schema<DurableSessionConnectionChoiceWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDurableSessionConnections",
 }));
 
 export type GetDurableSessionSandboxError = EntireOpError;
@@ -912,8 +1223,8 @@ export const getDurableSessionSandbox: API.OperationMethod<
   GetDurableSessionSandboxError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetDurableSessionSandboxRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DurableSandboxWire>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetDurableSessionSandboxRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<DurableSandboxWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -930,8 +1241,8 @@ export const getDurableSessionTurn: API.OperationMethod<
   GetDurableSessionTurnError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetDurableSessionTurnRequest>,
-  output: __S(600, __c37, 8) as any as S.Schema<UserChatTurnWire>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetDurableSessionTurnRequest>,
+  output: __S(712, __c44, 8) as any as S.Schema<UserChatTurnWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -948,8 +1259,8 @@ export const listDurableConnections: API.OperationMethod<
   ListDurableConnectionsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ListDurableConnectionsRequest>,
-  output: __S(178, __c11, 2) as any as S.Schema<DurableConnectionListOutputBody>,
+  input: __S(272, __c17, 0) as any as S.Schema<ListDurableConnectionsRequest>,
+  output: __S(274, __c17, 2) as any as S.Schema<DurableConnectionListOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -959,15 +1270,15 @@ export const listDurableConnections: API.OperationMethod<
 }));
 
 export type ListDurableSessionModelsError = EntireOpError;
-/** Models a durable session turn can run The models a durable session turn can run in this region, in the order a picker shows them, with default true on the one a send without a model runs. It is not paginated: the catalogue is small and fixed, at most a few dozen entries, so the list is returned whole, as on /agents/models. It is always in catalogue order; no sort order or filter is supported. */
+/** Models a durable session turn can run The models a durable session turn can run in this region, in the order a picker shows them. No model is a default: default is always false; a send names its model or runs its session's. It is not paginated: the catalogue is small and fixed, at most a few dozen entries, so the list is returned whole, as on /agents/models. It is always in catalogue order; no sort order or filter is supported. */
 export const listDurableSessionModels: API.OperationMethod<
   ListDurableSessionModelsRequest,
   DurableSessionModelsOutputBody,
   ListDurableSessionModelsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<ListDurableSessionModelsRequest>,
-  output: __S(195, __c12, 3) as any as S.Schema<DurableSessionModelsOutputBody>,
+  input: __S(288, __c18, 0) as any as S.Schema<ListDurableSessionModelsRequest>,
+  output: __S(291, __c18, 3) as any as S.Schema<DurableSessionModelsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -986,8 +1297,8 @@ export const listDurableSessions: API.PaginatedOperationMethod<
   DurableSessionWire
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c13, 0) as any as S.Schema<ListDurableSessionsRequest>,
-    output: __S(210, __c13, 2) as any as S.Schema<DurableSessionListOutputBody>,
+    input: __S(336, __c21, 0) as any as S.Schema<ListDurableSessionsRequest>,
+    output: __S(338, __c21, 2) as any as S.Schema<DurableSessionListOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1014,8 +1325,8 @@ export const listDurableSessionTurns: API.PaginatedOperationMethod<
   UserChatTurnWire
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(224, __c14, 0) as any as S.Schema<ListDurableSessionTurnsRequest>,
-    output: __S(226, __c14, 2) as any as S.Schema<UserChatListOutputBody>,
+    input: __S(352, __c22, 0) as any as S.Schema<ListDurableSessionTurnsRequest>,
+    output: __S(354, __c22, 2) as any as S.Schema<UserChatListOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1033,15 +1344,15 @@ export const listDurableSessionTurns: API.PaginatedOperationMethod<
 ) as any;
 
 export type NotifyDurableSessionError = EntireOpError;
-/** Deliver a product event as a turn The owner or an organization admin sends the next numbered event. Returns 202 and the turn location. Retry with the same event ID, sequence and payload after a lost response or busy session. An interrupted notification blocks later turns until the original author retries it, the workspace binding is invalidated or the session is stopped. A retry can replace an incomplete initial checkout, never one that was ready. Out-of-order or stopped sessions return 409. Notifications do not implicitly resume a stopped session. */
+/** Deliver a product event as a turn The owner or an organization admin sends the next numbered event. Returns 202 and the turn location. Retry with the same event ID, sequence and payload after a lost response or busy session. An interrupted notification blocks later turns until the original author retries it, the workspace binding is invalidated or the session is stopped. A retry can replace an incomplete initial checkout, never one that was ready. Out-of-order or stopped sessions return 409. Notifications do not implicitly resume a stopped session. model and thinking are checked as a message's; without model the notification runs the session's model and, without thinking either, its thinking (422 durable_session_model_required with field set to model while it has none, before anything is stored). A notification does not change the session's model. */
 export const notifyDurableSession: API.OperationMethod<
   NotifyDurableSessionRequest,
   UserChatTurnWire,
   NotifyDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<NotifyDurableSessionRequest>,
-  output: __S(600, __c37, 8) as any as S.Schema<UserChatTurnWire>,
+  input: __S(368, __c23, 0) as any as S.Schema<NotifyDurableSessionRequest>,
+  output: __S(712, __c44, 8) as any as S.Schema<UserChatTurnWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1058,8 +1369,8 @@ export const pauseDurableSessionSandbox: API.OperationMethod<
   PauseDurableSessionSandboxError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<PauseDurableSessionSandboxRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DurableSandboxWire>,
+  input: __S(384, __c24, 0) as any as S.Schema<PauseDurableSessionSandboxRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<DurableSandboxWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1076,8 +1387,8 @@ export const pinDurableSession: API.OperationMethod<
   PinDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<PinDurableSessionRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<PinDurableSessionResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<PinDurableSessionRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<PinDurableSessionResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1094,8 +1405,8 @@ export const readMarkDurableSession: API.OperationMethod<
   ReadMarkDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<ReadMarkDurableSessionRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<ReadMarkDurableSessionResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<ReadMarkDurableSessionRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<ReadMarkDurableSessionResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1112,8 +1423,8 @@ export const removeDurableSessionPerson: API.OperationMethod<
   RemoveDurableSessionPersonError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<RemoveDurableSessionPersonRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<RemoveDurableSessionPersonResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<RemoveDurableSessionPersonRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<RemoveDurableSessionPersonResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1130,8 +1441,8 @@ export const removeDurableSessionTeam: API.OperationMethod<
   RemoveDurableSessionTeamError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<RemoveDurableSessionTeamRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<RemoveDurableSessionTeamResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<RemoveDurableSessionTeamRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<RemoveDurableSessionTeamResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1141,15 +1452,15 @@ export const removeDurableSessionTeam: API.OperationMethod<
 }));
 
 export type ReplaceDurableSessionScopeError = EntireOpError;
-/** Replace a durable session's scope Replaces a durable session's whole scope; a repo is named by its global id, repo_ followed by a ULID. On a personal session only its owner can; on an organization's session anyone whose access is ok can. The caller must have access to every item (403 durable_session_scope_no_access), and every person in the session to every item being added (409 durable_session_scope_excludes_person, naming them); on an organization's session, its admins and anyone no longer a member of the organization are not counted. People on the session only through a team are not checked; any who cannot reach an added item are locked out until they can. An attached workspace is updated in place, briefly resuming paused compute if necessary. Unchanged repos keep their edits. Because copies can survive outside the removed directory, using the same workspace still requires pull access to removed repositories. Local work in a removed repo or a conflicting checkout path blocks the update (409 sandbox_dirty). Resolve it first. Retry an interrupted update with the same scope (409 sandbox_scope_pending for a different update). Dismiss an expired workspace first (409 sandbox_expired). 409 durable_session_changed means the people or the scope changed meanwhile; read the session and send it again. */
+/** Replace a durable session's scope Replaces a durable session's whole scope; a repo is named by its global id, repo_ followed by a ULID. On a personal session only its owner can; on an organization's session anyone whose access is ok can. The caller must have access to every item (403 durable_session_scope_no_access), and every person in the session to every item being added (409 durable_session_scope_excludes_person, naming them); on an organization's session, its admins and anyone no longer a member of the organization are not counted. People on the session only through a team are not checked; any who cannot reach an added item are locked out until they can. An attached workspace is updated in place, briefly resuming paused compute if necessary: added repos are cloned with Git, and unchanged repos keep their edits. A workspace that cannot reach the Git host, or one an earlier author who cannot pull an added repo worked in, takes no added repos (409 sandbox_fresh_required); dismiss it first. Because copies can survive outside the removed directory, using the same workspace still requires pull access to removed repositories. Local work in a removed repo or a conflicting checkout path blocks the update (409 sandbox_dirty). Resolve it first. Retry an interrupted update with the same scope (409 sandbox_scope_pending for a different update). Dismiss an expired workspace first (409 sandbox_expired). 409 durable_session_changed means the people or the scope changed meanwhile; read the session and send it again. */
 export const replaceDurableSessionScope: API.OperationMethod<
   ReplaceDurableSessionScopeRequest,
   DurableSessionWire,
   ReplaceDurableSessionScopeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<ReplaceDurableSessionScopeRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<DurableSessionWire>,
+  input: __S(464, __c29, 0) as any as S.Schema<ReplaceDurableSessionScopeRequest>,
+  output: __S(77, __c4, 13) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1166,8 +1477,8 @@ export const resumeDurableSession: API.OperationMethod<
   ResumeDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<ResumeDurableSessionRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<DurableSessionWire>,
+  input: __S(480, __c30, 0) as any as S.Schema<ResumeDurableSessionRequest>,
+  output: __S(77, __c4, 13) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1184,8 +1495,8 @@ export const resumeDurableSessionSandbox: API.OperationMethod<
   ResumeDurableSessionSandboxError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<ResumeDurableSessionSandboxRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DurableSandboxWire>,
+  input: __S(512, __c32, 0) as any as S.Schema<ResumeDurableSessionSandboxRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<DurableSandboxWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1195,21 +1506,75 @@ export const resumeDurableSessionSandbox: API.OperationMethod<
 }));
 
 export type SendDurableSessionTurnError = EntireOpError;
-/** Send a message to a durable session Sends a message to a durable session as the caller and returns 202 with the pending turn, which records the caller as its author; the agent answers it in the session's one conversation, which holds the earlier messages by everyone, and the reply is stored even if the client disconnects. Idempotency-Key is required. Retrying an interrupted turn with the same key, prompt and sandbox option resumes it if it is still the newest. Only one turn can be pending per session (409 chat_turn_pending). A workspace operation in progress blocks new sends (409 sandbox_busy), and a new message is refused with 403 and a billing_ code when the session's owner (the account for a personal session, the organization for an org session) cannot pay, or with 503 when that cannot be checked or the agent cannot answer now. Requires access ok (403 durable_session_locked). Sandbox turns require access to previously checked-out repos as well (403 sandbox_access_denied). model picks one of the models GET /durable/models lists (422 durable_session_model_unavailable for any other); without it the turn runs the default model. A retry must repeat the same model (409 idempotency_conflict otherwise). images adds at most 2 PNG, JPEG, GIF or WebP images, together at most 700 KiB decoded, whose bytes must be of their media_type (422 durable_session_images_invalid otherwise), for a model that takes images (422 durable_session_images_unsupported otherwise; 503 while the agent cannot take images). A retry must repeat the same images. The turn records only each image's media type and size; the images themselves are kept in the session's history, which the agent sees on later turns, until the session is deleted, and are never returned. The turn offers the tools of the sender's own connections (connections; by default all whose last check is ok, at most 10, where this region offers connection tools); never another member's. They run with the sender's tokens, their results reach the reply everyone in the session reads, and the turn's connections field says what listing each one found. A turn makes at most 50 connection tool calls. A turn with a workspace or connection tools may hand tasks to sub-agents, where this region offers them: each runs the turn's model, or subagent_model when the send names one (422 durable_session_model_unavailable for a model GET /durable/models does not list; 503 while sub-agents are unavailable), with the same tools, on the turn's 300 model calls and its payer; a retry must repeat subagent_model, and its answer reaches the reply; its calls appear in tools as subagent. */
+/** Send a message to a durable session Sends a message to a durable session as the caller and returns 202 with the pending turn, which records the caller as its author; the agent answers it in the session's one conversation, which holds the earlier messages by everyone, and the reply is stored even if the client disconnects. Idempotency-Key is required. Retrying an interrupted turn with the same key, prompt and sandbox option resumes it if it is still the newest. Only one turn can be pending per session (409 chat_turn_pending). A workspace operation in progress blocks new sends (409 sandbox_busy), and a new message is refused with 403 and a billing_ code when the session's owner (the account for a personal session, the organization for an org session) cannot pay, or with 503 when that cannot be checked or the agent cannot answer now. Requires access ok (403 durable_session_locked). Sandbox turns require access to previously checked-out repos as well (403 sandbox_access_denied). model picks one of the models GET /durable/models lists (422 durable_session_model_unavailable for any other) and becomes the session's model, with the message's thinking; without model the message runs the session's model, and without thinking either, the session's thinking while that model takes it (422 durable_session_model_required with field set to model while the session has none); there is no system-wide default. A retry must repeat the same model and thinking, or their absence (409 idempotency_conflict otherwise); it returns its turn, with the model it first ran, whatever the session's model has become. images adds at most 2 PNG, JPEG, GIF or WebP images, together at most 700 KiB decoded, whose bytes must be of their media_type (422 durable_session_images_invalid otherwise), for a model that takes images (422 durable_session_images_unsupported otherwise; 503 while the agent cannot take images). A retry must repeat the same images. The turn records only each image's media type and size; the images themselves are kept in the session's history, which the agent sees on later turns, until the session is deleted, and are never returned. The turn offers the tools of the sender's own connections (connections; by default all whose last check is ok and that the sender did not switch off for the session, at most 10, where this region offers connection tools); never another member's. They run with the sender's tokens, their results reach the reply everyone in the session reads, and the turn's connections field says what listing each one found. A turn makes at most 200 connection tool calls; a background agent a turn starts makes at most 100 of its own, counted apart. A turn with a workspace or connection tools may hand tasks to sub-agents, where this region offers them: each runs subagent_model when the send names one, else the session's subagents setting where its author could name that model, else the turn's model (422 durable_session_model_unavailable with field set to subagent_model for a model GET /durable/models does not list or this region cannot run; 503 while sub-agents are unavailable), with the same tools, on the turn's 300 model calls and its payer; a retry must repeat subagent_model, and its answer reaches the reply; its calls appear in tools as subagent. */
 export const sendDurableSessionTurn: API.OperationMethod<
   SendDurableSessionTurnRequest,
   UserChatTurnWire,
   SendDurableSessionTurnError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(418, __c26, 2) as any as S.Schema<SendDurableSessionTurnRequest>,
-  output: __S(600, __c37, 8) as any as S.Schema<UserChatTurnWire>,
+  input: __S(530, __c33, 2) as any as S.Schema<SendDurableSessionTurnRequest>,
+  output: __S(712, __c44, 8) as any as S.Schema<UserChatTurnWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SendDurableSessionTurn",
+}));
+
+export type SetDurableSessionCompactionError = EntireOpError;
+/** Set a durable session's compaction Sets the session's compaction and answers 200 with it: auto, where the agent and its sub-agents summarize older context as it nears the model's window, or off, where they never do and a turn that fills the window fails. It applies from each message's next attempt, and to a sub-agent from its next task. Requires the same access as sending (403 durable_session_locked). Repeating it changes nothing. */
+export const setDurableSessionCompaction: API.OperationMethod<
+  SetDurableSessionCompactionRequest,
+  DurableSessionCompactionWire,
+  SetDurableSessionCompactionError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(544, __c34, 0) as any as S.Schema<SetDurableSessionCompactionRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<DurableSessionCompactionWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetDurableSessionCompaction",
+}));
+
+export type SetDurableSessionConnectionsError = EntireOpError;
+/** Switch your connections in a durable session Switches off exactly the listed connections of yours for your messages in this session that name no connections, and every other one of yours on, and answers 200 as GET does. revision must be the one the read returned, which the change raises by one; any other answers 409 durable_session_connections_changed, except a repeat of the change that made the current choice, which answers 200. An id that is not one of your connections answers 422 connection_not_found with field disabled. A message naming connections keeps them, and a message keeps what it was sent with, as do the background agents it starts and their reports. With every connection off a message offers no connection tools, and then, as any message without tools, no sub-agents. */
+export const setDurableSessionConnections: API.OperationMethod<
+  SetDurableSessionConnectionsRequest,
+  DurableSessionConnectionChoiceWire,
+  SetDurableSessionConnectionsError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(560, __c35, 0) as any as S.Schema<SetDurableSessionConnectionsRequest>,
+  output: __S(210, __c13, 2) as any as S.Schema<DurableSessionConnectionChoiceWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetDurableSessionConnections",
+}));
+
+export type SetDurableSessionSubagentsError = EntireOpError;
+/** Set a durable session's sub-agent model and thinking Replaces the session's sub-agent setting, the model and thinking level its people's messages give their sub-agents, and answers 200 with it. An omitted model or thinking inherits: the message's model, and the model's default level. Whoever may send in the session may change it (403 otherwise, durable_session_locked for a locked member). revision must be the session's subagents.revision, which the change raises by one; any other answers 409 durable_session_subagents_changed, except a repeat of the change that made the current setting, which answers 200 with it. model must be one GET /durable/models lists (422 durable_session_model_unavailable with field model), and thinking a level that model takes, or with an inherited model one some listed model takes (422 durable_session_thinking_unsupported with field thinking). A message that names subagent_model keeps it; otherwise the setting applies to each new message whose author could name its model, and else the message's model is inherited; the thinking level applies only when the sub-agents' model takes it. A message keeps what it resolved when it was sent. */
+export const setDurableSessionSubagents: API.OperationMethod<
+  SetDurableSessionSubagentsRequest,
+  DurableSessionSubagentsWire,
+  SetDurableSessionSubagentsError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(576, __c36, 0) as any as S.Schema<SetDurableSessionSubagentsRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<DurableSessionSubagentsWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetDurableSessionSubagents",
 }));
 
 export type SetDurableSessionTitleError = EntireOpError;
@@ -1220,8 +1585,8 @@ export const setDurableSessionTitle: API.OperationMethod<
   SetDurableSessionTitleError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<SetDurableSessionTitleRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<SetDurableSessionTitleResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<SetDurableSessionTitleRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<SetDurableSessionTitleResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1231,15 +1596,15 @@ export const setDurableSessionTitle: API.OperationMethod<
 }));
 
 export type SpawnDurableSessionError = EntireOpError;
-/** Spawn a durable session for a product key Create a session once per owner, product and key. The caller must be the personal owner or an organization admin. Retries with the original scope return the same session in its current state, including when stopped. Spawn never wakes a session. */
+/** Spawn a durable session for a product key Create a session once per owner, product and key. The caller must be the personal owner or an organization admin. Retries with the original scope return the same session in its current state, including when stopped. Spawn never wakes a session. model and thinking set the session's model, as on create, so its notifications can name none; they are not part of what a retry must repeat, and a retry naming them gives them to a session that has no model yet, leaving one it has. */
 export const spawnDurableSession: API.OperationMethod<
   SpawnDurableSessionRequest,
   DurableSessionWire,
   SpawnDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<SpawnDurableSessionRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<DurableSessionWire>,
+  input: __S(608, __c38, 0) as any as S.Schema<SpawnDurableSessionRequest>,
+  output: __S(77, __c4, 13) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1256,8 +1621,8 @@ export const startDurableSessionSandbox: API.OperationMethod<
   StartDurableSessionSandboxError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<StartDurableSessionSandboxRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DurableSandboxWire>,
+  input: __S(624, __c39, 0) as any as S.Schema<StartDurableSessionSandboxRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<DurableSandboxWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1274,8 +1639,8 @@ export const steerDurableSessionTurn: API.OperationMethod<
   SteerDurableSessionTurnError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<SteerDurableSessionTurnRequest>,
-  output: __S(600, __c37, 8) as any as S.Schema<UserChatTurnWire>,
+  input: __S(640, __c40, 0) as any as S.Schema<SteerDurableSessionTurnRequest>,
+  output: __S(712, __c44, 8) as any as S.Schema<UserChatTurnWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1292,14 +1657,32 @@ export const stopDurableSession: API.OperationMethod<
   StopDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<StopDurableSessionRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<DurableSessionWire>,
+  input: __S(656, __c41, 0) as any as S.Schema<StopDurableSessionRequest>,
+  output: __S(77, __c4, 13) as any as S.Schema<DurableSessionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StopDurableSession",
+}));
+
+export type StopDurableSessionAgentError = EntireOpError;
+/** Stop a durable session's background agent Stops agent_id, one of the session's background agents (404 durable_session_agent_not_found otherwise), and answers 200 with the agent as the session's agents list it: stopped, with finished_at. Its author (the author of the message that started it) and whoever manages the session may stop it; anyone else on the session gets 403 durable_session_agent_stop_denied. The agent's model and connection calls are refused from then on, and its work stops at its next one; the session receives a short report that it was stopped. An agent that already ended is answered as it is, so a retry is safe. */
+export const stopDurableSessionAgent: API.OperationMethod<
+  StopDurableSessionAgentRequest,
+  DurableSessionAgentWire,
+  StopDurableSessionAgentError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(720, __c45, 0) as any as S.Schema<StopDurableSessionAgentRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<DurableSessionAgentWire>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StopDurableSessionAgent",
 }));
 
 export type UnarchiveDurableSessionError = EntireOpError;
@@ -1310,8 +1693,8 @@ export const unarchiveDurableSession: API.OperationMethod<
   UnarchiveDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<UnarchiveDurableSessionRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<UnarchiveDurableSessionResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<UnarchiveDurableSessionRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<UnarchiveDurableSessionResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1328,8 +1711,8 @@ export const unpinDurableSession: API.OperationMethod<
   UnpinDurableSessionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<UnpinDurableSessionRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<UnpinDurableSessionResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<UnpinDurableSessionRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<UnpinDurableSessionResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1346,8 +1729,8 @@ export const updateDurableConnection: API.OperationMethod<
   UpdateDurableConnectionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<UpdateDurableConnectionRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<DurableConnectionWire>,
+  input: __S(768, __c48, 0) as any as S.Schema<UpdateDurableConnectionRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<DurableConnectionWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1379,25 +1762,76 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          calls: S.Number,
-          finished_at: S.optional(S.String),
-          id: S.String,
-          started_at: S.String,
-          started_by_turn: S.String,
-          status: S.String,
-          title: S.String,
+          cache_creation_tokens: S.Number,
+          cache_read_tokens: S.Number,
+          input_tokens: S.Number,
+          output_tokens: S.Number,
+          total_tokens: S.Number,
         }),
-      ).annotate({ identifier: "DurableSessionAgentWire" });
+      ).annotate({ identifier: "DurableSessionAgentWireUsageTokens" });
     case 1:
-      return S.Array(__S(16, __c1, 0));
+      return S.suspend(() =>
+        S.Struct({
+          tokens: __S(16, __c1, 0),
+        }),
+      ).annotate({ identifier: "DurableSessionAgentWireUsage" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "DurableSessionWireCompaction" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          model: S.optional(S.String),
+          revision: S.Number,
+          thinking: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DurableSessionWireSubagents" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(80, __c5, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cache_read: S.Number,
+          cache_write: S.Number,
+          input: S.Number,
+          output: S.Number,
+        }),
+      ).annotate({ identifier: "DurableSessionWireContextBreakdown" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          breakdown: __S(65, __c4, 1),
+          measured_at: S.String,
+          percent: S.optional(S.Number),
+          used: S.Number,
+          window: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DurableSessionWireContext" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "DurableSessionWireOwner" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           account_id: S.String,
@@ -1406,11 +1840,11 @@ function __c1(j: number): any {
           role: S.String,
         }),
       ).annotate({ identifier: "DurableSessionPersonWire" });
-    case 4:
-      return S.Array(__S(19, __c1, 3));
     case 5:
-      return S.Array(__S(18, __c1, 2));
+      return S.Array(__S(68, __c4, 4));
     case 6:
+      return S.Array(__S(67, __c4, 3));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           last_activity_at: S.String,
@@ -1419,7 +1853,7 @@ function __c1(j: number): any {
           working: S.Boolean,
         }),
       ).annotate({ identifier: "DurableSessionWireSummary" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           added_at: S.String,
@@ -1427,9 +1861,9 @@ function __c1(j: number): any {
           team_id: S.String,
         }),
       ).annotate({ identifier: "DurableSessionTeamWire" });
-    case 8:
-      return S.Array(__S(23, __c1, 7));
     case 9:
+      return S.Array(__S(72, __c4, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
@@ -1439,7 +1873,14 @@ function __c1(j: number): any {
           stopped: S.Boolean,
         }),
       ).annotate({ identifier: "DurableSessionWireTrigger" });
-    case 10:
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          subagents: S.optional(__S(17, __c1, 1)),
+          tokens: __S(16, __c1, 0),
+        }),
+      ).annotate({ identifier: "DurableSessionWireUsage" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           archived: S.Boolean,
@@ -1447,27 +1888,53 @@ function __c1(j: number): any {
           pinned: S.Boolean,
         }),
       ).annotate({ identifier: "DurableSessionWireViewer" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           access: S.String,
-          agents: S.optional(S.NullOr(__S(17, __c1, 1))),
+          agents: S.optional(S.NullOr(__S(64, __c4, 0))),
+          compaction: S.optional(__S(32, __c2, 0)),
+          context: S.optional(__S(66, __c4, 2)),
           created_at: S.String,
           created_by: S.String,
           id: S.String,
-          owner: __S(18, __c1, 2),
-          people: S.NullOr(__S(20, __c1, 4)),
-          scope: S.NullOr(__S(21, __c1, 5)),
-          summary: S.optional(__S(22, __c1, 6)),
-          teams: S.NullOr(__S(24, __c1, 8)),
-          trigger: S.optional(__S(25, __c1, 9)),
-          viewer: S.optional(__S(26, __c1, 10)),
+          model: S.optional(S.String),
+          owner: __S(67, __c4, 3),
+          people: S.NullOr(__S(69, __c4, 5)),
+          scope: S.NullOr(__S(70, __c4, 6)),
+          subagents: __S(48, __c3, 0),
+          summary: S.optional(__S(71, __c4, 7)),
+          teams: S.NullOr(__S(73, __c4, 9)),
+          thinking: S.optional(S.String),
+          trigger: S.optional(__S(74, __c4, 10)),
+          usage: S.optional(__S(75, __c4, 11)),
+          viewer: S.optional(__S(76, __c4, 12)),
         }),
       ).annotate({ identifier: "DurableSessionWire" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          agent: S.String,
+          calls: S.Number,
+          finished_at: S.optional(S.String),
+          id: S.String,
+          reported_at: S.optional(S.String),
+          started_at: S.String,
+          started_by_turn: S.String,
+          status: S.String,
+          title: S.String,
+          usage: S.optional(__S(17, __c1, 1)),
+        }),
+      ).annotate({ identifier: "DurableSessionAgentWire" });
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1484,7 +1951,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "AddDurableSessionTeamRequest" });
   }
 }
-function __c3(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1501,7 +1968,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DismissDurableSessionSandboxRequest" });
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1517,21 +1984,15 @@ function __c4(j: number): any {
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           client_id: S.optional(S.String),
           client_name: S.String,
-          grant_types: S.NullOr(__S(80, __c5, 0)),
-          redirect_uris: S.NullOr(__S(80, __c5, 0)),
-          response_types: S.NullOr(__S(80, __c5, 0)),
+          grant_types: S.NullOr(__S(688, __c43, 0)),
+          redirect_uris: S.NullOr(__S(688, __c43, 0)),
+          response_types: S.NullOr(__S(688, __c43, 0)),
           token_endpoint_auth_method: S.String,
         }),
       ).annotate({ identifier: "ClientMetadata" });
   }
 }
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1543,7 +2004,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetDurableConnectionRequest" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1554,7 +2015,100 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetDurableSessionRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          agent: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v1/durable/sessions/{session_id}/agent-chats/{agent}/transcript",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDurableSessionAgentTranscriptRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          agent: S.String,
+          running: S.Boolean,
+          runs: S.NullOr(__S(688, __c43, 0)),
+          title: S.String,
+        }),
+      ).annotate({ identifier: "DurableSessionAgentTranscriptWireAgent" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          duration_ms: S.optional(S.Number),
+          id: S.String,
+          live: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          status: S.optional(S.String),
+          text: S.optional(S.String),
+          truncated: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DurableSessionTranscriptEntryWire" });
+    case 3:
+      return S.Array(__S(178, __c11, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          agent: __S(177, __c11, 1),
+          entries: S.NullOr(__S(179, __c11, 3)),
+          next_cursor: S.optional(S.String),
+          poll_cursor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DurableSessionAgentTranscriptWire" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          ifNoneMatch: S.optional(S.String.pipe(T.Header("If-None-Match"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v1/durable/sessions/{session_id}/connections/me",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDurableSessionConnectionsRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          check: __S(800, __c50, 0),
+          enabled: S.Boolean,
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "DurableSessionConnectionSwitchWire" });
+    case 1:
+      return S.Array(__S(208, __c13, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          connections: S.NullOr(__S(209, __c13, 1)),
+          revision: S.Number,
+        }),
+      ).annotate({ identifier: "DurableSessionConnectionChoiceWire" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1570,7 +2124,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetDurableSessionSandboxRequest" });
   }
 }
-function __c9(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1583,7 +2137,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DurableSandboxWire" });
   }
 }
-function __c10(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1600,24 +2154,24 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetDurableSessionTurnRequest" });
   }
 }
-function __c11(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v1/durable/connections", code: 200 })),
       ).annotate({ identifier: "ListDurableConnectionsRequest" });
     case 1:
-      return S.Array(__S(626, __c39, 2));
+      return S.Array(__S(817, __c51, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          connections: S.NullOr(__S(177, __c11, 1)),
+          connections: S.NullOr(__S(273, __c17, 1)),
         }),
       ).annotate({ identifier: "DurableConnectionListOutputBody" });
   }
 }
-function __c12(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1630,68 +2184,21 @@ function __c12(j: number): any {
           id: S.String,
           name: S.String,
           publisher: S.String,
+          thinking_levels: S.optional(S.NullOr(__S(688, __c43, 0))),
         }),
       ).annotate({ identifier: "DurableSessionModelWire" });
     case 2:
-      return S.Array(__S(193, __c12, 1));
+      return S.Array(__S(289, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          models: S.NullOr(__S(194, __c12, 2)),
+          models: S.NullOr(__S(290, __c18, 2)),
         }),
       ).annotate({ identifier: "DurableSessionModelsOutputBody" });
   }
 }
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          include: S.optional(S.String.pipe(T.Query())),
-          pinned: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
-          archived: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v1/durable/sessions", code: 200 })),
-      ).annotate({ identifier: "ListDurableSessionsRequest" });
-    case 1:
-      return S.Array(__S(27, __c1, 11));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          next_cursor: S.optional(S.String),
-          sessions: S.NullOr(__S(209, __c13, 1)),
-        }),
-      ).annotate({ identifier: "DurableSessionListOutputBody" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String.pipe(T.Label()),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/v1/durable/sessions/{session_id}/turns", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListDurableSessionTurnsRequest" });
-    case 1:
-      return S.Array(__S(600, __c37, 8));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          next_cursor: S.optional(S.String),
-          turns: S.NullOr(__S(225, __c14, 1)),
-        }),
-      ).annotate({ identifier: "UserChatListOutputBody" });
-  }
-}
-function __c15(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1707,7 +2214,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ArchiveDurableSessionRequest" });
   }
 }
-function __c16(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1715,16 +2222,66 @@ function __c16(j: number): any {
       });
   }
 }
-function __c17(j: number): any {
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          include: S.optional(S.String.pipe(T.Query())),
+          pinned: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
+          archived: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/durable/sessions", code: 200 })),
+      ).annotate({ identifier: "ListDurableSessionsRequest" });
+    case 1:
+      return S.Array(__S(77, __c4, 13));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          next_cursor: S.optional(S.String),
+          sessions: S.NullOr(__S(337, __c21, 1)),
+        }),
+      ).annotate({ identifier: "DurableSessionListOutputBody" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/v1/durable/sessions/{session_id}/turns", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListDurableSessionTurnsRequest" });
+    case 1:
+      return S.Array(__S(712, __c44, 8));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          next_cursor: S.optional(S.String),
+          turns: S.NullOr(__S(353, __c22, 1)),
+        }),
+      ).annotate({ identifier: "UserChatListOutputBody" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           session_id: S.String.pipe(T.Label()),
           event_id: S.String,
+          model: S.optional(S.String),
           prompt: S.String,
           sandbox: S.optional(S.Boolean),
           sequence: S.Number,
+          thinking: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1735,7 +2292,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "NotifyDurableSessionRequest" });
   }
 }
-function __c18(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1751,7 +2308,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "PauseDurableSessionSandboxRequest" });
   }
 }
-function __c19(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1764,7 +2321,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "PinDurableSessionRequest" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1782,7 +2339,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ReadMarkDurableSessionRequest" });
   }
 }
-function __c21(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1799,7 +2356,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "RemoveDurableSessionPersonRequest" });
   }
 }
-function __c22(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1816,20 +2373,20 @@ function __c22(j: number): any {
       ).annotate({ identifier: "RemoveDurableSessionTeamRequest" });
   }
 }
-function __c23(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           session_id: S.String.pipe(T.Label()),
-          scope: S.NullOr(__S(21, __c1, 5)),
+          scope: S.NullOr(__S(70, __c4, 6)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/v1/durable/sessions/{session_id}/scope", code: 200 }),
         ),
       ).annotate({ identifier: "ReplaceDurableSessionScopeRequest" });
   }
 }
-function __c24(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1847,53 +2404,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ResumeDurableSessionRequest" });
   }
 }
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/v1/durable/sessions/{session_id}/sandbox/resume",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ResumeDurableSessionSandboxRequest" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.String,
-          media_type: S.String,
-        }),
-      ).annotate({ identifier: "DurableSessionImageWire" });
-    case 1:
-      return S.Array(__S(416, __c26, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String.pipe(T.Label()),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          connections: S.optional(__S(80, __c5, 0)),
-          images: S.optional(S.NullOr(__S(417, __c26, 1))),
-          model: S.optional(S.String),
-          prompt: S.String,
-          sandbox: S.optional(S.Boolean),
-          subagent_model: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/api/v1/durable/sessions/{session_id}/turns", code: 200 }),
-        ),
-      ).annotate({ identifier: "SendDurableSessionTurnRequest" });
-  }
-}
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1919,7 +2430,108 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DurableConnectionAuthorizeOutputBody" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/durable/sessions/{session_id}/sandbox/resume",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ResumeDurableSessionSandboxRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.String,
+          media_type: S.String,
+        }),
+      ).annotate({ identifier: "DurableSessionImageWire" });
+    case 1:
+      return S.Array(__S(528, __c33, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          connections: S.optional(__S(688, __c43, 0)),
+          images: S.optional(S.NullOr(__S(529, __c33, 1))),
+          model: S.optional(S.String),
+          prompt: S.String,
+          sandbox: S.optional(S.Boolean),
+          subagent_model: S.optional(S.String),
+          thinking: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/v1/durable/sessions/{session_id}/turns", code: 200 }),
+        ),
+      ).annotate({ identifier: "SendDurableSessionTurnRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          mode: S.String,
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v1/durable/sessions/{session_id}/compaction",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SetDurableSessionCompactionRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          disabled: S.NullOr(__S(688, __c43, 0)),
+          revision: S.Number,
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v1/durable/sessions/{session_id}/connections/me",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SetDurableSessionConnectionsRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          model: S.optional(S.String),
+          revision: S.Number,
+          thinking: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v1/durable/sessions/{session_id}/subagents",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SetDurableSessionSubagentsRequest" });
+  }
+}
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1932,20 +2544,22 @@ function __c28(j: number): any {
       ).annotate({ identifier: "SetDurableSessionTitleRequest" });
   }
 }
-function __c29(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          owner: __S(688, __c43, 0),
+          model: S.optional(S.String),
+          owner: __S(880, __c55, 0),
           product: S.String,
-          scope: S.optional(S.NullOr(__S(21, __c1, 5))),
+          scope: S.optional(S.NullOr(__S(70, __c4, 6))),
+          thinking: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/durable/sessions/spawn", code: 200 })),
       ).annotate({ identifier: "SpawnDurableSessionRequest" });
   }
 }
-function __c30(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1961,7 +2575,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "StartDurableSessionSandboxRequest" });
   }
 }
-function __c31(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1982,7 +2596,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "SteerDurableSessionTurnRequest" });
   }
 }
-function __c32(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1996,51 +2610,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "StopDurableSessionRequest" });
   }
 }
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/v1/durable/sessions/{session_id}/archive",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UnarchiveDurableSessionRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "DELETE", uri: "/api/v1/durable/sessions/{session_id}/pin", code: 200 }),
-        ),
-      ).annotate({ identifier: "UnpinDurableSessionRequest" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          connection_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/v1/durable/connections/{connection_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDurableConnectionRequest" });
-  }
-}
-function __c36(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2057,7 +2627,13 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CancelDurableSessionTurnRequest" });
   }
 }
-function __c37(j: number): any {
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2070,7 +2646,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "UserChatTurnConnectionWire" });
     case 1:
-      return S.Array(__S(592, __c37, 0));
+      return S.Array(__S(704, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2079,7 +2655,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "UserChatTurnImageWire" });
     case 3:
-      return S.Array(__S(594, __c37, 2));
+      return S.Array(__S(706, __c44, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2090,7 +2666,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "UserChatSteerWire" });
     case 5:
-      return S.Array(__S(596, __c37, 4));
+      return S.Array(__S(708, __c44, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2100,32 +2676,98 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "UserChatToolCallWire" });
     case 7:
-      return S.Array(__S(598, __c37, 6));
+      return S.Array(__S(710, __c44, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          agent_ids: S.optional(S.NullOr(__S(688, __c43, 0))),
           author_id: S.String,
           completed_at: S.optional(S.String),
-          connections: S.optional(S.NullOr(__S(593, __c37, 1))),
+          connections: S.optional(S.NullOr(__S(705, __c44, 1))),
           created_at: S.String,
           error_code: S.optional(S.String),
           id: S.String,
-          images: S.optional(S.NullOr(__S(595, __c37, 3))),
+          images: S.optional(S.NullOr(__S(707, __c44, 3))),
+          kind: S.optional(S.String),
           model: S.optional(S.String),
           partial_reply: S.optional(S.String),
           prompt: S.String,
           reply: S.optional(S.String),
           status: S.String,
-          steers: S.optional(S.NullOr(__S(597, __c37, 5))),
+          steers: S.optional(S.NullOr(__S(709, __c44, 5))),
           subagent_model: S.optional(S.String),
-          tools: S.optional(S.NullOr(__S(599, __c37, 7))),
+          subagent_thinking: S.optional(S.String),
+          thinking: S.optional(S.String),
+          tools: S.optional(S.NullOr(__S(711, __c44, 7))),
           tools_truncated: S.optional(S.Boolean),
+          usage: S.optional(__S(17, __c1, 1)),
         }),
       ).annotate({ identifier: "UserChatTurnWire" });
   }
 }
-function __c38(j: number): any {
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          agent_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/durable/sessions/{session_id}/agents/{agent_id}/stop",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StopDurableSessionAgentRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v1/durable/sessions/{session_id}/archive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UnarchiveDurableSessionRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/api/v1/durable/sessions/{session_id}/pin", code: 200 }),
+        ),
+      ).annotate({ identifier: "UnpinDurableSessionRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          connection_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/v1/durable/connections/{connection_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDurableConnectionRequest" });
+  }
+}
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2141,7 +2783,19 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CheckDurableConnectionRequest" });
   }
 }
-function __c39(j: number): any {
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          checked_at: S.String,
+          status: S.String,
+          tool_count: S.Number,
+        }),
+      ).annotate({ identifier: "DurableConnectionWireCheck" });
+  }
+}
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2154,17 +2808,9 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          checked_at: S.String,
-          status: S.String,
-          tool_count: S.Number,
-        }),
-      ).annotate({ identifier: "DurableConnectionWireCheck" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          auth: __S(624, __c39, 0),
-          check: __S(625, __c39, 1),
+          auth: __S(816, __c51, 0),
+          check: __S(800, __c50, 0),
           created_at: S.String,
           has_token: S.Boolean,
           id: S.String,
@@ -2175,7 +2821,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DurableConnectionWire" });
   }
 }
-function __c40(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2189,7 +2835,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "CompleteConnectionSignInRequest" });
   }
 }
-function __c41(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2204,21 +2850,31 @@ function __c41(j: number): any {
       ).annotate({ identifier: "CreateDurableConnectionRequest" });
   }
 }
-function __c42(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.optional(S.String),
+          thinking: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDurableSessionRequestSubagents" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          owner: __S(688, __c43, 0),
-          scope: S.optional(S.NullOr(__S(21, __c1, 5))),
+          model: S.optional(S.String),
+          owner: __S(880, __c55, 0),
+          scope: S.optional(S.NullOr(__S(70, __c4, 6))),
+          subagents: S.optional(__S(864, __c54, 0)),
+          thinking: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/durable/sessions", code: 200 })),
       ).annotate({ identifier: "CreateDurableSessionRequest" });
   }
 }
-function __c43(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2229,7 +2885,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "CreateDurableSessionRequestOwner" });
   }
 }
-function __c44(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

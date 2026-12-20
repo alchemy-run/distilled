@@ -1,0 +1,60 @@
+{
+  "description": "`listDashboards` and `listVariables` take `continue` and `limit` and answer the next page's token as `metadata.continue`, but the spec marks no pagination. With two items and `limit: 1`, each answered one item and a `metadata.continue` (Grafana 13.4.0, 2026-12-16). `searchDashboards`, `listDashboardTrash` and `searchVariables` take `continue` and `limit` in the body and page the same way. Search requests take them in the body, with `apiVersion: search.grafana.app/v0alpha1` and `kind: SearchQuery` (`TrashQuery` for the trash). On Grafana 13.4.0, 2026-12-20, over three dashboards and three variables, `limit: 1` answered one item per page and a fourth, empty page: the server sends `metadata.continue` with the last item too. After the three dashboards were deleted, the trash did the same. Through the SDK under strict response validation, `searchDashboards.pages({ limit: 1 })` and `searchVariables.pages({ limit: 1 })` each gave three pages of one item and an empty one, and `listDashboardTrash.pages({ limit: 1 })` over six deleted dashboards gave six and an empty one. `hybridSearchDashboards` answers no `metadata` and is not paginated.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#ListDashboard/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#ListVariable/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#ListDashboardSearchV2/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#ListDashboardTrashV2/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v2#ListVariableSearchV2/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

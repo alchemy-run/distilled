@@ -1658,7 +1658,24 @@ export type AccountFeeRegion =
   | "ec"
   | "py"
   | "bo"
-  | "za";
+  | "za"
+  | "in"
+  | "id"
+  | "pk"
+  | "ae"
+  | "hk"
+  | "np"
+  | "tr"
+  | "bd"
+  | "vn"
+  | "gh"
+  | "ug"
+  | "rw"
+  | "th"
+  | "jp"
+  | "sg"
+  | "il"
+  | "lk";
 /** Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to. */
 export type AccountFeeRegionalRateSource = "default" | "custom" | "inherited";
 export interface AccountFeeRegionalRate {

@@ -1,0 +1,10 @@
+{
+  "description": "The spec says deleting a repository answers a meta/v1 `Status`. It answers the deleted `Repository`: on Grafana 13.4.0, 2026-12-20, `DELETE …/repositories/{name}` of a local repository answered 200 with `kind: \"Repository\"`, its metadata with `deletionTimestamp` set, its spec and status, and a second delete answered 404 with a `Status`. Under strict response validation, `deleteRepository` failed with `GrafanaParseError` (`Expected a union member, got an object at [\"metadata\"]`) before this patch and decoded as the repository after it. Jobs and connections are left as they are: `DELETE …/jobs/{name}` of a pull job and `DELETE …/connections/{name}` of a `githubOAuth` connection both answered 200 with a `Status` (`status: \"Success\"`) and decoded under strict validation.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.provisioning.v1beta1#DeleteRepository/output/target",
+      "value": "com.grafana.provisioning.v1beta1#Repository"
+    }
+  ]
+}

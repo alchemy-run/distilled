@@ -76,40 +76,20 @@ export class NotFound
 export interface LookupForecastRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token received from a previous daily call. It is used to retrieve the subsequent page. Note that when providing a value for the page token, all other request parameters provided must match the previous call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. Allows the client to choose the language for the response. If data cannot be provided for that language, the API uses the closest match. Allowed values rely on the IETF BCP-47 standard. The default value is "en". */
-  languageCode?: string | undefined;
-  /** Required. A number that indicates how many forecast days to request (minimum value 1, maximum value is 5). */
-  days?: number | undefined;
-  /** Optional. The maximum number of daily info records to return per page. The default and max value is 5, indicating 5 days of data. */
-  pageSize?: number | undefined;
   /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
   "location.latitude"?: number | undefined;
+  /** Optional. Allows the client to choose the language for the response. If data cannot be provided for that language, the API uses the closest match. Allowed values rely on the IETF BCP-47 standard. The default value is "en". */
+  languageCode?: string | undefined;
+  /** Optional. A page token received from a previous daily call. It is used to retrieve the subsequent page. Note that when providing a value for the page token, all other request parameters provided must match the previous call that provided the page token. */
+  pageToken?: string | undefined;
   /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
   "location.longitude"?: number | undefined;
   /** Optional. Contains general information about plants, including details on their seasonality, special shapes and colors, information about allergic cross-reactions, and plant photos. The default value is "true". */
   plantsDescription?: boolean | undefined;
-}
-export type PlantDescriptionTypeEnum = "POLLEN_TYPE_UNSPECIFIED" | "GRASS" | "TREE" | "WEED";
-/** Contains general information about plants, including details on their seasonality, special shapes and colors, information about allergic cross-reactions, and plant photos. */
-export interface PlantDescription {
-  /** Textual description of pollen cross reaction plants. Example: Alder, Hazel, Hornbeam, Beech, Willow, and Oak pollen. */
-  crossReaction?: string | undefined;
-  /** Textual description of the plants' colors of leaves, bark, flowers or seeds that helps identify the plant. */
-  specialColors?: string | undefined;
-  /** Textual list of explanations of seasons where the pollen is active. Example: "Late winter, spring". */
-  season?: string | undefined;
-  /** Link to a closeup picture of the plant. */
-  pictureCloseup?: string | undefined;
-  /** The plant's pollen type. For example: "GRASS". A list of all available codes could be found here. */
-  type?: PlantDescriptionTypeEnum | undefined;
-  /** Link to the picture of the plant. */
-  picture?: string | undefined;
-  /** Textual description of the plants' shapes of leaves, bark, flowers or seeds that helps identify the plant. */
-  specialShapes?: string | undefined;
-  /** A human readable representation of the plant family name. Example: "Betulaceae (the Birch family)". */
-  family?: string | undefined;
+  /** Required. A number that indicates how many forecast days to request (minimum value 1, maximum value is 5). */
+  days?: number | undefined;
+  /** Optional. The maximum number of daily info records to return per page. The default and max value is 5, indicating 5 days of data. */
+  pageSize?: number | undefined;
 }
 /** Represents a color in the RGBA color space. This representation is designed for simplicity of conversion to and from color representations in various languages over compactness. For example, the fields of this representation can be trivially provided to the constructor of `java.awt.Color` in Java; it can also be trivially provided to UIColor's `+colorWithRed:green:blue:alpha` method in iOS; and, with just a little work, it can be easily formatted into a CSS `rgba()` string in JavaScript. This reference page doesn't have information about the absolute color space that should be used to interpret the RGB value--for example, sRGB, Adobe RGB, DCI-P3, and BT.2020. By default, applications should assume the sRGB color space. When color equality needs to be decided, implementations, unless documented otherwise, treat two colors as equal if all their red, green, blue, and alpha values each differ by at most `1e-5`. Example (Java): import com.google.type.Color; // ... public static java.awt.Color fromProto(Color protocolor) { float alpha = protocolor.hasAlpha() ? protocolor.getAlpha().getValue() : 1.0; return new java.awt.Color( protocolor.getRed(), protocolor.getGreen(), protocolor.getBlue(), alpha); } public static Color toProto(java.awt.Color color) { float red = (float) color.getRed(); float green = (float) color.getGreen(); float blue = (float) color.getBlue(); float denominator = 255.0; Color.Builder resultBuilder = Color .newBuilder() .setRed(red / denominator) .setGreen(green / denominator) .setBlue(blue / denominator); int alpha = color.getAlpha(); if (alpha != 255) { result.setAlpha( FloatValue .newBuilder() .setValue(((float) alpha) / denominator) .build()); } return resultBuilder.build(); } // ... Example (iOS / Obj-C): // ... static UIColor* fromProto(Color* protocolor) { float red = [protocolor red]; float green = [protocolor green]; float blue = [protocolor blue]; FloatValue* alpha_wrapper = [protocolor alpha]; float alpha = 1.0; if (alpha_wrapper != nil) { alpha = [alpha_wrapper value]; } return [UIColor colorWithRed:red green:green blue:blue alpha:alpha]; } static Color* toProto(UIColor* color) { CGFloat red, green, blue, alpha; if (![color getRed:&red green:&green blue:&blue alpha:&alpha]) { return nil; } Color* result = [[Color alloc] init]; [result setRed:red]; [result setGreen:green]; [result setBlue:blue]; if (alpha <= 0.9999) { [result setAlpha:floatWrapperWithValue(alpha)]; } [result autorelease]; return result; } // ... Example (JavaScript): // ... var protoToCssColor = function(rgb_color) { var redFrac = rgb_color.red || 0.0; var greenFrac = rgb_color.green || 0.0; var blueFrac = rgb_color.blue || 0.0; var red = Math.floor(redFrac * 255); var green = Math.floor(greenFrac * 255); var blue = Math.floor(blueFrac * 255); if (!('alpha' in rgb_color)) { return rgbToCssColor(red, green, blue); } var alphaFrac = rgb_color.alpha.value || 0.0; var rgbParams = [red, green, blue].join(','); return ['rgba(', rgbParams, ',', alphaFrac, ')'].join(''); }; var rgbToCssColor = function(red, green, blue) { var rgbNumber = new Number((red << 16) | (green << 8) | blue); var hexString = rgbNumber.toString(16); var missingZeros = 6 - hexString.length; var resultBuilder = ['#']; for (var i = 0; i < missingZeros; i++) { resultBuilder.push('0'); } resultBuilder.push(hexString); return resultBuilder.join(''); }; // ... */
 export interface Color {
@@ -117,26 +97,46 @@ export interface Color {
   alpha?: number | undefined;
   /** The amount of red in the color as a value in the interval [0, 1]. */
   red?: number | undefined;
-  /** The amount of blue in the color as a value in the interval [0, 1]. */
-  blue?: number | undefined;
   /** The amount of green in the color as a value in the interval [0, 1]. */
   green?: number | undefined;
+  /** The amount of blue in the color as a value in the interval [0, 1]. */
+  blue?: number | undefined;
 }
 export type IndexInfoCodeEnum = "INDEX_UNSPECIFIED" | "UPI";
 /** This object contains data representing specific pollen index value, category and description. */
 export interface IndexInfo {
+  /** Text classification of index numerical score interpretation. The index consists of six categories: * 0: "None" * 1: "Very low" * 2: "Low" * 3: "Moderate" * 4: "High" * 5: "Very high */
+  category?: string | undefined;
   /** The color used to represent the Pollen Index numeric score. */
   color?: Color | undefined;
+  /** The index's numeric score. Numeric range is between 0 and 5. */
+  value?: number | undefined;
   /** A human readable representation of the index name. Example: "Universal Pollen Index". */
   displayName?: string | undefined;
   /** Textual explanation of current index level. */
   indexDescription?: string | undefined;
-  /** The index's numeric score. Numeric range is between 0 and 5. */
-  value?: number | undefined;
   /** The index's code. This field represents the index for programming purposes by using snake cases instead of spaces. Example: "UPI". */
   code?: IndexInfoCodeEnum | undefined;
-  /** Text classification of index numerical score interpretation. The index consists of six categories: * 0: "None" * 1: "Very low" * 2: "Low" * 3: "Moderate" * 4: "High" * 5: "Very high */
-  category?: string | undefined;
+}
+export type PlantDescriptionTypeEnum = "POLLEN_TYPE_UNSPECIFIED" | "GRASS" | "TREE" | "WEED";
+/** Contains general information about plants, including details on their seasonality, special shapes and colors, information about allergic cross-reactions, and plant photos. */
+export interface PlantDescription {
+  /** Textual description of the plants' shapes of leaves, bark, flowers or seeds that helps identify the plant. */
+  specialShapes?: string | undefined;
+  /** The plant's pollen type. For example: "GRASS". A list of all available codes could be found here. */
+  type?: PlantDescriptionTypeEnum | undefined;
+  /** Textual list of explanations of seasons where the pollen is active. Example: "Late winter, spring". */
+  season?: string | undefined;
+  /** Link to a closeup picture of the plant. */
+  pictureCloseup?: string | undefined;
+  /** Link to the picture of the plant. */
+  picture?: string | undefined;
+  /** Textual description of the plants' colors of leaves, bark, flowers or seeds that helps identify the plant. */
+  specialColors?: string | undefined;
+  /** A human readable representation of the plant family name. Example: "Betulaceae (the Birch family)". */
+  family?: string | undefined;
+  /** Textual description of pollen cross reaction plants. Example: Alder, Hazel, Hornbeam, Beech, Willow, and Oak pollen. */
+  crossReaction?: string | undefined;
 }
 export type PlantInfoCodeEnum =
   | "PLANT_UNSPECIFIED"
@@ -159,18 +159,34 @@ export type PlantInfoCodeEnum =
   | "JAPANESE_CYPRESS";
 /** This object contains the daily information on specific plant. */
 export interface PlantInfo {
-  /** Contains general information about plants, including details on their seasonality, special shapes and colors, information about allergic cross-reactions, and plant photos. */
-  plantDescription?: PlantDescription | undefined;
   /** This object contains data representing specific pollen index value, category and description. */
   indexInfo?: IndexInfo | undefined;
+  /** A human readable representation of the plant name. Example: "Cottonwood". */
+  displayName?: string | undefined;
+  /** Contains general information about plants, including details on their seasonality, special shapes and colors, information about allergic cross-reactions, and plant photos. */
+  plantDescription?: PlantDescription | undefined;
   /** Indication of either the plant is in season or not. */
   inSeason?: boolean | undefined;
   /** The plant code name. For example: "COTTONWOOD". A list of all available codes could be found here. */
   code?: PlantInfoCodeEnum | undefined;
-  /** A human readable representation of the plant name. Example: "Cottonwood". */
-  displayName?: string | undefined;
 }
 export type PlantInfoList = Array<PlantInfo>;
+export type PollenTypeInfoCodeEnum = "POLLEN_TYPE_UNSPECIFIED" | "GRASS" | "TREE" | "WEED";
+export type StringList = Array<string>;
+/** This object contains the pollen type index and health recommendation information on specific pollen type. */
+export interface PollenTypeInfo {
+  /** A human readable representation of the pollen type name. Example: "Grass" */
+  displayName?: string | undefined;
+  /** The pollen type's code name. For example: "GRASS" */
+  code?: PollenTypeInfoCodeEnum | undefined;
+  /** Indication whether the plant is in season or not. */
+  inSeason?: boolean | undefined;
+  /** Textual list of explanations, related to health insights based on the current pollen levels. */
+  healthRecommendations?: StringList | undefined;
+  /** Contains the Universal Pollen Index (UPI) data for the pollen type. */
+  indexInfo?: IndexInfo | undefined;
+}
+export type PollenTypeInfoList = Array<PollenTypeInfo>;
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Pollen_Date {
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
@@ -180,30 +196,14 @@ export interface Pollen_Date {
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   day?: number | undefined;
 }
-export type PollenTypeInfoCodeEnum = "POLLEN_TYPE_UNSPECIFIED" | "GRASS" | "TREE" | "WEED";
-export type StringList = Array<string>;
-/** This object contains the pollen type index and health recommendation information on specific pollen type. */
-export interface PollenTypeInfo {
-  /** A human readable representation of the pollen type name. Example: "Grass" */
-  displayName?: string | undefined;
-  /** Contains the Universal Pollen Index (UPI) data for the pollen type. */
-  indexInfo?: IndexInfo | undefined;
-  /** The pollen type's code name. For example: "GRASS" */
-  code?: PollenTypeInfoCodeEnum | undefined;
-  /** Textual list of explanations, related to health insights based on the current pollen levels. */
-  healthRecommendations?: StringList | undefined;
-  /** Indication whether the plant is in season or not. */
-  inSeason?: boolean | undefined;
-}
-export type PollenTypeInfoList = Array<PollenTypeInfo>;
 /** This object contains the daily forecast information for each day requested. */
 export interface DayInfo {
   /** This list will include up to 15 pollen species affecting the location specified in the request. */
   plantInfo?: PlantInfoList | undefined;
-  /** The date in UTC at which the pollen forecast data is represented. */
-  date?: Pollen_Date | undefined;
   /** This list will include up to three pollen types (GRASS, WEED, TREE) affecting the location specified in the request. */
   pollenTypeInfo?: PollenTypeInfoList | undefined;
+  /** The date in UTC at which the pollen forecast data is represented. */
+  date?: Pollen_Date | undefined;
 }
 export type DayInfoList = Array<DayInfo>;
 export interface LookupForecastResponse {
@@ -222,23 +222,23 @@ export type LookupHeatmapTileMapTypesHeatmapTilesMapTypeEnum =
 export interface LookupHeatmapTileMapTypesHeatmapTilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Defines the east-west point in the requested tile. */
-  x: number;
-  /** Required. Defines the north-south point in the requested tile. */
-  y: number;
   /** Required. The type of the pollen heatmap. Defines the combination of pollen type and index that the map will graphically represent. */
   mapType: LookupHeatmapTileMapTypesHeatmapTilesMapTypeEnum | (string & {});
   /** Required. The map's zoom level. Defines how large or small the contents of a map appear in a map view. * Zoom level 0 is the entire world in a single tile. * Zoom level 1 is the entire world in 4 tiles. * Zoom level 2 is the entire world in 16 tiles. * Zoom level 16 is the entire world in 65,536 tiles. Allowed values: 0-16 */
   zoom: number;
+  /** Required. Defines the north-south point in the requested tile. */
+  y: number;
+  /** Required. Defines the east-west point in the requested tile. */
+  x: number;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** Message that represents an arbitrary HTTP body. It should only be used for payload formats that can't be represented as JSON, such as raw binary or an HTML page. This message can be used both in streaming and non-streaming API methods in the request as well as the response. It can be used as a top-level request field, which is convenient if one wants to extract parameters from either the URL or HTTP template into the request fields and also want access to the raw HTTP body. Example: message GetResourceRequest { // A unique request id. string request_id = 1; // The raw HTTP body is bound to this field. google.api.HttpBody http_body = 2; } service ResourceService { rpc GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); } Example with streaming methods: service CaldavService { rpc GetCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); } Use of this type only changes how the request and response bodies are handled, all other features will continue to work unchanged. */
 export interface HttpBody {
-  /** The HTTP request/response body as raw binary. */
-  data?: string | undefined;
   /** Application specific response metadata. Must be set in the first response for streaming APIs. */
   extensions?: DocumentMapList | undefined;
+  /** The HTTP request/response body as raw binary. */
+  data?: string | undefined;
   /** The HTTP Content-Type header value specifying the content type of the body. */
   contentType?: string | undefined;
 }
@@ -287,13 +287,13 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          days: S.optional(S.Number.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           "location.latitude": S.optional(S.Number.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           "location.longitude": S.optional(S.Number.pipe(T.Query())),
           plantsDescription: S.optional(S.Boolean.pipe(T.Query())),
+          days: S.optional(S.Number.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -305,49 +305,63 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          crossReaction: S.optional(S.String),
-          specialColors: S.optional(S.String),
-          season: S.optional(S.String),
-          pictureCloseup: S.optional(S.String),
-          type: S.optional(S.String),
-          picture: S.optional(S.String),
-          specialShapes: S.optional(S.String),
-          family: S.optional(S.String),
+          alpha: S.optional(S.Number),
+          red: S.optional(S.Number),
+          green: S.optional(S.Number),
+          blue: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "PlantDescription" });
+      ).annotate({ identifier: "Color" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          alpha: S.optional(S.Number),
-          red: S.optional(S.Number),
-          blue: S.optional(S.Number),
-          green: S.optional(S.Number),
+          category: S.optional(S.String),
+          color: S.optional(__S(1, __c0, 1)),
+          value: S.optional(S.Number),
+          displayName: S.optional(S.String),
+          indexDescription: S.optional(S.String),
+          code: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Color" });
+      ).annotate({ identifier: "IndexInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          color: S.optional(__S(2, __c0, 2)),
-          displayName: S.optional(S.String),
-          indexDescription: S.optional(S.String),
-          value: S.optional(S.Number),
-          code: S.optional(S.String),
-          category: S.optional(S.String),
+          specialShapes: S.optional(S.String),
+          type: S.optional(S.String),
+          season: S.optional(S.String),
+          pictureCloseup: S.optional(S.String),
+          picture: S.optional(S.String),
+          specialColors: S.optional(S.String),
+          family: S.optional(S.String),
+          crossReaction: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IndexInfo" });
+      ).annotate({ identifier: "PlantDescription" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          plantDescription: S.optional(__S(1, __c0, 1)),
-          indexInfo: S.optional(__S(3, __c0, 3)),
+          indexInfo: S.optional(__S(2, __c0, 2)),
+          displayName: S.optional(S.String),
+          plantDescription: S.optional(__S(3, __c0, 3)),
           inSeason: S.optional(S.Boolean),
           code: S.optional(S.String),
-          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlantInfo" });
     case 5:
       return S.Array(__S(4, __c0, 4));
     case 6:
+      return S.Array(S.String);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          code: S.optional(S.String),
+          inSeason: S.optional(S.Boolean),
+          healthRecommendations: S.optional(__S(6, __c0, 6)),
+          indexInfo: S.optional(__S(2, __c0, 2)),
+        }),
+      ).annotate({ identifier: "PollenTypeInfo" });
+    case 8:
+      return S.Array(__S(7, __c0, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           month: S.optional(S.Number),
@@ -355,26 +369,12 @@ function __c0(j: number): any {
           day: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Pollen_Date" });
-    case 7:
-      return S.Array(S.String);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          indexInfo: S.optional(__S(3, __c0, 3)),
-          code: S.optional(S.String),
-          healthRecommendations: S.optional(__S(7, __c0, 7)),
-          inSeason: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PollenTypeInfo" });
-    case 9:
-      return S.Array(__S(8, __c0, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           plantInfo: S.optional(__S(5, __c0, 5)),
-          date: S.optional(__S(6, __c0, 6)),
-          pollenTypeInfo: S.optional(__S(9, __c0, 9)),
+          pollenTypeInfo: S.optional(__S(8, __c0, 8)),
+          date: S.optional(__S(9, __c0, 9)),
         }),
       ).annotate({ identifier: "DayInfo" });
     case 11:
@@ -395,10 +395,10 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          x: S.Number.pipe(T.Label()),
-          y: S.Number.pipe(T.Label()),
           mapType: S.String.pipe(T.Label()),
           zoom: S.Number.pipe(T.Label()),
+          y: S.Number.pipe(T.Label()),
+          x: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -414,8 +414,8 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.String),
           extensions: S.optional(__S(18, __c1, 2)),
+          data: S.optional(S.String),
           contentType: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpBody" });

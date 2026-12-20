@@ -78627,6 +78627,17 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0PersonalValuesFieldsList;
 }
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
 /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0Type = "http";
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0AllowedMethodsItem =
@@ -78895,6 +78906,14 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0PersonalValues | null;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0AccessBundlesList;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase0Type;
   /** A comma-separated set of hosts this service covers, each optionally with a port (defaults to `443`). */
@@ -79007,6 +79026,17 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1PersonalValuesFieldsList;
 }
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
 /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1Type = "mcp";
 /** How the agent talks to the MCP server: `streamable-http`, or `sse` for the legacy HTTP+SSE transport. */
@@ -79215,6 +79245,14 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1PersonalValues | null;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1AccessBundlesList;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase1Type;
   /** The MCP server's full URL. */
@@ -79327,6 +79365,17 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2PersonalValuesFieldsList;
 }
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
 /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2Type = "postgres";
 /** How the proxy connects to the database. */
@@ -79374,6 +79423,14 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2PersonalValues | null;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2AccessBundlesList;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase2Type;
   /** The server's host name or IP address. */
@@ -79482,6 +79539,17 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3PersonalValuesFieldsList;
 }
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
 /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3Type = "mysql";
 /** How the proxy connects to the database. */
@@ -79529,6 +79597,14 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3PersonalValues | null;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3AccessBundlesList;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase3Type;
   /** The server's host name or IP address. */
@@ -79637,6 +79713,17 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4PersonalValuesFieldsList;
 }
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
 /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4Type = "ssh";
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4CredentialCase0Type =
@@ -79692,6 +79779,14 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4PersonalValues | null;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4AccessBundlesList;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase4Type;
   /** The server's host name or IP address. */
@@ -79796,6 +79891,17 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValuesFieldsList;
 }
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
 /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5Type = "redis";
 /** How the proxy connects to the database. */
@@ -79843,6 +79949,14 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5PersonalValues | null;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5AccessBundlesList;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase5Type;
   /** The server's host name or IP address. */
@@ -79949,6 +80063,17 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValuesFieldsList;
 }
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
 /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6Type = "cockroachdb";
 /** How the proxy connects to the database. */
@@ -79996,6 +80121,14 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6PersonalValues | null;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6AccessBundlesList;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase6Type;
   /** The server's host name or IP address. */
@@ -80104,6 +80237,17 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7P
   /** Each value the service requires from you, and whether you have set it. */
   fields: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValuesFieldsList;
 }
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7AccessBundlesItem =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem;
+/** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7AccessBundlesList =
+  Array<AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessBundlesItem>;
+/** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7DirectGrantCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts;
+/** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7AccessCounts =
+  AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts;
 /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
 export type GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7Type = "clickhouse";
 /** How the proxy connects to the database. */
@@ -80151,6 +80295,14 @@ export interface GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7 
   hook?: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7Hook | null | undefined;
   /** Your personal values for the service, or null if the service leaves no fields to its members. Only you can see these, and a stored value never comes back. */
   personalValues: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7PersonalValues | null;
+  /** The access bundles the service is in, by name. A member sees only the ones they have been granted. */
+  accessBundles: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7AccessBundlesList;
+  /** How many users, groups and machine identities are granted the service on its own, outside any access bundle. Not returned to Agent Vault members. */
+  directGrantCounts?:
+    | AddAgentVaultAccessBundleServiceResponseServicesItemCase0DirectGrantCounts
+    | undefined;
+  /** How many users, groups and machine identities can use the service, granted it directly or through an access bundle that holds it. Each counts once, and a group counts as one. Not returned to Agent Vault members. */
+  accessCounts?: AddAgentVaultAccessBundleServiceResponseServicesItemCase0AccessCounts | undefined;
   /** The service type: `http` for an HTTP API, `mcp` for a remote MCP server, or `postgres`, `mysql`, `cockroachdb`, `clickhouse`, `redis` or `ssh` for a database or SSH server the agent reaches with `infisical agent-vault connect`. Can't be changed after the service is created. */
   type: GetAgentVaultAccessBundleResponseAccessBundleServicesItemCase7Type;
   /** The server's host name or IP address. */

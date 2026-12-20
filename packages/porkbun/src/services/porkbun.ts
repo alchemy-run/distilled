@@ -533,6 +533,8 @@ export interface ApikeySharesResponseSharesItem {
   claimedVia?: string | null | undefined;
   /** The link to send the other person: https://porkbun.com/share/<token>. Opening it never claims anything. */
   shareUrl?: string | undefined;
+  /** On an `ACTIVE` share, when this credential may not hand out the link, code and prompt: says why. The account holder can see them on porkbun.com. */
+  shareUrlNote?: string | undefined;
   /** An SVG QR code of shareUrl. */
   qrCodeUrl?: string | undefined;
   /** Short code (e.g. `ABCD-2345`) for connecting the Claude app or ChatGPT: they add the Porkbun connector, choose Connect, then "I have a share code". */
@@ -2162,6 +2164,8 @@ export interface GetApikeyShareResponseSharesItem {
   claimedVia?: string | null | undefined;
   /** The link to send the other person: https://porkbun.com/share/<token>. Opening it never claims anything. */
   shareUrl?: string | undefined;
+  /** On an `ACTIVE` share, when this credential may not hand out the link, code and prompt: says why. The account holder can see them on porkbun.com. */
+  shareUrlNote?: string | undefined;
   /** An SVG QR code of shareUrl. */
   qrCodeUrl?: string | undefined;
   /** Short code (e.g. `ABCD-2345`) for connecting the Claude app or ChatGPT: they add the Porkbun connector, choose Connect, then "I have a share code". */
@@ -4881,7 +4885,7 @@ export const apikeyRevokeShare: API.OperationMethod<
 }));
 
 export type ApikeySharesError = BadRequest | PorkbunOpError;
-/** List site shares This account's site shares (`/apikey/share`), newest first: `status` is `PENDING` (waiting for the account holder's approval), `ACTIVE` (approved, link not used), `CLAIMED` (the other person connected), `REVOKED` or `EXPIRED`. For an `ACTIVE` share, keys with full access or the `account` permission also get `shareUrl`, `qrCodeUrl`, `shareCode` and `handoffPrompt` to pass on; other keys see the share without them. A domain-limited key sees only its domains' shares. Also available via GET. */
+/** List site shares This account's site shares (`/apikey/share`), newest first: `status` is `PENDING` (waiting for the account holder's approval), `ACTIVE` (approved, link not used), `CLAIMED` (the other person connected), `REVOKED` or `EXPIRED`. For an `ACTIVE` share, the account holder's own keys with full access or the `account` permission, and full-access connected apps, also get `shareUrl`, `qrCodeUrl`, `shareCode` and `handoffPrompt` to pass on; other credentials (including a connected app with limited access, which could otherwise claim the share for itself) see the share without them and get `shareUrlNote` instead. A domain-limited key sees only its domains' shares. Also available via GET. */
 export const apikeyShares: API.OperationMethod<
   ApikeySharesRequest,
   ApikeySharesResponse,
@@ -6159,7 +6163,7 @@ export const getApikey: API.OperationMethod<
 }));
 
 export type GetApikeyShareError = BadRequest | PorkbunOpError;
-/** List site shares This account's site shares (`/apikey/share`), newest first: `status` is `PENDING` (waiting for the account holder's approval), `ACTIVE` (approved, link not used), `CLAIMED` (the other person connected), `REVOKED` or `EXPIRED`. For an `ACTIVE` share, keys with full access or the `account` permission also get `shareUrl`, `qrCodeUrl`, `shareCode` and `handoffPrompt` to pass on; other keys see the share without them. A domain-limited key sees only its domains' shares. Also available via GET. **`approveUrl` is null on a PENDING share, on purpose.** The approval link grants access to the domain, so it is returned once -- when the share is created -- and never again; re-serving it here would let any key that can read shares harvest pending links. `approveUrlNote` says so in the response. A lost link is replaced by revoking the share and creating another. */
+/** List site shares This account's site shares (`/apikey/share`), newest first: `status` is `PENDING` (waiting for the account holder's approval), `ACTIVE` (approved, link not used), `CLAIMED` (the other person connected), `REVOKED` or `EXPIRED`. For an `ACTIVE` share, the account holder's own keys with full access or the `account` permission, and full-access connected apps, also get `shareUrl`, `qrCodeUrl`, `shareCode` and `handoffPrompt` to pass on; other credentials (including a connected app with limited access, which could otherwise claim the share for itself) see the share without them and get `shareUrlNote` instead. A domain-limited key sees only its domains' shares. Also available via GET. **`approveUrl` is null on a PENDING share, on purpose.** The approval link grants access to the domain, so it is returned once -- when the share is created -- and never again; re-serving it here would let any key that can read shares harvest pending links. `approveUrlNote` says so in the response. A lost link is replaced by revoking the share and creating another. */
 export const getApikeyShare: API.OperationMethod<
   GetApikeyShareRequest,
   GetApikeyShareResponse,
@@ -6641,7 +6645,7 @@ export const getPricingGet: API.OperationMethod<
 }));
 
 export type GetSslError = BadRequest | PorkbunOpError;
-/** Retrieve SSL bundle Retrieve the Let's Encrypt SSL certificate bundle for a domain. The certificate must already be issued (status HAVECERT). Token-based access is not supported for this endpoint. Supports both GET (with header auth) and POST (with body or header auth). */
+/** Retrieve SSL bundle Retrieve the Let's Encrypt SSL certificate bundle for a domain. The certificate must already be issued (status HAVECERT). Token-based access is not supported for this endpoint. A connected app with limited access gets `INSUFFICIENT_SCOPE` (the private key would outlive its connection); your own keys and full-access apps are not affected. Supports both GET (with header auth) and POST (with body or header auth). */
 export const getSsl: API.OperationMethod<
   GetSslRequest,
   GetSslResponse,
@@ -6659,7 +6663,7 @@ export const getSsl: API.OperationMethod<
 }));
 
 export type GetSslRetrieveError = BadRequest | PorkbunOpError;
-/** Retrieve SSL bundle Retrieve the Let's Encrypt SSL certificate bundle for a domain. The certificate must already be issued (status HAVECERT). Token-based access is not supported for this endpoint. Supports both GET (with header auth) and POST (with body or header auth). */
+/** Retrieve SSL bundle Retrieve the Let's Encrypt SSL certificate bundle for a domain. The certificate must already be issued (status HAVECERT). Token-based access is not supported for this endpoint. A connected app with limited access gets `INSUFFICIENT_SCOPE` (the private key would outlive its connection); your own keys and full-access apps are not affected. Supports both GET (with header auth) and POST (with body or header auth). */
 export const getSslRetrieve: API.OperationMethod<
   GetSslRetrieveRequest,
   GetSslRetrieveResponse,
@@ -10922,6 +10926,7 @@ function __c131(j: number): any {
           claimed: S.optional(S.NullOr(S.String)),
           claimedVia: S.optional(S.NullOr(S.String)),
           shareUrl: S.optional(S.String),
+          shareUrlNote: S.optional(S.String),
           qrCodeUrl: S.optional(S.String),
           shareCode: S.optional(S.String),
           handoffPrompt: S.optional(S.String),

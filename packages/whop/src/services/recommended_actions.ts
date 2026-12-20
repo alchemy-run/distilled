@@ -251,14 +251,50 @@ export interface RecommendedActionAutomationPreview {
   /** The event that enrolls a member in the automation. `null` when members are enrolled by hand. */
   trigger_event: RecommendedActionAutomationPreviewTriggerEvent | null;
 }
-/** The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. New shapes can be added, so skip a preview you do not recognize. */
+/** The pixel event optimized for. A standard event, or any custom pixel event name. */
+export type ConversionEvent =
+  | "purchase"
+  | "add_to_cart"
+  | "initiated_checkout"
+  | "add_payment_info"
+  | "complete_registration"
+  | "lead"
+  | "content_view"
+  | "contact"
+  | "search"
+  | "customize_product"
+  | "donate"
+  | "find_location"
+  | "schedule"
+  | "start_trial"
+  | "submit_application"
+  | "subscribe"
+  | (string & {});
+export interface RecommendedActionAdConversionEventFunnelStep {
+  /** How many of this event the ad group's campaign brought in the window the action was written from. */
+  count: number;
+  /** The event, by the name the ad group optimizes for, such as `purchase`, `complete_registration` or a custom pixel event's name. */
+  event: string;
+}
+export type RecommendedActionAdConversionEventPreviewFunnelList =
+  Array<RecommendedActionAdConversionEventFunnelStep>;
+export interface RecommendedActionAdConversionEventPreview {
+  /** The ad group the action changes, prefixed `adgrp_`. */
+  ad_group_id: string;
+  conversion_event: ConversionEvent | null;
+  funnel: RecommendedActionAdConversionEventPreviewFunnelList;
+  /** The event the ad group optimizes for now, such as `purchase`. */
+  previous_conversion_event: string;
+}
+/** The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. An ad group switching the event it optimizes for has `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize. */
 export type RecommendedActionPreview =
   | RecommendedActionWebsitePreview
   | RecommendedActionCheckoutChangePreview
   | RecommendedActionEmailPreview
   | RecommendedActionBlastPreview
   | RecommendedActionAdVideoPreview
-  | RecommendedActionAutomationPreview;
+  | RecommendedActionAutomationPreview
+  | RecommendedActionAdConversionEventPreview;
 /** Where the action is. `preparing` while its work is built, and it cannot run yet. `ready` when it can run. `running` while its steps are sent. `executed` when every step succeeded. `failed` when the run ended before every step succeeded. `dismissed` when the owner chose not to run it. `superseded` when Whop retired it, such as for a newer action. */
 export type RecommendedActionStatus =
   | "preparing"
@@ -324,7 +360,8 @@ export type RecommendedActionType =
   | "add_payment_method"
   | "make_checkout_onbrand"
   | "create_and_launch_ad_campaign"
-  | "refresh_ad_creative";
+  | "refresh_ad_creative"
+  | "change_ad_conversion_event";
 /** Where the step is in the run. `pending` until the run sends it. `skipped` means an earlier step failed, so this step was not sent. */
 export type RecommendedActionWorkflowStepStatus =
   | "pending"
@@ -359,7 +396,7 @@ export interface RecommendedAction {
   experiment_id: string | null;
   /** Recommended action ID, prefixed `reca_`. */
   id: string;
-  /** The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html` and a video ad `video_url`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show. */
+  /** The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html`, a video ad `video_url` and an ad group switching what it optimizes for `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show. */
   preview: RecommendedActionPreview | null;
   /** Why Whop recommends the action, written for the account owner. */
   reasoning: string;

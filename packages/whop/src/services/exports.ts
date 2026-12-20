@@ -314,7 +314,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type CreateExportError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Create Export Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. The `tax_reports` resource is not available to all accounts yet. */
+/** Create Export Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. */
 export const createExport: API.OperationMethod<
   CreateExportRequest,
   Export,

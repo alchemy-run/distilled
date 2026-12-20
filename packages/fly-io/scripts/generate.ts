@@ -72,10 +72,11 @@ const restSpec = (opts: {
   itemsFallback?: string;
   /** Sprites error bodies are `oneOf` object unions; the rest are primitive. */
   unionStyle?: SdkSpec["unionStyle"];
-  traitProtocol?: { trait: string; protocol: string };
+  traitProtocol?: { trait: string; protocol: string; framing: string };
   noAuth?: { protocol: string; contextType: string };
 }): SdkSpec => ({
   unionStyle: opts.unionStyle ?? "primitive",
+  ...(opts.traitProtocol ? { streams: true } : {}),
   nullableTrait: NULLABLE_TRAIT,
   sourceNote: opts.sourceNote,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
@@ -117,6 +118,10 @@ const restSpec = (opts: {
             op.def.traits?.[opts.traitProtocol!.trait] !== undefined
               ? { protocol: opts.traitProtocol!.protocol }
               : undefined,
+          extraConfig: ({ op }) =>
+            op.def.traits?.[opts.traitProtocol!.trait] !== undefined
+              ? [`framing: ${opts.traitProtocol!.framing}`]
+              : [],
         }
       : {}),
   },
@@ -186,7 +191,11 @@ runGeneratorCli({
         pagination: true,
         itemsFallback: "sprites",
         unionStyle: "untagged",
-        traitProtocol: { trait: "com.distilled.flyio#execFrames", protocol: "SpritesExecProtocol" },
+        traitProtocol: {
+          trait: "com.distilled.flyio#execFrames",
+          protocol: "SpritesExecProtocol",
+          framing: "T.execFrames",
+        },
       });
     }
     if (ns === "com.flyio.mpg") {

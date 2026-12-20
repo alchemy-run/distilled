@@ -111,8 +111,6 @@ export interface CleanSettingsDockerPruneRequest {
   serverId?: string | undefined;
 }
 export type CleanSettingsDockerPruneResponse = unknown;
-export interface CleanSettingsMonitoringRequest {}
-export type CleanSettingsMonitoringResponse = unknown;
 export interface CleanSettingsSSHPrivateKeyRequest {}
 export type CleanSettingsSSHPrivateKeyResponse = unknown;
 export interface CleanSettingsStoppedContainersRequest {
@@ -252,6 +250,10 @@ export interface UpdateSettingsRemoteServersOnlyRequest {
   remoteServersOnly: boolean;
 }
 export type UpdateSettingsRemoteServersOnlyResponse = unknown;
+export interface UpdateSettingsS3EnvAuthRequest {
+  enabled: boolean;
+}
+export type UpdateSettingsS3EnvAuthResponse = unknown;
 export interface UpdateSettingsServerRequest {}
 export type UpdateSettingsServerResponse = unknown;
 export interface UpdateSettingsServerIpRequest {
@@ -455,23 +457,6 @@ export const cleanSettingsDockerPrune: API.OperationMethod<
   span: "CleanSettingsDockerPrune",
 }));
 
-export type CleanSettingsMonitoringError = BadRequest | Forbidden | DokployOpError;
-export const cleanSettingsMonitoring: API.OperationMethod<
-  CleanSettingsMonitoringRequest,
-  CleanSettingsMonitoringResponse,
-  CleanSettingsMonitoringError,
-  DokployOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<CleanSettingsMonitoringRequest>,
-  output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsMonitoringResponse>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: DokployServiceErrors,
-  protocol: DokployProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CleanSettingsMonitoring",
-}));
-
 export type CleanSettingsSSHPrivateKeyError = BadRequest | Forbidden | DokployOpError;
 export const cleanSettingsSSHPrivateKey: API.OperationMethod<
   CleanSettingsSSHPrivateKeyRequest,
@@ -479,7 +464,7 @@ export const cleanSettingsSSHPrivateKey: API.OperationMethod<
   CleanSettingsSSHPrivateKeyError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<CleanSettingsSSHPrivateKeyRequest>,
+  input: __S(4, __c1, 0) as any as S.Schema<CleanSettingsSSHPrivateKeyRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsSSHPrivateKeyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -496,7 +481,7 @@ export const cleanSettingsStoppedContainers: API.OperationMethod<
   CleanSettingsStoppedContainersError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<CleanSettingsStoppedContainersRequest>,
+  input: __S(8, __c2, 0) as any as S.Schema<CleanSettingsStoppedContainersRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsStoppedContainersResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -513,7 +498,7 @@ export const cleanSettingsUnusedImages: API.OperationMethod<
   CleanSettingsUnusedImagesError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<CleanSettingsUnusedImagesRequest>,
+  input: __S(12, __c3, 0) as any as S.Schema<CleanSettingsUnusedImagesRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsUnusedImagesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -530,7 +515,7 @@ export const cleanSettingsUnusedVolumes: API.OperationMethod<
   CleanSettingsUnusedVolumesError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<CleanSettingsUnusedVolumesRequest>,
+  input: __S(16, __c4, 0) as any as S.Schema<CleanSettingsUnusedVolumesRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsUnusedVolumesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -547,7 +532,7 @@ export const fixSettingsCertificateConflicts: API.OperationMethod<
   FixSettingsCertificateConflictsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25, __c6, 1) as any as S.Schema<FixSettingsCertificateConflictsRequest>,
+  input: __S(21, __c5, 1) as any as S.Schema<FixSettingsCertificateConflictsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<FixSettingsCertificateConflictsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -568,7 +553,7 @@ export const getSettingsCertificateConflicts: API.OperationMethod<
   GetSettingsCertificateConflictsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetSettingsCertificateConflictsRequest>,
+  input: __S(24, __c6, 0) as any as S.Schema<GetSettingsCertificateConflictsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsCertificateConflictsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -585,7 +570,7 @@ export const getSettingsDockerDiskUsage: API.OperationMethod<
   GetSettingsDockerDiskUsageError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetSettingsDockerDiskUsageRequest>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetSettingsDockerDiskUsageRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsDockerDiskUsageResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -602,7 +587,7 @@ export const getSettingsDokployCloudIps: API.OperationMethod<
   GetSettingsDokployCloudIpsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetSettingsDokployCloudIpsRequest>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetSettingsDokployCloudIpsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsDokployCloudIpsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -619,7 +604,7 @@ export const getSettingsDokployVersion: API.OperationMethod<
   GetSettingsDokployVersionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetSettingsDokployVersionRequest>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetSettingsDokployVersionRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsDokployVersionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -636,7 +621,7 @@ export const getSettingsHealth: API.OperationMethod<
   GetSettingsHealthError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<GetSettingsHealthRequest>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetSettingsHealthRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsHealthResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -653,7 +638,7 @@ export const getSettingsIp: API.OperationMethod<
   GetSettingsIpError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<GetSettingsIpRequest>,
+  input: __S(44, __c11, 0) as any as S.Schema<GetSettingsIpRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsIpResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -670,7 +655,7 @@ export const getSettingsLogCleanupStatus: API.OperationMethod<
   GetSettingsLogCleanupStatusError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<GetSettingsLogCleanupStatusRequest>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetSettingsLogCleanupStatusRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsLogCleanupStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -687,7 +672,7 @@ export const getSettingsOpenApiDocument: API.OperationMethod<
   GetSettingsOpenApiDocumentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<GetSettingsOpenApiDocumentRequest>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetSettingsOpenApiDocumentRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsOpenApiDocumentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -704,7 +689,7 @@ export const getSettingsPanelPortStatus: API.OperationMethod<
   GetSettingsPanelPortStatusError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<GetSettingsPanelPortStatusRequest>,
+  input: __S(56, __c14, 0) as any as S.Schema<GetSettingsPanelPortStatusRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsPanelPortStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -721,7 +706,7 @@ export const getSettingsPostHogConfig: API.OperationMethod<
   GetSettingsPostHogConfigError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<GetSettingsPostHogConfigRequest>,
+  input: __S(60, __c15, 0) as any as S.Schema<GetSettingsPostHogConfigRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsPostHogConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -738,7 +723,7 @@ export const getSettingsReleaseTag: API.OperationMethod<
   GetSettingsReleaseTagError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<GetSettingsReleaseTagRequest>,
+  input: __S(64, __c16, 0) as any as S.Schema<GetSettingsReleaseTagRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsReleaseTagResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -755,7 +740,7 @@ export const getSettingsTraefikOverview: API.OperationMethod<
   GetSettingsTraefikOverviewError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<GetSettingsTraefikOverviewRequest>,
+  input: __S(68, __c17, 0) as any as S.Schema<GetSettingsTraefikOverviewRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsTraefikOverviewResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -772,7 +757,7 @@ export const getSettingsTraefikPorts: API.OperationMethod<
   GetSettingsTraefikPortsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<GetSettingsTraefikPortsRequest>,
+  input: __S(72, __c18, 0) as any as S.Schema<GetSettingsTraefikPortsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsTraefikPortsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -789,7 +774,7 @@ export const getSettingsUpdateData: API.OperationMethod<
   GetSettingsUpdateDataError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<GetSettingsUpdateDataRequest>,
+  input: __S(76, __c19, 0) as any as S.Schema<GetSettingsUpdateDataRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsUpdateDataResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -806,7 +791,7 @@ export const getWebServerSettings: API.OperationMethod<
   GetWebServerSettingsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<GetWebServerSettingsRequest>,
+  input: __S(80, __c20, 0) as any as S.Schema<GetWebServerSettingsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetWebServerSettingsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -823,7 +808,7 @@ export const haveActivateRequests: API.OperationMethod<
   HaveActivateRequestsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<HaveActivateRequestsRequest>,
+  input: __S(92, __c23, 0) as any as S.Schema<HaveActivateRequestsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<HaveActivateRequestsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -844,7 +829,7 @@ export const haveTraefikDashboardPortEnabled: API.OperationMethod<
   HaveTraefikDashboardPortEnabledError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<HaveTraefikDashboardPortEnabledRequest>,
+  input: __S(96, __c24, 0) as any as S.Schema<HaveTraefikDashboardPortEnabledRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<HaveTraefikDashboardPortEnabledResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -861,7 +846,7 @@ export const isAdminPresent: API.OperationMethod<
   IsAdminPresentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<IsAdminPresentRequest>,
+  input: __S(100, __c25, 0) as any as S.Schema<IsAdminPresentRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<IsAdminPresentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -878,7 +863,7 @@ export const isCloud: API.OperationMethod<
   IsCloudError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<IsCloudRequest>,
+  input: __S(104, __c26, 0) as any as S.Schema<IsCloudRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<IsCloudResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -895,7 +880,7 @@ export const isUserSubscribed: API.OperationMethod<
   IsUserSubscribedError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<IsUserSubscribedRequest>,
+  input: __S(108, __c27, 0) as any as S.Schema<IsUserSubscribedRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<IsUserSubscribedResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -912,7 +897,7 @@ export const readSettingsDirectories: API.OperationMethod<
   ReadSettingsDirectoriesError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<ReadSettingsDirectoriesRequest>,
+  input: __S(112, __c28, 0) as any as S.Schema<ReadSettingsDirectoriesRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ReadSettingsDirectoriesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -933,7 +918,7 @@ export const readSettingsMiddlewareTraefikConfig: API.OperationMethod<
   ReadSettingsMiddlewareTraefikConfigError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<ReadSettingsMiddlewareTraefikConfigRequest>,
+  input: __S(116, __c29, 0) as any as S.Schema<ReadSettingsMiddlewareTraefikConfigRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ReadSettingsMiddlewareTraefikConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -950,7 +935,7 @@ export const readSettingsTraefikConfig: API.OperationMethod<
   ReadSettingsTraefikConfigError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<ReadSettingsTraefikConfigRequest>,
+  input: __S(120, __c30, 0) as any as S.Schema<ReadSettingsTraefikConfigRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ReadSettingsTraefikConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -967,7 +952,7 @@ export const readSettingsTraefikEnv: API.OperationMethod<
   ReadSettingsTraefikEnvError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<ReadSettingsTraefikEnvRequest>,
+  input: __S(124, __c31, 0) as any as S.Schema<ReadSettingsTraefikEnvRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ReadSettingsTraefikEnvResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -984,7 +969,7 @@ export const readSettingsTraefikFile: API.OperationMethod<
   ReadSettingsTraefikFileError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c34, 0) as any as S.Schema<ReadSettingsTraefikFileRequest>,
+  input: __S(128, __c32, 0) as any as S.Schema<ReadSettingsTraefikFileRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ReadSettingsTraefikFileResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -1005,7 +990,7 @@ export const readSettingsWebServerTraefikConfig: API.OperationMethod<
   ReadSettingsWebServerTraefikConfigError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(140, __c35, 0) as any as S.Schema<ReadSettingsWebServerTraefikConfigRequest>,
+  input: __S(136, __c34, 0) as any as S.Schema<ReadSettingsWebServerTraefikConfigRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ReadSettingsWebServerTraefikConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -1022,7 +1007,7 @@ export const reloadSettingsServer: API.OperationMethod<
   ReloadSettingsServerError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c36, 0) as any as S.Schema<ReloadSettingsServerRequest>,
+  input: __S(140, __c35, 0) as any as S.Schema<ReloadSettingsServerRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ReloadSettingsServerResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1039,7 +1024,7 @@ export const reloadSettingsTraefik: API.OperationMethod<
   ReloadSettingsTraefikError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(148, __c37, 0) as any as S.Schema<ReloadSettingsTraefikRequest>,
+  input: __S(144, __c36, 0) as any as S.Schema<ReloadSettingsTraefikRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ReloadSettingsTraefikResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1056,7 +1041,7 @@ export const saveSettingsSSHPrivateKey: API.OperationMethod<
   SaveSettingsSSHPrivateKeyError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c38, 0) as any as S.Schema<SaveSettingsSSHPrivateKeyRequest>,
+  input: __S(148, __c37, 0) as any as S.Schema<SaveSettingsSSHPrivateKeyRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<SaveSettingsSSHPrivateKeyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1073,7 +1058,7 @@ export const setupSettingsGPU: API.OperationMethod<
   SetupSettingsGPUError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(156, __c39, 0) as any as S.Schema<SetupSettingsGPURequest>,
+  input: __S(152, __c38, 0) as any as S.Schema<SetupSettingsGPURequest>,
   output: __S(88, __c22, 0) as any as S.Schema<SetupSettingsGPUResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1090,7 +1075,7 @@ export const toggleSettingsDashboard: API.OperationMethod<
   ToggleSettingsDashboardError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c40, 0) as any as S.Schema<ToggleSettingsDashboardRequest>,
+  input: __S(156, __c39, 0) as any as S.Schema<ToggleSettingsDashboardRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ToggleSettingsDashboardResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1107,7 +1092,7 @@ export const toggleSettingsPanelPort: API.OperationMethod<
   ToggleSettingsPanelPortError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(164, __c41, 0) as any as S.Schema<ToggleSettingsPanelPortRequest>,
+  input: __S(160, __c40, 0) as any as S.Schema<ToggleSettingsPanelPortRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ToggleSettingsPanelPortResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1124,7 +1109,7 @@ export const toggleSettingsRequests: API.OperationMethod<
   ToggleSettingsRequestsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c42, 0) as any as S.Schema<ToggleSettingsRequestsRequest>,
+  input: __S(164, __c41, 0) as any as S.Schema<ToggleSettingsRequestsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<ToggleSettingsRequestsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1141,7 +1126,7 @@ export const updateSettingsBuildsConcurrency: API.OperationMethod<
   UpdateSettingsBuildsConcurrencyError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(172, __c43, 0) as any as S.Schema<UpdateSettingsBuildsConcurrencyRequest>,
+  input: __S(168, __c42, 0) as any as S.Schema<UpdateSettingsBuildsConcurrencyRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsBuildsConcurrencyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1158,7 +1143,7 @@ export const updateSettingsDockerCleanup: API.OperationMethod<
   UpdateSettingsDockerCleanupError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(180, __c45, 0) as any as S.Schema<UpdateSettingsDockerCleanupRequest>,
+  input: __S(172, __c43, 0) as any as S.Schema<UpdateSettingsDockerCleanupRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsDockerCleanupResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1175,7 +1160,7 @@ export const updateSettingsEnforceSSO: API.OperationMethod<
   UpdateSettingsEnforceSSOError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c46, 0) as any as S.Schema<UpdateSettingsEnforceSSORequest>,
+  input: __S(180, __c45, 0) as any as S.Schema<UpdateSettingsEnforceSSORequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsEnforceSSOResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1192,7 +1177,7 @@ export const updateSettingsLogCleanup: API.OperationMethod<
   UpdateSettingsLogCleanupError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(188, __c47, 0) as any as S.Schema<UpdateSettingsLogCleanupRequest>,
+  input: __S(184, __c46, 0) as any as S.Schema<UpdateSettingsLogCleanupRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsLogCleanupResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1209,7 +1194,7 @@ export const updateSettingsMiddlewareTraefikConfig: API.OperationMethod<
   UpdateSettingsMiddlewareTraefikConfigError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c48, 0) as any as S.Schema<UpdateSettingsMiddlewareTraefikConfigRequest>,
+  input: __S(188, __c47, 0) as any as S.Schema<UpdateSettingsMiddlewareTraefikConfigRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsMiddlewareTraefikConfigResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1226,7 +1211,7 @@ export const updateSettingsRemoteServersOnly: API.OperationMethod<
   UpdateSettingsRemoteServersOnlyError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(196, __c49, 0) as any as S.Schema<UpdateSettingsRemoteServersOnlyRequest>,
+  input: __S(192, __c48, 0) as any as S.Schema<UpdateSettingsRemoteServersOnlyRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsRemoteServersOnlyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1234,6 +1219,23 @@ export const updateSettingsRemoteServersOnly: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateSettingsRemoteServersOnly",
+}));
+
+export type UpdateSettingsS3EnvAuthError = BadRequest | Forbidden | DokployOpError;
+export const updateSettingsS3EnvAuth: API.OperationMethod<
+  UpdateSettingsS3EnvAuthRequest,
+  UpdateSettingsS3EnvAuthResponse,
+  UpdateSettingsS3EnvAuthError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(196, __c49, 0) as any as S.Schema<UpdateSettingsS3EnvAuthRequest>,
+  output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsS3EnvAuthResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSettingsS3EnvAuth",
 }));
 
 export type UpdateSettingsServerError = BadRequest | Forbidden | DokployOpError;
@@ -1397,21 +1399,13 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/settings.cleanMonitoring", code: 200 })),
-      ).annotate({ identifier: "CleanSettingsMonitoringRequest" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Struct({}).pipe(
           T.Http({ method: "POST", uri: "/settings.cleanSSHPrivateKey", code: 200 }),
         ),
       ).annotate({ identifier: "CleanSettingsSSHPrivateKeyRequest" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1421,7 +1415,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CleanSettingsStoppedContainersRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1431,7 +1425,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CleanSettingsUnusedImagesRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1441,7 +1435,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CleanSettingsUnusedVolumesRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1449,12 +1443,12 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serverId: S.optional(S.String),
-          hosts: __S(24, __c6, 0),
+          hosts: __S(20, __c5, 0),
         }).pipe(T.Http({ method: "POST", uri: "/settings.fixCertificateConflicts", code: 200 })),
       ).annotate({ identifier: "FixSettingsCertificateConflictsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1464,7 +1458,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetSettingsCertificateConflictsRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1474,7 +1468,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetSettingsDockerDiskUsageRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1484,7 +1478,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetSettingsDokployCloudIpsRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1492,7 +1486,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetSettingsDokployVersionRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1500,7 +1494,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetSettingsHealthRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1508,7 +1502,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetSettingsIpRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1518,7 +1512,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetSettingsLogCleanupStatusRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1528,7 +1522,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetSettingsOpenApiDocumentRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1538,7 +1532,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetSettingsPanelPortStatusRequest" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1546,7 +1540,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetSettingsPostHogConfigRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1554,7 +1548,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetSettingsReleaseTagRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1564,7 +1558,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetSettingsTraefikOverviewRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1574,12 +1568,22 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetSettingsTraefikPortsRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "POST", uri: "/settings.getUpdateData", code: 200 })),
       ).annotate({ identifier: "GetSettingsUpdateDataRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/settings.getWebServerSettings", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetWebServerSettingsRequest" });
   }
 }
 function __c21(j: number): any {
@@ -1608,22 +1612,12 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/settings.getWebServerSettings", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetWebServerSettingsRequest" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
           T.Http({ method: "GET", uri: "/settings.haveActivateRequests", code: 200 }),
         ),
       ).annotate({ identifier: "HaveActivateRequestsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1635,7 +1629,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "HaveTraefikDashboardPortEnabledRequest" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1643,7 +1637,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "IsAdminPresentRequest" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1651,7 +1645,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "IsCloudRequest" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1659,7 +1653,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "IsUserSubscribedRequest" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1669,7 +1663,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ReadSettingsDirectoriesRequest" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1679,7 +1673,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ReadSettingsMiddlewareTraefikConfigRequest" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1687,7 +1681,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ReadSettingsTraefikConfigRequest" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1695,6 +1689,17 @@ function __c32(j: number): any {
           serverId: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/settings.readTraefikEnv", code: 200 })),
       ).annotate({ identifier: "ReadSettingsTraefikEnvRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String.pipe(T.Query()),
+          serverId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/settings.readTraefikFile", code: 200 })),
+      ).annotate({ identifier: "ReadSettingsTraefikFileRequest" });
   }
 }
 function __c33(j: number): any {
@@ -1711,24 +1716,13 @@ function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          path: S.String.pipe(T.Query()),
-          serverId: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/settings.readTraefikFile", code: 200 })),
-      ).annotate({ identifier: "ReadSettingsTraefikFileRequest" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Struct({}).pipe(
           T.Http({ method: "GET", uri: "/settings.readWebServerTraefikConfig", code: 200 }),
         ),
       ).annotate({ identifier: "ReadSettingsWebServerTraefikConfigRequest" });
   }
 }
-function __c36(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1736,7 +1730,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ReloadSettingsServerRequest" });
   }
 }
-function __c37(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1746,7 +1740,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "ReloadSettingsTraefikRequest" });
   }
 }
-function __c38(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1756,7 +1750,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "SaveSettingsSSHPrivateKeyRequest" });
   }
 }
-function __c39(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1766,7 +1760,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "SetupSettingsGPURequest" });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1777,7 +1771,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ToggleSettingsDashboardRequest" });
   }
 }
-function __c41(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1787,7 +1781,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ToggleSettingsPanelPortRequest" });
   }
 }
-function __c42(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1797,7 +1791,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ToggleSettingsRequestsRequest" });
   }
 }
-function __c43(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1805,6 +1799,17 @@ function __c43(j: number): any {
           buildsConcurrency: S.Number,
         }).pipe(T.Http({ method: "POST", uri: "/settings.updateBuildsConcurrency", code: 200 })),
       ).annotate({ identifier: "UpdateSettingsBuildsConcurrencyRequest" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enableDockerCleanup: S.Boolean,
+          serverId: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/settings.updateDockerCleanup", code: 200 })),
+      ).annotate({ identifier: "UpdateSettingsDockerCleanupRequest" });
   }
 }
 function __c44(j: number): any {
@@ -1822,23 +1827,12 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enableDockerCleanup: S.Boolean,
-          serverId: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/settings.updateDockerCleanup", code: 200 })),
-      ).annotate({ identifier: "UpdateSettingsDockerCleanupRequest" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           enforceSSO: S.Boolean,
         }).pipe(T.Http({ method: "POST", uri: "/settings.updateEnforceSSO", code: 200 })),
       ).annotate({ identifier: "UpdateSettingsEnforceSSORequest" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1848,7 +1842,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UpdateSettingsLogCleanupRequest" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1860,7 +1854,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "UpdateSettingsMiddlewareTraefikConfigRequest" });
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1868,6 +1862,16 @@ function __c49(j: number): any {
           remoteServersOnly: S.Boolean,
         }).pipe(T.Http({ method: "POST", uri: "/settings.updateRemoteServersOnly", code: 200 })),
       ).annotate({ identifier: "UpdateSettingsRemoteServersOnlyRequest" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }).pipe(T.Http({ method: "POST", uri: "/settings.updateS3EnvAuth", code: 200 })),
+      ).annotate({ identifier: "UpdateSettingsS3EnvAuthRequest" });
   }
 }
 function __c50(j: number): any {

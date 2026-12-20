@@ -123,102 +123,6 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type StringList = Array<string>;
-/** A service account. */
-export interface ServiceAccount {
-  /** The list of scopes to be made available for this service account. If empty, access to all Cloud APIs will be allowed. */
-  scope?: StringList | undefined;
-  /** Email address of the service account. If empty, default Compute service account will be used. */
-  email?: string | undefined;
-}
-export type AttachedDiskModeEnum = "DISK_MODE_UNSPECIFIED" | "READ_WRITE" | "READ_ONLY";
-/** A node-attached disk resource. */
-export interface AttachedDisk {
-  /** Optional. The list of worker IDs this disk is attached to. */
-  workerIds?: StringList | undefined;
-  /** The mode in which to attach this disk. If not specified, the default is READ_WRITE mode. Only applicable to data_disks. */
-  mode?: AttachedDiskModeEnum | (string & {}) | undefined;
-  /** Specifies the full path to an existing disk. For example: "projects/my-project/zones/us-central1-c/disks/my-disk". */
-  sourceDisk?: string | undefined;
-}
-export type AttachedDiskList = Array<AttachedDisk>;
-export type NodeApiVersionEnum = "API_VERSION_UNSPECIFIED" | "V1_ALPHA1" | "V1" | "V2_ALPHA1";
-export type AcceleratorConfigTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "V2"
-  | "V3"
-  | "V4"
-  | "V5LITE_POD"
-  | "V5P"
-  | "V6E";
-/** A TPU accelerator configuration. */
-export interface AcceleratorConfig {
-  /** Required. Type of TPU. */
-  type?: AcceleratorConfigTypeEnum | (string & {}) | undefined;
-  /** Required. Topology of TPU in chips. */
-  topology?: string | undefined;
-}
-/** An access config attached to the TPU worker. */
-export interface AccessConfig {
-  /** Output only. An external IP address associated with the TPU worker. */
-  externalIp?: string | undefined;
-}
-/** A network endpoint over which a TPU worker can be reached. */
-export interface NetworkEndpoint {
-  /** The internal IP address of this network endpoint. */
-  ipAddress?: string | undefined;
-  /** The access config for the TPU worker. */
-  accessConfig?: AccessConfig | undefined;
-  /** The port of this network endpoint. */
-  port?: number | undefined;
-}
-export type NetworkEndpointList = Array<NetworkEndpoint>;
-export type SchedulingConfigProvisioningModelEnum =
-  | "PROVISIONING_MODEL_UNSPECIFIED"
-  | "STANDARD"
-  | "SPOT"
-  | "RESERVATION_BOUND";
-/** Sets the scheduling options for this node. */
-export interface SchedulingConfig {
-  /** Output only. The time at which the node will be terminated. */
-  terminationTimestamp?: string | undefined;
-  /** Defines whether the node is preemptible. */
-  preemptible?: boolean | undefined;
-  /** Optional. Defines whether the node is Spot VM. */
-  spot?: boolean | undefined;
-  /** Optional. Defines the provisioning model for the node. */
-  provisioningModel?: SchedulingConfigProvisioningModelEnum | (string & {}) | undefined;
-  /** Optional. Name of the reservation in which the node should be provisioned. */
-  reservationName?: string | undefined;
-  /** Whether the node is created under a reservation. */
-  reserved?: boolean | undefined;
-}
-/** Network related configurations. */
-export interface NetworkConfig {
-  /** The name of the network for the TPU node. It must be a preexisting Google Compute Engine network. If none is provided, "default" will be used. */
-  network?: string | undefined;
-  /** The name of the subnetwork for the TPU node. It must be a preexisting Google Compute Engine subnetwork. If none is provided, "default" will be used. */
-  subnetwork?: string | undefined;
-  /** Indicates that external IP addresses would be associated with the TPU workers. If set to false, the specified subnetwork or network should have Private Google Access enabled. */
-  enableExternalIps?: boolean | undefined;
-  /** Allows the TPU node to send and receive packets with non-matching destination or source IPs. This is required if you plan to use the TPU workers to forward routes. */
-  canIpForward?: boolean | undefined;
-  /** Optional. Specifies networking queue count for TPU VM instance's network interface. */
-  queueCount?: number | undefined;
-}
-export type StringMap = { [key: string]: string | undefined };
-export type NetworkConfigList = Array<NetworkConfig>;
-/** A set of Shielded Instance options. */
-export interface ShieldedInstanceConfig {
-  /** Defines whether the instance has Secure Boot enabled. */
-  enableSecureBoot?: boolean | undefined;
-}
-export type NodeHealthEnum =
-  | "HEALTH_UNSPECIFIED"
-  | "HEALTHY"
-  | "TIMEOUT"
-  | "UNHEALTHY_TENSORFLOW"
-  | "UNHEALTHY_MAINTENANCE";
 export type NodeStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -236,22 +140,90 @@ export type NodeStateEnum =
   | "HIDDEN"
   | "UNHIDING"
   | "UNKNOWN";
-export type UpcomingMaintenanceTypeEnum = "UNKNOWN_TYPE" | "SCHEDULED" | "UNSCHEDULED";
+/** A set of Shielded Instance options. */
+export interface ShieldedInstanceConfig {
+  /** Defines whether the instance has Secure Boot enabled. */
+  enableSecureBoot?: boolean | undefined;
+}
+export type StringList = Array<string>;
+export type StringMap = { [key: string]: string | undefined };
+export type AttachedDiskModeEnum = "DISK_MODE_UNSPECIFIED" | "READ_WRITE" | "READ_ONLY";
+/** A node-attached disk resource. */
+export interface AttachedDisk {
+  /** The mode in which to attach this disk. If not specified, the default is READ_WRITE mode. Only applicable to data_disks. */
+  mode?: AttachedDiskModeEnum | (string & {}) | undefined;
+  /** Optional. The list of worker IDs this disk is attached to. */
+  workerIds?: StringList | undefined;
+  /** Specifies the full path to an existing disk. For example: "projects/my-project/zones/us-central1-c/disks/my-disk". */
+  sourceDisk?: string | undefined;
+}
+export type AttachedDiskList = Array<AttachedDisk>;
+/** Network related configurations. */
+export interface NetworkConfig {
+  /** Allows the TPU node to send and receive packets with non-matching destination or source IPs. This is required if you plan to use the TPU workers to forward routes. */
+  canIpForward?: boolean | undefined;
+  /** Indicates that external IP addresses would be associated with the TPU workers. If set to false, the specified subnetwork or network should have Private Google Access enabled. */
+  enableExternalIps?: boolean | undefined;
+  /** The name of the network for the TPU node. It must be a preexisting Google Compute Engine network. If none is provided, "default" will be used. */
+  network?: string | undefined;
+  /** The name of the subnetwork for the TPU node. It must be a preexisting Google Compute Engine subnetwork. If none is provided, "default" will be used. */
+  subnetwork?: string | undefined;
+  /** Optional. Specifies networking queue count for TPU VM instance's network interface. */
+  queueCount?: number | undefined;
+}
+export type NetworkConfigList = Array<NetworkConfig>;
+export type NodeApiVersionEnum = "API_VERSION_UNSPECIFIED" | "V1_ALPHA1" | "V1" | "V2_ALPHA1";
 export type UpcomingMaintenanceMaintenanceStatusEnum = "UNKNOWN" | "PENDING" | "ONGOING";
+export type UpcomingMaintenanceTypeEnum = "UNKNOWN_TYPE" | "SCHEDULED" | "UNSCHEDULED";
 /** Upcoming Maintenance notification information. */
 export interface UpcomingMaintenance {
-  /** The latest time for the planned maintenance window to start. This timestamp value is in RFC3339 text format. */
-  latestWindowStartTime?: string | undefined;
+  /** The status of the maintenance. */
+  maintenanceStatus?: UpcomingMaintenanceMaintenanceStatusEnum | (string & {}) | undefined;
   /** Indicates if the maintenance can be customer triggered. */
   canReschedule?: boolean | undefined;
   /** The time by which the maintenance disruption will be completed. This timestamp value is in RFC3339 text format. */
   windowEndTime?: string | undefined;
-  /** Defines the type of maintenance. */
-  type?: UpcomingMaintenanceTypeEnum | (string & {}) | undefined;
   /** The current start time of the maintenance window. This timestamp value is in RFC3339 text format. */
   windowStartTime?: string | undefined;
-  /** The status of the maintenance. */
-  maintenanceStatus?: UpcomingMaintenanceMaintenanceStatusEnum | (string & {}) | undefined;
+  /** Defines the type of maintenance. */
+  type?: UpcomingMaintenanceTypeEnum | (string & {}) | undefined;
+  /** The latest time for the planned maintenance window to start. This timestamp value is in RFC3339 text format. */
+  latestWindowStartTime?: string | undefined;
+}
+/** An access config attached to the TPU worker. */
+export interface AccessConfig {
+  /** Output only. An external IP address associated with the TPU worker. */
+  externalIp?: string | undefined;
+}
+/** A network endpoint over which a TPU worker can be reached. */
+export interface NetworkEndpoint {
+  /** The port of this network endpoint. */
+  port?: number | undefined;
+  /** The internal IP address of this network endpoint. */
+  ipAddress?: string | undefined;
+  /** The access config for the TPU worker. */
+  accessConfig?: AccessConfig | undefined;
+}
+export type NetworkEndpointList = Array<NetworkEndpoint>;
+export type SchedulingConfigProvisioningModelEnum =
+  | "PROVISIONING_MODEL_UNSPECIFIED"
+  | "STANDARD"
+  | "SPOT"
+  | "RESERVATION_BOUND";
+/** Sets the scheduling options for this node. */
+export interface SchedulingConfig {
+  /** Optional. Defines the provisioning model for the node. */
+  provisioningModel?: SchedulingConfigProvisioningModelEnum | (string & {}) | undefined;
+  /** Optional. Defines whether the node is Spot VM. */
+  spot?: boolean | undefined;
+  /** Whether the node is created under a reservation. */
+  reserved?: boolean | undefined;
+  /** Optional. Name of the reservation in which the node should be provisioned. */
+  reservationName?: string | undefined;
+  /** Defines whether the node is preemptible. */
+  preemptible?: boolean | undefined;
+  /** Output only. The time at which the node will be terminated. */
+  terminationTimestamp?: string | undefined;
 }
 export type SymptomSymptomTypeEnum =
   | "SYMPTOM_TYPE_UNSPECIFIED"
@@ -263,16 +235,29 @@ export type SymptomSymptomTypeEnum =
   | "PROJECT_ABUSE";
 /** A Symptom instance. */
 export interface Symptom {
-  /** Type of the Symptom. */
-  symptomType?: SymptomSymptomTypeEnum | (string & {}) | undefined;
-  /** A string used to uniquely distinguish a worker within a TPU node. */
-  workerId?: string | undefined;
   /** Timestamp when the Symptom is created. */
   createTime?: string | undefined;
+  /** A string used to uniquely distinguish a worker within a TPU node. */
+  workerId?: string | undefined;
   /** Detailed information of the current Symptom. */
   details?: string | undefined;
+  /** Type of the Symptom. */
+  symptomType?: SymptomSymptomTypeEnum | (string & {}) | undefined;
 }
 export type SymptomList = Array<Symptom>;
+export type NodeHealthEnum =
+  | "HEALTH_UNSPECIFIED"
+  | "HEALTHY"
+  | "TIMEOUT"
+  | "UNHEALTHY_TENSORFLOW"
+  | "UNHEALTHY_MAINTENANCE";
+/** A service account. */
+export interface ServiceAccount {
+  /** Email address of the service account. If empty, default Compute service account will be used. */
+  email?: string | undefined;
+  /** The list of scopes to be made available for this service account. If empty, access to all Cloud APIs will be allowed. */
+  scope?: StringList | undefined;
+}
 /** Customer's encryption key. */
 export interface CustomerEncryptionKey {
   /** The name of the encryption key that is stored in Google Cloud KMS. For example: "kmsKeyName": "projects/KMS_PROJECT_ID/locations/REGION/keyRings/KEY_REGION/cryptoKeys/KEY The fully-qualifed key name may be returned for resource GET requests. For example: "kmsKeyName": "projects/KMS_PROJECT_ID/locations/REGION/keyRings/KEY_REGION/cryptoKeys/KEY/cryptoKeyVersions/1 */
@@ -280,89 +265,104 @@ export interface CustomerEncryptionKey {
 }
 /** Boot disk configurations. */
 export interface BootDiskConfig {
+  /** Optional. Size of the boot disk in GB. It must be larger than or equal to the size of the image. */
+  diskSizeGb?: string | undefined;
   /** Optional. The storage pool in which the boot disk is created. You can provide this as a partial or full URL to the resource. */
   storagePool?: string | undefined;
   /** Optional. Customer encryption key for boot disk. */
   customerEncryptionKey?: CustomerEncryptionKey | undefined;
+  /** Optional. Image from which boot disk is to be created. If not specified, the default image for the runtime version will be used. Example: `projects/$PROJECT_ID/global/images/$IMAGE_NAME`. */
+  sourceImage?: string | undefined;
   /** Optional. Indicates how many IOPS to provision for the disk. This sets the number of I/O operations per second that the disk can handle. To learn more about IOPS, see [Provisioning persistent disk performance](https://cloud.google.com/compute/docs/disks/performance#provisioned-iops). */
   provisionedIops?: string | undefined;
   /** Optional. Whether the boot disk will be created with confidential compute mode. */
   enableConfidentialCompute?: boolean | undefined;
-  /** Optional. Image from which boot disk is to be created. If not specified, the default image for the runtime version will be used. Example: `projects/$PROJECT_ID/global/images/$IMAGE_NAME`. */
-  sourceImage?: string | undefined;
   /** Optional. Indicates how much throughput to provision for the disk. This sets the number of throughput MB per second that the disk can handle. */
   provisionedThroughput?: string | undefined;
-  /** Optional. Size of the boot disk in GB. It must be larger than or equal to the size of the image. */
-  diskSizeGb?: string | undefined;
+}
+export type AcceleratorConfigTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "V2"
+  | "V3"
+  | "V4"
+  | "V5LITE_POD"
+  | "V5P"
+  | "V6E";
+/** A TPU accelerator configuration. */
+export interface AcceleratorConfig {
+  /** Required. Topology of TPU in chips. */
+  topology?: string | undefined;
+  /** Required. Type of TPU. */
+  type?: AcceleratorConfigTypeEnum | (string & {}) | undefined;
 }
 /** A TPU instance. */
 export interface Node {
-  /** The Google Cloud Platform Service Account to be used by the TPU node VMs. If None is specified, the default compute service account will be used. */
-  serviceAccount?: ServiceAccount | undefined;
-  /** The type of hardware accelerators associated with this node. */
-  acceleratorType?: string | undefined;
-  /** The additional data disks for the Node. */
-  dataDisks?: AttachedDiskList | undefined;
-  /** Output only. The API version that created this Node. */
-  apiVersion?: NodeApiVersionEnum | (string & {}) | undefined;
-  /** Output only. The time when the node was created. */
-  createTime?: string | undefined;
-  /** The AccleratorConfig for the TPU Node. */
-  acceleratorConfig?: AcceleratorConfig | undefined;
-  /** Output only. The network endpoints where TPU workers can be accessed and sent work. It is recommended that runtime clients of the node reach out to the 0th entry in this map first. */
-  networkEndpoints?: NetworkEndpointList | undefined;
-  /** Required. The runtime version running in the Node. */
-  runtimeVersion?: string | undefined;
-  /** The scheduling options for this node. */
-  schedulingConfig?: SchedulingConfig | undefined;
-  /** Network configurations for the TPU node. network_config and network_configs are mutually exclusive, you can only specify one of them. If both are specified, an error will be returned. */
-  networkConfig?: NetworkConfig | undefined;
-  /** Custom metadata to apply to the TPU Node. Can set startup-script and shutdown-script */
-  metadata?: StringMap | undefined;
-  /** Optional. Repeated network configurations for the TPU node. This field is used to specify multiple networks configs for the TPU node. network_config and network_configs are mutually exclusive, you can only specify one of them. If both are specified, an error will be returned. */
-  networkConfigs?: NetworkConfigList | undefined;
-  /** Output only. Immutable. The name of the TPU. */
-  name?: string | undefined;
-  /** Output only. The unique identifier for the TPU Node. */
-  id?: string | undefined;
-  /** Output only. The qualified name of the QueuedResource that requested this Node. */
-  queuedResource?: string | undefined;
-  /** Shielded Instance options. */
-  shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
-  /** The health status of the TPU node. */
-  health?: NodeHealthEnum | (string & {}) | undefined;
-  /** The user-supplied description of the TPU. Maximum of 512 characters. */
-  description?: string | undefined;
   /** Output only. The current state for the TPU Node. */
   state?: NodeStateEnum | (string & {}) | undefined;
-  /** The CIDR block that the TPU node will use when selecting an IP address. This CIDR block must be a /29 block; the Compute Engine networks API forbids a smaller block, and using a larger block would be wasteful (a node can only consume one IP address). Errors will occur if the CIDR block has already been used for a currently existing TPU node, the CIDR block conflicts with any subnetworks in the user's provided network, or the provided network is peered with another network that is using that CIDR block. */
-  cidrBlock?: string | undefined;
-  /** Output only. Whether the Node belongs to a Multislice group. */
-  multisliceNode?: boolean | undefined;
-  /** Output only. Upcoming maintenance on this TPU node. */
-  upcomingMaintenance?: UpcomingMaintenance | undefined;
+  /** Output only. Immutable. The name of the TPU. */
+  name?: string | undefined;
+  /** Shielded Instance options. */
+  shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
   /** Tags to apply to the TPU Node. Tags are used to identify valid sources or targets for network firewalls. */
   tags?: StringList | undefined;
-  /** Resource labels to represent user-provided metadata. */
-  labels?: StringMap | undefined;
-  /** Optional. Whether Autocheckpoint is enabled. */
-  autocheckpointEnabled?: boolean | undefined;
-  /** Output only. The Symptoms that have occurred to the TPU Node. */
-  symptoms?: SymptomList | undefined;
+  /** Output only. Whether the Node belongs to a Multislice group. */
+  multisliceNode?: boolean | undefined;
+  /** Custom metadata to apply to the TPU Node. Can set startup-script and shutdown-script */
+  metadata?: StringMap | undefined;
+  /** The additional data disks for the Node. */
+  dataDisks?: AttachedDiskList | undefined;
+  /** Optional. Repeated network configurations for the TPU node. This field is used to specify multiple networks configs for the TPU node. network_config and network_configs are mutually exclusive, you can only specify one of them. If both are specified, an error will be returned. */
+  networkConfigs?: NetworkConfigList | undefined;
+  /** Output only. The API version that created this Node. */
+  apiVersion?: NodeApiVersionEnum | (string & {}) | undefined;
   /** Output only. If this field is populated, it contains a description of why the TPU Node is unhealthy. */
   healthDescription?: string | undefined;
+  /** Output only. Upcoming maintenance on this TPU node. */
+  upcomingMaintenance?: UpcomingMaintenance | undefined;
+  /** Optional. Whether Autocheckpoint is enabled. */
+  autocheckpointEnabled?: boolean | undefined;
+  /** Output only. The unique identifier for the TPU Node. */
+  id?: string | undefined;
+  /** Output only. The network endpoints where TPU workers can be accessed and sent work. It is recommended that runtime clients of the node reach out to the 0th entry in this map first. */
+  networkEndpoints?: NetworkEndpointList | undefined;
+  /** Resource labels to represent user-provided metadata. */
+  labels?: StringMap | undefined;
+  /** The scheduling options for this node. */
+  schedulingConfig?: SchedulingConfig | undefined;
+  /** Output only. The Symptoms that have occurred to the TPU Node. */
+  symptoms?: SymptomList | undefined;
+  /** The health status of the TPU node. */
+  health?: NodeHealthEnum | (string & {}) | undefined;
+  /** Output only. The time when the node was created. */
+  createTime?: string | undefined;
+  /** The Google Cloud Platform Service Account to be used by the TPU node VMs. If None is specified, the default compute service account will be used. */
+  serviceAccount?: ServiceAccount | undefined;
+  /** The user-supplied description of the TPU. Maximum of 512 characters. */
+  description?: string | undefined;
+  /** The CIDR block that the TPU node will use when selecting an IP address. This CIDR block must be a /29 block; the Compute Engine networks API forbids a smaller block, and using a larger block would be wasteful (a node can only consume one IP address). Errors will occur if the CIDR block has already been used for a currently existing TPU node, the CIDR block conflicts with any subnetworks in the user's provided network, or the provided network is peered with another network that is using that CIDR block. */
+  cidrBlock?: string | undefined;
+  /** The type of hardware accelerators associated with this node. */
+  acceleratorType?: string | undefined;
   /** Optional. Boot disk configuration. */
   bootDiskConfig?: BootDiskConfig | undefined;
+  /** Network configurations for the TPU node. network_config and network_configs are mutually exclusive, you can only specify one of them. If both are specified, an error will be returned. */
+  networkConfig?: NetworkConfig | undefined;
+  /** The AccleratorConfig for the TPU Node. */
+  acceleratorConfig?: AcceleratorConfig | undefined;
+  /** Required. The runtime version running in the Node. */
+  runtimeVersion?: string | undefined;
+  /** Output only. The qualified name of the QueuedResource that requested this Node. */
+  queuedResource?: string | undefined;
 }
 export interface CreateProjectsLocationsNodesRequest extends Node {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Idempotent request UUID. */
-  requestId?: string | undefined;
-  /** Required. The parent resource name. */
-  parent: string;
   /** The unqualified resource name. */
   nodeId?: string | undefined;
+  /** Required. The parent resource name. */
+  parent: string;
+  /** Idempotent request UUID. */
+  requestId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -377,41 +377,77 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
-/** Spot tier definition. */
-export interface Spot {}
-export type QueuedResourceProvisioningModelEnum =
-  | "PROVISIONING_MODEL_UNSPECIFIED"
-  | "STANDARD"
-  | "SPOT"
-  | "RESERVATION_BOUND"
-  | "FLEX_START";
+/** BestEffort tier definition. */
+export interface BestEffort {}
+export type MultiNodeParamsWorkloadTypeEnum =
+  | "WORKLOAD_TYPE_UNSPECIFIED"
+  | "THROUGHPUT_OPTIMIZED"
+  | "AVAILABILITY_OPTIMIZED";
+/** Parameters to specify for multi-node QueuedResource requests. This field must be populated in case of multi-node requests instead of node_id. It's an error to specify both node_id and multi_node_params. */
+export interface MultiNodeParams {
+  /** Required. Number of nodes with this spec. The system will attempt to provison "node_count" nodes as part of the request. This needs to be > 1. */
+  nodeCount?: number | undefined;
+  /** Optional. The workload type for the multi-node request. */
+  workloadType?: MultiNodeParamsWorkloadTypeEnum | (string & {}) | undefined;
+  /** Prefix of node_ids in case of multi-node request Should follow the `^[A-Za-z0-9_.~+%-]+$` regex format. If node_count = 3 and node_id_prefix = "np", node ids of nodes created will be "np-0", "np-1", "np-2". If this field is not provided we use queued_resource_id as the node_id_prefix. */
+  nodeIdPrefix?: string | undefined;
+}
+/** Details of the TPU node(s) being requested. Users can request either a single node or multiple nodes. NodeSpec provides the specification for node(s) to be created. */
+export interface NodeSpec {
+  /** Optional. Fields to specify in case of multi-node request. */
+  multiNodeParams?: MultiNodeParams | undefined;
+  /** Required. The node. */
+  node?: Node | undefined;
+  /** Required. The parent resource name. */
+  parent?: string | undefined;
+  /** The unqualified resource name. Should follow the `^[A-Za-z0-9_.~+%-]+$` regex format. This is only specified when requesting a single node. In case of multi-node requests, multi_node_params must be populated instead. It's an error to specify both node_id and multi_node_params. */
+  nodeId?: string | undefined;
+}
+export type NodeSpecList = Array<NodeSpec>;
+/** Details of the TPU resource(s) being requested. */
+export interface Tpu {
+  /** The TPU node(s) being requested. */
+  nodeSpec?: NodeSpecList | undefined;
+}
+/** Guaranteed tier definition. */
+export interface Guaranteed {
+  /** Optional. Specifies the request should be scheduled on reserved capacity. */
+  reserved?: boolean | undefined;
+  /** Optional. Defines the minimum duration of the guarantee. If specified, the requested resources will only be provisioned if they can be allocated for at least the given duration. */
+  minDuration?: string | undefined;
+}
 /** Further data for the deleting state. */
-export type DeletingData = Spot;
+export type DeletingData = BestEffort;
+/** Further data for the suspended state. */
+export type SuspendedData = BestEffort;
+/** Further data for the suspending state. */
+export type SuspendingData = BestEffort;
+/** Further data for the active state. */
+export type ActiveData = BestEffort;
+/** Further data for the creating state. */
+export type CreatingData = BestEffort;
+/** Further data for the provisioning state. */
+export type ProvisioningData = BestEffort;
+/** Further data for the failed state. */
+export interface FailedData {
+  /** The error that caused the queued resource to enter the FAILED state. */
+  error?: Status | undefined;
+}
 export type QueuedResourceStateStateInitiatorEnum =
   | "STATE_INITIATOR_UNSPECIFIED"
   | "USER"
   | "SERVICE";
-/** Further data for the active state. */
-export type ActiveData = Spot;
-/** Further data for the suspending state. */
-export type SuspendingData = Spot;
-/** Further data for the creating state. */
-export type CreatingData = Spot;
-/** Further data for the suspended state. */
-export type SuspendedData = Spot;
-/** Further data for the provisioning state. */
-export type ProvisioningData = Spot;
 export type QueuedResourceStateStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -423,136 +459,100 @@ export type QueuedResourceStateStateEnum =
   | "SUSPENDING"
   | "SUSPENDED"
   | "WAITING_FOR_RESOURCES";
-/** Further data for the failed state. */
-export interface FailedData {
-  /** The error that caused the queued resource to enter the FAILED state. */
-  error?: Status | undefined;
-}
 /** Further data for the accepted state. */
-export type AcceptedData = Spot;
+export type AcceptedData = BestEffort;
 /** QueuedResourceState defines the details of the QueuedResource request. */
 export interface QueuedResourceState {
   /** Further data for the deleting state. */
-  deletingData?: Spot | undefined;
-  /** Output only. The initiator of the QueuedResources's current state. Used to indicate whether the SUSPENDING/SUSPENDED state was initiated by the user or the service. */
-  stateInitiator?: QueuedResourceStateStateInitiatorEnum | (string & {}) | undefined;
-  /** Further data for the active state. */
-  activeData?: Spot | undefined;
-  /** Further data for the suspending state. */
-  suspendingData?: Spot | undefined;
-  /** Further data for the creating state. */
-  creatingData?: Spot | undefined;
+  deletingData?: BestEffort | undefined;
   /** Further data for the suspended state. */
-  suspendedData?: Spot | undefined;
+  suspendedData?: BestEffort | undefined;
+  /** Further data for the suspending state. */
+  suspendingData?: BestEffort | undefined;
+  /** Further data for the active state. */
+  activeData?: BestEffort | undefined;
+  /** Further data for the creating state. */
+  creatingData?: BestEffort | undefined;
   /** Further data for the provisioning state. */
-  provisioningData?: Spot | undefined;
-  /** State of the QueuedResource request. */
-  state?: QueuedResourceStateStateEnum | (string & {}) | undefined;
+  provisioningData?: BestEffort | undefined;
   /** Further data for the failed state. */
   failedData?: FailedData | undefined;
+  /** Output only. The initiator of the QueuedResources's current state. Used to indicate whether the SUSPENDING/SUSPENDED state was initiated by the user or the service. */
+  stateInitiator?: QueuedResourceStateStateInitiatorEnum | (string & {}) | undefined;
+  /** State of the QueuedResource request. */
+  state?: QueuedResourceStateStateEnum | (string & {}) | undefined;
   /** Further data for the accepted state. */
-  acceptedData?: Spot | undefined;
+  acceptedData?: BestEffort | undefined;
 }
 /** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
 export interface Interval {
-  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
-  endTime?: string | undefined;
   /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
   startTime?: string | undefined;
+  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
+  endTime?: string | undefined;
 }
 /** Defines the policy of the QueuedRequest. */
 export interface QueueingPolicy {
-  /** A relative time after which resources should not be created. If the request cannot be fulfilled by this time the request will be failed. */
-  validUntilDuration?: string | undefined;
   /** An absolute time at which resources may be created. */
   validAfterTime?: string | undefined;
+  /** An absolute time interval within which resources may be created. */
+  validInterval?: Interval | undefined;
+  /** A relative time after which resources should not be created. If the request cannot be fulfilled by this time the request will be failed. */
+  validUntilDuration?: string | undefined;
   /** An absolute time after which resources should not be created. If the request cannot be fulfilled by this time the request will be failed. */
   validUntilTime?: string | undefined;
   /** A relative time after which resources may be created. */
   validAfterDuration?: string | undefined;
-  /** An absolute time interval within which resources may be created. */
-  validInterval?: Interval | undefined;
 }
+/** Spot tier definition. */
+export type Spot = BestEffort;
 /** Defines the maximum lifetime of the requested resource. */
 export interface RunDuration {
-  /** The maximum duration of the requested resource. */
-  maxRunDuration?: string | undefined;
   /** The time at which the requested resource will be terminated. */
   terminationTime?: string | undefined;
+  /** The maximum duration of the requested resource. */
+  maxRunDuration?: string | undefined;
 }
-/** Guaranteed tier definition. */
-export interface Guaranteed {
-  /** Optional. Defines the minimum duration of the guarantee. If specified, the requested resources will only be provisioned if they can be allocated for at least the given duration. */
-  minDuration?: string | undefined;
-  /** Optional. Specifies the request should be scheduled on reserved capacity. */
-  reserved?: boolean | undefined;
-}
-/** BestEffort tier definition. */
-export type BestEffort = Spot;
-export type MultiNodeParamsWorkloadTypeEnum =
-  | "WORKLOAD_TYPE_UNSPECIFIED"
-  | "THROUGHPUT_OPTIMIZED"
-  | "AVAILABILITY_OPTIMIZED";
-/** Parameters to specify for multi-node QueuedResource requests. This field must be populated in case of multi-node requests instead of node_id. It's an error to specify both node_id and multi_node_params. */
-export interface MultiNodeParams {
-  /** Optional. The workload type for the multi-node request. */
-  workloadType?: MultiNodeParamsWorkloadTypeEnum | (string & {}) | undefined;
-  /** Prefix of node_ids in case of multi-node request Should follow the `^[A-Za-z0-9_.~+%-]+$` regex format. If node_count = 3 and node_id_prefix = "np", node ids of nodes created will be "np-0", "np-1", "np-2". If this field is not provided we use queued_resource_id as the node_id_prefix. */
-  nodeIdPrefix?: string | undefined;
-  /** Required. Number of nodes with this spec. The system will attempt to provison "node_count" nodes as part of the request. This needs to be > 1. */
-  nodeCount?: number | undefined;
-}
-/** Details of the TPU node(s) being requested. Users can request either a single node or multiple nodes. NodeSpec provides the specification for node(s) to be created. */
-export interface NodeSpec {
-  /** The unqualified resource name. Should follow the `^[A-Za-z0-9_.~+%-]+$` regex format. This is only specified when requesting a single node. In case of multi-node requests, multi_node_params must be populated instead. It's an error to specify both node_id and multi_node_params. */
-  nodeId?: string | undefined;
-  /** Required. The parent resource name. */
-  parent?: string | undefined;
-  /** Required. The node. */
-  node?: Node | undefined;
-  /** Optional. Fields to specify in case of multi-node request. */
-  multiNodeParams?: MultiNodeParams | undefined;
-}
-export type NodeSpecList = Array<NodeSpec>;
-/** Details of the TPU resource(s) being requested. */
-export interface Tpu {
-  /** The TPU node(s) being requested. */
-  nodeSpec?: NodeSpecList | undefined;
-}
+export type QueuedResourceProvisioningModelEnum =
+  | "PROVISIONING_MODEL_UNSPECIFIED"
+  | "STANDARD"
+  | "SPOT"
+  | "RESERVATION_BOUND"
+  | "FLEX_START";
 /** A QueuedResource represents a request for resources that will be placed in a queue and fulfilled when the necessary resources are available. */
 export interface QueuedResource {
-  /** Optional. The Spot tier. */
-  spot?: Spot | undefined;
-  /** Optional. The provisioning model for the resource. */
-  provisioningModel?: QueuedResourceProvisioningModelEnum | (string & {}) | undefined;
+  /** The BestEffort tier. */
+  bestEffort?: BestEffort | undefined;
+  /** Defines a TPU resource. */
+  tpu?: Tpu | undefined;
+  /** The Guaranteed tier. */
+  guaranteed?: Guaranteed | undefined;
   /** Output only. State of the QueuedResource request. */
   state?: QueuedResourceState | undefined;
   /** The queueing policy of the QueuedRequest. */
   queueingPolicy?: QueueingPolicy | undefined;
-  /** Optional. The duration of the requested resource. */
-  runDuration?: RunDuration | undefined;
   /** Output only. The time when the QueuedResource was created. */
   createTime?: string | undefined;
-  /** The Guaranteed tier. */
-  guaranteed?: Guaranteed | undefined;
-  /** Output only. Immutable. The name of the QueuedResource. */
-  name?: string | undefined;
-  /** The BestEffort tier. */
-  bestEffort?: Spot | undefined;
+  /** Optional. The Spot tier. */
+  spot?: BestEffort | undefined;
+  /** Optional. The duration of the requested resource. */
+  runDuration?: RunDuration | undefined;
+  /** Optional. The provisioning model for the resource. */
+  provisioningModel?: QueuedResourceProvisioningModelEnum | (string & {}) | undefined;
   /** Name of the reservation in which the resource should be provisioned. Format: projects/{project}/locations/{zone}/reservations/{reservation} */
   reservationName?: string | undefined;
-  /** Defines a TPU resource. */
-  tpu?: Tpu | undefined;
+  /** Output only. Immutable. The name of the QueuedResource. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsQueuedResourcesRequest extends QueuedResource {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Idempotent request UUID. */
-  requestId?: string | undefined;
   /** The unqualified resource name. Should follow the `^[A-Za-z0-9_.~+%-]+$` regex format. */
   queuedResourceId?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
+  /** Idempotent request UUID. */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsNodesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -573,20 +573,20 @@ export interface DeleteProjectsLocationsQueuedResourcesRequest {
   fields?: string | undefined;
   /** Idempotent request UUID. */
   requestId?: string | undefined;
-  /** Required. The resource name. */
-  name: string;
   /** If set to true, all running nodes belonging to this queued resource will be deleted first and then the queued resource will be deleted. Otherwise (i.e. force=false), the queued resource will only be deleted if its nodes have already been deleted or the queued resource is in the ACCEPTED, FAILED, or SUSPENDED state. */
   force?: boolean | undefined;
+  /** Required. The resource name. */
+  name: string;
 }
 /** Request for GenerateServiceIdentity. */
-export type GenerateServiceIdentityRequest = Spot;
+export type GenerateServiceIdentityRequest = BestEffort;
 export interface GenerateServiceIdentityProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
   /** Request body */
-  body?: Spot | undefined;
+  body?: BestEffort | undefined;
 }
 /** The per-product per-project service identity for Cloud TPU service. */
 export interface ServiceIdentity {
@@ -600,10 +600,10 @@ export interface GenerateServiceIdentityResponse {
 }
 /** Request for GetGuestAttributes. */
 export interface GetGuestAttributesRequest {
-  /** The 0-based worker ID. If it is empty, all workers' GuestAttributes will be returned. */
-  workerIds?: StringList | undefined;
   /** The guest attributes path to be queried. */
   queryPath?: string | undefined;
+  /** The 0-based worker ID. If it is empty, all workers' GuestAttributes will be returned. */
+  workerIds?: StringList | undefined;
 }
 export interface GetGuestAttributesProjectsLocationsNodesRequest extends GetGuestAttributesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -613,10 +613,10 @@ export interface GetGuestAttributesProjectsLocationsNodesRequest extends GetGues
 }
 /** A guest attributes namespace/key/value entry. */
 export interface GuestAttributesEntry {
-  /** Value for the guest attribute entry. */
-  value?: string | undefined;
   /** Key for the guest attribute entry. */
   key?: string | undefined;
+  /** Value for the guest attribute entry. */
+  value?: string | undefined;
   /** Namespace for the guest attribute entry. */
   namespace?: string | undefined;
 }
@@ -628,10 +628,10 @@ export interface GuestAttributesValue {
 }
 /** A guest attributes. */
 export interface GuestAttributes {
-  /** The path to be queried. This can be the default namespace ('/') or a nested namespace ('/\/') or a specified key ('/\/\') */
-  queryPath?: string | undefined;
   /** The value of the requested queried path. */
   queryValue?: GuestAttributesValue | undefined;
+  /** The path to be queried. This can be the default namespace ('/') or a nested namespace ('/\/') or a specified key ('/\/\') */
+  queryPath?: string | undefined;
 }
 export type GuestAttributesList = Array<GuestAttributes>;
 /** Response for GetGuestAttributes. */
@@ -649,10 +649,10 @@ export interface GetMaintenanceInfoProjectsLocationsQueuedResourcesRequest {
 export interface NodeUpcomingMaintenanceInfo {
   /** Upcoming maintenance info for this node. */
   upcomingMaintenance?: UpcomingMaintenance | undefined;
-  /** Unqualified node name. */
-  nodeName?: string | undefined;
   /** UID of this node. */
   nodeUid?: string | undefined;
+  /** Unqualified node name. */
+  nodeName?: string | undefined;
 }
 export type NodeUpcomingMaintenanceInfoList = Array<NodeUpcomingMaintenanceInfo>;
 /** Response for GetMaintenanceInfo. */
@@ -670,14 +670,14 @@ export interface GetProjectsLocationsRequest {
 export interface Location {
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
 }
 export interface GetProjectsLocationsAcceleratorTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -690,10 +690,10 @@ export type AcceleratorConfigList = Array<AcceleratorConfig>;
 export interface AcceleratorType {
   /** The accelerator type. */
   type?: string | undefined;
-  /** The accelerator config. */
-  acceleratorConfigs?: AcceleratorConfigList | undefined;
   /** The resource name. */
   name?: string | undefined;
+  /** The accelerator config. */
+  acceleratorConfigs?: AcceleratorConfigList | undefined;
 }
 export interface GetProjectsLocationsNodesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -721,46 +721,46 @@ export interface GetProjectsLocationsRuntimeVersionsRequest {
 }
 /** A runtime version that a Node can be configured with. */
 export interface RuntimeVersion {
-  /** The resource name. */
-  name?: string | undefined;
   /** The runtime version. */
   version?: string | undefined;
+  /** The resource name. */
+  name?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAcceleratorTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
-  /** The maximum number of items to return. */
-  pageSize?: number | undefined;
   /** Sort results. */
   orderBy?: string | undefined;
-  /** List filter. */
-  filter?: string | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
+  /** The maximum number of items to return. */
+  pageSize?: number | undefined;
+  /** List filter. */
+  filter?: string | undefined;
 }
 export type AcceleratorTypeList = Array<AcceleratorType>;
 /** Response for ListAcceleratorTypes. */
@@ -777,64 +777,64 @@ export interface ListProjectsLocationsNodesRequest {
   fields?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
-  /** The next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
+  /** The next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
 }
 export type NodeList = Array<Node>;
 /** Response for ListNodes. */
 export interface ListNodesResponse {
-  /** The listed nodes. */
-  nodes?: NodeList | undefined;
-  /** The next page token or empty if none. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The next page token or empty if none. */
+  nextPageToken?: string | undefined;
+  /** The listed nodes. */
+  nodes?: NodeList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsQueuedResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of items to return. */
-  pageSize?: number | undefined;
-  /** The next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
+  /** The next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
+  /** The maximum number of items to return. */
+  pageSize?: number | undefined;
 }
 export type QueuedResourceList = Array<QueuedResource>;
 /** Response for ListQueuedResources. */
 export interface ListQueuedResourcesResponse {
-  /** The next page token or empty if none. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The listed queued resources. */
   queuedResources?: QueuedResourceList | undefined;
+  /** The next page token or empty if none. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsReservationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -846,6 +846,25 @@ export interface ListProjectsLocationsReservationsRequest {
   /** The maximum number of items to return. Defaults to 0 if not specified, which means no limit. */
   pageSize?: number | undefined;
 }
+/** Usage details of a reservation. */
+export interface Usage {
+  /** The real-time value of usage within the reservation, with the unit specified in field capacity_units. */
+  total?: string | undefined;
+}
+export type StandardCapacityUnitsEnum = "CAPACITY_UNITS_UNSPECIFIED" | "CORES" | "CHIPS";
+/** Details of a standard reservation. */
+export interface Standard {
+  /** The current usage of the reservation. */
+  usage?: Usage | undefined;
+  /** The start and end time of the reservation. */
+  interval?: Interval | undefined;
+  /** The resource type of the reservation. */
+  resourceType?: string | undefined;
+  /** Capacity units this reservation is measured in. */
+  capacityUnits?: StandardCapacityUnitsEnum | undefined;
+  /** The size of the reservation, in the units specified in the 'capacity_units' field. */
+  size?: number | undefined;
+}
 export type ReservationStateEnum =
   | "STATE_UNSPECIFIED"
   | "APPROVED"
@@ -854,33 +873,14 @@ export type ReservationStateEnum =
   | "DEPROVISIONING"
   | "EXPIRED"
   | "FAILED";
-export type StandardCapacityUnitsEnum = "CAPACITY_UNITS_UNSPECIFIED" | "CORES" | "CHIPS";
-/** Usage details of a reservation. */
-export interface Usage {
-  /** The real-time value of usage within the reservation, with the unit specified in field capacity_units. */
-  total?: string | undefined;
-}
-/** Details of a standard reservation. */
-export interface Standard {
-  /** The start and end time of the reservation. */
-  interval?: Interval | undefined;
-  /** The size of the reservation, in the units specified in the 'capacity_units' field. */
-  size?: number | undefined;
-  /** Capacity units this reservation is measured in. */
-  capacityUnits?: StandardCapacityUnitsEnum | undefined;
-  /** The resource type of the reservation. */
-  resourceType?: string | undefined;
-  /** The current usage of the reservation. */
-  usage?: Usage | undefined;
-}
 /** A reservation describes the amount of a resource 'allotted' for a defined period of time. */
 export interface Reservation {
-  /** The reservation name with the format: projects/{projectID}/locations/{location}/reservations/{reservationID} */
-  name?: string | undefined;
-  /** Output only. The state of the Reservation. */
-  state?: ReservationStateEnum | undefined;
   /** A standard reservation. */
   standard?: Standard | undefined;
+  /** Output only. The state of the Reservation. */
+  state?: ReservationStateEnum | undefined;
+  /** The reservation name with the format: projects/{projectID}/locations/{location}/reservations/{reservationID} */
+  name?: string | undefined;
 }
 export type ReservationList = Array<Reservation>;
 /** Response for ListReservations. */
@@ -893,14 +893,14 @@ export interface ListReservationsResponse {
 export interface ListProjectsLocationsRuntimeVersionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** List filter. */
-  filter?: string | undefined;
+  /** Required. The parent resource name. */
+  parent: string;
   /** Sort results. */
   orderBy?: string | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
-  /** Required. The parent resource name. */
-  parent: string;
+  /** List filter. */
+  filter?: string | undefined;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
 }
@@ -909,28 +909,28 @@ export type RuntimeVersionList = Array<RuntimeVersion>;
 export interface ListRuntimeVersionsResponse {
   /** The listed nodes. */
   runtimeVersions?: RuntimeVersionList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The next page token or empty if none. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface PatchProjectsLocationsNodesRequest extends Omit<Node, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Mask of fields from Node to update. Supported fields: [description, tags, labels, metadata, network_config.enable_external_ips]. */
-  updateMask?: string | undefined;
   /** Output only. Immutable. The name of the TPU. */
   name: string;
+  /** Required. Mask of fields from Node to update. Supported fields: [description, tags, labels, metadata, network_config.enable_external_ips]. */
+  updateMask?: string | undefined;
 }
 /** Request for PerformMaintenance. */
-export type PerformMaintenanceRequest = Spot;
+export type PerformMaintenanceRequest = BestEffort;
 export interface PerformMaintenanceProjectsLocationsNodesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
   /** Request body */
-  body?: Spot | undefined;
+  body?: BestEffort | undefined;
 }
 /** Request for PerformMaintenanceQueuedResource. */
 export interface PerformMaintenanceQueuedResourceRequest {
@@ -944,14 +944,14 @@ export interface PerformMaintenanceQueuedResourceProjectsLocationsQueuedResource
   name: string;
 }
 /** Request for ResetQueuedResource. */
-export type ResetQueuedResourceRequest = Spot;
+export type ResetQueuedResourceRequest = BestEffort;
 export interface ResetProjectsLocationsQueuedResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The name of the queued resource. */
   name: string;
   /** Request body */
-  body?: Spot | undefined;
+  body?: BestEffort | undefined;
 }
 /** Request for SimulateMaintenanceEvent. */
 export interface SimulateMaintenanceEventRequest {
@@ -965,24 +965,24 @@ export interface SimulateMaintenanceEventProjectsLocationsNodesRequest extends S
   name: string;
 }
 /** Request for StartNode. */
-export type StartNodeRequest = Spot;
+export type StartNodeRequest = BestEffort;
 export interface StartProjectsLocationsNodesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
   /** Request body */
-  body?: Spot | undefined;
+  body?: BestEffort | undefined;
 }
 /** Request for StopNode. */
-export type StopNodeRequest = Spot;
+export type StopNodeRequest = BestEffort;
 export interface StopProjectsLocationsNodesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
   /** Request body */
-  body?: Spot | undefined;
+  body?: BestEffort | undefined;
 }
 export type CancelProjectsLocationsOperationsError =
   | NotFound
@@ -1646,8 +1646,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          workerIds: S.optional(__S(464, __c29, 0)),
           queryPath: S.optional(S.String),
+          workerIds: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "GetGuestAttributesRequest" });
     case 1:
@@ -1669,8 +1669,8 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
           key: S.optional(S.String),
+          value: S.optional(S.String),
           namespace: S.optional(S.String),
         }),
       ).annotate({ identifier: "GuestAttributesEntry" });
@@ -1685,8 +1685,8 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          queryPath: S.optional(S.String),
           queryValue: S.optional(__S(20, __c1, 4)),
+          queryPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "GuestAttributes" });
     case 6:
@@ -1718,8 +1718,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           upcomingMaintenance: S.optional(__S(480, __c30, 0)),
-          nodeName: S.optional(S.String),
           nodeUid: S.optional(S.String),
+          nodeName: S.optional(S.String),
         }),
       ).annotate({ identifier: "NodeUpcomingMaintenanceInfo" });
     case 2:
@@ -1755,10 +1755,10 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(496, __c31, 0)),
+          name: S.optional(S.String),
           displayName: S.optional(S.String),
           metadata: S.optional(__S(544, __c34, 0)),
           locationId: S.optional(S.String),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1788,8 +1788,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          acceleratorConfigs: S.optional(__S(96, __c6, 0)),
           name: S.optional(S.String),
+          acceleratorConfigs: S.optional(__S(96, __c6, 0)),
         }),
       ).annotate({ identifier: "AcceleratorType" });
   }
@@ -1867,8 +1867,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           version: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "RuntimeVersion" });
   }
@@ -1879,11 +1879,11 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(464, __c29, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1897,8 +1897,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(193, __c12, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -1910,10 +1910,10 @@ function __c13(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1941,8 +1941,8 @@ function __c14(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1956,9 +1956,9 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nodes: S.optional(__S(225, __c14, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(464, __c29, 0)),
+          nextPageToken: S.optional(S.String),
+          nodes: S.optional(__S(225, __c14, 1)),
         }),
       ).annotate({ identifier: "ListNodesResponse" });
   }
@@ -1970,9 +1970,9 @@ function __c15(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1987,9 +1987,9 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(464, __c29, 0)),
           operations: S.optional(__S(241, __c15, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2000,9 +2000,9 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2016,9 +2016,9 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(464, __c29, 0)),
           queuedResources: S.optional(__S(257, __c16, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListQueuedResourcesResponse" });
   }
@@ -2049,19 +2049,19 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          interval: S.optional(__S(624, __c39, 0)),
-          size: S.optional(S.Number),
-          capacityUnits: S.optional(S.String),
-          resourceType: S.optional(S.String),
           usage: S.optional(__S(273, __c17, 1)),
+          interval: S.optional(__S(624, __c39, 0)),
+          resourceType: S.optional(S.String),
+          capacityUnits: S.optional(S.String),
+          size: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Standard" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          state: S.optional(S.String),
           standard: S.optional(__S(274, __c17, 2)),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Reservation" });
     case 4:
@@ -2081,10 +2081,10 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2100,8 +2100,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           runtimeVersions: S.optional(__S(289, __c18, 1)),
-          unreachable: S.optional(__S(464, __c29, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "ListRuntimeVersionsResponse" });
   }
@@ -2114,8 +2114,8 @@ function __c19(j: number): any {
           __S(542, __c33, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2284,9 +2284,9 @@ function __c28(j: number): any {
           __S(542, __c33, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             nodeId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2309,12 +2309,12 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          latestWindowStartTime: S.optional(S.String),
+          maintenanceStatus: S.optional(S.String),
           canReschedule: S.optional(S.Boolean),
           windowEndTime: S.optional(S.String),
-          type: S.optional(S.String),
           windowStartTime: S.optional(S.String),
-          maintenanceStatus: S.optional(S.String),
+          type: S.optional(S.String),
+          latestWindowStartTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpcomingMaintenance" });
   }
@@ -2330,8 +2330,8 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           topology: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "AcceleratorConfig" });
   }
@@ -2341,15 +2341,14 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(__S(464, __c29, 0)),
-          email: S.optional(S.String),
+          enableSecureBoot: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ServiceAccount" });
+      ).annotate({ identifier: "ShieldedInstanceConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          workerIds: S.optional(__S(464, __c29, 0)),
           mode: S.optional(S.String),
+          workerIds: S.optional(__S(464, __c29, 0)),
           sourceDisk: S.optional(S.String),
         }),
       ).annotate({ identifier: "AttachedDisk" });
@@ -2358,59 +2357,60 @@ function __c33(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          externalIp: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AccessConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          ipAddress: S.optional(S.String),
-          accessConfig: S.optional(__S(531, __c33, 3)),
-          port: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "NetworkEndpoint" });
-    case 5:
-      return S.Array(__S(532, __c33, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          terminationTimestamp: S.optional(S.String),
-          preemptible: S.optional(S.Boolean),
-          spot: S.optional(S.Boolean),
-          provisioningModel: S.optional(S.String),
-          reservationName: S.optional(S.String),
-          reserved: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SchedulingConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
+          canIpForward: S.optional(S.Boolean),
+          enableExternalIps: S.optional(S.Boolean),
           network: S.optional(S.String),
           subnetwork: S.optional(S.String),
-          enableExternalIps: S.optional(S.Boolean),
-          canIpForward: S.optional(S.Boolean),
           queueCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "NetworkConfig" });
+    case 4:
+      return S.Array(__S(531, __c33, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          externalIp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccessConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          port: S.optional(S.Number),
+          ipAddress: S.optional(S.String),
+          accessConfig: S.optional(__S(533, __c33, 5)),
+        }),
+      ).annotate({ identifier: "NetworkEndpoint" });
+    case 7:
+      return S.Array(__S(534, __c33, 6));
     case 8:
-      return S.Array(__S(535, __c33, 7));
+      return S.suspend(() =>
+        S.Struct({
+          provisioningModel: S.optional(S.String),
+          spot: S.optional(S.Boolean),
+          reserved: S.optional(S.Boolean),
+          reservationName: S.optional(S.String),
+          preemptible: S.optional(S.Boolean),
+          terminationTimestamp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SchedulingConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          enableSecureBoot: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ShieldedInstanceConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          symptomType: S.optional(S.String),
-          workerId: S.optional(S.String),
           createTime: S.optional(S.String),
+          workerId: S.optional(S.String),
           details: S.optional(S.String),
+          symptomType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Symptom" });
+    case 10:
+      return S.Array(__S(537, __c33, 9));
     case 11:
-      return S.Array(__S(538, __c33, 10));
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.String),
+          scope: S.optional(__S(464, __c29, 0)),
+        }),
+      ).annotate({ identifier: "ServiceAccount" });
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -2420,46 +2420,46 @@ function __c33(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
+          diskSizeGb: S.optional(S.String),
           storagePool: S.optional(S.String),
           customerEncryptionKey: S.optional(__S(540, __c33, 12)),
+          sourceImage: S.optional(S.String),
           provisionedIops: S.optional(S.String),
           enableConfidentialCompute: S.optional(S.Boolean),
-          sourceImage: S.optional(S.String),
           provisionedThroughput: S.optional(S.String),
-          diskSizeGb: S.optional(S.String),
         }),
       ).annotate({ identifier: "BootDiskConfig" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          serviceAccount: S.optional(__S(528, __c33, 0)),
-          acceleratorType: S.optional(S.String),
-          dataDisks: S.optional(__S(530, __c33, 2)),
-          apiVersion: S.optional(S.String),
-          createTime: S.optional(S.String),
-          acceleratorConfig: S.optional(__S(512, __c32, 0)),
-          networkEndpoints: S.optional(__S(533, __c33, 5)),
-          runtimeVersion: S.optional(S.String),
-          schedulingConfig: S.optional(__S(534, __c33, 6)),
-          networkConfig: S.optional(__S(535, __c33, 7)),
-          metadata: S.optional(__S(496, __c31, 0)),
-          networkConfigs: S.optional(__S(536, __c33, 8)),
-          name: S.optional(S.String),
-          id: S.optional(S.String),
-          queuedResource: S.optional(S.String),
-          shieldedInstanceConfig: S.optional(__S(537, __c33, 9)),
-          health: S.optional(S.String),
-          description: S.optional(S.String),
           state: S.optional(S.String),
-          cidrBlock: S.optional(S.String),
-          multisliceNode: S.optional(S.Boolean),
-          upcomingMaintenance: S.optional(__S(480, __c30, 0)),
+          name: S.optional(S.String),
+          shieldedInstanceConfig: S.optional(__S(528, __c33, 0)),
           tags: S.optional(__S(464, __c29, 0)),
-          labels: S.optional(__S(496, __c31, 0)),
-          autocheckpointEnabled: S.optional(S.Boolean),
-          symptoms: S.optional(__S(539, __c33, 11)),
+          multisliceNode: S.optional(S.Boolean),
+          metadata: S.optional(__S(496, __c31, 0)),
+          dataDisks: S.optional(__S(530, __c33, 2)),
+          networkConfigs: S.optional(__S(532, __c33, 4)),
+          apiVersion: S.optional(S.String),
           healthDescription: S.optional(S.String),
+          upcomingMaintenance: S.optional(__S(480, __c30, 0)),
+          autocheckpointEnabled: S.optional(S.Boolean),
+          id: S.optional(S.String),
+          networkEndpoints: S.optional(__S(535, __c33, 7)),
+          labels: S.optional(__S(496, __c31, 0)),
+          schedulingConfig: S.optional(__S(536, __c33, 8)),
+          symptoms: S.optional(__S(538, __c33, 10)),
+          health: S.optional(S.String),
+          createTime: S.optional(S.String),
+          serviceAccount: S.optional(__S(539, __c33, 11)),
+          description: S.optional(S.String),
+          cidrBlock: S.optional(S.String),
+          acceleratorType: S.optional(S.String),
           bootDiskConfig: S.optional(__S(541, __c33, 13)),
+          networkConfig: S.optional(__S(531, __c33, 3)),
+          acceleratorConfig: S.optional(__S(512, __c32, 0)),
+          runtimeVersion: S.optional(S.String),
+          queuedResource: S.optional(S.String),
         }),
       ).annotate({ identifier: "Node" });
   }
@@ -2489,11 +2489,11 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(561, __c35, 1)),
-          response: S.optional(__S(544, __c34, 0)),
           name: S.optional(S.String),
           metadata: S.optional(__S(544, __c34, 0)),
+          error: S.optional(__S(561, __c35, 1)),
           done: S.optional(S.Boolean),
+          response: S.optional(__S(544, __c34, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2506,9 +2506,9 @@ function __c37(j: number): any {
           __S(617, __c38, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             queuedResourceId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2525,87 +2525,87 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(561, __c35, 1)),
+          nodeCount: S.optional(S.Number),
+          workloadType: S.optional(S.String),
+          nodeIdPrefix: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FailedData" });
+      ).annotate({ identifier: "MultiNodeParams" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deletingData: S.optional(__S(432, __c27, 0)),
-          stateInitiator: S.optional(S.String),
-          activeData: S.optional(__S(432, __c27, 0)),
-          suspendingData: S.optional(__S(432, __c27, 0)),
-          creatingData: S.optional(__S(432, __c27, 0)),
-          suspendedData: S.optional(__S(432, __c27, 0)),
-          provisioningData: S.optional(__S(432, __c27, 0)),
-          state: S.optional(S.String),
-          failedData: S.optional(__S(608, __c38, 0)),
-          acceptedData: S.optional(__S(432, __c27, 0)),
+          multiNodeParams: S.optional(__S(608, __c38, 0)),
+          node: S.optional(__S(542, __c33, 14)),
+          parent: S.optional(S.String),
+          nodeId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "QueuedResourceState" });
+      ).annotate({ identifier: "NodeSpec" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          validUntilDuration: S.optional(S.String),
-          validAfterTime: S.optional(S.String),
-          validUntilTime: S.optional(S.String),
-          validAfterDuration: S.optional(S.String),
-          validInterval: S.optional(__S(624, __c39, 0)),
-        }),
-      ).annotate({ identifier: "QueueingPolicy" });
+      return S.Array(__S(609, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          maxRunDuration: S.optional(S.String),
-          terminationTime: S.optional(S.String),
+          nodeSpec: S.optional(__S(610, __c38, 2)),
         }),
-      ).annotate({ identifier: "RunDuration" });
+      ).annotate({ identifier: "Tpu" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          minDuration: S.optional(S.String),
           reserved: S.optional(S.Boolean),
+          minDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "Guaranteed" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          workloadType: S.optional(S.String),
-          nodeIdPrefix: S.optional(S.String),
-          nodeCount: S.optional(S.Number),
+          error: S.optional(__S(561, __c35, 1)),
         }),
-      ).annotate({ identifier: "MultiNodeParams" });
+      ).annotate({ identifier: "FailedData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          nodeId: S.optional(S.String),
-          parent: S.optional(S.String),
-          node: S.optional(__S(542, __c33, 14)),
-          multiNodeParams: S.optional(__S(613, __c38, 5)),
+          deletingData: S.optional(__S(432, __c27, 0)),
+          suspendedData: S.optional(__S(432, __c27, 0)),
+          suspendingData: S.optional(__S(432, __c27, 0)),
+          activeData: S.optional(__S(432, __c27, 0)),
+          creatingData: S.optional(__S(432, __c27, 0)),
+          provisioningData: S.optional(__S(432, __c27, 0)),
+          failedData: S.optional(__S(613, __c38, 5)),
+          stateInitiator: S.optional(S.String),
+          state: S.optional(S.String),
+          acceptedData: S.optional(__S(432, __c27, 0)),
         }),
-      ).annotate({ identifier: "NodeSpec" });
+      ).annotate({ identifier: "QueuedResourceState" });
     case 7:
-      return S.Array(__S(614, __c38, 6));
+      return S.suspend(() =>
+        S.Struct({
+          validAfterTime: S.optional(S.String),
+          validInterval: S.optional(__S(624, __c39, 0)),
+          validUntilDuration: S.optional(S.String),
+          validUntilTime: S.optional(S.String),
+          validAfterDuration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueueingPolicy" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          nodeSpec: S.optional(__S(615, __c38, 7)),
+          terminationTime: S.optional(S.String),
+          maxRunDuration: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Tpu" });
+      ).annotate({ identifier: "RunDuration" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          spot: S.optional(__S(432, __c27, 0)),
-          provisioningModel: S.optional(S.String),
-          state: S.optional(__S(609, __c38, 1)),
-          queueingPolicy: S.optional(__S(610, __c38, 2)),
-          runDuration: S.optional(__S(611, __c38, 3)),
-          createTime: S.optional(S.String),
-          guaranteed: S.optional(__S(612, __c38, 4)),
-          name: S.optional(S.String),
           bestEffort: S.optional(__S(432, __c27, 0)),
+          tpu: S.optional(__S(611, __c38, 3)),
+          guaranteed: S.optional(__S(612, __c38, 4)),
+          state: S.optional(__S(614, __c38, 6)),
+          queueingPolicy: S.optional(__S(615, __c38, 7)),
+          createTime: S.optional(S.String),
+          spot: S.optional(__S(432, __c27, 0)),
+          runDuration: S.optional(__S(616, __c38, 8)),
+          provisioningModel: S.optional(S.String),
           reservationName: S.optional(S.String),
-          tpu: S.optional(__S(616, __c38, 8)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueuedResource" });
   }
@@ -2615,8 +2615,8 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
           startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Interval" });
   }
@@ -2663,8 +2663,8 @@ function __c42(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",

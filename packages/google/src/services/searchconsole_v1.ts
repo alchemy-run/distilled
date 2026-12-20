@@ -141,19 +141,11 @@ export interface DeleteSitesResponse {}
 export interface GetSitemapsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The URL of the actual sitemap. For example: `http://www.example.com/sitemap.xml`. */
-  feedpath: string;
   /** The site's URL, including protocol. For example: `http://www.example.com/`. */
   siteUrl: string;
+  /** The URL of the actual sitemap. For example: `http://www.example.com/sitemap.xml`. */
+  feedpath: string;
 }
-export type WmxSitemapTypeEnum =
-  | "NOT_SITEMAP"
-  | "URL_LIST"
-  | "SITEMAP"
-  | "RSS_FEED"
-  | "ATOM_FEED"
-  | "PATTERN_SITEMAP"
-  | "OCEANFRONT";
 export type WmxSitemapContentTypeEnum =
   | "WEB"
   | "IMAGE"
@@ -166,34 +158,42 @@ export type WmxSitemapContentTypeEnum =
   | "DATA_FEED_ELEMENT";
 /** Information about the various content types in the sitemap. */
 export interface WmxSitemapContent {
+  /** The number of URLs in the sitemap (of the content type). */
+  submitted?: string | undefined;
   /** *Deprecated; do not use.* */
   indexed?: string | undefined;
   /** The specific type of content in this sitemap. For example: `web`. */
   type?: WmxSitemapContentTypeEnum | undefined;
-  /** The number of URLs in the sitemap (of the content type). */
-  submitted?: string | undefined;
 }
 export type WmxSitemapContentList = Array<WmxSitemapContent>;
+export type WmxSitemapTypeEnum =
+  | "NOT_SITEMAP"
+  | "URL_LIST"
+  | "SITEMAP"
+  | "RSS_FEED"
+  | "ATOM_FEED"
+  | "PATTERN_SITEMAP"
+  | "OCEANFRONT";
 /** Contains detailed information about a specific URL submitted as a [sitemap](https://support.google.com/webmasters/answer/156184). */
 export interface WmxSitemap {
-  /** The url of the sitemap. */
-  path?: string | undefined;
   /** Date & time in which this sitemap was submitted. Date format is in RFC 3339 format (yyyy-mm-dd). */
   lastSubmitted?: string | undefined;
-  /** If true, the sitemap is a collection of sitemaps. */
-  isSitemapsIndex?: boolean | undefined;
-  /** The type of the sitemap. For example: `rssFeed`. */
-  type?: WmxSitemapTypeEnum | undefined;
-  /** The various content types in the sitemap. */
-  contents?: WmxSitemapContentList | undefined;
-  /** Number of warnings for the sitemap. These are generally non-critical issues with URLs in the sitemaps. */
-  warnings?: string | undefined;
-  /** Number of errors in the sitemap. These are issues with the sitemap itself that need to be fixed before it can be processed correctly. */
-  errors?: string | undefined;
-  /** If true, the sitemap has not been processed. */
-  isPending?: boolean | undefined;
   /** Date & time in which this sitemap was last downloaded. Date format is in RFC 3339 format (yyyy-mm-dd). */
   lastDownloaded?: string | undefined;
+  /** Number of errors in the sitemap. These are issues with the sitemap itself that need to be fixed before it can be processed correctly. */
+  errors?: string | undefined;
+  /** The url of the sitemap. */
+  path?: string | undefined;
+  /** The various content types in the sitemap. */
+  contents?: WmxSitemapContentList | undefined;
+  /** If true, the sitemap is a collection of sitemaps. */
+  isSitemapsIndex?: boolean | undefined;
+  /** If true, the sitemap has not been processed. */
+  isPending?: boolean | undefined;
+  /** The type of the sitemap. For example: `rssFeed`. */
+  type?: WmxSitemapTypeEnum | undefined;
+  /** Number of warnings for the sitemap. These are generally non-critical issues with URLs in the sitemaps. */
+  warnings?: string | undefined;
 }
 export interface GetSitesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -201,12 +201,6 @@ export interface GetSitesRequest {
   /** The URI of the property as defined in Search Console. **Examples:** `http://www.example.com/` or `sc-domain:example.com`. */
   siteUrl: string;
 }
-export type WmxSitePermissionLevelEnum =
-  | "SITE_PERMISSION_LEVEL_UNSPECIFIED"
-  | "SITE_OWNER"
-  | "SITE_FULL_USER"
-  | "SITE_RESTRICTED_USER"
-  | "SITE_UNVERIFIED_USER";
 export type ScPlatformPropertyPlatformEnum =
   | "PLATFORM_UNSPECIFIED"
   | "YOUTUBE"
@@ -220,102 +214,34 @@ export interface ScPlatformProperty {
   /** The profile handle. May be unset. */
   handle?: string | undefined;
 }
+export type WmxSitePermissionLevelEnum =
+  | "SITE_PERMISSION_LEVEL_UNSPECIFIED"
+  | "SITE_OWNER"
+  | "SITE_FULL_USER"
+  | "SITE_RESTRICTED_USER"
+  | "SITE_UNVERIFIED_USER";
 /** Contains permission level information about a Search Console site. For more information, see [Permissions in Search Console](https://support.google.com/webmasters/answer/2451999). */
 export interface WmxSite {
-  /** The user's permission level for the site. */
-  permissionLevel?: WmxSitePermissionLevelEnum | undefined;
-  /** Set for platform properties (site URLs starting with `sc-creator-profile:`). */
-  platformProperty?: ScPlatformProperty | undefined;
   /** The URL of the site. */
   siteUrl?: string | undefined;
+  /** Set for platform properties (site URLs starting with `sc-creator-profile:`). */
+  platformProperty?: ScPlatformProperty | undefined;
+  /** The user's permission level for the site. */
+  permissionLevel?: WmxSitePermissionLevelEnum | undefined;
 }
 /** Index inspection request. */
 export interface InspectUrlIndexRequest {
+  /** Required. URL to inspect. Must be under the property specified in "site_url". */
+  inspectionUrl?: string | undefined;
   /** Required. The URL of the property as defined in Search Console. **Examples:** `http://www.example.com/` for a URL-prefix property, or `sc-domain:example.com` for a Domain property. */
   siteUrl?: string | undefined;
   /** Optional. An [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code representing the requested language for translated issue messages, e.g. "en-US", "or "de-CH". Default value is "en-US". */
   languageCode?: string | undefined;
-  /** Required. URL to inspect. Must be under the property specified in "site_url". */
-  inspectionUrl?: string | undefined;
 }
 export interface InspectUrlInspectionIndexRequest extends InspectUrlIndexRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
-export type RichResultsIssueSeverityEnum = "SEVERITY_UNSPECIFIED" | "WARNING" | "ERROR";
-/** Severity and status of a single issue affecting a single rich result instance on a page. */
-export interface RichResultsIssue {
-  /** Rich Results issue type. */
-  issueMessage?: string | undefined;
-  /** Severity of this issue: WARNING, or ERROR. Items with an issue of status ERROR cannot appear with rich result features in Google Search results. */
-  severity?: RichResultsIssueSeverityEnum | undefined;
-}
-export type RichResultsIssueList = Array<RichResultsIssue>;
-/** A specific rich result found on the page. */
-export interface Item {
-  /** A list of zero or more rich result issues found for this instance. */
-  issues?: RichResultsIssueList | undefined;
-  /** The user-provided name of this item. */
-  name?: string | undefined;
-}
-export type ItemList = Array<Item>;
-/** Rich Results items grouped by type. */
-export interface DetectedItems {
-  /** List of Rich Results items. */
-  items?: ItemList | undefined;
-  /** Rich Results type */
-  richResultType?: string | undefined;
-}
-export type DetectedItemsList = Array<DetectedItems>;
-export type RichResultsInspectionResultVerdictEnum =
-  | "VERDICT_UNSPECIFIED"
-  | "PASS"
-  | "PARTIAL"
-  | "FAIL"
-  | "NEUTRAL";
-/** Rich-Results inspection result, including any rich results found at this URL. */
-export interface RichResultsInspectionResult {
-  /** A list of zero or more rich results detected on this page. Rich results that cannot even be parsed due to syntactic issues will not be listed here. */
-  detectedItems?: DetectedItemsList | undefined;
-  /** High-level rich results inspection result for this URL. */
-  verdict?: RichResultsInspectionResultVerdictEnum | undefined;
-}
-export type MobileUsabilityIssueSeverityEnum = "SEVERITY_UNSPECIFIED" | "WARNING" | "ERROR";
-export type MobileUsabilityIssueIssueTypeEnum =
-  | "MOBILE_USABILITY_ISSUE_TYPE_UNSPECIFIED"
-  | "USES_INCOMPATIBLE_PLUGINS"
-  | "CONFIGURE_VIEWPORT"
-  | "FIXED_WIDTH_VIEWPORT"
-  | "SIZE_CONTENT_TO_VIEWPORT"
-  | "USE_LEGIBLE_FONT_SIZES"
-  | "TAP_TARGETS_TOO_CLOSE";
-/** Mobile-usability issue. */
-export interface MobileUsabilityIssue {
-  /** Additional information regarding the issue. */
-  message?: string | undefined;
-  /** Not returned; reserved for future use. */
-  severity?: MobileUsabilityIssueSeverityEnum | undefined;
-  /** Mobile-usability issue type. */
-  issueType?: MobileUsabilityIssueIssueTypeEnum | undefined;
-}
-export type MobileUsabilityIssueList = Array<MobileUsabilityIssue>;
-export type MobileUsabilityInspectionResultVerdictEnum =
-  | "VERDICT_UNSPECIFIED"
-  | "PASS"
-  | "PARTIAL"
-  | "FAIL"
-  | "NEUTRAL";
-/** Mobile-usability inspection results. */
-export interface MobileUsabilityInspectionResult {
-  /** A list of zero or more mobile-usability issues detected for this URL. */
-  issues?: MobileUsabilityIssueList | undefined;
-  /** High-level mobile-usability inspection result for this URL. */
-  verdict?: MobileUsabilityInspectionResultVerdictEnum | undefined;
-}
-export type IndexStatusInspectionResultCrawledAsEnum =
-  | "CRAWLING_USER_AGENT_UNSPECIFIED"
-  | "DESKTOP"
-  | "MOBILE";
 export type IndexStatusInspectionResultPageFetchStateEnum =
   | "PAGE_FETCH_STATE_UNSPECIFIED"
   | "SUCCESSFUL"
@@ -329,12 +255,10 @@ export type IndexStatusInspectionResultPageFetchStateEnum =
   | "BLOCKED_4XX"
   | "INTERNAL_CRAWL_ERROR"
   | "INVALID_URL";
-export type IndexStatusInspectionResultIndexingStateEnum =
-  | "INDEXING_STATE_UNSPECIFIED"
-  | "INDEXING_ALLOWED"
-  | "BLOCKED_BY_META_TAG"
-  | "BLOCKED_BY_HTTP_HEADER"
-  | "BLOCKED_BY_ROBOTS_TXT";
+export type IndexStatusInspectionResultCrawledAsEnum =
+  | "CRAWLING_USER_AGENT_UNSPECIFIED"
+  | "DESKTOP"
+  | "MOBILE";
 export type IndexStatusInspectionResultRobotsTxtStateEnum =
   | "ROBOTS_TXT_STATE_UNSPECIFIED"
   | "ALLOWED"
@@ -346,59 +270,65 @@ export type IndexStatusInspectionResultVerdictEnum =
   | "PARTIAL"
   | "FAIL"
   | "NEUTRAL";
+export type IndexStatusInspectionResultIndexingStateEnum =
+  | "INDEXING_STATE_UNSPECIFIED"
+  | "INDEXING_ALLOWED"
+  | "BLOCKED_BY_META_TAG"
+  | "BLOCKED_BY_HTTP_HEADER"
+  | "BLOCKED_BY_ROBOTS_TXT";
 /** Results of index status inspection for either the live page or the version in Google's index, depending on whether you requested a live inspection or not. For more information, see the [Index coverage report documentation](https://support.google.com/webmasters/answer/7440203). */
 export interface IndexStatusInspectionResult {
-  /** The URL that your page or site [declares as canonical](https://developers.google.com/search/docs/advanced/crawling/consolidate-duplicate-urls?#define-canonical). If you did not declare a canonical URL, this field is absent. */
-  userCanonical?: string | undefined;
-  /** Primary crawler that was used by Google to crawl your site. */
-  crawledAs?: IndexStatusInspectionResultCrawledAsEnum | undefined;
-  /** Whether or not Google could retrieve the page from your server. Equivalent to ["page fetch"](https://support.google.com/webmasters/answer/9012289#index_coverage) in the URL inspection report. */
-  pageFetchState?: IndexStatusInspectionResultPageFetchStateEnum | undefined;
-  /** Could Google find and index the page. More details about page indexing appear in 'indexing_state'. */
-  coverageState?: string | undefined;
-  /** Whether or not the page blocks indexing through a noindex rule. */
-  indexingState?: IndexStatusInspectionResultIndexingStateEnum | undefined;
-  /** Last time this URL was crawled by Google using the [primary crawler](https://support.google.com/webmasters/answer/7440203#primary_crawler). Absent if the URL was never crawled successfully. */
-  lastCrawlTime?: string | undefined;
-  /** Whether or not the page is blocked to Google by a robots.txt rule. */
-  robotsTxtState?: IndexStatusInspectionResultRobotsTxtStateEnum | undefined;
   /** The URL of the page that Google selected as canonical. If the page was not indexed, this field is absent. */
   googleCanonical?: string | undefined;
+  /** Whether or not Google could retrieve the page from your server. Equivalent to ["page fetch"](https://support.google.com/webmasters/answer/9012289#index_coverage) in the URL inspection report. */
+  pageFetchState?: IndexStatusInspectionResultPageFetchStateEnum | undefined;
+  /** Primary crawler that was used by Google to crawl your site. */
+  crawledAs?: IndexStatusInspectionResultCrawledAsEnum | undefined;
+  /** Whether or not the page is blocked to Google by a robots.txt rule. */
+  robotsTxtState?: IndexStatusInspectionResultRobotsTxtStateEnum | undefined;
+  /** Last time this URL was crawled by Google using the [primary crawler](https://support.google.com/webmasters/answer/7440203#primary_crawler). Absent if the URL was never crawled successfully. */
+  lastCrawlTime?: string | undefined;
   /** URLs that link to the inspected URL, directly and indirectly. */
   referringUrls?: StringList | undefined;
   /** High level verdict about whether the URL *is* indexed (indexed status), or *can be* indexed (live inspection). */
   verdict?: IndexStatusInspectionResultVerdictEnum | undefined;
+  /** The URL that your page or site [declares as canonical](https://developers.google.com/search/docs/advanced/crawling/consolidate-duplicate-urls?#define-canonical). If you did not declare a canonical URL, this field is absent. */
+  userCanonical?: string | undefined;
+  /** Whether or not the page blocks indexing through a noindex rule. */
+  indexingState?: IndexStatusInspectionResultIndexingStateEnum | undefined;
   /** Any sitemaps that this URL was listed in, as known by Google. Not guaranteed to be an exhaustive list, especially if Google did not discover this URL through a sitemap. Absent if no sitemaps were found. */
   sitemap?: StringList | undefined;
+  /** Could Google find and index the page. More details about page indexing appear in 'indexing_state'. */
+  coverageState?: string | undefined;
 }
-export type AmpInspectionResultIndexingStateEnum =
-  | "AMP_INDEXING_STATE_UNSPECIFIED"
-  | "AMP_INDEXING_ALLOWED"
-  | "BLOCKED_DUE_TO_NOINDEX"
-  | "BLOCKED_DUE_TO_EXPIRED_UNAVAILABLE_AFTER";
+export type AmpInspectionResultRobotsTxtStateEnum =
+  | "ROBOTS_TXT_STATE_UNSPECIFIED"
+  | "ALLOWED"
+  | "DISALLOWED";
 export type AmpInspectionResultAmpIndexStatusVerdictEnum =
   | "VERDICT_UNSPECIFIED"
   | "PASS"
   | "PARTIAL"
   | "FAIL"
   | "NEUTRAL";
+export type AmpInspectionResultIndexingStateEnum =
+  | "AMP_INDEXING_STATE_UNSPECIFIED"
+  | "AMP_INDEXING_ALLOWED"
+  | "BLOCKED_DUE_TO_NOINDEX"
+  | "BLOCKED_DUE_TO_EXPIRED_UNAVAILABLE_AFTER";
 export type AmpInspectionResultVerdictEnum =
   | "VERDICT_UNSPECIFIED"
   | "PASS"
   | "PARTIAL"
   | "FAIL"
   | "NEUTRAL";
-export type AmpInspectionResultRobotsTxtStateEnum =
-  | "ROBOTS_TXT_STATE_UNSPECIFIED"
-  | "ALLOWED"
-  | "DISALLOWED";
 export type AmpIssueSeverityEnum = "SEVERITY_UNSPECIFIED" | "WARNING" | "ERROR";
 /** AMP issue. */
 export interface AmpIssue {
-  /** Severity of this issue: WARNING or ERROR. */
-  severity?: AmpIssueSeverityEnum | undefined;
   /** Brief description of this issue. */
   issueMessage?: string | undefined;
+  /** Severity of this issue: WARNING or ERROR. */
+  severity?: AmpIssueSeverityEnum | undefined;
 }
 export type AmpIssueList = Array<AmpIssue>;
 export type AmpInspectionResultPageFetchStateEnum =
@@ -416,35 +346,105 @@ export type AmpInspectionResultPageFetchStateEnum =
   | "INVALID_URL";
 /** AMP inspection result of the live page or the current information from Google's index, depending on whether you requested a live inspection or not. */
 export interface AmpInspectionResult {
-  /** Whether or not the page blocks indexing through a noindex rule. */
-  indexingState?: AmpInspectionResultIndexingStateEnum | undefined;
-  /** Index status of the AMP URL. */
-  ampIndexStatusVerdict?: AmpInspectionResultAmpIndexStatusVerdictEnum | undefined;
-  /** The status of the most severe error on the page. If a page has both warnings and errors, the page status is error. Error status means the page cannot be shown in Search results. */
-  verdict?: AmpInspectionResultVerdictEnum | undefined;
+  /** URL of the AMP that was inspected. If the submitted URL is a desktop page that refers to an AMP version, the AMP version will be inspected. */
+  ampUrl?: string | undefined;
   /** Whether or not the page is blocked to Google by a robots.txt rule. */
   robotsTxtState?: AmpInspectionResultRobotsTxtStateEnum | undefined;
-  /** Last time this AMP version was crawled by Google. Absent if the URL was never crawled successfully. */
-  lastCrawlTime?: string | undefined;
+  /** Index status of the AMP URL. */
+  ampIndexStatusVerdict?: AmpInspectionResultAmpIndexStatusVerdictEnum | undefined;
+  /** Whether or not the page blocks indexing through a noindex rule. */
+  indexingState?: AmpInspectionResultIndexingStateEnum | undefined;
+  /** The status of the most severe error on the page. If a page has both warnings and errors, the page status is error. Error status means the page cannot be shown in Search results. */
+  verdict?: AmpInspectionResultVerdictEnum | undefined;
   /** A list of zero or more AMP issues found for the inspected URL. */
   issues?: AmpIssueList | undefined;
   /** Whether or not Google could fetch the AMP. */
   pageFetchState?: AmpInspectionResultPageFetchStateEnum | undefined;
-  /** URL of the AMP that was inspected. If the submitted URL is a desktop page that refers to an AMP version, the AMP version will be inspected. */
-  ampUrl?: string | undefined;
+  /** Last time this AMP version was crawled by Google. Absent if the URL was never crawled successfully. */
+  lastCrawlTime?: string | undefined;
+}
+export type RichResultsInspectionResultVerdictEnum =
+  | "VERDICT_UNSPECIFIED"
+  | "PASS"
+  | "PARTIAL"
+  | "FAIL"
+  | "NEUTRAL";
+export type RichResultsIssueSeverityEnum = "SEVERITY_UNSPECIFIED" | "WARNING" | "ERROR";
+/** Severity and status of a single issue affecting a single rich result instance on a page. */
+export interface RichResultsIssue {
+  /** Severity of this issue: WARNING, or ERROR. Items with an issue of status ERROR cannot appear with rich result features in Google Search results. */
+  severity?: RichResultsIssueSeverityEnum | undefined;
+  /** Rich Results issue type. */
+  issueMessage?: string | undefined;
+}
+export type RichResultsIssueList = Array<RichResultsIssue>;
+/** A specific rich result found on the page. */
+export interface Item {
+  /** A list of zero or more rich result issues found for this instance. */
+  issues?: RichResultsIssueList | undefined;
+  /** The user-provided name of this item. */
+  name?: string | undefined;
+}
+export type ItemList = Array<Item>;
+/** Rich Results items grouped by type. */
+export interface DetectedItems {
+  /** Rich Results type */
+  richResultType?: string | undefined;
+  /** List of Rich Results items. */
+  items?: ItemList | undefined;
+}
+export type DetectedItemsList = Array<DetectedItems>;
+/** Rich-Results inspection result, including any rich results found at this URL. */
+export interface RichResultsInspectionResult {
+  /** High-level rich results inspection result for this URL. */
+  verdict?: RichResultsInspectionResultVerdictEnum | undefined;
+  /** A list of zero or more rich results detected on this page. Rich results that cannot even be parsed due to syntactic issues will not be listed here. */
+  detectedItems?: DetectedItemsList | undefined;
+}
+export type MobileUsabilityInspectionResultVerdictEnum =
+  | "VERDICT_UNSPECIFIED"
+  | "PASS"
+  | "PARTIAL"
+  | "FAIL"
+  | "NEUTRAL";
+export type MobileUsabilityIssueSeverityEnum = "SEVERITY_UNSPECIFIED" | "WARNING" | "ERROR";
+export type MobileUsabilityIssueIssueTypeEnum =
+  | "MOBILE_USABILITY_ISSUE_TYPE_UNSPECIFIED"
+  | "USES_INCOMPATIBLE_PLUGINS"
+  | "CONFIGURE_VIEWPORT"
+  | "FIXED_WIDTH_VIEWPORT"
+  | "SIZE_CONTENT_TO_VIEWPORT"
+  | "USE_LEGIBLE_FONT_SIZES"
+  | "TAP_TARGETS_TOO_CLOSE";
+/** Mobile-usability issue. */
+export interface MobileUsabilityIssue {
+  /** Not returned; reserved for future use. */
+  severity?: MobileUsabilityIssueSeverityEnum | undefined;
+  /** Mobile-usability issue type. */
+  issueType?: MobileUsabilityIssueIssueTypeEnum | undefined;
+  /** Additional information regarding the issue. */
+  message?: string | undefined;
+}
+export type MobileUsabilityIssueList = Array<MobileUsabilityIssue>;
+/** Mobile-usability inspection results. */
+export interface MobileUsabilityInspectionResult {
+  /** High-level mobile-usability inspection result for this URL. */
+  verdict?: MobileUsabilityInspectionResultVerdictEnum | undefined;
+  /** A list of zero or more mobile-usability issues detected for this URL. */
+  issues?: MobileUsabilityIssueList | undefined;
 }
 /** URL inspection result, including all inspection results. */
 export interface UrlInspectionResult {
+  /** Result of the index status analysis. */
+  indexStatusResult?: IndexStatusInspectionResult | undefined;
+  /** Link to Search Console URL inspection. */
+  inspectionResultLink?: string | undefined;
+  /** Result of the AMP analysis. Absent if the page is not an AMP page. */
+  ampResult?: AmpInspectionResult | undefined;
   /** Result of the Rich Results analysis. Absent if there are no rich results found. */
   richResultsResult?: RichResultsInspectionResult | undefined;
   /** Result of the Mobile usability analysis. */
   mobileUsabilityResult?: MobileUsabilityInspectionResult | undefined;
-  /** Link to Search Console URL inspection. */
-  inspectionResultLink?: string | undefined;
-  /** Result of the index status analysis. */
-  indexStatusResult?: IndexStatusInspectionResult | undefined;
-  /** Result of the AMP analysis. Absent if the page is not an AMP page. */
-  ampResult?: AmpInspectionResult | undefined;
 }
 /** Index-Status inspection response. */
 export interface InspectUrlIndexResponse {
@@ -454,10 +454,10 @@ export interface InspectUrlIndexResponse {
 export interface ListSitemapsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The site's URL, including protocol. For example: `http://www.example.com/`. */
-  siteUrl: string;
   /** A URL of a site's sitemap index. For example: `http://www.example.com/sitemapindex.xml`. */
   sitemapIndex?: string | undefined;
+  /** The site's URL, including protocol. For example: `http://www.example.com/`. */
+  siteUrl: string;
 }
 export type WmxSitemapList = Array<WmxSitemap>;
 /** List of sitemaps. */
@@ -475,6 +475,16 @@ export interface SitesListResponse {
   /** Contains permission level information about a Search Console site. For more information, see [Permissions in Search Console](https://support.google.com/webmasters/answer/2451999). */
   siteEntry?: WmxSiteList | undefined;
 }
+export type SearchAnalyticsQueryRequestDataStateEnum =
+  | "DATA_STATE_UNSPECIFIED"
+  | "FINAL"
+  | "ALL"
+  | "HOURLY_ALL";
+export type SearchAnalyticsQueryRequestAggregationTypeEnum =
+  | "AUTO"
+  | "BY_PROPERTY"
+  | "BY_PAGE"
+  | "BY_NEWS_SHOWCASE_PANEL";
 export type SearchAnalyticsQueryRequestTypeEnum =
   | "WEB"
   | "IMAGE"
@@ -483,16 +493,10 @@ export type SearchAnalyticsQueryRequestTypeEnum =
   | "DISCOVER"
   | "GOOGLE_NEWS"
   | "WEB_MULTIMODAL";
-export type SearchAnalyticsQueryRequestAggregationTypeEnum =
-  | "AUTO"
-  | "BY_PROPERTY"
-  | "BY_PAGE"
-  | "BY_NEWS_SHOWCASE_PANEL";
-export type SearchAnalyticsQueryRequestDataStateEnum =
-  | "DATA_STATE_UNSPECIFIED"
-  | "FINAL"
-  | "ALL"
-  | "HOURLY_ALL";
+export type SearchAnalyticsQueryRequestScopeEnum =
+  | "SCOPE_UNSPECIFIED"
+  | "OVERALL"
+  | "GENERATIVE_AI";
 export type SearchAnalyticsQueryRequestDimensionsItemEnum =
   | "DATE"
   | "QUERY"
@@ -505,10 +509,7 @@ export type SearchAnalyticsQueryRequestDimensionsItemEnum =
 export type SearchAnalyticsQueryRequestDimensionsItemEnumList = Array<
   SearchAnalyticsQueryRequestDimensionsItemEnum | (string & {})
 >;
-export type SearchAnalyticsQueryRequestScopeEnum =
-  | "SCOPE_UNSPECIFIED"
-  | "OVERALL"
-  | "GENERATIVE_AI";
+export type ApiDimensionFilterGroupGroupTypeEnum = "AND";
 export type ApiDimensionFilterListDimensionEnum =
   | "QUERY"
   | "PAGE"
@@ -518,20 +519,12 @@ export type ApiDimensionFilterListDimensionEnum =
   | "BRANDED_CLASSIFICATION";
 /** A filter that allows specifying multiple values for a single dimension. The matching logic is an implicit OR of equality matches (e.g., `COUNTRY` is `'usa'` OR `'can'`). Only supported for `COUNTRY` and `DEVICE`. */
 export interface ApiDimensionFilterList {
-  /** Required. The dimension to filter by. Only supported for `COUNTRY` and `DEVICE`. */
-  dimension?: ApiDimensionFilterListDimensionEnum | (string & {}) | undefined;
   /** Required. The values to filter against. A row matches if its value for the specified `dimension` equals any of these `expressions` (implicit OR logic between the `expressions`). The maximum number of `expressions` allowed is 1000. */
   expressions?: StringList | undefined;
+  /** Required. The dimension to filter by. Only supported for `COUNTRY` and `DEVICE`. */
+  dimension?: ApiDimensionFilterListDimensionEnum | (string & {}) | undefined;
 }
 export type ApiDimensionFilterListList = Array<ApiDimensionFilterList>;
-export type ApiDimensionFilterGroupGroupTypeEnum = "AND";
-export type ApiDimensionFilterDimensionEnum =
-  | "QUERY"
-  | "PAGE"
-  | "COUNTRY"
-  | "DEVICE"
-  | "SEARCH_APPEARANCE"
-  | "BRANDED_CLASSIFICATION";
 export type ApiDimensionFilterOperatorEnum =
   | "EQUALS"
   | "NOT_EQUALS"
@@ -539,19 +532,26 @@ export type ApiDimensionFilterOperatorEnum =
   | "NOT_CONTAINS"
   | "INCLUDING_REGEX"
   | "EXCLUDING_REGEX";
+export type ApiDimensionFilterDimensionEnum =
+  | "QUERY"
+  | "PAGE"
+  | "COUNTRY"
+  | "DEVICE"
+  | "SEARCH_APPEARANCE"
+  | "BRANDED_CLASSIFICATION";
 /** A filter test to be applied to each row in the data set, where a match can return the row. Filters are string comparisons, and values and dimension names are not case-sensitive. Individual filters are either AND'ed or OR'ed within their parent filter group, according to the group's group type. You do not need to group by a specified dimension to filter against it. */
 export interface ApiDimensionFilter {
-  dimension?: ApiDimensionFilterDimensionEnum | (string & {}) | undefined;
-  expression?: string | undefined;
   operator?: ApiDimensionFilterOperatorEnum | (string & {}) | undefined;
+  expression?: string | undefined;
+  dimension?: ApiDimensionFilterDimensionEnum | (string & {}) | undefined;
 }
 export type ApiDimensionFilterList_ = Array<ApiDimensionFilter>;
 /** A set of `dimension` value filters to test against each row. Only rows that pass all filter groups will be returned. All results within a filter group are either AND'ed or OR'ed together, depending on the group type selected. All filter groups are AND'ed together. */
 export interface ApiDimensionFilterGroup {
-  /** Optional. Unlike the `filters` field which only supports a single value per entry, `filter_lists` allows matching against a list of values for a single dimension in one filter. `filter_lists` supports `COUNTRY` and `DEVICE` dimensions only. The maximum number of `expressions` allowed in a single filter list is 1000. */
-  filterLists?: ApiDimensionFilterListList | undefined;
   /** Optional. The logic operator between filters of the same group. */
   groupType?: ApiDimensionFilterGroupGroupTypeEnum | (string & {}) | undefined;
+  /** Optional. Unlike the `filters` field which only supports a single value per entry, `filter_lists` allows matching against a list of values for a single dimension in one filter. `filter_lists` supports `COUNTRY` and `DEVICE` dimensions only. The maximum number of `expressions` allowed in a single filter list is 1000. */
+  filterLists?: ApiDimensionFilterListList | undefined;
   /** Optional. A list of single-value filters in this group. A list of multi-value dimension filters. A row matches if its value for the specified dimension matches any of the values in the filter list (implicit OR logic, e.g., `COUNTRY` is `'usa'` OR `'can'`). */
   filters?: ApiDimensionFilterList_ | undefined;
 }
@@ -565,24 +565,24 @@ export type SearchAnalyticsQueryRequestSearchTypeEnum =
   | "GOOGLE_NEWS"
   | "WEB_MULTIMODAL";
 export interface SearchAnalyticsQueryRequest {
-  /** Optional. [Optional; Default is \"web\"] Type of report: search type, or either Discover or Gnews. */
-  type?: SearchAnalyticsQueryRequestTypeEnum | (string & {}) | undefined;
-  /** [Required] Start date of the requested date range, in YYYY-MM-DD format, in PST time (UTC - 8:00). Must be less than or equal to the end date. This value is included in the range. */
-  startDate?: string | undefined;
-  /** [Required] End date of the requested date range, in YYYY-MM-DD format, in PST (UTC - 8:00). Must be greater than or equal to the start date. This value is included in the range. */
-  endDate?: string | undefined;
-  /** [Optional; Default is 0] Zero-based index of the first row in the response. Must be a non-negative number. */
-  startRow?: number | undefined;
-  /** [Optional; Default is \"auto\"] How data is aggregated. If aggregated by property, all data for the same property is aggregated; if aggregated by page, all data is aggregated by canonical URI. If you filter or group by page, choose AUTO; otherwise you can aggregate either by property or by page, depending on how you want your data calculated; see the help documentation to learn how data is calculated differently by site versus by page. **Note:** If you group or filter by page, you cannot aggregate by property. If you specify any value other than AUTO, the aggregation type in the result will match the requested type, or if you request an invalid type, you will get an error. The API will never change your aggregation type if the requested type is invalid. */
-  aggregationType?: SearchAnalyticsQueryRequestAggregationTypeEnum | (string & {}) | undefined;
-  /** [Optional; Default is 1000] The maximum number of rows to return. Must be a number from 1 to 25,000 (inclusive). */
-  rowLimit?: number | undefined;
   /** The data state to be fetched, can be full or all, the latter including full and partial data. */
   dataState?: SearchAnalyticsQueryRequestDataStateEnum | (string & {}) | undefined;
-  /** [Optional] Zero or more dimensions to group results by. Dimensions are the group-by values in the Search Analytics page. Dimensions are combined to create a unique row key for each row. Results are grouped in the order that you supply these dimensions. */
-  dimensions?: SearchAnalyticsQueryRequestDimensionsItemEnumList | undefined;
+  /** [Optional; Default is \"auto\"] How data is aggregated. If aggregated by property, all data for the same property is aggregated; if aggregated by page, all data is aggregated by canonical URI. If you filter or group by page, choose AUTO; otherwise you can aggregate either by property or by page, depending on how you want your data calculated; see the help documentation to learn how data is calculated differently by site versus by page. **Note:** If you group or filter by page, you cannot aggregate by property. If you specify any value other than AUTO, the aggregation type in the result will match the requested type, or if you request an invalid type, you will get an error. The API will never change your aggregation type if the requested type is invalid. */
+  aggregationType?: SearchAnalyticsQueryRequestAggregationTypeEnum | (string & {}) | undefined;
+  /** Optional. [Optional; Default is \"web\"] Type of report: search type, or either Discover or Gnews. */
+  type?: SearchAnalyticsQueryRequestTypeEnum | (string & {}) | undefined;
+  /** [Required] End date of the requested date range, in YYYY-MM-DD format, in PST (UTC - 8:00). Must be greater than or equal to the start date. This value is included in the range. */
+  endDate?: string | undefined;
   /** Optional. [Optional] The performance scope within the requested `type`: overall performance (default), or performance in generative AI features only. */
   scope?: SearchAnalyticsQueryRequestScopeEnum | (string & {}) | undefined;
+  /** [Optional; Default is 1000] The maximum number of rows to return. Must be a number from 1 to 25,000 (inclusive). */
+  rowLimit?: number | undefined;
+  /** [Optional] Zero or more dimensions to group results by. Dimensions are the group-by values in the Search Analytics page. Dimensions are combined to create a unique row key for each row. Results are grouped in the order that you supply these dimensions. */
+  dimensions?: SearchAnalyticsQueryRequestDimensionsItemEnumList | undefined;
+  /** [Required] Start date of the requested date range, in YYYY-MM-DD format, in PST time (UTC - 8:00). Must be less than or equal to the end date. This value is included in the range. */
+  startDate?: string | undefined;
+  /** [Optional; Default is 0] Zero-based index of the first row in the response. Must be a non-negative number. */
+  startRow?: number | undefined;
   /** [Optional] Zero or more filters to apply to the dimension grouping values; for example, 'query contains \"buy\"' to see only data where the query string contains the substring \"buy\" (not case-sensitive). You can filter by a dimension without grouping by it. */
   dimensionFilterGroups?: ApiDimensionFilterGroupList | undefined;
   /** [Optional; Default is \"web\"] The search type to filter for. */
@@ -607,11 +607,11 @@ export interface Metadata {
   firstIncompleteDate?: string | undefined;
 }
 export interface ApiDataRow {
+  impressions?: number | undefined;
+  clicks?: number | undefined;
   position?: number | undefined;
   ctr?: number | undefined;
-  clicks?: number | undefined;
   keys?: StringList | undefined;
-  impressions?: number | undefined;
 }
 export type ApiDataRowList = Array<ApiDataRow>;
 /** A list of rows, one per result, grouped by key. Metrics in each row are aggregated for all data grouped by that key either by page or property, as specified by the aggregation type parameter. */
@@ -634,6 +634,10 @@ export interface RunUrlTestingToolsMobileFriendlyTestRequest extends RunMobileFr
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
+export type RunMobileFriendlyTestResponseMobileFriendlinessEnum =
+  | "MOBILE_FRIENDLY_TEST_RESULT_UNSPECIFIED"
+  | "MOBILE_FRIENDLY"
+  | "NOT_MOBILE_FRIENDLY";
 export type TestStatusStatusEnum =
   | "TEST_STATUS_UNSPECIFIED"
   | "COMPLETE"
@@ -646,16 +650,12 @@ export interface TestStatus {
   /** Error details if applicable. */
   details?: string | undefined;
 }
-export type RunMobileFriendlyTestResponseMobileFriendlinessEnum =
-  | "MOBILE_FRIENDLY_TEST_RESULT_UNSPECIFIED"
-  | "MOBILE_FRIENDLY"
-  | "NOT_MOBILE_FRIENDLY";
 /** Describe image data. */
 export interface Image {
-  /** Image data in format determined by the mime type. Currently, the format will always be "image/png", but this might change in the future. */
-  data?: string | undefined;
   /** The mime-type of the image data. */
   mimeType?: string | undefined;
+  /** Image data in format determined by the mime type. Currently, the format will always be "image/png", but this might change in the future. */
+  data?: string | undefined;
 }
 /** Blocked resource. */
 export interface BlockedResource {
@@ -684,10 +684,10 @@ export interface MobileFriendlyIssue {
 export type MobileFriendlyIssueList = Array<MobileFriendlyIssue>;
 /** Mobile-friendly test response, including mobile-friendly issues and resource issues. */
 export interface RunMobileFriendlyTestResponse {
-  /** Final state of the test, can be either complete or an error. */
-  testStatus?: TestStatus | undefined;
   /** Test verdict, whether the page is mobile friendly or not. */
   mobileFriendliness?: RunMobileFriendlyTestResponseMobileFriendlinessEnum | undefined;
+  /** Final state of the test, can be either complete or an error. */
+  testStatus?: TestStatus | undefined;
   /** Screenshot of the requested URL. */
   screenshot?: Image | undefined;
   /** Information about embedded resources issues. */
@@ -915,8 +915,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          siteUrl: S.String.pipe(T.Label()),
           sitemapIndex: S.optional(S.String.pipe(T.Query())),
+          siteUrl: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -966,8 +966,8 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dimension: S.optional(S.String),
           expressions: S.optional(__S(448, __c14, 0)),
+          dimension: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiDimensionFilterList" });
     case 2:
@@ -975,9 +975,9 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dimension: S.optional(S.String),
-          expression: S.optional(S.String),
           operator: S.optional(S.String),
+          expression: S.optional(S.String),
+          dimension: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiDimensionFilter" });
     case 4:
@@ -985,8 +985,8 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          filterLists: S.optional(__S(66, __c2, 2)),
           groupType: S.optional(S.String),
+          filterLists: S.optional(__S(66, __c2, 2)),
           filters: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "ApiDimensionFilterGroup" });
@@ -995,15 +995,15 @@ function __c2(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          startDate: S.optional(S.String),
-          endDate: S.optional(S.String),
-          startRow: S.optional(S.Number),
-          aggregationType: S.optional(S.String),
-          rowLimit: S.optional(S.Number),
           dataState: S.optional(S.String),
-          dimensions: S.optional(__S(64, __c2, 0)),
+          aggregationType: S.optional(S.String),
+          type: S.optional(S.String),
+          endDate: S.optional(S.String),
           scope: S.optional(S.String),
+          rowLimit: S.optional(S.Number),
+          dimensions: S.optional(__S(64, __c2, 0)),
+          startDate: S.optional(S.String),
+          startRow: S.optional(S.Number),
           dimensionFilterGroups: S.optional(__S(70, __c2, 6)),
           searchType: S.optional(S.String),
         }),
@@ -1034,11 +1034,11 @@ function __c2(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
+          impressions: S.optional(S.Number),
+          clicks: S.optional(S.Number),
           position: S.optional(S.Number),
           ctr: S.optional(S.Number),
-          clicks: S.optional(S.Number),
           keys: S.optional(__S(448, __c14, 0)),
-          impressions: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ApiDataRow" });
     case 11:
@@ -1087,8 +1087,8 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.String),
           mimeType: S.optional(S.String),
+          data: S.optional(S.String),
         }),
       ).annotate({ identifier: "Image" });
     case 4:
@@ -1116,8 +1116,8 @@ function __c3(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          testStatus: S.optional(__S(98, __c3, 2)),
           mobileFriendliness: S.optional(S.String),
+          testStatus: S.optional(__S(98, __c3, 2)),
           screenshot: S.optional(__S(99, __c3, 3)),
           resourceIssues: S.optional(__S(102, __c3, 6)),
           mobileFriendlyIssues: S.optional(__S(104, __c3, 8)),
@@ -1207,8 +1207,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          feedpath: S.String.pipe(T.Label()),
           siteUrl: S.String.pipe(T.Label()),
+          feedpath: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1224,9 +1224,9 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          submitted: S.optional(S.String),
           indexed: S.optional(S.String),
           type: S.optional(S.String),
-          submitted: S.optional(S.String),
         }),
       ).annotate({ identifier: "WmxSitemapContent" });
     case 1:
@@ -1234,15 +1234,15 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
           lastSubmitted: S.optional(S.String),
-          isSitemapsIndex: S.optional(S.Boolean),
-          type: S.optional(S.String),
-          contents: S.optional(__S(321, __c10, 1)),
-          warnings: S.optional(S.String),
-          errors: S.optional(S.String),
-          isPending: S.optional(S.Boolean),
           lastDownloaded: S.optional(S.String),
+          errors: S.optional(S.String),
+          path: S.optional(S.String),
+          contents: S.optional(__S(321, __c10, 1)),
+          isSitemapsIndex: S.optional(S.Boolean),
+          isPending: S.optional(S.Boolean),
+          type: S.optional(S.String),
+          warnings: S.optional(S.String),
         }),
       ).annotate({ identifier: "WmxSitemap" });
   }
@@ -1276,9 +1276,9 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          permissionLevel: S.optional(S.String),
-          platformProperty: S.optional(__S(384, __c12, 0)),
           siteUrl: S.optional(S.String),
+          platformProperty: S.optional(__S(384, __c12, 0)),
+          permissionLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "WmxSite" });
   }
@@ -1288,9 +1288,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          inspectionUrl: S.optional(S.String),
           siteUrl: S.optional(S.String),
           languageCode: S.optional(S.String),
-          inspectionUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "InspectUrlIndexRequest" });
     case 1:
@@ -1311,100 +1311,100 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          googleCanonical: S.optional(S.String),
+          pageFetchState: S.optional(S.String),
+          crawledAs: S.optional(S.String),
+          robotsTxtState: S.optional(S.String),
+          lastCrawlTime: S.optional(S.String),
+          referringUrls: S.optional(__S(448, __c14, 0)),
+          verdict: S.optional(S.String),
+          userCanonical: S.optional(S.String),
+          indexingState: S.optional(S.String),
+          sitemap: S.optional(__S(448, __c14, 0)),
+          coverageState: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IndexStatusInspectionResult" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           issueMessage: S.optional(S.String),
           severity: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RichResultsIssue" });
-    case 3:
-      return S.Array(__S(418, __c13, 2));
+      ).annotate({ identifier: "AmpIssue" });
     case 4:
+      return S.Array(__S(419, __c13, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          issues: S.optional(__S(419, __c13, 3)),
-          name: S.optional(S.String),
+          ampUrl: S.optional(S.String),
+          robotsTxtState: S.optional(S.String),
+          ampIndexStatusVerdict: S.optional(S.String),
+          indexingState: S.optional(S.String),
+          verdict: S.optional(S.String),
+          issues: S.optional(__S(420, __c13, 4)),
+          pageFetchState: S.optional(S.String),
+          lastCrawlTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Item" });
-    case 5:
-      return S.Array(__S(420, __c13, 4));
+      ).annotate({ identifier: "AmpInspectionResult" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(421, __c13, 5)),
-          richResultType: S.optional(S.String),
+          severity: S.optional(S.String),
+          issueMessage: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DetectedItems" });
+      ).annotate({ identifier: "RichResultsIssue" });
     case 7:
       return S.Array(__S(422, __c13, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          detectedItems: S.optional(__S(423, __c13, 7)),
-          verdict: S.optional(S.String),
+          issues: S.optional(__S(423, __c13, 7)),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RichResultsInspectionResult" });
+      ).annotate({ identifier: "Item" });
     case 9:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          severity: S.optional(S.String),
-          issueType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MobileUsabilityIssue" });
+      return S.Array(__S(424, __c13, 8));
     case 10:
-      return S.Array(__S(425, __c13, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
-          issues: S.optional(__S(426, __c13, 10)),
-          verdict: S.optional(S.String),
+          richResultType: S.optional(S.String),
+          items: S.optional(__S(425, __c13, 9)),
         }),
-      ).annotate({ identifier: "MobileUsabilityInspectionResult" });
+      ).annotate({ identifier: "DetectedItems" });
+    case 11:
+      return S.Array(__S(426, __c13, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          userCanonical: S.optional(S.String),
-          crawledAs: S.optional(S.String),
-          pageFetchState: S.optional(S.String),
-          coverageState: S.optional(S.String),
-          indexingState: S.optional(S.String),
-          lastCrawlTime: S.optional(S.String),
-          robotsTxtState: S.optional(S.String),
-          googleCanonical: S.optional(S.String),
-          referringUrls: S.optional(__S(448, __c14, 0)),
           verdict: S.optional(S.String),
-          sitemap: S.optional(__S(448, __c14, 0)),
+          detectedItems: S.optional(__S(427, __c13, 11)),
         }),
-      ).annotate({ identifier: "IndexStatusInspectionResult" });
+      ).annotate({ identifier: "RichResultsInspectionResult" });
     case 13:
       return S.suspend(() =>
         S.Struct({
           severity: S.optional(S.String),
-          issueMessage: S.optional(S.String),
+          issueType: S.optional(S.String),
+          message: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AmpIssue" });
+      ).annotate({ identifier: "MobileUsabilityIssue" });
     case 14:
       return S.Array(__S(429, __c13, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          indexingState: S.optional(S.String),
-          ampIndexStatusVerdict: S.optional(S.String),
           verdict: S.optional(S.String),
-          robotsTxtState: S.optional(S.String),
-          lastCrawlTime: S.optional(S.String),
           issues: S.optional(__S(430, __c13, 14)),
-          pageFetchState: S.optional(S.String),
-          ampUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AmpInspectionResult" });
+      ).annotate({ identifier: "MobileUsabilityInspectionResult" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          richResultsResult: S.optional(__S(424, __c13, 8)),
-          mobileUsabilityResult: S.optional(__S(427, __c13, 11)),
+          indexStatusResult: S.optional(__S(418, __c13, 2)),
           inspectionResultLink: S.optional(S.String),
-          indexStatusResult: S.optional(__S(428, __c13, 12)),
-          ampResult: S.optional(__S(431, __c13, 15)),
+          ampResult: S.optional(__S(421, __c13, 5)),
+          richResultsResult: S.optional(__S(428, __c13, 12)),
+          mobileUsabilityResult: S.optional(__S(431, __c13, 15)),
         }),
       ).annotate({ identifier: "UrlInspectionResult" });
     case 17:

@@ -143,10 +143,10 @@ export class PrivateServiceAccessNotEnabled
 export type StringList = Array<string>;
 /** Request for ApplyParameters. */
 export interface ApplyParametersRequest {
-  /** Nodes to which the instance-level parameter group is applied. */
-  nodeIds?: StringList | undefined;
   /** Whether to apply instance-level parameter group to all nodes. If set to true, users are restricted from specifying individual nodes, and `ApplyParameters` updates all nodes within the instance. */
   applyAll?: boolean | undefined;
+  /** Nodes to which the instance-level parameter group is applied. */
+  nodeIds?: StringList | undefined;
 }
 export interface ApplyParametersProjectsLocationsInstancesRequest extends ApplyParametersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -158,21 +158,21 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
@@ -198,6 +198,41 @@ export type InstanceStateEnum =
   | "DELETING"
   | "PERFORMING_MAINTENANCE"
   | "MEMCACHE_VERSION_UPGRADING";
+export type NodeMemcacheVersionEnum =
+  | "MEMCACHE_VERSION_UNSPECIFIED"
+  | "MEMCACHE_1_5"
+  | "MEMCACHE_1_6_15";
+export type NodeStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "READY" | "DELETING" | "UPDATING";
+export type StringMap = { [key: string]: string | undefined };
+export interface MemcacheParameters {
+  /** User defined set of parameters to use in the memcached process. */
+  params?: StringMap | undefined;
+  /** Output only. The unique ID associated with this set of parameters. Users can use this id to determine if the parameters associated with the instance differ from the parameters associated with the nodes. A discrepancy between parameter ids can inform users that they may need to take action to apply parameters on nodes. */
+  id?: string | undefined;
+}
+export interface Node {
+  /** Output only. Location (GCP Zone) for the Memcached node. */
+  zone?: string | undefined;
+  /** Output only. The port number of the Memcached server on this node. */
+  port?: number | undefined;
+  /** Output only. The full version of memcached server running on this node. e.g. - memcached-1.5.16 */
+  memcacheFullVersion?: string | undefined;
+  /** Output only. Major version of memcached server running on this node, e.g. MEMCACHE_1_5 */
+  memcacheVersion?: NodeMemcacheVersionEnum | (string & {}) | undefined;
+  /** Output only. Identifier of the Memcached node. The node id does not include project or location like the Memcached instance name. */
+  nodeId?: string | undefined;
+  /** Output only. Current state of the Memcached node. */
+  state?: NodeStateEnum | (string & {}) | undefined;
+  /** Output only. Hostname or IP address of the Memcached node used by the clients to connect to the Memcached server on this node. */
+  host?: string | undefined;
+  /** User defined parameters currently applied to the node. */
+  parameters?: MemcacheParameters | undefined;
+}
+export type NodeList = Array<Node>;
+export type InstanceMemcacheVersionEnum =
+  | "MEMCACHE_VERSION_UNSPECIFIED"
+  | "MEMCACHE_1_5"
+  | "MEMCACHE_1_6_15";
 export type InstanceMessageCodeEnum = "CODE_UNSPECIFIED" | "ZONE_DISTRIBUTION_UNBALANCED";
 export interface InstanceMessage {
   /** Message on memcached instance which will be exposed to users. */
@@ -206,16 +241,32 @@ export interface InstanceMessage {
   code?: InstanceMessageCodeEnum | (string & {}) | undefined;
 }
 export type InstanceMessageList = Array<InstanceMessage>;
+/** Configuration for a Memcached Node. */
+export interface NodeConfig {
+  /** Required. Memory size in MiB for each Memcached node. */
+  memorySizeMb?: number | undefined;
+  /** Required. Number of cpus per Memcached node. */
+  cpuCount?: number | undefined;
+}
+/** Upcoming maintenance schedule. */
+export interface MaintenanceSchedule {
+  /** Output only. The end time of any upcoming scheduled maintenance for this instance. */
+  endTime?: string | undefined;
+  /** Output only. The deadline that the maintenance schedule start time can not go beyond, including reschedule. */
+  scheduleDeadlineTime?: string | undefined;
+  /** Output only. The start time of any upcoming scheduled maintenance for this instance. */
+  startTime?: string | undefined;
+}
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
 export interface TimeOfDay {
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
   /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
   seconds?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
   /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
   nanos?: number | undefined;
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
 }
 export type WeeklyMaintenanceWindowDayEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
@@ -238,116 +289,65 @@ export interface WeeklyMaintenanceWindow {
 export type WeeklyMaintenanceWindowList = Array<WeeklyMaintenanceWindow>;
 /** Maintenance policy per instance. */
 export interface GoogleCloudMemcacheV1MaintenancePolicy {
-  /** Required. Maintenance window that is applied to resources covered by this policy. Minimum 1. For the current version, the maximum number of weekly_maintenance_windows is expected to be one. */
-  weeklyMaintenanceWindow?: WeeklyMaintenanceWindowList | undefined;
-  /** Output only. The time when the policy was created. */
-  createTime?: string | undefined;
   /** Output only. The time when the policy was updated. */
   updateTime?: string | undefined;
+  /** Output only. The time when the policy was created. */
+  createTime?: string | undefined;
+  /** Required. Maintenance window that is applied to resources covered by this policy. Minimum 1. For the current version, the maximum number of weekly_maintenance_windows is expected to be one. */
+  weeklyMaintenanceWindow?: WeeklyMaintenanceWindowList | undefined;
   /** Description of what this policy is for. Create/Update methods return INVALID_ARGUMENT if the length is greater than 512. */
   description?: string | undefined;
 }
-/** Upcoming maintenance schedule. */
-export interface MaintenanceSchedule {
-  /** Output only. The deadline that the maintenance schedule start time can not go beyond, including reschedule. */
-  scheduleDeadlineTime?: string | undefined;
-  /** Output only. The end time of any upcoming scheduled maintenance for this instance. */
-  endTime?: string | undefined;
-  /** Output only. The start time of any upcoming scheduled maintenance for this instance. */
-  startTime?: string | undefined;
-}
-/** Configuration for a Memcached Node. */
-export interface NodeConfig {
-  /** Required. Memory size in MiB for each Memcached node. */
-  memorySizeMb?: number | undefined;
-  /** Required. Number of cpus per Memcached node. */
-  cpuCount?: number | undefined;
-}
-export type StringMap = { [key: string]: string | undefined };
-export interface MemcacheParameters {
-  /** User defined set of parameters to use in the memcached process. */
-  params?: StringMap | undefined;
-  /** Output only. The unique ID associated with this set of parameters. Users can use this id to determine if the parameters associated with the instance differ from the parameters associated with the nodes. A discrepancy between parameter ids can inform users that they may need to take action to apply parameters on nodes. */
-  id?: string | undefined;
-}
-export type NodeMemcacheVersionEnum =
-  | "MEMCACHE_VERSION_UNSPECIFIED"
-  | "MEMCACHE_1_5"
-  | "MEMCACHE_1_6_15";
-export type NodeStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "READY" | "DELETING" | "UPDATING";
-export interface Node {
-  /** Output only. The port number of the Memcached server on this node. */
-  port?: number | undefined;
-  /** Output only. Location (GCP Zone) for the Memcached node. */
-  zone?: string | undefined;
-  /** User defined parameters currently applied to the node. */
-  parameters?: MemcacheParameters | undefined;
-  /** Output only. The full version of memcached server running on this node. e.g. - memcached-1.5.16 */
-  memcacheFullVersion?: string | undefined;
-  /** Output only. Hostname or IP address of the Memcached node used by the clients to connect to the Memcached server on this node. */
-  host?: string | undefined;
-  /** Output only. Major version of memcached server running on this node, e.g. MEMCACHE_1_5 */
-  memcacheVersion?: NodeMemcacheVersionEnum | (string & {}) | undefined;
-  /** Output only. Current state of the Memcached node. */
-  state?: NodeStateEnum | (string & {}) | undefined;
-  /** Output only. Identifier of the Memcached node. The node id does not include project or location like the Memcached instance name. */
-  nodeId?: string | undefined;
-}
-export type NodeList = Array<Node>;
-export type InstanceMemcacheVersionEnum =
-  | "MEMCACHE_VERSION_UNSPECIFIED"
-  | "MEMCACHE_1_5"
-  | "MEMCACHE_1_6_15";
 /** A Memorystore for Memcached instance */
 export interface Instance {
   /** Output only. The state of this Memcached instance. */
   state?: InstanceStateEnum | (string & {}) | undefined;
-  /** Output only. Endpoint for the Discovery API. */
-  discoveryEndpoint?: string | undefined;
-  /** List of messages that describe the current state of the Memcached instance. */
-  instanceMessages?: InstanceMessageList | undefined;
-  /** Required. Unique name of the resource in this scope including project and location using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` Note: Memcached instances are managed and addressed at the regional level so `location_id` here refers to a Google Cloud region; however, users may choose which zones Memcached nodes should be provisioned in within an instance. Refer to zones field for more details. */
-  name?: string | undefined;
-  /** The maintenance policy for the instance. If not provided, the maintenance event will be performed based on Memorystore internal rollout schedule. */
-  maintenancePolicy?: GoogleCloudMemcacheV1MaintenancePolicy | undefined;
-  /** Optional. Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
+  /** Output only. The time the instance was created. */
+  createTime?: string | undefined;
+  /** Output only. The available maintenance versions that can be applied to the instance. */
+  availableMaintenanceVersions?: StringList | undefined;
+  /** Output only. List of Memcached nodes. Refer to Node message for more details. */
+  memcacheNodes?: NodeList | undefined;
   /** Optional. Contains the id of allocated IP address ranges associated with the private service access connection for example, "test-default" associated with IP range 10.0.0.0/29. */
   reservedIpRangeId?: StringList | undefined;
-  /** Output only. Published maintenance schedule. */
-  maintenanceSchedule?: MaintenanceSchedule | undefined;
+  /** The major version of Memcached software. If not provided, latest supported version will be used. Currently the latest supported major version is `MEMCACHE_1_5`. The minor version will be automatically determined by our system based on the latest supported minor version. */
+  memcacheVersion?: InstanceMemcacheVersionEnum | (string & {}) | undefined;
+  /** Output only. The time the instance was updated. */
+  updateTime?: string | undefined;
+  /** User defined parameters to apply to the memcached process on each node. */
+  parameters?: MemcacheParameters | undefined;
+  /** Required. Number of nodes in the Memcached instance. */
+  nodeCount?: number | undefined;
+  /** The full name of the Google Compute Engine [network](/compute/docs/networks-and-firewalls#networks) to which the instance is connected. If left unspecified, the `default` network will be used. */
+  authorizedNetwork?: string | undefined;
+  /** Optional. Last self service update maintenance version triggered by the customer. If it is empty, it means that the maintenance version is not set by the user. */
+  maintenanceVersion?: string | undefined;
+  /** Output only. The full version of memcached server running on this instance. System automatically determines the full memcached version for an instance based on the input MemcacheVersion. The full version format will be "memcached-1.5.16". */
+  memcacheFullVersion?: string | undefined;
+  /** Output only. Endpoint for the Discovery API. */
+  discoveryEndpoint?: string | undefined;
+  /** Zones in which Memcached nodes should be provisioned. Memcached nodes will be equally distributed across these zones. If not provided, the service will by default create nodes in all zones in the region for the instance. */
+  zones?: StringList | undefined;
+  /** Optional. Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** List of messages that describe the current state of the Memcached instance. */
+  instanceMessages?: InstanceMessageList | undefined;
+  /** Optional. Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
+  labels?: StringMap | undefined;
   /** Required. Configuration for Memcached nodes. */
   nodeConfig?: NodeConfig | undefined;
   /** User provided name for the instance, which is only used for display purposes. Cannot be more than 80 characters. */
   displayName?: string | undefined;
-  /** Output only. The full version of memcached server running on this instance. System automatically determines the full memcached version for an instance based on the input MemcacheVersion. The full version format will be "memcached-1.5.16". */
-  memcacheFullVersion?: string | undefined;
-  /** Output only. List of Memcached nodes. Refer to Node message for more details. */
-  memcacheNodes?: NodeList | undefined;
-  /** Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
-  labels?: StringMap | undefined;
-  /** Optional. Last self service update maintenance version triggered by the customer. If it is empty, it means that the maintenance version is not set by the user. */
-  maintenanceVersion?: string | undefined;
-  /** Output only. The available maintenance versions that can be applied to the instance. */
-  availableMaintenanceVersions?: StringList | undefined;
-  /** The major version of Memcached software. If not provided, latest supported version will be used. Currently the latest supported major version is `MEMCACHE_1_5`. The minor version will be automatically determined by our system based on the latest supported minor version. */
-  memcacheVersion?: InstanceMemcacheVersionEnum | (string & {}) | undefined;
-  /** Required. Number of nodes in the Memcached instance. */
-  nodeCount?: number | undefined;
-  /** User defined parameters to apply to the memcached process on each node. */
-  parameters?: MemcacheParameters | undefined;
-  /** Output only. The time the instance was updated. */
-  updateTime?: string | undefined;
-  /** Optional. Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Output only. The time the instance was created. */
-  createTime?: string | undefined;
-  /** Zones in which Memcached nodes should be provisioned. Memcached nodes will be equally distributed across these zones. If not provided, the service will by default create nodes in all zones in the region for the instance. */
-  zones?: StringList | undefined;
+  /** Required. Unique name of the resource in this scope including project and location using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` Note: Memcached instances are managed and addressed at the regional level so `location_id` here refers to a Google Cloud region; however, users may choose which zones Memcached nodes should be provisioned in within an instance. Refer to zones field for more details. */
+  name?: string | undefined;
   /** Output only. The effective maintenance version of the instance. */
   effectiveMaintenanceVersion?: string | undefined;
-  /** The full name of the Google Compute Engine [network](/compute/docs/networks-and-firewalls#networks) to which the instance is connected. If left unspecified, the `default` network will be used. */
-  authorizedNetwork?: string | undefined;
+  /** Output only. Published maintenance schedule. */
+  maintenanceSchedule?: MaintenanceSchedule | undefined;
+  /** The maintenance policy for the instance. If not provided, the maintenance event will be performed based on Memorystore internal rollout schedule. */
+  maintenancePolicy?: GoogleCloudMemcacheV1MaintenancePolicy | undefined;
 }
 export interface CreateProjectsLocationsInstancesRequest extends Instance {
   /** Selector specifying which fields to include in a partial response. */
@@ -377,16 +377,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -418,14 +418,14 @@ export interface GetTagsResponse {
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
 }
@@ -446,20 +446,20 @@ export interface ListProjectsLocationsInstancesRequest {
   parent: string;
   /** The `next_page_token` value returned from a previous List request, if any. */
   pageToken?: string | undefined;
-  /** The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the `page_size` value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more instances left to be queried. */
-  pageSize?: number | undefined;
   /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
   orderBy?: string | undefined;
+  /** The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the `page_size` value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more instances left to be queried. */
+  pageSize?: number | undefined;
 }
 export type InstanceList = Array<Instance>;
 /** Response for ListInstances. */
 export interface ListInstancesResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** A list of Memcached instances in the project in the specified location, or across all locations. If the `location_id` in the parent field of the request is "-", all regions available to the project are queried, and the results aggregated. */
   instances?: InstanceList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -468,12 +468,12 @@ export interface ListProjectsLocationsOperationsRequest {
   filter?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
@@ -517,10 +517,10 @@ export interface SetTagsRequest {
   name?: string | undefined;
   /** Required. These bindings will override any bindings previously set and will be effective immediately. Each item in the map must be expressed as " : ". For example: "123/environment" : "production", "123/costCenter" : "marketing" */
   tags?: StringMap | undefined;
-  /** Optional. A checksum based on the current bindings which can be passed to prevent race conditions. If not passed, etag check would be skipped. */
-  etag?: string | undefined;
   /** Optional. A unique identifier for this request. Must be a valid UUID. This request is only idempotent if a `request_id` is provided. */
   requestId?: string | undefined;
+  /** Optional. A checksum based on the current bindings which can be passed to prevent race conditions. If not passed, etag check would be skipped. */
+  etag?: string | undefined;
 }
 export interface SetTagsProjectsLocationsInstancesRequest extends Omit<SetTagsRequest, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -530,19 +530,19 @@ export interface SetTagsProjectsLocationsInstancesRequest extends Omit<SetTagsRe
 }
 /** Response message for SetTags. */
 export interface SetTagsResponse {
+  /** A checksum based on the current bindings. This field is always set in server responses. */
+  etag?: string | undefined;
   /** Required. The full resource name of the service resource. */
   name?: string | undefined;
   /** Required. Tag keys/values directly bound to this resource. Each item in the map must be expressed as " : ". For example: "123/environment" : "production", "123/costCenter" : "marketing" */
   tags?: StringMap | undefined;
-  /** A checksum based on the current bindings. This field is always set in server responses. */
-  etag?: string | undefined;
 }
 /** Request for UpdateParameters. */
 export interface UpdateParametersRequest {
-  /** The parameters to apply to the instance. */
-  parameters?: MemcacheParameters | undefined;
   /** Required. Mask of fields to update. */
   updateMask?: string | undefined;
+  /** The parameters to apply to the instance. */
+  parameters?: MemcacheParameters | undefined;
 }
 export interface UpdateParametersProjectsLocationsInstancesRequest extends UpdateParametersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -581,8 +581,8 @@ export const applyParametersProjectsLocationsInstances: API.OperationMethod<
   ApplyParametersProjectsLocationsInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(225, __c14, 1) as any as S.Schema<ApplyParametersProjectsLocationsInstancesRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<Operation>,
+  input: __S(209, __c13, 1) as any as S.Schema<ApplyParametersProjectsLocationsInstancesRequest>,
+  output: __S(258, __c16, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -604,8 +604,8 @@ export const cancelProjectsLocationsOperations: API.OperationMethod<
   CancelProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<Empty>,
+  input: __S(272, __c17, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -628,8 +628,8 @@ export const createProjectsLocationsInstances: API.OperationMethod<
   CreateProjectsLocationsInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<CreateProjectsLocationsInstancesRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<Operation>,
+  input: __S(304, __c19, 0) as any as S.Schema<CreateProjectsLocationsInstancesRequest>,
+  output: __S(258, __c16, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, PrivateServiceAccessNotEnabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -651,8 +651,8 @@ export const deleteProjectsLocationsInstances: API.OperationMethod<
   DeleteProjectsLocationsInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<DeleteProjectsLocationsInstancesRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<Operation>,
+  input: __S(368, __c23, 0) as any as S.Schema<DeleteProjectsLocationsInstancesRequest>,
+  output: __S(258, __c16, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -674,8 +674,8 @@ export const deleteProjectsLocationsOperations: API.OperationMethod<
   DeleteProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<Empty>,
+  input: __S(384, __c24, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -711,7 +711,7 @@ export const getProjectsLocationsInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<GetProjectsLocationsInstancesRequest>,
-  output: __S(362, __c22, 10) as any as S.Schema<Instance>,
+  output: __S(346, __c21, 10) as any as S.Schema<Instance>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -729,7 +729,7 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<Operation>,
+  output: __S(258, __c16, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -747,7 +747,7 @@ export const getTagsProjectsLocationsInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetTagsProjectsLocationsInstancesRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<GetTagsResponse>,
+  output: __S(65, __c4, 1) as any as S.Schema<GetTagsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -765,8 +765,8 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListProjectsLocationsRequest>,
-  output: __S(98, __c6, 2) as any as S.Schema<ListLocationsResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<ListProjectsLocationsRequest>,
+  output: __S(82, __c5, 2) as any as S.Schema<ListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -785,8 +785,8 @@ export const listProjectsLocationsInstances: API.PaginatedOperationMethod<
   GcpOpContext,
   ListInstancesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ListProjectsLocationsInstancesRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<ListInstancesResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<ListProjectsLocationsInstancesRequest>,
+  output: __S(98, __c6, 2) as any as S.Schema<ListInstancesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -805,8 +805,8 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
-  output: __S(130, __c8, 2) as any as S.Schema<ListOperationsResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
+  output: __S(114, __c7, 2) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -829,8 +829,8 @@ export const patchProjectsLocationsInstances: API.OperationMethod<
   PatchProjectsLocationsInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<PatchProjectsLocationsInstancesRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<Operation>,
+  input: __S(128, __c8, 0) as any as S.Schema<PatchProjectsLocationsInstancesRequest>,
+  output: __S(258, __c16, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -853,11 +853,11 @@ export const rescheduleMaintenanceProjectsLocationsInstances: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    161,
-    __c10,
+    145,
+    __c9,
     1,
   ) as any as S.Schema<RescheduleMaintenanceProjectsLocationsInstancesRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<Operation>,
+  output: __S(258, __c16, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -879,8 +879,8 @@ export const setTagsProjectsLocationsInstances: API.OperationMethod<
   SetTagsProjectsLocationsInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(177, __c11, 1) as any as S.Schema<SetTagsProjectsLocationsInstancesRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<SetTagsResponse>,
+  input: __S(161, __c10, 1) as any as S.Schema<SetTagsProjectsLocationsInstancesRequest>,
+  output: __S(162, __c10, 2) as any as S.Schema<SetTagsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -902,8 +902,8 @@ export const updateParametersProjectsLocationsInstances: API.OperationMethod<
   UpdateParametersProjectsLocationsInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(193, __c12, 1) as any as S.Schema<UpdateParametersProjectsLocationsInstancesRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<Operation>,
+  input: __S(177, __c11, 1) as any as S.Schema<UpdateParametersProjectsLocationsInstancesRequest>,
+  output: __S(258, __c16, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -925,8 +925,8 @@ export const upgradeProjectsLocationsInstances: API.OperationMethod<
   UpgradeProjectsLocationsInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(209, __c13, 1) as any as S.Schema<UpgradeProjectsLocationsInstancesRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<Operation>,
+  input: __S(193, __c12, 1) as any as S.Schema<UpgradeProjectsLocationsInstancesRequest>,
+  output: __S(258, __c16, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -954,11 +954,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(336, __c21, 0)),
           name: S.optional(S.String),
           locationId: S.optional(S.String),
+          metadata: S.optional(__S(240, __c15, 0)),
           displayName: S.optional(S.String),
-          metadata: S.optional(__S(256, __c16, 0)),
+          labels: S.optional(__S(320, __c20, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1004,6 +1004,14 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetTagsProjectsLocationsInstancesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          tags: S.optional(__S(320, __c20, 0)),
+          etag: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetTagsResponse" });
   }
 }
 function __c5(j: number): any {
@@ -1011,24 +1019,12 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          tags: S.optional(__S(336, __c21, 0)),
-          etag: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetTagsResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(240, __c15, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(224, __c14, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1042,13 +1038,13 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(97, __c6, 1)),
+          locations: S.optional(__S(81, __c5, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1057,8 +1053,8 @@ function __c7(j: number): any {
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1068,18 +1064,18 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsInstancesRequest" });
     case 1:
-      return S.Array(__S(362, __c22, 10));
+      return S.Array(__S(346, __c21, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instances: S.optional(__S(113, __c7, 1)),
+          unreachable: S.optional(__S(224, __c14, 0)),
+          instances: S.optional(__S(97, __c6, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1087,9 +1083,9 @@ function __c8(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1099,23 +1095,23 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsOperationsRequest" });
     case 1:
-      return S.Array(__S(274, __c17, 2));
+      return S.Array(__S(258, __c16, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(240, __c15, 0)),
-          operations: S.optional(__S(129, __c8, 1)),
+          unreachable: S.optional(__S(224, __c14, 0)),
+          operations: S.optional(__S(113, __c7, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(362, __c22, 10),
+          __S(346, __c21, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1131,7 +1127,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsInstancesRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1143,7 +1139,7 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(160, __c10, 0),
+          __S(144, __c9, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
@@ -1158,21 +1154,21 @@ function __c10(j: number): any {
       ).annotate({ identifier: "RescheduleMaintenanceProjectsLocationsInstancesRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          tags: S.optional(__S(336, __c21, 0)),
-          etag: S.optional(S.String),
+          tags: S.optional(__S(320, __c20, 0)),
           requestId: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetTagsRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(176, __c11, 0),
+          __S(160, __c10, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1185,21 +1181,29 @@ function __c11(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SetTagsProjectsLocationsInstancesRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          etag: S.optional(S.String),
+          name: S.optional(S.String),
+          tags: S.optional(__S(320, __c20, 0)),
+        }),
+      ).annotate({ identifier: "SetTagsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(368, __c23, 0)),
           updateMask: S.optional(S.String),
+          parameters: S.optional(__S(352, __c22, 0)),
         }),
       ).annotate({ identifier: "UpdateParametersRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(192, __c12, 0),
+          __S(176, __c11, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1214,7 +1218,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "UpdateParametersProjectsLocationsInstancesRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1225,7 +1229,7 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(208, __c13, 0),
+          __S(192, __c12, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1240,19 +1244,19 @@ function __c13(j: number): any {
       ).annotate({ identifier: "UpgradeProjectsLocationsInstancesRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nodeIds: S.optional(__S(240, __c15, 0)),
           applyAll: S.optional(S.Boolean),
+          nodeIds: S.optional(__S(224, __c14, 0)),
         }),
       ).annotate({ identifier: "ApplyParametersRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(224, __c14, 0),
+          __S(208, __c13, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1267,50 +1271,50 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ApplyParametersProjectsLocationsInstancesRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(256, __c16, 0));
+      return S.Array(__S(240, __c15, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
-          details: S.optional(__S(272, __c17, 0)),
+          details: S.optional(__S(256, __c16, 0)),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          metadata: S.optional(__S(240, __c15, 0)),
           done: S.optional(S.Boolean),
           name: S.optional(S.String),
-          metadata: S.optional(__S(256, __c16, 0)),
-          response: S.optional(__S(256, __c16, 0)),
-          error: S.optional(__S(273, __c17, 1)),
+          response: S.optional(__S(240, __c15, 0)),
+          error: S.optional(__S(257, __c16, 1)),
         }),
       ).annotate({ identifier: "Operation" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(304, __c19, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(288, __c18, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1321,18 +1325,18 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsOperationsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelOperationRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(362, __c22, 10),
+          __S(346, __c21, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             instanceId: S.optional(S.String.pipe(T.Query())),
@@ -1348,10 +1352,110 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsInstancesRequest" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String),
+          port: S.optional(S.Number),
+          memcacheFullVersion: S.optional(S.String),
+          memcacheVersion: S.optional(S.String),
+          nodeId: S.optional(S.String),
+          state: S.optional(S.String),
+          host: S.optional(S.String),
+          parameters: S.optional(__S(352, __c22, 0)),
+        }),
+      ).annotate({ identifier: "Node" });
+    case 1:
+      return S.Array(__S(336, __c21, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          code: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InstanceMessage" });
+    case 3:
+      return S.Array(__S(338, __c21, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          memorySizeMb: S.optional(S.Number),
+          cpuCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "NodeConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.String),
+          scheduleDeadlineTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MaintenanceSchedule" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          seconds: S.optional(S.Number),
+          hours: S.optional(S.Number),
+          nanos: S.optional(S.Number),
+          minutes: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TimeOfDay" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          duration: S.optional(S.String),
+          startTime: S.optional(__S(342, __c21, 6)),
+          day: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WeeklyMaintenanceWindow" });
+    case 8:
+      return S.Array(__S(343, __c21, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          weeklyMaintenanceWindow: S.optional(__S(344, __c21, 8)),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudMemcacheV1MaintenancePolicy" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          createTime: S.optional(S.String),
+          availableMaintenanceVersions: S.optional(__S(224, __c14, 0)),
+          memcacheNodes: S.optional(__S(337, __c21, 1)),
+          reservedIpRangeId: S.optional(__S(224, __c14, 0)),
+          memcacheVersion: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          parameters: S.optional(__S(352, __c22, 0)),
+          nodeCount: S.optional(S.Number),
+          authorizedNetwork: S.optional(S.String),
+          maintenanceVersion: S.optional(S.String),
+          memcacheFullVersion: S.optional(S.String),
+          discoveryEndpoint: S.optional(S.String),
+          zones: S.optional(__S(224, __c14, 0)),
+          satisfiesPzs: S.optional(S.Boolean),
+          instanceMessages: S.optional(__S(339, __c21, 3)),
+          satisfiesPzi: S.optional(S.Boolean),
+          labels: S.optional(__S(320, __c20, 0)),
+          nodeConfig: S.optional(__S(340, __c21, 4)),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          effectiveMaintenanceVersion: S.optional(S.String),
+          maintenanceSchedule: S.optional(__S(341, __c21, 5)),
+          maintenancePolicy: S.optional(__S(345, __c21, 9)),
+        }),
+      ).annotate({ identifier: "Instance" });
   }
 }
 function __c22(j: number): any {
@@ -1359,113 +1463,13 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
-          code: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InstanceMessage" });
-    case 1:
-      return S.Array(__S(352, __c22, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "TimeOfDay" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          duration: S.optional(S.String),
-          startTime: S.optional(__S(354, __c22, 2)),
-          day: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WeeklyMaintenanceWindow" });
-    case 4:
-      return S.Array(__S(355, __c22, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          weeklyMaintenanceWindow: S.optional(__S(356, __c22, 4)),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudMemcacheV1MaintenancePolicy" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          scheduleDeadlineTime: S.optional(S.String),
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MaintenanceSchedule" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          memorySizeMb: S.optional(S.Number),
-          cpuCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "NodeConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          port: S.optional(S.Number),
-          zone: S.optional(S.String),
-          parameters: S.optional(__S(368, __c23, 0)),
-          memcacheFullVersion: S.optional(S.String),
-          host: S.optional(S.String),
-          memcacheVersion: S.optional(S.String),
-          state: S.optional(S.String),
-          nodeId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Node" });
-    case 9:
-      return S.Array(__S(360, __c22, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.optional(S.String),
-          discoveryEndpoint: S.optional(S.String),
-          instanceMessages: S.optional(__S(353, __c22, 1)),
-          name: S.optional(S.String),
-          maintenancePolicy: S.optional(__S(357, __c22, 5)),
-          satisfiesPzs: S.optional(S.Boolean),
-          reservedIpRangeId: S.optional(__S(240, __c15, 0)),
-          maintenanceSchedule: S.optional(__S(358, __c22, 6)),
-          nodeConfig: S.optional(__S(359, __c22, 7)),
-          displayName: S.optional(S.String),
-          memcacheFullVersion: S.optional(S.String),
-          memcacheNodes: S.optional(__S(361, __c22, 9)),
-          labels: S.optional(__S(336, __c21, 0)),
-          maintenanceVersion: S.optional(S.String),
-          availableMaintenanceVersions: S.optional(__S(240, __c15, 0)),
-          memcacheVersion: S.optional(S.String),
-          nodeCount: S.optional(S.Number),
-          parameters: S.optional(__S(368, __c23, 0)),
-          updateTime: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          createTime: S.optional(S.String),
-          zones: S.optional(__S(240, __c15, 0)),
-          effectiveMaintenanceVersion: S.optional(S.String),
-          authorizedNetwork: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Instance" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          params: S.optional(__S(336, __c21, 0)),
+          params: S.optional(__S(320, __c20, 0)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "MemcacheParameters" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1482,7 +1486,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsInstancesRequest" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

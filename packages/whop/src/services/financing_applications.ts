@@ -108,6 +108,9 @@ export interface CreateFinancingApplicationRequest {
   /** A unique key for safely retrying the same request for up to 24 hours. */
   idempotency_key?: string | undefined;
 }
+/** Other features this application also applies for. They are reviewed with it. `paypal` is PayPal payments through Whop. `checkout_limit` is a higher maximum price per checkout. Present on individual application responses. */
+export type FinancingApplicationAlsoAppliedForItem = "paypal" | "checkout_limit";
+export type FinancingApplicationAlsoAppliedForList = Array<FinancingApplicationAlsoAppliedForItem>;
 export type FinancingRequirementAcceptedFileFormatsList = Array<string>;
 /** Whether the requirement accepts no file, one file, or multiple files. */
 export type FinancingRequirementFileCollectionType = "none" | "single" | "multi";
@@ -238,6 +241,7 @@ export interface FinancingTerms {
 export interface FinancingApplication {
   /** The ID of the merchant account applying for payment financing, starting with biz_. */
   account_id: string;
+  also_applied_for?: FinancingApplicationAlsoAppliedForList | undefined;
   /** When the application was created, as an ISO 8601 timestamp. */
   created_at: string;
   /** Public review feedback when more information is requested or the application is denied. Internal notes are never included. */
@@ -399,7 +403,7 @@ export type UpdateFinancingApplicationRequestAnswersItemMoneyCurrency =
   | "kzt"
   | "awg"
   | "hnl";
-/** Price answer, such as `max_product_price`. `null` clears the price. */
+/** Price answer, such as `max_product_price`. At least 2,500 USD, or the same in another currency. `null` clears the price. */
 export interface UpdateFinancingApplicationRequestAnswersItemMoney {
   /** Positive exact decimal amount in major units, such as 1234.56. At most 12 whole digits and the currency's fractional precision. */
   amount: string;
@@ -411,7 +415,7 @@ export type UpdateFinancingApplicationRequestAnswersItemValuesList = Array<strin
 export interface UpdateFinancingApplicationRequestAnswersItem {
   /** Complete replacement set of file IDs for this requirement, prefixed `file_`. Upload documents through the Files API first: new files must belong to the caller, be ready and private, and satisfy the requirement's formats and 20 MB limit. An empty array removes all files. */
   file_ids?: UpdateFinancingApplicationRequestAnswersItemFileIdsList | undefined;
-  /** Price answer, such as `max_product_price`. `null` clears the price. */
+  /** Price answer, such as `max_product_price`. At least 2,500 USD, or the same in another currency. `null` clears the price. */
   money?: UpdateFinancingApplicationRequestAnswersItemMoney | null | undefined;
   /** ID of a merchant requirement returned on this application. */
   requirement_id: string;
@@ -450,7 +454,7 @@ export const createFinancingApplication: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<CreateFinancingApplicationRequest>,
-  output: __S(41, __c2, 9) as any as S.Schema<FinancingApplication>,
+  output: __S(42, __c2, 10) as any as S.Schema<FinancingApplication>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -468,7 +472,7 @@ export const getFinancingApplication: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<GetFinancingApplicationRequest>,
-  output: __S(41, __c2, 9) as any as S.Schema<FinancingApplication>,
+  output: __S(42, __c2, 10) as any as S.Schema<FinancingApplication>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -521,7 +525,7 @@ export const submitFinancingApplication: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(81, __c5, 1) as any as S.Schema<SubmitFinancingApplicationRequest>,
-  output: __S(41, __c2, 9) as any as S.Schema<FinancingApplication>,
+  output: __S(42, __c2, 10) as any as S.Schema<FinancingApplication>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -539,7 +543,7 @@ export const updateFinancingApplication: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(99, __c6, 3) as any as S.Schema<UpdateFinancingApplicationRequest>,
-  output: __S(41, __c2, 9) as any as S.Schema<FinancingApplication>,
+  output: __S(42, __c2, 10) as any as S.Schema<FinancingApplication>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -585,15 +589,17 @@ function __c2(j: number): any {
     case 0:
       return S.Array(S.String);
     case 1:
+      return S.Array(S.String);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           part_number: S.Number,
           url: S.String,
         }),
       ).annotate({ identifier: "FileMultipartUrl" });
-    case 2:
-      return S.Array(__S(33, __c2, 1));
     case 3:
+      return S.Array(__S(34, __c2, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           blurhash: S.NullOr(S.String),
@@ -605,7 +611,7 @@ function __c2(j: number): any {
           id: S.String,
           multipart_chunk_size: S.optional(S.NullOr(S.Number)),
           multipart_upload_id: S.optional(S.NullOr(S.String)),
-          multipart_upload_urls: S.optional(S.NullOr(__S(34, __c2, 2))),
+          multipart_upload_urls: S.optional(S.NullOr(__S(35, __c2, 3))),
           object: S.String,
           optimized_url: S.NullOr(S.String),
           removed_by_moderation: S.Boolean,
@@ -619,9 +625,9 @@ function __c2(j: number): any {
           width: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "File" });
-    case 4:
-      return S.Array(__S(35, __c2, 3));
     case 5:
+      return S.Array(__S(36, __c2, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           amount: S.String,
@@ -630,47 +636,48 @@ function __c2(j: number): any {
           display_decimals: S.Number,
         }),
       ).annotate({ identifier: "Money" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          accepted_file_formats: __S(32, __c2, 0),
+          accepted_file_formats: __S(33, __c2, 1),
           field: S.String,
           file_collection_type: S.String,
-          files: __S(36, __c2, 4),
+          files: __S(37, __c2, 5),
           id: S.String,
           max_file_size: S.Number,
           minimum_length: S.NullOr(S.Number),
-          money: S.NullOr(__S(37, __c2, 5)),
-          options: __S(32, __c2, 0),
+          money: S.NullOr(__S(38, __c2, 6)),
+          options: __S(33, __c2, 1),
           required: S.Boolean,
           text_collection_type: S.String,
           text_format: S.String,
-          values: __S(32, __c2, 0),
+          values: __S(33, __c2, 1),
         }),
       ).annotate({ identifier: "FinancingRequirement" });
-    case 7:
-      return S.Array(__S(38, __c2, 6));
     case 8:
+      return S.Array(__S(39, __c2, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           content: S.String,
           disclosure: S.String,
           fees_url: S.String,
-          policies: __S(32, __c2, 0),
+          policies: __S(33, __c2, 1),
           url: S.String,
           version: S.String,
         }),
       ).annotate({ identifier: "FinancingTerms" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           account_id: S.String,
+          also_applied_for: S.optional(__S(32, __c2, 0)),
           created_at: S.String,
           feedback: S.optional(S.NullOr(S.String)),
           id: S.String,
-          requirements: S.optional(__S(39, __c2, 7)),
+          requirements: S.optional(__S(40, __c2, 8)),
           status: S.String,
-          terms: S.optional(__S(40, __c2, 8)),
+          terms: S.optional(__S(41, __c2, 9)),
           updated_at: S.String,
         }),
       ).annotate({ identifier: "FinancingApplication" });
@@ -704,7 +711,7 @@ function __c4(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/financing_applications", code: 200 })),
       ).annotate({ identifier: "ListFinancingApplicationsRequest" });
     case 1:
-      return S.Array(__S(41, __c2, 9));
+      return S.Array(__S(42, __c2, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -756,10 +763,10 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          file_ids: S.optional(__S(32, __c2, 0)),
+          file_ids: S.optional(__S(33, __c2, 1)),
           money: S.optional(S.NullOr(__S(96, __c6, 0))),
           requirement_id: S.String,
-          values: S.optional(__S(32, __c2, 0)),
+          values: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "UpdateFinancingApplicationRequestAnswersItem" });
     case 2:

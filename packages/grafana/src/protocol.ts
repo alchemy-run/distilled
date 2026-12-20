@@ -7,13 +7,15 @@
  *
  *   request:  credentials -> `Authorization: Bearer <token>` + optional
  *             `X-Grafana-Org-Id`, resolved from the calling fiber on every
- *             request. Paths in the spec are relative to `/api`, so the
- *             instance origin is joined with that prefix.
+ *             request. The legacy spec's paths are relative to `/api`, so the
+ *             instance origin is joined with that prefix; the `/apis` routes
+ *             start at the origin.
  *
  *   response: 2xx JSON is the payload (sensitive members delivered as
- *             `Redacted`); non-2xx `{ message?, status? }` bodies map to the
- *             operation's typed error classes by status, then the shared
- *             HTTP-status classes, then {@link UnknownGrafanaError}.
+ *             `Redacted`); non-2xx `{ message?, status? }` bodies, and the
+ *             `/apis` routes' `Status` objects, map to the operation's typed
+ *             error classes by status, then the shared HTTP-status classes,
+ *             then {@link UnknownGrafanaError}.
  */
 
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
@@ -36,17 +38,20 @@ export type GrafanaOpError = GrafanaServiceError | ErrorOf<typeof GrafanaProtoco
 /** Context (requirements) shared by every generated Grafana operation. */
 export type GrafanaOpContext = Credentials | HttpClient.HttpClient;
 
-/** Join the instance origin with `/api` unless the caller already included it. */
-const apiBaseUrl = (origin: string): string => {
-  const trimmed = origin.replace(/\/+$/, "");
-  return trimmed.endsWith("/api") ? trimmed : `${trimmed}/api`;
+/**
+ * The instance origin for an `/apis` route, or the origin joined with `/api`
+ * for a legacy one. The caller may have included the `/api`.
+ */
+const apiBaseUrl = (base: string, uri: string): string => {
+  const origin = base.replace(/\/+$/, "").replace(/\/api$/, "");
+  return uri.startsWith("/apis/") ? origin : `${origin}/api`;
 };
 
 export const GrafanaProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
-  baseUrl: (creds) => apiBaseUrl(creds.apiBaseUrl),
+  baseUrl: (creds, { uri }) => apiBaseUrl(creds.apiBaseUrl, uri),
   headers: (creds) => {
     const headers: Record<string, string> = {
       Authorization: `Bearer ${Redacted.value(creds.token)}`,

@@ -1,0 +1,38 @@
+{
+  "description": "`listDashboards` takes `continue` and `limit` and answers the next page's token as `metadata.continue`, but the spec marks no pagination. With two dashboards and `limit: 1`, it answered one and a `metadata.continue` (Grafana 13.4.0, 2026-12-16). `searchDashboards` and `listDashboardTrash` take `continue` and `limit` in the body and page the same way. Search requests take them in the body, with `apiVersion: search.grafana.app/v0alpha1` and `kind: SearchQuery` (`TrashQuery` for the trash). On Grafana 13.4.0, 2026-12-20, over three dashboards, `limit: 1` answered one dashboard per page and a fourth, empty page: the server sends `metadata.continue` with the last item too. After the three were deleted, the trash did the same. Through the SDK under strict response validation, `searchDashboards.pages({ limit: 1 })` gave three pages of one dashboard and an empty one, and `listDashboardTrash.pages({ limit: 1 })` over six deleted dashboards gave six and an empty one. `hybridSearchDashboards` answers no `metadata` and is not paginated.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v1#ListDashboard/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v1#ListDashboardSearchV1/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v1#ListDashboardTrashV1/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}
