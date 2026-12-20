@@ -36,6 +36,7 @@ const model = convertOpenApiToSmithy(docs.spec, {
   serviceName: "XAds",
   deferNaming: true,
   binaryTypes: true,
+  headerParams: true,
   // Error responses follow the uniform X Ads `{ errors: [{ code, message, ... }] }`
   // envelope handled by `XAdsProtocol` and `XAdsServiceErrors`.
   statusToErrorClass: {},

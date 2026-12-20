@@ -460,145 +460,6 @@ const extractEndpointsFromStandardPage = (page: string, markdown: string): RawEn
   return endpoints;
 };
 
-/**
- * Extract the Asynchronous Analytics job endpoints (`POST` and `GET`
- * `/stats/jobs/accounts/{account_id}`) from the `### Asynchronous Analytics`
- * section of `analytics.md`.
- */
-const extractAsyncAnalyticsEndpoints = (markdown: string): RawEndpoint[] => {
-  const start = markdown.indexOf("### Asynchronous Analytics");
-  if (start === -1) return [];
-  const nextSection = markdown.indexOf("\n### Reach and Average Frequency", start);
-  const section = nextSection === -1 ? markdown.slice(start) : markdown.slice(start, nextSection);
-
-  // Extract JSON code blocks in order:
-  //   block 0: POST stats/jobs/accounts/:account_id response
-  //   block 1: GET stats/jobs/accounts/:account_id response
-  const jsonBlocks: string[] = [];
-  const fenceRe = /```json[^\n]*\n([\s\S]*?)```/g;
-  for (const m of section.matchAll(fenceRe)) {
-    jsonBlocks.push(m[1]!);
-  }
-  if (jsonBlocks.length < 2) return [];
-
-  const postLines = [
-    "Create an asynchronous analytics job for the current account. Supports date ranges up to 90 days (45 days when segmented) and segmentation.",
-    "**Resource URL**",
-    "`https://ads-api.x.com/12/stats/jobs/accounts/:account_id`",
-    "**account\\_id** `string` *required*",
-    "The identifier for the leveraged account.",
-    "**entity** `enum` *required*",
-    "The entity type to retrieve data for. Possible values: `ACCOUNT`, `CAMPAIGN`, `FUNDING_INSTRUMENT`, `LINE_ITEM`, `PROMOTED_ACCOUNT`, `PROMOTED_TWEET`, `MEDIA_CREATIVE`",
-    "**entity\\_ids** `string` *required*",
-    "Specify a comma-separated list of up to 20 entity IDs to retrieve data for.",
-    "**start\\_time** `string` *required*",
-    "Start time in ISO 8601 format (whole hours).",
-    "**end\\_time** `string` *required*",
-    "Exclusive end time in ISO 8601 format (whole hours).",
-    "**granularity** `enum` *required*",
-    "Level of aggregation. Possible values: `DAY`, `HOUR`, `TOTAL`",
-    "**metric\\_groups** `enum` *required*",
-    "Specify a comma-separated list of metric groups. Possible values: `BILLING`, `ENGAGEMENT`, `LIFE_TIME_VALUE_MOBILE_CONVERSION`, `MOBILE_CONVERSION`, `VIDEO`, `WEB_CONVERSION`",
-    "**placement** `enum` *required*",
-    "Placement scope. Possible values: `ALL_ON_TWITTER`, `PUBLISHER_NETWORK`, `SPOTLIGHT`, `TREND`",
-    "**segmentation\\_type** `enum`",
-    "Optional segmentation dimension for async analytics.",
-    "**country** `string`",
-    "Optional ISO country code filter when segmenting by location.",
-    "**platform** `string`",
-    "Optional platform filter when segmenting by platform.",
-    "**Example Request**",
-    "`POST https://ads-api.x.com/12/stats/jobs/accounts/18ce54d4x5t?entity=LINE_ITEM&entity_ids=el32n&start_time=2026-03-12T00:00:00Z&end_time=2026-03-20T00:00:00Z&granularity=TOTAL&placement=ALL_ON_TWITTER&metric_groups=ENGAGEMENT`",
-    "**Example Response**",
-    "```json",
-    jsonBlocks[0]!,
-    "```",
-  ];
-
-  const getLines = [
-    "Retrieve status and download URLs for asynchronous analytics jobs belonging to the current account.",
-    "**Resource URL**",
-    "`https://ads-api.x.com/12/stats/jobs/accounts/:account_id`",
-    "**account\\_id** `string` *required*",
-    "The identifier for the leveraged account.",
-    "**job\\_ids** `string`",
-    "Specify a comma-separated list of up to 200 job IDs to check.",
-    "**count** `int` (default: 200)",
-    "Number of records to return per page.",
-    "**cursor** `string`",
-    "Specifies a cursor to get the next page of results.",
-    "**Example Request**",
-    "`GET https://ads-api.x.com/12/stats/jobs/accounts/18ce54d4x5t?job_ids=1120829647711653888`",
-    "**Example Response**",
-    "```json",
-    jsonBlocks[1]!,
-    "```",
-  ];
-
-  return [
-    {
-      source: "analytics",
-      method: "POST",
-      path: "/stats/jobs/accounts/{account_id}",
-      sandboxOnly: false,
-      summary: "Create an asynchronous analytics job for the current account.",
-      description:
-        "Create an asynchronous analytics job for the current account. Supports up to 90-day windows and segmentation.",
-      lines: postLines,
-    },
-    {
-      source: "analytics",
-      method: "GET",
-      path: "/stats/jobs/accounts/{account_id}",
-      sandboxOnly: false,
-      summary: "Retrieve status and download URLs for asynchronous analytics jobs.",
-      description:
-        "Retrieve status and download URLs for asynchronous analytics jobs belonging to the current account.",
-      lines: getLines,
-    },
-  ];
-};
-
-/**
- * Extract `POST /measurement/conversions/{pixel_id}` from
- * `measurement/web-conversions.md`.
- */
-const extractWebConversionsEndpoint = (markdown: string): RawEndpoint[] => {
-  if (!markdown.includes("POST: version/measurement/conversions/:pixel_id")) return [];
-  const dataMatch = markdown.match(/--data\s+'([\s\S]*?)'\s+--header/);
-  const respMatch = markdown.match(/### Example Response[\s\S]*?```json[^\n]*\n([\s\S]*?)```/);
-  if (!dataMatch || !respMatch) return [];
-  const lines = [
-    "Send web conversion events for a pixel.",
-    "**Resource URL**",
-    "`https://ads-api.x.com/12/measurement/conversions/:pixel_id`",
-    "**pixel\\_id** `string` *required*",
-    "The conversion pixel identifier.",
-    "**conversions** `array` *required*",
-    "Array of web conversion event objects to record.",
-    "**Example Request**",
-    "`POST 'Content-Type: application/json' https://ads-api.x.com/12/measurement/conversions/oka17`",
-    "```json",
-    dataMatch[1]!.trim(),
-    "```",
-    "**Example Response**",
-    "```json",
-    respMatch[1]!.trim(),
-    "```",
-  ];
-  return [
-    {
-      source: "measurement/web-conversions",
-      method: "POST",
-      path: "/measurement/conversions/{pixel_id}",
-      sandboxOnly: false,
-      summary: "Send web conversion events for a pixel.",
-      description: "Send web conversion events for a conversion pixel.",
-      lines,
-    },
-  ];
-};
-
 // ---------------------------------------------------------------------------
 // Parameter & Body parsing per endpoint
 // ---------------------------------------------------------------------------
@@ -1015,14 +876,7 @@ export const docsToOpenApi = (specsDir: string): DocsToOpenApiResult => {
       continue;
     }
     const markdown = fs.readFileSync(filePath, "utf8");
-    if (page === "measurement/web-conversions") {
-      rawEndpoints.push(...extractWebConversionsEndpoint(markdown));
-      continue;
-    }
     rawEndpoints.push(...extractEndpointsFromStandardPage(page, markdown));
-    if (page === "analytics") {
-      rawEndpoints.push(...extractAsyncAnalyticsEndpoints(markdown));
-    }
   }
 
   // Deduplicate by METHOD + path (first seen wins unless later has more detail)
@@ -1101,15 +955,14 @@ export const docsToOpenApi = (specsDir: string): DocsToOpenApiResult => {
       }
       // Content-Type is managed by the protocol
       if (param.name.toLowerCase() === "content-type") continue;
-      // X-App-Conversion-Token is an HTTP header secret
-      if (param.name === "X-App-Conversion-Token") {
+      // The docs list headers beside query and body parameters; only headers contain `-`.
+      if (param.name.includes("-")) {
         parameters.push({
           name: param.name,
           in: "header",
           required: param.required,
           schema: {
             type: "string",
-            "x-sensitive": true,
             ...(param.description ? { description: param.description } : {}),
           },
           ...(param.description ? { description: param.description } : {}),
@@ -1234,50 +1087,35 @@ export const docsToOpenApi = (specsDir: string): DocsToOpenApiResult => {
     }
 
     // Build response schema
-    const isBinaryDownload = ep.path.endsWith("/ad-export/api/v1/exports/{export_id}/download");
-    let responses: Schema;
-    if (isBinaryDownload) {
-      responses = {
-        "200": {
-          description: "Exported leads file stream.",
-          content: {
-            "application/octet-stream": {
-              schema: { type: "string", format: "binary" },
-            },
-          },
-        },
-      };
-    } else {
-      let responseSchema: Schema =
-        examples.responseJson !== undefined
-          ? inferSchemaFromValue(examples.responseJson, "", 0)
-          : { type: "object", additionalProperties: true };
+    const responseSchema: Schema =
+      examples.responseJson !== undefined
+        ? inferSchemaFromValue(examples.responseJson, "", 0)
+        : { type: "object", additionalProperties: true };
 
-      // Ensure cursor-paginated endpoints expose `next_cursor` and `total_count` when applicable
-      if (responseSchema.type === "object" && responseSchema.properties) {
-        const hasCursorParam = parameters.some((p) => p.in === "query" && p.name === "cursor");
-        const hasTotalCountParam = parameters.some(
-          (p) => p.in === "query" && p.name === "with_total_count",
-        );
-        if (hasCursorParam && !("next_cursor" in responseSchema.properties)) {
-          responseSchema.properties.next_cursor = { type: "string", nullable: true };
-        }
-        if (hasTotalCountParam && !("total_count" in responseSchema.properties)) {
-          responseSchema.properties.total_count = { type: "integer", nullable: true };
-        }
+    // Ensure cursor-paginated endpoints expose `next_cursor` and `total_count` when applicable
+    if (responseSchema.type === "object" && responseSchema.properties) {
+      const hasCursorParam = parameters.some((p) => p.in === "query" && p.name === "cursor");
+      const hasTotalCountParam = parameters.some(
+        (p) => p.in === "query" && p.name === "with_total_count",
+      );
+      if (hasCursorParam && !("next_cursor" in responseSchema.properties)) {
+        responseSchema.properties.next_cursor = { type: "string", nullable: true };
       }
+      if (hasTotalCountParam && !("total_count" in responseSchema.properties)) {
+        responseSchema.properties.total_count = { type: "integer", nullable: true };
+      }
+    }
 
-      responses = {
-        "200": {
-          description: "Success",
-          content: {
-            "application/json": {
-              schema: responseSchema,
-            },
+    const responses: Schema = {
+      "200": {
+        description: "Success",
+        content: {
+          "application/json": {
+            schema: responseSchema,
           },
         },
-      };
-    }
+      },
+    };
 
     let opId = operationIdFor(ep.method, ep.path);
     if (usedIds.has(opId)) {
