@@ -4,7 +4,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { PolymarketServiceErrors } from "../errors.ts";
-import { ClobProtocol, type PolymarketOpError, type PolymarketOpContext } from "../protocol.ts";
+import {
+  ClobProtocol,
+  ClobPublicProtocol,
+  type PolymarketPublicOpContext,
+  type PolymarketOpError,
+  type PolymarketOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -1731,13 +1737,13 @@ export const getBook: API.OperationMethod<
   GetBookRequest,
   OrderBookSummary,
   GetBookError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c12, 0) as any as S.Schema<GetBookRequest>,
   output: __S(106, __c13, 2) as any as S.Schema<OrderBookSummary>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBook",
@@ -1749,13 +1755,13 @@ export const getBooksGet: API.OperationMethod<
   GetBooksGetRequest,
   GetBooksGetResponse,
   GetBooksGetError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c14, 0) as any as S.Schema<GetBooksGetRequest>,
   output: __S(121, __c15, 1) as any as S.Schema<GetBooksGetResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBooksGet",
@@ -1767,13 +1773,13 @@ export const getBooksPost: API.OperationMethod<
   GetBooksPostRequest,
   GetBooksPostResponse,
   GetBooksPostError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c16, 0) as any as S.Schema<GetBooksPostRequest>,
   output: __S(121, __c15, 1) as any as S.Schema<GetBooksPostResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBooksPost",
@@ -1911,13 +1917,13 @@ export const getLastTradePrice: API.OperationMethod<
   GetLastTradePriceRequest,
   GetLastTradePriceResponse,
   GetLastTradePriceError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c28, 0) as any as S.Schema<GetLastTradePriceRequest>,
   output: __S(225, __c28, 1) as any as S.Schema<GetLastTradePriceResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetLastTradePrice",
@@ -1929,13 +1935,13 @@ export const getLastTradesPricesGet: API.OperationMethod<
   GetLastTradesPricesGetRequest,
   GetLastTradesPricesGetResponse,
   GetLastTradesPricesGetError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(232, __c29, 0) as any as S.Schema<GetLastTradesPricesGetRequest>,
   output: __S(242, __c30, 2) as any as S.Schema<GetLastTradesPricesGetResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetLastTradesPricesGet",
@@ -1947,13 +1953,13 @@ export const getLastTradesPricesPost: API.OperationMethod<
   GetLastTradesPricesPostRequest,
   GetLastTradesPricesPostResponse,
   GetLastTradesPricesPostError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(248, __c31, 0) as any as S.Schema<GetLastTradesPricesPostRequest>,
   output: __S(242, __c30, 2) as any as S.Schema<GetLastTradesPricesPostResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetLastTradesPricesPost",
@@ -1983,13 +1989,13 @@ export const getMarketLiveActivity: API.OperationMethod<
   GetMarketLiveActivityRequest,
   LiveActivityMarket,
   GetMarketLiveActivityError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(264, __c33, 0) as any as S.Schema<GetMarketLiveActivityRequest>,
   output: __S(272, __c34, 0) as any as S.Schema<LiveActivityMarket>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMarketLiveActivity",
@@ -2001,13 +2007,13 @@ export const getMarketsLiveActivity: API.OperationMethod<
   GetMarketsLiveActivityRequest,
   GetMarketsLiveActivityResponse,
   GetMarketsLiveActivityError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c36, 0) as any as S.Schema<GetMarketsLiveActivityRequest>,
   output: __S(290, __c36, 2) as any as S.Schema<GetMarketsLiveActivityResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMarketsLiveActivity",
@@ -2019,13 +2025,13 @@ export const getMidpoint: API.OperationMethod<
   GetMidpointRequest,
   GetMidpointResponse,
   GetMidpointError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(296, __c37, 0) as any as S.Schema<GetMidpointRequest>,
   output: __S(297, __c37, 1) as any as S.Schema<GetMidpointResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMidpoint",
@@ -2037,13 +2043,13 @@ export const getMidpointsGet: API.OperationMethod<
   GetMidpointsGetRequest,
   GetMidpointsGetResponse,
   GetMidpointsGetError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(304, __c38, 0) as any as S.Schema<GetMidpointsGetRequest>,
   output: __S(312, __c39, 0) as any as S.Schema<GetMidpointsGetResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMidpointsGet",
@@ -2055,13 +2061,13 @@ export const getMidpointsPost: API.OperationMethod<
   GetMidpointsPostRequest,
   GetMidpointsPostResponse,
   GetMidpointsPostError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c40, 0) as any as S.Schema<GetMidpointsPostRequest>,
   output: __S(312, __c39, 0) as any as S.Schema<GetMidpointsPostResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMidpointsPost",
@@ -2091,13 +2097,13 @@ export const getNegRisk: API.OperationMethod<
   GetNegRiskRequest,
   NegRisk,
   GetNegRiskError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c44, 0) as any as S.Schema<GetNegRiskRequest>,
   output: __S(360, __c45, 0) as any as S.Schema<NegRisk>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetNegRisk",
@@ -2109,13 +2115,13 @@ export const getNegRiskByPath: API.OperationMethod<
   GetNegRiskByPathRequest,
   NegRisk,
   GetNegRiskByPathError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(368, __c46, 0) as any as S.Schema<GetNegRiskByPathRequest>,
   output: __S(360, __c45, 0) as any as S.Schema<NegRisk>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetNegRiskByPath",
@@ -2217,13 +2223,13 @@ export const getPrice: API.OperationMethod<
   GetPriceRequest,
   GetPriceResponse,
   GetPriceError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(432, __c54, 0) as any as S.Schema<GetPriceRequest>,
   output: __S(433, __c54, 1) as any as S.Schema<GetPriceResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPrice",
@@ -2235,13 +2241,13 @@ export const getPricesGet: API.OperationMethod<
   GetPricesGetRequest,
   GetPricesGetResponse,
   GetPricesGetError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(440, __c55, 0) as any as S.Schema<GetPricesGetRequest>,
   output: __S(449, __c56, 1) as any as S.Schema<GetPricesGetResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPricesGet",
@@ -2253,13 +2259,13 @@ export const getPricesPost: API.OperationMethod<
   GetPricesPostRequest,
   GetPricesPostResponse,
   GetPricesPostError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(464, __c58, 0) as any as S.Schema<GetPricesPostRequest>,
   output: __S(449, __c56, 1) as any as S.Schema<GetPricesPostResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPricesPost",
@@ -2325,13 +2331,13 @@ export const getSamplingMarkets: API.OperationMethod<
   GetSamplingMarketsRequest,
   PaginatedMarkets,
   GetSamplingMarketsError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(496, __c62, 0) as any as S.Schema<GetSamplingMarketsRequest>,
   output: __S(499, __c62, 3) as any as S.Schema<PaginatedMarkets>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSamplingMarkets",
@@ -2343,13 +2349,13 @@ export const getSamplingSimplifiedMarkets: API.OperationMethod<
   GetSamplingSimplifiedMarketsRequest,
   PaginatedSimplifiedMarkets,
   GetSamplingSimplifiedMarketsError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c64, 0) as any as S.Schema<GetSamplingSimplifiedMarketsRequest>,
   output: __S(522, __c65, 2) as any as S.Schema<PaginatedSimplifiedMarkets>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSamplingSimplifiedMarkets",
@@ -2361,13 +2367,13 @@ export const getSimplifiedMarkets: API.OperationMethod<
   GetSimplifiedMarketsRequest,
   PaginatedSimplifiedMarkets,
   GetSimplifiedMarketsError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c68, 0) as any as S.Schema<GetSimplifiedMarketsRequest>,
   output: __S(522, __c65, 2) as any as S.Schema<PaginatedSimplifiedMarkets>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSimplifiedMarkets",
@@ -2379,13 +2385,13 @@ export const getSpread: API.OperationMethod<
   GetSpreadRequest,
   GetSpreadResponse,
   GetSpreadError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(552, __c69, 0) as any as S.Schema<GetSpreadRequest>,
   output: __S(553, __c69, 1) as any as S.Schema<GetSpreadResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSpread",
@@ -2397,13 +2403,13 @@ export const getSpreads: API.OperationMethod<
   GetSpreadsRequest,
   GetSpreadsResponse,
   GetSpreadsError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(560, __c70, 0) as any as S.Schema<GetSpreadsRequest>,
   output: __S(312, __c39, 0) as any as S.Schema<GetSpreadsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSpreads",
@@ -2415,13 +2421,13 @@ export const getTickSize: API.OperationMethod<
   GetTickSizeRequest,
   TickSize,
   GetTickSizeError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(568, __c71, 0) as any as S.Schema<GetTickSizeRequest>,
   output: __S(576, __c72, 0) as any as S.Schema<TickSize>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTickSize",
@@ -2433,13 +2439,13 @@ export const getTickSizeByPath: API.OperationMethod<
   GetTickSizeByPathRequest,
   TickSize,
   GetTickSizeByPathError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(584, __c73, 0) as any as S.Schema<GetTickSizeByPathRequest>,
   output: __S(576, __c72, 0) as any as S.Schema<TickSize>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTickSizeByPath",
@@ -2451,13 +2457,13 @@ export const getTime: API.OperationMethod<
   GetTimeRequest,
   GetTimeResponse,
   GetTimeError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(592, __c74, 0) as any as S.Schema<GetTimeRequest>,
   output: __S(593, __c74, 1) as any as S.Schema<GetTimeResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
+  protocol: ClobPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTime",

@@ -88,6 +88,10 @@ const specFor = (model: any): SdkSpec => ({
     serviceErrors: "PolymarketServiceErrors",
     protocol: protocolFor(model),
     retry: "Retry.Retry",
+    noAuth: {
+      protocol: protocolFor(model).replace(/Protocol$/, "PublicProtocol"),
+      contextType: "PolymarketPublicOpContext",
+    },
   },
 
   postProcess: (code) =>
