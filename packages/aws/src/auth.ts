@@ -21,7 +21,6 @@ import {
   AwsCredentialProviderError,
   ConflictingSSORegion,
   ConflictingSSOStartUrl,
-  Credentials,
   ExpiredSSOToken,
   fromAwsCredentialIdentity,
   InvalidSSOProfile,
@@ -284,15 +283,6 @@ export const makeAuthService = () =>
           }).pipe(
             Effect.provide(additionalProperties),
             Effect.provideService(Endpoint, Effect.succeed(undefined)),
-            Effect.provideService(
-              Credentials,
-              Effect.succeed(
-                fromAwsCredentialIdentity(
-                  { accessKeyId: "", secretAccessKey: Redacted.make("") },
-                  ssoRegion,
-                ),
-              ),
-            ),
             Effect.provideService(HttpClient.HttpClient, client),
           ),
         ),
@@ -496,15 +486,6 @@ export const makeAuthService = () =>
             }).pipe(
               Effect.provide(additionalProperties),
               Effect.provideService(Endpoint, Effect.succeed(undefined)),
-              Effect.provideService(
-                Credentials,
-                Effect.succeed(
-                  fromAwsCredentialIdentity(
-                    { accessKeyId: "", secretAccessKey: Redacted.make("") },
-                    profile.sso_region!,
-                  ),
-                ),
-              ),
               Effect.provideService(HttpClient.HttpClient, client),
             ),
           ),

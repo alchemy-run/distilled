@@ -21,15 +21,11 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
-import {
-  createLazyProvider,
-  Credentials,
-  fromAwsCredentialIdentity,
-} from "../credentials-service.ts";
+import { createLazyProvider } from "../credentials-service.ts";
 import type * as Region from "../region.ts";
 import { getHomeDir } from "../util/shared-config.ts";
 import { type CredentialSource, CredentialSourceError, env } from "./credential-source.ts";
-import { withHttpClient } from "./http-client.ts";
+import { withDefaultRegion, withHttpClient } from "./http-client.ts";
 import { nodeFileSystem } from "./node-file-system.ts";
 import { getProfileName, loadProfiles, profileRegion } from "./profile.ts";
 import { stsRegion } from "./sts.ts";
@@ -284,9 +280,7 @@ const accessDeniedMessage = (code: string, message: string): string => {
 
 /**
  * Exchange the refresh token for a new set of credentials. The call is
- * authorised by the DPoP proof, but the generated operation still requires
- * a `Credentials` service, so a placeholder identity is supplied; only its
- * region is used.
+ * authorised by the DPoP proof.
  */
 const refresh = (
   loginSession: string,
@@ -311,15 +305,7 @@ const refresh = (
         refreshToken: Redacted.make(token.refreshToken),
       },
     }).pipe(
-      Effect.provideService(
-        Credentials,
-        Effect.succeed(
-          fromAwsCredentialIdentity(
-            { accessKeyId: "", secretAccessKey: Redacted.make("") },
-            region,
-          ),
-        ),
-      ),
+      withDefaultRegion(region),
       withDpop(proof),
       withHttpClient,
       Effect.flatMap((response) => {

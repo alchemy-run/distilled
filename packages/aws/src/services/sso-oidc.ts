@@ -378,7 +378,7 @@ export const createToken: API.OperationMethod<
   CreateTokenRequest & RegionInput,
   CreateTokenResponse,
   CreateTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateTokenRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<CreateTokenResponse>,
@@ -474,7 +474,7 @@ export const registerClient: API.OperationMethod<
   RegisterClientRequest & RegionInput,
   RegisterClientResponse,
   RegisterClientError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<RegisterClientRequest>,
   output: __S(13, __c3, 1) as any as S.Schema<RegisterClientResponse>,
@@ -510,7 +510,7 @@ export const startDeviceAuthorization: API.OperationMethod<
   StartDeviceAuthorizationRequest & RegionInput,
   StartDeviceAuthorizationResponse,
   StartDeviceAuthorizationError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<StartDeviceAuthorizationRequest>,
   output: __S(17, __c4, 1) as any as S.Schema<StartDeviceAuthorizationResponse>,
