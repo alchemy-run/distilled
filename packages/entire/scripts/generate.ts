@@ -93,6 +93,10 @@ const makeSpec = (protocol: string): SdkSpec => ({
     commonErrorType: "EntireOpError",
     serviceErrors: "EntireServiceErrors",
     protocol,
+    noAuth: {
+      protocol: protocol.replace(/Protocol$/, "PublicProtocol"),
+      contextType: "EntirePublicOpContext",
+    },
     retry: "Retry.Retry",
   },
 

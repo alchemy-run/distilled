@@ -7,6 +7,8 @@ import type * as Redacted from "effect/Redacted";
 import { CustomerioServiceErrors } from "../errors.ts";
 import {
   CustomerioProtocol,
+  CustomerioPublicProtocol,
+  type CustomerioPublicOpContext,
   type CustomerioOpError,
   type CustomerioOpContext,
 } from "../protocol.ts";
@@ -36578,13 +36580,13 @@ export const getCioAllowlist: API.OperationMethod<
   GetCioAllowlistRequest,
   GetCioAllowlistResponse,
   GetCioAllowlistError,
-  CustomerioOpContext
+  CustomerioPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2848, __c178, 0) as any as S.Schema<GetCioAllowlistRequest>,
   output: __S(2849, __c178, 1) as any as S.Schema<GetCioAllowlistResponse>,
   errors: [],
   serviceErrors: CustomerioServiceErrors,
-  protocol: CustomerioProtocol,
+  protocol: CustomerioPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCioAllowlist",

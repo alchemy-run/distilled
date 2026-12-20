@@ -42,6 +42,7 @@ const ON_CALL: Record<string, string> = {
   convex: "an API that needs a token or a deployment URL, when the credentials have none",
   daytona: "a toolbox call, when the credentials name no sandbox",
   e2b: "an envd call with no sandbox connection, a volume call with no volume connection",
+  executor: "getHealth with no instance URL, which only a credentials layer sets",
   s2: "a stream operation, when the credentials have no basin",
   unifi: "a console-hosted call with no console, from the call or a Console layer",
 };

@@ -65,6 +65,7 @@ const customerioSpec: SdkSpec = {
     commonErrorType: "CustomerioOpError",
     serviceErrors: "CustomerioServiceErrors",
     protocol: "CustomerioProtocol",
+    noAuth: { protocol: "CustomerioPublicProtocol", contextType: "CustomerioPublicOpContext" },
     retry: "Retry.Retry",
   },
 

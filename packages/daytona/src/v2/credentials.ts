@@ -110,6 +110,16 @@ export class Credentials
     Effect.Effect<Checked<Config>, TokenRequestFailed>
   >()("DaytonaV2Credentials") {}
 
+/**
+ * The v2 API root of the operations that send no credentials. Default
+ * {@link DEFAULT_API_BASE_URL}; `fromApiKey`, `fromJwt` and
+ * `CredentialsFromEnv` set it to their checked `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "DaytonaV2ApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
 // ============================================================================
 // Checks
 // ============================================================================
@@ -239,6 +249,19 @@ export interface Endpoints {
   readonly region?: string;
 }
 
+const layerOf = (
+  endpoints: Endpoints,
+  credentials: Effect.Effect<Checked<Config>, TokenRequestFailed>,
+): Effect.Effect<Layer.Layer<Credentials>, ConfigError> =>
+  Effect.map(
+    baseUrl("Daytona apiBaseUrl", endpoints.apiBaseUrl ?? DEFAULT_API_BASE_URL, false),
+    (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, credentials),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
+      ),
+  );
+
 const configOf = (token: Redacted.Redacted<string>, endpoints: Endpoints): Config => {
   const apiBaseUrl = endpoints.apiBaseUrl ?? DEFAULT_API_BASE_URL;
   return {
@@ -264,9 +287,10 @@ export interface ApiKeyConfig extends Endpoints {
 
 /** A layer from a bearer credential, checked when the layer is built. */
 export const fromApiKey = (config: ApiKeyConfig): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    Effect.map(check(configOf(config.apiKey, config)), (checked) => Effect.succeed(checked)),
+  Layer.unwrap(
+    Effect.flatMap(check(configOf(config.apiKey, config)), (checked) =>
+      layerOf(config, Effect.succeed(checked)),
+    ),
   );
 
 /** Alias of {@link fromApiKey}. */
@@ -377,7 +401,9 @@ export const makeJwtCredentials = (
 export const fromJwt = (
   config: JwtConfig,
 ): Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =>
-  Layer.effect(Credentials, makeJwtCredentials(config));
+  Layer.unwrap(
+    Effect.flatMap(makeJwtCredentials(config), (credentials) => layerOf(config, credentials)),
+  );
 
 // ============================================================================
 // Environment
@@ -425,8 +451,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * with `ConfigError`. The JWT token cache belongs to the layer.
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =
-  /*@__PURE__*/ Layer.effect(
-    Credentials,
+  /*@__PURE__*/ Layer.unwrap(
     /*@__PURE__*/ Effect.gen(function* () {
       const env = yield* envConfig.pipe(
         Effect.mapError(
@@ -448,7 +473,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError, HttpClien
         });
       }
       if (apiKey !== undefined) {
-        return Effect.succeed(yield* check(configOf(apiKey, withoutUndefined(endpoints))));
+        const checked = yield* check(configOf(apiKey, withoutUndefined(endpoints)));
+        return yield* layerOf(endpoints, Effect.succeed(checked));
       }
       if (jwtToken !== undefined) {
         const projectId = Option.getOrUndefined(env.projectId);
@@ -457,7 +483,12 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError, HttpClien
             message: "DAYTONA_JWT_TOKEN requires DAYTONA_PROJECT_ID",
           });
         }
-        return yield* makeJwtCredentials({ jwtToken, projectId, ...withoutUndefined(endpoints) });
+        const credentials = yield* makeJwtCredentials({
+          jwtToken,
+          projectId,
+          ...withoutUndefined(endpoints),
+        });
+        return yield* layerOf(endpoints, credentials);
       }
       return yield* new ConfigError({
         message: "DAYTONA_API_KEY, or DAYTONA_JWT_TOKEN and DAYTONA_PROJECT_ID, is required",
