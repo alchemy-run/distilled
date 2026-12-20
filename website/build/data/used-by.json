@@ -1,0 +1,4 @@
+{
+  "_about": "Projects other than Alchemy that depend on a distilled package, keyed by packages/<dir>. Alchemy is read from its package.json at build time (build/alchemy-usage.ts). Each entry is shown on the site as a link, and a zero-patch package with any entry is on the honour roll.",
+  "sproutboat": [{ "name": "Sproutboat", "url": "https://sproutboat.com" }]
+}
