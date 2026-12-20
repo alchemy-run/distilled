@@ -423,10 +423,20 @@ export interface ExecCommandRequest {
   dir?: string | undefined;
   body?: RawBody | undefined;
 }
-export interface ExecResult {
-  exit_code?: number | undefined;
-  stdout?: string | undefined;
-  stderr?: string | undefined;
+export type ExecChunkType = "stdout" | "stderr";
+export interface ExecOutputChunk {
+  type: ExecChunkType;
+  data: string;
+}
+export type ExecExitType = "exit";
+export interface ExecExitChunk {
+  type: ExecExitType;
+  exit_code: number;
+}
+export type ExecChunk = ExecOutputChunk | ExecExitChunk;
+export type ExecChunkList = Array<ExecChunk>;
+export interface ExecChunks {
+  items: ExecChunkList;
 }
 export interface GetCheckpointRequest {
   name: string;
@@ -1566,18 +1576,19 @@ export type ExecCommandError =
   | NotFound
   | SpritesOpError;
 /** Execute Command Execute a command via simple HTTP POST (non-TTY only). Simpler alternative for exec for environments that can't handle websockets. */
-export const execCommand: API.OperationMethod<
+export const execCommand: API.StreamingOperationMethod<
   ExecCommandRequest,
-  ExecResult,
+  ExecChunks,
   ExecCommandError,
   SpritesOpContext
-> = /*@__PURE__*/ API.make(() => ({
+> = /*@__PURE__*/ API.makeStreaming(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<ExecCommandRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<ExecResult>,
+  output: __S(93, __c11, 5) as any as S.Schema<ExecChunks>,
   errors: [BadRequest, SpritesNotEnabled, Forbidden, NotFound],
   serviceErrors: FlyIoServiceErrors,
   protocol: SpritesExecProtocol,
   retry: Retry.Retry,
+  framing: T.execFrames,
   telemetry: TELEMETRY,
   span: "ExecCommand",
 }));
@@ -2668,11 +2679,27 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          exit_code: S.optional(S.Number),
-          stdout: S.optional(S.String),
-          stderr: S.optional(S.String),
+          type: S.String,
+          data: S.String,
         }),
-      ).annotate({ identifier: "ExecResult" });
+      ).annotate({ identifier: "ExecOutputChunk" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          exit_code: S.Number,
+        }),
+      ).annotate({ identifier: "ExecExitChunk" });
+    case 3:
+      return S.Union([__S(89, __c11, 1), __S(90, __c11, 2)]);
+    case 4:
+      return S.Array(__S(91, __c11, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(92, __c11, 4),
+        }),
+      ).annotate({ identifier: "ExecChunks" });
   }
 }
 function __c12(j: number): any {

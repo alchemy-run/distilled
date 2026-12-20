@@ -190,36 +190,6 @@ const parseMaybeNdjson = (body: unknown): unknown => {
   }
 };
 
-/**
- * HTTP exec (`POST /sprites/{name}/exec`) returns `application/octet-stream`
- * frames: 1-byte stream id + payload. Ids: 1 stdout, 2 stderr, 3 exit
- * (payload is a single exit-code byte). HTTP may coalesce chunks; for a
- * complete body the exit frame is the last two bytes when present.
- */
-const parseSpritesExecFrames = (
-  bytes: Uint8Array,
-): { stdout: string; stderr: string; exit_code: number } | undefined => {
-  if (bytes.length === 0) return undefined;
-  const first = bytes[0]!;
-  if (first > 3) return undefined;
-  let end = bytes.length;
-  let exit_code = 0;
-  if (end >= 2 && bytes[end - 2] === 3) {
-    exit_code = bytes[end - 1]!;
-    end -= 2;
-  }
-  let stdout = "";
-  let stderr = "";
-  if (end > 0) {
-    const decoder = new TextDecoder();
-    const id = bytes[0]!;
-    const payload = decoder.decode(bytes.subarray(1, end));
-    if (id === 2) stderr = payload;
-    else stdout = payload;
-  }
-  return { stdout, stderr, exit_code };
-};
-
 const SPRITES_NOT_ENABLED = /sprites not enabled/i;
 
 const haystackOf = (body: unknown, text: string): string => {
@@ -250,10 +220,7 @@ const encodeSpritesRequest = ({ input, inputAst }: EncodeArgs) =>
     });
   });
 
-const decodeSprites = (
-  { response, outputAst, errors: errorClasses }: DecodeArgs,
-  frames: boolean,
-) =>
+const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
   Effect.gen(function* () {
     const status = response.status;
     const binary =
@@ -262,10 +229,9 @@ const decodeSprites = (
 
     const buffer = yield* response.arrayBuffer.pipe(Effect.map((bytes) => new Uint8Array(bytes)));
     const text = new TextDecoder().decode(buffer);
-    const execFrames = frames && status < 400 ? parseSpritesExecFrames(buffer) : undefined;
     let json: unknown;
     let nonJson = false;
-    if (execFrames === undefined && text.trim().length > 0) {
+    if (text.trim().length > 0) {
       try {
         json = JSON.parse(text);
       } catch {
@@ -317,16 +283,14 @@ const decodeSprites = (
       );
     }
 
-    // Strict mode checks the mapped body (or parsed exec frames) against the
-    // output schema, and parse errors withhold a body that can hold a secret
-    // (core `validateSuccess`).
-    const body: unknown =
-      execFrames ?? parseMaybeNdjson(nonJson ? text : json === undefined ? {} : json);
+    // Strict mode checks the mapped body against the output schema, and parse
+    // errors withhold a body that can hold a secret (core `validateSuccess`).
+    const body: unknown = parseMaybeNdjson(nonJson ? text : json === undefined ? {} : json);
     return yield* validateSuccess(
       outputAst,
       {
         value: mapKeys(outputAst, body, "decode"),
-        body: execFrames ?? (nonJson ? text : json),
+        body: nonJson ? text : json,
         nonJson,
       },
       (info) => new FlyIoParseError(info),
@@ -335,17 +299,21 @@ const decodeSprites = (
 
 const spritesProtocolMethods = {
   encode: encodeSpritesRequest,
-  decode: (args: DecodeArgs) => decodeSprites(args, false),
+  decode: decodeSpritesResponse,
 } satisfies Protocol<unknown, unknown>;
 
 /** Sprites REST at `https://api.sprites.dev/v1`, with the {@link SpritesCredentials} token. */
 export const SpritesProtocol: ProtocolOf<typeof spritesProtocolMethods> = spritesProtocolMethods;
 
-const spritesExecProtocolMethods = {
-  encode: encodeSpritesRequest,
-  decode: (args: DecodeArgs) => decodeSprites(args, true),
-} satisfies Protocol<unknown, unknown>;
-
-/** {@link SpritesProtocol} for HTTP exec, whose 2xx body is stdout/stderr/exit frames. */
-export const SpritesExecProtocol: ProtocolOf<typeof spritesExecProtocolMethods> =
-  spritesExecProtocolMethods;
+export const SpritesExecProtocol = /*@__PURE__*/ restProtocol({
+  credentials: SpritesCredentials,
+  baseUrl: () => DEFAULT_SPRITES_API_BASE_URL,
+  headers: (creds) => ({ Authorization: `Bearer ${Redacted.value(creds.token)}` }),
+  errorEnvelope: errorEnv,
+  classifyError: ({ message, body }) =>
+    SPRITES_NOT_ENABLED.test(haystackOf(body, message))
+      ? new SpritesNotEnabled({ message })
+      : undefined,
+  unknownError: (info) => new UnknownFlyIoError(unknownErrorProps(info)),
+  parseError: ({ body, cause }) => new FlyIoParseError({ body, cause }),
+});
