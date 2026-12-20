@@ -1,0 +1,33 @@
+{
+  "description": "Add optional nullable `groupId` (`string | null`) to `EnvironmentConfig.buckets[id]` and `EnvironmentConfig.groups[id]`, matching `EnvironmentConfig.services[id].groupId` and the GraphQL `Bucket.groupId` / `Group.groupId` fields. Observed live on 2026-12-20 against `backboard.railway.com/graphql/v2`: `environmentPatchCommit` accepts `patch.buckets[bucketId].groupId` (`string | null`) with HTTP 200 and `Query.environment.config` returns `buckets[bucketId].groupId` on the wire, while `environment.schema.json` omits `groupId` from `buckets` and `groups` entries.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/types/EnvironmentConfig/schema/properties/buckets/anyOf/0/additionalProperties/properties/groupId",
+      "value": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/EnvironmentConfig/schema/properties/groups/anyOf/0/additionalProperties/properties/groupId",
+      "value": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    }
+  ]
+}

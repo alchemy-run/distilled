@@ -1716,6 +1716,7 @@ export type EnvironmentConfig = {
               }>
             | null
             | undefined;
+          readonly groupId?: string | null | undefined;
         };
       }
     | null
@@ -1729,6 +1730,7 @@ export type EnvironmentConfig = {
           readonly isCollapsed?: boolean | null | undefined;
           readonly isDeleted?: boolean | null | undefined;
           readonly isCreated?: boolean | null | undefined;
+          readonly groupId?: string | null | undefined;
         };
       }
     | null
