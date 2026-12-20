@@ -65,6 +65,7 @@ const meilisearchSpec: SdkSpec = {
     commonErrorType: "MeilisearchOpError",
     serviceErrors: "MeilisearchServiceErrors",
     protocol: "MeilisearchProtocol",
+    noAuth: { protocol: "MeilisearchPublicProtocol", contextType: "MeilisearchPublicOpContext" },
     retry: "Retry.Retry",
   },
 

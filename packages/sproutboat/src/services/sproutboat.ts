@@ -9,6 +9,8 @@ import type * as Redacted from "effect/Redacted";
 import { SproutboatServiceErrors } from "../errors.ts";
 import {
   SproutboatProtocol,
+  SproutboatPublicProtocol,
+  type SproutboatPublicOpContext,
   type SproutboatOpError,
   type SproutboatOpContext,
 } from "../protocol.ts";
@@ -3449,13 +3451,13 @@ export const getHealth: API.OperationMethod<
   GetHealthRequest,
   GetHealthResponse,
   GetHealthError,
-  SproutboatOpContext
+  SproutboatPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(560, __c35, 0) as any as S.Schema<GetHealthRequest>,
   output: __S(561, __c35, 1) as any as S.Schema<GetHealthResponse>,
   errors: [],
   serviceErrors: SproutboatServiceErrors,
-  protocol: SproutboatProtocol,
+  protocol: SproutboatPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHealth",

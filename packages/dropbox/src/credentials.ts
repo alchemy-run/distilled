@@ -36,7 +36,6 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -82,6 +81,25 @@ export class Credentials
     Credentials,
     Effect.Effect<ResolvedCredentials, TokenRequestFailed>
   >()("DropboxCredentials") {}
+
+/**
+ * The hosts of the operations that send no token (the long-poll and
+ * `oauth2Token`). Default Dropbox's own; `fromRefreshToken`,
+ * `fromAccessToken` and `CredentialsFromEnv` set them to their base URLs.
+ */
+export const PublicBaseUrls = /*@__PURE__*/ Context.Reference<Effect.Effect<Required<BaseUrls>>>(
+  "DropboxPublicBaseUrls",
+  { defaultValue: () => Effect.succeed(hostsOf({})) },
+);
+
+const hostsFrom = (config: Hosts): Hosts => ({
+  apiBaseUrl: config.apiBaseUrl,
+  contentBaseUrl: config.contentBaseUrl,
+  notifyBaseUrl: config.notifyBaseUrl,
+});
+
+const publicBaseUrlsLayer = (config: Hosts) =>
+  Layer.succeed(PublicBaseUrls, Effect.succeed(hostsFrom(config)));
 
 /** Refresh the access token this long before it expires. */
 const REFRESH_BEFORE_EXPIRY_S = 300;
@@ -152,23 +170,14 @@ const refreshed = (
     readonly refreshToken: Redacted.Redacted<string>;
   },
 ): Effect.Effect<ResolvedCredentials, TokenRequestFailed> => {
-  const hosts: Hosts = {
-    apiBaseUrl: config.apiBaseUrl,
-    contentBaseUrl: config.contentBaseUrl,
-    notifyBaseUrl: config.notifyBaseUrl,
-  };
+  const hosts = hostsFrom(config);
   const failed = (reason: string, status: number | undefined) =>
     new TokenRequestFailed({
       message: `Dropbox access token request failed: ${reason}`,
       ...(status !== undefined ? { status } : {}),
     });
-  const mint = Effect.suspend(() => {
-    // The token endpoint authenticates the app from the body; it gets no bearer.
-    const tokenClient = HttpClient.mapRequest(
-      client,
-      HttpClientRequest.removeHeader("authorization"),
-    );
-    return loadModule(() => import("./token-operation.ts")).pipe(
+  const mint = Effect.suspend(() =>
+    loadModule(() => import("./token-operation.ts")).pipe(
       Effect.flatMap(({ oauth2Token }) =>
         oauth2Token({
           grant_type: "refresh_token",
@@ -177,11 +186,8 @@ const refreshed = (
           ...(config.clientSecret !== undefined ? { client_secret: config.clientSecret } : {}),
         }).pipe(
           Effect.provide(lenient),
-          Effect.provideService(
-            Credentials,
-            Effect.succeed({ ...hosts, accessToken: Redacted.make("") }),
-          ),
-          Effect.provideService(HttpClient.HttpClient, tokenClient),
+          Effect.provideService(PublicBaseUrls, Effect.succeed(hosts)),
+          Effect.provideService(HttpClient.HttpClient, client),
         ),
       ),
       Effect.mapError((cause) => failed(cause.message || cause._tag, responseStatusOf(cause))),
@@ -199,8 +205,8 @@ const refreshed = (
           refreshAt: Date.now() + keep * 1000,
         });
       }),
-    );
-  });
+    ),
+  );
   return refreshing(mint, (cached) => cached.refreshAt, {
     onTimeout: (timeoutMs) =>
       new TokenRequestFailed({
@@ -219,12 +225,7 @@ const resolve = (
 > => {
   if ("accessToken" in config) {
     return Effect.succeed(
-      Effect.succeed({
-        apiBaseUrl: config.apiBaseUrl,
-        contentBaseUrl: config.contentBaseUrl,
-        notifyBaseUrl: config.notifyBaseUrl,
-        accessToken: config.accessToken,
-      }),
+      Effect.succeed({ ...hostsFrom(config), accessToken: config.accessToken }),
     );
   }
   return Effect.gen(function* () {
@@ -232,6 +233,11 @@ const resolve = (
     return refreshed(client, config);
   });
 };
+
+const layerFor = (
+  config: Checked<Config>,
+): Layer.Layer<Credentials, never, HttpClient.HttpClient> =>
+  Layer.mergeAll(Layer.effect(Credentials, resolve(config)), publicBaseUrlsLayer(config));
 
 const hostsOf = (urls: BaseUrls): Hosts => ({
   apiBaseUrl: urls.apiBaseUrl ?? DEFAULT_API_BASE_URL,
@@ -252,16 +258,15 @@ export const fromRefreshToken = (
     readonly refreshToken: Redacted.Redacted<string>;
   },
 ): Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =>
-  Layer.effect(
-    Credentials,
-    Effect.flatMap(
+  Layer.unwrap(
+    Effect.map(
       check({
         ...hostsOf(config),
         clientId: config.clientId,
         ...(config.clientSecret !== undefined ? { clientSecret: config.clientSecret } : {}),
         refreshToken: config.refreshToken,
       }),
-      resolve,
+      layerFor,
     ),
   );
 
@@ -269,17 +274,15 @@ export const fromRefreshToken = (
 export const fromAccessToken = (
   config: BaseUrls & { readonly accessToken: Redacted.Redacted<string> },
 ): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    Effect.map(
-      check({ ...hostsOf(config), accessToken: config.accessToken }),
-      (checked): Effect.Effect<ResolvedCredentials, TokenRequestFailed> =>
-        Effect.succeed({
-          apiBaseUrl: checked.apiBaseUrl,
-          contentBaseUrl: checked.contentBaseUrl,
-          notifyBaseUrl: checked.notifyBaseUrl,
-          accessToken: config.accessToken,
-        }),
+  Layer.unwrap(
+    Effect.map(check({ ...hostsOf(config), accessToken: config.accessToken }), (checked) =>
+      Layer.mergeAll(
+        Layer.succeed(
+          Credentials,
+          Effect.succeed({ ...hostsFrom(checked), accessToken: config.accessToken }),
+        ),
+        publicBaseUrlsLayer(checked),
+      ),
     ),
   );
 
@@ -320,8 +323,7 @@ const EnvConfig = /*@__PURE__*/ EffectConfig.all({
  * `ConfigError`.
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =
-  /*@__PURE__*/ Layer.effect(
-    Credentials,
+  /*@__PURE__*/ Layer.unwrap(
     Effect.gen(function* () {
       const env = yield* EnvConfig.pipe(
         Effect.mapError(
@@ -351,17 +353,16 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError, HttpClien
         });
       }
       if (accessToken !== undefined) {
-        return yield* Effect.flatMap(check({ ...hosts, accessToken }), resolve);
+        return layerFor(yield* check({ ...hosts, accessToken }));
       }
       if (clientId !== undefined && refreshToken !== undefined) {
-        return yield* Effect.flatMap(
-          check({
+        return layerFor(
+          yield* check({
             ...hosts,
             clientId,
             ...(clientSecret !== undefined ? { clientSecret } : {}),
             refreshToken,
           }),
-          resolve,
         );
       }
       if (app) {

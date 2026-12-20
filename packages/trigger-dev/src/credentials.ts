@@ -25,18 +25,31 @@ export class Credentials
     "TriggerDevCredentials",
   ) {}
 
+/**
+ * The base URL of the operations that send no credentials
+ * (`getTimezonesV1`). Default {@link DEFAULT_API_BASE_URL}; `fromApiKey` and
+ * `CredentialsFromEnv` set it to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "TriggerDevApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const withApiBaseUrl = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(config.apiBaseUrl)),
+  );
+
 /** Layer from a redacted API key + optional base URL. */
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
-  );
+  withApiBaseUrl({
+    apiKey: config.apiKey,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  });
 
 /**
  * Reads TRIGGER_DEV_API_KEY (required) and TRIGGER_DEV_API_BASE_URL
@@ -45,8 +58,7 @@ export const fromApiKey = (config: {
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
       const apiKey =
@@ -64,6 +76,6 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         apiBaseUrl: (yield* EffectConfig.get("TRIGGER_DEV_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
       };
     }),
-    (config) => Effect.succeed(config),
+    withApiBaseUrl,
   ),
 );

@@ -88,6 +88,7 @@ const spec: SdkSpec = {
     commonErrorType: "DropboxOpError",
     serviceErrors: "DropboxServiceErrors",
     protocol: "DropboxProtocol",
+    noAuth: { protocol: "DropboxPublicProtocol", contextType: "DropboxPublicOpContext" },
     retry: "Retry.Retry",
   },
 };

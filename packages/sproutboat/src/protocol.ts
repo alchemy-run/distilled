@@ -21,7 +21,7 @@ import {
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { BaseUrl, Credentials } from "./credentials.ts";
 import {
   SproutboatParseError,
   UnknownSproutboatError,
@@ -37,10 +37,15 @@ import {
  * explicitly so the compiler never infers these back out of the schema
  * generics.
  */
-export type SproutboatOpError = SproutboatServiceError | ErrorOf<typeof SproutboatProtocol>;
+export type SproutboatOpError =
+  | SproutboatServiceError
+  | ErrorOf<typeof SproutboatProtocol | typeof SproutboatPublicProtocol>;
 
 /** Context (requirements) shared by every generated Sproutboat operation. */
 export type SproutboatOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials (`SproutboatPublicProtocol`). */
+export type SproutboatPublicOpContext = HttpClient.HttpClient;
 
 const str = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
 
@@ -67,6 +72,15 @@ export const SproutboatProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
+  errorEnvelope,
+  unknownError: (info) => new UnknownSproutboatError(unknownErrorProps(info)),
+  parseError: ({ body, cause }) => new SproutboatParseError({ body, cause }),
+});
+
+export const SproutboatPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(BaseUrl),
+  baseUrl: (baseUrl) => baseUrl,
+  headers: () => ({}),
   errorEnvelope,
   unknownError: (info) => new UnknownSproutboatError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new SproutboatParseError({ body, cause }),

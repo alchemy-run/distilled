@@ -7,6 +7,8 @@ import type * as Redacted from "effect/Redacted";
 import { TriggerDevServiceErrors } from "../errors.ts";
 import {
   TriggerDevProtocol,
+  TriggerDevPublicProtocol,
+  type TriggerDevPublicOpContext,
   type TriggerDevOpError,
   type TriggerDevOpContext,
 } from "../protocol.ts";
@@ -3964,13 +3966,13 @@ export const getTimezonesV1: API.OperationMethod<
   GetTimezonesV1Request,
   GetTimezonesResult,
   GetTimezonesV1Error,
-  TriggerDevOpContext
+  TriggerDevPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(464, __c58, 0) as any as S.Schema<GetTimezonesV1Request>,
   output: __S(465, __c58, 1) as any as S.Schema<GetTimezonesResult>,
   errors: [],
   serviceErrors: TriggerDevServiceErrors,
-  protocol: TriggerDevProtocol,
+  protocol: TriggerDevPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTimezonesV1",

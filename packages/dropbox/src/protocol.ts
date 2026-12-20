@@ -9,8 +9,9 @@
  *             operations run on `apiBaseUrl` (default
  *             https://api.dropboxapi.com); the content operations (upload,
  *             download, thumbnails) and the long-poll name their own host
- *             (see `baseUrlFor`); the long-poll gets no token (see
- *             `takesNoToken`). A content operation's arguments travel as
+ *             (see `baseUrlFor`). The long-poll and the token endpoint go
+ *             through {@link DropboxPublicProtocol}, which sends no token.
+ *             A content operation's arguments travel as
  *             JSON in `Dropbox-API-Arg` and its metadata comes back in
  *             `Dropbox-API-Result` (`T.Header(name, { json: true })`).
  *
@@ -21,21 +22,19 @@
  *             {@link UnknownDropboxError}.
  */
 
-import { getAnn } from "@distilled.cloud/core/annotations";
-import type { ErrorOf, Protocol } from "@distilled.cloud/core/protocol";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import {
   restProtocol,
   type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
 import { SdkError } from "@distilled.cloud/core/sdk-error";
-import { type HttpTrait, httpSymbol } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
-import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import type * as AST from "effect/SchemaAST";
-import { Credentials, type ResolvedCredentials } from "./credentials.ts";
+import { type BaseUrls, Credentials, PublicBaseUrls } from "./credentials.ts";
 import { DropboxParseError, type DropboxServiceError, UnknownDropboxError } from "./errors.ts";
 
 /**
@@ -48,10 +47,15 @@ import { DropboxParseError, type DropboxServiceError, UnknownDropboxError } from
  * `API.OperationMethod<I, O, DropboxOpError, DropboxOpContext>` explicitly so
  * the compiler never infers these back out of the schema generics.
  */
-export type DropboxOpError = DropboxServiceError | ErrorOf<typeof DropboxProtocol>;
+export type DropboxOpError =
+  | DropboxServiceError
+  | ErrorOf<typeof DropboxProtocol | typeof DropboxPublicProtocol>;
 
 /** Context (requirements) shared by every generated Dropbox operation. */
 export type DropboxOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no token (`DropboxPublicProtocol`). */
+export type DropboxPublicOpContext = HttpClient.HttpClient;
 
 const field = (value: unknown, key: string): unknown =>
   value !== null && typeof value === "object" ? (value as Record<string, unknown>)[key] : undefined;
@@ -88,10 +92,10 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
  * The base URL for an operation's host. The content endpoints and the
  * long-poll run on their own hosts (`T.Http({ server })`, named from the
  * spec's operation `servers` in scripts/convert.ts); every other operation
- * runs on `apiBaseUrl`. The URL always comes from the credentials.
+ * runs on `apiBaseUrl`.
  */
 const baseUrlFor = (
-  creds: ResolvedCredentials,
+  creds: Required<BaseUrls>,
   server: string | undefined,
 ): string | Effect.Effect<never, SdkError> => {
   switch (server) {
@@ -110,7 +114,13 @@ const baseUrlFor = (
   }
 };
 
-const rest = /*@__PURE__*/ restProtocol({
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownDropboxError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new DropboxParseError({ body, cause }),
+};
+
+export const DropboxProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up a refreshed access token.
   credentials: Credentials,
@@ -118,39 +128,17 @@ const rest = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.accessToken)}`,
   }),
-  errorEnvelope,
-  unknownError: (info) => new UnknownDropboxError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new DropboxParseError({ body, cause }),
+  ...failures,
 });
 
 /**
- * The long-poll (`notify.dropboxapi.com`) takes no token and refuses a call
- * that sends one: 400 "Your request includes an Authorization header, but
- * this function does not use it." (live, 2026-12-18).
+ * The operations that take no token: the long-poll, which refuses a call that
+ * sends one with 400 "Your request includes an Authorization header, but this
+ * function does not use it." (live, 2026-12-18), and the token endpoint.
  */
-const takesNoToken = (inputAst: AST.AST): boolean =>
-  (getAnn(inputAst, httpSymbol) as HttpTrait | undefined)?.server === "notify";
-
-const dropToken = HttpClientRequest.removeHeader("authorization");
-const restCall = rest.call;
-
-export const DropboxProtocol: Protocol<
-  ErrorOf<typeof rest>,
-  Credentials | HttpClient.HttpClient
-> = {
-  ...rest,
-  encode: (args) =>
-    takesNoToken(args.inputAst) ? Effect.map(rest.encode(args), dropToken) : rest.encode(args),
-  ...(restCall === undefined
-    ? {}
-    : {
-        call: (op, input) => {
-          const call = restCall(op, input);
-          return takesNoToken(op.inputAst)
-            ? Effect.updateService(call, HttpClient.HttpClient, (client) =>
-                HttpClient.mapRequest(client, dropToken),
-              )
-            : call;
-        },
-      }),
-};
+export const DropboxPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(PublicBaseUrls),
+  baseUrl: (hosts, target) => baseUrlFor(hosts, target.server),
+  headers: () => ({}),
+  ...failures,
+});

@@ -69,6 +69,7 @@ const triggerDevSpec: SdkSpec = {
     commonErrorType: "TriggerDevOpError",
     serviceErrors: "TriggerDevServiceErrors",
     protocol: "TriggerDevProtocol",
+    noAuth: { protocol: "TriggerDevPublicProtocol", contextType: "TriggerDevPublicOpContext" },
     retry: "Retry.Retry",
   },
 
