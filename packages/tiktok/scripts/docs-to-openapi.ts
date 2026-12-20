@@ -358,12 +358,6 @@ const extractSuccessResponseJson = (
   return undefined;
 };
 
-const isSensitiveField = (name: string, noAuth: boolean): boolean => {
-  if (/secret|password|access_token|refresh_token/i.test(name)) return true;
-  if (noAuth && (name === "token" || name === "code" || name === "code_verifier")) return true;
-  return false;
-};
-
 /** Resolve a type string (`string`, `int64`, `list<Track>`, `map<string, list<DateCount>>`, `PostInfo`) into an OpenAPI schema. */
 const resolveType = (
   rawType: string,
@@ -463,7 +457,6 @@ const buildObjectSchema = (
   visiting: Set<string>,
   options: {
     readonly includeRequired: boolean;
-    readonly noAuth: boolean;
     readonly exampleObj?: Record<string, unknown>;
   },
 ): Schema => {
@@ -481,7 +474,6 @@ const buildObjectSchema = (
     const schema: Schema = {
       ...prop,
       ...(row.description !== "" ? { description: row.description } : {}),
-      ...(isSensitiveField(row.name, options.noAuth) ? { "x-sensitive": true } : {}),
     };
     properties[row.name] = schema;
     if (options.includeRequired && row.required) {
@@ -782,7 +774,6 @@ const parseEndpointBlock = (
     if (rows === undefined) return undefined;
     return buildObjectSchema(rows, lookupReq, new Set([key]), {
       includeRequired: true,
-      noAuth: meta.noAuth,
     });
   };
 
@@ -797,7 +788,6 @@ const parseEndpointBlock = (
         : "application/json";
     bodySchema = buildObjectSchema(bodyRows, lookupReq, new Set<string>(), {
       includeRequired: true,
-      noAuth: meta.noAuth,
       exampleObj: curlJson,
     });
   }
@@ -893,7 +883,6 @@ const parseEndpointBlock = (
     if (rows === undefined) return undefined;
     return buildObjectSchema(rows, lookupRes, new Set([key]), {
       includeRequired: false,
-      noAuth: meta.noAuth,
     });
   };
 
@@ -941,7 +930,6 @@ const parseEndpointBlock = (
       properties[row.name] = {
         ...prop,
         ...(row.description !== "" ? { description: row.description } : {}),
-        ...(isSensitiveField(row.name, meta.noAuth) ? { "x-sensitive": true } : {}),
       };
     }
     responseSchema = { type: "object", properties };
