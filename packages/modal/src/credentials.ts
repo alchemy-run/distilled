@@ -101,8 +101,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
@@ -112,24 +111,43 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
           }),
       ),
     ),
-    (config) => Effect.succeed(config),
+    (config) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(config)),
+        apiBaseUrlLayer(config.apiBaseUrl),
+      ),
   ),
 );
+
+/**
+ * The control-plane origin of the operations that send no credentials (the
+ * token flow, `oIDCTokenExchange`, `cliCommandSuggest`). Default
+ * {@link DEFAULT_API_BASE_URL}; `credentials`, `CredentialsFromEnv` and
+ * `anonymous` set it to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "ModalApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const apiBaseUrlLayer = (apiBaseUrl: string) =>
+  Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl));
 
 /** Convenience layer from a token pair + optional base URL. */
 export const credentials = (config: {
   readonly tokenId: Redacted.Redacted<string>;
   readonly tokenSecret: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      tokenId: config.tokenId,
-      tokenSecret: config.tokenSecret,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+}): Layer.Layer<Credentials> => {
+  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
+  return Layer.mergeAll(
+    Layer.succeed(
+      Credentials,
+      Effect.succeed({ tokenId: config.tokenId, tokenSecret: config.tokenSecret, apiBaseUrl }),
+    ),
+    apiBaseUrlLayer(apiBaseUrl),
   );
+};
 
 /** Modal's API socket inside its containers, from `MODAL_SERVER_URL`. */
 export const CONTAINER_SOCKET_PREFIX = "unix:";
@@ -188,22 +206,17 @@ export const fromContainer: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*
 );
 
 /**
- * Credentials with no token, for the calls Modal serves before one exists:
- * the browser token flow (`createTokenFlow` / `waitTokenFlow`), which is how
- * `modal token new` gets a token pair. Those calls send no credentials, so
- * they need this layer only to reach another `apiBaseUrl`.
+ * The origin for the operations that send no credentials, for a program
+ * with no token yet (the browser token flow, which is how `modal token new`
+ * gets a token pair). Those operations need no layer at the default origin.
  *
  * @example
  * ```ts
- * const flow = yield* Modal.createTokenFlow({}).pipe(Effect.provide(Modal.anonymous()));
+ * const flow = yield* Modal.createTokenFlow({}).pipe(Effect.provide(Modal.anonymous(url)));
  * ```
  */
-export const anonymous = (apiBaseUrl?: string): Layer.Layer<Credentials> =>
-  credentials({
-    tokenId: Redacted.make(""),
-    tokenSecret: Redacted.make(""),
-    apiBaseUrl,
-  });
+export const anonymous = (apiBaseUrl: string = DEFAULT_API_BASE_URL): Layer.Layer<never> =>
+  apiBaseUrlLayer(apiBaseUrl);
 
 /**
  * Run `effect` against a sandbox's task command router: the

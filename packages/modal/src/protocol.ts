@@ -23,9 +23,8 @@ import {
 } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import { Credentials, DEFAULT_API_BASE_URL } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import { descriptors } from "./descriptors.ts";
 import { UnknownModalError, ModalParseError, type ModalServiceError } from "./errors.ts";
 
@@ -122,21 +121,9 @@ export const ModalProtocol = /*@__PURE__*/ grpcProtocol({
   ...failures,
 });
 
-/**
- * The control-plane origin for a call that sends no credentials: the
- * credentials' `apiBaseUrl` when a layer provides them, else the default.
- */
-const publicBaseUrl = /*@__PURE__*/ Effect.flatMap(
-  /*@__PURE__*/ Effect.serviceOption(Credentials),
-  (creds) =>
-    Option.isSome(creds)
-      ? Effect.map(creds.value, (config) => config.apiBaseUrl)
-      : Effect.succeed(DEFAULT_API_BASE_URL),
-);
-
 export const ModalPublicProtocol = /*@__PURE__*/ grpcProtocol({
   descriptors,
-  credentials: publicBaseUrl,
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
   baseUrl: (apiBaseUrl) => apiBaseUrl,
   headers: () => clientHeaders(CLIENT_TYPE_LIBMODAL_JS),
   ...failures,
