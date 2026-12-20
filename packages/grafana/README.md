@@ -80,4 +80,26 @@ The search and trash operations of the stable groups are under `unstable/` too, 
 
 ## Auth
 
-Required: `GRAFANA_ORG_ID`, `GRAFANA_TOKEN`. Optional: `GRAFANA_URL`. Sent as `Authorization: Bearer`.
+`CredentialsFromEnv` reads `GRAFANA_TOKEN`, a service account token sent as `Authorization: Bearer`. Without one (a blank token counts as unset) it reads `GRAFANA_USER` and `GRAFANA_PASSWORD`, sent as HTTP Basic. Optional: `GRAFANA_URL` (default `http://localhost:3000`) and `GRAFANA_ORG_ID`, a positive whole number. The layer checks them when it is built, and fails with `ConfigError` for a malformed value.
+
+Grafana Cloud takes service account tokens only. User names and passwords are for self-hosted Grafana.
+
+A new self-hosted Grafana has no service account yet. Create the first one as the admin user:
+
+```ts
+import { Effect, Layer, Redacted } from "effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as Grafana from "@distilled.cloud/grafana";
+
+const Admin = Grafana.fromBasicAuth({
+  username: "admin",
+  password: Redacted.make("admin"),
+});
+
+Grafana.createServiceAccount({ name: "deploy", role: "Admin" }).pipe(
+  Effect.provide(Layer.mergeAll(FetchHttpClient.layer, Admin)),
+  Effect.runPromise,
+);
+```
+
+For a `Credentials` layer of your own, `configFromApiKey` and `configFromBasicAuth` return a checked `Config`, and `check` checks one you build yourself. Run them first and provide the result, `Effect.provideService(Grafana.Credentials, Effect.succeed(config))`: providing the effect itself would fail every call with `ConfigError`.

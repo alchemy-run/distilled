@@ -1,15 +1,16 @@
 /**
  * GrafanaProtocol -- hand-written.
  *
- * Grafana speaks bearer-authenticated JSON REST (no response envelope),
+ * Grafana speaks JSON REST with bearer or basic auth (no response envelope),
  * so the whole protocol is one `restProtocol` call from
  * `core/protocol-rest`:
  *
- *   request:  credentials -> `Authorization: Bearer <token>` + optional
- *             `X-Grafana-Org-Id`, resolved from the calling fiber on every
- *             request. The legacy spec's paths are relative to `/api`, so the
- *             instance origin is joined with that prefix; the `/apis` routes
- *             start at the origin.
+ *   request:  credentials -> `Authorization: Bearer <token>`, or `Basic` for
+ *             a user name and password, + optional `X-Grafana-Org-Id`,
+ *             resolved from the calling fiber on every request. The legacy
+ *             spec's paths are relative to `/api`, so the instance's URL
+ *             (which may include a path) is joined with that prefix; the
+ *             `/apis` routes start at the instance's URL.
  *
  *   response: 2xx JSON is the payload (sensitive members delivered as
  *             `Redacted`); non-2xx `{ message?, status? }` bodies, and the
@@ -38,23 +39,16 @@ export type GrafanaOpError = GrafanaServiceError | ErrorOf<typeof GrafanaProtoco
 /** Context (requirements) shared by every generated Grafana operation. */
 export type GrafanaOpContext = Credentials | HttpClient.HttpClient;
 
-/**
- * The instance origin for an `/apis` route, or the origin joined with `/api`
- * for a legacy one. The caller may have included the `/api`.
- */
-const apiBaseUrl = (base: string, uri: string): string => {
-  const origin = base.replace(/\/+$/, "").replace(/\/api$/, "");
-  return uri.startsWith("/apis/") ? origin : `${origin}/api`;
-};
-
 export const GrafanaProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
-  baseUrl: (creds, { uri }) => apiBaseUrl(creds.apiBaseUrl, uri),
+  // `check` has stripped a trailing `/` and `/api`.
+  baseUrl: (creds, { uri }) =>
+    uri.startsWith("/apis/") ? creds.apiBaseUrl : `${creds.apiBaseUrl}/api`,
   headers: (creds) => {
     const headers: Record<string, string> = {
-      Authorization: `Bearer ${Redacted.value(creds.token)}`,
+      Authorization: Redacted.value(creds.authorization),
     };
     if (creds.orgId !== undefined) {
       headers["X-Grafana-Org-Id"] = String(creds.orgId);

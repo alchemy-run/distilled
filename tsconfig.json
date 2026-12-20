@@ -381,6 +381,7 @@
     {
       "path": "./packages/grafana/tsconfig.scripts.json"
     },
+    { "path": "./packages/grafana/tsconfig.test.json" },
     {
       "path": "./packages/grafana-cloud/tsconfig.json"
     },
