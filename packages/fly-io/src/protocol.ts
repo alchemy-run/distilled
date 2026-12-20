@@ -334,10 +334,10 @@ export const SpritesExecProtocol = /*@__PURE__*/ restProtocol({
   credentials: SpritesCredentials,
   baseUrl: () => DEFAULT_SPRITES_API_BASE_URL,
   headers: (creds) => ({ Authorization: `Bearer ${Redacted.value(creds.token)}` }),
-  errorEnvelope: errorEnv,
-  classifyError: ({ message, body }) =>
-    SPRITES_NOT_ENABLED.test(haystackOf(body, message))
-      ? new SpritesNotEnabled({ message })
+  errorEnvelope: spritesErrorEnvelope,
+  classifyError: ({ message, code, body, headers }) =>
+    SPRITES_NOT_ENABLED.test(`${message} ${code ?? ""}`)
+      ? new SpritesNotEnabled({ message, ...responseErrorFields(undefined, { body, headers }) })
       : undefined,
   unknownError: (info) => new UnknownFlyIoError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new FlyIoParseError({ body, cause }),
