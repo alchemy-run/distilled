@@ -1,5 +1,5 @@
 {
-  "description": "Add optional nullable `groupId` (`string | null`) to `EnvironmentConfig.buckets[id]` and `EnvironmentConfig.groups[id]`, matching `EnvironmentConfig.services[id].groupId` and the GraphQL `Bucket.groupId` / `Group.groupId` fields. Observed live on 2026-12-20 against `backboard.railway.com/graphql/v2`: `environmentPatchCommit` accepts `patch.buckets[bucketId].groupId` (`string | null`) with HTTP 200 and `Query.environment.config` returns `buckets[bucketId].groupId` on the wire, while `environment.schema.json` omits `groupId` from `buckets` and `groups` entries.",
+  "description": "Add optional nullable `groupId` (`string | null`) to `EnvironmentConfig.buckets[id]` and `EnvironmentConfig.groups[id]`, matching `EnvironmentConfig.services[id].groupId` and GraphQL `Bucket.groupId` / `Group.groupId`. Railway's official CLI (`railwayapp/cli`, `src/iac/compiler.rs`) writes `bucket[\"groupId\"]` and reads both `field_str(bucket, \"groupId\")` and `field_str(group, \"groupId\")` from `EnvironmentConfig`; live calls on 2026-12-20 against `backboard.railway.com/graphql/v2` also accepted `environmentPatchCommit` with `patch.buckets[id].groupId` set to a group ID and cleared with `null` (HTTP 200) and returned `buckets[id].groupId` in `Query.environment.config`.",
   "patches": [
     {
       "op": "add",
