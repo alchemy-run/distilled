@@ -24,9 +24,10 @@ build/          build-time data: reads the repo, feeds the pages
   patch-stats.ts  packages/*/patches → fixes per 100 operations
   bench-data.ts   benches/*/results/latest.json
   alchemy-usage.ts  which packages Alchemy depends on (fetched from GitHub)
+  used-by.ts      projects using each package: Alchemy + data/used-by.json
   plugin.ts       Vite plugin: `site:home` / `site:shame` / `site:bench`
                   virtual modules + emits /icons.svg
-  data/           brand-icons.json, alchemy-providers.json (fallback)
+  data/           brand-icons.json, alchemy-providers.json (fallback), used-by.json
 src/
   app.tsx, app.css        router shell; theme tokens + Tailwind theme
   entry-server.tsx        the <html> document (build-time only)
@@ -68,8 +69,11 @@ checkout it was built from:
   `alchemy-run/alchemy@main`'s `packages/alchemy/package.json`, fetched from
   GitHub at build time (10 s timeout). Only those count as "in production":
   the honour roll is zero-patch *and* used, and unused zero-patch packages
-  are listed separately as unproven. `TRUSTED` in `build/site-data.ts`
-  puts a zero-patch provider on the honour roll before Alchemy uses it. If the fetch fails (or
+  are listed separately as unproven.
+- **Used by other projects** — `build/data/used-by.json`, keyed by
+  `packages/<dir>`, lists projects other than Alchemy that depend on a
+  package, each as `{ name, url }`. The site links each one, and they count
+  as used exactly like Alchemy. If the fetch fails (or
   `DISTILLED_SITE_OFFLINE=1` is set) the build falls back to
   `build/data/alchemy-providers.json` and `/shame` says so; refresh that
   file occasionally with the command in it.

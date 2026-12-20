@@ -25,9 +25,7 @@ const HOME_SEO = {
 const record = (pkg: CatalogPackage): string => {
   const stats = pkg.stats;
   if (stats.honour) {
-    return stats.used
-      ? `Generated as published — zero spec fixes — and Alchemy runs on it.`
-      : `Generated as published — zero spec fixes — and built with the provider.`;
+    return `Generated as published — zero spec fixes — and used by ${stats.usedBy.map((c) => c.name).join(", ")}.`;
   }
   if (stats.fixes === 0) {
     return `No spec fixes needed so far, though nothing depends on it yet.`;

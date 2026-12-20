@@ -160,24 +160,25 @@ const escapeHtml = (value: string) =>
 /** How a provider's patch record reads on its card. */
 const standing = (stats: CatalogPackage["stats"]) => {
   const ops = `${fmt.format(stats.operations)} OPERATIONS`;
+  const usedBy = `USED BY ${stats.usedBy.map((c) => c.name.toUpperCase()).join(", ")}`;
   if (stats.honour) {
     return {
       tone: "honour",
       badge: "HONOUR ROLL · ZERO PATCHES",
-      tags: `${ops} · WORKS AS PUBLISHED · ${stats.used ? "USED IN ALCHEMY" : "BUILT WITH THE PROVIDER"}`,
+      tags: `${ops} · WORKS AS PUBLISHED · ${usedBy}`,
     };
   }
   if (stats.rank !== null) {
     return {
       tone: "ranked",
       badge: `RANK ${String(stats.rank).padStart(2, "0")} OF ${stats.ranked} · WALL OF SHAME`,
-      tags: `${ops} · ${fmt.format(stats.fixes)} PATCHES${stats.used ? " · USED IN ALCHEMY" : ""}`,
+      tags: `${ops} · ${fmt.format(stats.fixes)} PATCHES${stats.used ? ` · ${usedBy}` : ""}`,
     };
   }
   return {
     tone: "clean",
     badge: "ZERO PATCHES",
-    tags: `${ops} · NO PATCHES YET · NOT USED IN ALCHEMY`,
+    tags: `${ops} · NO PATCHES YET · NOT USED YET`,
   };
 };
 

@@ -60,20 +60,20 @@ export default function Shame() {
             id="honour-title"
             title={
               <>
-                Zero patches, <em>and</em> used in Alchemy.
+                Zero patches, <em>and</em> used.
               </>
             }
           >
-            Used by real{" "}
+            Used by{" "}
             <a href={ALCHEMY_URL} rel="noopener">
               Alchemy
             </a>{" "}
-            resources today <em>and</em> don't need their spec fixed. The API spec generated a
-            working SDK as published; which is what a spec is supposed to do.
+            or another real project today <em>and</em> don't need their spec fixed. The API spec
+            generated a working SDK as published; which is what a spec is supposed to do.
           </SectionHead>
           <HonourList
             items={shame.honour}
-            empty="Nobody. Every package Alchemy uses has needed at least one spec fix. The bar is here; nobody has cleared it yet."
+            empty="Nobody. Every package in use has needed at least one spec fix. The bar is here; nobody has cleared it yet."
           />
         </section>
 
@@ -124,19 +124,15 @@ export default function Shame() {
             regeneration. A high count says something about the spec, not the provider's API.
           </li>
           <li>
-            <strong>Used in Alchemy</strong> means an{" "}
+            <strong>Used by</strong> names each project that depends on the package. For{" "}
             <a href={ALCHEMY_URL} rel="noopener">
-              Alchemy resource
+              Alchemy
             </a>{" "}
-            imports the package on <code>main</code> — read from Alchemy's <code>package.json</code>{" "}
-            at build time (checked {shame.alchemy.checked}
-            {shame.alchemy.source === "fallback" ? ", cached" : ""}). Zero patches on a package
-            nobody consumes is not counted as clean.
-          </li>
-          <li>
-            A few <strong>trusted</strong> providers join the honour roll before Alchemy uses them:
-            we built their SDK with the provider's own team, and an Alchemy integration is on the
-            way.
+            it is read from Alchemy's <code>package.json</code> on <code>main</code> at build time
+            (checked {shame.alchemy.checked}
+            {shame.alchemy.source === "fallback" ? ", cached" : ""}); other projects are listed in{" "}
+            <code>website/build/data/used-by.json</code>. Zero patches on a package nobody consumes
+            is not counted as clean.
           </li>
           <li>
             Think a count is wrong? Open an issue in{" "}
