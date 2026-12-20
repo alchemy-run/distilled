@@ -85,6 +85,10 @@ export interface DeleteGitProviderRequest {
   gitProviderId: string;
 }
 export type DeleteGitProviderResponse = unknown;
+export interface GetGitProviderRepositoryExclusionsRequest {
+  gitProviderId: string;
+}
+export type GetGitProviderRepositoryExclusionsResponse = unknown;
 export interface ListGitProvidersRequest {}
 export type ListGitProvidersResponse = unknown;
 export interface ListGitProvidersForPermissionsRequest {}
@@ -94,6 +98,17 @@ export interface ToggleGitProviderShareRequest {
   sharedWithOrganization: boolean;
 }
 export type ToggleGitProviderShareResponse = unknown;
+export interface UpdateGitProviderRepositoryExclusionsRequestExcludedRepositoriesItem {
+  id: string;
+  name: string;
+}
+export type UpdateGitProviderRepositoryExclusionsRequestExcludedRepositoriesList =
+  Array<UpdateGitProviderRepositoryExclusionsRequestExcludedRepositoriesItem>;
+export interface UpdateGitProviderRepositoryExclusionsRequest {
+  gitProviderId: string;
+  excludedRepositories: UpdateGitProviderRepositoryExclusionsRequestExcludedRepositoriesList;
+}
+export type UpdateGitProviderRepositoryExclusionsResponse = unknown;
 export interface ErrorBADREQUESTIssuesItem {
   message: string;
 }
@@ -149,6 +164,27 @@ export const deleteGitProvider: API.OperationMethod<
   span: "DeleteGitProvider",
 }));
 
+export type GetGitProviderRepositoryExclusionsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | DokployOpError;
+export const getGitProviderRepositoryExclusions: API.OperationMethod<
+  GetGitProviderRepositoryExclusionsRequest,
+  GetGitProviderRepositoryExclusionsResponse,
+  GetGitProviderRepositoryExclusionsError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<GetGitProviderRepositoryExclusionsRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<GetGitProviderRepositoryExclusionsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetGitProviderRepositoryExclusions",
+}));
+
 export type ListGitProvidersError = BadRequest | Forbidden | NotFound | DokployOpError;
 export const listGitProviders: API.OperationMethod<
   ListGitProvidersRequest,
@@ -156,7 +192,7 @@ export const listGitProviders: API.OperationMethod<
   ListGitProvidersError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<ListGitProvidersRequest>,
+  input: __S(16, __c4, 0) as any as S.Schema<ListGitProvidersRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<ListGitProvidersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -177,7 +213,7 @@ export const listGitProvidersForPermissions: API.OperationMethod<
   ListGitProvidersForPermissionsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<ListGitProvidersForPermissionsRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<ListGitProvidersForPermissionsRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<ListGitProvidersForPermissionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -194,7 +230,7 @@ export const toggleGitProviderShare: API.OperationMethod<
   ToggleGitProviderShareError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<ToggleGitProviderShareRequest>,
+  input: __S(24, __c6, 0) as any as S.Schema<ToggleGitProviderShareRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<ToggleGitProviderShareResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -202,6 +238,23 @@ export const toggleGitProviderShare: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ToggleGitProviderShare",
+}));
+
+export type UpdateGitProviderRepositoryExclusionsError = BadRequest | Forbidden | DokployOpError;
+export const updateGitProviderRepositoryExclusions: API.OperationMethod<
+  UpdateGitProviderRepositoryExclusionsRequest,
+  UpdateGitProviderRepositoryExclusionsResponse,
+  UpdateGitProviderRepositoryExclusionsError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(30, __c7, 2) as any as S.Schema<UpdateGitProviderRepositoryExclusionsRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<UpdateGitProviderRepositoryExclusionsResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateGitProviderRepositoryExclusions",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -247,11 +300,21 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          gitProviderId: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/gitProvider.repositoryExclusions", code: 200 })),
+      ).annotate({ identifier: "GetGitProviderRepositoryExclusionsRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/gitProvider.getAll", code: 200 })),
       ).annotate({ identifier: "ListGitProvidersRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -261,7 +324,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ListGitProvidersForPermissionsRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -270,6 +333,30 @@ function __c5(j: number): any {
           sharedWithOrganization: S.Boolean,
         }).pipe(T.Http({ method: "POST", uri: "/gitProvider.toggleShare", code: 200 })),
       ).annotate({ identifier: "ToggleGitProviderShareRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({
+        identifier: "UpdateGitProviderRepositoryExclusionsRequestExcludedRepositoriesItem",
+      });
+    case 1:
+      return S.Array(__S(28, __c7, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          gitProviderId: S.String,
+          excludedRepositories: __S(29, __c7, 1),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/gitProvider.updateRepositoryExclusions", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateGitProviderRepositoryExclusionsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
