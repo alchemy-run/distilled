@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { NetBirdServiceErrors } from "../errors.ts";
-import { NetBirdProtocol, type NetBirdOpError, type NetBirdOpContext } from "../protocol.ts";
+import {
+  NetBirdProtocol,
+  NetBirdPublicProtocol,
+  type NetBirdPublicOpContext,
+  type NetBirdOpError,
+  type NetBirdOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -5471,13 +5477,13 @@ export const acceptUsersInvite: API.OperationMethod<
   AcceptUsersInviteRequest,
   UserInviteAcceptResponse,
   AcceptUsersInviteError,
-  NetBirdOpContext
+  NetBirdPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3488, __c218, 0) as any as S.Schema<AcceptUsersInviteRequest>,
   output: __S(3489, __c218, 1) as any as S.Schema<UserInviteAcceptResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: NetBirdServiceErrors,
-  protocol: NetBirdProtocol,
+  protocol: NetBirdPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: { op: "AcceptUsersInvite", input: { token: [] } },
@@ -6257,13 +6263,13 @@ export const createSetup: API.OperationMethod<
   CreateSetupRequest,
   SetupResponse,
   CreateSetupError,
-  NetBirdOpContext
+  NetBirdPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3424, __c214, 0) as any as S.Schema<CreateSetupRequest>,
   output: __S(3425, __c214, 1) as any as S.Schema<SetupResponse>,
   errors: [BadRequest],
   serviceErrors: NetBirdServiceErrors,
-  protocol: NetBirdProtocol,
+  protocol: NetBirdPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSetup",
@@ -7468,13 +7474,13 @@ export const getInstance: API.OperationMethod<
   GetInstanceRequest,
   InstanceStatus,
   GetInstanceError,
-  NetBirdOpContext
+  NetBirdPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<GetInstanceRequest>,
   output: __S(321, __c20, 1) as any as S.Schema<InstanceStatus>,
   errors: [],
   serviceErrors: NetBirdServiceErrors,
-  protocol: NetBirdProtocol,
+  protocol: NetBirdPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInstance",
@@ -8008,13 +8014,13 @@ export const getUserInvite: API.OperationMethod<
   GetUserInviteRequest,
   UserInviteInfo,
   GetUserInviteError,
-  NetBirdOpContext
+  NetBirdPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(944, __c59, 0) as any as S.Schema<GetUserInviteRequest>,
   output: __S(945, __c59, 1) as any as S.Schema<UserInviteInfo>,
   errors: [BadRequest, NotFound],
   serviceErrors: NetBirdServiceErrors,
-  protocol: NetBirdProtocol,
+  protocol: NetBirdPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: { op: "GetUserInvite", input: { token: [] } },

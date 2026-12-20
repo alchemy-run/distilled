@@ -60,11 +60,21 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
   } as Checked<Config>);
 };
 
+/** Origin of the operations that send no credentials; every credentials layer sets it. */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "DevToApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
 /** A layer that resolves and checks `config` once, when it is built. */
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    Effect.map(Effect.flatMap(config, check), (checked) => Effect.succeed(checked)),
+  Layer.unwrap(
+    Effect.map(Effect.flatMap(config, check), (checked) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(checked)),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(checked.apiBaseUrl)),
+      ),
+    ),
   );
 
 /**

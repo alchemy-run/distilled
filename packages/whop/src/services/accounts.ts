@@ -6,7 +6,13 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { WhopServiceErrors } from "../errors.ts";
 import { paginateRelay } from "../pagination.ts";
-import { WhopProtocol, type WhopOpError, type WhopOpContext } from "../protocol.ts";
+import {
+  WhopProtocol,
+  WhopPublicProtocol,
+  type WhopPublicOpContext,
+  type WhopOpError,
+  type WhopOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -4427,13 +4433,13 @@ export const getAccountAffiliateProgram: API.OperationMethod<
   GetAccountAffiliateProgramRequest,
   AccountAffiliateProgram,
   GetAccountAffiliateProgramError,
-  WhopOpContext
+  WhopPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<GetAccountAffiliateProgramRequest>,
   output: __S(1058, __c33, 2) as any as S.Schema<AccountAffiliateProgram>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
+  protocol: WhopPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAccountAffiliateProgram",
@@ -4445,13 +4451,13 @@ export const getAccountCustomerTracking: API.OperationMethod<
   GetAccountCustomerTrackingRequest,
   AccountCustomerTracking,
   GetAccountCustomerTrackingError,
-  WhopOpContext
+  WhopPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<GetAccountCustomerTrackingRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<AccountCustomerTracking>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
+  protocol: WhopPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAccountCustomerTracking",
