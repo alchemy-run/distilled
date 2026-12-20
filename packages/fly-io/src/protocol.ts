@@ -19,7 +19,12 @@ import type {
   Protocol,
   ProtocolOf,
 } from "@distilled.cloud/core/protocol";
-import { buildRequest, mapKeys, matchTypedError } from "@distilled.cloud/core/protocol-http";
+import {
+  buildRequest,
+  mapKeys,
+  matchTypedError,
+  responseErrorFields,
+} from "@distilled.cloud/core/protocol-http";
 import {
   declaredStatusClass,
   readBinaryResponse,
@@ -89,14 +94,38 @@ const flyErrorEnvelope = (body: unknown) => {
   };
 };
 
-/** Sprites prefers `message` when the body carries both `error` (code) and `message`. */
-const spritesErrorEnvelope = (body: unknown) => {
-  if (body === null || typeof body !== "object") return undefined;
+const str = (value: unknown): string | undefined =>
+  typeof value === "string" && value.length > 0 ? value : undefined;
+
+/** Message and code from each Sprites error shape in the spec (MessageError, Error, ErrorList, ChangesetError, Problem). */
+const spritesErrorEnvelope = (body: unknown): { message?: string; code?: string } => {
+  if (body === null || typeof body !== "object") return {};
   const b = body as Record<string, unknown>;
-  const message =
-    typeof b.message === "string" ? b.message : typeof b.error === "string" ? b.error : undefined;
-  const code = typeof b.error === "string" && typeof b.message === "string" ? b.error : undefined;
-  return { message, code };
+  const nested =
+    b.error !== null && typeof b.error === "object"
+      ? (b.error as Record<string, unknown>)
+      : undefined;
+  const errors = b.errors;
+  const listed = Array.isArray(errors)
+    ? errors.filter((e): e is string => typeof e === "string").join("; ")
+    : errors !== null && typeof errors === "object"
+      ? Object.entries(errors as Record<string, unknown>)
+          .map(
+            ([field, messages]) =>
+              `${field}: ${Array.isArray(messages) ? messages.join(", ") : String(messages)}`,
+          )
+          .join("; ")
+      : undefined;
+  return {
+    message:
+      str(nested?.message) ??
+      str(b.message) ??
+      str(b.detail) ??
+      str(listed) ??
+      str(b.title) ??
+      str(b.error),
+    code: str(nested?.code) ?? str(b.code) ?? (str(b.message) ? str(b.error) : undefined),
+  };
 };
 
 const resolveFlyCreds = /*@__PURE__*/ Effect.gen(function* () {
@@ -192,18 +221,7 @@ const parseMaybeNdjson = (body: unknown): unknown => {
 
 const SPRITES_NOT_ENABLED = /sprites not enabled/i;
 
-const haystackOf = (body: unknown, text: string): string => {
-  const parts: string[] = [text];
-  if (body !== null && typeof body === "object") {
-    const b = body as Record<string, unknown>;
-    if (typeof b.message === "string") parts.push(b.message);
-    if (typeof b.error === "string") parts.push(b.error);
-  }
-  return parts.join(" ");
-};
-
-const errorEnv = (body: unknown): { message?: string; code?: string } =>
-  spritesErrorEnvelope(body) ?? flyErrorEnvelope(body) ?? {};
+const isHtml = (text: string): boolean => text.trimStart().startsWith("<");
 
 const encodeSpritesRequest = ({ input, inputAst }: EncodeArgs) =>
   Effect.gen(function* () {
@@ -241,10 +259,13 @@ const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: De
     const headers = response.headers as Record<string, string | undefined>;
 
     if (status >= 400) {
-      const env = nonJson ? {} : errorEnv(json);
-      const message = env.message ?? (nonJson && text.trim() ? text.trim() : `HTTP ${status}`);
-      if (SPRITES_NOT_ENABLED.test(haystackOf(nonJson ? text : json, message))) {
-        return yield* Effect.fail(new SpritesNotEnabled({ message }));
+      const env = nonJson ? {} : spritesErrorEnvelope(json);
+      const message =
+        env.message ?? (nonJson && text.trim() && !isHtml(text) ? text.trim() : `HTTP ${status}`);
+      const body = nonJson ? text : json;
+      const fields = responseErrorFields(undefined, { body, headers });
+      if (SPRITES_NOT_ENABLED.test(`${message} ${env.code ?? ""}`)) {
+        return yield* Effect.fail(new SpritesNotEnabled({ message, ...fields }));
       }
       const typed = matchTypedError(
         errorClasses,
@@ -255,7 +276,7 @@ const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: De
             message,
           },
         ],
-        { body: nonJson ? text : json, headers },
+        { body, headers },
       );
       if (typed !== undefined) return yield* Effect.fail(typed);
 
@@ -266,6 +287,7 @@ const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: De
         return yield* Effect.fail(
           new StatusErrorClass({
             message,
+            ...fields,
             retryAfter: parseRetryAfterForStatus(status, headers),
           }),
         );
@@ -274,12 +296,15 @@ const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: De
         return yield* Effect.fail(
           new InternalServerError({
             message,
+            ...fields,
             retryAfter: parseRetryAfterForStatus(status, headers),
           }),
         );
       }
       return yield* Effect.fail(
-        new UnknownFlyIoError({ status, message, body: nonJson ? text : json }),
+        new UnknownFlyIoError(
+          unknownErrorProps({ status, code: env.code, message, body, headers }),
+        ),
       );
     }
 
@@ -309,10 +334,10 @@ export const SpritesExecProtocol = /*@__PURE__*/ restProtocol({
   credentials: SpritesCredentials,
   baseUrl: () => DEFAULT_SPRITES_API_BASE_URL,
   headers: (creds) => ({ Authorization: `Bearer ${Redacted.value(creds.token)}` }),
-  errorEnvelope: errorEnv,
-  classifyError: ({ message, body }) =>
-    SPRITES_NOT_ENABLED.test(haystackOf(body, message))
-      ? new SpritesNotEnabled({ message })
+  errorEnvelope: spritesErrorEnvelope,
+  classifyError: ({ message, code, body, headers }) =>
+    SPRITES_NOT_ENABLED.test(`${message} ${code ?? ""}`)
+      ? new SpritesNotEnabled({ message, ...responseErrorFields(undefined, { body, headers }) })
       : undefined,
   unknownError: (info) => new UnknownFlyIoError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new FlyIoParseError({ body, cause }),
