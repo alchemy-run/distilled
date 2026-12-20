@@ -1,0 +1,35 @@
+{
+  "description": "Token timestamps are `null` where the spec types them as strings: `expiresAt` for a token that never expires, and `firstUsedAt` and `lastUsedAt` for a token that has never been used. On 2026-12-18, `GET /v1/tokens?region=<region>` answered `\"expiresAt\": null` for tokens that never expire. On 2026-12-20, a token made by `POST /v1/tokens` without `expiresAt` (on a new access policy with the `stacks:read` scope) answered `\"expiresAt\": null, \"firstUsedAt\": null, \"lastUsedAt\": null` on the create, on `GET /v1/tokens/{id}` and as its item of `GET /v1/tokens`, so `createToken`, `getToken` and `listTokens` failed under `ResponseValidation.strict`. The three members are nullable on `AuthToken` and on the create's own copy of it, `PostTokensResponse` (generated as `CreateTokenResponse`).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#AuthToken/members/expiresAt/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#AuthToken/members/firstUsedAt/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#AuthToken/members/lastUsedAt/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#PostTokensResponse/members/expiresAt/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#PostTokensResponse/members/firstUsedAt/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#PostTokensResponse/members/lastUsedAt/traits",
+      "value": { "com.distilled.openapi#nullable": {} }
+    }
+  ]
+}

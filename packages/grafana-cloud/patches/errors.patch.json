@@ -1,0 +1,50 @@
+{
+  "description": "Type the refusals of `POST /instances/{instanceId}/api/serviceaccounts/{serviceAccountId}/tokens`. The spec lists no error for it. (1) Taken name: a live call on 2026-12-18, creating a token with the name of one that exists in the stack's org (on another service account of the same stack), answered 400 with the body {\"message\":\"service account token with given name already exists in the organization\"}. Grafana keeps token names unique per org, not per account. The body has no code, and a plain 400 doesn't say the name is taken, so it gets its own class, matched on the message, with the AlreadyExistsError category. (2) Missing account: live calls on 2026-12-18, one with serviceAccountId 999999999 and one with the id of an account deleted a moment before, both answered 404 with the body {\"statusCode\":404,\"code\":\"NotFound\",\"message\":\"service account not found\",\"requestId\":\"…\"}. An unknown instance answers the same status and code with another message: on 2026-12-20, the route with an instance slug that doesn't exist answered 404 {\"statusCode\":404,\"code\":\"NotFound\",\"message\":\"record not found\",\"requestId\":\"…\"}. So ServiceAccountNotFound, with the NotFoundError category, matches the message, and an unknown instance stays a plain NotFound.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#ServiceAccountTokenNameTaken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "distilled.errors#categories": ["AlreadyExistsError"],
+          "com.distilled.openapi#errorMatchers": [
+            { "status": 400, "message": { "includes": "with given name already exists" } }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#ServiceAccountNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "distilled.errors#categories": ["NotFoundError"],
+          "com.distilled.openapi#errorMatchers": [
+            { "status": 404, "message": { "includes": "service account not found" } }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#PostInstanceServiceAccountTokens/errors",
+      "before": "traits",
+      "value": [
+        { "target": "com.grafana.cloud#ServiceAccountTokenNameTaken" },
+        { "target": "com.grafana.cloud#ServiceAccountNotFound" }
+      ]
+    }
+  ]
+}
