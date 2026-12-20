@@ -1,0 +1,10 @@
+{
+  "description": "The spec says `DELETE …/variables` answers a `Status`. It answers the deleted items as a `VariableList`: deleting two of them answered `kind: \"VariableList\"` with both in `items` (Grafana 13.4.0, 2026-12-16).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2#DeletecollectionVariable/output/target",
+      "value": "com.grafana.dashboard.v2#VariableList"
+    }
+  ]
+}

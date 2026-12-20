@@ -1,0 +1,87 @@
+{
+  "description": "The spec types every PATCH body as `Patch`, a bare object, and names the patch types only as media types, so the update operations had no body. Probed on Grafana 13.4.0 on 2026-12-19 with raw HTTP as the admin user in namespace default, on a folder created through this group. PATCH folders/<name> (setting spec.title): application/json answered 415 Unsupported Media Type; application/merge-patch+json, application/json-patch+json and application/strategic-merge-patch+json answered 200 with the change applied; application/apply-patch+yaml with fieldManager answered 409 Conflict (.spec.title owned by another manager), and with force=true 200 with the change applied. PATCH folders/<name>/status (setting status.cascadeDelete.state): application/json answered 415; merge, JSON, strategic merge and apply-patch+yaml with force=true each answered 200 with the change applied. Each update operation gets a required `contentType` header limited to the patch types that answered 200, and an optional `patch` document for a JSON patch (an array of operations). For the other types, scripts/generate.ts adds the resource's own fields to the input. This is how @distilled.cloud/kubernetes patches.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.folder.v1beta1#PatchType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "APPLICATION_JSON_PATCH_JSON": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "application/json-patch+json"
+            }
+          },
+          "APPLICATION_MERGE_PATCH_JSON": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "application/merge-patch+json"
+            }
+          },
+          "APPLICATION_STRATEGIC_MERGE_PATCH_JSON": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "application/strategic-merge-patch+json"
+            }
+          },
+          "APPLICATION_APPLY_PATCH_YAML": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "application/apply-patch+yaml"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "How the server applies a PATCH body."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.folder.v1beta1#UpdateFolderRequest/members/contentType",
+      "value": {
+        "target": "com.grafana.folder.v1beta1#PatchType",
+        "traits": {
+          "smithy.api#httpHeader": "Content-Type",
+          "smithy.api#required": {},
+          "smithy.api#documentation": "Patch type of the body. application/apply-patch+yaml (server-side apply) needs fieldManager, apiVersion and kind, and answers 409 Conflict on a field another manager owns unless force is set."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.folder.v1beta1#UpdateFolderRequest/members/patch",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#documentation": "A JSON patch (application/json-patch+json): an array of operations, sent as the whole body. For the other patch types, set the resource fields instead."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.folder.v1beta1#UpdateFolderStatusRequest/members/contentType",
+      "value": {
+        "target": "com.grafana.folder.v1beta1#PatchType",
+        "traits": {
+          "smithy.api#httpHeader": "Content-Type",
+          "smithy.api#required": {},
+          "smithy.api#documentation": "Patch type of the body. application/apply-patch+yaml (server-side apply) needs fieldManager, apiVersion and kind, and answers 409 Conflict on a field another manager owns unless force is set."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.folder.v1beta1#UpdateFolderStatusRequest/members/patch",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#documentation": "A JSON patch (application/json-patch+json): an array of operations, sent as the whole body. For the other patch types, set the resource fields instead."
+        }
+      }
+    }
+  ]
+}
