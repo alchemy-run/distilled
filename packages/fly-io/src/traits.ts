@@ -43,3 +43,5 @@ export {
   rawResponseRootSymbol,
   sensitiveValueSymbol,
 } from "@distilled.cloud/core/protocol-rest";
+
+export { execFrames } from "./exec-frames.ts";
