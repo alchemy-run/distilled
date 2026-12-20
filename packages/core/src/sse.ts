@@ -30,9 +30,9 @@ export interface SseOptions {
   /** Event names that carry no frame, e.g. Anthropic's `ping`. */
   readonly ignore?: ReadonlyArray<string>;
   /**
-   * Event names whose data fails the stream with the SDK's unknown error,
-   * e.g. the `effect/http-api/stream/failure` event of an Effect `HttpApi`
-   * server.
+   * Event names whose data fails the stream, or a plain call that collects
+   * it, with the SDK's unknown error, e.g. the
+   * `effect/http-api/stream/failure` event of an Effect `HttpApi` server.
    */
   readonly error?: ReadonlyArray<string>;
   /**
@@ -101,6 +101,13 @@ export const make = (options: SseOptions = {}): StreamFraming => {
       for (const event of p.pending) {
         if (!kept(event)) continue;
         if (event.data === done) break;
+        if (error.includes(event.event)) {
+          return {
+            json: undefined,
+            nonJson: false,
+            error: { json: parse(event.data)?.json, text: event.data },
+          };
+        }
         const framed = toFrame(event);
         if (framed === undefined) return { json: undefined, nonJson: true };
         items.push(framed.json);

@@ -173,6 +173,47 @@ describe("SSE framing", () => {
     });
   });
 
+  test("a plain call that collects an error event fails as the stream does", async () => {
+    const op = API.makeStreamable(() => ({
+      input: S.Struct({ stream: S.optional(S.Boolean) }).pipe(
+        T.Http({ method: "POST", uri: "/run" }),
+      ),
+      output: S.Struct({ items: S.Array(Frame) }),
+      errors: [],
+      serviceErrors: API_ERRORS,
+      protocol: Protocol,
+      framing: Sse.make({ error: ["error"] }),
+      items: Frame,
+      streamInput: { stream: true },
+    })) as unknown as ((input: unknown) => Effect.Effect<unknown, any, any>) & {
+      readonly stream: (input: unknown) => Stream.Stream<unknown, any, any>;
+    };
+    const failing = body(
+      'data: {"type":"a"}',
+      "",
+      "event: error",
+      'data: "Error: boom"',
+      "",
+      'data: {"type":"after"}',
+      "",
+    );
+    const plain = await run(op({ stream: true }), respond(failing));
+    const streamed = await run(Stream.runCollect(op.stream({})), respond(failing));
+    expect(plain.failure._tag).toBe("TestUnknownError");
+    expect(plain.failure.info).toEqual(streamed.failure.info);
+    expect(plain.failure.info).toMatchObject({
+      status: 200,
+      message: 'the stream failed: "Error: boom"',
+      body: "Error: boom",
+    });
+
+    const ok = await run(
+      op({ stream: true }),
+      respond(body('data: {"type":"a"}', "", 'data: {"type":"b","n":2}', "")),
+    );
+    expect(ok.success).toEqual({ items: [{ type: "a" }, { type: "b", n: 2 }] });
+  });
+
   test("data that is not JSON fails with the parse error", async () => {
     const result = await run(
       Stream.runCollect(events(Sse.sse)({})),

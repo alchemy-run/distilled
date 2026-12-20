@@ -356,6 +356,13 @@ export interface FramedBody<Failure> {
 export interface CollectedBody {
   readonly json: unknown;
   readonly nonJson: boolean;
+  /**
+   * A frame that reports a failure (an SSE error event), as for
+   * {@link FramedBody.error}: the call fails as `.stream()` does, and `json`
+   * and `nonJson` are not read. `json` is its parsed body, `undefined` when
+   * it is not JSON.
+   */
+  readonly error?: { readonly json: unknown; readonly text: string };
 }
 
 /**
@@ -650,6 +657,23 @@ export const restProtocolMethods = <
     });
   };
 
+  /** {@link FramedBody.error}, for a streamed and a collected body alike. */
+  const frameError = (
+    status: number,
+    headers: Record<string, string | undefined>,
+    json: unknown,
+    text: string,
+  ): UnknownError => {
+    const env = (json === undefined ? undefined : errorEnvelope(json)) ?? {};
+    return options.unknownError({
+      status,
+      code: env.code,
+      message: env.message ?? `the stream failed: ${text}`,
+      body: json === undefined ? text : json,
+      headers,
+    });
+  };
+
   /** Map a read response body to the call's outcome. */
   const decodeText = (
     context: Context.Context<any>,
@@ -750,6 +774,12 @@ export const restProtocolMethods = <
     // that streams when its input asks, called with that input): its
     // frames are the output's `items`.
     const collected = framing?.collect(text, headers["content-type"]);
+    if (collected?.error !== undefined) {
+      return {
+        ok: false,
+        error: frameError(status, headers, collected.error.json, collected.error.text),
+      };
+    }
     return collected === undefined
       ? decodeSuccess(context, headers, text, json, nonJson, outputAst)
       : decodeSuccess(context, headers, text, collected.json, collected.nonJson, outputAst);
@@ -905,16 +935,13 @@ export const restProtocolMethods = <
                 body: hasSensitiveMember(op.outputAst) ? "[REDACTED]" : text,
                 cause: "Invalid JSON frame",
               }),
-            error: (json, text) => {
-              const env = (json === undefined ? undefined : errorEnvelope(json)) ?? {};
-              return options.unknownError({
-                status: response.status,
-                code: env.code,
-                message: env.message ?? `the stream failed: ${text}`,
-                body: json === undefined ? text : json,
-                headers: response.headers as Record<string, string | undefined>,
-              });
-            },
+            error: (json, text) =>
+              frameError(
+                response.status,
+                response.headers as Record<string, string | undefined>,
+                json,
+                text,
+              ),
           });
 
   return {
