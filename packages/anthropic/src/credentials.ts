@@ -48,9 +48,10 @@ export interface Config {
 }
 
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
-    "AnthropicCredentials",
-  ) {}
+  extends /*@__PURE__*/ Context.Service<
+    Credentials,
+    Effect.Effect<Config, FederationTokenRefused | FederationExchangeFailed>
+  >()("AnthropicCredentials") {}
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.Redacted("ANTHROPIC_API_KEY").pipe(
@@ -264,3 +265,15 @@ export const makeFederationCredentials = (
         failed(`no answer after ${timeoutMs / 1000} s`),
     }).pipe(Effect.map((cached) => cached.config));
   });
+
+/**
+ * Layer from workload identity federation: the workload's signed OIDC token
+ * is exchanged for a short-lived access token on first use and again
+ * shortly before it expires. A refused token fails the operation with
+ * {@link FederationTokenRefused}; any other failed exchange with
+ * {@link FederationExchangeFailed}. Needs an `HttpClient` for the exchange.
+ */
+export const fromFederation = (
+  config: FederationConfig,
+): Layer.Layer<Credentials, never, HttpClient.HttpClient> =>
+  Layer.effect(Credentials, makeFederationCredentials(config));
