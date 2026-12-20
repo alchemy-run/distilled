@@ -5,6 +5,8 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import { PolymarketServiceErrors } from "../errors.ts";
 import {
   CombosRfqProtocol,
+  CombosRfqPublicProtocol,
+  type PolymarketPublicOpContext,
   type PolymarketOpError,
   type PolymarketOpContext,
 } from "../protocol.ts";
@@ -305,13 +307,13 @@ export const getComboMarkets: API.OperationMethod<
   GetComboMarketsRequest,
   ComboMarketsResponse,
   GetComboMarketsError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<GetComboMarketsRequest>,
   output: __S(51, __c3, 3) as any as S.Schema<ComboMarketsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: CombosRfqProtocol,
+  protocol: CombosRfqPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetComboMarkets",
