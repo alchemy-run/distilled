@@ -7,7 +7,13 @@ import type * as Duration from "effect/Duration";
 import type * as Redacted from "effect/Redacted";
 import { BoatServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import { BoatProtocol, type BoatOpError, type BoatOpContext } from "../protocol.ts";
+import {
+  BoatProtocol,
+  BoatPublicProtocol,
+  type BoatPublicOpContext,
+  type BoatOpError,
+  type BoatOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -6515,13 +6521,13 @@ export const downloadSnapshotFileWithTicket: API.OperationMethod<
   DownloadSnapshotFileWithTicketRequest,
   DownloadSnapshotFileWithTicketResponse,
   DownloadSnapshotFileWithTicketError,
-  BoatOpContext
+  BoatPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5632, __c176, 0) as any as S.Schema<DownloadSnapshotFileWithTicketRequest>,
   output: __S(5600, __c175, 0) as any as S.Schema<DownloadSnapshotFileWithTicketResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
-  protocol: BoatProtocol,
+  protocol: BoatPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DownloadSnapshotFileWithTicket",

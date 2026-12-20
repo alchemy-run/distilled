@@ -7,6 +7,8 @@ import type * as Redacted from "effect/Redacted";
 import { ApacheSupersetServiceErrors } from "../errors.ts";
 import {
   ApacheSupersetProtocol,
+  ApacheSupersetPublicProtocol,
+  type ApacheSupersetPublicOpContext,
   type ApacheSupersetOpError,
   type ApacheSupersetOpContext,
 } from "../protocol.ts";
@@ -12319,13 +12321,13 @@ export const createSecurityPasswordRecovery: API.OperationMethod<
   CreateSecurityPasswordRecoveryRequest,
   CreateSecurityPasswordRecoveryResponse,
   CreateSecurityPasswordRecoveryError,
-  ApacheSupersetOpContext
+  ApacheSupersetPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6112, __c382, 0) as any as S.Schema<CreateSecurityPasswordRecoveryRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<CreateSecurityPasswordRecoveryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
-  protocol: ApacheSupersetProtocol,
+  protocol: ApacheSupersetPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSecurityPasswordRecovery",
@@ -14307,13 +14309,13 @@ export const getDashboardExportXlsxDownload: API.OperationMethod<
   GetDashboardExportXlsxDownloadRequest,
   GetDashboardExportXlsxDownloadResponse,
   GetDashboardExportXlsxDownloadError,
-  ApacheSupersetOpContext
+  ApacheSupersetPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1040, __c65, 0) as any as S.Schema<GetDashboardExportXlsxDownloadRequest>,
   output: __S(6816, __c426, 0) as any as S.Schema<GetDashboardExportXlsxDownloadResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
-  protocol: ApacheSupersetProtocol,
+  protocol: ApacheSupersetPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDashboardExportXlsxDownload",
@@ -18462,13 +18464,13 @@ export const resetSecurityPasswordRecovery: API.OperationMethod<
   ResetSecurityPasswordRecoveryRequest,
   ResetSecurityPasswordRecoveryResponse,
   ResetSecurityPasswordRecoveryError,
-  ApacheSupersetOpContext
+  ApacheSupersetPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5600, __c350, 0) as any as S.Schema<ResetSecurityPasswordRecoveryRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<ResetSecurityPasswordRecoveryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
-  protocol: ApacheSupersetProtocol,
+  protocol: ApacheSupersetPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ResetSecurityPasswordRecovery",

@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { AxiomServiceErrors } from "../errors.ts";
-import { AxiomProtocol, type AxiomOpError, type AxiomOpContext } from "../protocol.ts";
+import {
+  AxiomProtocol,
+  AxiomPublicProtocol,
+  type AxiomPublicOpContext,
+  type AxiomOpError,
+  type AxiomOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -3120,13 +3126,13 @@ export const provisionOrg: API.OperationMethod<
   ProvisionOrgRequest,
   ProvisionOrgResponse,
   ProvisionOrgError,
-  AxiomOpContext
+  AxiomPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(528, __c66, 0) as any as S.Schema<ProvisionOrgRequest>,
   output: __S(529, __c66, 1) as any as S.Schema<ProvisionOrgResponse>,
   errors: [BadRequest],
   serviceErrors: AxiomServiceErrors,
-  protocol: AxiomProtocol,
+  protocol: AxiomPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProvisionOrg",

@@ -6,11 +6,16 @@
  */
 
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import {
   BraintrustParseError,
   DataPlaneRedirectError,
@@ -19,10 +24,15 @@ import {
 } from "./errors.ts";
 
 /** What every generated Braintrust operation fails with besides its own errors. */
-export type BraintrustOpError = BraintrustServiceError | ErrorOf<typeof BraintrustProtocol>;
+export type BraintrustOpError =
+  | BraintrustServiceError
+  | ErrorOf<typeof BraintrustProtocol | typeof BraintrustPublicProtocol>;
 
-/** Context (requirements) shared by every generated Braintrust operation. */
+/** Context (requirements) of every Braintrust operation that sends credentials. */
 export type BraintrustOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type BraintrustPublicOpContext = HttpClient.HttpClient;
 
 const extractMessage = (body: unknown, fallback: string): string => {
   if (body && typeof body === "object") {
@@ -38,14 +48,9 @@ const extractMessage = (body: unknown, fallback: string): string => {
   return typeof body === "string" && body.length > 0 ? body : fallback;
 };
 
-export const BraintrustProtocol = /*@__PURE__*/ restProtocol({
-  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
-  baseUrl: (creds) => creds.apiBaseUrl,
-  headers: (creds) => ({
-    Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
-  }),
-  errorEnvelope: (body) => ({ message: extractMessage(body, "") || undefined }),
-  classifyError: ({ status, body, message }) => {
+const failures = {
+  errorEnvelope: (body: unknown) => ({ message: extractMessage(body, "") || undefined }),
+  classifyError: ({ status, body, message }: RestErrorInfo) => {
     const record = body && typeof body === "object" ? (body as Record<string, unknown>) : undefined;
 
     if (status === 421) {
@@ -58,6 +63,22 @@ export const BraintrustProtocol = /*@__PURE__*/ restProtocol({
 
     return undefined;
   },
-  unknownError: (info) => new UnknownBraintrustError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new BraintrustParseError({ body, cause }),
+  unknownError: (info: RestErrorInfo) => new UnknownBraintrustError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new BraintrustParseError({ body, cause }),
+};
+
+export const BraintrustProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
+  baseUrl: (creds) => creds.apiBaseUrl,
+  headers: (creds) => ({
+    Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
+  }),
+  ...failures,
+});
+
+export const BraintrustPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });
