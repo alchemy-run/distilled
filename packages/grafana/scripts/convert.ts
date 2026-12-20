@@ -273,6 +273,10 @@ await runOpenApiConvert({
     {
       name: "grafana",
       specPath: "specs/spec-mirror-grafana/specs/openapi3.json",
+      // The Prometheus rule import routes take their data source, folder and
+      // pause flags as `X-Grafana-Alerting-*` headers, which are per-call
+      // inputs. No other route that convert keeps declares a header.
+      options: { headerParams: true },
     },
     ...APIS.map((api) => ({
       name: api.name,

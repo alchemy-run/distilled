@@ -1,0 +1,41 @@
+{
+  "description": "The legacy data source API answers with members the spec leaves out, so strict response validation refused every create, read, update and delete of a data source. On Grafana 13.4.0 (2026-12-18, `grafana/grafana:13.4.0`, basic auth as the server admin): `POST /api/datasources`, `GET /api/datasources/uid/{uid}` and `PUT /api/datasources/uid/{uid}` each answered the data source with `\"apiVersion\": \"\"` (e.g. `{\"datasource\":{\"id\":1,\"uid\":\"probe-a\",…,\"version\":1,\"readOnly\":false,\"apiVersion\":\"\"},\"id\":1,\"message\":\"Datasource added\",\"name\":\"probe-a\"}`), which `DataSource` does not model: Grafana's model tags the field `swagger:ignore` (`pkg/services/datasources/models.go` and `pkg/api/dtos/datasource.go` at v13.4.0). `DELETE /api/datasources/uid/{uid}` answered `{\"id\":1,\"message\":\"Data source deleted\"}`, but the operation's output is the shared `SuccessResponseBody` (`message` only), so strict validation failed on `id`. `DataSource` gains `apiVersion`, and the delete gets an output of its own with the deleted data source's `id`; the other operations that answer `SuccessResponseBody` keep it.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#DataSource/members/apiVersion",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Empty for most data sources."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#DeleteDataSourceByUIDResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The numeric id of the deleted data source."
+            }
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#DeleteDataSourceByUID/output/target",
+      "value": "com.grafana.api#DeleteDataSourceByUIDResponse"
+    }
+  ]
+}

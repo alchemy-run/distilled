@@ -1,0 +1,12 @@
+{
+  "description": "`TeamDTO.accessControl` is `null` unless the call asks for it with `accesscontrol=true`, but the spec types it as a map, so strict response validation refused every team. On Grafana 13.4.0 (2026-12-18), `GET /api/teams/search?perpage=1`, `GET /api/teams/{id}`, `GET /api/user/teams` and `GET /api/users/{id}/teams` answered `\"accessControl\": null`, and the first two with `accesscontrol=true` answered the map (`{\"teams.permissions:read\": true, …}`). The member is nullable.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#TeamDTO/members/accessControl/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    }
+  ]
+}

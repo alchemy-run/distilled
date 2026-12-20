@@ -1,0 +1,26 @@
+{
+  "description": "Errors the data source create and update answer that the spec leaves out, observed on Grafana 13.4.0 (OSS) on 2026-12-18. `POST /api/datasources` answers 400 `{\"message\":\"bad request data\"}` without `access`, and 400 `{\"messageId\":\"datasource.uidInvalid\",\"message\":\"Invalid datasource UID.\"}` for a uid such as `bad uid!`. `PUT /api/datasources/uid/{uid}` answers the same 400s, 400 `{\"message\":\"Validation error, invalid URL\"}` for an empty `url` on a type that needs one (prometheus), and 404 `{\"message\":\"Data source not found\"}` for an unknown uid.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#AddDataSource/errors/-",
+      "value": {
+        "target": "com.grafana.api#BadRequest"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#UpdateDataSourceByUID/errors/-",
+      "value": {
+        "target": "com.grafana.api#BadRequest"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#UpdateDataSourceByUID/errors/-",
+      "value": {
+        "target": "com.grafana.api#NotFound"
+      }
+    }
+  ]
+}
