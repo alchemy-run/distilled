@@ -1,5 +1,5 @@
 /**
- * Expo Push credentials -- hand-written.
+ * Expo push credentials -- hand-written.
  *
  * The push API (https://exp.host/--/api/v2/push) needs no credentials by
  * default. A project that turns on "enhanced security for push
@@ -10,7 +10,7 @@
  * It is the same kind of token EAS and eas-cli use (`EXPO_TOKEN`).
  *
  * A layer here reads and checks its configuration when it is built
- * ({@link check}): a token that cannot go into a header, or a base URL that
+ * ({@link checkPushConfig}): a token that cannot go into a header, or a base URL that
  * is not an http(s) origin, is a `ConfigError` at setup, and no call fails
  * for it (`AGENTS.md` rule 18).
  */
@@ -25,17 +25,17 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
 /** The push API's origin; operations post to `<origin>/--/api/v2/push/...`. */
-export const DEFAULT_BASE_URL = "https://exp.host";
+export const DEFAULT_PUSH_BASE_URL = "https://exp.host";
 
-export interface Config {
+export interface PushConfig {
   /** Expo access token, required once enhanced push security is on. */
   readonly accessToken?: Redacted.Redacted<string> | undefined;
   readonly baseUrl: string;
 }
 
-/** What the service resolves: a {@link Config} that passed {@link check}. */
-export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Checked<Config>>>()(
+/** What the service resolves: a {@link PushConfig} that passed {@link checkPushConfig}. */
+export class PushCredentials
+  extends /*@__PURE__*/ Context.Service<PushCredentials, Effect.Effect<Checked<PushConfig>>>()(
     "ExpoPushCredentials",
   ) {}
 
@@ -45,9 +45,11 @@ const HEADER_VALUE = /^[\x21-\x7e]+$/;
 /**
  * Check `config`: fails with `ConfigError` for an access token that cannot
  * go into a header, and for a base URL that is not an http(s) origin. For a
- * `Credentials` layer of your own.
+ * `PushCredentials` layer of your own.
  */
-export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
+export const checkPushConfig = (
+  config: PushConfig,
+): Effect.Effect<Checked<PushConfig>, ConfigError> => {
   if (config.accessToken !== undefined && !HEADER_VALUE.test(Redacted.value(config.accessToken))) {
     return Effect.fail(
       new ConfigError({
@@ -57,15 +59,17 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
   }
   const baseUrl = originFromConfig("Expo push base URL", config.baseUrl);
   if (typeof baseUrl !== "string") return Effect.fail(baseUrl);
-  // The one place that says a Config is checked.
-  return Effect.succeed({ ...config, baseUrl } as Checked<Config>);
+  // The one place that says a PushConfig is checked.
+  return Effect.succeed({ ...config, baseUrl } as Checked<PushConfig>);
 };
 
 /** A layer that resolves and checks `config` once, when it is built. */
-const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
+const layer = (
+  config: Effect.Effect<PushConfig, ConfigError>,
+): Layer.Layer<PushCredentials, ConfigError> =>
   Layer.effect(
-    Credentials,
-    Effect.map(Effect.flatMap(config, check), (checked) => Effect.succeed(checked)),
+    PushCredentials,
+    Effect.map(Effect.flatMap(config, checkPushConfig), (checked) => Effect.succeed(checked)),
   );
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
@@ -85,30 +89,31 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * enhanced push security. The environment is read, and the value checked,
  * once: when the layer is built.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ layer(
-  /*@__PURE__*/ Effect.map(
-    /*@__PURE__*/ envConfig.pipe(
-      /*@__PURE__*/ Effect.mapError(
-        () => new ConfigError({ message: "EXPO_TOKEN could not be read" }),
+export const PushCredentialsFromEnv: Layer.Layer<PushCredentials, ConfigError> =
+  /*@__PURE__*/ layer(
+    /*@__PURE__*/ Effect.map(
+      /*@__PURE__*/ envConfig.pipe(
+        /*@__PURE__*/ Effect.mapError(
+          () => new ConfigError({ message: "EXPO_TOKEN could not be read" }),
+        ),
       ),
+      ({ accessToken }) => ({ accessToken, baseUrl: DEFAULT_PUSH_BASE_URL }),
     ),
-    ({ accessToken }) => ({ accessToken, baseUrl: DEFAULT_BASE_URL }),
-  ),
-);
+  );
 
 /**
- * Layer from an optional redacted access token and base URL. `credentials()`
+ * Layer from an optional redacted access token and base URL. `pushCredentials()`
  * sends requests without a token.
  */
-export const credentials = (
+export const pushCredentials = (
   config: {
     readonly accessToken?: Redacted.Redacted<string>;
     readonly baseUrl?: string;
   } = {},
-): Layer.Layer<Credentials, ConfigError> =>
+): Layer.Layer<PushCredentials, ConfigError> =>
   layer(
     Effect.succeed({
       accessToken: config.accessToken,
-      baseUrl: config.baseUrl ?? DEFAULT_BASE_URL,
+      baseUrl: config.baseUrl ?? DEFAULT_PUSH_BASE_URL,
     }),
   );

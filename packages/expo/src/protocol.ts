@@ -21,8 +21,8 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
 import { ExpoPushParseError, UnknownExpoPushError, type ExpoPushServiceError } from "./errors.ts";
+import { PushCredentials } from "./push-credentials.ts";
 
 /**
  * What every generated Expo Push operation fails with besides its own
@@ -32,7 +32,7 @@ import { ExpoPushParseError, UnknownExpoPushError, type ExpoPushServiceError } f
 export type ExpoPushOpError = ExpoPushServiceError | ErrorOf<typeof ExpoPushProtocol>;
 
 /** Context (requirements) shared by every generated Expo Push operation. */
-export type ExpoPushOpContext = Credentials | HttpClient.HttpClient;
+export type ExpoPushOpContext = PushCredentials | HttpClient.HttpClient;
 
 /** The first entry of a refused request's `errors` list. */
 const firstError = (body: unknown): { code?: string; message?: string } | undefined => {
@@ -49,7 +49,7 @@ const firstError = (body: unknown): { code?: string; message?: string } | undefi
 };
 
 export const ExpoPushProtocol = /*@__PURE__*/ restProtocol({
-  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
+  credentials: /*@__PURE__*/ Effect.flatten(PushCredentials),
   baseUrl: (creds) => creds.baseUrl,
   headers: (creds): Record<string, string> =>
     creds.accessToken === undefined

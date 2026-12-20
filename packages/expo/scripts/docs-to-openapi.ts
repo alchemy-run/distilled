@@ -3,7 +3,7 @@
  * document.
  *
  * Expo publishes no machine-readable description of its push API. The spec
- * mirror (`stacks/distilled-submodules/spec-repos/expo-push`) saves the
+ * mirror (`stacks/distilled-submodules/spec-repos/expo`) saves the
  * Markdown twin of "Send notifications with the Expo Push Service"
  * verbatim, and this module reads it the way a person reading the page
  * would:

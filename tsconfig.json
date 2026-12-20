@@ -99,8 +99,6 @@
     {
       "path": "./packages/expo/tsconfig.scripts.json"
     },
-    { "path": "./packages/expo-push/tsconfig.json" },
-    { "path": "./packages/expo-push/tsconfig.scripts.json" },
     {
       "path": "./packages/fly-io/tsconfig.json"
     },

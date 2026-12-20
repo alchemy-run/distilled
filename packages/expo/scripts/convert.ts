@@ -1,50 +1,51 @@
 #!/usr/bin/env -S node --conditions=bun
 /**
- * Compile the complete mirrored EAS GraphQL schema, then apply error contracts.
+ * convert — the Expo Push Service reference → one Smithy JSON model in
+ * .generated-specs.
  *
- * Input:  specs/spec-mirror-expo-eas/specs/graphql.schema.json (the
- *         `__schema` introspection JSON shipped with eas-cli)
- * Output: .generated-graphql/expo.json
+ *   push   Markdown  specs/spec-mirror-expo-eas/specs/push/_manifest.json
+ *                    (+ the page beside it)
+ *          → .generated-specs/push.json
+ *          patches: patches/push/*.json (Smithy)
  *
- * Most top-level EAS fields are namespaces (`account: AccountQuery`) whose
- * fields take the arguments (`byId(accountId)`); the Query SDK selects
- * through them as ordinary nested fields: `Eas.account().byId({ accountId })`.
+ * Expo publishes no OpenAPI document for its push API. The spec mirror saves
+ * the Markdown twin of "Send notifications with the Expo Push Service", and
+ * `docs-to-openapi.ts` reads it into one OpenAPI document; the shared
+ * OpenAPI → Smithy conversion takes it from there. Where the page is wrong or
+ * incomplete, the fix is a patch in patches/push/.
+ *
+ * The EAS GraphQL API is a Query SDK: scripts/convert-graphql.ts.
  */
 
-import * as fs from "node:fs/promises";
 import * as path from "node:path";
-import {
-  convertGraphQLClient,
-  validateGraphQLModel,
-} from "../../dev/src/codegen/graphql-client.ts";
-import { writeModel } from "../../dev/src/codegen/models.ts";
-import { applyRfc6902Files, listRfc6902PatchFiles } from "../../dev/src/codegen/patches.ts";
-import { resolveSpecPath } from "../../dev/src/codegen/spec-path.ts";
-import { applyGraphQLTelemetry, providerDefaults } from "../../dev/src/codegen/telemetry.ts";
+import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
+import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";
+import { docsToOpenApi } from "./docs-to-openapi.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
-const source = resolveSpecPath(root, "specs/spec-mirror-expo-eas/specs/graphql.schema.json");
-const model = convertGraphQLClient(JSON.parse(await fs.readFile(source, "utf8")), {
-  scalars: {
-    ByteSize: "number",
-    DateTime: "string",
-    DevDomainName: "string",
-    EnvironmentVariableEnvironment: "string",
-    SubmissionAndroidTrack: "string",
-    WorkerDeploymentIdentifier: "string",
-    WorkerDeploymentRequestID: "string",
+const MANIFEST = "specs/spec-mirror-expo-eas/specs/push/_manifest.json";
+
+await runOpenApiConvert({
+  root,
+  specs: [
+    {
+      name: "push",
+      specPath: MANIFEST,
+      preprocess: () => {
+        const docs = docsToOpenApi(path.dirname(resolveSpecPath(root, MANIFEST)));
+        for (const warning of docs.warnings) console.log(`   ⚠️  ${warning}`);
+        return docs.spec;
+      },
+    },
+  ],
+  options: {
+    namespace: "host.exp.push",
+    serviceName: "ExpoPush",
+    // The SDK names the page's `/send` and `/getReceipts` as Expo's Node
+    // client does (`sendPushNotificationsAsync`, `getPushNotificationReceiptsAsync`).
+    operationNames: {
+      send: "sendPushNotifications",
+      getReceipts: "getPushNotificationReceipts",
+    },
   },
 });
-const patches = await applyRfc6902Files(
-  model,
-  await listRfc6902PatchFiles(path.join(root, "patches/graphql")),
-);
-if (patches.errors.length) throw new Error(patches.errors.join("\n"));
-// Telemetry last, so a patch's `telemetry` fields win.
-applyGraphQLTelemetry(model, providerDefaults(root));
-validateGraphQLModel(model);
-const output = path.join(root, ".generated-graphql/expo.json");
-writeModel(output, model);
-console.log(
-  `GraphQL: ${Object.keys(model.types).length} complete types; ${patches.applied} patches → ${output}`,
-);

@@ -27,6 +27,12 @@
       "worker": "./src/eas.ts",
       "default": "./lib/eas.js"
     },
+    "./push": {
+      "types": "./lib/push.d.ts",
+      "bun": "./src/push.ts",
+      "worker": "./src/push.ts",
+      "default": "./lib/push.js"
+    },
     "./Credentials": {
       "types": "./lib/credentials.d.ts",
       "bun": "./src/credentials.ts",
@@ -53,7 +59,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-18",
+    "generatedAt": "2026-12-20",
     "specUpdatedAt": "2026-12-17"
   }
 }
