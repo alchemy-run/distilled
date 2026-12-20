@@ -48,6 +48,10 @@ const PROTOCOLS: Readonly<Record<string, string>> = {
   [STORAGE_NAMESPACE]: "BunnyStorageProtocol",
 };
 
+const PUBLIC_PROTOCOLS: Readonly<Record<string, string>> = {
+  "net.bunny.containers": "BunnyContainersPublicProtocol",
+};
+
 const namespaceOf = (model: any): string => {
   for (const id of Object.keys(model?.shapes ?? {})) {
     const namespace = String(id).split("#")[0] ?? "";
@@ -101,6 +105,7 @@ const specFor = (model: any): SdkSpec => {
   const storage = namespace === STORAGE_NAMESPACE;
   const protocol = PROTOCOLS[namespace]!;
   const contextType = storage ? "BunnyStorageOpContext" : "BunnyOpContext";
+  const publicProtocol = PUBLIC_PROTOCOLS[namespace];
   return {
     nullableTrait: NULLABLE_TRAIT,
     errorMatchersTrait: ERROR_MATCHERS_TRAIT,
@@ -153,6 +158,9 @@ const specFor = (model: any): SdkSpec => {
       commonErrorType: "BunnyOpError",
       serviceErrors: "BunnyServiceErrors",
       protocol,
+      ...(publicProtocol === undefined
+        ? {}
+        : { noAuth: { protocol: publicProtocol, contextType: "BunnyPublicOpContext" } }),
       retry: "Retry.Retry",
     },
 

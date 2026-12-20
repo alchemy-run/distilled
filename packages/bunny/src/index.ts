@@ -49,6 +49,7 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   BunnyContainersProtocol,
+  BunnyContainersPublicProtocol,
   BunnyDatabaseProtocol,
   BunnyLoggingProtocol,
   BunnyOriginErrorsProtocol,
@@ -59,6 +60,7 @@ export {
   storageOrigin,
   type BunnyOpContext,
   type BunnyOpError,
+  type BunnyPublicOpContext,
   type BunnyStorageOpContext,
 } from "./protocol.ts";
 export * as Retry from "./retry.ts";

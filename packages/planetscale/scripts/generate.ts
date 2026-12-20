@@ -81,6 +81,7 @@ const makePlanetScaleSpec = (): SdkSpec => {
       commonErrorType: "PlanetScaleOpError",
       serviceErrors: "PlanetScaleServiceErrors",
       protocol: "PlanetScaleProtocol",
+      noAuth: { protocol: "PlanetScalePublicProtocol", contextType: "PlanetScalePublicOpContext" },
       retry: "Retry.Retry",
       extraConfig: (ctx) => {
         ioAliases.push({

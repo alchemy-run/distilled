@@ -9,6 +9,8 @@ import { DigitalOceanServiceErrors } from "../errors.ts";
 import { paginatePageNumber } from "../pagination.ts";
 import {
   DigitalOceanProtocol,
+  DigitalOceanPublicProtocol,
+  type DigitalOceanPublicOpContext,
   type DigitalOceanOpError,
   type DigitalOceanOpContext,
 } from "../protocol.ts";
@@ -39054,13 +39056,13 @@ export const harnessPostTriggerWebhook: API.OperationMethod<
   HarnessPostTriggerWebhookRequest,
   WebhookAcceptedResponse,
   HarnessPostTriggerWebhookError,
-  DigitalOceanOpContext
+  DigitalOceanPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(25248, __c789, 0) as any as S.Schema<HarnessPostTriggerWebhookRequest>,
   output: __S(25249, __c789, 1) as any as S.Schema<WebhookAcceptedResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
-  protocol: DigitalOceanProtocol,
+  protocol: DigitalOceanPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "HarnessPostTriggerWebhook",
@@ -47563,13 +47565,13 @@ export const uploadInferenceBatchFile: API.OperationMethod<
   UploadInferenceBatchFileRequest,
   UploadInferenceBatchFileResponse,
   UploadInferenceBatchFileError,
-  DigitalOceanOpContext
+  DigitalOceanPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(42912, __c1341, 0) as any as S.Schema<UploadInferenceBatchFileRequest>,
   output: __S(5056, __c158, 0) as any as S.Schema<UploadInferenceBatchFileResponse>,
   errors: [Forbidden],
   serviceErrors: DigitalOceanServiceErrors,
-  protocol: DigitalOceanProtocol,
+  protocol: DigitalOceanPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UploadInferenceBatchFile",

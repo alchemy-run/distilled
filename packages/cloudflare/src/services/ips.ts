@@ -4,7 +4,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { CloudflareServiceErrors } from "../errors.ts";
 import {
-  CloudflareProtocol,
+  CloudflarePublicProtocol,
+  type CloudflarePublicOpContext,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -71,13 +72,13 @@ export const listIps: API.OperationMethod<
   ListIpsRequest,
   ListIpsResponse,
   ListIpsError,
-  CloudflareOpContext
+  CloudflarePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListIpsRequest>,
   output: __S(5, __c0, 5) as any as S.Schema<ListIpsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
+  protocol: CloudflarePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListIps",
