@@ -1,5 +1,5 @@
 {
-  "description": "Adds `POST /oauth2/token`, Dropbox's OAuth 2.0 token endpoint, which the spec leaves out (it lists the URL only as the `tokenUrl` of its security schemes). Dropbox documents it at https://www.dropbox.com/developers/documentation/http/documentation#oauth2-token: an `application/x-www-form-urlencoded` body with `grant_type` (`authorization_code` or `refresh_token`), `code`, `refresh_token`, `redirect_uri`, `code_verifier`, and the app's `client_id` and `client_secret` (in the body or as HTTP basic auth); the response has `access_token`, `expires_in`, `token_type`, `scope`, `account_id`, `team_id`, `uid`, `id_token`, and `refresh_token` for an `authorization_code` grant with `token_access_type=offline`. The secret, the code, both tokens and the ID token are sensitive. Live 2026-12-18 on api.dropboxapi.com: `grant_type=refresh_token` with a valid refresh token and the app key and secret in the body answers 200 `{access_token, token_type, expires_in: 14400}`; an unknown refresh token answers 400 `{\"error\": \"invalid_grant\", \"error_description\": \"refresh token is invalid or revoked\"}`.",
+  "description": "Adds `POST /oauth2/token`, Dropbox's OAuth 2.0 token endpoint, which the spec leaves out (it lists the URL only as the `tokenUrl` of its security schemes). Dropbox documents it at https://www.dropbox.com/developers/documentation/http/documentation#oauth2-token: an `application/x-www-form-urlencoded` body with `grant_type` (`authorization_code` or `refresh_token`), `code`, `refresh_token`, `redirect_uri`, `code_verifier`, and the app's `client_id` and `client_secret` (in the body or as HTTP basic auth); the response has `access_token`, `expires_in`, `token_type`, `scope`, `account_id`, `team_id`, `uid`, `id_token`, and `refresh_token` for an `authorization_code` grant with `token_access_type=offline`. The secret, the code, both tokens and the ID token are sensitive. Live 2026-12-18 on api.dropboxapi.com: `grant_type=refresh_token` with a valid refresh token and the app key and secret in the body answers 200 `{access_token, token_type, expires_in: 14400}`; an unknown refresh token answers 400 `{\"error\": \"invalid_grant\", \"error_description\": \"refresh token is invalid or revoked\"}`. The endpoint authenticates the app from the body or HTTP basic auth and takes no bearer token, so the operation is marked `smithy.api#auth: []` and sends no credentials.",
   "patches": [
     {
       "op": "add",
@@ -31,7 +31,8 @@
             "code": 200,
             "contentType": "form-urlencoded"
           },
-          "smithy.api#documentation": "OAuth2 Token\n\nExchanges an authorization code for an access token (and, with `token_access_type=offline`, a refresh token), or a refresh token for a new short-lived access token."
+          "smithy.api#documentation": "OAuth2 Token\n\nExchanges an authorization code for an access token (and, with `token_access_type=offline`, a refresh token), or a refresh token for a new short-lived access token.",
+          "smithy.api#auth": []
         }
       }
     },

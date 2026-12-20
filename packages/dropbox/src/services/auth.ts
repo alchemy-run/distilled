@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { DropboxServiceErrors } from "../errors.ts";
-import { DropboxProtocol, type DropboxOpError, type DropboxOpContext } from "../protocol.ts";
+import {
+  DropboxProtocol,
+  DropboxPublicProtocol,
+  type DropboxPublicOpContext,
+  type DropboxOpError,
+  type DropboxOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -209,13 +215,13 @@ export const oauth2Token: API.OperationMethod<
   Oauth2TokenRequest,
   Oauth2TokenResponse,
   Oauth2TokenError,
-  DropboxOpContext
+  DropboxPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<Oauth2TokenRequest>,
   output: __S(17, __c1, 1) as any as S.Schema<Oauth2TokenResponse>,
   errors: [BadRequest],
   serviceErrors: DropboxServiceErrors,
-  protocol: DropboxProtocol,
+  protocol: DropboxPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "Oauth2Token",
