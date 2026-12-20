@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { DatadogServiceErrors } from "../errors.ts";
-import { DatadogProtocol, type DatadogOpError, type DatadogOpContext } from "../protocol.ts";
+import {
+  DatadogProtocol,
+  DatadogPublicProtocol,
+  type DatadogPublicOpContext,
+  type DatadogOpError,
+  type DatadogOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -38767,13 +38773,13 @@ export const getOAuth2WellKnownSites: API.OperationMethod<
   GetOAuth2WellKnownSitesRequest,
   OAuth2WellKnownSitesResponse,
   GetOAuth2WellKnownSitesError,
-  DatadogOpContext
+  DatadogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16352, __c511, 0) as any as S.Schema<GetOAuth2WellKnownSitesRequest>,
   output: __S(16355, __c511, 3) as any as S.Schema<OAuth2WellKnownSitesResponse>,
   errors: [],
   serviceErrors: DatadogServiceErrors,
-  protocol: DatadogProtocol,
+  protocol: DatadogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOAuth2WellKnownSites",
@@ -38843,13 +38849,13 @@ export const getOIDCDiscoveryDocument: API.OperationMethod<
   GetOIDCDiscoveryDocumentRequest,
   OIDCDiscoveryDocument,
   GetOIDCDiscoveryDocumentError,
-  DatadogOpContext
+  DatadogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16480, __c515, 0) as any as S.Schema<GetOIDCDiscoveryDocumentRequest>,
   output: __S(16481, __c515, 1) as any as S.Schema<OIDCDiscoveryDocument>,
   errors: [],
   serviceErrors: DatadogServiceErrors,
-  protocol: DatadogProtocol,
+  protocol: DatadogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOIDCDiscoveryDocument",
@@ -43594,13 +43600,13 @@ export const registerOAuthClient: API.OperationMethod<
   RegisterOAuthClientRequest,
   OAuthClientRegistrationResponse,
   RegisterOAuthClientError,
-  DatadogOpContext
+  DatadogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(29056, __c908, 0) as any as S.Schema<RegisterOAuthClientRequest>,
   output: __S(29057, __c908, 1) as any as S.Schema<OAuthClientRegistrationResponse>,
   errors: [BadRequest],
   serviceErrors: DatadogServiceErrors,
-  protocol: DatadogProtocol,
+  protocol: DatadogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RegisterOAuthClient",

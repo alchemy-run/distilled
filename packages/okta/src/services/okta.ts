@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { OktaServiceErrors } from "../errors.ts";
-import { OktaProtocol, type OktaOpError, type OktaOpContext } from "../protocol.ts";
+import {
+  OktaProtocol,
+  OktaPublicProtocol,
+  type OktaPublicOpContext,
+  type OktaOpError,
+  type OktaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -26122,13 +26128,13 @@ export const getAppleAppSiteAssociationWellKnownURI: API.OperationMethod<
   GetAppleAppSiteAssociationWellKnownURIRequest,
   GetAppleAppSiteAssociationWellKnownURIResponse,
   GetAppleAppSiteAssociationWellKnownURIError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6976, __c218, 0) as any as S.Schema<GetAppleAppSiteAssociationWellKnownURIRequest>,
   output: __S(7008, __c219, 0) as any as S.Schema<GetAppleAppSiteAssociationWellKnownURIResponse>,
   errors: [],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAppleAppSiteAssociationWellKnownURI",
@@ -26248,13 +26254,13 @@ export const getAssetLinksWellKnownURI: API.OperationMethod<
   GetAssetLinksWellKnownURIRequest,
   GetAssetLinksWellKnownURIResponse,
   GetAssetLinksWellKnownURIError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7392, __c231, 0) as any as S.Schema<GetAssetLinksWellKnownURIRequest>,
   output: __S(7393, __c231, 1) as any as S.Schema<GetAssetLinksWellKnownURIResponse>,
   errors: [NotFound],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAssetLinksWellKnownURI",
@@ -28626,13 +28632,13 @@ export const getWebAuthnWellKnownURI: API.OperationMethod<
   GetWebAuthnWellKnownURIRequest,
   GetWebAuthnWellKnownURIResponse,
   GetWebAuthnWellKnownURIError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14144, __c442, 0) as any as S.Schema<GetWebAuthnWellKnownURIRequest>,
   output: __S(7008, __c219, 0) as any as S.Schema<GetWebAuthnWellKnownURIResponse>,
   errors: [NotFound],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWebAuthnWellKnownURI",
@@ -28644,7 +28650,7 @@ export const getWellKnownAppAuthenticatorConfiguration: API.OperationMethod<
   GetWellKnownAppAuthenticatorConfigurationRequest,
   GetWellKnownAppAuthenticatorConfigurationResponse,
   GetWellKnownAppAuthenticatorConfigurationError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14176, __c443, 0) as any as S.Schema<GetWellKnownAppAuthenticatorConfigurationRequest>,
   output: __S(
@@ -28654,7 +28660,7 @@ export const getWellKnownAppAuthenticatorConfiguration: API.OperationMethod<
   ) as any as S.Schema<GetWellKnownAppAuthenticatorConfigurationResponse>,
   errors: [BadRequest],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWellKnownAppAuthenticatorConfiguration",
@@ -28666,13 +28672,13 @@ export const getWellknownOrgMetadata: API.OperationMethod<
   GetWellknownOrgMetadataRequest,
   WellKnownOrgMetadata,
   GetWellknownOrgMetadataError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14208, __c444, 0) as any as S.Schema<GetWellknownOrgMetadataRequest>,
   output: __S(14210, __c444, 2) as any as S.Schema<WellKnownOrgMetadata>,
   errors: [],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWellknownOrgMetadata",
@@ -28684,13 +28690,13 @@ export const getWellknownSsfMetadata: API.OperationMethod<
   GetWellknownSsfMetadataRequest,
   WellKnownSSFMetadata,
   GetWellknownSsfMetadataError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14240, __c445, 0) as any as S.Schema<GetWellknownSsfMetadataRequest>,
   output: __S(14243, __c445, 3) as any as S.Schema<WellKnownSSFMetadata>,
   errors: [Forbidden, NotFound],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWellknownSsfMetadata",
@@ -31299,13 +31305,13 @@ export const publishSecurityEventTokens: API.OperationMethod<
   PublishSecurityEventTokensRequest,
   PublishSecurityEventTokensResponse,
   PublishSecurityEventTokensError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20256, __c633, 0) as any as S.Schema<PublishSecurityEventTokensRequest>,
   output: __S(26496, __c828, 0) as any as S.Schema<PublishSecurityEventTokensResponse>,
   errors: [BadRequest],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PublishSecurityEventTokens",

@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { DatadogServiceErrors } from "../errors.ts";
-import { DatadogProtocol, type DatadogOpError, type DatadogOpContext } from "../protocol.ts";
+import {
+  DatadogProtocol,
+  DatadogPublicProtocol,
+  type DatadogPublicOpContext,
+  type DatadogOpError,
+  type DatadogOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -13186,13 +13192,13 @@ export const getIPRanges: API.OperationMethod<
   GetIPRangesRequest,
   IPRanges,
   GetIPRangesError,
-  DatadogOpContext
+  DatadogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5952, __c186, 0) as any as S.Schema<GetIPRangesRequest>,
   output: __S(5955, __c186, 3) as any as S.Schema<IPRanges>,
   errors: [],
   serviceErrors: DatadogServiceErrors,
-  protocol: DatadogProtocol,
+  protocol: DatadogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetIPRanges",

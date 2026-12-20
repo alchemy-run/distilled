@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { ClerkServiceErrors } from "../errors.ts";
-import { ClerkProtocol, type ClerkOpError, type ClerkOpContext } from "../protocol.ts";
+import {
+  ClerkProtocol,
+  ClerkPublicProtocol,
+  type ClerkPublicOpContext,
+  type ClerkOpError,
+  type ClerkOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -9128,13 +9134,13 @@ export const getInterstitial: API.OperationMethod<
   GetInterstitialRequest,
   GetInterstitialResponse,
   GetInterstitialError,
-  ClerkOpContext
+  ClerkPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<GetInterstitialRequest>,
   output: __S(10496, __c328, 0) as any as S.Schema<GetInterstitialResponse>,
   errors: [BadRequest],
   serviceErrors: ClerkServiceErrors,
-  protocol: ClerkProtocol,
+  protocol: ClerkPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInterstitial",

@@ -28,20 +28,40 @@ export interface Config {
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("ClerkCredentials") {}
 
+/**
+ * The base URL and API version of the Backend operations that send no
+ * credentials. Default {@link DEFAULT_API_BASE_URL} and
+ * {@link DEFAULT_API_VERSION}; `fromApiKey` and `CredentialsFromEnv` set them
+ * to their own.
+ */
+export const PublicConfig = /*@__PURE__*/ Context.Reference<Effect.Effect<Omit<Config, "apiKey">>>(
+  "ClerkPublicConfig",
+  {
+    defaultValue: () =>
+      Effect.succeed({ apiBaseUrl: DEFAULT_API_BASE_URL, apiVersion: DEFAULT_API_VERSION }),
+  },
+);
+
+const backendLayer = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(
+      PublicConfig,
+      Effect.succeed({ apiBaseUrl: config.apiBaseUrl, apiVersion: config.apiVersion }),
+    ),
+  );
+
 /** Layer from a redacted secret key + optional base URL and API version. */
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
   readonly apiVersion?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      apiVersion: config.apiVersion ?? DEFAULT_API_VERSION,
-    }),
-  );
+  backendLayer({
+    apiKey: config.apiKey,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+    apiVersion: config.apiVersion ?? DEFAULT_API_VERSION,
+  });
 
 /**
  * Reads CLERK_SECRET_KEY (required), CLERK_API_BASE_URL, CLERK_API_VERSION.
@@ -49,8 +69,7 @@ export const fromApiKey = (config: {
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
       const apiKey = yield* EffectConfig.get("CLERK_SECRET_KEY");
@@ -67,7 +86,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         apiVersion: (yield* EffectConfig.get("CLERK_API_VERSION")) ?? DEFAULT_API_VERSION,
       };
     }),
-    (config) => Effect.succeed(config),
+    backendLayer,
   ),
 );
 

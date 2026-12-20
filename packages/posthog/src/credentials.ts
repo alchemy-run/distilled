@@ -35,6 +35,19 @@ export class Credentials
     "PosthogCredentials",
   ) {}
 
+/**
+ * The host of the operations that send no credentials. Default
+ * {@link DEFAULT_API_BASE_URL}; `credentials` and `CredentialsFromEnv` set it
+ * to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "PosthogApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const apiBaseUrlLayer = (apiBaseUrl: string) =>
+  Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl));
+
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.Redacted("POSTHOG_API_KEY"),
   apiBaseUrl: /*@__PURE__*/ EffectConfig.String("POSTHOG_HOST").pipe(
@@ -46,8 +59,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
@@ -57,7 +69,11 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
           }),
       ),
     ),
-    (config) => Effect.succeed(config),
+    (config) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(config)),
+        apiBaseUrlLayer(config.apiBaseUrl),
+      ),
   ),
 );
 
@@ -65,11 +81,10 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
 export const credentials = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+}): Layer.Layer<Credentials> => {
+  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
+  return Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed({ apiKey: config.apiKey, apiBaseUrl })),
+    apiBaseUrlLayer(apiBaseUrl),
   );
+};
