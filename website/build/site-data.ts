@@ -37,11 +37,13 @@ export interface ProviderStats {
   readonly per100: number | null;
   /** Imported by Alchemy on `main`. */
   readonly used: boolean;
+  /** On the honour roll without an Alchemy consumer; see `TRUSTED`. */
+  readonly trusted: boolean;
   /** Place on the wall of shame, worst first; `null` when never patched. */
   readonly rank: number | null;
   /** How many providers are ranked, so `rank` reads as "N of <ranked>". */
   readonly ranked: number;
-  /** Never patched and Alchemy runs on it — the honour roll. */
+  /** Never patched, and Alchemy runs on it or it is trusted — the honour roll. */
   readonly honour: boolean;
 }
 
@@ -98,6 +100,7 @@ export interface RankedPackage extends PatchStats {
   readonly hasIcon: boolean;
   /** Imported by Alchemy on `main`. */
   readonly used: boolean;
+  readonly trusted: boolean;
 }
 
 export interface ShameData {
@@ -241,17 +244,18 @@ const shameOf = (
     .filter((s) => s.fixes > 0)
     .sort((a, b) => (b.per100 ?? 0) - (a.per100 ?? 0) || b.fixes - a.fixes);
   const zeroPatch = ranked.filter((s) => s.fixes === 0).sort((a, b) => b.operations - a.operations);
+  const honour = zeroPatch.filter((s) => s.used || s.trusted);
   return {
     alchemy,
     totals: {
       fixes: ranked.reduce((n, s) => n + s.fixes, 0),
       files: ranked.reduce((n, s) => n + s.files, 0),
       patched: offenders.length,
-      clean: zeroPatch.filter((s) => s.used).length,
+      clean: honour.length,
     },
     offenders,
-    honour: zeroPatch.filter((s) => s.used),
-    unproven: zeroPatch.filter((s) => !s.used),
+    honour,
+    unproven: zeroPatch.filter((s) => !s.used && !s.trusted),
     card: cardOf(websiteRoot, "shame"),
   };
 };
@@ -265,6 +269,9 @@ const cardOf = (websiteRoot: string, name: string): string =>
   existsSync(join(websiteRoot, "public", "og", `${name}.png`)) ? `/og/${name}.png` : "/og.png";
 
 // ───────────── Entry point ─────────────
+
+// Providers we worked with directly, counted on the honour roll before Alchemy depends on them.
+const TRUSTED: ReadonlySet<string> = new Set(["sproutboat"]);
 
 const collect = async (websiteRoot: string): Promise<SiteData> => {
   const repoRoot = join(websiteRoot, "..");
@@ -280,8 +287,6 @@ const collect = async (websiteRoot: string): Promise<SiteData> => {
   ]);
   const used = new Set(alchemy.used);
 
-  // Nothing is on the honour roll yet — every provider Alchemy runs on has
-  // needed at least one patch — so that treatment has no live example.
   // `DISTILLED_HONOUR=<dir>` pretends one provider qualifies, consistently
   // everywhere the numbers are read. For looking at it locally, never CI.
   const pretend = process.env.DISTILLED_HONOUR;
@@ -303,6 +308,7 @@ const collect = async (websiteRoot: string): Promise<SiteData> => {
         short: pkg.short,
         hasIcon: pkg.dir in icons,
         used: used.has(pkg.dir) || pkg.dir === pretend,
+        trusted: TRUSTED.has(pkg.dir),
       };
     }),
   );
@@ -323,9 +329,10 @@ const collect = async (websiteRoot: string): Promise<SiteData> => {
       operations: s.operations,
       per100: s.per100,
       used: s.used,
+      trusted: s.trusted,
       rank: rankOf.get(dir) ?? null,
       ranked: shame.offenders.length,
-      honour: s.fixes === 0 && s.used,
+      honour: s.fixes === 0 && (s.used || s.trusted),
     };
   };
 

@@ -164,7 +164,7 @@ const standing = (stats: CatalogPackage["stats"]) => {
     return {
       tone: "honour",
       badge: "HONOUR ROLL · ZERO PATCHES",
-      tags: `${ops} · WORKS AS PUBLISHED · USED IN ALCHEMY`,
+      tags: `${ops} · WORKS AS PUBLISHED · ${stats.used ? "USED IN ALCHEMY" : "BUILT WITH THE PROVIDER"}`,
     };
   }
   if (stats.rank !== null) {

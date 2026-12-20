@@ -68,7 +68,8 @@ checkout it was built from:
   `alchemy-run/alchemy@main`'s `packages/alchemy/package.json`, fetched from
   GitHub at build time (10 s timeout). Only those count as "in production":
   the honour roll is zero-patch *and* used, and unused zero-patch packages
-  are listed separately as unproven. If the fetch fails (or
+  are listed separately as unproven. `TRUSTED` in `build/site-data.ts`
+  puts a zero-patch provider on the honour roll before Alchemy uses it. If the fetch fails (or
   `DISTILLED_SITE_OFFLINE=1` is set) the build falls back to
   `build/data/alchemy-providers.json` and `/shame` says so; refresh that
   file occasionally with the command in it.
@@ -102,7 +103,7 @@ with every patch, so the cards are build output (`pnpm build` runs this step;
 `public/og/` is gitignored). Without a browser the step warns, skips, and
 `cardOf` in `build/site-data.ts` falls back to the generic card.
 
-Nothing is on the honour roll yet, so `DISTILLED_HONOUR=<provider>` pretends
+`DISTILLED_HONOUR=<provider>` pretends
 one provider is — zero patches, used in Alchemy — everywhere the numbers are
 read, which is the only way to see that card and that treatment. Local only.
 

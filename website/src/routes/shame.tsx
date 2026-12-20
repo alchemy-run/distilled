@@ -50,7 +50,7 @@ export default function Shame() {
             { n: n(totals.fixes), label: "spec fixes carried" },
             { n: n(totals.files), label: "patch files" },
             { n: n(totals.patched), label: "providers patched" },
-            { n: n(totals.clean), label: "clean & used in Alchemy" },
+            { n: n(totals.clean), label: "on the honour roll" },
           ]}
         />
 
@@ -132,6 +132,11 @@ export default function Shame() {
             at build time (checked {shame.alchemy.checked}
             {shame.alchemy.source === "fallback" ? ", cached" : ""}). Zero patches on a package
             nobody consumes is not counted as clean.
+          </li>
+          <li>
+            A few <strong>trusted</strong> providers join the honour roll before Alchemy uses them:
+            we built their SDK with the provider's own team, and an Alchemy integration is on the
+            way.
           </li>
           <li>
             Think a count is wrong? Open an issue in{" "}

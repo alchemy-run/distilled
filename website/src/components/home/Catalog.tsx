@@ -91,7 +91,8 @@ const PackageCard = (props: {
 
             <Show when={stats().honour}>
               <p class="m-0 text-teal">
-                Honour roll — generated as published, and Alchemy runs on it.
+                Honour roll — generated as published,{" "}
+                {stats().used ? "and Alchemy runs on it." : "built with the provider."}
               </p>
             </Show>
             <Show when={stats().rank !== null}>
@@ -104,7 +105,7 @@ const PackageCard = (props: {
             <Show when={stats().used && !stats().honour}>
               <p class="m-0 text-teal">Used in Alchemy</p>
             </Show>
-            <Show when={stats().fixes === 0 && !stats().used}>
+            <Show when={stats().fixes === 0 && !stats().honour}>
               <p class="m-0">No spec fixes yet — nothing depends on it.</p>
             </Show>
 
