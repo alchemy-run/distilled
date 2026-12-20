@@ -403,7 +403,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   clowder: "paas self-hosted deploy docker compose uncloud kubernetes buckets s3",
   kubernetes: "k8s",
   proxmox: "pve virtualization vms lxc qemu kvm containers self-hosted",
-  expo: "eas react native builds",
+  expo: "eas react native builds push notifications",
   notion: "docs wiki pages databases blocks",
   entire: "git forge agents sessions trails checkpoints",
   porkbun: "domains dns",
