@@ -1,0 +1,9 @@
+{
+  "description": "The spec sets `security: []` on validateCsvBudget (POST /api/v2/cost/budget/csv/validate), so the converter marks it as taking no credentials. It needs them: a live call without `DD-API-KEY` / `DD-APPLICATION-KEY` on 2026-12-19 answered 401 `{\"errors\":[\"Unauthorized\"]}` (endpoint reference: https://docs.datadoghq.com/api/latest/cloud-cost-management/#validate-csv-budget). This removes the mark, so it sends the caller's credentials as before.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.datadog.v2#ValidateCsvBudget/traits/smithy.api#auth"
+    }
+  ]
+}

@@ -18,12 +18,14 @@ import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import {
   restProtocol,
   type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import { UnknownDatadogError, DatadogParseError, type DatadogServiceError } from "./errors.ts";
 
 /**
@@ -33,10 +35,15 @@ import { UnknownDatadogError, DatadogParseError, type DatadogServiceError } from
  * `API.OperationMethod<I, O, DatadogOpError, DatadogOpContext>` explicitly so
  * the compiler never infers these back out of the schema generics.
  */
-export type DatadogOpError = DatadogServiceError | ErrorOf<typeof DatadogProtocol>;
+export type DatadogOpError =
+  | DatadogServiceError
+  | ErrorOf<typeof DatadogProtocol | typeof DatadogPublicProtocol>;
 
 /** Context (requirements) shared by every generated Datadog operation. */
 export type DatadogOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type DatadogPublicOpContext = HttpClient.HttpClient;
 
 /**
  * Datadog error bodies are typically `{ errors: string[] }` or JSON:API
@@ -69,6 +76,12 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return message !== undefined || code !== undefined ? { code, message } : undefined;
 };
 
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownDatadogError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new DatadogParseError({ body, cause }),
+};
+
 export const DatadogProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
@@ -83,7 +96,12 @@ export const DatadogProtocol = /*@__PURE__*/ restProtocol({
     }
     return headers;
   },
-  errorEnvelope,
-  unknownError: (info) => new UnknownDatadogError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new DatadogParseError({ body, cause }),
+  ...failures,
+});
+
+export const DatadogPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

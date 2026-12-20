@@ -68,6 +68,7 @@ const oktaSpec: SdkSpec = {
     serviceErrors: "OktaServiceErrors",
     protocol: "OktaProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "OktaPublicProtocol", contextType: "OktaPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-okta/specs/management.json)",

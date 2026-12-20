@@ -54,11 +54,25 @@ export class Credentials
     "DatadogCredentials",
   ) {}
 
+/**
+ * The API root of the operations that send no credentials. Default
+ * {@link DEFAULT_API_BASE_URL}; `fromApiKey` and `CredentialsFromEnv` set it
+ * to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "DatadogApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
 /** A layer that resolves and checks `config` once, when it is built. */
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    Effect.map(config, (resolved) => Effect.succeed(resolved)),
+  Layer.unwrap(
+    Effect.map(config, (resolved) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(resolved)),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(resolved.apiBaseUrl)),
+      ),
+    ),
   );
 
 /**
