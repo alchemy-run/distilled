@@ -98,7 +98,7 @@ test("containers asks for JSON", async () => {
   const { requests, result } = run(listNodesPlain({}), 200, ["192.0.2.1"]);
   expect(Result.getOrThrow(await result)).toEqual(["192.0.2.1"]);
   expect(requests[0]!.headers.get("accept")).toBe("application/json");
-  expect(requests[0]!.headers.get("accesskey")).toBe("account-key");
+  expect(requests[0]!.headers.get("accesskey")).toBeNull();
 });
 
 describe("storage", () => {

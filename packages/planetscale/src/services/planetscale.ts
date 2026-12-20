@@ -8,6 +8,8 @@ import { PlanetScaleServiceErrors } from "../errors.ts";
 import { paginatePageNumber } from "../pagination.ts";
 import {
   PlanetScaleProtocol,
+  PlanetScalePublicProtocol,
+  type PlanetScalePublicOpContext,
   type PlanetScaleOpError,
   type PlanetScaleOpContext,
 } from "../protocol.ts";
@@ -19545,7 +19547,7 @@ export const listPublicRegions: API.PaginatedOperationMethod<
   ListPublicRegionsRequest,
   PaginatedPublicPlanetscaleRegion,
   ListPublicRegionsError,
-  PlanetScaleOpContext,
+  PlanetScalePublicOpContext,
   PaginatedPublicPlanetscaleRegionDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -19553,7 +19555,7 @@ export const listPublicRegions: API.PaginatedOperationMethod<
     output: __S(3907, __c244, 3) as any as S.Schema<PaginatedPublicPlanetscaleRegion>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
-    protocol: PlanetScaleProtocol,
+    protocol: PlanetScalePublicProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListPublicRegions",

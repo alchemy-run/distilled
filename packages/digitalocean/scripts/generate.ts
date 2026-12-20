@@ -78,7 +78,10 @@ const digitaloceanSpec: SdkSpec = {
     },
   },
 
-  operationDecl,
+  operationDecl: {
+    ...operationDecl,
+    noAuth: { protocol: "DigitalOceanPublicProtocol", contextType: "DigitalOceanPublicOpContext" },
+  },
 
   sourceNote: ".generated-specs (specs/spec-mirror-digitalocean/specs/openapi.json)",
 

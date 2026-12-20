@@ -42,6 +42,8 @@ import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
 import {
+  ApiBaseUrls,
+  type BaseUrls,
   Credentials,
   DEFAULT_STORAGE_REGION,
   StorageCredentials,
@@ -62,10 +64,18 @@ export type BunnyOpError =
   | BunnyServiceError
   // The account-key protocols are built the same way; shield and storage
   // add their own.
-  | ErrorOf<typeof BunnyProtocol | typeof BunnyShieldProtocol | typeof BunnyStorageProtocol>;
+  | ErrorOf<
+      | typeof BunnyProtocol
+      | typeof BunnyShieldProtocol
+      | typeof BunnyStorageProtocol
+      | typeof BunnyContainersPublicProtocol
+    >;
 
 /** Context (requirements) of every operation the account key calls. */
 export type BunnyOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no key (`BunnyContainersPublicProtocol`). */
+export type BunnyPublicOpContext = HttpClient.HttpClient;
 
 /** Context of every Edge Storage operation. */
 export type BunnyStorageOpContext = StorageCredentials | HttpClient.HttpClient;
@@ -110,14 +120,29 @@ const rest = (host: keyof Config["baseUrls"], path = "") =>
   restProtocol({
     // Resolved on the calling fiber per request.
     credentials: Credentials,
-    baseUrl: (creds, { server }) =>
-      server === "scriptingLogs" ? creds.baseUrls.scriptingLogs : `${creds.baseUrls[host]}${path}`,
+    baseUrl: (creds, { server }) => originOf(creds.baseUrls, host, path, server),
     headers: (creds) => ({ AccessKey: Redacted.value(creds.apiKey) }),
+    ...failures,
+  });
+
+const originOf = (
+  baseUrls: BaseUrls,
+  host: keyof BaseUrls,
+  path: string,
+  server: string | undefined,
+): string => (server === "scriptingLogs" ? baseUrls.scriptingLogs : `${baseUrls[host]}${path}`);
+
+const publicRest = (host: keyof BaseUrls, path = "") =>
+  restProtocol({
+    credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrls),
+    baseUrl: (baseUrls, { server }) => originOf(baseUrls, host, path, server),
+    headers: () => ({}),
     ...failures,
   });
 
 export const BunnyProtocol = /*@__PURE__*/ rest("api");
 export const BunnyContainersProtocol = /*@__PURE__*/ rest("api", "/mc");
+export const BunnyContainersPublicProtocol = /*@__PURE__*/ publicRest("api", "/mc");
 export const BunnyDatabaseProtocol = /*@__PURE__*/ rest("api", "/database");
 export const BunnyStreamProtocol = /*@__PURE__*/ rest("stream");
 export const BunnyLoggingProtocol = /*@__PURE__*/ rest("logging");

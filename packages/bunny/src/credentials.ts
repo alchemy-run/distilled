@@ -87,11 +87,25 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
   return Effect.succeed({ apiKey: config.apiKey, baseUrls: origins } as Checked<Config>);
 };
 
+/**
+ * The hosts of the operations that send no credentials. Default
+ * {@link DEFAULT_BASE_URLS}; `CredentialsFromEnv` and `credentials` set it to
+ * their checked base URLs.
+ */
+export const ApiBaseUrls = /*@__PURE__*/ Context.Reference<Effect.Effect<BaseUrls>>(
+  "BunnyApiBaseUrls",
+  { defaultValue: () => Effect.succeed(DEFAULT_BASE_URLS) },
+);
+
 /** A layer that resolves and checks `config` once, when it is built. */
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    Effect.map(Effect.flatMap(config, check), (checked) => Effect.succeed(checked)),
+  Layer.unwrap(
+    Effect.map(Effect.flatMap(config, check), (checked) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(checked)),
+        Layer.succeed(ApiBaseUrls, Effect.succeed(checked.baseUrls)),
+      ),
+    ),
   );
 
 const optionalString = (name: string) =>

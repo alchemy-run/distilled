@@ -8,6 +8,8 @@ import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
   CloudflareProtocol,
   CloudflarePaginatedProtocol,
+  CloudflarePublicProtocol,
+  type CloudflarePublicOpContext,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -3110,13 +3112,13 @@ export const triggerDeployHook: API.OperationMethod<
   TriggerDeployHookRequest,
   TriggerDeployHookResponse,
   TriggerDeployHookError,
-  CloudflareOpContext
+  CloudflarePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<TriggerDeployHookRequest>,
   output: __S(865, __c27, 1) as any as S.Schema<TriggerDeployHookResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
+  protocol: CloudflarePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "TriggerDeployHook",

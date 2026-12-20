@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { BunnyServiceErrors } from "../errors.ts";
-import { BunnyContainersProtocol, type BunnyOpError, type BunnyOpContext } from "../protocol.ts";
+import {
+  BunnyContainersProtocol,
+  BunnyContainersPublicProtocol,
+  type BunnyPublicOpContext,
+  type BunnyOpError,
+  type BunnyOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -2661,14 +2667,14 @@ export const listNodes: API.PaginatedOperationMethod<
   ListNodesRequest,
   ListNodesResponse,
   ListNodesError,
-  BunnyOpContext,
+  BunnyPublicOpContext,
   string
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1152, __c72, 0) as any as S.Schema<ListNodesRequest>,
   output: __S(1153, __c72, 1) as any as S.Schema<ListNodesResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
-  protocol: BunnyContainersProtocol,
+  protocol: BunnyContainersPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNodes",
@@ -2687,13 +2693,13 @@ export const listNodesPlain: API.OperationMethod<
   ListNodesPlainRequest,
   ListNodesPlainResponse,
   ListNodesPlainError,
-  BunnyOpContext
+  BunnyPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1168, __c73, 0) as any as S.Schema<ListNodesPlainRequest>,
   output: __S(1169, __c73, 1) as any as S.Schema<ListNodesPlainResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
-  protocol: BunnyContainersProtocol,
+  protocol: BunnyContainersPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNodesPlain",
