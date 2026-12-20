@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { PrismaServiceErrors } from "../errors.ts";
-import { PrismaProtocol, type PrismaOpError, type PrismaOpContext } from "../protocol.ts";
+import {
+  PrismaProtocol,
+  PrismaPublicProtocol,
+  type PrismaPublicOpContext,
+  type PrismaOpError,
+  type PrismaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -2969,13 +2975,13 @@ export const createAuthGithubActionsPostgres: API.OperationMethod<
   CreateAuthGithubActionsPostgresRequest,
   CreateAuthGithubActionsPostgresResponse,
   CreateAuthGithubActionsPostgresError,
-  PrismaOpContext
+  PrismaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<CreateAuthGithubActionsPostgresRequest>,
   output: __S(82, __c5, 2) as any as S.Schema<CreateAuthGithubActionsPostgresResponse>,
   errors: [BadRequest],
   serviceErrors: PrismaServiceErrors,
-  protocol: PrismaProtocol,
+  protocol: PrismaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAuthGithubActionsPostgres",
@@ -2987,13 +2993,13 @@ export const createAuthGithubActionsToken: API.OperationMethod<
   CreateAuthGithubActionsTokenRequest,
   CreateAuthGithubActionsTokenResponse,
   CreateAuthGithubActionsTokenError,
-  PrismaOpContext
+  PrismaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<CreateAuthGithubActionsTokenRequest>,
   output: __S(113, __c7, 1) as any as S.Schema<CreateAuthGithubActionsTokenResponse>,
   errors: [BadRequest],
   serviceErrors: PrismaServiceErrors,
-  protocol: PrismaProtocol,
+  protocol: PrismaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAuthGithubActionsToken",
@@ -3005,13 +3011,13 @@ export const createAuthSandboxToken: API.OperationMethod<
   CreateAuthSandboxTokenRequest,
   CreateAuthSandboxTokenResponse,
   CreateAuthSandboxTokenError,
-  PrismaOpContext
+  PrismaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<CreateAuthSandboxTokenRequest>,
   output: __S(113, __c7, 1) as any as S.Schema<CreateAuthSandboxTokenResponse>,
   errors: [],
   serviceErrors: PrismaServiceErrors,
-  protocol: PrismaProtocol,
+  protocol: PrismaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAuthSandboxToken",

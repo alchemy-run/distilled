@@ -12,7 +12,13 @@ import {
   NotFound,
   UnprocessableEntity,
 } from "../errors.ts";
-import { FlyIoProtocol, type FlyIoOpError, type FlyIoOpContext } from "../protocol.ts";
+import {
+  FlyIoProtocol,
+  FlyIoPublicProtocol,
+  type FlyIoPublicOpContext,
+  type FlyIoOpError,
+  type FlyIoOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -3161,13 +3167,13 @@ export const authenticateToken: API.OperationMethod<
   AuthenticateTokenRequest,
   AuthenticateTokenResponse,
   AuthenticateTokenError,
-  FlyIoOpContext
+  FlyIoPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3552, __c111, 0) as any as S.Schema<AuthenticateTokenRequest>,
   output: __S(3554, __c111, 2) as any as S.Schema<AuthenticateTokenResponse>,
   errors: [BadRequest],
   serviceErrors: FlyIoServiceErrors,
-  protocol: FlyIoProtocol,
+  protocol: FlyIoPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AuthenticateToken",
@@ -3179,13 +3185,13 @@ export const authorizeToken: API.OperationMethod<
   AuthorizeTokenRequest,
   AuthorizeResponse,
   AuthorizeTokenError,
-  FlyIoOpContext
+  FlyIoPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4033, __c126, 1) as any as S.Schema<AuthorizeTokenRequest>,
   output: __S(4035, __c126, 3) as any as S.Schema<AuthorizeResponse>,
   errors: [BadRequest],
   serviceErrors: FlyIoServiceErrors,
-  protocol: FlyIoProtocol,
+  protocol: FlyIoPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AuthorizeToken",
@@ -4184,13 +4190,13 @@ export const getRegions: API.OperationMethod<
   GetRegionsRequest,
   MainRegionResponse,
   GetRegionsError,
-  FlyIoOpContext
+  FlyIoPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2880, __c90, 0) as any as S.Schema<GetRegionsRequest>,
   output: __S(2883, __c90, 3) as any as S.Schema<MainRegionResponse>,
   errors: [Forbidden],
   serviceErrors: FlyIoServiceErrors,
-  protocol: FlyIoProtocol,
+  protocol: FlyIoPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRegions",

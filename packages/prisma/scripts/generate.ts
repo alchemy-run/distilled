@@ -91,6 +91,7 @@ const spec: SdkSpec = {
     serviceErrors: "PrismaServiceErrors",
     protocol: "PrismaProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "PrismaPublicProtocol", contextType: "PrismaPublicOpContext" },
   },
 };
 

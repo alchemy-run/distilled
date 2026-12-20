@@ -64,6 +64,7 @@ const gustoSpec: SdkSpec = {
     serviceErrors: "GustoServiceErrors",
     protocol: "GustoProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "GustoPublicProtocol", contextType: "GustoPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/distilled-spec-gusto)",

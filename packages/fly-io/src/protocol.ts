@@ -24,6 +24,8 @@ import {
   declaredStatusClass,
   readBinaryResponse,
   restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
   unwrapRedactedDeep,
   validateSuccess,
   unknownErrorProps,
@@ -36,6 +38,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import {
+  ApiBaseUrl,
   Credentials,
   DEFAULT_FLY_API_BASE_URL,
   DEFAULT_SPRITES_API_BASE_URL,
@@ -57,10 +60,13 @@ import {
  */
 export type FlyIoOpError =
   | FlyIoServiceError
-  | ErrorOf<typeof FlyIoProtocol | typeof FlyApiProtocol>;
+  | ErrorOf<typeof FlyIoProtocol | typeof FlyApiProtocol | typeof FlyIoPublicProtocol>;
 
 /** Context (requirements) shared by Machines / MPG operations. */
 export type FlyIoOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the Machines operations that send no credentials. */
+export type FlyIoPublicOpContext = HttpClient.HttpClient;
 
 /**
  * What every generated Sprites operation fails with besides its own errors:
@@ -107,15 +113,19 @@ const resolveFlyCreds = /*@__PURE__*/ Effect.gen(function* () {
 export class MachineIdentity
   extends /*@__PURE__*/ Context.Service<MachineIdentity, true>()("FlyIoMachineIdentity") {}
 
+const flyFailures = {
+  errorEnvelope: flyErrorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownFlyIoError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new FlyIoParseError({ body, cause }),
+};
+
 const FlyIoProtocolRest = /*@__PURE__*/ restProtocol({
   credentials: resolveFlyCreds,
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
-  errorEnvelope: flyErrorEnvelope,
-  unknownError: (info) => new UnknownFlyIoError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new FlyIoParseError({ body, cause }),
+  ...flyFailures,
 });
 
 const flyIoProtocolMethods = {
@@ -135,6 +145,27 @@ const flyIoProtocolMethods = {
 
 export const FlyIoProtocol: ProtocolOf<typeof flyIoProtocolMethods> = flyIoProtocolMethods;
 
+const FlyIoPublicProtocolRest = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...flyFailures,
+});
+
+const flyIoPublicProtocolMethods = {
+  encode: (args) =>
+    Effect.gen(function* () {
+      const request = yield* FlyIoPublicProtocolRest.encode(args);
+      const machine = yield* Effect.serviceOption(MachineIdentity);
+      if (Option.isNone(machine)) return request;
+      return request.pipe(HttpClientRequest.setHeader("connection", "close"));
+    }),
+  decode: (args) => FlyIoPublicProtocolRest.decode(args),
+} satisfies Protocol<unknown, unknown>;
+
+export const FlyIoPublicProtocol: ProtocolOf<typeof flyIoPublicProtocolMethods> =
+  flyIoPublicProtocolMethods;
+
 /** MPG UI-EX REST at `https://api.fly.io` with the Machines bearer token. */
 export const FlyApiProtocol = /*@__PURE__*/ restProtocol({
   credentials: resolveFlyCreds,
@@ -142,9 +173,7 @@ export const FlyApiProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
-  errorEnvelope: flyErrorEnvelope,
-  unknownError: (info) => new UnknownFlyIoError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new FlyIoParseError({ body, cause }),
+  ...flyFailures,
 });
 
 const parseMaybeNdjson = (body: unknown): unknown => {
