@@ -1840,6 +1840,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         );
       }
       const streamLines: string[] = [];
+      let streamInputNames: string[] = [];
       if (streamWhen !== undefined) {
         if (shapes[streamWhen.items] === undefined) {
           throw new Error(
@@ -1858,6 +1859,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             return [member.tsName, value];
           }),
         );
+        streamInputNames = Object.keys(fixed);
         streamLines.push(
           `items: ${ref(streamWhen.items, indexOf.size)}`,
           `streamInput: ${JSON.stringify(fixed)}`,
@@ -1875,10 +1877,14 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         )
           ? ` & ${decl.callInput.type}`
           : "";
+      const inputType =
+        streamInputNames.length === 0
+          ? ctx.inputName
+          : `Omit<${ctx.inputName}, ${streamInputNames.map((n) => JSON.stringify(n)).join(" | ")}>`;
       const typeAnnotation =
         overrides?.typeAnnotation ??
         `API.${OPERATION_TYPE[kind]}<\n` +
-          `  ${ctx.inputName}${callInput},\n` +
+          `  ${inputType}${callInput},\n` +
           `  ${ctx.outputTsType},\n` +
           `  ${ctx.opName}Error,\n` +
           `  ${contextType}` +

@@ -29,12 +29,10 @@ const program = Effect.gen(function* () {
   console.log(report.status, report.ok);
 
   // Every logged event of the session, then live ones, until interrupted.
-  yield* Nanocode.streamEvents
-    .stream({ session: "docs", accept: "text/event-stream", live: "1" })
-    .pipe(
-      Stream.take(10),
-      Stream.runForEach((frame) => Effect.log(frame.event, frame.data.seq)),
-    );
+  yield* Nanocode.streamEvents({ session: "docs", accept: "text/event-stream", live: "1" }).pipe(
+    Stream.take(10),
+    Stream.runForEach((frame) => Effect.log(frame.event, frame.data.seq)),
+  );
 });
 
 const Live = Layer.mergeAll(FetchHttpClient.layer, Nanocode.CredentialsFromEnv);

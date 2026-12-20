@@ -57,8 +57,9 @@ export const streamMediaTypeOf = (
  * An operation that streams only when its input asks, e.g. a REST route
  * that answers NDJSON for `stream: true` and JSON otherwise:
  * `{ "input": { "<member>": <value>, … }, "items": "<frame shape id>" }`.
- * The plain call keeps the operation's output; `.stream()` sets `input`
- * over the caller's and emits each frame as `items`. Generated as
+ * The plain call keeps the operation's output and its input type leaves out
+ * the `input` members; `.stream()` sets them over the caller's and emits
+ * each frame as `items`. Generated as
  * `API.makeStreamable` with `streamInput` and `items` in its config.
  */
 export const STREAM_WHEN_TRAIT = "com.distilled.openapi#streamWhen";

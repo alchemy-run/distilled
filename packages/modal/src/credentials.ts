@@ -227,8 +227,8 @@ export const anonymous = (apiBaseUrl: string = DEFAULT_API_BASE_URL): Layer.Laye
  * runs with one of core's HTTP/2 gRPC transports: `node:http2`, or on a
  * Cloudflare Worker, HTTP/2 over a `cloudflare:sockets` socket.
  *
- * A server-streaming router call follows its output as it arrives with
- * `.stream` (`taskExecStdioRead.stream({ taskId, execId, offset: "0", ... })`);
+ * A server-streaming router call returns a stream that follows its output as
+ * it arrives (`taskExecStdioRead({ taskId, execId, offset: "0", ... })`);
  * bound any call with core's `Deadline`.
  *
  * @example
@@ -253,14 +253,17 @@ export const withTaskCommandRouter =
     ) as Effect.Effect<A, E, Exclude<R, Credentials | HttpClient.HttpClient>>;
 
 /**
- * {@link withTaskCommandRouter} for a server-streaming router call's
- * `.stream(...)`, which emits each message as it arrives.
+ * {@link withTaskCommandRouter} for a server-streaming router call's stream,
+ * which emits each message as it arrives.
  *
  * @example
  * ```ts
- * const stdout = Modal.taskExecStdioRead
- *   .stream({ taskId, execId, offset: "0", fileDescriptor: "TASK_EXEC_STDIO_FILE_DESCRIPTOR_STDOUT" })
- *   .pipe(Modal.streamTaskCommandRouter(access));
+ * const stdout = Modal.taskExecStdioRead({
+ *   taskId,
+ *   execId,
+ *   offset: "0",
+ *   fileDescriptor: "TASK_EXEC_STDIO_FILE_DESCRIPTOR_STDOUT",
+ * }).pipe(Modal.streamTaskCommandRouter(access));
  * ```
  */
 export const streamTaskCommandRouter =
