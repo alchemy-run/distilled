@@ -23002,10 +23002,10 @@ function __c236(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          client_id: S.String.pipe(T.Query()),
-          client_secret: S.String.pipe(T.Query(), T.SensitiveValue({})),
-          code: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
-          grant_type: S.String.pipe(T.Query()),
+          client_id: S.String,
+          client_secret: S.String.pipe(T.SensitiveValue({})),
+          code: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          grant_type: S.String,
           code_verifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
           subject_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           subject_token_type: S.optional(S.String),
