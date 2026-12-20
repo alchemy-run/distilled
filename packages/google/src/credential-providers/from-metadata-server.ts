@@ -4,6 +4,7 @@
  * and the project id come from `http://metadata.google.internal`.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { encodeLabel, originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -34,20 +35,20 @@ export interface MetadataServerConfig extends ProviderOverrides {
  */
 const metadataRequest = (
   path: string,
-): Effect.Effect<HttpClientRequest.HttpClientRequest, GCPCredentialsError> => {
-  const host =
-    (typeof process !== "undefined" ? process.env?.GCE_METADATA_HOST : undefined) ??
-    "metadata.google.internal";
-  const origin = originFromConfig("GCE_METADATA_HOST", host, "http");
-  if (typeof origin !== "string") {
-    return Effect.fail(new GCPCredentialsError({ message: origin.message }));
-  }
-  return Effect.succeed(
-    HttpClientRequest.get(`${origin}/computeMetadata/v1/${path}`).pipe(
+): Effect.Effect<HttpClientRequest.HttpClientRequest, GCPCredentialsError> =>
+  Effect.gen(function* () {
+    const host =
+      (yield* EffectConfig.get("GCE_METADATA_HOST").pipe(
+        Effect.mapError((cause) => new GCPCredentialsError({ message: cause.message, cause })),
+      )) ?? "metadata.google.internal";
+    const origin = originFromConfig("GCE_METADATA_HOST", host, "http");
+    if (typeof origin !== "string") {
+      return yield* new GCPCredentialsError({ message: origin.message });
+    }
+    return HttpClientRequest.get(`${origin}/computeMetadata/v1/${path}`).pipe(
       HttpClientRequest.setHeader("Metadata-Flavor", "Google"),
-    ),
-  );
-};
+    );
+  });
 
 /**
  * Whether a metadata server answers within `timeout`. It must send

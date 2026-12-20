@@ -173,7 +173,7 @@ export const makeAuthService = () =>
               missingFields: [`sso-session ${profile.sso_session}`],
               message:
                 `Profile ${profileName} sets sso_session = ${profile.sso_session}, but ` +
-                `${getConfigFilepath()} has no [sso-session ${profile.sso_session}] section.` +
+                `${yield* getConfigFilepath()} has no [sso-session ${profile.sso_session}] section.` +
                 `\nReference: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html`,
             });
           }
@@ -343,7 +343,7 @@ export const makeAuthService = () =>
     });
 
     const loadProfileCredentials = Effect.fn(function* (profileName: string) {
-      const awsDir = path.join(getHomeDir(), ".aws");
+      const awsDir = path.join(yield* getHomeDir(), ".aws");
       const cachePath = path.join(awsDir, "sso", "cache");
 
       const profile = yield* loadProfile(profileName);

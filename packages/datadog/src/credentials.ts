@@ -12,6 +12,7 @@
  * setup, and no call fails for it.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
@@ -88,7 +89,7 @@ export const fromApiKey = (config: {
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ layer(
   /*@__PURE__*/ Effect.gen(function* () {
-    const apiKey = process.env.DD_API_KEY;
+    const apiKey = yield* EffectConfig.get("DD_API_KEY");
 
     if (!apiKey) {
       return yield* new ConfigError({
@@ -96,14 +97,14 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
       });
     }
 
-    const site = process.env.DD_SITE ?? DEFAULT_SITE;
-    const applicationKey = process.env.DD_APP_KEY;
+    const site = (yield* EffectConfig.get("DD_SITE")) ?? DEFAULT_SITE;
+    const applicationKey = yield* EffectConfig.get("DD_APP_KEY");
 
     return {
       apiKey: Redacted.make(apiKey),
       applicationKey: applicationKey !== undefined ? Redacted.make(applicationKey) : undefined,
       site,
-      apiBaseUrl: yield* resolveApiBaseUrl(site, process.env.DD_API_BASE_URL),
+      apiBaseUrl: yield* resolveApiBaseUrl(site, yield* EffectConfig.get("DD_API_BASE_URL")),
     };
   }),
 );

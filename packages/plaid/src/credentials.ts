@@ -7,6 +7,7 @@
  * `PLAID-SECRET`, and `Plaid-Version` headers.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -71,8 +72,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const clientId = process.env.PLAID_CLIENT_ID;
-      const secret = process.env.PLAID_SECRET;
+      const clientId = yield* EffectConfig.get("PLAID_CLIENT_ID");
+      const secret = yield* EffectConfig.get("PLAID_SECRET");
 
       if (!clientId || !secret) {
         return yield* new ConfigError({
@@ -83,10 +84,10 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
       return {
         clientId,
         secret: Redacted.make(secret),
-        plaidVersion: process.env.PLAID_VERSION ?? DEFAULT_PLAID_VERSION,
+        plaidVersion: (yield* EffectConfig.get("PLAID_VERSION")) ?? DEFAULT_PLAID_VERSION,
         apiBaseUrl: resolveBaseUrl({
-          apiBaseUrl: process.env.PLAID_API_BASE_URL,
-          env: process.env.PLAID_ENV,
+          apiBaseUrl: yield* EffectConfig.get("PLAID_API_BASE_URL"),
+          env: yield* EffectConfig.get("PLAID_ENV"),
         }),
       };
     }),

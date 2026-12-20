@@ -56,15 +56,25 @@ interface LoginToken {
   idToken?: string;
 }
 
+const homeDirectory = () =>
+  Effect.mapError(
+    getHomeDir(),
+    (cause) => new CredentialSourceError({ message: cause.message, cause, tryNextLink: false }),
+  );
+
 /**
  * The cache file for a login session: a sha256 of the session name under
  * `~/.aws/login/cache`, as the CLI writes it.
  */
-const tokenFilePath = (loginSession: string): string =>
-  join(
-    env(ENV_CACHE_DIRECTORY) ?? join(getHomeDir(), ".aws", "login", "cache"),
-    `${createHash("sha256").update(Buffer.from(loginSession, "utf8")).digest("hex")}.json`,
-  );
+const tokenFilePath = (loginSession: string): Effect.Effect<string, CredentialSourceError> =>
+  Effect.gen(function* () {
+    const directory =
+      (yield* env(ENV_CACHE_DIRECTORY)) ?? join(yield* homeDirectory(), ".aws", "login", "cache");
+    return join(
+      directory,
+      `${createHash("sha256").update(Buffer.from(loginSession, "utf8")).digest("hex")}.json`,
+    );
+  });
 
 const invalidToken = (message: string, cause?: unknown) =>
   new CredentialSourceError({
@@ -92,52 +102,52 @@ const isLoginToken = (value: unknown): value is LoginToken => {
   );
 };
 
-const loadToken = (loginSession: string): Effect.Effect<LoginToken, CredentialSourceError> => {
-  const path = tokenFilePath(loginSession);
-  return nodeFileSystem.readFileString(path).pipe(
-    Effect.mapError((cause) => invalidToken(`Failed to load the login token at ${path}.`, cause)),
-    Effect.flatMap((contents) =>
-      Effect.try({
-        try: () => JSON.parse(contents) as unknown,
-        catch: (cause) => invalidToken(`The login token at ${path} is not valid JSON.`, cause),
-      }),
-    ),
-    Effect.flatMap((parsed) =>
-      isLoginToken(parsed)
-        ? Effect.succeed(parsed)
-        : Effect.fail(invalidToken(`The login token at ${path} is missing fields.`)),
+const loadToken = (loginSession: string): Effect.Effect<LoginToken, CredentialSourceError> =>
+  Effect.flatMap(tokenFilePath(loginSession), (path) =>
+    nodeFileSystem.readFileString(path).pipe(
+      Effect.mapError((cause) => invalidToken(`Failed to load the login token at ${path}.`, cause)),
+      Effect.flatMap((contents) =>
+        Effect.try({
+          try: () => JSON.parse(contents) as unknown,
+          catch: (cause) => invalidToken(`The login token at ${path} is not valid JSON.`, cause),
+        }),
+      ),
+      Effect.flatMap((parsed) =>
+        isLoginToken(parsed)
+          ? Effect.succeed(parsed)
+          : Effect.fail(invalidToken(`The login token at ${path} is missing fields.`)),
+      ),
     ),
   );
-};
 
 /**
  * Best effort: the refreshed token stays in use when the cache can't be
  * written. The failure is logged, as the AWS SDK does, because the file may
  * now hold a refresh token that no longer works.
  */
-const saveToken = (loginSession: string, token: LoginToken) => {
-  const path = tokenFilePath(loginSession);
-  // Only the owner may read the token: a new folder is 700 and the file 600.
-  // `mode` applies only when the write creates the file, so an existing file
-  // is tightened first.
-  return nodeFileSystem.makeDirectory(dirname(path), { recursive: true, mode: 0o700 }).pipe(
-    Effect.andThen(
-      nodeFileSystem
-        .chmod(path, 0o600)
-        .pipe(Effect.catchReason("PlatformError", "NotFound", () => Effect.void)),
-    ),
-    // The cache file and the refresh response are not checked member by
-    // member: a token can hold a value JSON cannot write (one nested too deep).
-    Effect.andThen(
-      Effect.try({ try: () => JSON.stringify(token, null, 2), catch: (cause) => cause }),
-    ),
-    Effect.flatMap((text) => nodeFileSystem.writeFileString(path, text, { mode: 0o600 })),
-    Effect.ignore({
-      log: "Warn",
-      message: `Could not save the refreshed AWS login token to ${path}`,
-    }),
-  );
-};
+const saveToken = (loginSession: string, token: LoginToken) =>
+  Effect.flatMap(tokenFilePath(loginSession), (path) => {
+    // Only the owner may read the token: a new folder is 700 and the file 600.
+    // `mode` applies only when the write creates the file, so an existing file
+    // is tightened first.
+    return nodeFileSystem.makeDirectory(dirname(path), { recursive: true, mode: 0o700 }).pipe(
+      Effect.andThen(
+        nodeFileSystem
+          .chmod(path, 0o600)
+          .pipe(Effect.catchReason("PlatformError", "NotFound", () => Effect.void)),
+      ),
+      // The cache file and the refresh response are not checked member by
+      // member: a token can hold a value JSON cannot write (one nested too deep).
+      Effect.andThen(
+        Effect.try({ try: () => JSON.stringify(token, null, 2), catch: (cause) => cause }),
+      ),
+      Effect.flatMap((text) => nodeFileSystem.writeFileString(path, text, { mode: 0o600 })),
+      Effect.ignore({
+        log: "Warn",
+        message: `Could not save the refreshed AWS login token to ${path}`,
+      }),
+    );
+  });
 
 const toCredentials = (token: LoginAccessToken): AwsCredentialIdentity => ({
   accessKeyId: token.accessKeyId,
@@ -396,7 +406,7 @@ export const loginCredentialsSource = (
   options: FromLoginCredentialsOptions = {},
 ): CredentialSource =>
   Effect.gen(function* () {
-    const profileName = getProfileName(options.profile);
+    const profileName = yield* getProfileName(options.profile);
     const profiles = yield* loadProfiles();
     const profile = profiles[profileName];
     const loginSession = profile?.login_session;

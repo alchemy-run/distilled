@@ -11,6 +11,8 @@
  * identifying User-Agent are rejected.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -54,13 +56,14 @@ export const fromApiKey = (config: {
  * Reads MODRINTH_API_KEY (optional), MODRINTH_API_BASE_URL (optional),
  * and MODRINTH_USER_AGENT (optional). Public endpoints work with no key.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.succeed({
-    apiKey: process.env.MODRINTH_API_KEY
-      ? /*@__PURE__*/ Redacted.make(process.env.MODRINTH_API_KEY)
-      : undefined,
-    apiBaseUrl: process.env.MODRINTH_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-    userAgent: process.env.MODRINTH_USER_AGENT ?? DEFAULT_USER_AGENT,
+  /*@__PURE__*/ Effect.gen(function* () {
+    const apiKey = yield* EffectConfig.get("MODRINTH_API_KEY");
+    return Effect.succeed({
+      apiKey: apiKey ? Redacted.make(apiKey) : undefined,
+      apiBaseUrl: (yield* EffectConfig.get("MODRINTH_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+      userAgent: (yield* EffectConfig.get("MODRINTH_USER_AGENT")) ?? DEFAULT_USER_AGENT,
+    });
   }),
 );
