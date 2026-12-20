@@ -27,7 +27,7 @@ export {
 } from "@distilled.cloud/core/errors";
 import * as Category from "@distilled.cloud/core/category";
 import type { DefaultErrors as CoreDefaultErrors } from "@distilled.cloud/core/errors";
-import { API_ERRORS, UnknownErrorFields } from "@distilled.cloud/core/errors";
+import { API_ERRORS, ResponseErrorFields, UnknownErrorFields } from "@distilled.cloud/core/errors";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import { applyErrorMatchers } from "@distilled.cloud/core/trait";
 
@@ -56,6 +56,7 @@ export class SpritesNotEnabled
   extends /*@__PURE__*/ Schema.TaggedError<SpritesNotEnabled>()("SpritesNotEnabled", {
     code: /*@__PURE__*/ Schema.optional(Schema.Int),
     message: /*@__PURE__*/ Schema.optional(Schema.String),
+    ...ResponseErrorFields,
   }).pipe(Category.withAuthError) {}
 applyErrorMatchers(SpritesNotEnabled, [
   { status: 401, message: { matches: "[Ss]prites not enabled" } },
