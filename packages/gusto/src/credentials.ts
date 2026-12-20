@@ -14,6 +14,7 @@
  * @see https://docs.gusto.com/app-integrations/docs/api-versioning
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -60,7 +61,9 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
       const apiKey =
-        process.env.GUSTO_ACCESS_TOKEN ?? process.env.GUSTO_API_TOKEN ?? process.env.GUSTO_API_KEY;
+        (yield* EffectConfig.get("GUSTO_ACCESS_TOKEN")) ??
+        (yield* EffectConfig.get("GUSTO_API_TOKEN")) ??
+        (yield* EffectConfig.get("GUSTO_API_KEY"));
 
       if (!apiKey) {
         return yield* new ConfigError({
@@ -71,8 +74,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         apiKey: Redacted.make(apiKey),
-        apiBaseUrl: process.env.GUSTO_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-        apiVersion: process.env.GUSTO_API_VERSION ?? DEFAULT_API_VERSION,
+        apiBaseUrl: (yield* EffectConfig.get("GUSTO_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        apiVersion: (yield* EffectConfig.get("GUSTO_API_VERSION")) ?? DEFAULT_API_VERSION,
       };
     }),
     (config) => Effect.succeed(config),

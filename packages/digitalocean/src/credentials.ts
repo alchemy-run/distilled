@@ -7,6 +7,7 @@
  * `Authorization: Bearer <apiKey>`.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -73,9 +74,9 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
       const apiKey =
-        process.env.DIGITALOCEAN_TOKEN ??
-        process.env.DIGITALOCEAN_ACCESS_TOKEN ??
-        process.env.DIGITALOCEAN_API_KEY;
+        (yield* EffectConfig.get("DIGITALOCEAN_TOKEN")) ??
+        (yield* EffectConfig.get("DIGITALOCEAN_ACCESS_TOKEN")) ??
+        (yield* EffectConfig.get("DIGITALOCEAN_API_KEY"));
 
       if (!apiKey) {
         return yield* new ConfigError({
@@ -84,11 +85,11 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         });
       }
 
-      const spacesAccessKeyId = process.env.SPACES_ACCESS_KEY_ID;
-      const spacesSecretAccessKey = process.env.SPACES_SECRET_ACCESS_KEY;
+      const spacesAccessKeyId = yield* EffectConfig.get("SPACES_ACCESS_KEY_ID");
+      const spacesSecretAccessKey = yield* EffectConfig.get("SPACES_SECRET_ACCESS_KEY");
       return {
         apiKey: Redacted.make(apiKey),
-        apiBaseUrl: process.env.DIGITALOCEAN_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: (yield* EffectConfig.get("DIGITALOCEAN_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
         spacesAccessKeyId: spacesAccessKeyId ? Redacted.make(spacesAccessKeyId) : undefined,
         spacesSecretAccessKey: spacesSecretAccessKey
           ? Redacted.make(spacesSecretAccessKey)

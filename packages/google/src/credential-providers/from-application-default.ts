@@ -18,6 +18,7 @@
  */
 
 import { readFile } from "node:fs/promises";
+import * as EffectConfig from "@distilled.cloud/core/config";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -47,21 +48,28 @@ export interface ApplicationDefaultConfig extends ProviderOverrides {
 
 type Json = Record<string, unknown>;
 
-const env = (name: string): string | undefined =>
-  typeof process !== "undefined" ? process.env[name] || undefined : undefined;
+const env = (name: string): Effect.Effect<string | undefined, GCPCredentialsError> =>
+  EffectConfig.get(name).pipe(
+    Effect.map((value) => value || undefined),
+    Effect.mapError((cause) => new GCPCredentialsError({ message: cause.message, cause })),
+  );
 
 const str = (json: Json, key: string): string | undefined =>
   typeof json[key] === "string" && json[key] !== "" ? (json[key] as string) : undefined;
 
 /** gcloud's application default credentials file. */
-export const wellKnownCredentialsPath = (): string | undefined => {
-  const config =
-    env("CLOUDSDK_CONFIG") ??
-    (process.platform === "win32"
-      ? env("APPDATA") && `${env("APPDATA")}\\gcloud`
-      : env("HOME") && `${env("HOME")}/.config/gcloud`);
-  return config && `${config}/application_default_credentials.json`;
-};
+export const wellKnownCredentialsPath = (): Effect.Effect<
+  string | undefined,
+  GCPCredentialsError
+> =>
+  Effect.gen(function* () {
+    const config =
+      (yield* env("CLOUDSDK_CONFIG")) ??
+      (process.platform === "win32"
+        ? (yield* env("APPDATA")) && `${yield* env("APPDATA")}\\gcloud`
+        : (yield* env("HOME")) && `${yield* env("HOME")}/.config/gcloud`);
+    return config && `${config}/application_default_credentials.json`;
+  });
 
 const fail = (message: string) => Effect.fail(new GCPCredentialsError({ message }));
 
@@ -294,7 +302,7 @@ export const applicationDefaultSource = (config: ApplicationDefaultConfig = {}):
   let onGcp = false;
   return Effect.gen(function* () {
     let token: Token | undefined;
-    const explicit = env("GOOGLE_APPLICATION_CREDENTIALS");
+    const explicit = yield* env("GOOGLE_APPLICATION_CREDENTIALS");
     if (explicit !== undefined) {
       const json = yield* readCredentialsFile(explicit);
       if (json === undefined) {
@@ -304,7 +312,7 @@ export const applicationDefaultSource = (config: ApplicationDefaultConfig = {}):
       }
       token = yield* fileSource(json, explicit, config.scopes);
     } else {
-      const path = wellKnownCredentialsPath();
+      const path = yield* wellKnownCredentialsPath();
       const json = path === undefined ? undefined : yield* readCredentialsFile(path);
       if (json !== undefined) {
         token = yield* fileSource(json, path!, config.scopes);
@@ -321,11 +329,11 @@ export const applicationDefaultSource = (config: ApplicationDefaultConfig = {}):
     return {
       ...token,
       project:
-        env("GOOGLE_CLOUD_PROJECT") ??
-        env("GCLOUD_PROJECT") ??
-        env("GOOGLE_PROJECT_ID") ??
+        (yield* env("GOOGLE_CLOUD_PROJECT")) ??
+        (yield* env("GCLOUD_PROJECT")) ??
+        (yield* env("GOOGLE_PROJECT_ID")) ??
         token.project,
-      quotaProject: env("GOOGLE_CLOUD_QUOTA_PROJECT") ?? token.quotaProject,
+      quotaProject: (yield* env("GOOGLE_CLOUD_QUOTA_PROJECT")) ?? token.quotaProject,
     };
   });
 };

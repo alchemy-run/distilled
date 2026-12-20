@@ -20,6 +20,7 @@
  */
 
 import { toBase64 } from "@distilled.cloud/core/base64";
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
@@ -225,22 +226,20 @@ export const fromAccessToken = (config: {
  */
 export const fromEnv = (): Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =>
   cachedTokenLayer(
-    Effect.suspend(() => {
-      const clientId = process.env.MONGODB_ATLAS_CLIENT_ID;
-      const clientSecret = process.env.MONGODB_ATLAS_CLIENT_SECRET;
+    Effect.gen(function* () {
+      const clientId = yield* EffectConfig.get("MONGODB_ATLAS_CLIENT_ID");
+      const clientSecret = yield* EffectConfig.get("MONGODB_ATLAS_CLIENT_SECRET");
       if (!clientId || !clientSecret) {
-        return Effect.fail(
-          new ConfigError({
-            message:
-              "MONGODB_ATLAS_CLIENT_ID and MONGODB_ATLAS_CLIENT_SECRET environment variables are required",
-          }),
-        );
+        return yield* new ConfigError({
+          message:
+            "MONGODB_ATLAS_CLIENT_ID and MONGODB_ATLAS_CLIENT_SECRET environment variables are required",
+        });
       }
-      return Effect.succeed({
+      return {
         clientId,
         clientSecret: Redacted.make(clientSecret),
-        apiBaseUrl: process.env.MONGODB_ATLAS_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-      });
+        apiBaseUrl: (yield* EffectConfig.get("MONGODB_ATLAS_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+      };
     }),
   );
 

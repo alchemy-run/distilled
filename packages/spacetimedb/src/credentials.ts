@@ -8,6 +8,7 @@
  * `/v1/database` anonymous access still works.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -56,11 +57,14 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.SPACETIMEDB_TOKEN ?? process.env.SPACETIME_TOKEN ?? "";
+      const apiKey =
+        (yield* EffectConfig.get("SPACETIMEDB_TOKEN")) ??
+        (yield* EffectConfig.get("SPACETIME_TOKEN")) ??
+        "";
       const apiBaseUrl =
-        process.env.SPACETIMEDB_API_BASE_URL ??
-        process.env.SPACETIMEDB_HOST ??
-        process.env.SPACETIME_HOST ??
+        (yield* EffectConfig.get("SPACETIMEDB_API_BASE_URL")) ??
+        (yield* EffectConfig.get("SPACETIMEDB_HOST")) ??
+        (yield* EffectConfig.get("SPACETIME_HOST")) ??
         DEFAULT_API_BASE_URL;
 
       if (!apiBaseUrl) {

@@ -15,9 +15,9 @@
  * be a host label is a `ConfigError` at setup, and no call fails for it.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
-import * as EffectConfig from "effect/Config";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -92,7 +92,7 @@ export const fromApiKey = (config: {
 
 /**
  * Reads `MAILCHIMP_API_KEY` (required) and the optional
- * `MAILCHIMP_SERVER_PREFIX` through Effect `Config`, so it follows whatever
+ * `MAILCHIMP_SERVER_PREFIX` through `@distilled.cloud/core/config`, so it follows whatever
  * `ConfigProvider` is installed -- in a Worker, one built from `env`. They
  * are read, and checked, once: when the layer is built.
  */
@@ -160,7 +160,7 @@ export const fromTransactionalApiKey = (config: {
 
 /**
  * Reads `MAILCHIMP_TRANSACTIONAL_API_KEY` (or the older `MANDRILL_API_KEY`)
- * through Effect `Config`, once: when the layer is built.
+ * through `@distilled.cloud/core/config`, once: when the layer is built.
  */
 export const TransactionalCredentialsFromEnv: Layer.Layer<TransactionalCredentials, ConfigError> =
   /*@__PURE__*/ Layer.effect(

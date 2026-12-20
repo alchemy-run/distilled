@@ -53,7 +53,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.CLERK_SECRET_KEY;
+      const apiKey = yield* EffectConfig.get("CLERK_SECRET_KEY");
 
       if (!apiKey) {
         return yield* new ConfigError({
@@ -63,8 +63,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         apiKey: Redacted.make(apiKey),
-        apiBaseUrl: process.env.CLERK_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-        apiVersion: process.env.CLERK_API_VERSION ?? DEFAULT_API_VERSION,
+        apiBaseUrl: (yield* EffectConfig.get("CLERK_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        apiVersion: (yield* EffectConfig.get("CLERK_API_VERSION")) ?? DEFAULT_API_VERSION,
       };
     }),
     (config) => Effect.succeed(config),

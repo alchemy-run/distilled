@@ -98,7 +98,9 @@ export const resolveProcessCredentials = (
 
 export const processSource = (options: { profile?: string } = {}): CredentialSource =>
   Effect.flatMap(loadProfiles(), (profiles) =>
-    resolveProcessCredentials(getProfileName(options.profile), profiles),
+    Effect.flatMap(getProfileName(options.profile), (profileName) =>
+      resolveProcessCredentials(profileName, profiles),
+    ),
   );
 
 const hints = ["Set AWS_CREDENTIAL_PROCESS to a valid command and ensure it exits successfully."];

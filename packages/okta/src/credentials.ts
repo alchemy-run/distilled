@@ -13,6 +13,7 @@
  * required.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -70,9 +71,9 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiToken = process.env.OKTA_API_TOKEN;
-      const apiBaseUrl = process.env.OKTA_ORG_URL;
-      const scheme = process.env.OKTA_AUTH_SCHEME;
+      const apiToken = yield* EffectConfig.get("OKTA_API_TOKEN");
+      const apiBaseUrl = yield* EffectConfig.get("OKTA_ORG_URL");
+      const scheme = yield* EffectConfig.get("OKTA_AUTH_SCHEME");
 
       if (!apiToken || !apiBaseUrl) {
         return yield* new ConfigError({
