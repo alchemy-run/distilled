@@ -222,6 +222,8 @@ export interface CreateProductRequest {
   tax_category?: CreateProductRequestTaxCategory | (string & {}) | undefined;
   /** The display name of the product. Maximum 80 characters. */
   title: string;
+  /** Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf. */
+  transferable?: boolean | undefined;
   /** Whether the product is visible to customers. */
   visibility?: string | undefined;
   /** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */
@@ -597,6 +599,8 @@ export interface Product {
   tax_category_set_by: ProductTaxCategorySetBy | null;
   /** Product display name shown to customers. */
   title: string;
+  /** Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf. */
+  transferable: boolean;
   /** When the product was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
   /** The option set the product's variants span, as a map of attribute name to the values in use, e.g. `{"color": ["Blue", "Red"], "size": ["S", "M", "L"]}`. Derived from the visible, non-invoice variants that carry `attributes`: keys alphabetical, values in the order the variants were created. Read-only. `null` when the product has no variants. */
@@ -715,6 +719,8 @@ export interface ProductListItem {
   route: string;
   /** Product display name shown to customers. */
   title: string;
+  /** Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf. */
+  transferable: boolean;
   /** When the product was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
   /** The option set the product's variants span, as a map of attribute name to the values in use, e.g. `{"color": ["Blue", "Red"], "size": ["S", "M", "L"]}`. Derived from the visible, non-invoice variants that carry `attributes`: keys alphabetical, values in the order the variants were created. Read-only. `null` when the product has no variants. */
@@ -832,6 +838,8 @@ export interface UpdateProductRequest {
   tax_category?: UpdateProductRequestTaxCategory | (string & {}) | undefined;
   /** The display name of the product. Maximum 80 characters. */
   title?: string | undefined;
+  /** Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf. */
+  transferable?: boolean | undefined;
   /** Whether the product is visible to customers. */
   visibility?: string | undefined;
   /** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */
@@ -1022,6 +1030,7 @@ function __c1(j: number): any {
           send_welcome_message: S.optional(S.NullOr(S.Boolean)),
           tax_category: S.optional(S.String),
           title: S.optional(S.String),
+          transferable: S.optional(S.Boolean),
           visibility: S.optional(S.String),
           weight: S.optional(S.NullOr(__S(66, __c4, 2))),
         }).pipe(T.Http({ method: "PATCH", uri: "/products/{id}", code: 200 })),
@@ -1054,6 +1063,7 @@ function __c2(j: number): any {
           send_welcome_message: S.optional(S.NullOr(S.Boolean)),
           tax_category: S.optional(S.String),
           title: S.String,
+          transferable: S.optional(S.Boolean),
           visibility: S.optional(S.String),
           weight: S.optional(S.NullOr(__S(66, __c4, 2))),
           idempotency_key: S.optional(
@@ -1286,6 +1296,7 @@ function __c5(j: number): any {
           tax_category: S.NullOr(S.String),
           tax_category_set_by: S.NullOr(S.String),
           title: S.String,
+          transferable: S.Boolean,
           updated_at: S.String,
           variant_attributes: S.NullOr(S.Unknown),
           variants: S.NullOr(__S(88, __c5, 8)),
@@ -1372,6 +1383,7 @@ function __c8(j: number): any {
           published_reviews_count: S.Number,
           route: S.String,
           title: S.String,
+          transferable: S.Boolean,
           updated_at: S.String,
           variant_attributes: S.NullOr(S.Unknown),
           verified: S.Boolean,
