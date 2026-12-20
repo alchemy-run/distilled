@@ -143,7 +143,12 @@ number.
 18. **`ConfigError` is a setup error.** A layer reads and checks what the
     user configures (credentials, an endpoint, a region, an environment
     variable) when it is built, and fails there with `ConfigError`. No call
-    fails for a malformed value. When the code that builds a request relies
+    fails for a malformed value. Read every environment variable through
+    `@distilled.cloud/core/config` (`EffectConfig.get`, `String`,
+    `Redacted`), never `process.env`: it reads the caller's `ConfigProvider`
+    when there is one, as on Workers and in tests. A credential that
+    refreshes reads lazily and caches (rule 16); `pnpm lint` rejects
+    `process.env` in `packages/*/src`. When the code that builds a request relies
     on a check, the SDK's `check(config)` returns core `Checked<Config>`
     and the `Credentials` service holds that. A call fails with
     `ConfigError` only when the configuration lacks a value that this one
