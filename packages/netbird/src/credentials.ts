@@ -62,11 +62,21 @@ export const normalizeApiBaseUrl = (value: string): Effect.Effect<string, Config
   return Effect.succeed(url.origin);
 };
 
+/** Origin of the operations that send no credentials; every credentials layer sets it. */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "NetBirdApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
 /** A layer that resolves and checks `config` once, when it is built. */
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    Effect.map(config, (resolved) => Effect.succeed(resolved)),
+  Layer.unwrap(
+    Effect.map(config, (resolved) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(resolved)),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(resolved.apiBaseUrl)),
+      ),
+    ),
   );
 
 /**

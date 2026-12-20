@@ -17,11 +17,16 @@
  */
 
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import {
   UnknownSpacetimeDBError,
   SpacetimeDBParseError,
@@ -36,10 +41,20 @@ import {
  * explicitly so the compiler never infers these back out of the schema
  * generics.
  */
-export type SpacetimeDBOpError = SpacetimeDBServiceError | ErrorOf<typeof SpacetimeDBProtocol>;
+export type SpacetimeDBOpError =
+  | SpacetimeDBServiceError
+  | ErrorOf<typeof SpacetimeDBProtocol | typeof SpacetimeDBPublicProtocol>;
 
 /** Context (requirements) shared by every generated SpacetimeDB operation. */
 export type SpacetimeDBOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials. */
+export type SpacetimeDBPublicOpContext = HttpClient.HttpClient;
+
+const failures = {
+  unknownError: (info: RestErrorInfo) => new UnknownSpacetimeDBError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new SpacetimeDBParseError({ body, cause }),
+};
 
 export const SpacetimeDBProtocol = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
@@ -52,6 +67,12 @@ export const SpacetimeDBProtocol = /*@__PURE__*/ restProtocol({
     }
     return headers;
   },
-  unknownError: (info) => new UnknownSpacetimeDBError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new SpacetimeDBParseError({ body, cause }),
+  ...failures,
+});
+
+export const SpacetimeDBPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

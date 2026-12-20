@@ -6,7 +6,13 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { WhopServiceErrors } from "../errors.ts";
 import { paginateRelay } from "../pagination.ts";
-import { WhopProtocol, type WhopOpError, type WhopOpContext } from "../protocol.ts";
+import {
+  WhopProtocol,
+  WhopPublicProtocol,
+  type WhopPublicOpContext,
+  type WhopOpError,
+  type WhopOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -778,13 +784,13 @@ export const unsubscribeMember: API.OperationMethod<
   UnsubscribeMemberRequest,
   UnsubscribeMemberResponse,
   UnsubscribeMemberError,
-  WhopOpContext
+  WhopPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<UnsubscribeMemberRequest>,
   output: __S(41, __c5, 1) as any as S.Schema<UnsubscribeMemberResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
+  protocol: WhopPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UnsubscribeMember",

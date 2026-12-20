@@ -4,7 +4,12 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { NpmServiceErrors } from "../errors.ts";
-import { NpmProtocol, type NpmOpError, type NpmOpContext } from "../protocol.ts";
+import {
+  NpmPublicProtocol,
+  type NpmPublicOpContext,
+  type NpmOpError,
+  type NpmOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -140,13 +145,13 @@ export const searchPackages: API.OperationMethod<
   SearchPackagesRequest,
   SearchPackagesResponse,
   SearchPackagesError,
-  NpmOpContext
+  NpmPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<SearchPackagesRequest>,
   output: __S(27, __c1, 11) as any as S.Schema<SearchPackagesResponse>,
   errors: [BadRequest],
   serviceErrors: NpmServiceErrors,
-  protocol: NpmProtocol,
+  protocol: NpmPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchPackages",

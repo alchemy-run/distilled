@@ -4,7 +4,13 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { DevToServiceErrors } from "../errors.ts";
-import { DevToProtocol, type DevToOpError, type DevToOpContext } from "../protocol.ts";
+import {
+  DevToProtocol,
+  DevToPublicProtocol,
+  type DevToPublicOpContext,
+  type DevToOpError,
+  type DevToOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -3846,13 +3852,13 @@ export const getArticle: API.OperationMethod<
   GetArticleRequest,
   ArticleDetail,
   GetArticleError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1136, __c142, 0) as any as S.Schema<GetArticleRequest>,
   output: __S(1144, __c143, 0) as any as S.Schema<ArticleDetail>,
   errors: [NotFound],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetArticle",
@@ -3864,13 +3870,13 @@ export const getArticleByPath: API.OperationMethod<
   GetArticleByPathRequest,
   ArticleDetail,
   GetArticleByPathError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1168, __c146, 0) as any as S.Schema<GetArticleByPathRequest>,
   output: __S(1144, __c143, 0) as any as S.Schema<ArticleDetail>,
   errors: [NotFound],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetArticleByPath",
@@ -3882,13 +3888,13 @@ export const getArticles: API.OperationMethod<
   GetArticlesRequest,
   GetArticlesResponse,
   GetArticlesError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1192, __c149, 0) as any as S.Schema<GetArticlesRequest>,
   output: __S(1202, __c150, 2) as any as S.Schema<GetArticlesResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetArticles",
@@ -3968,13 +3974,13 @@ export const getComment: API.OperationMethod<
   GetCommentRequest,
   Comment,
   GetCommentError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1240, __c155, 0) as any as S.Schema<GetCommentRequest>,
   output: __S(1249, __c156, 1) as any as S.Schema<Comment>,
   errors: [NotFound],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetComment",
@@ -3986,13 +3992,13 @@ export const getCommentsByArticleId: API.OperationMethod<
   GetCommentsByArticleIdRequest,
   GetCommentsByArticleIdResponse,
   GetCommentsByArticleIdError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1256, __c157, 0) as any as S.Schema<GetCommentsByArticleIdRequest>,
   output: __S(1257, __c157, 1) as any as S.Schema<GetCommentsByArticleIdResponse>,
   errors: [NotFound],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCommentsByArticleId",
@@ -4018,17 +4024,21 @@ export const getConcept: API.OperationMethod<
 
 export type GetEventError = DevToOpError;
 /** Retrieve an event Retrieve a single event by ID with visible `parent_events`, `sub_events`, and `schedule`. */
-export const getEvent: API.OperationMethod<GetEventRequest, Event, GetEventError, DevToOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(1272, __c159, 0) as any as S.Schema<GetEventRequest>,
-    output: __S(737, __c92, 1) as any as S.Schema<Event>,
-    errors: [],
-    serviceErrors: DevToServiceErrors,
-    protocol: DevToProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetEvent",
-  }));
+export const getEvent: API.OperationMethod<
+  GetEventRequest,
+  Event,
+  GetEventError,
+  DevToPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1272, __c159, 0) as any as S.Schema<GetEventRequest>,
+  output: __S(737, __c92, 1) as any as S.Schema<Event>,
+  errors: [],
+  serviceErrors: DevToServiceErrors,
+  protocol: DevToPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEvent",
+}));
 
 export type GetEventMembershipsError = DevToOpError;
 /** Retrieve event hierarchy memberships and schedule Retrieve an event's parent events, sub-events, and live/upcoming/past schedule hero resolution. */
@@ -4036,13 +4046,13 @@ export const getEventMemberships: API.OperationMethod<
   GetEventMembershipsRequest,
   EventMembershipsResponse,
   GetEventMembershipsError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c160, 0) as any as S.Schema<GetEventMembershipsRequest>,
   output: __S(1281, __c160, 1) as any as S.Schema<EventMembershipsResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEventMemberships",
@@ -4054,13 +4064,13 @@ export const getEvents: API.OperationMethod<
   GetEventsRequest,
   GetEventsResponse,
   GetEventsError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1304, __c163, 0) as any as S.Schema<GetEventsRequest>,
   output: __S(1306, __c163, 2) as any as S.Schema<GetEventsResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEvents",
@@ -4108,13 +4118,13 @@ export const getHealthCheckApp: API.OperationMethod<
   GetHealthCheckAppRequest,
   GetHealthCheckAppResponse,
   GetHealthCheckAppError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1328, __c166, 0) as any as S.Schema<GetHealthCheckAppRequest>,
   output: __S(1064, __c133, 0) as any as S.Schema<GetHealthCheckAppResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHealthCheckApp",
@@ -4126,13 +4136,13 @@ export const getHealthCheckCache: API.OperationMethod<
   GetHealthCheckCacheRequest,
   GetHealthCheckCacheResponse,
   GetHealthCheckCacheError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1336, __c167, 0) as any as S.Schema<GetHealthCheckCacheRequest>,
   output: __S(1064, __c133, 0) as any as S.Schema<GetHealthCheckCacheResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHealthCheckCache",
@@ -4144,13 +4154,13 @@ export const getHealthCheckDatabase: API.OperationMethod<
   GetHealthCheckDatabaseRequest,
   GetHealthCheckDatabaseResponse,
   GetHealthCheckDatabaseError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c168, 0) as any as S.Schema<GetHealthCheckDatabaseRequest>,
   output: __S(1064, __c133, 0) as any as S.Schema<GetHealthCheckDatabaseResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHealthCheckDatabase",
@@ -4162,13 +4172,13 @@ export const getInstance: API.OperationMethod<
   GetInstanceRequest,
   InstanceInfo,
   GetInstanceError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1352, __c169, 0) as any as S.Schema<GetInstanceRequest>,
   output: __S(1353, __c169, 1) as any as S.Schema<InstanceInfo>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInstance",
@@ -4180,13 +4190,13 @@ export const getLatestArticles: API.OperationMethod<
   GetLatestArticlesRequest,
   GetLatestArticlesResponse,
   GetLatestArticlesError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1360, __c170, 0) as any as S.Schema<GetLatestArticlesRequest>,
   output: __S(1202, __c150, 2) as any as S.Schema<GetLatestArticlesResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetLatestArticles",
@@ -4198,13 +4208,13 @@ export const getOpenAPIDescription: API.OperationMethod<
   GetOpenAPIDescriptionRequest,
   GetOpenAPIDescriptionResponse,
   GetOpenAPIDescriptionError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1368, __c171, 0) as any as S.Schema<GetOpenAPIDescriptionRequest>,
   output: __S(1369, __c171, 1) as any as S.Schema<GetOpenAPIDescriptionResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOpenAPIDescription",
@@ -4216,13 +4226,13 @@ export const getOrganization: API.OperationMethod<
   GetOrganizationRequest,
   Organization,
   GetOrganizationError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c172, 0) as any as S.Schema<GetOrganizationRequest>,
   output: __S(1384, __c173, 0) as any as S.Schema<Organization>,
   errors: [NotFound],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrganization",
@@ -4270,13 +4280,13 @@ export const getOrganizationById: API.OperationMethod<
   GetOrganizationByIdRequest,
   Organization,
   GetOrganizationByIdError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1416, __c177, 0) as any as S.Schema<GetOrganizationByIdRequest>,
   output: __S(1384, __c173, 0) as any as S.Schema<Organization>,
   errors: [NotFound],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrganizationById",
@@ -4288,13 +4298,13 @@ export const getOrganizations: API.OperationMethod<
   GetOrganizationsRequest,
   GetOrganizationsResponse,
   GetOrganizationsError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1424, __c178, 0) as any as S.Schema<GetOrganizationsRequest>,
   output: __S(1428, __c178, 4) as any as S.Schema<GetOrganizationsResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrganizations",
@@ -4306,13 +4316,13 @@ export const getOrgArticles: API.OperationMethod<
   GetOrgArticlesRequest,
   GetOrgArticlesResponse,
   GetOrgArticlesError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1432, __c179, 0) as any as S.Schema<GetOrgArticlesRequest>,
   output: __S(1202, __c150, 2) as any as S.Schema<GetOrgArticlesResponse>,
   errors: [NotFound],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrgArticles",
@@ -4324,13 +4334,13 @@ export const getOrgListings: API.OperationMethod<
   GetOrgListingsRequest,
   GetOrgListingsResponse,
   GetOrgListingsError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c180, 0) as any as S.Schema<GetOrgListingsRequest>,
   output: __S(1441, __c180, 1) as any as S.Schema<GetOrgListingsResponse>,
   errors: [NotFound],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrgListings",
@@ -4342,13 +4352,13 @@ export const getOrgUsers: API.OperationMethod<
   GetOrgUsersRequest,
   GetOrgUsersResponse,
   GetOrgUsersError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1448, __c181, 0) as any as S.Schema<GetOrgUsersRequest>,
   output: __S(1458, __c182, 2) as any as S.Schema<GetOrgUsersResponse>,
   errors: [NotFound],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrgUsers",
@@ -4356,17 +4366,21 @@ export const getOrgUsers: API.OperationMethod<
 
 export type GetPageError = DevToOpError;
 /** show details for a page Retrieve details for a single Page object specified by ID. Embed-only HTML pages (`template: "embed_html"`) return `404` unless the caller is authenticated and may manage the organization's pages (see `GET /api/pages` with `kind=embed`). */
-export const getPage: API.OperationMethod<GetPageRequest, Page, GetPageError, DevToOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(1464, __c183, 0) as any as S.Schema<GetPageRequest>,
-    output: __S(928, __c116, 0) as any as S.Schema<Page>,
-    errors: [],
-    serviceErrors: DevToServiceErrors,
-    protocol: DevToProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetPage",
-  }));
+export const getPage: API.OperationMethod<
+  GetPageRequest,
+  Page,
+  GetPageError,
+  DevToPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1464, __c183, 0) as any as S.Schema<GetPageRequest>,
+  output: __S(928, __c116, 0) as any as S.Schema<Page>,
+  errors: [],
+  serviceErrors: DevToServiceErrors,
+  protocol: DevToPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPage",
+}));
 
 export type GetPodcastEpisodesError = NotFound | DevToOpError;
 /** Podcast Episodes Retrieve a list of podcast episodes published on the platform. ### Integration Guidance: - Bypasses authentication (can be accessed publicly). - Only returns active episodes belonging to published/reachable podcasts. - Episodes are returned in reverse chronological order based on their publication date. - The `username` query parameter is the unique slug of the podcast channel (e.g. `codenewbie`). It supports pagination, each page will contain 30 episodes by default. */
@@ -4374,13 +4388,13 @@ export const getPodcastEpisodes: API.OperationMethod<
   GetPodcastEpisodesRequest,
   GetPodcastEpisodesResponse,
   GetPodcastEpisodesError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1472, __c184, 0) as any as S.Schema<GetPodcastEpisodesRequest>,
   output: __S(1476, __c184, 4) as any as S.Schema<GetPodcastEpisodesResponse>,
   errors: [NotFound],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPodcastEpisodes",
@@ -4500,13 +4514,13 @@ export const getSupportedTags: API.OperationMethod<
   GetSupportedTagsRequest,
   GetSupportedTagsResponse,
   GetSupportedTagsError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1544, __c193, 0) as any as S.Schema<GetSupportedTagsRequest>,
   output: __S(1554, __c194, 2) as any as S.Schema<GetSupportedTagsResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSupportedTags",
@@ -4590,13 +4604,13 @@ export const getTags: API.OperationMethod<
   GetTagsRequest,
   GetTagsResponse,
   GetTagsError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<GetTagsRequest>,
   output: __S(1554, __c194, 2) as any as S.Schema<GetTagsResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTags",
@@ -4608,13 +4622,13 @@ export const getTrend: API.OperationMethod<
   GetTrendRequest,
   GetTrendResponse,
   GetTrendError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<GetTrendRequest>,
   output: __S(688, __c86, 0) as any as S.Schema<GetTrendResponse>,
   errors: [NotFound],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTrend",
@@ -4626,13 +4640,13 @@ export const getTrendArticles: API.OperationMethod<
   GetTrendArticlesRequest,
   GetTrendArticlesResponse,
   GetTrendArticlesError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<GetTrendArticlesRequest>,
   output: __S(1202, __c150, 2) as any as S.Schema<GetTrendArticlesResponse>,
   errors: [NotFound],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTrendArticles",
@@ -4644,13 +4658,13 @@ export const getTrends: API.OperationMethod<
   GetTrendsRequest,
   GetTrendsResponse,
   GetTrendsError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<GetTrendsRequest>,
   output: __S(59, __c7, 3) as any as S.Schema<GetTrendsResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTrends",
@@ -4662,13 +4676,13 @@ export const getUser: API.OperationMethod<
   GetUserRequest,
   UserDetail,
   GetUserError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<GetUserRequest>,
   output: __S(65, __c8, 1) as any as S.Schema<UserDetail>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetUser",
@@ -4986,13 +5000,13 @@ export const listPages: API.OperationMethod<
   ListPagesRequest,
   ListPagesResponse,
   ListPagesError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(232, __c29, 0) as any as S.Schema<ListPagesRequest>,
   output: __S(234, __c29, 2) as any as S.Schema<ListPagesResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPages",
@@ -5022,13 +5036,13 @@ export const listSubforems: API.OperationMethod<
   ListSubforemsRequest,
   ListSubforemsResponse,
   ListSubforemsError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(248, __c31, 0) as any as S.Schema<ListSubforemsRequest>,
   output: __S(251, __c31, 3) as any as S.Schema<ListSubforemsResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSubforems",
@@ -5360,13 +5374,13 @@ export const searchArticles: API.OperationMethod<
   SearchArticlesRequest,
   SearchArticlesResponse,
   SearchArticlesError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(440, __c55, 0) as any as S.Schema<SearchArticlesRequest>,
   output: __S(1202, __c150, 2) as any as S.Schema<SearchArticlesResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchArticles",
@@ -5810,13 +5824,13 @@ export const videos: API.OperationMethod<
   VideosRequest,
   VideosResponse,
   VideosError,
-  DevToOpContext
+  DevToPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c84, 0) as any as S.Schema<VideosRequest>,
   output: __S(676, __c84, 4) as any as S.Schema<VideosResponse>,
   errors: [],
   serviceErrors: DevToServiceErrors,
-  protocol: DevToProtocol,
+  protocol: DevToPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "Videos",

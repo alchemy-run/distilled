@@ -72,6 +72,7 @@ const spec: SdkSpec = {
     commonErrorType: "NpmOpError",
     serviceErrors: "NpmServiceErrors",
     protocol: "NpmProtocol",
+    noAuth: { protocol: "NpmPublicProtocol", contextType: "NpmPublicOpContext" },
     retry: "Retry.Retry",
   },
 
