@@ -60,6 +60,7 @@ const axiomSpec: SdkSpec = {
     serviceErrors: "AxiomServiceErrors",
     protocol: "AxiomProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "AxiomPublicProtocol", contextType: "AxiomPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/docs restapi/versions)",

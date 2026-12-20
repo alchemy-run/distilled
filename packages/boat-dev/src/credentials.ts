@@ -31,20 +31,29 @@ export interface Config {
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("BoatCredentials") {}
 
+/**
+ * The API base URL for operations that send no credentials. The credentials
+ * layers set it to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>("BoatApiBaseUrl", {
+  defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL),
+});
+
 /** Layer from a redacted API key + optional base URL / default org. */
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
   readonly org?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      org: config.org,
-    }),
+}): Layer.Layer<Credentials> => {
+  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
+  return Layer.mergeAll(
+    Layer.succeed(
+      Credentials,
+      Effect.succeed({ apiKey: config.apiKey, apiBaseUrl, org: config.org }),
+    ),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
   );
+};
 
 /**
  * Reads `BOAT_API_KEY` (required), `BOAT_API_BASE_URL` (optional) and
@@ -54,27 +63,24 @@ export const fromApiKey = (config: {
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
-  /*@__PURE__*/ Effect.map(
-    /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = yield* EffectConfig.get("BOAT_API_KEY");
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.gen(function* () {
+    const apiKey = yield* EffectConfig.get("BOAT_API_KEY");
 
-      if (!apiKey) {
-        return yield* new ConfigError({
-          message: "BOAT_API_KEY environment variable is required",
-        });
-      }
+    if (!apiKey) {
+      return yield* new ConfigError({
+        message: "BOAT_API_KEY environment variable is required",
+      });
+    }
 
-      return {
-        apiKey: Redacted.make(apiKey),
-        apiBaseUrl:
-          (yield* EffectConfig.get("BOAT_API_BASE_URL")) ??
-          (yield* EffectConfig.get("BOAT_API_BASE")) ??
-          DEFAULT_API_BASE_URL,
-        org: (yield* EffectConfig.get("BOAT_ORG")) || undefined,
-      };
-    }),
-    (config) => Effect.succeed(config),
-  ),
+    const org = (yield* EffectConfig.get("BOAT_ORG")) || undefined;
+    return fromApiKey({
+      apiKey: Redacted.make(apiKey),
+      apiBaseUrl:
+        (yield* EffectConfig.get("BOAT_API_BASE_URL")) ??
+        (yield* EffectConfig.get("BOAT_API_BASE")) ??
+        DEFAULT_API_BASE_URL,
+      ...(org !== undefined ? { org } : {}),
+    });
+  }),
 );
