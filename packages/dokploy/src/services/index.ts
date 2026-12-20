@@ -3,6 +3,7 @@ export * as admin from "./admin.ts";
 export * as ai from "./ai.ts";
 export * as application from "./application.ts";
 export * as auditLog from "./audit_log.ts";
+export * as azureDevops from "./azure_devops.ts";
 export * as backup from "./backup.ts";
 export * as bitbucket from "./bitbucket.ts";
 export * as certificates from "./certificates.ts";
