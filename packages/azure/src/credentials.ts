@@ -737,7 +737,7 @@ export const fromWorkloadIdentity = (
               options.subscriptionId !== undefined
                 ? Effect.succeed(options.subscriptionId)
                 : subscriptionFromEnv,
-            tenantId: options.tenantId,
+            tenantId: options.tenantId ?? resolved?.tenantId,
             apiBaseUrl: options.apiBaseUrl,
           },
         );
@@ -843,7 +843,7 @@ const managedIdentityConfig = (options: ManagedIdentityOptions) =>
         options.subscriptionId !== undefined
           ? Effect.succeed(options.subscriptionId)
           : subscriptionFromEnv,
-      tenantId: options.tenantId,
+      tenantId: options.tenantId ?? host.workload?.tenantId,
       apiBaseUrl: options.apiBaseUrl,
     }),
   );
