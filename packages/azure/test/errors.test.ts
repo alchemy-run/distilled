@@ -5,7 +5,9 @@ import * as Redacted from "effect/Redacted";
 import { describe, expect, test } from "vitest";
 import { check, Credentials, DEFAULT_API_BASE_URL } from "../src/credentials.ts";
 import { InvalidParameter, LocationNotAvailable } from "../src/errors.ts";
+import { parseArmError } from "../src/protocol-common.ts";
 import * as Retry from "../src/retry.ts";
+import * as Tables from "../src/services/cosmos-tables.ts";
 import { ServersCreateOrUpdate } from "../src/services/postgresql.ts";
 import { ResourceGroupsCreateOrUpdate } from "../src/services/resources.ts";
 
@@ -73,5 +75,79 @@ describe("Azure error codes", () => {
       code: "LocationNotAvailableForResourceGroup",
       message,
     });
+  });
+});
+
+// Error bodies recorded from Azure Table Storage on 2026-12-22.
+describe("OData error envelopes", () => {
+  test("parseArmError unwraps odata.error code and message.value", () => {
+    expect(
+      parseArmError({
+        "odata.error": {
+          code: "InvalidResourceName",
+          message: {
+            lang: "en-US",
+            value: "The specifed resource name contains invalid characters.",
+          },
+        },
+      }),
+    ).toEqual({
+      code: "InvalidResourceName",
+      message: "The specifed resource name contains invalid characters.",
+      target: undefined,
+      details: undefined,
+    });
+  });
+
+  test("matched and unmatched cosmos-tables errors keep the OData message", async () => {
+    const notFoundMessage = "The specified resource does not exist.";
+    const notFound = await Effect.runPromise(
+      Tables.DeleteTable({
+        url: "https://acct.table.core.windows.net",
+        tableName: "doesnotexist",
+      }).pipe(
+        Retry.none,
+        Effect.provide(TestCredentials),
+        Effect.provide(
+          mockHttpClient({
+            status: 404,
+            body: JSON.stringify({
+              "odata.error": {
+                code: "ResourceNotFound",
+                message: { lang: "en-US", value: notFoundMessage },
+              },
+            }),
+          }),
+        ),
+        Effect.flip,
+      ),
+    );
+    expect(notFound._tag).toBe("TableNotFound");
+    expect(notFound.message).toBe(notFoundMessage);
+
+    const invalidMessage = "The specifed resource name contains invalid characters.";
+    const invalid = await Effect.runPromise(
+      Tables.CreateTable({
+        url: "https://acct.table.core.windows.net",
+        TableName: "1invalid",
+      }).pipe(
+        Retry.none,
+        Effect.provide(TestCredentials),
+        Effect.provide(
+          mockHttpClient({
+            status: 400,
+            body: JSON.stringify({
+              "odata.error": {
+                code: "InvalidResourceName",
+                message: { lang: "en-US", value: invalidMessage },
+              },
+            }),
+          }),
+        ),
+        Effect.flip,
+      ),
+    );
+    expect(invalid._tag).toBe("InvalidResourceName");
+    expect(invalid.message).toBe(invalidMessage);
   });
 });
