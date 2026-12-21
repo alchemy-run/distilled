@@ -1,0 +1,255 @@
+{
+  "description": "What a failed cluster call means. Two failures arrive as a 400 with the code `invalid_argument`, which a bad request body also gets, so they are told apart by message. Captured live on 2026-12-21 on throwaway Earth clusters: `{ \"error\": { \"code\": \"invalid_argument\", \"message\": \"invalid state: the cluster is not in a state that allows this\" } }` from a delete while `creating` (request 5feba6df-d406-46c9-b05f-b4b6a00383c2) and while `updating` (a4ea04bb-fe32-412a-9dd8-007941df7e0c), a resize while `creating` (d26a71ed-a1d8-4a96-b212-2363f40bfa9e) and `updating` (db25762f-bc30-4dcf-b7e0-9cf7e0304995), a settings change while `updating` (9660e725-cb65-4304-b2c1-1d7f8f1d1263) and a token request while `creating` (7038940f-6258-483e-9fb2-287603fd9b38): `InvalidClusterState`. `\"invalid name: a cluster with that name already exists\"` from a create (aea99770-40df-434a-8cfc-2e0deec70abc) and a rename (cad71032-2f0c-40ab-aecf-852fef887a61): `ClusterAlreadyExists`. Their `smithy.api#httpError` is 409 so their category is a conflict. Two more come from SurrealDB's response descriptions (https://api.surrealdb.com/openapi/public.yaml read 2026-12-21) and have not been captured, because they need an organization on Earth Free or a disabled one, so they match the documented status and no text. The 409 of the seven operations on an existing cluster is \"The cluster is `disabled` and takes no changes until it is enabled again\" (for `/auth`, \"No token while the organization's Earth clusters are disabled\"): `ClusterDisabled`. The 409 of a create is \"the organization, on Earth Free, is over its allowance this month or already has the 100 Earth clusters Free allows\": `EarthFreeLimitReached`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#ClusterDisabled",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The cluster is `disabled` and takes no changes, and issues no token, until SurrealDB Cloud enables it again: the organization is over its Earth Free allowance this month, it is frozen, or the cluster is being re-enabled. `disabled_cause` on `getCluster` says which.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#EarthFreeLimitReached",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The organization is on Earth Free, and it is over this month's allowance or already has the 100 Earth clusters Free allows. Subscribing to Earth Pro lifts either; the month ending lifts the first. `allowance_exceeded_at` on `getEarthSubscription` tells them apart.",
+          "distilled.errors#categories": ["QuotaError"],
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudRenameCluster/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudRenameCluster/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#ClusterDisabled"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudDeleteCluster/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudDeleteCluster/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#ClusterDisabled"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterMl/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterMl/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#ClusterDisabled"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudResizeClusterResource/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudResizeClusterResource/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#ClusterDisabled"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterAccessType/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterAccessType/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#ClusterDisabled"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterCloudflare2/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterCloudflare2/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#ClusterDisabled"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudGetClusterAuth/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudGetClusterAuth/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#ClusterDisabled"
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateCluster2/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#Conflict"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateCluster2/errors/3",
+      "value": {
+        "target": "com.surrealdb.cloud#EarthFreeLimitReached"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#InvalidClusterState",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The cluster is not in a state that allows this: it is `creating`, `updating` or `deleting`. Wait for `getCluster` to show it settled, then try again.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "the cluster is not in a state that allows this"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#ClusterAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The organization already has a cluster with this name.",
+          "distilled.errors#categories": ["AlreadyExistsError"],
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": {
+                "includes": "a cluster with that name already exists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudDeleteCluster/errors/-",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidClusterState"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudResizeClusterResource/errors/-",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidClusterState"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterCloudflare2/errors/-",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidClusterState"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudGetClusterAuth/errors/-",
+      "value": {
+        "target": "com.surrealdb.cloud#InvalidClusterState"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateCluster2/errors/-",
+      "value": {
+        "target": "com.surrealdb.cloud#ClusterAlreadyExists"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudRenameCluster/errors/-",
+      "value": {
+        "target": "com.surrealdb.cloud#ClusterAlreadyExists"
+      }
+    }
+  ]
+}
