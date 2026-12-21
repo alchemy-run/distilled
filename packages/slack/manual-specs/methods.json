@@ -1,0 +1,87 @@
+[
+  {
+    "name": "apps.developerInstall",
+    "description": "Installs an app the token's user owns to their workspace, or reinstalls it after its scopes changed, and returns the app's tokens.",
+    "family": ["apps"]
+  },
+  {
+    "name": "apps.developerUninstall",
+    "description": "Uninstalls an app the token's user owns from a team and revokes the tokens that install issued.",
+    "family": ["apps"]
+  },
+  {
+    "name": "apps.delete",
+    "description": "Permanently deletes an app the token's user owns.",
+    "family": ["apps"]
+  },
+  {
+    "name": "apps.status",
+    "description": "Reports whether each app is installed on a team, and which workspaces of an Enterprise org it is granted to.",
+    "family": ["apps"]
+  },
+  {
+    "name": "apps.approvals.requests.create",
+    "description": "Asks the admins of a team to approve installing an app.",
+    "family": ["apps"]
+  },
+  {
+    "name": "apps.approvals.requests.cancel",
+    "description": "Cancels the token's user's pending request to have an app approved.",
+    "family": ["apps"]
+  },
+  {
+    "name": "apps.approvals.requests.list",
+    "description": "Lists the most recent approval request the token's user made for an app on each team searched: the token's team, its Enterprise org, and the workspaces in `requested_teams`.",
+    "family": ["apps"]
+  },
+  {
+    "name": "apps.hosted.generateAuthTicket",
+    "description": "Starts a login without a browser redirect.",
+    "family": ["apps"]
+  },
+  {
+    "name": "apps.hosted.exchangeAuthTicket",
+    "description": "Finishes a login started by `apps.hosted.generateAuthTicket`.",
+    "family": ["apps"]
+  },
+  {
+    "name": "developer.sandbox.list",
+    "description": "Lists the developer sandboxes of the token's user.",
+    "family": ["developer"]
+  },
+  {
+    "name": "enterprise.signup.createDevOrg",
+    "description": "Creates a developer sandbox: a separate Enterprise org for testing, owned by the token's user.",
+    "family": ["developer"]
+  },
+  {
+    "name": "developer.sandbox.delete",
+    "description": "Permanently deletes a developer sandbox.",
+    "family": ["developer"]
+  },
+  {
+    "name": "developer.sandbox.login",
+    "description": "Logs the token's user in to one of their sandboxes and returns a token for it, with no ticket to approve.",
+    "family": ["developer"]
+  },
+  {
+    "name": "developer.apps.owners.add",
+    "description": "Makes a user a collaborator on an app.",
+    "family": ["developer"]
+  },
+  {
+    "name": "developer.apps.owners.update",
+    "description": "Changes a collaborator's permission on an app.",
+    "family": ["developer"]
+  },
+  {
+    "name": "developer.apps.owners.remove",
+    "description": "Removes a collaborator from an app.",
+    "family": ["developer"]
+  },
+  {
+    "name": "developer.apps.owners.list",
+    "description": "Lists an app's collaborators.",
+    "family": ["developer"]
+  }
+]

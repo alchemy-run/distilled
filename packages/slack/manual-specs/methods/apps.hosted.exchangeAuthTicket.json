@@ -1,0 +1,91 @@
+{
+  "desc": "Finishes a login started by `apps.hosted.generateAuthTicket`. Until the person has approved the ticket, or when the challenge is wrong, it answers `ok: true` with `is_ready: false` and no token. Takes no token.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/auth.go",
+  "tokenless": true,
+  "headers": {
+    "required": ["User-Agent"],
+    "properties": {
+      "User-Agent": {
+        "type": "string",
+        "desc": "Slack answers this method only for its own CLI: send `slack-cli/<version> (os: <os>)` with a version Slack still supports (`v4.16.0` or later). Any other value fails with `internal_error`, and an old version with `cli_update_required`.",
+        "example": "slack-cli/v4.16.0 (os: darwin)"
+      }
+    }
+  },
+  "args": {
+    "type": "object",
+    "required": ["ticket", "challenge"],
+    "properties": {
+      "ticket": {
+        "type": "string",
+        "desc": "The ticket."
+      },
+      "challenge": {
+        "type": "string",
+        "desc": "The code Slack showed the person after they approved the ticket."
+      },
+      "slack_cli_version": {
+        "type": "string",
+        "desc": "The CLI version, as in the `User-Agent`."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "is_ready": {
+        "type": "boolean",
+        "desc": "Whether the login is complete."
+      },
+      "token": {
+        "type": "string",
+        "desc": "User token for the developer APIs (`xoxe.xoxp-`). It expires at `exp`.",
+        "sensitive": true
+      },
+      "refresh_token": {
+        "type": "string",
+        "desc": "Refresh token (`xoxe-`) for `tooling.tokens.rotate`. Absent for a service token."
+      },
+      "exp": {
+        "type": "integer",
+        "desc": "When `token` expires, in Unix seconds."
+      },
+      "team_id": {
+        "type": "string",
+        "desc": "The team the person logged in to."
+      },
+      "team_name": {
+        "type": "string",
+        "desc": "Its name."
+      },
+      "team_domain": {
+        "type": "string",
+        "desc": "Its domain."
+      },
+      "user_id": {
+        "type": "string",
+        "desc": "The person who logged in."
+      },
+      "enterprise_id": {
+        "type": "string",
+        "desc": "The Enterprise org, when the team belongs to one."
+      },
+      "is_enterprise_install": {
+        "type": "boolean",
+        "desc": "Whether the login is to an Enterprise org rather than a workspace."
+      }
+    }
+  },
+  "errors": {
+    "invalid_challenge": {
+      "desc": "The challenge does not match the ticket."
+    },
+    "missing_challenge": {
+      "desc": "No challenge was given."
+    },
+    "cli_update_required": {
+      "desc": "The CLI version in the `User-Agent` is older than Slack supports."
+    }
+  }
+}

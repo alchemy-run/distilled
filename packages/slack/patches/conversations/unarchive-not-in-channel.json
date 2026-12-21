@@ -1,0 +1,10 @@
+{
+  "description": "conversations.unarchive answers `not_in_channel` when the calling bot is not a member of the archived channel (a channel another app created and archived). The page does not list it. Seen live: Slack.Channel reusing a name held by another bot's archived channel.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.slack.conversations#ConversationsUnarchive/errors/-",
+      "value": { "target": "com.slack.conversations#NotInChannel" }
+    }
+  ]
+}

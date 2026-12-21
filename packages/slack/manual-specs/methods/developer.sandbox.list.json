@@ -1,0 +1,64 @@
+{
+  "desc": "Lists the developer sandboxes of the token's user.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/sandbox.go",
+  "operation_id": "listSandboxes",
+  "args": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "desc": "Only sandboxes in this state: `active` or `archived`."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "sandboxes": {
+        "type": "array",
+        "desc": "The sandboxes.",
+        "items": {
+          "type": "object",
+          "desc": "",
+          "properties": {
+            "sandbox_team_id": {
+              "type": "string",
+              "desc": "The sandbox's team ID."
+            },
+            "sandbox_name": {
+              "type": "string",
+              "desc": "Its name."
+            },
+            "sandbox_domain": {
+              "type": "string",
+              "desc": "Its domain."
+            },
+            "status": {
+              "type": "string",
+              "desc": "`active` or `archived`."
+            },
+            "type": {
+              "type": "string",
+              "desc": "The kind of sandbox."
+            },
+            "date_created": {
+              "type": "integer",
+              "desc": "When it was created, in Unix seconds."
+            },
+            "date_archived": {
+              "type": "integer",
+              "desc": "When it is, or was, archived, in Unix seconds."
+            }
+          },
+          "required": ["sandbox_team_id"]
+        }
+      }
+    }
+  },
+  "errors": {
+    "team_is_restricted": {
+      "desc": "The token's team may not manage sandboxes."
+    }
+  }
+}

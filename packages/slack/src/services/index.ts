@@ -12,6 +12,7 @@ export * as calls from "./calls.ts";
 export * as canvases from "./canvases.ts";
 export * as chat from "./chat.ts";
 export * as conversations from "./conversations.ts";
+export * as developer from "./developer.ts";
 export * as dialog from "./dialog.ts";
 export * as dnd from "./dnd.ts";
 export * as emoji from "./emoji.ts";

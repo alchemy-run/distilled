@@ -1,0 +1,32 @@
+{
+  "desc": "Cancels the token's user's pending request to have an app approved.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go",
+  "operation_id": "cancelApprovalRequest",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": ["app_id"],
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "desc": "The app whose request to cancel."
+      }
+    }
+  },
+  "output": null,
+  "errors": {
+    "app_not_found": {
+      "desc": "The specified app was not found."
+    },
+    "invalid_app_id": {
+      "desc": "The app ID passed in was invalid."
+    },
+    "no_permission": {
+      "desc": "The token's user may not manage this app."
+    },
+    "request_id_or_app_id_is_required": {
+      "desc": "Neither a request nor an app was named."
+    }
+  }
+}

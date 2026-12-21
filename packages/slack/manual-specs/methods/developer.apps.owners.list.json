@@ -1,0 +1,59 @@
+{
+  "desc": "Lists an app's collaborators.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/collaborators.go",
+  "operation_id": "listAppCollaborators",
+  "args": {
+    "type": "object",
+    "required": ["app_id"],
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "desc": "The app."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "owners": {
+        "type": "array",
+        "desc": "The collaborators.",
+        "items": {
+          "type": "object",
+          "desc": "",
+          "properties": {
+            "user_id": {
+              "type": "string",
+              "desc": "User ID."
+            },
+            "user_email": {
+              "type": "string",
+              "desc": "Email."
+            },
+            "username": {
+              "type": "string",
+              "desc": "User name."
+            },
+            "permission_type": {
+              "type": "string",
+              "desc": "`owner` or `reader`."
+            }
+          },
+          "required": []
+        }
+      }
+    }
+  },
+  "errors": {
+    "app_not_found": {
+      "desc": "The specified app was not found."
+    },
+    "invalid_app_id": {
+      "desc": "The app ID passed in was invalid."
+    },
+    "no_permission": {
+      "desc": "The token's user may not manage this app."
+    }
+  }
+}

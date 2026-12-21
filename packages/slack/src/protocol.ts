@@ -245,22 +245,31 @@ const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
       const slug = typeof json?.error === "string" ? json.error : undefined;
       // `response_metadata.messages` carries per-field validation detail
       // (e.g. `invalid_arguments`); some envelopes use a bare `errors` list.
+      // The manifest methods list objects there instead:
+      // `{ message, pointer }`, where `pointer` is the manifest path at fault.
       const detailMessages = (
         [
           ...((json?.response_metadata as { messages?: unknown[] } | undefined)?.messages ?? []),
           ...((Array.isArray(json?.errors) ? json.errors : []) as unknown[]),
         ] as unknown[]
-      ).filter((m): m is string => typeof m === "string");
+      ).flatMap((m): string[] => {
+        if (typeof m === "string") return [m];
+        if (m === null || typeof m !== "object") return [];
+        const { message, pointer } = m as { message?: unknown; pointer?: unknown };
+        if (typeof message !== "string") return [];
+        return [
+          typeof pointer === "string" && pointer !== "" ? `${message} (${pointer})` : message,
+        ];
+      });
       const message =
         detailMessages[0] ??
         slug ??
         (json === undefined && text.trim() ? text.trim() : `HTTP ${status}`);
 
-      // 1. Per-operation typed error (matcher metadata on the class -- none
-      //    are generated today, but model patches can add them). Slack's
-      //    error codes are string slugs, and matcher `code`s are numeric --
-      //    a patch-declared class matches on `status`/`message` instead
-      //    (`message` is the slug when the envelope carries no detail).
+      // 1. Per-operation typed error. The converter generates one class per
+      //    documented slug, matched on the envelope body's `/error` member
+      //    (matcher `code`s are numeric, Slack's are string slugs); patches
+      //    add the slugs a page doesn't document.
       const typed = matchTypedError(errorClasses, status, [{ message }], {
         body: json === undefined ? text : json,
         headers,
@@ -291,7 +300,8 @@ const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
       if (slug !== undefined) {
         const slackError = declaredError(errorClasses, SlackError, {
           code: slug,
-          ...(message !== slug ? { message } : {}),
+          // Always set: an error with no message prints as a bare `SlackError: `.
+          message,
           ...(typeof json?.needed === "string" ? { needed: json.needed } : {}),
           ...(typeof json?.provided === "string" ? { provided: json.provided } : {}),
           ...(detailMessages.length > 0 ? { messages: detailMessages } : {}),

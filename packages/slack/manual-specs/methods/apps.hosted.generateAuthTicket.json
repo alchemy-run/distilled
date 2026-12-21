@@ -1,0 +1,44 @@
+{
+  "desc": "Starts a login without a browser redirect. It returns a ticket: the person runs `/slackauthticket <ticket>` in any Slack channel, approves, and Slack shows them a challenge code to give to `apps.hosted.exchangeAuthTicket`. Takes no token.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/auth.go",
+  "tokenless": true,
+  "headers": {
+    "required": ["User-Agent"],
+    "properties": {
+      "User-Agent": {
+        "type": "string",
+        "desc": "Slack answers this method only for its own CLI: send `slack-cli/<version> (os: <os>)` with a version Slack still supports (`v4.16.0` or later). Any other value fails with `internal_error`, and an old version with `cli_update_required`.",
+        "example": "slack-cli/v4.16.0 (os: darwin)"
+      }
+    }
+  },
+  "args": {
+    "type": "object",
+    "properties": {
+      "slack_cli_version": {
+        "type": "string",
+        "desc": "The CLI version, as in the `User-Agent`."
+      },
+      "no_rotation": {
+        "type": "boolean",
+        "desc": "Issue a long-lived service token with no refresh token, for CI."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": ["ticket"],
+    "properties": {
+      "ticket": {
+        "type": "string",
+        "desc": "The ticket to paste after `/slackauthticket`."
+      }
+    }
+  },
+  "errors": {
+    "cli_update_required": {
+      "desc": "The CLI version in the `User-Agent` is older than Slack supports."
+    }
+  }
+}

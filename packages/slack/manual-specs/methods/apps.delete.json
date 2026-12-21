@@ -1,0 +1,31 @@
+{
+  "desc": "Permanently deletes an app the token's user owns, installed or not. Deleting an app that is already gone fails with `invalid_app_id`.",
+  "http_method": "POST",
+  "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go",
+  "json_input_supported": true,
+  "args": {
+    "type": "object",
+    "required": ["app_id"],
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "desc": "The app to delete."
+      }
+    }
+  },
+  "output": null,
+  "errors": {
+    "app_not_found": {
+      "desc": "The specified app was not found."
+    },
+    "invalid_app_id": {
+      "desc": "The app ID passed in was invalid."
+    },
+    "no_permission": {
+      "desc": "The token's user may not manage this app."
+    },
+    "uninstall_required": {
+      "desc": "The app must be uninstalled before it can be deleted."
+    }
+  }
+}
