@@ -8481,6 +8481,16 @@ export interface ScratchpadRevivedExpiry {
   /** ISO-8601 time the expiry was set, or null. */
   set_at: string | null;
 }
+export interface ScratchpadQualityHint {
+  /** Stable id of the quality check, e.g. `dated_key`. */
+  check_id: string;
+  /** The request field the check matched, e.g. `key`. */
+  field: string;
+  /** What the check found and what to do next time. */
+  message: string;
+}
+/** Set on a `remember` response that created a key: the checks the key matched, such as a date in the key. The entry was stored as sent. Follow the message on your next write. Empty when no check matched, on a rewrite of an existing key, and on every search. */
+export type ScratchpadEntryQualityHintsList = Array<ScratchpadQualityHint>;
 /** `SignalScratchpad` projection used by `search-memory` and `remember`. */
 export interface ScratchpadEntry {
   /** Agent-chosen semantic key, unique per team. */
@@ -8513,6 +8523,8 @@ export interface ScratchpadEntry {
   last_changed_at?: string | null | undefined;
   /** Set on a `remember` response when the write landed on an entry whose `expires_at` had passed. The write succeeded and replaced that expiry. Null otherwise. */
   revived_expiry?: ScratchpadRevivedExpiry | null | undefined;
+  /** Set on a `remember` response that created a key: the checks the key matched, such as a date in the key. The entry was stored as sent. Follow the message on your next write. Empty when no check matched, on a rewrite of an existing key, and on every search. */
+  quality_hints?: ScratchpadEntryQualityHintsList | undefined;
 }
 export type SearchSignalsScoutScratchpadResponseBodyList = Array<ScratchpadEntry>;
 export type SearchSignalsScoutScratchpadResponse = SearchSignalsScoutScratchpadResponseBodyList;
@@ -10607,7 +10619,7 @@ export const createSignalsOnboardingExpose: API.OperationMethod<
 }));
 
 export type CreateSignalsReportError = BadRequest | Forbidden | PosthogOpError;
-/** File an inbox report File a complete inbox report yourself, with the same validation and safety judge a scout report passes. The report surfaces at the status `actionability` implies, or is suppressed. It never starts an implementation run or opens a pull request on its own, now or after a later edit: start one from the report's actions. Safe to retry: a resend returns the first report with `idempotent_replay` true. Each person can file a limited number of reports per project per day. A task a person started from PostHog Code or PostHog AI can file a report as that person, and the report counts toward that person's daily limit. Such a task cannot name `source_issues`. */
+/** File an inbox report File a complete inbox report yourself, with the same validation and safety judge a scout report passes. The report surfaces at the status `actionability` implies, or is suppressed. It never starts an implementation run or opens a pull request on its own, now or after a later edit: start one from the report's actions. Safe to retry: a resend returns the first report with `idempotent_replay` true. Each person can file a limited number of reports per project per day. A task a person started from PostHog Code or PostHog AI can file a report as that person, and the report counts toward that person's daily limit. A Slack task can too, in a reply to a message where that person tagged @PostHog. Such a task cannot name `source_issues`: link the issues in the summary. */
 export const createSignalsReport: API.OperationMethod<
   CreateSignalsReportRequest,
   EmitReportResponse,
@@ -13032,7 +13044,7 @@ export const signalsScoutScratchpadForget: API.OperationMethod<
 }));
 
 export type SignalsScoutScratchpadRememberError = BadRequest | Conflict | PosthogOpError;
-/** Remember a scratchpad entry Upsert a memory keyed on `(team, key)`. Re-using a key updates the existing entry in place. A write carries the entry's whole state, so `expires_at` is set when passed and cleared when omitted. Pass `if_updated_at` to write only when the entry is still the one you read. A write onto an expired entry succeeds, and the response's `revived_expiry` reports the expiry it replaced. */
+/** Remember a scratchpad entry Upsert a memory keyed on `(team, key)`. Re-using a key updates the existing entry in place. A write carries the entry's whole state, so `expires_at` is set when passed and cleared when omitted. Pass `if_updated_at` to write only when the entry is still the one you read. A write onto an expired entry succeeds, and the response's `revived_expiry` reports the expiry it replaced. A write that creates a key stores it as sent, and the response's `quality_hints` names any check the key matched, such as a date in the key. */
 export const signalsScoutScratchpadRemember: API.OperationMethod<
   SignalsScoutScratchpadRememberRequest,
   ScratchpadEntry,
@@ -13040,7 +13052,7 @@ export const signalsScoutScratchpadRemember: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2208, __c69, 0) as any as S.Schema<SignalsScoutScratchpadRememberRequest>,
-  output: __S(451, __c14, 3) as any as S.Schema<ScratchpadEntry>,
+  output: __S(453, __c14, 5) as any as S.Schema<ScratchpadEntry>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13874,7 +13886,7 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "SearchSignalsScoutScratchpadRequest" });
     case 1:
-      return S.Array(__S(451, __c14, 3));
+      return S.Array(__S(453, __c14, 5));
     case 2:
       return S.suspend(() => __S(417, __c13, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SearchSignalsScoutScratchpadResponse",
@@ -13908,6 +13920,16 @@ function __c14(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          check_id: S.String,
+          field: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "ScratchpadQualityHint" });
+    case 4:
+      return S.Array(__S(451, __c14, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           key: S.String,
           content: S.String,
           content_total_length: S.optional(S.NullOr(S.Number)),
@@ -13923,6 +13945,7 @@ function __c14(j: number): any {
           last_changed_by_skill: S.optional(S.NullOr(S.String)),
           last_changed_at: S.optional(S.NullOr(S.String)),
           revived_expiry: S.optional(S.NullOr(__S(450, __c14, 2))),
+          quality_hints: S.optional(__S(452, __c14, 4)),
         }),
       ).annotate({ identifier: "ScratchpadEntry" });
   }
@@ -15068,7 +15091,7 @@ function __c48(j: number): any {
     case 3:
       return S.Array(__S(1538, __c48, 2));
     case 4:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(451, __c14, 3)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(453, __c14, 5)));
     case 5:
       return S.suspend(() =>
         S.Struct({

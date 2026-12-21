@@ -112,6 +112,20 @@ export interface ExportedAssetCreate {
   /** The effective access level the user has for this object */
   user_access_level: string | null;
 }
+export interface ExportsVideoExportQuotaRetrieveRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface FullVideoExportQuota {
+  /** Full video exports the project may create this calendar month (UTC). */
+  limit: number;
+  /** Full video exports the project has created this calendar month. */
+  used: number;
+  /** Full video exports left this month. A new export is refused once this reaches 0. */
+  remaining: number;
+  /** When the count starts again, at the start of next month (UTC). */
+  resets_at: string;
+}
 export interface GetExportRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -185,6 +199,24 @@ export const createExport: API.OperationMethod<
   span: "CreateExport",
 }));
 
+export type ExportsVideoExportQuotaRetrieveError = PosthogOpError;
+/** How many full video exports of session recordings the project may still create this month. */
+export const exportsVideoExportQuotaRetrieve: API.OperationMethod<
+  ExportsVideoExportQuotaRetrieveRequest,
+  FullVideoExportQuota,
+  ExportsVideoExportQuotaRetrieveError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4, __c1, 0) as any as S.Schema<ExportsVideoExportQuotaRetrieveRequest>,
+  output: __S(5, __c1, 1) as any as S.Schema<FullVideoExportQuota>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExportsVideoExportQuotaRetrieve",
+}));
+
 export type GetExportError = Forbidden | NotFound | PosthogOpError;
 export const getExport: API.OperationMethod<
   GetExportRequest,
@@ -192,8 +224,8 @@ export const getExport: API.OperationMethod<
   GetExportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<GetExportRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<ExportedAsset>,
+  input: __S(8, __c2, 0) as any as S.Schema<GetExportRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<ExportedAsset>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -209,8 +241,8 @@ export const getExportsContent: API.OperationMethod<
   GetExportsContentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetExportsContentRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<GetExportsContentResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<GetExportsContentRequest>,
+  output: __S(17, __c4, 1) as any as S.Schema<GetExportsContentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -226,8 +258,8 @@ export const listExports: API.OperationMethod<
   ListExportsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<ListExportsRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<PaginatedExportedAssetList>,
+  input: __S(20, __c5, 0) as any as S.Schema<ListExportsRequest>,
+  output: __S(22, __c5, 2) as any as S.Schema<PaginatedExportedAssetList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -273,6 +305,31 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/exports/video_export_quota/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ExportsVideoExportQuotaRetrieveRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.Number,
+          used: S.Number,
+          remaining: S.Number,
+          resets_at: S.String,
+        }),
+      ).annotate({ identifier: "FullVideoExportQuota" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           id: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/exports/{id}/", code: 200 }),
@@ -280,7 +337,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetExportRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -300,7 +357,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "ExportedAsset" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -319,7 +376,7 @@ function __c3(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "GetExportsContentResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -330,14 +387,14 @@ function __c4(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/projects/{project_id}/exports/", code: 200 })),
       ).annotate({ identifier: "ListExportsRequest" });
     case 1:
-      return S.Array(__S(8, __c2, 0));
+      return S.Array(__S(12, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(17, __c4, 1)),
+          results: S.optional(__S(21, __c5, 1)),
         }),
       ).annotate({ identifier: "PaginatedExportedAssetList" });
   }
