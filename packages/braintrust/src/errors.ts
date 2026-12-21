@@ -83,6 +83,21 @@ export class AIProviderNotConfigured
   ) {}
 
 /**
+ * The AI gateway refused the caller's own Braintrust API key. Observed live as
+ * 401 text/plain `Braintrust gateway error: auth failed [401 Unauthorized]:
+ * Invalid API Key` on every `POST /v1/proxy/*` route with an invalid bearer
+ * (2026-12-21). An upstream provider's 401 (a bad provider key) stays
+ * `Unauthorized`, so the two can be told apart.
+ */
+export class GatewayAuthFailed
+  extends /*@__PURE__*/ applyErrorMatchers(
+    /*@__PURE__*/ Schema.TaggedError<GatewayAuthFailed>()("GatewayAuthFailed", {
+      message: Schema.String,
+    }).pipe(Category.withAuthError),
+    [{ status: 401, message: { includes: "Braintrust gateway error: auth failed" } }],
+  ) {}
+
+/**
  * A deleted object and revoked read access have the same response. Never infer absence.
  *
  * Braintrust answers a missing (or inaccessible) object with a status and
@@ -170,6 +185,7 @@ export const BraintrustServiceErrors = [
   PaymentRequired,
   DataPlaneRedirectError,
   AIProviderNotConfigured,
+  GatewayAuthFailed,
   ResourceInaccessible,
   ServiceTokenRequiresServiceToken,
 ] as const;
