@@ -18,6 +18,7 @@ import { describe, expect, test } from "vitest";
 import { ARM_SCOPE, check, Credentials, fromClientSecret } from "../src/credentials.ts";
 import * as Retry from "../src/retry.ts";
 import { ListServers } from "../src/services/analysisservices.ts";
+import { ListEntities } from "../src/services/management.ts";
 import { ListResourceGroups } from "../src/services/resources.ts";
 import * as blob from "../src/services/storage-blob.ts";
 
@@ -205,6 +206,23 @@ describe("nextLink pagination", () => {
     expect(items.map((rg) => rg.name)).toEqual(["a", "b"]);
     expect(calls[1]!.url).toBe(regional);
     expect(calls[1]!.headers.authorization).toBe("Bearer arm-token");
+  });
+
+  test("POST operations keep POST when following nextLink", async () => {
+    const page2 = `${ARM}/providers/Microsoft.Management/getEntities?api-version=2023-04-01&%24skipToken=page2`;
+    const { calls, layer } = fakePages([
+      json({ value: [{ name: "root" }], nextLink: page2 }),
+      json({ value: [{ name: "sub-1" }] }),
+    ]);
+
+    const items = await collect(ListEntities.items({ _top: 1 }), layer);
+
+    expect(items.map((e) => e.name)).toEqual(["root", "sub-1"]);
+    expect(calls.map((c) => c.method)).toEqual(["POST", "POST"]);
+    expect(calls.map((c) => c.url)).toEqual([
+      `${ARM}/providers/Microsoft.Management/getEntities?%24top=1&api-version=2023-04-01`,
+      page2,
+    ]);
   });
 });
 
