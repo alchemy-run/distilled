@@ -849,8 +849,18 @@ export interface AccountStorePageConfig {
   whop_affiliate_link: boolean;
 }
 export type AccountTaxCollectionEnabledStatesList = Array<string>;
+/** Kind of product the tax code applies to. */
+export type AccountDefaultProductTaxCodeProductType = "physical" | "digital" | "services";
+export interface AccountDefaultProductTaxCode {
+  /** Product tax code ID, prefixed `ptc_`. */
+  id: string;
+  /** Name of the tax code. */
+  name: string;
+  /** Kind of product the tax code applies to. */
+  product_type: AccountDefaultProductTaxCodeProductType;
+}
 /** Tax ID type. */
-export type AccountTaxIdentifierTaxIdType =
+export type AccountTaxRegistrationType =
   | "ad_nrt"
   | "ao_tin"
   | "ar_cuit"
@@ -974,20 +984,40 @@ export interface AccountTaxValidation {
   reason: AccountTaxValidationReason | null;
   status: AccountTaxValidationStatus;
 }
-export interface AccountTaxIdentifier {
-  /** Tax identifier ID. */
+export interface AccountTaxRegistration {
+  /** Code of the country that issued the registration, in ISO 3166-1 alpha-2 format. `XI` for a Northern Ireland registration. `null` for an EU OSS registration, or an EU VAT number without a recognized country prefix. */
+  country: string | null;
+  /** Tax identifier ID, prefixed `txid_`. */
   id: string;
+  /** Last four letters or digits of the registration number. */
+  last4: string;
   /** Tax ID type. */
-  tax_id_type: AccountTaxIdentifierTaxIdType;
-  /** Tax ID value, for example `DE123456789`. See the [tax IDs guide](/developer/guides/tax-ids). */
-  tax_id_value: string;
+  type: AccountTaxRegistrationType;
   validation: AccountTaxValidation;
+  /** Full registration number for public registration types only, for example `DE123456789`. See the [tax IDs guide](/developer/guides/tax-ids). `null` for other types, which show only `last4`. */
+  value: string | null;
 }
-export type AccountTaxIdentifiersList = Array<AccountTaxIdentifier>;
-/** Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. `null` means the account has no setting yet. */
+export type AccountTaxIdentifiersList = Array<AccountTaxRegistration>;
+/** How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset. Set it with `tax_type` on update. `null` when the account has no payment connection that supports a tax setting. */
+export type AccountTaxPriceBehavior = "inclusive" | "exclusive";
+/** Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. Set it with `tax_remitted_by` on update. `null` means the account has no setting yet. */
 export type AccountTaxRemittedBy = "whop" | "self" | "none";
-/** How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection. */
-export type AccountTaxType = "inclusive" | "exclusive";
+/** Whether the business confirmed it is registered for VAT, GST or a similar tax. `unanswered` until someone confirms, and again after a tax ID change contradicts the answer. `null` when the account has no payments setup. */
+export type AccountTaxVatRegistrationStatus = "registered" | "not_registered" | "unanswered";
+export interface AccountTax {
+  /** The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase. Set it with `collect_vat_id` on update. */
+  collect_buyer_tax_id: boolean;
+  collection_enabled_states: AccountTaxCollectionEnabledStatesList;
+  /** Default tax code for the account's products. Set it with `product_tax_code_id` on update. `null` when the account has no default tax code. */
+  default_product_tax_code: AccountDefaultProductTaxCode | null;
+  identifiers: AccountTaxIdentifiersList;
+  /** How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset. Set it with `tax_type` on update. `null` when the account has no payment connection that supports a tax setting. */
+  price_behavior: AccountTaxPriceBehavior | null;
+  /** Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. Set it with `tax_remitted_by` on update. `null` means the account has no setting yet. */
+  remitted_by: AccountTaxRemittedBy | null;
+  /** Whether the business confirmed it is registered for VAT, GST or a similar tax. `unanswered` until someone confirms, and again after a tax ID change contradicts the answer. `null` when the account has no payments setup. */
+  vat_registration_status: AccountTaxVatRegistrationStatus | null;
+}
 /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow. */
 export type AccountThreeDsLevel =
   | "mandate_challenge"
@@ -1148,8 +1178,6 @@ export interface Account {
   card_present_readiness: AccountCardPresentReadinessList | null;
   /** Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review. */
   cards: AccountCards | null;
-  /** The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase. */
-  collect_vat_id: boolean;
   /** Company formation state for the account, managed through [Form Company](/api-reference/accounts/form-company). A `draft` `status` until the formation checkout is paid, then filing progress with downloadable documents and signatures awaiting action. Empty when the formation state is temporarily unavailable. */
   company_formation: AccountCompanyFormation;
   /** Country where the account is located. */
@@ -1220,8 +1248,6 @@ export interface Account {
   platform_credits: AccountPlatformCreditsList;
   /** The account's privacy policy document, or `null` if they have not published one. */
   privacy_policy: File | null;
-  /** Default tax code for the account's products. `null` when the account has no default tax code. */
-  product_tax_code: unknown | null;
   /** Published customer reviews across this account's products. */
   published_reviews_count: number;
   /** DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead. */
@@ -1257,12 +1283,8 @@ export interface Account {
   store_page_config: AccountStorePageConfig;
   /** Target audience for this account. */
   target_audience: string | null;
-  tax_collection_enabled_states: AccountTaxCollectionEnabledStatesList;
-  tax_identifiers: AccountTaxIdentifiersList;
-  /** Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. `null` means the account has no setting yet. */
-  tax_remitted_by: AccountTaxRemittedBy | null;
-  /** How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection. */
-  tax_type: AccountTaxType | null;
+  /** Tax settings and registrations for this account. */
+  tax: AccountTax;
   /** The account's terms of service document, or `null` if they have not published one. */
   terms_of_service: File | null;
   /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow. */
@@ -4358,7 +4380,7 @@ export const createAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<CreateAccountRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<Account>,
+  output: __S(834, __c26, 2) as any as S.Schema<Account>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4435,7 +4457,7 @@ export const getAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<GetAccountRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<Account>,
+  output: __S(834, __c26, 2) as any as S.Schema<Account>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4525,7 +4547,7 @@ export const getRequestingAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<GetRequestingAccountRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<Account>,
+  output: __S(834, __c26, 2) as any as S.Schema<Account>,
   errors: [Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4662,7 +4684,7 @@ export const suspendAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<SuspendAccountRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<Account>,
+  output: __S(834, __c26, 2) as any as S.Schema<Account>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4698,7 +4720,7 @@ export const updateAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(490, __c15, 10) as any as S.Schema<UpdateAccountRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<Account>,
+  output: __S(834, __c26, 2) as any as S.Schema<Account>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -5272,7 +5294,7 @@ function __c9(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/accounts", code: 200 })),
       ).annotate({ identifier: "ListAccountsRequest" });
     case 1:
-      return S.Array(__S(832, __c26, 0));
+      return S.Array(__S(834, __c26, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6260,22 +6282,44 @@ function __c25(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          name: S.String,
+          product_type: S.String,
+        }),
+      ).annotate({ identifier: "AccountDefaultProductTaxCode" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
           reason: S.NullOr(S.String),
           status: S.String,
         }),
       ).annotate({ identifier: "AccountTaxValidation" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
+          country: S.NullOr(S.String),
           id: S.String,
-          tax_id_type: S.String,
-          tax_id_value: S.String,
-          validation: __S(815, __c25, 15),
+          last4: S.String,
+          type: S.String,
+          validation: __S(816, __c25, 16),
+          value: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "AccountTaxIdentifier" });
-    case 17:
-      return S.Array(__S(816, __c25, 16));
+      ).annotate({ identifier: "AccountTaxRegistration" });
     case 18:
+      return S.Array(__S(817, __c25, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          collect_buyer_tax_id: S.Boolean,
+          collection_enabled_states: __S(640, __c20, 0),
+          default_product_tax_code: S.NullOr(__S(815, __c25, 15)),
+          identifiers: __S(818, __c25, 18),
+          price_behavior: S.NullOr(S.String),
+          remitted_by: S.NullOr(S.String),
+          vat_registration_status: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "AccountTax" });
+    case 20:
       return S.suspend(() =>
         S.Struct({
           account_value: __S(704, __c22, 0),
@@ -6284,7 +6328,7 @@ function __c25(j: number): any {
           withdrawable: __S(704, __c22, 0),
         }),
       ).annotate({ identifier: "TradingMarginSummary" });
-    case 19:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           all_time: S.NullOr(__S(704, __c22, 0)),
@@ -6292,28 +6336,28 @@ function __c25(j: number): any {
           since_open: S.NullOr(__S(704, __c22, 0)),
         }),
       ).annotate({ identifier: "TradingCumulativeFunding" });
-    case 20:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           value: S.Number,
         }),
       ).annotate({ identifier: "TradingPositionLeverage" });
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          cumulative_funding: __S(819, __c25, 19),
-          leverage: __S(820, __c25, 20),
+          cumulative_funding: __S(821, __c25, 21),
+          leverage: __S(822, __c25, 22),
           liquidation_price: S.NullOr(__S(704, __c22, 0)),
           margin_used: __S(704, __c22, 0),
           return_on_equity: S.String,
         }),
       ).annotate({ identifier: "TradingHyperliquidPosition" });
-    case 22:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           entry_price: S.NullOr(__S(704, __c22, 0)),
-          hyperliquid: S.NullOr(__S(821, __c25, 21)),
+          hyperliquid: S.NullOr(__S(823, __c25, 23)),
           id: S.String,
           market: S.String,
           object: S.String,
@@ -6323,29 +6367,29 @@ function __c25(j: number): any {
           unrealized_pnl: __S(704, __c22, 0),
         }),
       ).annotate({ identifier: "TradingPosition" });
-    case 23:
-      return S.Array(__S(822, __c25, 22));
-    case 24:
+    case 25:
+      return S.Array(__S(824, __c25, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           channel: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "TradingWebsocketSubscription" });
-    case 25:
-      return S.Array(__S(824, __c25, 24));
-    case 26:
+    case 27:
+      return S.Array(__S(826, __c25, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
           depositable: S.NullOr(S.String),
-          margin_summary: S.NullOr(__S(818, __c25, 18)),
-          positions: S.NullOr(__S(823, __c25, 23)),
-          websocket_subscriptions: __S(825, __c25, 25),
+          margin_summary: S.NullOr(__S(820, __c25, 20)),
+          positions: S.NullOr(__S(825, __c25, 25)),
+          websocket_subscriptions: __S(827, __c25, 27),
           websocket_url: S.String,
         }),
       ).annotate({ identifier: "TradingHyperliquidAccount" });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           average_entry_price: S.NullOr(__S(704, __c22, 0)),
@@ -6356,27 +6400,31 @@ function __c25(j: number): any {
           unrealized_pnl_percentage: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "TradingSpotHolding" });
-    case 28:
-      return S.Array(__S(827, __c25, 27));
-    case 29:
+    case 30:
+      return S.Array(__S(829, __c25, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
-          holdings: __S(828, __c25, 28),
+          holdings: __S(830, __c25, 30),
         }),
       ).annotate({ identifier: "TradingSpotAccount" });
-    case 30:
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           account_id: S.NullOr(S.String),
-          hyperliquid: S.NullOr(__S(826, __c25, 26)),
+          hyperliquid: S.NullOr(__S(828, __c25, 28)),
           id: S.String,
           object: S.String,
           provider: S.String,
-          spot: S.NullOr(__S(829, __c25, 29)),
+          spot: S.NullOr(__S(831, __c25, 31)),
           user_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "TradingAccount" });
-    case 31:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
@@ -6384,11 +6432,7 @@ function __c25(j: number): any {
           network: S.String,
         }),
       ).annotate({ identifier: "AccountWallet" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           ads_spend_usd: S.NullOr(S.Number),
@@ -6403,7 +6447,6 @@ function __c26(j: number): any {
           capabilities: S.NullOr(__S(776, __c24, 8)),
           card_present_readiness: S.NullOr(__S(778, __c24, 10)),
           cards: S.NullOr(__S(779, __c24, 11)),
-          collect_vat_id: S.Boolean,
           company_formation: __S(784, __c24, 16),
           country: S.NullOr(S.String),
           created_at: S.String,
@@ -6440,7 +6483,6 @@ function __c26(j: number): any {
           payment_method_configuration: S.NullOr(__S(803, __c25, 3)),
           platform_credits: __S(804, __c25, 4),
           privacy_policy: S.NullOr(__S(775, __c24, 7)),
-          product_tax_code: S.NullOr(S.Unknown),
           published_reviews_count: S.Number,
           recommended_actions: S.NullOr(__S(806, __c25, 6)),
           reports: S.optional(__S(807, __c25, 7)),
@@ -6460,21 +6502,18 @@ function __c26(j: number): any {
           status_reason: S.NullOr(S.String),
           store_page_config: __S(814, __c25, 14),
           target_audience: S.NullOr(S.String),
-          tax_collection_enabled_states: __S(640, __c20, 0),
-          tax_identifiers: __S(817, __c25, 17),
-          tax_remitted_by: S.NullOr(S.String),
-          tax_type: S.NullOr(S.String),
+          tax: __S(819, __c25, 19),
           terms_of_service: S.NullOr(__S(775, __c24, 7)),
           three_ds_level: S.NullOr(S.String),
           title: S.String,
           total_earned_usd: S.NullOr(S.Number),
           total_usd: S.NullOr(S.String),
-          trading: S.NullOr(__S(830, __c25, 30)),
+          trading: S.NullOr(__S(832, __c26, 0)),
           use_logo_as_opengraph_image_fallback: S.Boolean,
           verification: S.Unknown,
           volume_l30d_usd: S.NullOr(S.Number),
           volume_usd: S.NullOr(S.Number),
-          wallet: S.NullOr(__S(831, __c25, 31)),
+          wallet: S.NullOr(__S(833, __c26, 1)),
           website: S.NullOr(S.String),
           whop_partner_enabled_at: S.optional(S.NullOr(S.String)),
         }),
