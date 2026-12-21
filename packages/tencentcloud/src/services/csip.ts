@@ -10524,6 +10524,7 @@ export interface ImageAssociatedContainer {
   Cmd?: string | undefined;
   PodId?: string | undefined;
   ClusterCaMd5?: string | undefined;
+  ContainerStatus?: string | undefined;
 }
 export type ImageAssociatedContainerList = Array<ImageAssociatedContainer>;
 export interface DescribeImageAssociatedContainerListResponse {
@@ -46733,6 +46734,7 @@ function __c523(j: number): any {
           Cmd: S.optional(S.String),
           PodId: S.optional(S.String),
           ClusterCaMd5: S.optional(S.String),
+          ContainerStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImageAssociatedContainer" });
     case 2:

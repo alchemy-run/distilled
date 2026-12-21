@@ -342,9 +342,13 @@ export interface CreateAuditTemplateResponse {
 }
 export interface CreateAvatarEditingLiveRequest {
   ChannelId: string;
-  ImageUrl: string;
+  ImageUrl?: string | undefined;
   EditingType?: string | undefined;
   PublishCdnUrl?: string | undefined;
+  Model?: string | undefined;
+  ImageUrls?: StringList | undefined;
+  Prompt?: string | undefined;
+  Enhance?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -358,11 +362,13 @@ export interface CreateAvatarEditingLiveResponse {
 export interface CreateAvatarRealtimeSessionRequest {
   ChannelId: string;
   ImageUrl: string;
+  Model?: string | undefined;
   ActionEnabled?: boolean | undefined;
   ActionLibraryId?: string | undefined;
   Moderation?: string | undefined;
   IdleMotionEnabled?: string | undefined;
   PublishCdnUrl?: string | undefined;
+  Persona?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4783,12 +4789,18 @@ export interface SwitchAvatarEditingSceneRequest {
   ChannelId: string;
   EditingType?: string | undefined;
   ImageUrl?: string | undefined;
+  Model?: string | undefined;
+  Prompt?: string | undefined;
+  ImageUrls?: StringList | undefined;
+  Enhance?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export interface SwitchAvatarEditingSceneResponse {
   ChannelId?: string | undefined;
   LiveId?: string | undefined;
+  SwitchId?: string | undefined;
+  Status?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface LiveAvatarMaterials {
@@ -9592,7 +9604,7 @@ export const switchAvatarEditingScene: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1864, __c233, 0) as any as S.Schema<SwitchAvatarEditingSceneRequest>,
-  output: __S(1400, __c175, 0) as any as S.Schema<SwitchAvatarEditingSceneResponse>,
+  output: __S(1865, __c233, 1) as any as S.Schema<SwitchAvatarEditingSceneResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -12838,9 +12850,13 @@ function __c114(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ChannelId: S.String,
-          ImageUrl: S.String,
+          ImageUrl: S.optional(S.String),
           EditingType: S.optional(S.String),
           PublishCdnUrl: S.optional(S.String),
+          Model: S.optional(S.String),
+          ImageUrls: S.optional(__S(16, __c2, 0)),
+          Prompt: S.optional(S.String),
+          Enhance: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "CreateAvatarEditingLive" }),
@@ -13200,11 +13216,13 @@ function __c127(j: number): any {
         S.Struct({
           ChannelId: S.String,
           ImageUrl: S.String,
+          Model: S.optional(S.String),
           ActionEnabled: S.optional(S.Boolean),
           ActionLibraryId: S.optional(S.String),
           Moderation: S.optional(S.String),
           IdleMotionEnabled: S.optional(S.String),
           PublishCdnUrl: S.optional(S.String),
+          Persona: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -15767,11 +15785,25 @@ function __c233(j: number): any {
           ChannelId: S.String,
           EditingType: S.optional(S.String),
           ImageUrl: S.optional(S.String),
+          Model: S.optional(S.String),
+          Prompt: S.optional(S.String),
+          ImageUrls: S.optional(__S(16, __c2, 0)),
+          Enhance: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "SwitchAvatarEditingScene" }),
         ),
       ).annotate({ identifier: "SwitchAvatarEditingSceneRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ChannelId: S.optional(S.String),
+          LiveId: S.optional(S.String),
+          SwitchId: S.optional(S.String),
+          Status: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SwitchAvatarEditingSceneResponse" });
   }
 }
 function __c234(j: number): any {
